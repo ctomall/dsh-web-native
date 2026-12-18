@@ -203,7 +203,7 @@
 - 菜单底改 `DshColors.menuOpaque #26262B`（参考模糊后主色约 rgb(38,38,43)）；权限/模型/工作区/模式都用它。GoalBar 仍用 menuSurface。
 - 实机：首页→模式菜单→外部点击关闭→工作区菜单→点 erp 更新 hero 文案。截图 `chat-v6-mode-menu.png`、`chat-v6-workspace-menu.png`、`chat-v6-workspace-selected.png`。对照：工作区 6.52 / 4.1%，模式 10.69 / 8.4%。
 - 单测新增 workspace/mode 互斥+选中路径，总数 **10** 条通过。
-- v0.7.0（versionCode 8）bump + CHANGELOG，准备提交/发版。
+- v0.7.0（versionCode 8）已发布：workflow run `50313497702` 成功；latest manifest 已指向 0.7.0（code 8，size 10,784,463）。
 
 ### 未做 / 下轮
 
