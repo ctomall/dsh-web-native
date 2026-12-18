@@ -158,6 +158,7 @@ fun ChatScreen(
         val currentConnection = connection ?: return@LaunchedEffect
         val selected = ui.selectedSessionId ?: return@LaunchedEffect
         val api = DshApiClient(currentConnection)
+        ui = ui.copy(historyLoading = true, historyError = null)
         try {
             val projection = api.sessionProjections(selected)
             Log.i(
@@ -190,9 +191,10 @@ fun ChatScreen(
                 "DshBackend",
                 "session/page ok: session=$selected pages=$pages records=${allRecords.size} mapped=${mapped.size}",
             )
-            ui = ui.copy(timeline = mapped)
+            ui = ui.copy(timeline = mapped, historyLoading = false, historyError = null)
         } catch (t: Throwable) {
             Log.w("DshBackend", "selected session load failed: ${t.javaClass.simpleName}: ${t.message}")
+            ui = ui.copy(historyLoading = false, historyError = t.message ?: "加载会话失败")
         }
     }
 
@@ -245,7 +247,27 @@ fun ChatScreen(
                         .padding(horizontal = 32.dp),
                 ) {
                     Spacer(Modifier.height(16.dp))
-                    TimelineContent(ui.timeline)
+                    if (ui.timeline.isEmpty() && ui.historyLoading) {
+                        Box(Modifier.fillMaxWidth().padding(top = 64.dp), contentAlignment = Alignment.Center) {
+                            Text(
+                                "正在加载会话…",
+                                color = DshColors.labelTertiary,
+                                fontSize = 14.sp,
+                                lineHeight = 22.sp,
+                            )
+                        }
+                    } else if (ui.timeline.isEmpty() && ui.historyError != null) {
+                        Box(Modifier.fillMaxWidth().padding(top = 64.dp), contentAlignment = Alignment.Center) {
+                            Text(
+                                "加载会话失败：${ui.historyError}",
+                                color = DshColors.labelTertiary,
+                                fontSize = 14.sp,
+                                lineHeight = 22.sp,
+                            )
+                        }
+                    } else {
+                        TimelineContent(ui.timeline)
+                    }
                 }
 
                 // The web scroll area is 383 px wide at a 390px viewport (7px scrollbar gutter).

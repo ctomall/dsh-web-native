@@ -2,6 +2,11 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.25.0 — 2026-12-19
+
+- 会话历史加载状态：`historyLoading` / `historyError`；切会话空时间线时显示「正在加载会话…」，拉取失败显示原因。
+- 刷新同一会话仍保留旧 timeline，不闪 loading；单测 20 条；无重试按钮/骨架。
+
 ## v0.24.0 — 2026-12-19
 
 - 设置「Agent 预设」tab v1：5 张内置预设卡（标准/聊天/PTC/极简/创造）、默认/内置徽章、模式说明/如何使用 footer、自定义创建按钮。

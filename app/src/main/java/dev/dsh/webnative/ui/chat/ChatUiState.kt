@@ -126,6 +126,8 @@ data class ChatUiState(
     val backendStatus: BackendStatus = BackendStatus.NotConfigured,
     val connectionDialogOpen: Boolean = false,
     val accountMenuOpen: Boolean = false,
+    val historyLoading: Boolean = false,
+    val historyError: String? = null,
     val projection: DshProjectionSummary? = null,
     val goalObjective: String? = null,
     val screen: AppScreen = AppScreen.Chat,
@@ -163,6 +165,8 @@ data class ChatUiState(
             goalObjective = if (changed) chosen?.goalObjective else goalObjective,
             projection = if (changed) null else projection,
             timeline = if (changed) emptyList() else timeline,
+            historyLoading = if (changed) true else historyLoading,
+            historyError = if (changed) null else historyError,
         )
     }
 

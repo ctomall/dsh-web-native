@@ -543,3 +543,17 @@
 
 - 设置动作：API Key 保存/模型增删、打开配置文件/编辑快捷键/导入、真实主题/字号/持久化；Agent preset 只本地高亮未绑定新会话。
 - 聊天 WebSocket 流式/加载提示/工具详细卡/轨迹页、右侧面板；整体仍未全量。
+
+## 2026-12-19 · 第 25 轮 — 会话历史加载/失败状态（v0.25.0）
+
+### 本轮完成
+
+- `ChatUiState` 新增 `historyLoading` / `historyError`；`selectSession` 切会话立即 loading true；ChatScreen 历史 effect 开始置 true、成功后随 timeline 归 false、异常置 error。
+- 空 timeline + loading 时显示「正在加载会话…」；空 timeline + error 显示「加载会话失败：…」；其它仍走 TimelineContent。刷新同一会话不清旧 timeline，不闪 loading。
+- 增加断言（切换后 historyLoading true、同一会话 false），单测 20 条全过；debug 重装启动聊天正常（uiautomator 验证）。
+- 新文档 `docs/BACKEND-LOADING.md`；v0.25.0（versionCode 26）bump + CHANGELOG，待发版。
+
+### 未做 / 下轮
+
+- 加载失败无重试按钮；无 skeleton/spinner；prompt 轮询没有 loading；WebSocket 流式仍未接。
+- 设置动作/后端、新会话创建、取消生成、轨迹页、右侧面板等仍待做。

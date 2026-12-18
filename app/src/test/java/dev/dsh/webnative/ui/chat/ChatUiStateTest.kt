@@ -145,10 +145,12 @@ class ChatUiStateTest {
         assertEquals("会话 B", switched.title)
         assertTrue(switched.timeline.isEmpty())
         assertTrue(switched.projection == null)
+        assertTrue(switched.historyLoading)
 
         val same = base.selectSession("a")
         assertEquals(SampleChat.timeline, same.timeline)
         assertEquals(base.projection, same.projection)
+        assertFalse(same.historyLoading)
     }
 
     @Test
