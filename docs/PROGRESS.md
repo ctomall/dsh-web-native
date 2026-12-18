@@ -377,7 +377,7 @@
 - `ChatHeader(title = ui.title)` 不再写死标题；GoalBar 在“连接态且 goalObjective == null”时隐藏（无 goal 的会话）；滚动 effect key 改 selectedSessionId/timeline.size。
 - 真实测试：点「湿巾工厂竖屏英文宣传片」→ `session/projections ok: turns=1 steps=117 tok/s=179 total=32472920 cache=99% ctx=38%`、`session/page ok: pages=3 records=1103 mapped=6`。截图 `chat-v15-switched-session.png`：标题、StatsDock 全变真；GoalBar 被隐藏（该 session 无 goal）。
 - 新单测 `selectingDifferentSessionClearsTimelineAndUpdatesTitle`，总 **16** 条全过。
-- 新文档 `docs/BACKEND-SESSION-SWITCH.md`；v0.15.0（versionCode 16）bump + CHANGELOG，待发版。
+- 新文档 `docs/BACKEND-SESSION-SWITCH.md`；v0.15.0（versionCode 16）已发布：workflow run `50324600096` 成功；latest manifest 指向 0.15.0（code 16，size 10,817,247）。
 
 ### 未做 / 下轮
 
