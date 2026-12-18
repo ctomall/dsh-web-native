@@ -401,3 +401,18 @@
 
 - 图片块只是占位（alt+icon），不加载真图；本地文件链接不可点；无表格/有序列表/嵌套列表。
 - 没有 wipes 会话的 web 截图黄金对照；标题字号/段落间距待对齐。
+
+## 2026-12-18 · 第 17 轮 — 真实发送消息 `session/prompt`（v0.17.0）
+
+### 本轮完成
+
+- 新增 `DshApiClient.sessionPrompt()`：requestId/queue/content[text]/clientTimeZone → `POST api/session/prompt` → accepted；实测（隔离参考 host）被接受并产生 user/message。
+- ChatScreen 发送接入真实分支：已连接且有 selected → 乐观清空 draft → prompt → 轮询（每 1.2s `listSessions` + `refreshToken++` 重载 projections/page；`running` 连续两次 false 或 60 次为止）；同时刷新 ui.sessions；异常时 log + 恢复 draft。未连接仍走原 `submit()` 样例分支。
+- `DshHistoryMapper` 支持 `turn/end reason.kind=="error"` → `Error(title="处理失败", message=error.message)`。
+- 真机链路：uiautomator 输入 `ping2` → 找到 content-desc=发送消息 → tap；logcat `session/prompt ok` → `session/page ok ... records=29 mapped=4`。截图 `chat-v17-prompt-sent.png`：用户气泡「ping2」23:32 + 真实后端错误「处理失败 llm-deepseek: no API key ...」（隔离 host 本来没有 API key，错误是预期）。
+- 单元测试 17 条仍全过。
+- 新文档 `docs/BACKEND-SEND.md`；v0.17.0（versionCode 18）bump + CHANGELOG，待发版。
+
+### 未做 / 下轮
+
+- 没有验证成功回答（缺 API key）；没有 WebSocket 流式，只是 1.2s 轮询全量刷新；无 cancel / 发送中 UI / 模型选择。

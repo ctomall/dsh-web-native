@@ -2,6 +2,13 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.17.0 — 2026-12-18
+
+- 接入真实 `session/prompt`：已连接会话里点发送会把真实消息提交到 DSH，随后自动刷新真实时间线与统计。
+- 轮询 running 状态直至完成（或 60 次）；错误 turn 显示为「处理失败 …」错误块；未连接仍走样例。
+- 实测 prompt accepted → user/message 落库 → 重载时间线；隔离参考 host 无 API key，因此最终为 MISSING_CREDENTIAL 错误，未验证成功回答。
+- Release workflow 加 Gradle 依赖缓存（actions/cache），降低 Maven Central 429 导致的构建失败。
+
 ## v0.16.0 — 2026-12-18
 
 - 真实 assistant 消息支持 Markdown 渲染：标题、段落、项目符号、粗体、行内代码、链接（http 可点）、围栏代码、引用；图片为 alt 占位。

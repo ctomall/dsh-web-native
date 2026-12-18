@@ -154,6 +154,13 @@ private fun buildTurn(
             title = "任务已停止",
             message = INTERRUPTED_MESSAGE,
         )
+    } else if (kind == "error" && end != null) {
+        val error = end.data.optJSONObject("reason")?.optJSONObject("error")
+        out += ChatTimelineItem.Error(
+            id = "history-$turn-error",
+            title = "处理失败",
+            message = error?.optString("message")?.takeIf { it.isNotBlank() } ?: "本轮处理失败",
+        )
     }
     return out
 }

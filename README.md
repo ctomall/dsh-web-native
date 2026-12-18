@@ -117,6 +117,7 @@ python .\tools\compare_screens.py `
 - `docs/BACKEND-TIMELINE.md`：真实 session/page → 时间线映射（v0.14.0）
 - `docs/BACKEND-SESSION-SWITCH.md`：切换会话重载 + 动态标题 / GoalBar 显隐（v0.15.0）
 - `docs/MARKDOWN.md`：真实消息 Markdown 渲染（v0.16.0）
+- `docs/BACKEND-SEND.md`：真实发送 session/prompt 与轮询刷新（v0.17.0）
 - `docs/RELEASE.md`：一步一版本发布与在线升级
 - `docs/MOTION.md`：线上过渡规则与安卓落实记录
 - `docs/PROGRESS.md`：逐轮进度与下一步

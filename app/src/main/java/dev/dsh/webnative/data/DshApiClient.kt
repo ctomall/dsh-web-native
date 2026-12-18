@@ -93,6 +93,18 @@ class DshApiClient(private val connection: DshConnection) {
         )
     }
 
+    /** Admit a real user prompt to a session (`session/prompt`, queue mode). */
+    suspend fun sessionPrompt(sessionId: String, text: String): Boolean = withContext(Dispatchers.IO) {
+        val request = JSONObject()
+            .put("requestId", UUID.randomUUID().toString())
+            .put("sessionId", sessionId)
+            .put("mode", "queue")
+            .put("content", JSONArray().put(JSONObject().put("type", "text").put("text", text)))
+            .put("clientTimeZone", java.util.TimeZone.getDefault().id)
+        val value = rpc("session/prompt", JSONObject().put("request", request))
+        value.optBoolean("accepted", false)
+    }
+
     private fun rpc(method: String, args: JSONObject): JSONObject {
         val endpoint = URL(connection.baseUrl.trimEnd('/') + "/api/" + method)
         val conn = (endpoint.openConnection() as HttpURLConnection).apply {

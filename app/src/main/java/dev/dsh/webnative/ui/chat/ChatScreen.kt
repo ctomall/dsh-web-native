@@ -94,6 +94,7 @@ import dev.dsh.webnative.ui.icons.DshPermissionIcons
 import dev.dsh.webnative.ui.sidebar.SidebarDrawer
 import dev.dsh.webnative.ui.sidebar.SidebarSessionItem
 import dev.dsh.webnative.ui.theme.DshColors
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.util.Locale
 
@@ -114,6 +115,8 @@ fun ChatScreen(
     val scrimInteraction = remember { MutableInteractionSource() }
     val context = LocalContext.current
     var connection by remember { mutableStateOf(DshConnectionStore.load(context)) }
+    var refreshToken by remember { mutableStateOf(0) }
+    val composerScope = rememberCoroutineScope()
 
     LaunchedEffect(connection) {
         val currentConnection = connection
@@ -148,7 +151,7 @@ fun ChatScreen(
 
     // Load the selected session's projections + real history. This also runs
     // after selecting another session in the sidebar, so switching re-fetches.
-    LaunchedEffect(connection, ui.selectedSessionId) {
+    LaunchedEffect(connection, ui.selectedSessionId, refreshToken) {
         val currentConnection = connection ?: return@LaunchedEffect
         val selected = ui.selectedSessionId ?: return@LaunchedEffect
         val api = DshApiClient(currentConnection)
@@ -244,11 +247,34 @@ fun ChatScreen(
                         onPermissionClick = { ui = ui.togglePermissionMenu() },
                         onModelClick = { ui = ui.toggleModelMenu() },
                         onSend = {
-                            ui = ui.submit(
-                                time = java.time.LocalTime.now().format(
-                                    java.time.format.DateTimeFormatter.ofPattern("HH:mm"),
-                                ),
-                            )
+                            val text = ui.draft.trim()
+                            val conn = connection
+                            val sid = ui.selectedSessionId
+                            if (text.isNotEmpty() && conn != null && sid != null) {
+                                ui = ui.withDraft("")
+                                composerScope.launch {
+                                    try {
+                                        DshApiClient(conn).sessionPrompt(sid, text)
+                                        Log.i("DshBackend", "session/prompt ok: $sid")
+                                        var attempts = 0
+                                        var quiet = 0
+                                        while (attempts < 60 && quiet < 2) {
+                                            delay(1200)
+                                            attempts++
+                                            refreshToken += 1
+                                            val latest = runCatching { DshApiClient(conn).listSessions() }.getOrNull()
+                                            if (latest != null) ui = ui.copy(sessions = latest)
+                                            val running = latest?.firstOrNull { it.sessionId == sid }?.running == true
+                                            quiet = if (running) 0 else quiet + 1
+                                        }
+                                    } catch (t: Throwable) {
+                                        Log.w("DshBackend", "session/prompt failed: ${t.javaClass.simpleName}: ${t.message}")
+                                        if (ui.draft.isBlank()) ui = ui.withDraft(text)
+                                    }
+                                }
+                            } else {
+                                ui = ui.submit(currentTimeLabel())
+                            }
                         },
                     )
                 }
