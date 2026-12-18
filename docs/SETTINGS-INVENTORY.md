@@ -83,3 +83,21 @@
   - 外层 gap28 后「设备管理」：h3 14/22 500；gap12；设备卡 radius20 border1 白20%；世界图标 18 +8gap +「Windows 上的 Chrome」14/22 500 + 8gap + 绿色「在线」badge（bg #233C2C，fg #92E0B0，高18，pad 横6，radius4） +8gap + 蓝色「当前设备」badge（bg #34415B，fg #A0C2FE）；下方缩进 26 的「最近登录 2026/12/18 21:08」12/18 labelSecondary。
 - 对照：`settings-remote-v1.png` ↔ `settings-remote.png` **mean 9.82 / 8.1%**。主要差异：链接里的 token 用「…」占位、细小间距/排版、警告列表行宽导致换行略不同。
 - 未做：真实配对/设备列表来自 `remoteConnection/status` 等 API、复制链接包含 token、吊销/登录时间刷新。设备/时间目前是固定样例展示。
+
+## v0.24.0：Agent 预设 tab v1（设置 tabs 全部有内容）
+- 参考 `docs/reference/screens/25-settings-agent-dark.png` + `26-settings-agent-bottom-dark.png` + `settings-agent-metrics.json`。
+- 设置 4 个 tab 全部真实切换：0 通用设置、1 模型、2 Agent 预设（新增）、3 远程连接。
+- Agent 预设页：
+  - h2「Agent 预设」16/24 500 @y114；4 gap；描述「选择 Agent 的工具和工作方式。日常任务用「标准模式」，扩展 DSH 的能力用「创造模式」。」14/22 labelTertiary 两行；24 gap；「内置」12/16 500 labelTertiary；10 gap。
+  - 5 张预设卡（358 宽，vertical gap12；radius20；背景 #353638；默认项 border #ADB2B8 其余 1px white20%）：
+    * 标准模式 / standard / 新任务默认（白底 pill #F9FAFB 深字 11/17 500）
+    * 聊天模式 / chat / 内置（描边 pill）
+    * PTC 模式 / ptc / 内置
+    * 极简模式 / minimal / 内置
+    * 创造模式 / cordis / 内置
+    * 标题 15/21 600 + 6 gap + badge；右侧 id 11/21 monospace labelTertiary；描述 13/20.15 labelSecondary 两行 ellipsis；顶部 padding 14×16 bottom12 gap12。
+    * 底部 footer 49 高：左起「模式说明」「如何使用」两个 60×36 按钮（12/22 labelTertiary，horizontal gap2），最右 24×24 描边图标（中间一横线）。
+  - 第 5 张卡后 28 gap：「自定义」12/16 500 labelTertiary；10 gap；44 高 border1 white16% radius20 按钮「让 Agent 帮我创建预设模式」14/22。
+  - 本地 state `selectedPreset` 初始 standard：点卡片切换默认高亮/默认 badge；其它按钮占位。
+- 对照：`settings-agent-v1.png` ↔ `settings-agent.png` mean **14.64 / 9.8%**（排版/字重有细微差异：字体换行略不同、footer icon 形状等）。
+- 未做：真实 agentPresets API 切换新会话默认 preset、模式说明/如何使用、自定义创建、样式统一。设置 tab 视觉已覆盖完，交互仍有占位。

@@ -527,3 +527,19 @@
 
 - 设置还剩「Agent 预设」tab（5 个内置卡片+custom）；远程连接的设备/配对数据是静态展示，未接 remoteConnection API。
 - 聊天 WebSocket 流式/加载提示/工具详细卡/轨迹页、右侧面板等；模型设置仅静态。
+
+## 2026-12-19 · 第 24 轮 — 设置「Agent 预设」tab v1（v0.24.0）
+
+### 本轮完成
+
+- 测了 Agent 预设参考（顶部 `settings-agent.png`、底部滚动 `settings-agent-bottom.png` 与 metrics）。
+- `SettingsContent` when: `2 -> AgentPresetsTab()`；至此 4 个设置 tab（通用设置/模型/Agent 预设/远程连接）都有真实内容。
+- Agent 预设页：h2 + 2 行描述 +「内置」h3；5 张 358 宽卡（标准模式/聊天模式/PTC 模式/极简模式/创造模式），有 title15/21 600、badge（新任务默认白胶囊 / 内置描边胶囊）、右侧 monospace id、13/20.15 两行描述、49h footer（模式说明/如何使用 60×36 + 24×24 描边图标）；卡后「自定义」h3 + 44h「让 Agent 帮我创建预设模式」按钮。
+- 默认高亮标准模式，点击卡片可本地切换 isDefault/badge（`selectedPreset` 本地 state）；footer/自定义按钮占位。
+- 真机：settings → Agent 预设 tab → 截图 `settings-agent-v1.png`；对照参考 mean **14.64 / 9.8%**（字体换行/字重细节差异）。
+- 单测 20 条通过；新参考 screens 25/26、metrics、probe；v0.24.0（versionCode 25）bump + CHANGELOG，待发版。
+
+### 未做 / 下轮
+
+- 设置动作：API Key 保存/模型增删、打开配置文件/编辑快捷键/导入、真实主题/字号/持久化；Agent preset 只本地高亮未绑定新会话。
+- 聊天 WebSocket 流式/加载提示/工具详细卡/轨迹页、右侧面板；整体仍未全量。

@@ -53,6 +53,7 @@ import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -149,6 +150,7 @@ fun SettingsContent(
                         VersionCard()
                     }
                     1 -> ModelsSettingsTab()
+                    2 -> AgentPresetsTab()
                     3 -> RemoteSettingsTab(connectionUrl)
                     else -> {
                         Spacer(Modifier.height(16.dp))
@@ -1012,5 +1014,179 @@ private fun RemoteBadge(label: String, background: Color, foreground: Color) {
         contentAlignment = Alignment.Center,
     ) {
         Text(label, color = foreground, fontSize = 12.sp, lineHeight = 18.sp)
+    }
+}
+
+private data class AgentPresetInfo(
+    val id: String,
+    val title: String,
+    val description: String,
+)
+
+private val AGENT_PRESETS = listOf(
+    AgentPresetInfo(
+        "standard",
+        "标准模式",
+        "处理代码、文件和资料，适合大多数任务。Agent 会按需使用检索、编辑和终端等工具。",
+    ),
+    AgentPresetInfo(
+        "chat",
+        "聊天模式",
+        "接近 DeepSeek 网页端的对话体验：按需联网搜索、阅读链接后作答。不读写文件，也不运行命令。",
+    ),
+    AgentPresetInfo(
+        "ptc",
+        "PTC 模式",
+        "包含标准模式的所有能力，更适合批量调用工具，并对结果进行筛选、整理、去重、统计或汇总的任务。",
+    ),
+    AgentPresetInfo(
+        "minimal",
+        "极简模式",
+        "Agent 使用终端和图片读取工具，并支持上下文压缩，适合测试和对比其基础表现。",
+    ),
+    AgentPresetInfo(
+        "cordis",
+        "创造模式",
+        "用对话定制 DSH：让 Agent 编写插件，添加新功能或界面；也能组合工具和提示词，创建自己的模式。",
+    ),
+)
+
+@Composable
+private fun AgentPresetsTab() {
+    var selectedPreset by remember { mutableStateOf("standard") }
+    Column(Modifier.fillMaxWidth()) {
+        Text("Agent 预设", color = DshColors.labelPrimary, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.Medium)
+        Spacer(Modifier.height(4.dp))
+        Text(
+            "选择 Agent 的工具和工作方式。日常任务用「标准模式」，扩展 DSH 的能力用「创造模式」。",
+            color = DshColors.labelTertiary,
+            fontSize = 14.sp,
+            lineHeight = 22.sp,
+        )
+        Spacer(Modifier.height(24.dp))
+        Text("内置", color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium)
+        Spacer(Modifier.height(10.dp))
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            AGENT_PRESETS.forEach { preset ->
+                AgentPresetCard(
+                    preset = preset,
+                    isDefault = preset.id == selectedPreset,
+                    onSelect = { selectedPreset = preset.id },
+                )
+            }
+        }
+        Spacer(Modifier.height(28.dp))
+        Text("自定义", color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium)
+        Spacer(Modifier.height(10.dp))
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(44.dp)
+                .clip(RoundedCornerShape(20.dp))
+                .border(1.dp, DshColors.borderL3, RoundedCornerShape(20.dp))
+                .clickable {},
+            contentAlignment = Alignment.Center,
+        ) {
+            Text("让 Agent 帮我创建预设模式", color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp)
+        }
+    }
+}
+
+@Composable
+private fun AgentPresetCard(preset: AgentPresetInfo, isDefault: Boolean, onSelect: () -> Unit) {
+    val shape = RoundedCornerShape(20.dp)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(FieldBackground)
+            .border(1.dp, if (isDefault) Color(0xFFADB2B8) else SettingsBorder, shape),
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth().clickable(onClick = onSelect).padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        preset.title,
+                        color = DshColors.labelPrimary,
+                        fontSize = 15.sp,
+                        lineHeight = 21.sp,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    if (isDefault) NewTaskDefaultBadge() else BuiltInBadge()
+                }
+                Text(
+                    preset.id,
+                    color = DshColors.labelTertiary,
+                    fontSize = 11.sp,
+                    lineHeight = 21.sp,
+                    fontFamily = FontFamily.Monospace,
+                )
+            }
+            Text(
+                preset.description,
+                color = DshColors.labelSecondary,
+                fontSize = 13.sp,
+                lineHeight = 20.15.sp,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth().height(49.dp).padding(horizontal = 10.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            PresetFooterButton("模式说明")
+            Spacer(Modifier.width(2.dp))
+            PresetFooterButton("如何使用")
+            Spacer(Modifier.weight(1f))
+            Box(
+                modifier = Modifier
+                    .size(24.dp)
+                    .clip(RoundedCornerShape(6.dp))
+                    .border(1.dp, DshColors.borderL3, RoundedCornerShape(6.dp))
+                    .clickable {},
+                contentAlignment = Alignment.Center,
+            ) {
+                Box(Modifier.width(8.dp).height(1.dp).background(DshColors.labelTertiary))
+            }
+        }
+    }
+}
+
+@Composable
+private fun NewTaskDefaultBadge() {
+    Box(
+        modifier = Modifier.height(19.dp).clip(RoundedCornerShape(999.dp)).background(DshColors.buttonPrimaryFill).padding(horizontal = 8.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text("新任务默认", color = FieldBackground, fontSize = 11.sp, lineHeight = 17.sp, fontWeight = FontWeight.Medium)
+    }
+}
+
+@Composable
+private fun BuiltInBadge() {
+    Box(
+        modifier = Modifier
+            .height(19.dp)
+            .clip(RoundedCornerShape(999.dp))
+            .border(1.dp, SettingsBorder, RoundedCornerShape(999.dp))
+            .padding(horizontal = 8.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text("内置", color = DshColors.labelTertiary, fontSize = 11.sp, lineHeight = 17.sp, fontWeight = FontWeight.Medium)
+    }
+}
+
+@Composable
+private fun PresetFooterButton(label: String) {
+    Box(
+        modifier = Modifier.width(60.dp).height(36.dp).clip(RoundedCornerShape(12.dp)).clickable {},
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(label, color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 22.sp, maxLines = 1)
     }
 }

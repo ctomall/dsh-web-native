@@ -2,6 +2,12 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.24.0 — 2026-12-19
+
+- 设置「Agent 预设」tab v1：5 张内置预设卡（标准/聊天/PTC/极简/创造）、默认/内置徽章、模式说明/如何使用 footer、自定义创建按钮。
+- 点击卡片可切换本地默认高亮；四个设置 tab 均有内容且可真实切换；对照 25-settings-agent-dark.png：14.64 / 9.8%。
+- 未绑定真实 agent preset 配置；单测 20 条。
+
 ## v0.23.0 — 2026-12-19
 
 - 设置「远程连接」tab v1：地址告警卡、访问地址 + 复制链接（真复制 baseUrl，token 打码）、配对申请、设备管理卡（在线/当前设备 badge、最近登录）。

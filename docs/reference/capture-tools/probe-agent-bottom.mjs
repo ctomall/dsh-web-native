@@ -1,0 +1,13 @@
+import { connect } from './cdp.mjs';
+const c = await connect(9333);
+await c.setMobile(390, 844, 3);
+await c.wait(200);
+await c.evaluate(`(() => { const b = [...document.querySelectorAll('button')].filter((x) => (x.innerText || '').replace(/\\s+/g,' ').trim() === 'Agent 预设' && x.getBoundingClientRect().width > 0).pop(); b && b.click(); return b ? 'clicked' : 'no tab'; })()`);
+await c.wait(600);
+const r = await c.evaluate(`(() => { const el = [...document.querySelectorAll('*')].filter(e => e.scrollHeight - e.clientHeight > 100 && e.getBoundingClientRect().width > 200).sort((a,b)=>b.scrollHeight-a.scrollHeight)[0]; if(!el) return 'no scroll'; el.scrollTop = el.scrollHeight; return 'scrollTop=' + el.scrollTop + ' sh=' + el.scrollHeight; })()`);
+console.log(r);
+await c.wait(500);
+await c.screenshot('.tmp/dsh-web-ref/refs/settings-agent-bottom.png');
+console.log((await c.evaluate('document.body.innerText')).slice(-500).replace(/\n+/g, ' | '));
+console.log(await c.evaluate(`JSON.stringify([...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().y > 500 && e.getBoundingClientRect().y < 844 && e.getBoundingClientRect().width > 300).map(e => ({tag:e.tagName, r:[Math.round(e.getBoundingClientRect().x),Math.round(e.getBoundingClientRect().y),Math.round(e.getBoundingClientRect().width),Math.round(e.getBoundingClientRect().height)], t:(e.innerText||'').replace(/\\s+/g,' ').trim().slice(0,80)})).slice(-20))`));
+c.close();
