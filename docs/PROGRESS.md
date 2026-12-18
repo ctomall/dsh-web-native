@@ -109,3 +109,37 @@
 - 菜单/转场动画（chevron 瞬切，仅状态）；复制反馈提示；多行输入、输入区随行数增长；键盘细节。
 - Markdown、工具卡、过程折叠展开、加载更早、流式消息；GoalBar 的动作菜单。
 - 之后逐屏推首页/会话列表/设置，以及接真实 DSH 数据。
+
+## 2026-12-18 · 第 4 轮（goal round 3/40）— 一步一版本 + GitHub 在线一键升级
+
+### 用户新要求
+
+- 「并设计一步一版本发布，GitHub 在线一键升级」。
+
+### 本轮完成
+
+- 初始化 git（local identity ctomall），创建公开仓库 **https://github.com/ctomall/dsh-web-native**，首 commit `ab600d8`。
+- 版本事实源 `version.properties`（读入 `app/build.gradle.kts` → versionName/versionCode + BuildConfig.UPDATE_MANIFEST_URL/RELEASES_URL；debug 加 `-debug` 后缀）。
+- 发布工具：`tools/bump-version.mjs`（patch/minor/major，versionCode+1）、`tools/make-release.mjs`（dist APK + update.json + release-body，取自 CHANGELOG 段落）、`.github/workflows/release.yml`。
+- 签名：独立 `signing/release.p12`（PKCS12，alias `dsh-web`，RSA 4096），`signing/` 已 gitignore；4 个 GitHub Actions secrets 已写入（KEYSTORE_BASE64 / KEYSTORE_PASSWORD / KEY_ALIAS / KEY_PASSWORD）。release 构建用该签名。
+- App 内更新（`update/UpdateController.kt` + `UpdateDialog.kt`）：启动静默 GET latest update.json → 校验 → 发现新版弹窗 → 一键升级 → 进度 → 校验大小/SHA-256/包名/versionCode/signature → FileProvider + ACTION_VIEW → 系统安装器；`NeedsPermission` 引导到未知来源设置；`Ready` 可再次打开安装器；Failed 可重试。`DshWebNativeApp` 持 controller 并 `LaunchedEffect` 启动检查。
+- Manifest：REQUEST_INSTALL_PACKAGES、FileProvider（`${applicationId}.fileprovider` → `cache-path updates`）；debug 清单允许 cleartext 便于本地 fixture（正式地址 https）。
+- `isNewerVersion` 单测（总 7 条单测全过）；`assembleRelease` 签名成功、`make-release` 产出本地 APK 与 manifest。
+- **v0.4.0**：tag 推送 → Actions run `50306404214` 成功 → Release assets（APK 10,735,311 B + update.json）；线上 latest manifest 可达。
+- **真实端到端在线升级（模拟器）**：
+  - 以同一签名构建临时 v0.3.0（versionCode 3）release 包并安装；启动静默检查（网络慢，数十秒）→ 弹出「发现新版本 v0.4.0」。
+  - 点一键升级 → 下载（进度 1% → 74% → 完成，约 6 分钟）→ 校验 → 系统 PackageInstaller（“Do you want to update this app?”）→ 点 Update → App installed → Open → 新版本启动无更新提示；dumpsys 显示 versionName 0.4.0 / versionCode 4。
+  - 截图归档：`update-v0.3.0-available.png`、`update-v0.3.0-downloading.png`、`update-installed-success.png`、`release-v0.4.0-upgraded.png`。
+- 发现并修复 release 系统栏重叠（debug 隐藏系统栏；release 未处理 insets）：release 用 `systemBarsPadding()`、全端 `imePadding()`、window bg #151517；debug 基线无回归 12.47 / 9.6%。
+- **v0.4.1**（versionCode 5）：tag → Actions run `50309235014` 成功；latest manifest 已指向 0.4.1。实机 release 截图 `release-v0.4.1-insets.png` 确认状态栏/导航栏不再遮挡。
+
+### 备注
+
+- `docs/reference/measurements/` 因包含完整会话 DOM 已加入 `.gitignore`（只留本地）；公开仓库不含它。
+- 模拟器到 GitHub 下载约 0.1–0.2 MB/s 属网络慢，不是卡住。
+- workflow 出现 Node 20 deprecation annotation（actions 强制 Node24）；不影响构建，之后可升级 actions 版本。
+
+### 下轮
+
+- 继续功能复刻：优先首页/侧边栏，或轨迹页/消息类型。
+- 可选：加手动“检查更新”入口、release notes 渲染去掉 markdown 标记、更新对话框与 web 风格统一。

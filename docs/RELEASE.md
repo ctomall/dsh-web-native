@@ -117,8 +117,16 @@ gh release view vX.Y.Z
 - 回滚：把有问题 Release 改为 prerelease/draft（让 latest 指回上一个），或发布更高 versionCode 的修复版。不能原地覆盖同 versionCode。
 - `isNewerVersion` 是纯函数并有单测；完整网络/安装链路在模拟器上用本地测试清单 + 本地 APK 验证（见 PROGRESS）。
 
-## 5. 本轮验证（最终结果以 PROGRESS 为准）
+## 5. 已验证（2026-12-18）
 
-- 本地 `assembleRelease`（签名）→ `make-release.mjs` → GitHub Release v0.4.0。
-- 从 `https://github.com/ctomall/dsh-web-native/releases/latest/download/update.json` 可读到 v0.4.0。
-- 模拟器安装旧版本后，启动检查到新版本显示弹窗，点击“一键升级”走完下载校验并打开系统安装器。
+- GitHub Actions run `50306404214`（tag v0.4.0）成功：Release 含 `dsh-web-native-v0.4.0.apk`（10,735,311 B）与 `update.json`，`releases/latest/download/update.json` 可达。
+- **真实端到端在线升级**（模拟器）：
+  1. 用同一签名构建临时 `v0.3.0`（versionCode 3）release 包并安装。启动后静默 GET 线上 `update.json`（模拟器网络较慢，约数十秒）→ 弹「发现新版本 v0.4.0」。
+  2. 点「一键升级」→ 下载 10.2 MB（约 6 分钟，1% → 74% → 完成）→ 本机校验 → 自动打开系统 `PackageInstaller`（“Do you want to update this app?”）。
+  3. 点 `Update` → “App installed.” → `Open` → 新版本启动，不再弹出更新提示；`dumpsys package dev.dsh.webnative` 显示 versionName 0.4.0 / versionCode 4。
+- GitHub Actions run `50309235014`（tag v0.4.1，versionCode 5）成功：最新 `update.json` 已指向 0.4.1（size 10,735,307 B）。
+- v0.4.1 修复了 release 构建系统栏重叠（debug 隐藏系统栏用于截图对照；release 现在用 `systemBarsPadding()` + `imePadding()`，窗口底色 #151517）；实机截图 `docs/reference/android-screens/release-v0.4.1-insets.png`。
+- debug 截图对照基线（隐藏系统栏）保持不变：与 `07-chat-dark.png` 平均绝对差 12.47 / 9.6% 像素 >24。
+- 截图归档：`update-v0.3.0-available.png`、`update-v0.3.0-downloading.png`、`update-installed-success.png`、`release-v0.4.0-upgraded.png`、`release-v0.4.1-insets.png`。
+
+> 模拟器到 GitHub 的下载较慢（约 0.1–0.2 MB/s，10 MB 约 6 分钟），不是代码卡住；`Downloading` 状态的进度条会随下载推进。

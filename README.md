@@ -12,6 +12,7 @@
 - **交互 v2 已接**：`ChatUiState` 状态模型 + 可编辑输入框（ImeAction.Send）、发送按钮启用态；权限菜单（3 项，选项切换、对勾）；模型菜单（暂无可用模型，触发按钮蓝描边）；复制按钮写剪贴板；无模型提交→打开模型菜单。6 条单测通过。
 - 轨迹页、动效、Markdown/工具卡、真实 DSH 数据接入仍未完成。
 - 本轮产物：`docs/CHAT-INVENTORY.md`、`docs/reference/android-screens/chat-v2*.png`、`docs/reference/screens/08..11-*.png`、`docs/reference/compare/chat-v1-*.png`。
+- **发布与在线升级**：公共仓库 <https://github.com/ctomall/dsh-web-native>；v0.4.0 / v0.4.1 已通过 GitHub Actions 发布，应用内「发现新版本 → 一键升级 → 系统安装器」实测走通。发版/升级说明见 `docs/RELEASE.md`、CHANGELOG.md。
 
 ## 参考环境（只在本地用于对照）
 
