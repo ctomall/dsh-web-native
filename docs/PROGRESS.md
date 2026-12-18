@@ -183,6 +183,7 @@
 - 聊天页基线无回归；首页 vs `03-home-empty-dark.png`：**平均绝对差 3.67，2.9% 像素 >24**（目前最佳）。
 - 新写 `docs/HOME-INVENTORY.md`；截图 `chat-v5-home.png`、`chat-v5-back.png`；对照 `docs/reference/compare/home-v1-side.png`。
 - 单测增加 openHome/openChat 状态路径，总数 9 条通过。
+- v0.6.0（versionCode 7）已发布：workflow run `50312120319` 成功；latest manifest 已指向 0.6.0（code 7，size 10,768,075）。
 
 ### 未做 / 下轮
 
