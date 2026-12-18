@@ -58,3 +58,18 @@
 - 本地 state：`switches` 集合（个性化推荐、显示代码工作视图、上传 Session Log 默认 true；启用新版文件预览 false），点击 switch 只切换本地高亮；所有下拉/按钮仍占位。
 - 滚动对比：把设置页滑到底后截图 `settings-v1-bottom.png` 对 `settings-bottom.png`：mean **12.96 / 10.9%**。差异来自字体换行导致总高度/底部对齐略有偏移（比如「编辑快捷键」被挤成「编辑快捷」、说明少一行），不是功能缺失。
 - 未做：模型 / Agent 预设 / 远程连接三个 tab 的内容；「打开配置文件」「编辑快捷键」「导入」等动作；持久化 / 后端；真正主题切换；字号步进真正改变字号。
+
+## v0.22.0：模型 tab v1 + 设置 tab 可切换
+
+- `SettingsTabStrip` 现在带 `selectedIndex/onSelect`；点 tab 真正切换内容并 `scrollTo(0)`。tab 0 = 通用设置（已完整，重新截图保持 4.70 / 4.4%）；tab 1 = 模型（本轮实现）；tab 2 / 3 = 占位「…设置尚未实现」。
+- 实测参考：`docs/reference/screens/23-settings-models-dark.png`（`settings-models-metrics.json`）。
+- 模型 tab 内容：
+  - h2「模型」16/24 500 @y114（tab 下面无额外 top padding）；描述「填入各提供商的 API 密钥即可使用其模型。」14/22 labelTertiary @y142；gap24。
+  - DeepSeek API 提供商卡：bg #353638、radius20、padding 14×16。头部 `DeepSeek API`（14/22 500）+8gap+`deepseek-official`（12/18 labelTertiary，底线对齐）。
+  - API 密钥：12/18 500 labelSecondary + ? 图标（questionOutline 14）；输入框 32 高、圆角12、深色底（#202023）、1px borderL3、内部 14/22「留空使用环境认证（DEEPSEEK_API_KEY）」placeholder，可实际输入（本地 state，输入后橙色警告隐藏）。
+  - 橙色警告（#DD8629）12/18：「未检测到环境变量。请填写 API 密钥，或设置环境变量 DEEPSEEK_API_KEY。」空输入时显示，2行。
+  - 「模型」可折叠标题（13/20 500 + chevron14）；两个模型行 46 高、radius16、1px 白20% 边：deepseek-flash / deepseek-v4-pro；右侧 chevron 14 + 删除图标 16，各有 28×28 按钮占位。「添加模型」90×32 胶囊边框按钮（plus14 + 6gap + 12/18）。
+  - 「高级设置」折叠标题（13/20 500 + 右向 chevron）；分隔线；操作条右对齐「取消」58×36 边框 + 8gap +「保存」56×36 白底（bg buttonPrimaryFill，字 #0F1115）。
+  - 卡下方 gap24：「添加模型提供商」358×44 圆角20、**虚线** 1px white16% 边框（drawBehind 的 dashPathEffect），plus14 + 6gap + 14/22。
+- 对照：`settings-models-v1.png` ↔ `settings-models.png` **mean 6.57 / 5.9%**。
+- 仍未做：API Key 保存/请求后端、模型增删/高级设置/添加提供商/取消保存、Agent 预设 tab、远程连接 tab。

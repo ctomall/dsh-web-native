@@ -18,25 +18,34 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Computer
 import androidx.compose.material.icons.outlined.DarkMode
+import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.WbSunny
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
@@ -74,44 +83,61 @@ fun SettingsContent(state: ChatUiState, onStateChange: (ChatUiState) -> Unit) {
     fun toggleSwitch(key: String) {
         switches = if (key in switches) switches - key else switches + key
     }
+    var tabIndex by remember { mutableStateOf(0) }
+    val settingsScroll = rememberScrollState()
+    LaunchedEffect(tabIndex) { settingsScroll.scrollTo(0) }
     Box(Modifier.fillMaxSize().background(SettingsBackground)) {
         Column(Modifier.fillMaxSize()) {
             SettingsHeader(onClose = { onStateChange(state.openChat()) })
-            SettingsTabStrip()
+            SettingsTabStrip(selectedIndex = tabIndex, onSelect = { tabIndex = it })
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
+                    .verticalScroll(settingsScroll)
                     .padding(horizontal = 16.dp)
-                    .padding(top = 8.dp, bottom = 24.dp),
+                    .padding(bottom = 24.dp),
             ) {
-                Text(
-                    "通用设置",
-                    color = DshColors.labelPrimary,
-                    fontSize = 18.sp,
-                    lineHeight = 28.sp,
-                    fontWeight = FontWeight.Medium,
-                )
-                Spacer(Modifier.height(24.dp))
-                SettingsSectionTitle("常规")
-                Spacer(Modifier.height(10.dp))
-                GeneralSettingsCard(appearance, onAppearance = { appearance = it })
-                Spacer(Modifier.height(28.dp))
-                SettingsSectionTitle("会话偏好")
-                Spacer(Modifier.height(10.dp))
-                PreferencesCard(switches, ::toggleSwitch)
-                Spacer(Modifier.height(28.dp))
-                SettingsSectionTitle("交互与快捷键")
-                Spacer(Modifier.height(10.dp))
-                InteractionSettingsCard()
-                Spacer(Modifier.height(28.dp))
-                SettingsSectionTitle("数据管理")
-                Spacer(Modifier.height(10.dp))
-                DataManagementCard(switches, ::toggleSwitch)
-                Spacer(Modifier.height(28.dp))
-                SettingsSectionTitle("版本与更新")
-                Spacer(Modifier.height(10.dp))
-                VersionCard()
+                when (tabIndex) {
+                    0 -> Column(Modifier.fillMaxWidth().padding(top = 8.dp)) {
+                        Text(
+                            "通用设置",
+                            color = DshColors.labelPrimary,
+                            fontSize = 18.sp,
+                            lineHeight = 28.sp,
+                            fontWeight = FontWeight.Medium,
+                        )
+                        Spacer(Modifier.height(24.dp))
+                        SettingsSectionTitle("常规")
+                        Spacer(Modifier.height(10.dp))
+                        GeneralSettingsCard(appearance, onAppearance = { appearance = it })
+                        Spacer(Modifier.height(28.dp))
+                        SettingsSectionTitle("会话偏好")
+                        Spacer(Modifier.height(10.dp))
+                        PreferencesCard(switches, ::toggleSwitch)
+                        Spacer(Modifier.height(28.dp))
+                        SettingsSectionTitle("交互与快捷键")
+                        Spacer(Modifier.height(10.dp))
+                        InteractionSettingsCard()
+                        Spacer(Modifier.height(28.dp))
+                        SettingsSectionTitle("数据管理")
+                        Spacer(Modifier.height(10.dp))
+                        DataManagementCard(switches, ::toggleSwitch)
+                        Spacer(Modifier.height(28.dp))
+                        SettingsSectionTitle("版本与更新")
+                        Spacer(Modifier.height(10.dp))
+                        VersionCard()
+                    }
+                    1 -> ModelsSettingsTab()
+                    else -> {
+                        Spacer(Modifier.height(16.dp))
+                        Text(
+                            "${SETTINGS_TABS[tabIndex].label} 设置尚未实现",
+                            color = DshColors.labelTertiary,
+                            fontSize = 14.sp,
+                            lineHeight = 22.sp,
+                        )
+                    }
+                }
             }
         }
     }
@@ -160,7 +186,7 @@ private fun SettingsHeader(onClose: () -> Unit) {
 }
 
 @Composable
-private fun SettingsTabStrip() {
+private fun SettingsTabStrip(selectedIndex: Int, onSelect: (Int) -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -176,8 +202,8 @@ private fun SettingsTabStrip() {
                     .width(tab.width)
                     .height(40.dp)
                     .clip(RoundedCornerShape(12.dp))
-                    .background(if (index == 0) SelectedControl else Color.Transparent)
-                    .clickable {},
+                    .background(if (index == selectedIndex) SelectedControl else Color.Transparent)
+                    .clickable { onSelect(index) },
                 contentAlignment = Alignment.Center,
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -544,5 +570,248 @@ private fun VersionCard() {
             .padding(horizontal = 16.dp, vertical = 16.dp),
     ) {
         Text("当前版本：0.3.0-rc.4", color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp)
+    }
+}
+
+@Composable
+private fun ModelsSettingsTab() {
+    var apiKey by remember { mutableStateOf("") }
+    Column(Modifier.fillMaxWidth()) {
+        Text("模型", color = DshColors.labelPrimary, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.Medium)
+        Spacer(Modifier.height(4.dp))
+        Text("填入各提供商的 API 密钥即可使用其模型。", color = DshColors.labelTertiary, fontSize = 14.sp, lineHeight = 22.sp)
+        Spacer(Modifier.height(24.dp))
+        ProviderCard(apiKey) { apiKey = it }
+        Spacer(Modifier.height(24.dp))
+        AddProviderButton()
+    }
+}
+
+@Composable
+private fun ProviderCard(apiKey: String, onApiKeyChange: (String) -> Unit) {
+    val shape = RoundedCornerShape(20.dp)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(FieldBackground)
+            .padding(horizontal = 16.dp, vertical = 14.dp),
+    ) {
+        Row(verticalAlignment = Alignment.Bottom) {
+            Text("DeepSeek API", color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp, fontWeight = FontWeight.Medium)
+            Spacer(Modifier.width(8.dp))
+            Text("deepseek-official", color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 18.sp)
+        }
+        Spacer(Modifier.height(14.dp))
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("API 密钥", color = DshColors.labelSecondary, fontSize = 12.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium)
+                Spacer(Modifier.width(10.dp))
+                Icon(
+                    DshIcons.questionOutlineRegular,
+                    contentDescription = null,
+                    tint = DshColors.labelTertiary,
+                    modifier = Modifier.size(14.dp),
+                )
+            }
+            ApiKeyField(apiKey, onApiKeyChange)
+            if (apiKey.isBlank()) {
+                Text(
+                    "未检测到环境变量。请填写 API 密钥，或设置环境变量 DEEPSEEK_API_KEY。",
+                    color = Color(0xFFDD8629),
+                    fontSize = 12.sp,
+                    lineHeight = 18.sp,
+                )
+            }
+        }
+        Spacer(Modifier.height(14.dp))
+        ProviderModelsSection()
+        Spacer(Modifier.height(14.dp))
+        AdvancedSection()
+        Spacer(Modifier.height(14.dp))
+        SettingsDivider()
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
+            horizontalArrangement = Arrangement.End,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(
+                modifier = Modifier
+                    .width(58.dp)
+                    .height(36.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .border(1.dp, DshColors.borderL3, RoundedCornerShape(12.dp))
+                    .clickable {},
+                contentAlignment = Alignment.Center,
+            ) {
+                Text("取消", color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp)
+            }
+            Spacer(Modifier.width(8.dp))
+            Box(
+                modifier = Modifier
+                    .width(56.dp)
+                    .height(36.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(DshColors.buttonPrimaryFill)
+                    .clickable {},
+                contentAlignment = Alignment.Center,
+            ) {
+                Text("保存", color = Color(0xFF0F1115), fontSize = 14.sp, lineHeight = 22.sp)
+            }
+        }
+    }
+}
+
+@Composable
+private fun ApiKeyField(value: String, onValueChange: (String) -> Unit) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(32.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .background(Color(0xFF202023))
+            .border(1.dp, DshColors.borderL3, RoundedCornerShape(12.dp)),
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        if (value.isEmpty()) {
+            Text(
+                "留空使用环境认证（DEEPSEEK_API_KEY）",
+                color = DshColors.labelSecondary,
+                fontSize = 14.sp,
+                lineHeight = 22.sp,
+                modifier = Modifier.padding(horizontal = 12.dp),
+                maxLines = 1,
+            )
+        }
+        BasicTextField(
+            value = value,
+            onValueChange = onValueChange,
+            singleLine = true,
+            textStyle = TextStyle(color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp),
+            cursorBrush = SolidColor(DshColors.accent),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp),
+        )
+    }
+}
+
+@Composable
+private fun ProviderModelsSection() {
+    Column(Modifier.fillMaxWidth().padding(top = 12.dp)) {
+        Row(
+            modifier = Modifier.height(28.dp).clip(RoundedCornerShape(8.dp)).clickable {}.padding(start = 4.dp, end = 2.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text("模型", color = DshColors.labelPrimary, fontSize = 13.sp, lineHeight = 20.sp, fontWeight = FontWeight.Medium)
+            Spacer(Modifier.width(2.dp))
+            Icon(
+                DshIcons.chevronDownOutlineRegular,
+                contentDescription = null,
+                tint = DshColors.labelPrimary,
+                modifier = Modifier.size(14.dp),
+            )
+        }
+        Spacer(Modifier.height(12.dp))
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            ModelEntryRow("deepseek-flash")
+            ModelEntryRow("deepseek-v4-pro")
+        }
+        Spacer(Modifier.height(16.dp))
+        Box(
+            modifier = Modifier
+                .width(90.dp)
+                .height(32.dp)
+                .clip(RoundedCornerShape(12.dp))
+                .border(1.dp, DshColors.borderL3, RoundedCornerShape(12.dp))
+                .clickable {},
+            contentAlignment = Alignment.Center,
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(DshIcons.plusOutlineMedium, contentDescription = null, tint = DshColors.labelPrimary, modifier = Modifier.size(14.dp))
+                Spacer(Modifier.width(6.dp))
+                Text("添加模型", color = DshColors.labelPrimary, fontSize = 12.sp, lineHeight = 18.sp)
+            }
+        }
+    }
+}
+
+@Composable
+private fun ModelEntryRow(name: String) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(46.dp)
+            .clip(RoundedCornerShape(16.dp))
+            .border(1.dp, SettingsBorder, RoundedCornerShape(16.dp))
+            .padding(start = 22.dp, end = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            name,
+            color = DshColors.labelPrimary,
+            fontSize = 14.sp,
+            lineHeight = 22.sp,
+            modifier = Modifier.weight(1f),
+        )
+        Box(Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable {}, contentAlignment = Alignment.Center) {
+            Icon(
+                DshIcons.chevronDownOutlineRegular,
+                contentDescription = null,
+                tint = DshColors.labelTertiary,
+                modifier = Modifier.size(16.dp).graphicsLayer { rotationZ = -90f },
+            )
+        }
+        Box(Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable {}, contentAlignment = Alignment.Center) {
+            Icon(
+                Icons.Outlined.DeleteOutline,
+                contentDescription = "删除 $name",
+                tint = DshColors.labelTertiary,
+                modifier = Modifier.size(16.dp),
+            )
+        }
+    }
+}
+
+@Composable
+private fun AdvancedSection() {
+    Row(
+        modifier = Modifier.fillMaxWidth().height(28.dp).clip(RoundedCornerShape(8.dp)).clickable {}.padding(start = 4.dp, end = 2.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text("高级设置", color = DshColors.labelPrimary, fontSize = 13.sp, lineHeight = 20.sp, fontWeight = FontWeight.Medium)
+        Spacer(Modifier.width(2.dp))
+        Icon(
+            DshIcons.chevronDownOutlineRegular,
+            contentDescription = null,
+            tint = DshColors.labelPrimary,
+            modifier = Modifier.size(14.dp).graphicsLayer { rotationZ = -90f },
+        )
+    }
+}
+
+@Composable
+private fun AddProviderButton() {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(44.dp)
+            .clip(RoundedCornerShape(20.dp))
+            .drawBehind {
+                drawRoundRect(
+                    color = Color.White.copy(alpha = 0.16f),
+                    style = Stroke(
+                        width = 1.dp.toPx(),
+                        pathEffect = PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 4.dp.toPx()), 0f),
+                    ),
+                    cornerRadius = CornerRadius(20.dp.toPx()),
+                )
+            }
+            .clickable {},
+        contentAlignment = Alignment.Center,
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(DshIcons.plusOutlineMedium, contentDescription = null, tint = DshColors.labelPrimary, modifier = Modifier.size(14.dp))
+            Spacer(Modifier.width(6.dp))
+            Text("添加模型提供商", color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp)
+        }
     }
 }
