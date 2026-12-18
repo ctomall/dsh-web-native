@@ -2,6 +2,12 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.28.0 — 2026-12-19
+
+- 历史加载失败显示「点此重试」，点击重新拉取 projections + timeline。
+- `sessionPrompt` accepted 后立即刷新（不等 1.2s）：实测 prompt ok → 0.49s 后 page ok。
+- 单测 20 条。
+
 ## v0.27.0 — 2026-12-19
 
 - 发送中发送按钮变 Stop 方块，点击走真实 `session/cancel`（accepted=true）；Stop 绑定发送的 session。

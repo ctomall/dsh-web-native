@@ -259,12 +259,29 @@ fun ChatScreen(
                             )
                         }
                     } else if (ui.timeline.isEmpty() && ui.historyError != null) {
-                        Box(Modifier.fillMaxWidth().padding(top = 64.dp), contentAlignment = Alignment.Center) {
+                        Column(
+                            modifier = Modifier.fillMaxWidth().padding(top = 64.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                        ) {
                             Text(
                                 "加载会话失败：${ui.historyError}",
                                 color = DshColors.labelTertiary,
                                 fontSize = 14.sp,
                                 lineHeight = 22.sp,
+                            )
+                            Spacer(Modifier.height(4.dp))
+                            Text(
+                                "点此重试",
+                                color = DshColors.accent,
+                                fontSize = 13.sp,
+                                lineHeight = 20.sp,
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(6.dp))
+                                    .clickable {
+                                        ui = ui.copy(historyLoading = true, historyError = null)
+                                        refreshToken += 1
+                                    }
+                                    .padding(horizontal = 8.dp, vertical = 4.dp),
                             )
                         }
                     } else {
@@ -307,6 +324,7 @@ fun ChatScreen(
                                     try {
                                         DshApiClient(conn).sessionPrompt(sid, text)
                                         Log.i("DshBackend", "session/prompt ok: $sid")
+                                        refreshToken += 1
                                         var attempts = 0
                                         var quiet = 0
                                         while (attempts < 60 && quiet < 2) {

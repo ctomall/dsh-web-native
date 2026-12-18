@@ -13,3 +13,9 @@
 - 没有 loading 骨架/动画，只是文字占位。
 - 加载失败无重试按钮（可通过再次切换会话/重启刷新）；`historyError` 只展示 message。
 - 只覆盖投影+时间线拉取，不包括 prompt 提交后的轮询 loading；WebSocket 流式仍未接。
+
+## v0.28.0：加载失败可重试 + 发送 accepted 后立即刷新
+- 历史错误态（timeline 为空 + historyError）下新增「点此重试」（accent 13/20），点击：`ui = ui.copy(historyLoading=true, historyError=null)` 并 `refreshToken += 1`，触发 v0.25 的加载 effect 重新拉 projections + pages。
+- `sessionPrompt` 返回 accepted 后立刻 `refreshToken += 1`：不等 1.2s 首次轮询，用户/助手状态更快显示。
+- 真机 log（本次）：`session/prompt ok` 00:49:53.039 → `session/page ok ... records=554 mapped=11` 00:49:53.529（0.49s 后，之前要等 1.2s）；随后轮询刷新 `records=557 mapped=11`。
+- 单测 20 条全过。

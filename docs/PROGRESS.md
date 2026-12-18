@@ -587,3 +587,16 @@
 
 - 取消失败不显示错误；Stop 收起要等约 2.4s 轮询；仍是 1.2s 全量轮询不是 WebSocket。
 - 加载更早、工具详细卡、轨迹页、右侧面板、设置动作、模型选择等。
+
+## 2026-12-19 · 第 28 轮 — 加载失败重试 + accepted 后立即刷新（v0.28.0）
+
+### 本轮完成
+
+- 历史错误态新增「点此重试」：点击置 historyLoading=true/error=null 并 refreshToken++，复用加载 effect 重拉 projections+page。
+- `sessionPrompt` 返回 accepted 后立即 `refreshToken += 1`，不再干等 1.2s 首次轮询。真机 log：prompt ok 53.039 → page ok 53.529（0.49s）；下一轮 54.422 刷新到 records=557。
+- 更新 `docs/BACKEND-LOADING.md`；单测 20 条全过。
+- v0.28.0（versionCode 29）bump + CHANGELOG，待发版。
+
+### 未做 / 下轮
+
+- WebSocket 流式仍未接（仍 1.2s 全量轮询）；加载更早/工具详细卡/轨迹页/右侧面板、设置动作、模型选择仍待。
