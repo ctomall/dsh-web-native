@@ -395,7 +395,7 @@
 - `AssistantMarkdown` 改为调用 `MarkdownContent`；纯文本样例仍是单 Paragraph 不变。
 - 实机：切到湿巾工厂会话 → 截图 `chat-v16-markdown.png`：`### 交付文件` 变标题、7 个文件链接变 accent 下划线（原 `[..](<C:/…>)` 消失）、`**质检：**` 真加粗、bullet 正确缩进；Stats 仍 1轮117步 / 32.5M / 38%。
 - 新增 `MarkdownTest`（块解析）；单测总数 **17** 全过。
-- 新文档 `docs/MARKDOWN.md`；v0.16.0（versionCode 17）bump + CHANGELOG，待发版。
+- 新文档 `docs/MARKDOWN.md`；v0.16.0（versionCode 17）已发布：workflow run `50325836744` 首次因 Maven Central 429 限流在依赖解析失败（非代码失败），`gh run rerun --failed` 重试成功；latest manifest 指向 0.16.0（code 17，size 10,817,247）。
 
 ### 未做 / 下轮
 
