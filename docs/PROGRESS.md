@@ -505,7 +505,7 @@
 - 新 `ModelsSettingsTab`：h2 模型 + 描述；DeepSeek API 提供商卡（DeepSeek API/deepseek-official）；API 密钥 label+?，32 高 ApiKeyField（BasicTextField 可输入，输入后橙色警告消失）；缺失提示橙文字；模型折叠头、deepseek-flash / deepseek-v4-pro 两个 46 高行+chevron/删除按钮；添加模型 90×32；高级设置；取消 58×36 / 保存 56×36；下方 24 gap 的 44 高虚线「添加模型提供商」按钮（drawBehind dashPathEffect）。
 - 真机：侧栏→更多→账号→设置→点「模型」tab→截图 `settings-models-v1.png`；与参考：**mean 6.57 / 5.9%**。再切回通用设置截图仍 4.70/4.4%。
 - 未加单测（仍 20 条）。
-- 新参考 screens 23、metrics、probe 脚本；v0.22.0（versionCode 23）bump + CHANGELOG，待发版。
+- 新参考 screens 23、metrics、probe 脚本；v0.22.0（versionCode 23）已发布：workflow run `50334976261` 成功；latest manifest 指向 0.22.0（code 23，size 10,899,167）。
 
 ### 未做 / 下轮
 
