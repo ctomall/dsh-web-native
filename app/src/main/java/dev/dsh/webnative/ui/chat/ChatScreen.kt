@@ -93,6 +93,7 @@ import dev.dsh.webnative.ui.automation.AutomationContent
 import dev.dsh.webnative.ui.icons.DshIcons
 import dev.dsh.webnative.ui.icons.DshBrand
 import dev.dsh.webnative.ui.icons.DshPermissionIcons
+import dev.dsh.webnative.ui.panels.RightSidebarContent
 import dev.dsh.webnative.ui.plugins.PluginsContent
 import dev.dsh.webnative.ui.settings.SettingsContent
 import dev.dsh.webnative.ui.sidebar.SidebarDrawer
@@ -239,7 +240,7 @@ fun ChatScreen(
         enabled = ui.sidebarOpen || ui.permissionMenuOpen || ui.modelMenuOpen ||
             ui.workspaceMenuOpen || ui.modeMenuOpen || ui.moreMenuOpen || ui.connectionDialogOpen ||
             ui.accountMenuOpen || ui.screen == AppScreen.Home || ui.screen == AppScreen.Automation ||
-            ui.screen == AppScreen.Plugins || ui.screen == AppScreen.Settings,
+            ui.screen == AppScreen.Plugins || ui.screen == AppScreen.Settings || ui.screen == AppScreen.RightSidebar,
     ) {
         ui = when {
             ui.connectionDialogOpen -> ui.copy(connectionDialogOpen = false)
@@ -248,7 +249,8 @@ fun ChatScreen(
             ui.permissionMenuOpen || ui.modelMenuOpen || ui.workspaceMenuOpen || ui.modeMenuOpen ||
                 ui.moreMenuOpen -> ui.dismissMenus()
             ui.screen == AppScreen.Home || ui.screen == AppScreen.Automation ||
-                ui.screen == AppScreen.Plugins || ui.screen == AppScreen.Settings ->
+                ui.screen == AppScreen.Plugins || ui.screen == AppScreen.Settings ||
+                ui.screen == AppScreen.RightSidebar ->
                 ui.openChat()
             else -> ui
         }
@@ -264,11 +266,13 @@ fun ChatScreen(
                 onStateChange = { ui = it },
                 connectionUrl = connection?.baseUrl ?: "http://127.0.0.1:53999",
             )
+            AppScreen.RightSidebar -> RightSidebarContent(state = ui, onStateChange = { ui = it })
             AppScreen.Chat -> {
         Column(Modifier.fillMaxSize()) {
             ChatHeader(
                 title = ui.title,
                 onMoreClick = { ui = ui.toggleMoreMenu() },
+                onRightSidebarClick = { ui = ui.openRightSidebar() },
                 selectedView = chatView,
                 onViewClick = { chatView = it },
             )
@@ -963,6 +967,7 @@ private fun HeroEditor(
 private fun ChatHeader(
     title: String,
     onMoreClick: () -> Unit = {},
+    onRightSidebarClick: () -> Unit = {},
     selectedView: Int = 0,
     onViewClick: (Int) -> Unit = {},
 ) {
@@ -998,7 +1003,7 @@ private fun ChatHeader(
             Spacer(Modifier.width(8.dp))
             HeaderAction(DshIcons.ellipsisOutlineRegular, "更多操作", onClick = onMoreClick)
             Spacer(Modifier.width(8.dp))
-            HeaderAction(DshIcons.panelLeftOutlineRegular, "打开右侧边栏", flip = true)
+            HeaderAction(DshIcons.panelLeftOutlineRegular, "打开右侧边栏", flip = true, onClick = onRightSidebarClick)
         }
 
         Row(

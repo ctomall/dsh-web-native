@@ -1,0 +1,16 @@
+import { connect } from './cdp.mjs';
+const c = await connect(9333);
+await c.send('Page.enable');
+await c.setMobile(390, 844, 3);
+await c.send('Page.navigate', { url: 'http://127.0.0.1:53999/' });
+await c.wait(1800);
+console.log('after nav:', (await c.evaluate('document.body.innerText')).slice(0, 120).replace(/\n+/g, ' | '));
+const labels = await c.evaluate(`JSON.stringify([...document.querySelectorAll('button[aria-label]')].map(b => b.getAttribute('aria-label')).filter(Boolean).slice(0, 60))`);
+console.log('labels', labels);
+console.log(await c.evaluate(`(() => { const bs=[...document.querySelectorAll('button')].filter(b => /右侧|右.*栏|面板|侧栏/.test(b.getAttribute('aria-label')||'') && b.getBoundingClientRect().width>0); if(!bs.length) return 'no right button'; bs[0].click(); return 'clicked '+bs[0].getAttribute('aria-label'); })()`));
+await c.wait(800);
+await c.screenshot('.tmp/dsh-web-ref/refs/right-sidebar.png');
+console.log('body tail:', (await c.evaluate('document.body.innerText')).slice(-800).replace(/\n+/g, ' | '));
+const info = await c.evaluate(`JSON.stringify([...document.querySelectorAll('button')].filter(b => b.getBoundingClientRect().x > 250 && b.getBoundingClientRect().width > 0).slice(-20).map(b => ({label:b.getAttribute('aria-label'), text:(b.innerText||'').replace(/\\s+/g,' ').trim().slice(0,40), r:(()=>{const q=b.getBoundingClientRect();return [q.x,q.y,q.width,q.height].map(Math.round)})()})))`);
+console.log('right buttons:', info);
+c.close();

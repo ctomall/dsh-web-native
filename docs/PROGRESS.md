@@ -662,3 +662,18 @@
 
 - 轨迹仍缺柱状概览/筛选 dropdown/分组折叠/行详情；顶部四标签仍占位。
 - WebSocket 流式、加载更早、工具详细卡、右侧面板、设置剩余动作。
+
+## 2026-12-19 · 第 33 轮 — 右侧边栏「开始」页 v1（v0.33.0）
+
+### 本轮完成
+
+- 用 CDP 在参考网页点「打开右侧边栏」并测量：`right-sidebar.png`、`right-sidebar-metrics.json`。
+- 新 `AppScreen.RightSidebar` / `openRightSidebar()`；ChatHeader 的「打开右侧边栏」onClick 接入；when 分支渲染新 `ui/panels/RightSidebarContent.kt`；BackHandler 回 chat（已验证）。
+- 页面：顶部 38「开始」+ Explore；右上退出全屏/收起侧栏；居中用 Explore 46 @白18%；三张 card（工作区文件68、新建终端66、更多工具56；342宽、radius20、bg #232324、border 白16%、padding 20、gap15；Folder橙、terminal蓝、appsAdd灰；新建终端带 chevron「选择 Shell」）。
+- 对照参考截图 **mean 2.46 / 2.8%**（最接近的一页）；真机截图 `chat-v33-right-sidebar.png`；uiautomator 文本全对。
+- 新文档 `docs/RIGHT-SIDEBAR-INVENTORY.md`；单测 20 条过；v0.33.0（versionCode 34）bump + CHANGELOG，待发版。
+
+### 未做 / 下轮
+
+- 三张卡片只有 UI，无文件浏览/终端/更多工具页；无分栏按钮和滑入动效。
+- WebSocket 流式、加载更早、工具详细卡、设置剩余动作。
