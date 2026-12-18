@@ -712,7 +712,7 @@
 
 - `MoreToolsSubmenu` 两项接通已有页面：「浏览更多插件」→ `openPlugins()`；「创建你的插件」→ `openHome().withDraft("帮我创建一个 DSH 插件")`。
 - 真机：右侧边栏→更多工具→浏览更多插件→uiautomator 出现「内置插件配置」（Plugins 页）。「创建你的插件」未做点击截图验收。
-- 更新 RIGHT-SIDEBAR-INVENTORY.md；单测 20 条；v0.36.0（versionCode 37）bump + CHANGELOG，待发版。
+- 更新 RIGHT-SIDEBAR-INVENTORY.md；单测 20 条；v0.36.0（versionCode 37）已发布：workflow run `50352203677` 成功；latest manifest 指向 0.36.0（code 37，size 10,948,319）。
 
 ### 未做 / 下轮
 
