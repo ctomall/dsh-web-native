@@ -112,6 +112,7 @@ python .\tools\compare_screens.py `
 - `docs/CHAT-MORE-INVENTORY.md`：聊天页「更多操作」菜单拆解
 - `docs/BACKEND-RESEARCH.md`：DSH Web RPC / 认证 / session/list 实测（接入起点）
 - `docs/BACKEND-INTEGRATION.md`：真实 session/list 接入记录（v0.11.0）
+- `docs/BACKEND-CONNECT-UI.md`：原生连接 DSH 对话框与 token→cookie 换票（v0.12.0）
 - `docs/RELEASE.md`：一步一版本发布与在线升级
 - `docs/MOTION.md`：线上过渡规则与安卓落实记录
 - `docs/PROGRESS.md`：逐轮进度与下一步

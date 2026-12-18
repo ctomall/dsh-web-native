@@ -49,6 +49,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -77,8 +78,12 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import dev.dsh.webnative.data.BackendStatus
 import dev.dsh.webnative.data.DshApiClient
+import dev.dsh.webnative.data.DshAuthClient
+import dev.dsh.webnative.data.DshConnection
 import dev.dsh.webnative.data.DshConnectionStore
 import dev.dsh.webnative.data.displayTitle
 import dev.dsh.webnative.ui.icons.DshIcons
@@ -87,6 +92,7 @@ import dev.dsh.webnative.ui.icons.DshPermissionIcons
 import dev.dsh.webnative.ui.sidebar.SidebarDrawer
 import dev.dsh.webnative.ui.sidebar.SidebarSessionItem
 import dev.dsh.webnative.ui.theme.DshColors
+import kotlinx.coroutines.launch
 
 /**
  * First 1:1 target: the DSH web mobile chat conversation screen (390×844 CSS px reference).
@@ -104,16 +110,17 @@ fun ChatScreen(
     var ui by remember { mutableStateOf(initialState) }
     val scrimInteraction = remember { MutableInteractionSource() }
     val context = LocalContext.current
-    val connection = remember { DshConnectionStore.load(context) }
+    var connection by remember { mutableStateOf(DshConnectionStore.load(context)) }
 
     LaunchedEffect(connection) {
-        if (connection == null) {
+        val currentConnection = connection
+        if (currentConnection == null) {
             ui = ui.copy(backendStatus = BackendStatus.NotConfigured)
             return@LaunchedEffect
         }
         ui = ui.copy(backendStatus = BackendStatus.Loading)
         try {
-            val fetched = DshApiClient(connection).listSessions()
+            val fetched = DshApiClient(currentConnection).listSessions()
             Log.i("DshBackend", "session/list ok: ${fetched.size} sessions")
             for (s in fetched) {
                 Log.i("DshBackend", "  ${s.sessionId} title=${s.title} blank=${s.blank} goal=${s.goalObjective?.take(24)}")
@@ -143,9 +150,11 @@ fun ChatScreen(
 
     BackHandler(
         enabled = ui.sidebarOpen || ui.permissionMenuOpen || ui.modelMenuOpen ||
-            ui.workspaceMenuOpen || ui.modeMenuOpen || ui.moreMenuOpen || ui.screen == AppScreen.Home,
+            ui.workspaceMenuOpen || ui.modeMenuOpen || ui.moreMenuOpen || ui.connectionDialogOpen ||
+            ui.screen == AppScreen.Home,
     ) {
         ui = when {
+            ui.connectionDialogOpen -> ui.copy(connectionDialogOpen = false)
             ui.sidebarOpen -> ui.closeSidebar()
             ui.permissionMenuOpen || ui.modelMenuOpen || ui.workspaceMenuOpen || ui.modeMenuOpen ||
                 ui.moreMenuOpen -> ui.dismissMenus()
@@ -225,6 +234,7 @@ fun ChatScreen(
                     ?.map { SidebarSessionItem(it.sessionId, it.displayTitle) },
                 selectedSessionId = ui.selectedSessionId,
                 onSessionClick = { id -> ui = ui.selectSession(id) },
+                onMoreClick = { ui = ui.copy(connectionDialogOpen = true) },
             )
         }
 
@@ -296,10 +306,164 @@ fun ChatScreen(
         ) {
             ChatMoreMenu(state = ui, onDismiss = { ui = ui.dismissMenus() })
         }
+        if (ui.connectionDialogOpen) {
+            ConnectionDialog(
+                status = ui.backendStatus,
+                onDismiss = { ui = ui.copy(connectionDialogOpen = false) },
+                onConnected = { newConnection ->
+                    DshConnectionStore.save(context, newConnection.baseUrl, newConnection.cookie)
+                    connection = newConnection
+                    ui = ui.copy(connectionDialogOpen = false)
+                },
+            )
+        }
     }
 
     LaunchedEffect(scrollState.maxValue) {
         if (scrollState.maxValue > 0) scrollState.scrollTo(scrollState.maxValue)
+    }
+}
+
+private fun connectionStatusText(status: BackendStatus): String = when (status) {
+    BackendStatus.NotConfigured -> "尚未连接 DSH"
+    BackendStatus.Loading -> "正在连接…"
+    is BackendStatus.Ready -> "已连接 · ${status.count} 个会话"
+    is BackendStatus.Failed -> "连接失败：${status.message}"
+}
+
+/**
+ * Native "connect DSH" panel, reached from the sidebar's bottom 更多 row.
+ * Pastes the tokenised entry URL printed by `dsh web`; DshAuthClient performs
+ * the token → dsh-auth cookie exchange and validates it with session/list.
+ */
+@Composable
+private fun ConnectionDialog(
+    status: BackendStatus,
+    onDismiss: () -> Unit,
+    onConnected: (DshConnection) -> Unit,
+) {
+    var entry by remember { mutableStateOf("") }
+    var busy by remember { mutableStateOf(false) }
+    var error by remember { mutableStateOf<String?>(null) }
+    val scope = rememberCoroutineScope()
+    Dialog(
+        onDismissRequest = { if (!busy) onDismiss() },
+        properties = DialogProperties(usePlatformDefaultWidth = false),
+    ) {
+        val shape = RoundedCornerShape(20.dp)
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 24.dp)
+                .clip(shape)
+                .background(DshColors.bgLayer2)
+                .border(0.5.dp, DshColors.borderL3, shape)
+                .padding(20.dp),
+        ) {
+            Text(
+                "连接 DSH",
+                color = DshColors.labelPrimary,
+                fontSize = 18.sp,
+                lineHeight = 24.sp,
+                fontWeight = FontWeight.Medium,
+            )
+            Spacer(Modifier.height(8.dp))
+            Text(
+                "粘贴 dsh web 输出的入口链接（带 token 参数）。应用会用 token 换取 dsh-auth cookie，并只保存在这台设备上。",
+                color = DshColors.labelSecondary,
+                fontSize = 13.sp,
+                lineHeight = 20.sp,
+            )
+            Spacer(Modifier.height(14.dp))
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(46.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(DshColors.bgLayer3)
+                    .padding(horizontal = 12.dp),
+                contentAlignment = Alignment.CenterStart,
+            ) {
+                if (entry.isEmpty()) {
+                    Text(
+                        "http://127.0.0.1:53999/?token=…",
+                        color = DshColors.labelCaption,
+                        fontSize = 13.sp,
+                        lineHeight = 20.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                BasicTextField(
+                    value = entry,
+                    onValueChange = { entry = it; error = null },
+                    textStyle = TextStyle(color = DshColors.labelPrimary, fontSize = 13.sp, lineHeight = 20.sp),
+                    cursorBrush = SolidColor(DshColors.accent),
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+            Spacer(Modifier.height(10.dp))
+            Text(
+                connectionStatusText(status),
+                color = if (status is BackendStatus.Failed) DshColors.error else DshColors.labelTertiary,
+                fontSize = 12.sp,
+                lineHeight = 18.sp,
+            )
+            if (error != null) {
+                Spacer(Modifier.height(4.dp))
+                Text(error!!, color = DshColors.error, fontSize = 12.sp, lineHeight = 18.sp)
+            }
+            Spacer(Modifier.height(16.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.End,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(
+                    modifier = Modifier
+                        .height(36.dp)
+                        .clip(RoundedCornerShape(10.dp))
+                        .clickable(enabled = !busy, onClick = onDismiss)
+                        .padding(horizontal = 12.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text("取消", color = DshColors.labelSecondary, fontSize = 13.sp, lineHeight = 20.sp)
+                }
+                Spacer(Modifier.width(8.dp))
+                Box(
+                    modifier = Modifier
+                        .height(36.dp)
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(if (busy) DshColors.bgLayer3 else DshColors.buttonPrimaryFill)
+                        .clickable(enabled = !busy && entry.isNotBlank()) {
+                            scope.launch {
+                                busy = true
+                                error = null
+                                try {
+                                    val conn = DshAuthClient().exchangeEntryUrl(entry.trim())
+                                    DshApiClient(conn).listSessions()
+                                    onConnected(conn)
+                                } catch (t: Throwable) {
+                                    error = t.message ?: t.javaClass.simpleName
+                                } finally {
+                                    busy = false
+                                }
+                            }
+                        }
+                        .padding(horizontal = 16.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        if (busy) "连接中…" else "连接",
+                        color = if (busy) DshColors.labelTertiary else Color(0xFF151517),
+                        fontSize = 13.sp,
+                        lineHeight = 20.sp,
+                        fontWeight = FontWeight.Medium,
+                    )
+                }
+            }
+        }
     }
 }
 

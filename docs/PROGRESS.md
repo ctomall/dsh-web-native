@@ -302,3 +302,29 @@
 - 只有 `session/list` 是真数据。`selectSession` 只改 selectedSessionId（高亮），聊天正文/标题/GoalBar 仍是样例；goal、模型目录、工作区列表、消息/流式还没接。
 - `BackendStatus` 已在 state 里，但 UI 尚无未连接/失败/已连接提示。
 - cookie 未入库（仅模拟器私有 prefs）；没有把 `_request` 换成真实分页参数（与抓包一致的空对象）。
+
+## 2026-12-18 · 第 12 轮 — 原生「连接 DSH」界面 + token 换 cookie（v0.12.0）
+
+### 本轮完成
+
+- 新增 `data/DshAuthClient.kt`：GET 入参为 `dsh web` 的 `/?token=…` 入口链接，不跟随 303；从 `Set-Cookie` 取 `dsh-auth-*`（去 Path），baseUrl = `protocol://authority`；后接 `listSessions()` 验真。
+- 新增原生 `ConnectionDialog`（Dialog，342 宽 / 圆角 20 / bgLayer2）：输入入口链接、状态行（尚未连接 / 正在连接 / 已连接·N 个会话 / 连接失败）、错误红字、取消/连接；
+  - 从侧边栏底部「更多」打开（`SidebarDrawer.onMoreClick` → `ui.copy(connectionDialogOpen=true)`）。
+  - 成功后写 `DshConnectionStore`、把 `connection` state 换成新连接（`var ... by remember { mutableStateOf(...) }`）→ LaunchedEffect 重新 `session/list`。
+  - `BackHandler` 第一优先关对话框（`connectionDialogOpen`）。
+- `AndroidManifest` 主 manifest 加 `usesCleartextTraffic=true`（本地 DSH 的 http 地址需要）；cookie 仍然只进 app 私有 SharedPreferences，不进日志/仓库。
+- **真实换票验证**：重启隔离参考 host 得到新 token URL；`curl -D -` 看到 303 + Set-Cookie；模拟器从「更多」打开对话框→输入 URL→收键盘→重新取 bounds 点「连接」→ 3s 后 Logcat `session/list ok: 8 sessions`。强杀重启（无 extras）再 `session/list ok: 8 sessions`，新 cookie 持久化。
+- 截图：`chat-v12-connect-dialog.png`、`chat-v12-connect-dialog-filled.png`、`chat-v12-connect-after-login.png`、`chat-v12-connect-persisted.png`。
+- 新增 `DshAuthClientTest`（ServerSocket 假 303/401 服务）验证 cookie/base 解析与错误；单测总数 **14** 全过。
+- 新文档 `docs/BACKEND-CONNECT-UI.md`；v0.12.0（versionCode 13）bump + CHANGELOG，待发版。
+
+### 附：消息接口调研（下一轮做）
+
+- 抓到 WebSocket `ws://127.0.0.1:53999/api/remote.mux`，说明实时流走 mux，不是普通 HTTP。
+- 从 client bundle 找出 `session/page` / `session/state` / `session/follow` / `session/prompt` / `session/cancel` / `session/create` / `session/search` 等 RPC 名。
+- 实测 `POST api/session/page`，args 只需 `{request:{address:{kind:"session",sessionId:"session-733…"}}}`：200，`value.cursor=528`，336 条 `records`（assistant/message 44、tool/call 52、tool/result 52、user/message 6、step start/end、job…），`hasMore=true`，1.1MB。下轮写 records → ChatTimelineItem parser（先 user/assistant/工具摘要）替换 SampleChat。
+
+### 已知限制
+
+- 仅 session/list 真数据；会话切换仍只改高亮；GoalBar/模型/工具事件/消息未接。
+- 对话框没有「清除连接 / 重新登录」；「更多」原来是账号菜单，这里暂借用为连接入口；无连接成功 toast。

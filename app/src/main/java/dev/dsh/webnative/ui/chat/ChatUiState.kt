@@ -123,6 +123,7 @@ data class ChatUiState(
     val sessions: List<DshSessionSummary> = emptyList(),
     val selectedSessionId: String? = null,
     val backendStatus: BackendStatus = BackendStatus.NotConfigured,
+    val connectionDialogOpen: Boolean = false,
     val screen: AppScreen = AppScreen.Chat,
     val draft: String = "",
     val permission: PermissionMode = PermissionMode.WorkspaceWrite,

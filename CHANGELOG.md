@@ -2,6 +2,13 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.12.0 — 2026-12-18
+
+- 新增原生「连接 DSH」对话框：从侧边栏底部「更多」打开，粘贴 `dsh web` 带 token 的入口链接，原生 GET 换 `dsh-auth-*` cookie，验证 `session/list` 后保存并重载真实会话。
+- 显示连接状态 / 错误信息；支持 Back 关闭；主 manifest 允许本地 HTTP DSH 地址。
+- 重启参考 host 新 token URL 实测：换票成功 → `session/list ok: 8 sessions`；强杀重启仍成功（cookie 已持久化）。
+- 新增 token 换票单测，总数 14 条。
+
 ## v0.11.0 — 2026-12-18
 
 - **开始接真实 DSH**：新增原生 `DshApiClient`（HttpURLConnection + org.json，`POST api/session/list` JSON-RPC）和连接配置存储（仅 debug 经 adb extras 注入）。

@@ -72,6 +72,7 @@ fun SidebarDrawer(
     sessions: List<SidebarSessionItem>? = null,
     selectedSessionId: String? = null,
     onSessionClick: (String) -> Unit = {},
+    onMoreClick: () -> Unit = {},
 ) {
     val swallowInteraction = remember { MutableInteractionSource() }
     val sessionRows = sessions ?: SIDEBAR_SESSIONS
@@ -99,7 +100,7 @@ fun SidebarDrawer(
             selectedSessionId = activeSessionId,
             onSessionClick = onSessionClick,
         )
-        BottomMoreRow()
+        BottomMoreRow(onClick = onMoreClick)
         Spacer(Modifier.height(4.dp))
     }
 }
@@ -374,13 +375,13 @@ private fun SessionRow(title: String, selected: Boolean, onClick: () -> Unit = {
 }
 
 @Composable
-private fun BottomMoreRow() {
+private fun BottomMoreRow(onClick: () -> Unit = {}) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .height(32.dp)
             .clip(RoundedCornerShape(12.dp))
-            .clickable {}
+            .clickable(onClick = onClick)
             .padding(horizontal = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
