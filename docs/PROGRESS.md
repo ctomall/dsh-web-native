@@ -158,7 +158,7 @@
 - 对照：同状态线上 `sidebar-live` vs 安卓 `chat-v4-sidebar.png`：平均绝对差 8.82 / 6.3% 像素 >24（参考带一个 hover tooltip 未实现）。
 - 新增 `docs/SIDEBAR-INVENTORY.md`；截图/图库：`12-sidebar-live-current-dark.png`、`chat-v4-sidebar.png`、`compare/sidebar-v1-side.png`；同步归档测量/脚本到 docs/reference。
 - 微调：普通工作区文字 end padding 14→4dp（让 odoo-deploy 可显示完整），会话文字 end 36dp（WhatsApp 标题截断更接近参考）。
-- v0.5.0（versionCode 6）已 bump + CHANGELOG，准备提交/发版。
+- v0.5.0（versionCode 6）已发布：workflow run `50310871497` 成功；latest manifest 已指向 0.5.0（code 6，size 10,751,695）。
 
 ### 未做 / 下轮
 
