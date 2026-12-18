@@ -39,3 +39,8 @@
   - 创建你的插件（DshIcons.plusOutlineMedium 14）
 - 真机：右侧边栏→更多工具→截图 `chat-v34-right-more.png`，uiautomator 同时见两行文案；对照参考 **mean 3.88 / 3.5%**。
 - 两行仍为空 clickable（打开插件市场/创建插件页未做）。
+
+## v0.36.0：更多工具子菜单两项接线
+- 「浏览更多插件」→ `state.openPlugins()`（打开现有 Plugins 页；不是独立的插件市场）。真机验证：右侧边栏→更多工具→点该项→uiautomator 出现「内置插件配置」。
+- 「创建你的插件」→ `state.openHome().withDraft("帮我创建一个 DSH 插件")`（回 Home 样例并把提示词放进草稿）；未做点击截图验收。
+- 其它入口（工作区文件、新建终端）仍无动作；插件页的安装/发现等也仍静态。

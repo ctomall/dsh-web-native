@@ -111,7 +111,12 @@ fun RightSidebarContent(state: ChatUiState, onStateChange: (ChatUiState) -> Unit
                 ) { moreToolsOpen = !moreToolsOpen }
                 if (moreToolsOpen) {
                     Spacer(Modifier.height(4.dp))
-                    MoreToolsSubmenu()
+                    MoreToolsSubmenu(
+                        onBrowsePlugins = { onStateChange(state.openPlugins()) },
+                        onCreatePlugin = {
+                            onStateChange(state.openHome().withDraft("帮我创建一个 DSH 插件"))
+                        },
+                    )
                 }
             }
         }
@@ -119,7 +124,10 @@ fun RightSidebarContent(state: ChatUiState, onStateChange: (ChatUiState) -> Unit
 }
 
 @Composable
-private fun MoreToolsSubmenu() {
+private fun MoreToolsSubmenu(
+    onBrowsePlugins: () -> Unit,
+    onCreatePlugin: () -> Unit,
+) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -129,8 +137,8 @@ private fun MoreToolsSubmenu() {
             .border(1.dp, RightCardBorder, RoundedCornerShape(16.dp))
             .padding(4.dp),
     ) {
-        MoreToolsRow("浏览更多插件", DshIcons.pluginPinwheelOutlineRegular) {}
-        MoreToolsRow("创建你的插件", DshIcons.plusOutlineMedium) {}
+        MoreToolsRow("浏览更多插件", DshIcons.pluginPinwheelOutlineRegular, onBrowsePlugins)
+        MoreToolsRow("创建你的插件", DshIcons.plusOutlineMedium, onCreatePlugin)
     }
 }
 

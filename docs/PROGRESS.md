@@ -705,3 +705,16 @@
 
 - 无成功回答（host 没 API key）；未复查设置各 tab/自动化/插件在本次录屏流程内。
 - WebSocket 流式、加载更早、工具详细卡、设置剩余动作。
+
+## 2026-12-19 · 第 36 轮 — 右侧边栏「更多工具」入口接线（v0.36.0）
+
+### 本轮完成
+
+- `MoreToolsSubmenu` 两项接通已有页面：「浏览更多插件」→ `openPlugins()`；「创建你的插件」→ `openHome().withDraft("帮我创建一个 DSH 插件")`。
+- 真机：右侧边栏→更多工具→浏览更多插件→uiautomator 出现「内置插件配置」（Plugins 页）。「创建你的插件」未做点击截图验收。
+- 更新 RIGHT-SIDEBAR-INVENTORY.md；单测 20 条；v0.36.0（versionCode 37）bump + CHANGELOG，待发版。
+
+### 未做 / 下轮
+
+- 没有插件市场/创建插件页：两个入口只是复用已有 Plugins/Home；工作区文件/新建终端动作仍未接。
+- WebSocket 流式、加载更早、工具详细卡、设置剩余动作。
