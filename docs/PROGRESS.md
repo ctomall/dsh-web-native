@@ -361,7 +361,7 @@
   - 与黄金截图换行一致的特殊处理（Noto 下问答气泡的换行）。
 - 连接/启动后自动：session/list → projections → 两页 session/page → map → ui.timeline。未连接回退 SampleChat。
 - 截图 `chat-v14-real-timeline.png`；对照 07 黄金：13.83 / 10.2%（样例基线 12.47 / 9.6%，略增 1.36，字体换行差异）。
-- 新文档 `docs/BACKEND-TIMELINE.md`；v0.14.0（versionCode 15）bump + CHANGELOG，待发版。
+- 新文档 `docs/BACKEND-TIMELINE.md`；v0.14.0（versionCode 15）已发布：workflow run `50323407220` 成功；latest manifest 指向 0.14.0（code 15，size 10,817,247）。
 
 ### 未做 / 下轮
 
