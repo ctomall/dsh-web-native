@@ -699,7 +699,7 @@
 - 用 debug 构建对隔离参考 host 跑：启动→开侧栏→新会话→输入 smoke→发送→轨迹→返回对话，并 `screenrecord` 录制 30s。
 - logcat：`session/create ok session-6322...` → `session/page records=3 mapped=0` → `session/prompt ok` → 约0.2s 后 `records=19 mapped=2`；UI 有 smoke 气泡、01:34、红色「处理失败 …no API key…」错误块、1 轮 1 步。
 - 产出：`docs/reference/android-videos/v0.35-smoke.mp4`（约 1.48MB）、`chat-v35-smoke-result.png`、`chat-v35-smoke-trajectory.png`；新文档 `docs/SMOKE-v0.35.md`。
-- 单测 20 条仍过；无功能代码更改（版本号 + 文档）。v0.35.0（versionCode 36）bump + CHANGELOG，待发版。
+- 单测 20 条仍过；无功能代码更改（版本号 + 文档）。v0.35.0（versionCode 36）已发布：workflow run `50350991351` 成功；latest manifest 指向 0.35.0（code 36，size 10,948,315）。
 
 ### 未做 / 下轮
 
