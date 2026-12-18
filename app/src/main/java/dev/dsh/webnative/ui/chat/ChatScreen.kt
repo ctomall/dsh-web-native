@@ -86,6 +86,7 @@ import dev.dsh.webnative.data.DshAuthClient
 import dev.dsh.webnative.data.DshConnection
 import dev.dsh.webnative.data.DshConnectionStore
 import dev.dsh.webnative.data.DshHistoryRecord
+import dev.dsh.webnative.data.DshModelOption
 import dev.dsh.webnative.data.DshProjectionSummary
 import dev.dsh.webnative.data.displayTitle
 import dev.dsh.webnative.ui.automation.AutomationContent
@@ -122,6 +123,7 @@ fun ChatScreen(
     var sendingSessionId by remember { mutableStateOf<String?>(null) }
     val isSending = sendingSessionId != null && sendingSessionId == ui.selectedSessionId
     val composerScope = rememberCoroutineScope()
+    var modelCatalog by remember { mutableStateOf(emptyList<DshModelOption>()) }
 
     LaunchedEffect(connection) {
         val currentConnection = connection
@@ -148,6 +150,13 @@ fun ChatScreen(
                 title = selectedSummary?.title ?: ui.title,
                 goalObjective = selectedSummary?.goalObjective ?: ui.goalObjective,
             )
+            runCatching { DshApiClient(currentConnection).modelsCatalog() }.onSuccess { models ->
+                modelCatalog = models
+                ui = ui.copy(availableModels = models.map { it.displayName }.distinct())
+                Log.i("DshBackend", "models/catalog ok: ${models.size} models")
+            }.onFailure { t ->
+                Log.w("DshBackend", "models/catalog failed: ${t.javaClass.simpleName}: ${t.message}")
+            }
         } catch (t: Throwable) {
             Log.w("DshBackend", "session/list failed: ${t.javaClass.simpleName}: ${t.message}")
             ui = ui.copy(backendStatus = BackendStatus.Failed(t.message ?: "连接 DSH 失败"))
@@ -468,7 +477,26 @@ fun ChatScreen(
         ) {
             ModelMenu(
                 models = ui.availableModels,
-                onSelect = { ui = ui.selectModel(it) },
+                onSelect = { name ->
+                    val option = modelCatalog.firstOrNull { it.displayName == name }
+                    val conn = connection
+                    val sid = ui.selectedSessionId
+                    if (option != null && conn != null && sid != null) {
+                        composerScope.launch {
+                            try {
+                                DshApiClient(conn).sessionSelectModel(sid, option.provider, option.modelId)
+                                Log.i("DshBackend", "session/selectModel ok: ${option.provider}/${option.modelId}")
+                                ui = ui.selectModel(name)
+                                refreshToken += 1
+                            } catch (t: Throwable) {
+                                Log.w("DshBackend", "session/selectModel failed: ${t.javaClass.simpleName}: ${t.message}")
+                                ui = ui.dismissMenus()
+                            }
+                        }
+                    } else {
+                        ui = ui.selectModel(name)
+                    }
+                },
             )
         }
         FadeMenuSlot(

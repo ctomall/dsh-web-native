@@ -187,4 +187,47 @@ class DshApiClient(private val connection: DshConnection) {
             cacheReadTokens = tokens?.optLong("cacheReadTokens", 0) ?: 0,
         )
     }
+
+    /** Read the Host model catalog and flatten provider groups into selectable rows. */
+    suspend fun modelsCatalog(): List<DshModelOption> = withContext(Dispatchers.IO) {
+        val value = rpc("models/catalog", JSONObject())
+        val groups = value.optJSONArray("groups") ?: JSONArray()
+        val out = mutableListOf<DshModelOption>()
+        for (i in 0 until groups.length()) {
+            val group = groups.optJSONObject(i) ?: continue
+            val provider = group.optString("id", "")
+            val providerName = group.optString("name", provider).ifBlank { provider }
+            val models = group.optJSONArray("models") ?: continue
+            for (j in 0 until models.length()) {
+                val model = models.optJSONObject(j) ?: continue
+                val modelId = model.optString("id", "")
+                if (modelId.isBlank()) continue
+                val displayName = model.optString("name", modelId).ifBlank { modelId }
+                out += DshModelOption(provider, providerName, modelId, displayName)
+            }
+        }
+        out
+    }
+
+    /** Select a Session-local provider/model pair (and optional reasoning effort). */
+    suspend fun sessionSelectModel(
+        sessionId: String,
+        provider: String,
+        model: String,
+        reasoningEffort: String? = null,
+    ) {
+        val request = JSONObject()
+            .put("sessionId", sessionId)
+            .put("provider", provider)
+            .put("model", model)
+        if (!reasoningEffort.isNullOrBlank()) request.put("reasoningEffort", reasoningEffort)
+        rpc("session/selectModel", JSONObject().put("request", request))
+    }
 }
+
+data class DshModelOption(
+    val provider: String,
+    val providerName: String,
+    val modelId: String,
+    val displayName: String,
+)

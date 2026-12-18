@@ -600,3 +600,19 @@
 ### 未做 / 下轮
 
 - WebSocket 流式仍未接（仍 1.2s 全量轮询）；加载更早/工具详细卡/轨迹页/右侧面板、设置动作、模型选择仍待。
+
+## 2026-12-19 · 第 29 轮 — 真实模型目录 + session/selectModel（v0.29.0）
+
+### 本轮完成
+
+- 读 `models/catalog` / `session/selectModel` 协议：options 来自 groups[].models；selectModel request {sessionId,provider,model,reasoningEffort?}。
+- 新 `DshModelOption`；`DshApiClient.modelsCatalog()` 展平 groups→模型选项；`sessionSelectModel()`。
+- ChatScreen 连接建立 listSessions 成功后拉 catalog：存 `modelCatalog` 并写 `ui.availableModels`，log `models/catalog ok: N models`。菜单 onSelect：有 option 协程 selectModel→成功 ui.selectModel+refreshToken++；失败 log+dismiss；离线仍走本地 selectModel。
+- 真机：debug 启动 log `session/list ok: 10 sessions` → `models/catalog ok: 0 models`（参考 host 凭据缺失 groups=[]）；无视觉回归。
+- 新文档 `docs/BACKEND-MODELS.md`；单测 20 条全过。
+- v0.29.0（versionCode 30）bump + CHANGELOG，待发版。
+
+### 未做 / 下轮
+
+- 参考 host groups 为空，非空菜单与 selectModel 成功路径**无法截图验证**；当前 selectedModel 未从 projection 回填；无 reasoningEffort UI、无 provider 分组样式。
+- WebSocket 流式、加载更早、工具详细卡、轨迹页、右侧面板、设置各项真实动作。

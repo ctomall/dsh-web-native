@@ -2,6 +2,12 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.29.0 — 2026-12-19
+
+- 接入真实 `models/catalog`（groups→可用模型）与 `session/selectModel`：菜单点选时调用 Host 选择模型并刷新。
+- 参考 host groups 为空：实测 `models/catalog ok: 0 models`，空菜单保持「暂无可用模型」；非空模型路径未验证。
+- 单测 20 条。
+
 ## v0.28.0 — 2026-12-19
 
 - 历史加载失败显示「点此重试」，点击重新拉取 projections + timeline。
