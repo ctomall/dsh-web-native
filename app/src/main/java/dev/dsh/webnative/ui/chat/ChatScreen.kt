@@ -911,14 +911,7 @@ private fun TimelineContent(items: List<ChatTimelineItem>) {
 
 @Composable
 private fun AssistantMarkdown(text: String) {
-    Text(
-        text = text,
-        color = DshColors.labelPrimary,
-        fontSize = 14.sp,
-        lineHeight = 24.sp,
-        fontWeight = FontWeight.Normal,
-        modifier = Modifier.fillMaxWidth(),
-    )
+    MarkdownContent(text, Modifier.fillMaxWidth())
 }
 
 @Composable

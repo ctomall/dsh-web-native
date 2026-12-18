@@ -2,6 +2,13 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.16.0 — 2026-12-18
+
+- 真实 assistant 消息支持 Markdown 渲染：标题、段落、项目符号、粗体、行内代码、链接（http 可点）、围栏代码、引用；图片为 alt 占位。
+- 无第三方依赖的小解析器 `ui/chat/Markdown.kt`；纯文本样例保持原样。
+- 湿巾工厂真实会话截图验证：交付文件链接、标题、粗体正常显示。
+- 单测 17 条全过。
+
 ## v0.15.0 — 2026-12-18
 
 - 侧栏切换会话现在会重新加载真实 `session/projections` 与 `session/page` 历史；顶栏标题、GoalBar、统计、权限都换成那条会话的数据。

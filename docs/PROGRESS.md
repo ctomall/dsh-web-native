@@ -383,3 +383,21 @@
 
 - 切换后的正文是 Markdown 原文（**、链接未渲染）→ 下一轮做 Markdown 渲染。
 - 没有加载 / 空会话提示；一次最多 20 页；大 session（WhatsApp asOfSeq 10070）未测。
+
+## 2026-12-18 · 第 16 轮 — 真实消息 Markdown 渲染（v0.16.0）
+
+### 本轮完成
+
+- 新增 `ui/chat/Markdown.kt`（无第三方依赖）：
+  - `parseMarkdownBlocks`：heading (#/##/###)、paragraph、bullet (`- `/`* `)、image (`![alt](url)`)、fenced code、`> ` quote；
+  - `inlineMarkdown`：`**bold**`→SemiBold、`` `code` ``→等宽+底色、`[label](url)`→accent 下划线；http(s) 链接用 `LinkAnnotation.Url` 可点；本地路径 `<C:/…>` 只着色；
+  - `MarkdownContent`：各 block 以 Compose Text/Row 渲染（14/24 body，标题 19/17/16 SemiBold，bullet 14dp 列，代码块 bgLayer1，图片块显示图标+alt 占位）。
+- `AssistantMarkdown` 改为调用 `MarkdownContent`；纯文本样例仍是单 Paragraph 不变。
+- 实机：切到湿巾工厂会话 → 截图 `chat-v16-markdown.png`：`### 交付文件` 变标题、7 个文件链接变 accent 下划线（原 `[..](<C:/…>)` 消失）、`**质检：**` 真加粗、bullet 正确缩进；Stats 仍 1轮117步 / 32.5M / 38%。
+- 新增 `MarkdownTest`（块解析）；单测总数 **17** 全过。
+- 新文档 `docs/MARKDOWN.md`；v0.16.0（versionCode 17）bump + CHANGELOG，待发版。
+
+### 未做 / 下轮
+
+- 图片块只是占位（alt+icon），不加载真图；本地文件链接不可点；无表格/有序列表/嵌套列表。
+- 没有 wipes 会话的 web 截图黄金对照；标题字号/段落间距待对齐。
