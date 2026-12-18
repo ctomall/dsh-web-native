@@ -469,7 +469,7 @@
   - 颜色/布局用 settings-metrics.json 实测；图标用 material/DshIcons 近似。
 - 真机：侧栏→更多→账号菜单→uiautomator 点设置→设置页 screenshot；与 reference settings-page.png：mean **4.70 / 4.4%**。Back 回 Chat 已验证。
 - 新增 `accountMenuOpensSettingsAndCloseSidebarClearsMenu` 单测，总 **20** 条全过。
-- 新文档 `docs/SETTINGS-INVENTORY.md`、截图 `settings-v1.png`/`account-menu-v1.png`、参考 screens 19/20；v0.20.0（versionCode 21）bump + CHANGELOG，待发版。
+- 新文档 `docs/SETTINGS-INVENTORY.md`、截图 `settings-v1.png`/`account-menu-v1.png`、参考 screens 19/20；v0.20.0（versionCode 21）已发布：workflow run `50332204848` 成功；latest manifest 指向 0.20.0（code 21，size 10,882,779）。
 
 ### 未做 / 下轮
 
