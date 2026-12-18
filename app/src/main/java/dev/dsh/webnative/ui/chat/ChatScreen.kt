@@ -228,7 +228,11 @@ fun ChatScreen(
             AppScreen.Home -> HomeContent(state = ui, onStateChange = { ui = it })
             AppScreen.Automation -> AutomationContent(state = ui, onStateChange = { ui = it })
             AppScreen.Plugins -> PluginsContent(state = ui, onStateChange = { ui = it })
-            AppScreen.Settings -> SettingsContent(state = ui, onStateChange = { ui = it })
+            AppScreen.Settings -> SettingsContent(
+                state = ui,
+                onStateChange = { ui = it },
+                connectionUrl = connection?.baseUrl ?: "http://127.0.0.1:53999",
+            )
             AppScreen.Chat -> {
         Column(Modifier.fillMaxSize()) {
             ChatHeader(title = ui.title, onMoreClick = { ui = ui.toggleMoreMenu() })

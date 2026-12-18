@@ -511,3 +511,19 @@
 
 - 模型 tab 的 API Key 保存、模型增删、高级设置/添加提供商/取消保存动作；Agent 预设、远程连接 tab。
 - 聊天 WebSocket 流式/加载提示/工具详细卡/轨迹页、右侧面板等。
+
+## 2026-12-19 · 第 23 轮 — 设置「远程连接」tab v1（v0.23.0）
+
+### 本轮完成
+
+- 测了 Agent 预设/远程连接两个剩余 tab（`settings-agent.png`/`settings-remote.png` 与 metrics）；本轮选做远程连接 v1。
+- `SettingsContent` 加 `connectionUrl` 参数（ChatScreen 传 `connection?.baseUrl`）；tab index 3 → `RemoteSettingsTab`。
+- Tab 条改为外部 `ScrollState`；横滑露出远程连接，点选后 tab 条回滚到 0 —— 与参考截图 remote active 但被裁切的形态一致。
+- 远程连接页：标题；橙色警告卡（#27241F bg、amber40% border、padding12、感叹号 + 两行主说明 + 缩进两行列表）；访问地址卡（链接框 `baseUrl/?token=…` 不含真实 token、13/20 单行 ellipsis、复制链接按钮用 ClipboardManager 真复制 baseUrl）；配对申请卡；设备管理卡（Windows 上的 Chrome + 在线绿 badge + 当前设备蓝 badge + 最近登录日期）。
+- 真机：settings → 横滑 tabs → 点远程连接 → 截图 `settings-remote-v1.png`；对照 `settings-remote.png` **mean 9.82 / 8.1%**。
+- 单测 20 条仍通过；新参考 screens 24、metrics、probe 脚本；v0.23.0（versionCode 24）bump + CHANGELOG，待发版。
+
+### 未做 / 下轮
+
+- 设置还剩「Agent 预设」tab（5 个内置卡片+custom）；远程连接的设备/配对数据是静态展示，未接 remoteConnection API。
+- 聊天 WebSocket 流式/加载提示/工具详细卡/轨迹页、右侧面板等；模型设置仅静态。

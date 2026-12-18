@@ -3,6 +3,7 @@ package dev.dsh.webnative.ui.settings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -24,6 +25,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Computer
 import androidx.compose.material.icons.outlined.DarkMode
 import androidx.compose.material.icons.outlined.DeleteOutline
+import androidx.compose.material.icons.outlined.ErrorOutline
+import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.WbSunny
 import androidx.compose.material3.Icon
@@ -33,6 +36,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -45,15 +49,19 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.dsh.webnative.ui.chat.ChatUiState
 import dev.dsh.webnative.ui.icons.DshIcons
 import dev.dsh.webnative.ui.theme.DshColors
+import kotlinx.coroutines.launch
 
 private val SettingsBackground = Color(0xFF2C2C2E)
 private val FieldBackground = Color(0xFF353638)
@@ -75,7 +83,11 @@ private val SETTINGS_TABS = listOf(
  * This is the first slice: header, tab strip, 常规 and the first 会话偏好 rows.
  */
 @Composable
-fun SettingsContent(state: ChatUiState, onStateChange: (ChatUiState) -> Unit) {
+fun SettingsContent(
+    state: ChatUiState,
+    onStateChange: (ChatUiState) -> Unit,
+    connectionUrl: String = "http://127.0.0.1:53999",
+) {
     var appearance by remember { mutableStateOf("跟随系统") }
     var switches by remember {
         mutableStateOf(setOf("个性化推荐", "显示代码工作视图", "在使用官方模型 API 时上传 Session Log"))
@@ -85,11 +97,20 @@ fun SettingsContent(state: ChatUiState, onStateChange: (ChatUiState) -> Unit) {
     }
     var tabIndex by remember { mutableStateOf(0) }
     val settingsScroll = rememberScrollState()
+    val tabScroll = rememberScrollState()
+    val scope = rememberCoroutineScope()
     LaunchedEffect(tabIndex) { settingsScroll.scrollTo(0) }
     Box(Modifier.fillMaxSize().background(SettingsBackground)) {
         Column(Modifier.fillMaxSize()) {
             SettingsHeader(onClose = { onStateChange(state.openChat()) })
-            SettingsTabStrip(selectedIndex = tabIndex, onSelect = { tabIndex = it })
+            SettingsTabStrip(
+                selectedIndex = tabIndex,
+                scrollState = tabScroll,
+                onSelect = {
+                    tabIndex = it
+                    scope.launch { tabScroll.scrollTo(0) }
+                },
+            )
             Column(
                 modifier = Modifier
                     .fillMaxSize()
@@ -128,6 +149,7 @@ fun SettingsContent(state: ChatUiState, onStateChange: (ChatUiState) -> Unit) {
                         VersionCard()
                     }
                     1 -> ModelsSettingsTab()
+                    3 -> RemoteSettingsTab(connectionUrl)
                     else -> {
                         Spacer(Modifier.height(16.dp))
                         Text(
@@ -186,12 +208,12 @@ private fun SettingsHeader(onClose: () -> Unit) {
 }
 
 @Composable
-private fun SettingsTabStrip(selectedIndex: Int, onSelect: (Int) -> Unit) {
+private fun SettingsTabStrip(selectedIndex: Int, scrollState: ScrollState, onSelect: (Int) -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .height(66.dp)
-            .horizontalScroll(rememberScrollState())
+            .horizontalScroll(scrollState)
             .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 14.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -813,5 +835,182 @@ private fun AddProviderButton() {
             Spacer(Modifier.width(6.dp))
             Text("添加模型提供商", color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp)
         }
+    }
+}
+
+@Composable
+private fun RemoteSettingsTab(connectionUrl: String) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(28.dp)) {
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text("远程连接", color = DshColors.labelPrimary, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.Medium)
+            RemoteWarningCard()
+            RemoteAddressCard(connectionUrl)
+            RemotePairingCard()
+        }
+        RemoteDevicesSection()
+    }
+}
+
+@Composable
+private fun RemoteWarningCard() {
+    val shape = RoundedCornerShape(16.dp)
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(Color(0xFF27241F))
+            .border(1.dp, Color(0xFFF59E0B).copy(alpha = 0.4f), shape)
+            .padding(12.dp),
+        verticalAlignment = Alignment.Top,
+    ) {
+        Icon(
+            Icons.Outlined.ErrorOutline,
+            contentDescription = null,
+            tint = Color(0xFFF59E0B),
+            modifier = Modifier.size(20.dp),
+        )
+        Spacer(Modifier.width(8.dp))
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(
+                "当前地址无法用于跨设备登录。请用另一台设备能访问的地址重新启动服务。",
+                color = DshColors.labelPrimary,
+                fontSize = 13.sp,
+                lineHeight = 20.sp,
+            )
+            Column(Modifier.padding(start = 20.dp), verticalArrangement = Arrangement.spacedBy(0.dp)) {
+                Row {
+                    Text("1.", color = DshColors.labelPrimary, fontSize = 13.sp, lineHeight = 20.sp)
+                    Spacer(Modifier.width(5.dp))
+                    Text("两台设备在同一局域网时，可用局域网 IP。", color = DshColors.labelPrimary, fontSize = 13.sp, lineHeight = 20.sp)
+                }
+                Row {
+                    Text("2.", color = DshColors.labelPrimary, fontSize = 13.sp, lineHeight = 20.sp)
+                    Spacer(Modifier.width(5.dp))
+                    Text(
+                        "通过 VPN 或公网访问时，可用已开通访问的 VPN 地址或公网 IP。",
+                        color = DshColors.labelPrimary,
+                        fontSize = 13.sp,
+                        lineHeight = 20.sp,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun RemoteAddressCard(connectionUrl: String) {
+    val clipboard = LocalClipboardManager.current
+    val shape = RoundedCornerShape(20.dp)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(SettingsBackground)
+            .border(1.dp, SettingsBorder, shape)
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Text("访问地址", color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp, fontWeight = FontWeight.Medium)
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(28.dp)
+                    .clip(RoundedCornerShape(8.dp))
+                    .border(1.dp, Color.White.copy(alpha = 0.12f), RoundedCornerShape(8.dp))
+                    .padding(horizontal = 10.dp),
+                contentAlignment = Alignment.CenterStart,
+            ) {
+                Text(
+                    "$connectionUrl/?token=…",
+                    color = DshColors.labelPrimary,
+                    fontSize = 13.sp,
+                    lineHeight = 20.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(28.dp)
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(FieldBackground)
+                    .clickable { clipboard.setText(AnnotatedString(connectionUrl)) },
+                contentAlignment = Alignment.Center,
+            ) {
+                Text("复制链接", color = DshColors.labelPrimary, fontSize = 12.sp, lineHeight = 18.sp)
+            }
+        }
+    }
+}
+
+@Composable
+private fun RemotePairingCard() {
+    val shape = RoundedCornerShape(20.dp)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(SettingsBackground)
+            .border(1.dp, SettingsBorder, shape)
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Text("配对申请", color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp, fontWeight = FontWeight.Medium)
+        Text(
+            "在另一台设备上打开此应用并申请配对，核对两端配对码后再批准",
+            color = DshColors.labelPrimary,
+            fontSize = 13.sp,
+            lineHeight = 20.sp,
+        )
+    }
+}
+
+@Composable
+private fun RemoteDevicesSection() {
+    Column(Modifier.fillMaxWidth()) {
+        Text("设备管理", color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp, fontWeight = FontWeight.Medium)
+        Spacer(Modifier.height(12.dp))
+        val shape = RoundedCornerShape(20.dp)
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(shape)
+                .border(1.dp, SettingsBorder, shape)
+                .padding(16.dp),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    Icons.Outlined.Language,
+                    contentDescription = null,
+                    tint = DshColors.labelSecondary,
+                    modifier = Modifier.size(18.dp),
+                )
+                Spacer(Modifier.width(8.dp))
+                Text("Windows 上的 Chrome", color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp, fontWeight = FontWeight.Medium)
+                Spacer(Modifier.width(8.dp))
+                RemoteBadge("在线", Color(0xFF233C2C), Color(0xFF92E0B0))
+                Spacer(Modifier.width(8.dp))
+                RemoteBadge("当前设备", Color(0xFF34415B), Color(0xFFA0C2FE))
+            }
+            Spacer(Modifier.height(4.dp))
+            Row(Modifier.padding(start = 26.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text("最近登录", color = DshColors.labelSecondary, fontSize = 12.sp, lineHeight = 18.sp)
+                Spacer(Modifier.width(6.dp))
+                Text("2026/12/18 21:08", color = DshColors.labelSecondary, fontSize = 12.sp, lineHeight = 18.sp)
+            }
+        }
+    }
+}
+
+@Composable
+private fun RemoteBadge(label: String, background: Color, foreground: Color) {
+    Box(
+        modifier = Modifier.height(18.dp).clip(RoundedCornerShape(4.dp)).background(background).padding(horizontal = 6.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(label, color = foreground, fontSize = 12.sp, lineHeight = 18.sp)
     }
 }

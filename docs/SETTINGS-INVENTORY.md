@@ -73,3 +73,13 @@
   - 卡下方 gap24：「添加模型提供商」358×44 圆角20、**虚线** 1px white16% 边框（drawBehind 的 dashPathEffect），plus14 + 6gap + 14/22。
 - 对照：`settings-models-v1.png` ↔ `settings-models.png` **mean 6.57 / 5.9%**。
 - 仍未做：API Key 保存/请求后端、模型增删/高级设置/添加提供商/取消保存、Agent 预设 tab、远程连接 tab。
+
+## v0.23.0：远程连接 tab v1
+- 参考 `docs/reference/screens/24-settings-remote-dark.png` + `settings-remote-metrics.json`。设置 tabs 第4个真正切换：先横向滚 tab 条露出「远程连接」，点选后 tab 条滚回起点（与参考截图的 active tab 被裁切状态一致）；`selectedIndex` 仍高亮可见片段。
+- 实现内容（全屏 content 顶部 y114，宽358，h2 16/24 + gap12 的卡片组）：
+  - 警告卡：bg #27241F、1px 琥珀 40% 边、radius16、padding12；橙 20 感叹号 + gap8；主文 13/20 两行；下方缩进 20 的两条 1./2. 列表；高约130。
+  - 「访问地址」卡：padding16、radius20、1px 白20% 边；h3 14/22 500；gap16；28 高链接框（1px 白12% 边、13/20、单行 ellipsis；显示 `<当前连接 baseUrl>/?token=…`，**不写真实 token**）；8 gap；28 高「复制链接」按钮 → 使用 Compose ClipboardManager 真正复制 baseUrl。
+  - 「配对申请」卡：h3 14/22 500 + gap16 + 13/20 两行说明。
+  - 外层 gap28 后「设备管理」：h3 14/22 500；gap12；设备卡 radius20 border1 白20%；世界图标 18 +8gap +「Windows 上的 Chrome」14/22 500 + 8gap + 绿色「在线」badge（bg #233C2C，fg #92E0B0，高18，pad 横6，radius4） +8gap + 蓝色「当前设备」badge（bg #34415B，fg #A0C2FE）；下方缩进 26 的「最近登录 2026/12/18 21:08」12/18 labelSecondary。
+- 对照：`settings-remote-v1.png` ↔ `settings-remote.png` **mean 9.82 / 8.1%**。主要差异：链接里的 token 用「…」占位、细小间距/排版、警告列表行宽导致换行略不同。
+- 未做：真实配对/设备列表来自 `remoteConnection/status` 等 API、复制链接包含 token、吊销/登录时间刷新。设备/时间目前是固定样例展示。

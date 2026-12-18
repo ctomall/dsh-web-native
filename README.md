@@ -123,6 +123,7 @@ python .\tools\compare_screens.py `
 - `docs/SETTINGS-INVENTORY.md`：账号菜单 + 设置页 v1（通用设置上半部，v0.20.0）
 - `docs/SETTINGS-INVENTORY.md`：设置页通用设置全部补齐（v0.21.0 补充节）
 - `docs/SETTINGS-INVENTORY.md`：设置「模型」tab v1 + tab 切换（v0.22.0 补充节）
+- `docs/SETTINGS-INVENTORY.md`：设置「远程连接」tab v1（v0.23.0 补充节）
 - `docs/RELEASE.md`：一步一版本发布与在线升级
 - `docs/MOTION.md`：线上过渡规则与安卓落实记录
 - `docs/PROGRESS.md`：逐轮进度与下一步

@@ -2,6 +2,12 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.23.0 — 2026-12-19
+
+- 设置「远程连接」tab v1：地址告警卡、访问地址 + 复制链接（真复制 baseUrl，token 打码）、配对申请、设备管理卡（在线/当前设备 badge、最近登录）。
+- 设置 tab 条可横滑并回滚，第四个 tab 可切到远程连接；对照 24-settings-remote-dark.png：9.82 / 8.1%。
+- 设备/配对数据为静态；未接 remoteConnection API；单测 20 条。
+
 ## v0.22.0 — 2026-12-19
 
 - 设置 tabs 现在可真正切换；「模型」tab v1：DeepSeek API 提供商卡、可输入 API 密钥、缺失警告、两个模型行、添加模型/高级设置/取消保存、添加模型提供商虚线按钮。
