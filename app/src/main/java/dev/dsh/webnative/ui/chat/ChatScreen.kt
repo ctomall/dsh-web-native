@@ -2,6 +2,11 @@
 
 package dev.dsh.webnative.ui.chat
 
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.updateTransition
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -83,6 +88,25 @@ fun ChatScreen(
     val scrollState = rememberScrollState()
     var ui by remember { mutableStateOf(initialState) }
     val scrimInteraction = remember { MutableInteractionSource() }
+    val sidebarTransition = updateTransition(targetState = ui.sidebarOpen, label = "sidebar")
+    val sidebarFraction by sidebarTransition.animateFloat(
+        transitionSpec = {
+            tween(durationMillis = 300, easing = CubicBezierEasing(0.4f, 0.0f, 0.2f, 1.0f))
+        },
+        label = "sidebarFraction",
+    ) { open -> if (open) 1f else 0f }
+
+    BackHandler(
+        enabled = ui.sidebarOpen || ui.permissionMenuOpen || ui.modelMenuOpen ||
+            ui.workspaceMenuOpen || ui.modeMenuOpen || ui.screen == AppScreen.Home,
+    ) {
+        ui = when {
+            ui.sidebarOpen -> ui.closeSidebar()
+            ui.permissionMenuOpen || ui.modelMenuOpen || ui.workspaceMenuOpen || ui.modeMenuOpen -> ui.dismissMenus()
+            ui.screen == AppScreen.Home -> ui.openChat()
+            else -> ui
+        }
+    }
 
     Box(modifier.fillMaxSize().background(DshColors.bgBase)) {
         if (ui.screen == AppScreen.Home) {
@@ -133,18 +157,22 @@ fun ChatScreen(
         )
         }
 
-        // Sidebar drawer: 50% black mask + the 280px panel above the AppFrame.
-        if (ui.sidebarOpen) {
+        // Sidebar drawer: 50% black mask + 280px panel. The web animates the
+        // drawer transform and mask opacity 300ms cubic-bezier(.4,0,.2,1).
+        if (sidebarFraction > 0f) {
             Box(
                 Modifier
                     .matchParentSize()
+                    .graphicsLayer { alpha = sidebarFraction }
                     .background(Color.Black.copy(alpha = 0.5f))
                     .clickable(interactionSource = scrimInteraction, indication = null) {
                         ui = ui.closeSidebar()
                     },
             )
             SidebarDrawer(
-                modifier = Modifier.align(Alignment.TopStart),
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .graphicsLayer { translationX = -(1f - sidebarFraction) * 280.dp.toPx() },
                 onClose = { ui = ui.closeSidebar() },
                 onNewChat = { ui = ui.openHome() },
                 onSessionClick = { ui = ui.openChat() },

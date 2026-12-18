@@ -110,4 +110,5 @@ python .\tools\compare_screens.py `
 - `docs/SIDEBAR-INVENTORY.md`：侧边栏拆解
 - `docs/HOME-INVENTORY.md`：首页空态拆解
 - `docs/RELEASE.md`：一步一版本发布与在线升级
+- `docs/MOTION.md`：线上过渡规则与安卓落实记录
 - `docs/PROGRESS.md`：逐轮进度与下一步

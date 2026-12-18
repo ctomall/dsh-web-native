@@ -209,3 +209,27 @@
 
 - 模式描述个别在 12.5sp 下仍不够完整；菜单打开动画；添加工作区、真正切换工作区数据。
 - 侧栏动画、屏幕转场、轨迹页、消息类型/Markdown、设置等。
+
+## 2026-12-18 · 第 8 轮（goal round 7/40）— 侧栏动效 + BackHandler
+
+### 本轮完成
+
+- 从 `AppFrame.module.css` 读到线上抽屉真实规则：transform `translateX(-100%)` ↔ `none`，`transition: transform 0.3s cubic-bezier(.4,0,.2,1)`；drawerMask opacity 0→1 同 0.3s 同曲线；reduced-motion 时 none。
+- 用 `updateTransition(ui.sidebarOpen)` + `animateFloat(tween(300, CubicBezierEasing(.4,0,.2,1)))` 实现：
+  - `SidebarDrawer` 随 fraction 平移 `-(1-frac)*280dp`；
+  - mask `graphicsLayer alpha=frac` + `rgba(0,0,0,.5)`；fraction>0 才绘制/可点（等价 pointer-events）。
+  - 抽屉开合结束后截图仍与静态侧栏一致（`chat-v7-sidebar-open-animated.png`，253,495 B）。
+- 新增 `BackHandler`（androidx.activity.compose）：
+  - 有任一 popover → dismissMenus；
+  - 侧栏打开 → closeSidebar；
+  - screen=Home → openChat；
+  - 否则不拦截，交系统；
+  - 实测：打开侧栏 → adb keyevent 4 → 收起，截图与聊天基线逐字节同（363,141 B）。
+- 新增 `docs/MOTION.md`：菜单 enter 40ms ease-out / dismiss 80ms ease-in 的线上规则已记录但**尚未实现**；reduced-motion 未接。
+- 单测 10 条仍全过；main 基线与侧栏对照无回归。
+- v0.8.0（versionCode 9）bump + CHANGELOG，准备提交/发版。
+
+### 未做 / 下轮
+
+- 菜单 40/80ms fade、屏幕转场（如线上存在）、reduced-motion。
+- 轨迹页/标签切换、消息类型、设置页与后端数据。
