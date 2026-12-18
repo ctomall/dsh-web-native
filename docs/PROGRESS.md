@@ -341,7 +341,7 @@
 - 查清 web 时间线是客户端从 events 聚合（`user/message` 过滤 system-reminder；ask_user_question tool call+result 拼用户气泡；assistant 64 条仅 1 条有 text；工具→process 摘要），为下轮映射存了完整数据与思路。
 - 真机 log：`session/list ok: 8 sessions` → `session/projections ok: turns=2 …` → `session/page ok: records=336 …`。
 - 截图 `chat-v13-projection-data.png`（与 07 仍 12.47/9.6%，因为样例值本来就等于真投影值，界面像素相同）；新增 projection 派生值单测，总 **15** 条全过。
-- 新文档 `docs/BACKEND-PROJECTIONS.md`；v0.13.0（versionCode 14）bump + CHANGELOG，待发版。
+- 新文档 `docs/BACKEND-PROJECTIONS.md`；v0.13.0（versionCode 14）已发布：workflow run `50322143754` 成功；latest manifest 指向 0.13.0（code 14，size 10,817,247）。
 
 ### 未做 / 下轮
 
