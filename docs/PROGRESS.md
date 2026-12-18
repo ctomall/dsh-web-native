@@ -268,9 +268,16 @@
 - 实机：uiautomator 找到 content-desc=更多操作 → tap → 250ms 截图 `chat-v9-more-menu.png`；tap 首项后 300ms uiautomator 不再含菜单文字（已关闭）。
 - 对照 `16-chat-more-menu-dark.png`：mean abs 13.75 / 10.3%（聊天基线 12.47，属字体噪声级）；及 `compare/chat-more-v1-side.png`。
 - 新增 `docs/CHAT-MORE-INVENTORY.md`；单测 +1（moreMenu 互斥/关闭）共 **11** 条通过。
-- v0.10.0（versionCode 11）bump + CHANGELOG，准备发版。
+- v0.10.0（versionCode 11）已发布：workflow run `50317514463` 成功；latest manifest 指向 0.10.0（code 11，size 10,784,459）。
 
 ### 未做 / 下轮
 
 - 下载 Session 日志（真正写文件/分享）、在应用中打开、反馈；剪贴板内容未能在 adb 单独读回验证。
 - 「会话面板」按钮（会话环境/文件面板）、轨迹 tab、插件页、自动化任务页、设置、后端数据。
+
+### 用户追问后立即开始：backend-api 调研
+
+- 用户问「是不是只写页面，什么时候正式接入 dsh？」。如实答复：截至 v0.10.0 仍是 UI + 本地样例状态，尚未接入；随后立即做协议调研。
+- 通过 CDP 给 `window.fetch` 打补丁 + reload 捕获 38 条请求：DSH 全部是 `POST api/<...>` JSON-RPC 风格。成功/失败样例、请求体、`session/list` / `agentPresets/list` / `goals/get` 的真实返回结构都写入 `docs/BACKEND-RESEARCH.md`。
+- 无 cookie POST → 401；用浏览器 `dsh-auth-*` HttpOnly cookie → 200 + 11,496 bytes 真实 session 列表。确认原生客户端可直连（不需要浏览器 JS）。
+- 下一轮铁定先做：Android `DshApiClient`、真实 session 列表进侧栏、goal / 模型目录；再继续抓消息 / 流式协议。cookie 与 token 不入库。
