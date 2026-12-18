@@ -316,7 +316,7 @@
 - **真实换票验证**：重启隔离参考 host 得到新 token URL；`curl -D -` 看到 303 + Set-Cookie；模拟器从「更多」打开对话框→输入 URL→收键盘→重新取 bounds 点「连接」→ 3s 后 Logcat `session/list ok: 8 sessions`。强杀重启（无 extras）再 `session/list ok: 8 sessions`，新 cookie 持久化。
 - 截图：`chat-v12-connect-dialog.png`、`chat-v12-connect-dialog-filled.png`、`chat-v12-connect-after-login.png`、`chat-v12-connect-persisted.png`。
 - 新增 `DshAuthClientTest`（ServerSocket 假 303/401 服务）验证 cookie/base 解析与错误；单测总数 **14** 全过。
-- 新文档 `docs/BACKEND-CONNECT-UI.md`；v0.12.0（versionCode 13）bump + CHANGELOG，待发版。
+- 新文档 `docs/BACKEND-CONNECT-UI.md`；v0.12.0（versionCode 13）已发布：workflow run `50320675229` 成功；latest manifest 指向 0.12.0（code 13，size 10,800,863）。
 
 ### 附：消息接口调研（下一轮做）
 
