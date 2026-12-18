@@ -656,7 +656,7 @@
 - 轨迹列表改 `LazyColumn(items, key=id)`，过滤结果 remember(allEntries, query, toolsOnly)。
 - 搜索行左侧新增「仅工具调用」toggle（accent 选中态，12/18，h28），只显示 Tool 行；可叠加搜索；无结果显示「没有匹配的轨迹」。
 - 真机：装后切轨迹 log 132 行 130ms；截图 `chat-v32-trajectory.png`；uiautomator 有「仅工具调用」。
-- 更新 `docs/TRAJECTORY-INVENTORY.md`；单测 20 条过；v0.32.0（versionCode 33）bump + CHANGELOG，待发版。
+- 更新 `docs/TRAJECTORY-INVENTORY.md`；单测 20 条过；v0.32.0（versionCode 33）已发布：workflow run `50347707903` 成功；latest manifest 指向 0.32.0（code 33，size 10,931,935）。
 
 ### 未做 / 下轮
 
