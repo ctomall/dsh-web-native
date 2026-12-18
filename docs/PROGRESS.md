@@ -367,3 +367,19 @@
 
 - 加载更早按钮/分页 UI（现在启动直接拉满 2 页）；切换会话不重拉 timeline/projections；WebSocket 流式；reasoning/tool 详细卡/Markdown。
 - 文案聚合是启发式（按命令/搜索/写/读），与 web 的 category/order 可能不完全一致。
+
+## 2026-12-18 · 第 15 轮 — 切换会话真实重载 + 动态标题 / GoalBar 显隐（v0.15.0）
+
+### 本轮完成
+
+- 拆出 `LaunchedEffect(connection, ui.selectedSessionId)`：切换侧栏 session 后自动重拉 `session/projections` + `session/page` 全部分页 → 重建 timeline。
+- `selectSession(id)`：同一条仅关侧栏；不同条则改 selectedSessionId、立即换 title、取该 session 的 goal、清空旧 projection/timeline。
+- `ChatHeader(title = ui.title)` 不再写死标题；GoalBar 在“连接态且 goalObjective == null”时隐藏（无 goal 的会话）；滚动 effect key 改 selectedSessionId/timeline.size。
+- 真实测试：点「湿巾工厂竖屏英文宣传片」→ `session/projections ok: turns=1 steps=117 tok/s=179 total=32472920 cache=99% ctx=38%`、`session/page ok: pages=3 records=1103 mapped=6`。截图 `chat-v15-switched-session.png`：标题、StatsDock 全变真；GoalBar 被隐藏（该 session 无 goal）。
+- 新单测 `selectingDifferentSessionClearsTimelineAndUpdatesTitle`，总 **16** 条全过。
+- 新文档 `docs/BACKEND-SESSION-SWITCH.md`；v0.15.0（versionCode 16）bump + CHANGELOG，待发版。
+
+### 未做 / 下轮
+
+- 切换后的正文是 Markdown 原文（**、链接未渲染）→ 下一轮做 Markdown 渲染。
+- 没有加载 / 空会话提示；一次最多 20 页；大 session（WhatsApp asOfSeq 10070）未测。

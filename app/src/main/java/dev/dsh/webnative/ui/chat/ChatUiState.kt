@@ -145,16 +145,24 @@ data class ChatUiState(
 
     fun withDraft(value: String): ChatUiState = copy(draft = value)
 
-    fun selectSession(sessionId: String): ChatUiState = copy(
-        selectedSessionId = sessionId,
-        screen = AppScreen.Chat,
-        sidebarOpen = false,
-        permissionMenuOpen = false,
-        modelMenuOpen = false,
-        workspaceMenuOpen = false,
-        modeMenuOpen = false,
-        moreMenuOpen = false,
-    )
+    fun selectSession(sessionId: String): ChatUiState {
+        val changed = sessionId != selectedSessionId
+        val chosen = sessions.firstOrNull { it.sessionId == sessionId }
+        return copy(
+            selectedSessionId = sessionId,
+            screen = AppScreen.Chat,
+            sidebarOpen = false,
+            permissionMenuOpen = false,
+            modelMenuOpen = false,
+            workspaceMenuOpen = false,
+            modeMenuOpen = false,
+            moreMenuOpen = false,
+            title = if (changed) (chosen?.title ?: if (chosen?.blank == true) "新会话" else title) else title,
+            goalObjective = if (changed) chosen?.goalObjective else goalObjective,
+            projection = if (changed) null else projection,
+            timeline = if (changed) emptyList() else timeline,
+        )
+    }
 
     fun togglePermissionMenu(): ChatUiState =
         copy(

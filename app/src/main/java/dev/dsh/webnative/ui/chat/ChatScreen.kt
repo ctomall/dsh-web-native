@@ -140,50 +140,53 @@ fun ChatScreen(
                 title = selectedSummary?.title ?: ui.title,
                 goalObjective = selectedSummary?.goalObjective ?: ui.goalObjective,
             )
-            if (selected != null) {
-                try {
-                    val projection = DshApiClient(currentConnection).sessionProjections(selected)
-                    Log.i(
-                        "DshBackend",
-                        "session/projections ok: turns=${projection.turns} steps=${projection.steps} " +
-                            "tok/s=${projection.tokensPerSecond} total=${projection.totalTokens} " +
-                            "cache=${projection.cacheHitPercent}% ctx=${projection.contextPercent}% " +
-                            "perm=${projection.permission}",
-                    )
-                    ui = ui.copy(
-                        projection = projection,
-                        title = projection.title ?: ui.title,
-                        goalObjective = projection.goalObjective ?: ui.goalObjective,
-                        permission = permissionModeFromWire(projection.permission) ?: ui.permission,
-                    )
-                    val api = DshApiClient(currentConnection)
-                    val allRecords = mutableListOf<DshHistoryRecord>()
-                    var page = api.sessionPage(selected)
-                    allRecords += page.records
-                    var pages = 1
-                    var before = page.records.firstOrNull()?.seq
-                    while (page.hasMore && before != null && pages < 20) {
-                        page = api.sessionPage(selected, beforeSeq = before)
-                        allRecords += page.records
-                        pages++
-                        before = page.records.firstOrNull()?.seq
-                    }
-                    allRecords.sortBy { it.seq }
-                    val mapped = buildTimelineFromHistory(allRecords)
-                    Log.i(
-                        "DshBackend",
-                        "session/page ok: pages=$pages records=${allRecords.size} mapped=${mapped.size}",
-                    )
-                    if (mapped.isNotEmpty()) {
-                        ui = ui.copy(timeline = mapped)
-                    }
-                } catch (t: Throwable) {
-                    Log.w("DshBackend", "session/projections failed: ${t.javaClass.simpleName}: ${t.message}")
-                }
-            }
         } catch (t: Throwable) {
             Log.w("DshBackend", "session/list failed: ${t.javaClass.simpleName}: ${t.message}")
             ui = ui.copy(backendStatus = BackendStatus.Failed(t.message ?: "连接 DSH 失败"))
+        }
+    }
+
+    // Load the selected session's projections + real history. This also runs
+    // after selecting another session in the sidebar, so switching re-fetches.
+    LaunchedEffect(connection, ui.selectedSessionId) {
+        val currentConnection = connection ?: return@LaunchedEffect
+        val selected = ui.selectedSessionId ?: return@LaunchedEffect
+        val api = DshApiClient(currentConnection)
+        try {
+            val projection = api.sessionProjections(selected)
+            Log.i(
+                "DshBackend",
+                "session/projections ok: turns=${projection.turns} steps=${projection.steps} " +
+                    "tok/s=${projection.tokensPerSecond} total=${projection.totalTokens} " +
+                    "cache=${projection.cacheHitPercent}% ctx=${projection.contextPercent}% " +
+                    "perm=${projection.permission}",
+            )
+            ui = ui.copy(
+                projection = projection,
+                title = projection.title ?: ui.title,
+                goalObjective = projection.goalObjective ?: ui.goalObjective,
+                permission = permissionModeFromWire(projection.permission) ?: ui.permission,
+            )
+            val allRecords = mutableListOf<DshHistoryRecord>()
+            var page = api.sessionPage(selected)
+            allRecords += page.records
+            var pages = 1
+            var before = page.records.firstOrNull()?.seq
+            while (page.hasMore && before != null && pages < 20) {
+                page = api.sessionPage(selected, beforeSeq = before)
+                allRecords += page.records
+                pages++
+                before = page.records.firstOrNull()?.seq
+            }
+            allRecords.sortBy { it.seq }
+            val mapped = buildTimelineFromHistory(allRecords)
+            Log.i(
+                "DshBackend",
+                "session/page ok: session=$selected pages=$pages records=${allRecords.size} mapped=${mapped.size}",
+            )
+            ui = ui.copy(timeline = mapped)
+        } catch (t: Throwable) {
+            Log.w("DshBackend", "selected session load failed: ${t.javaClass.simpleName}: ${t.message}")
         }
     }
 
@@ -215,7 +218,7 @@ fun ChatScreen(
             HomeContent(state = ui, onStateChange = { ui = it })
         } else {
         Column(Modifier.fillMaxSize()) {
-            ChatHeader(onMoreClick = { ui = ui.toggleMoreMenu() })
+            ChatHeader(title = ui.title, onMoreClick = { ui = ui.toggleMoreMenu() })
             Box(Modifier.fillMaxWidth().weight(1f)) {
                 Column(
                     modifier = Modifier
@@ -366,7 +369,7 @@ fun ChatScreen(
         }
     }
 
-    LaunchedEffect(scrollState.maxValue) {
+    LaunchedEffect(ui.selectedSessionId, ui.timeline.size, scrollState.maxValue) {
         if (scrollState.maxValue > 0) scrollState.scrollTo(scrollState.maxValue)
     }
 }
@@ -759,7 +762,7 @@ private fun HeroEditor(
 }
 
 @Composable
-private fun ChatHeader(onMoreClick: () -> Unit = {}) {
+private fun ChatHeader(title: String, onMoreClick: () -> Unit = {}) {
     Box(Modifier.fillMaxWidth().height(76.dp)) {
         // 0.5px rule at the bottom of the header; the active tab bar paints over it.
         Box(
@@ -779,7 +782,7 @@ private fun ChatHeader(onMoreClick: () -> Unit = {}) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "用安卓原生复刻 dsh 手机端",
+                text = title,
                 color = DshColors.labelPrimary,
                 fontSize = 14.sp,
                 lineHeight = 20.sp,
@@ -1042,8 +1045,10 @@ private fun ChatComposer(
     onSend: () -> Unit,
 ) {
     Column(Modifier.fillMaxWidth()) {
-        GoalBar(objective = state.goalObjective, modifier = Modifier.fillMaxWidth().padding(horizontal = 32.dp))
-        Spacer(Modifier.height(6.dp))
+        if (state.goalObjective != null || state.sessions.isEmpty()) {
+            GoalBar(objective = state.goalObjective, modifier = Modifier.fillMaxWidth().padding(horizontal = 32.dp))
+            Spacer(Modifier.height(6.dp))
+        }
         InputBar(
             state = state,
             onDraftChange = onDraftChange,

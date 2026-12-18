@@ -2,6 +2,13 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.15.0 — 2026-12-18
+
+- 侧栏切换会话现在会重新加载真实 `session/projections` 与 `session/page` 历史；顶栏标题、GoalBar、统计、权限都换成那条会话的数据。
+- 无 goal 的会话隐藏 GoalBar；同一会话点击只关侧栏。
+- 实测切到「湿巾工厂竖屏英文宣传片」：1 轮 117 步、32.5M token、38% 上下文、3 页 1103 条 → 6 条时间线。
+- 单测 16 条全过；已知：正文 Markdown 仍未渲染，无加载提示。
+
 ## v0.14.0 — 2026-12-18
 
 - 接入真实 `session/page` 历史：自动分页拉全 529 条 records，`DshHistoryMapper` 转成 9 条时间线（用户、助手、ask_user_question 答案气泡、工具摘要、已完成/已停止/错误）。

@@ -1,5 +1,6 @@
 package dev.dsh.webnative.ui.chat
 
+import dev.dsh.webnative.data.DshSessionSummary
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -96,6 +97,30 @@ class ChatUiStateTest {
         val selected = ChatUiState().toggleSidebar().selectSession("session-123")
         assertEquals("session-123", selected.selectedSessionId)
         assertFalse(selected.sidebarOpen)
+    }
+
+    @Test
+    fun selectingDifferentSessionClearsTimelineAndUpdatesTitle() {
+        fun summary(id: String, title: String) = DshSessionSummary(
+            sessionId = id, title = title, cwd = null, updatedAt = 0, running = false,
+            blank = false, agentPreset = null, goalObjective = null,
+        )
+        val base = ChatUiState(
+            sessions = listOf(summary("a", "会话 A"), summary("b", "会话 B")),
+            selectedSessionId = "a",
+            projection = dev.dsh.webnative.data.DshProjectionSummary(
+                null, null, 1, 1, 0, 0, 0, 0, 0, 0, 0, null,
+            ),
+        )
+        val switched = base.selectSession("b")
+        assertEquals("b", switched.selectedSessionId)
+        assertEquals("会话 B", switched.title)
+        assertTrue(switched.timeline.isEmpty())
+        assertTrue(switched.projection == null)
+
+        val same = base.selectSession("a")
+        assertEquals(SampleChat.timeline, same.timeline)
+        assertEquals(base.projection, same.projection)
     }
 
     @Test
