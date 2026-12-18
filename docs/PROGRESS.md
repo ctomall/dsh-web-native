@@ -566,7 +566,7 @@
 - 对隔离参考宿主实测：cwd 建会话成功，`session/list` 出现 blank、seq2 的 `session-aff303c2-...`。
 - `DshApiClient.sessionCreate(cwd, agentPreset?)`；侧栏「新会话」：有连接时协程调用 create → listSessions → openChat → 选中新 id，清空 title/goal/projection/timeline，historyLoading=true；失败 `创建会话失败：…` 置 backendStatus。无连接仍 `openHome()`。
 - 真机验证：点新会话后 logcat `session/create ok: session-bbd9538c-...` + `session/page ok pages=1 records=3 mapped=0`；UI 到「新会话 / 对话 / 轨迹 / 请选择模型 / 0 轮 0 步 · 0 tok/s / …」，侧栏关闭。
-- 新文档 `docs/BACKEND-CREATE.md`；单测 20 条；v0.26.0（versionCode 27）bump + CHANGELOG，待发版。
+- 新文档 `docs/BACKEND-CREATE.md`；单测 20 条；v0.26.0（versionCode 27）已发布：workflow run `50340223458` 成功；latest manifest 指向 0.26.0（code 27，size 10,915,551）。
 
 ### 未做 / 下轮
 
