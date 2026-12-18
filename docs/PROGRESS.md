@@ -457,3 +457,21 @@
 
 - 插件真数据/配置详情/添加插件/发现/市场；sticky header；开关持久化与后端联动。
 - 设置、右侧面板、轨迹页等仍未做；聊天仍是轮询而非 WebSocket。
+
+## 2026-12-18 · 第 20 轮 — 账号菜单 + 设置页 v1（通用设置上半部，v0.20.0）
+
+### 本轮完成
+
+- 侧栏底部「更多」改开**账号菜单**（原来直接开连接对话框）：124×128 @12,670（bottom46），3 行40：设置 / 意见反馈 / 登录；「登录」开既有 ConnectionDialog，设置开设置页，意见反馈仅关菜单；mask 关闭时 `closeSidebar` 也清 accountMenuOpen；Back 顺序含 account。
+- 新 `AppScreen.Settings` / `openSettings()` / `SettingsContent.kt`：全屏 390×844 #2C2C2E：
+  - Header 48：设置 16/24 @16,22；打开配置文件 94×28 @244,20 + 关闭 28×28；tabs（48..114）宽108/108/121/108 gap4 icon16+gap8+14/22，active #43454A；横向可滚，4th 被裁切。
+  - 内容：h2 通用设置 18/28；常规 card（border1 white20 radius20）含语言下拉 / 外观三选项（84h；跟随系统默认选中，本地可切换） / 字号步进 72×36+px+chevron；会话偏好 card 前两行（会话默认权限→工作区内修改 138×36；工作步骤展示→详细 82×36）。
+  - 颜色/布局用 settings-metrics.json 实测；图标用 material/DshIcons 近似。
+- 真机：侧栏→更多→账号菜单→uiautomator 点设置→设置页 screenshot；与 reference settings-page.png：mean **4.70 / 4.4%**。Back 回 Chat 已验证。
+- 新增 `accountMenuOpensSettingsAndCloseSidebarClearsMenu` 单测，总 **20** 条全过。
+- 新文档 `docs/SETTINGS-INVENTORY.md`、截图 `settings-v1.png`/`account-menu-v1.png`、参考 screens 19/20；v0.20.0（versionCode 21）bump + CHANGELOG，待发版。
+
+### 未做 / 下轮
+
+- 设置页其余部分（工作步骤收起/收起后回复/个性化推荐/显示代码视图/性能与用量/新版文件预览/交互快捷键/数据管理/版本更新）；模型、Agent 预设、远程连接 tabs；「打开配置文件」；外观仅为本地高亮不改主题。
+- 聊天流式/加载提示/真正成功回答仍未验证；设置正在半途。

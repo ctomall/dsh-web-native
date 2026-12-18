@@ -1,0 +1,357 @@
+package dev.dsh.webnative.ui.settings
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Computer
+import androidx.compose.material.icons.outlined.DarkMode
+import androidx.compose.material.icons.outlined.Settings
+import androidx.compose.material.icons.outlined.WbSunny
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import dev.dsh.webnative.ui.chat.ChatUiState
+import dev.dsh.webnative.ui.icons.DshIcons
+import dev.dsh.webnative.ui.theme.DshColors
+
+private val SettingsBackground = Color(0xFF2C2C2E)
+private val FieldBackground = Color(0xFF353638)
+private val SelectedControl = Color(0xFF43454A)
+private val SettingsBorder = Color.White.copy(alpha = 0.2f)
+
+private data class SettingsTab(val label: String, val icon: ImageVector, val width: Dp)
+
+private val SETTINGS_TABS = listOf(
+    SettingsTab("通用设置", Icons.Outlined.Settings, 108.dp),
+    SettingsTab("模型", DshIcons.databaseOutlineRegular, 108.dp),
+    SettingsTab("Agent 预设", DshIcons.agentPresetOutlineRegular, 121.dp),
+    SettingsTab("远程连接", DshIcons.apiOutlineRegular, 108.dp),
+)
+
+/**
+ * Settings dialog (通用设置, top of the page) measured from the live mobile
+ * DOM at 390×844 (`docs/reference/measurements/settings-metrics.json`).
+ * This is the first slice: header, tab strip, 常规 and the first 会话偏好 rows.
+ */
+@Composable
+fun SettingsContent(state: ChatUiState, onStateChange: (ChatUiState) -> Unit) {
+    var appearance by remember { mutableStateOf("跟随系统") }
+    Box(Modifier.fillMaxSize().background(SettingsBackground)) {
+        Column(Modifier.fillMaxSize()) {
+            SettingsHeader(onClose = { onStateChange(state.openChat()) })
+            SettingsTabStrip()
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = 16.dp)
+                    .padding(top = 8.dp, bottom = 24.dp),
+            ) {
+                Text(
+                    "通用设置",
+                    color = DshColors.labelPrimary,
+                    fontSize = 18.sp,
+                    lineHeight = 28.sp,
+                    fontWeight = FontWeight.Medium,
+                )
+                Spacer(Modifier.height(24.dp))
+                SettingsSectionTitle("常规")
+                Spacer(Modifier.height(10.dp))
+                GeneralSettingsCard(appearance, onAppearance = { appearance = it })
+                Spacer(Modifier.height(28.dp))
+                SettingsSectionTitle("会话偏好")
+                Spacer(Modifier.height(10.dp))
+                PreferencesCard()
+            }
+        }
+    }
+}
+
+@Composable
+private fun SettingsHeader(onClose: () -> Unit) {
+    Box(Modifier.fillMaxWidth().height(48.dp)) {
+        Text(
+            "设置",
+            color = DshColors.labelPrimary,
+            fontSize = 16.sp,
+            lineHeight = 24.sp,
+            fontWeight = FontWeight.Medium,
+            modifier = Modifier.align(Alignment.TopStart).padding(start = 16.dp, top = 22.dp),
+        )
+        Row(
+            modifier = Modifier.align(Alignment.TopEnd).padding(top = 20.dp, end = 16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(
+                modifier = Modifier
+                    .height(28.dp)
+                    .width(94.dp)
+                    .clip(RoundedCornerShape(8.dp))
+                    .border(1.dp, DshColors.borderL3, RoundedCornerShape(8.dp))
+                    .clickable {},
+                contentAlignment = Alignment.Center,
+            ) {
+                Text("打开配置文件", color = DshColors.labelPrimary, fontSize = 12.sp, lineHeight = 18.sp)
+            }
+            Spacer(Modifier.width(8.dp))
+            Box(
+                modifier = Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable(onClick = onClose),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    DshIcons.plusOutlineMedium,
+                    contentDescription = "关闭",
+                    tint = DshColors.labelPrimary,
+                    modifier = Modifier.size(16.dp).graphicsLayer { rotationZ = 45f },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun SettingsTabStrip() {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(66.dp)
+            .horizontalScroll(rememberScrollState())
+            .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 14.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        SETTINGS_TABS.forEachIndexed { index, tab ->
+            Box(
+                modifier = Modifier
+                    .width(tab.width)
+                    .height(40.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(if (index == 0) SelectedControl else Color.Transparent)
+                    .clickable {},
+                contentAlignment = Alignment.Center,
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(tab.icon, contentDescription = null, tint = DshColors.labelPrimary, modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text(tab.label, color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SettingsSectionTitle(text: String) {
+    Text(
+        text,
+        color = DshColors.labelPrimary,
+        fontSize = 13.sp,
+        lineHeight = 22.sp,
+        fontWeight = FontWeight.Medium,
+        modifier = Modifier.fillMaxWidth(),
+    )
+}
+
+@Composable
+private fun GeneralSettingsCard(appearance: String, onAppearance: (String) -> Unit) {
+    val shape = RoundedCornerShape(20.dp)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .border(1.dp, SettingsBorder, shape),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text("语言", color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp, modifier = Modifier.weight(1f))
+            SettingsDropdown("中文", 82.dp)
+        }
+        SettingsDivider()
+        Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 16.dp)) {
+            Text("外观", color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp)
+            Spacer(Modifier.height(8.dp))
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                AppearanceOption("浅色", Icons.Outlined.WbSunny, appearance == "浅色") { onAppearance("浅色") }
+                AppearanceOption("深色", Icons.Outlined.DarkMode, appearance == "深色") { onAppearance("深色") }
+                AppearanceOption("跟随系统", Icons.Outlined.Computer, appearance == "跟随系统") { onAppearance("跟随系统") }
+            }
+        }
+        SettingsDivider()
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text("字号大小", color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp)
+                Spacer(Modifier.height(4.dp))
+                Text("仅影响会话内容的字号", color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 18.sp)
+            }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                FontSizeStepper()
+                Spacer(Modifier.width(8.dp))
+                Text("px", color = DshColors.labelSecondary, fontSize = 14.sp, lineHeight = 22.sp)
+                Spacer(Modifier.width(8.dp))
+                Icon(
+                    DshIcons.chevronDownOutlineRegular,
+                    contentDescription = "更多字体设置",
+                    tint = DshColors.labelSecondary,
+                    modifier = Modifier.size(14.dp),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun SettingsDivider() {
+    Box(Modifier.fillMaxWidth().height(1.dp).background(DshColors.borderL2))
+}
+
+@Composable
+private fun SettingsDropdown(label: String, width: Dp) {
+    Row(
+        modifier = Modifier
+            .width(width)
+            .height(36.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .background(FieldBackground)
+            .clickable {}
+            .padding(horizontal = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(label, color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp, modifier = Modifier.weight(1f), maxLines = 1)
+        Spacer(Modifier.width(6.dp))
+        Icon(
+            DshIcons.chevronDownOutlineRegular,
+            contentDescription = null,
+            tint = DshColors.labelSecondary,
+            modifier = Modifier.size(14.dp),
+        )
+    }
+}
+
+@Composable
+private fun AppearanceOption(label: String, icon: ImageVector, selected: Boolean, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(20.dp)
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(84.dp)
+            .clip(shape)
+            .background(if (selected) SelectedControl else FieldBackground)
+            .then(if (selected) Modifier.border(1.dp, Color(0xFF979DA6), shape) else Modifier)
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Icon(icon, contentDescription = null, tint = DshColors.labelPrimary, modifier = Modifier.size(20.dp))
+            Spacer(Modifier.height(4.dp))
+            Text(label, color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp)
+        }
+    }
+}
+
+@Composable
+private fun FontSizeStepper() {
+    Box(
+        modifier = Modifier.width(72.dp).height(36.dp).clip(RoundedCornerShape(12.dp)).background(FieldBackground),
+        contentAlignment = Alignment.Center,
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Spacer(Modifier.width(16.dp))
+            Text("14", color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp, modifier = Modifier.width(20.dp), textAlign = TextAlign.Center)
+            Spacer(Modifier.width(10.dp))
+            Column(verticalArrangement = Arrangement.spacedBy(0.dp)) {
+                Box(Modifier.size(18.dp, 12.dp), contentAlignment = Alignment.Center) {
+                    Icon(
+                        DshIcons.chevronDownOutlineRegular,
+                        contentDescription = "增大字号",
+                        tint = DshColors.labelPrimary,
+                        modifier = Modifier.size(10.dp).graphicsLayer { rotationZ = 180f },
+                    )
+                }
+                Box(Modifier.size(18.dp, 12.dp), contentAlignment = Alignment.Center) {
+                    Icon(
+                        DshIcons.chevronDownOutlineRegular,
+                        contentDescription = "减小字号",
+                        tint = DshColors.labelPrimary,
+                        modifier = Modifier.size(10.dp),
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PreferencesCard() {
+    val shape = RoundedCornerShape(20.dp)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .border(1.dp, SettingsBorder, shape),
+    ) {
+        PreferenceRow(
+            "会话默认权限",
+            "选择新会话的默认权限模式",
+            "工作区内修改",
+            138.dp,
+        )
+        SettingsDivider()
+        PreferenceRow(
+            "工作步骤展示",
+            "选择希望看到多少工具调用细节",
+            "详细",
+            82.dp,
+        )
+    }
+}
+
+@Composable
+private fun PreferenceRow(title: String, description: String, value: String, valueWidth: Dp) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(title, color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp)
+            Spacer(Modifier.height(2.dp))
+            Text(description, color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 18.sp)
+        }
+        SettingsDropdown(value, valueWidth)
+    }
+}

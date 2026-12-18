@@ -93,6 +93,7 @@ import dev.dsh.webnative.ui.icons.DshIcons
 import dev.dsh.webnative.ui.icons.DshBrand
 import dev.dsh.webnative.ui.icons.DshPermissionIcons
 import dev.dsh.webnative.ui.plugins.PluginsContent
+import dev.dsh.webnative.ui.settings.SettingsContent
 import dev.dsh.webnative.ui.sidebar.SidebarDrawer
 import dev.dsh.webnative.ui.sidebar.SidebarSessionItem
 import dev.dsh.webnative.ui.theme.DshColors
@@ -206,14 +207,17 @@ fun ChatScreen(
     BackHandler(
         enabled = ui.sidebarOpen || ui.permissionMenuOpen || ui.modelMenuOpen ||
             ui.workspaceMenuOpen || ui.modeMenuOpen || ui.moreMenuOpen || ui.connectionDialogOpen ||
-            ui.screen == AppScreen.Home || ui.screen == AppScreen.Automation || ui.screen == AppScreen.Plugins,
+            ui.accountMenuOpen || ui.screen == AppScreen.Home || ui.screen == AppScreen.Automation ||
+            ui.screen == AppScreen.Plugins || ui.screen == AppScreen.Settings,
     ) {
         ui = when {
             ui.connectionDialogOpen -> ui.copy(connectionDialogOpen = false)
+            ui.accountMenuOpen -> ui.copy(accountMenuOpen = false)
             ui.sidebarOpen -> ui.closeSidebar()
             ui.permissionMenuOpen || ui.modelMenuOpen || ui.workspaceMenuOpen || ui.modeMenuOpen ||
                 ui.moreMenuOpen -> ui.dismissMenus()
-            ui.screen == AppScreen.Home || ui.screen == AppScreen.Automation || ui.screen == AppScreen.Plugins ->
+            ui.screen == AppScreen.Home || ui.screen == AppScreen.Automation ||
+                ui.screen == AppScreen.Plugins || ui.screen == AppScreen.Settings ->
                 ui.openChat()
             else -> ui
         }
@@ -224,6 +228,7 @@ fun ChatScreen(
             AppScreen.Home -> HomeContent(state = ui, onStateChange = { ui = it })
             AppScreen.Automation -> AutomationContent(state = ui, onStateChange = { ui = it })
             AppScreen.Plugins -> PluginsContent(state = ui, onStateChange = { ui = it })
+            AppScreen.Settings -> SettingsContent(state = ui, onStateChange = { ui = it })
             AppScreen.Chat -> {
         Column(Modifier.fillMaxSize()) {
             ChatHeader(title = ui.title, onMoreClick = { ui = ui.toggleMoreMenu() })
@@ -316,9 +321,20 @@ fun ChatScreen(
                     ?.map { SidebarSessionItem(it.sessionId, it.displayTitle) },
                 selectedSessionId = ui.selectedSessionId,
                 onSessionClick = { id -> ui = ui.selectSession(id) },
-                onMoreClick = { ui = ui.copy(connectionDialogOpen = true) },
+                onMoreClick = { ui = ui.openAccountMenu() },
                 onAutomationClick = { ui = ui.openAutomation() },
                 onPluginsClick = { ui = ui.openPlugins() },
+            )
+        }
+
+        FadeMenuSlot(
+            visible = ui.accountMenuOpen,
+            modifier = Modifier.align(Alignment.BottomStart).padding(start = 12.dp, bottom = 46.dp),
+        ) {
+            AccountMenu(
+                onSettings = { ui = ui.openSettings() },
+                onLogin = { ui = ui.copy(accountMenuOpen = false, connectionDialogOpen = true) },
+                onDismiss = { ui = ui.copy(accountMenuOpen = false) },
             )
         }
 
@@ -1701,6 +1717,44 @@ private fun MoreMenuRow(
 private fun MoreMenuSeparator() {
     Box(Modifier.fillMaxWidth().height(6.5.dp), contentAlignment = Alignment.Center) {
         Box(Modifier.fillMaxWidth().height(0.5.dp).background(DshColors.borderL2))
+    }
+}
+
+/** Sidebar account menu: 124×128, three 40px rows. */
+@Composable
+private fun AccountMenu(
+    onSettings: () -> Unit,
+    onLogin: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val shape = RoundedCornerShape(16.dp)
+    Column(
+        modifier = Modifier
+            .width(124.dp)
+            .height(128.dp)
+            .clip(shape)
+            .background(DshColors.menuOpaque)
+            .border(0.5.dp, DshColors.borderL3, shape)
+            .padding(4.dp),
+    ) {
+        AccountMenuRow("设置", onSettings)
+        AccountMenuRow("意见反馈", onDismiss)
+        AccountMenuRow("登录", onLogin)
+    }
+}
+
+@Composable
+private fun AccountMenuRow(label: String, onClick: () -> Unit) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(40.dp)
+            .clip(RoundedCornerShape(10.dp))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 8.dp),
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        Text(label, color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 20.sp)
     }
 }
 

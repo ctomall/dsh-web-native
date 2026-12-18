@@ -85,6 +85,17 @@ class ChatUiStateTest {
     }
 
     @Test
+    fun accountMenuOpensSettingsAndCloseSidebarClearsMenu() {
+        val menu = ChatUiState().toggleSidebar().openAccountMenu()
+        assertTrue(menu.accountMenuOpen)
+        assertFalse(menu.closeSidebar().accountMenuOpen)
+        val settings = menu.openSettings()
+        assertEquals(AppScreen.Settings, settings.screen)
+        assertFalse(settings.accountMenuOpen)
+        assertFalse(settings.sidebarOpen)
+    }
+
+    @Test
     fun homeWorkspaceAndModeMenusSelectAndStayMutuallyExclusive() {
         val workspaceOpen = ChatUiState().toggleWorkspaceMenu()
         assertTrue(workspaceOpen.workspaceMenuOpen)

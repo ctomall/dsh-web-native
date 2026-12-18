@@ -13,7 +13,7 @@ enum class PermissionMode(val label: String) {
     FullAccess("完全权限"),
 }
 
-enum class AppScreen { Chat, Home, Automation, Plugins }
+enum class AppScreen { Chat, Home, Automation, Plugins, Settings }
 
 /**
  * One row in the conversation flow. `gapBefore` is the measured top margin
@@ -125,6 +125,7 @@ data class ChatUiState(
     val selectedSessionId: String? = null,
     val backendStatus: BackendStatus = BackendStatus.NotConfigured,
     val connectionDialogOpen: Boolean = false,
+    val accountMenuOpen: Boolean = false,
     val projection: DshProjectionSummary? = null,
     val goalObjective: String? = null,
     val screen: AppScreen = AppScreen.Chat,
@@ -157,6 +158,7 @@ data class ChatUiState(
             workspaceMenuOpen = false,
             modeMenuOpen = false,
             moreMenuOpen = false,
+            accountMenuOpen = false,
             title = if (changed) (chosen?.title ?: if (chosen?.blank == true) "新会话" else title) else title,
             goalObjective = if (changed) chosen?.goalObjective else goalObjective,
             projection = if (changed) null else projection,
@@ -229,7 +231,7 @@ data class ChatUiState(
             moreMenuOpen = false,
         )
 
-    fun closeSidebar(): ChatUiState = copy(sidebarOpen = false)
+    fun closeSidebar(): ChatUiState = copy(sidebarOpen = false, accountMenuOpen = false)
 
     fun openHome(): ChatUiState = copy(
         screen = AppScreen.Home,
@@ -239,6 +241,7 @@ data class ChatUiState(
         workspaceMenuOpen = false,
         modeMenuOpen = false,
         moreMenuOpen = false,
+        accountMenuOpen = false,
     )
 
     fun openChat(): ChatUiState = copy(
@@ -249,6 +252,7 @@ data class ChatUiState(
         workspaceMenuOpen = false,
         modeMenuOpen = false,
         moreMenuOpen = false,
+        accountMenuOpen = false,
     )
 
     fun openAutomation(): ChatUiState = copy(
@@ -259,11 +263,33 @@ data class ChatUiState(
         workspaceMenuOpen = false,
         modeMenuOpen = false,
         moreMenuOpen = false,
+        accountMenuOpen = false,
     )
 
     fun openPlugins(): ChatUiState = copy(
         screen = AppScreen.Plugins,
         sidebarOpen = false,
+        permissionMenuOpen = false,
+        modelMenuOpen = false,
+        workspaceMenuOpen = false,
+        modeMenuOpen = false,
+        moreMenuOpen = false,
+        accountMenuOpen = false,
+    )
+
+    fun openAccountMenu(): ChatUiState = copy(
+        accountMenuOpen = true,
+        permissionMenuOpen = false,
+        modelMenuOpen = false,
+        workspaceMenuOpen = false,
+        modeMenuOpen = false,
+        moreMenuOpen = false,
+    )
+
+    fun openSettings(): ChatUiState = copy(
+        screen = AppScreen.Settings,
+        sidebarOpen = false,
+        accountMenuOpen = false,
         permissionMenuOpen = false,
         modelMenuOpen = false,
         workspaceMenuOpen = false,
