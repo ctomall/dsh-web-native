@@ -625,7 +625,7 @@
 - ChatScreen `LaunchedEffect(ui.sidebarOpen)`：Open 时再拉 `session/list`，log `session/list refresh ok: 10 sessions`，失败 log。
 - ChatMoreMenu「复制 Session ID」改为复制 `state.selectedSessionId`（之前是 title hash 伪 ID）。
 - 真机：输入 dsh（收键盘后）侧栏只剩「用安卓原生复刻 dsh 手机端」；开启侧栏 log refresh ok；单测 20 条过。
-- 新文档 `docs/SIDEBAR-SEARCH.md`；v0.30.0（versionCode 31）bump + CHANGELOG，待发版。
+- 新文档 `docs/SIDEBAR-SEARCH.md`；v0.30.0（versionCode 31）已发布：workflow run `50345246210` 成功；latest manifest 指向 0.30.0（code 31，size 10,915,551）。
 
 ### 未做 / 下轮
 
