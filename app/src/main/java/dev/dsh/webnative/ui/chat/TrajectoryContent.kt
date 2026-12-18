@@ -1,7 +1,10 @@
 package dev.dsh.webnative.ui.chat
 
+import android.os.SystemClock
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,21 +16,23 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Build
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.TextStyle
@@ -37,6 +42,8 @@ import androidx.compose.ui.unit.sp
 import dev.dsh.webnative.data.DshHistoryRecord
 import dev.dsh.webnative.ui.icons.DshIcons
 import dev.dsh.webnative.ui.theme.DshColors
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 enum class TrajectoryKind { Reasoning, Tool }
 
@@ -111,14 +118,24 @@ fun buildTrajectoryEntries(records: List<DshHistoryRecord>): List<TrajectoryEntr
 @Composable
 fun TrajectoryContent(state: ChatUiState, modifier: Modifier = Modifier) {
     var query by remember { mutableStateOf("") }
-    val entries = remember(state.historyRecords) { buildTrajectoryEntries(state.historyRecords) }
-    val shown = if (query.isBlank()) entries else entries.filter { it.text.contains(query, ignoreCase = true) }
+    var toolsOnly by remember { mutableStateOf(false) }
+    var entries by remember(state.selectedSessionId) { mutableStateOf<List<TrajectoryEntry>?>(null) }
+    LaunchedEffect(state.historyRecords, state.selectedSessionId) {
+        val started = SystemClock.elapsedRealtime()
+        val built = withContext(Dispatchers.Default) { buildTrajectoryEntries(state.historyRecords) }
+        entries = built
+        Log.i("DshTrajectory", "trajectory rows=${built.size} in ${SystemClock.elapsedRealtime() - started}ms")
+    }
+    val allEntries = entries
+    val shown = remember(allEntries, query, toolsOnly) {
+        val base = if (toolsOnly) allEntries.orEmpty().filter { it.kind == TrajectoryKind.Tool } else allEntries.orEmpty()
+        if (query.isBlank()) base else base.filter { it.text.contains(query, ignoreCase = true) }
+    }
     val bottomInset = if (state.goalObjective != null || state.sessions.isEmpty()) 176.dp else 132.dp
     Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(bottom = bottomInset)
-            .verticalScroll(rememberScrollState())
+            .padding(bottom = bottomInset),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 10.dp),
@@ -132,8 +149,24 @@ fun TrajectoryContent(state: ChatUiState, modifier: Modifier = Modifier) {
         }
         Row(
             modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp),
-            horizontalArrangement = Arrangement.End,
+            verticalAlignment = Alignment.CenterVertically,
         ) {
+            Box(
+                modifier = Modifier
+                    .height(28.dp)
+                    .clip(RoundedCornerShape(8.dp))
+                    .clickable { toolsOnly = !toolsOnly }
+                    .padding(horizontal = 6.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    "仅工具调用",
+                    color = if (toolsOnly) DshColors.accent else DshColors.labelTertiary,
+                    fontSize = 12.sp,
+                    lineHeight = 18.sp,
+                )
+            }
+            Spacer(Modifier.weight(1f))
             Box(
                 modifier = Modifier
                     .width(170.dp)
@@ -162,17 +195,23 @@ fun TrajectoryContent(state: ChatUiState, modifier: Modifier = Modifier) {
             }
         }
         Spacer(Modifier.height(10.dp))
-        if (shown.isEmpty()) {
-            Box(Modifier.fillMaxWidth().padding(top = 48.dp), contentAlignment = Alignment.Center) {
+        if (allEntries == null) {
+            Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
+                Text("正在加载轨迹…", color = DshColors.labelTertiary, fontSize = 13.sp, lineHeight = 20.sp)
+            }
+        } else if (shown.isEmpty()) {
+            Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
                 Text(
-                    if (state.historyLoading) "正在加载轨迹…" else if (query.isNotBlank()) "没有匹配的轨迹" else "暂无轨迹",
+                    if (query.isNotBlank() || toolsOnly) "没有匹配的轨迹" else "暂无轨迹",
                     color = DshColors.labelTertiary,
                     fontSize = 13.sp,
                     lineHeight = 20.sp,
                 )
             }
         } else {
-            shown.forEach { entry -> TrajectoryRow(entry) }
+            LazyColumn(Modifier.fillMaxWidth().weight(1f)) {
+                items(shown, key = { it.id }) { entry -> TrajectoryRow(entry) }
+            }
         }
     }
 }

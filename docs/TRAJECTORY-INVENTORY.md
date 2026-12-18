@@ -20,3 +20,10 @@
 - 顶部柱状/耗时图与四个筛选 dropdown 交互；turn/step 分组、折叠、只工具调用标记；
 - 虚拟化列表/分页（当前一次性 Column 约百行，首次切换可能有 1–2 秒卡顿）；
 - 点击行展开详情、与对话页滚动位置互通、搜索防抖/高亮。
+
+## v0.32.0：轨迹后台构建 + LazyColumn + 仅工具调用筛选
+- `buildTrajectoryEntries` 现在在 `Dispatchers.Default` 后台执行（`LaunchedEffect(state.historyRecords, selectedSessionId)`），先显示「正在加载轨迹…」，完成后写 `entries`；新增 log `DshTrajectory trajectory rows=132 in 130ms`（130ms 是后台构建时间，不再是主线程重组阻塞）。
+- 列表改用 `LazyColumn(items, key=id)`，只为视口行组合；过滤结果用 `remember(allEntries, query, toolsOnly)`。
+- 搜索行左侧新增「仅工具调用」toggle（高28、横向6 padding、12/18，选中 accent，未选 labelTertiary）：只保留 `TrajectoryKind.Tool` 行；可与搜索叠加，空态显示「没有匹配的轨迹」。
+- 真机：切换「轨迹」打完 132 行 log=130ms，截图 `chat-v32-trajectory.png`；uiautomator 可见「仅工具调用」。
+- 仍未做：滤镜/柱状图/分组折叠/行详情，且顶部四个标签仍占位。

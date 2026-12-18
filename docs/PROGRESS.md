@@ -647,3 +647,18 @@
 
 - 轨迹：柱状图/筛选 dropdown/分组折叠/仅工具调用/行详情/虚拟列表。
 - WebSocket 流式、加载更早、工具详细卡、右侧面板、设置主要仍静态。
+
+## 2026-12-19 · 第 32 轮 — 轨迹后台构建 + LazyColumn + 仅工具调用筛选（v0.32.0）
+
+### 本轮完成
+
+- `buildTrajectoryEntries` 移到 `Dispatchers.Default`（LaunchedEffect(historyRecords, sessionId)）；加载中显示「正在加载轨迹…」；log `DshTrajectory trajectory rows=132 in 130ms`。
+- 轨迹列表改 `LazyColumn(items, key=id)`，过滤结果 remember(allEntries, query, toolsOnly)。
+- 搜索行左侧新增「仅工具调用」toggle（accent 选中态，12/18，h28），只显示 Tool 行；可叠加搜索；无结果显示「没有匹配的轨迹」。
+- 真机：装后切轨迹 log 132 行 130ms；截图 `chat-v32-trajectory.png`；uiautomator 有「仅工具调用」。
+- 更新 `docs/TRAJECTORY-INVENTORY.md`；单测 20 条过；v0.32.0（versionCode 33）bump + CHANGELOG，待发版。
+
+### 未做 / 下轮
+
+- 轨迹仍缺柱状概览/筛选 dropdown/分组折叠/行详情；顶部四标签仍占位。
+- WebSocket 流式、加载更早、工具详细卡、右侧面板、设置剩余动作。
