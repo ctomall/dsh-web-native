@@ -2,6 +2,7 @@
 
 package dev.dsh.webnative.ui.chat
 
+import android.util.Log
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -62,6 +63,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
@@ -75,10 +77,15 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.dsh.webnative.data.BackendStatus
+import dev.dsh.webnative.data.DshApiClient
+import dev.dsh.webnative.data.DshConnectionStore
+import dev.dsh.webnative.data.displayTitle
 import dev.dsh.webnative.ui.icons.DshIcons
 import dev.dsh.webnative.ui.icons.DshBrand
 import dev.dsh.webnative.ui.icons.DshPermissionIcons
 import dev.dsh.webnative.ui.sidebar.SidebarDrawer
+import dev.dsh.webnative.ui.sidebar.SidebarSessionItem
 import dev.dsh.webnative.ui.theme.DshColors
 
 /**
@@ -96,6 +103,36 @@ fun ChatScreen(
     val scrollState = rememberScrollState()
     var ui by remember { mutableStateOf(initialState) }
     val scrimInteraction = remember { MutableInteractionSource() }
+    val context = LocalContext.current
+    val connection = remember { DshConnectionStore.load(context) }
+
+    LaunchedEffect(connection) {
+        if (connection == null) {
+            ui = ui.copy(backendStatus = BackendStatus.NotConfigured)
+            return@LaunchedEffect
+        }
+        ui = ui.copy(backendStatus = BackendStatus.Loading)
+        try {
+            val fetched = DshApiClient(connection).listSessions()
+            Log.i("DshBackend", "session/list ok: ${fetched.size} sessions")
+            for (s in fetched) {
+                Log.i("DshBackend", "  ${s.sessionId} title=${s.title} blank=${s.blank} goal=${s.goalObjective?.take(24)}")
+            }
+            val selected = ui.selectedSessionId?.takeIf { id -> fetched.any { it.sessionId == id } }
+                ?: fetched.firstOrNull { it.title == ui.title }?.sessionId
+                ?: fetched.firstOrNull { !it.title.isNullOrBlank() }?.sessionId
+                ?: fetched.firstOrNull()?.sessionId
+            ui = ui.copy(
+                sessions = fetched,
+                selectedSessionId = selected,
+                backendStatus = BackendStatus.Ready(fetched.size),
+            )
+        } catch (t: Throwable) {
+            Log.w("DshBackend", "session/list failed: ${t.javaClass.simpleName}: ${t.message}")
+            ui = ui.copy(backendStatus = BackendStatus.Failed(t.message ?: "连接 DSH 失败"))
+        }
+    }
+
     val sidebarTransition = updateTransition(targetState = ui.sidebarOpen, label = "sidebar")
     val sidebarFraction by sidebarTransition.animateFloat(
         transitionSpec = {
@@ -184,7 +221,10 @@ fun ChatScreen(
                     .graphicsLayer { translationX = -(1f - sidebarFraction) * 280.dp.toPx() },
                 onClose = { ui = ui.closeSidebar() },
                 onNewChat = { ui = ui.openHome() },
-                onSessionClick = { ui = ui.openChat() },
+                sessions = ui.sessions.takeIf { it.isNotEmpty() }
+                    ?.map { SidebarSessionItem(it.sessionId, it.displayTitle) },
+                selectedSessionId = ui.selectedSessionId,
+                onSessionClick = { id -> ui = ui.selectSession(id) },
             )
         }
 

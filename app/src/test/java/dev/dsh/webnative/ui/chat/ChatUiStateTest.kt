@@ -92,6 +92,13 @@ class ChatUiStateTest {
     }
 
     @Test
+    fun selectSessionUpdatesIdAndClosesSidebar() {
+        val selected = ChatUiState().toggleSidebar().selectSession("session-123")
+        assertEquals("session-123", selected.selectedSessionId)
+        assertFalse(selected.sidebarOpen)
+    }
+
+    @Test
     fun submitWithSelectedModelAppendsUserMessageAndClearsDraft() {
         val state = ChatUiState()
             .withDraft("新的一条消息\n")

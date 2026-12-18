@@ -281,3 +281,24 @@
 - 通过 CDP 给 `window.fetch` 打补丁 + reload 捕获 38 条请求：DSH 全部是 `POST api/<...>` JSON-RPC 风格。成功/失败样例、请求体、`session/list` / `agentPresets/list` / `goals/get` 的真实返回结构都写入 `docs/BACKEND-RESEARCH.md`。
 - 无 cookie POST → 401；用浏览器 `dsh-auth-*` HttpOnly cookie → 200 + 11,496 bytes 真实 session 列表。确认原生客户端可直连（不需要浏览器 JS）。
 - 下一轮铁定先做：Android `DshApiClient`、真实 session 列表进侧栏、goal / 模型目录；再继续抓消息 / 流式协议。cookie 与 token 不入库。
+
+## 2026-12-18 · 第 11 轮 — 真实 `session/list` 接入侧栏（v0.11.0）
+
+### 本轮完成（后端第一段落地）
+
+- 新增 `data/DshApiClient.kt`：`suspend fun listSessions()`，`POST {base}/api/session/list`，JSON-RPC 信封，`HttpURLConnection` + org.json；超时 8s/15s；错误 HTTP code / `result.ok=false` 都抛带片段消息。
+- 新增 `data/DshModels.kt`：`DshSessionSummary`（id/title/cwd/updatedAt/running/blank/agentPreset/goalObjective/token 计数）、`displayTitle`、`BackendStatus`。
+- 新增 `data/DshConnection.kt`：`DshConnection(baseUrl,cookie)` + SharedPreferences store（`dsh_connection`）。**仅 debug** 的 MainActivity 可从 `dsh_base`/`dsh_cookie` intent extras 写入（登录 UI 之前的本地验证钩子）。
+- `ChatUiState` 新字段 `sessions` / `selectedSessionId` / `backendStatus`；`selectSession(id)`。`ChatScreen` LaunchedEffect(connection) 拉 `session/list` → 写 sessions、挑当前标题对应 session 为选中、logcat 打 `DshBackend`；失败写 Failed。
+- `SidebarDrawer` 改成数据驱动：`SidebarSessionItem(id,title)` + `sessions` / `selectedSessionId`；没有连接时保留原样例，接上后显示真实 8 条（3 个 blank「新会话」+ 5 个原标题 + 1 个「未命名会话」），按真实 sessionId 高亮当前「用安卓原生复刻 dsh 手机端」。
+- 验证：`adb reverse tcp:53999 tcp:53999`；从 CDP cookie 取 `dsh-auth-*`，am start extras 注入；logcat `session/list ok: 8 sessions`，逐条标题与实际 API 一致。截图 `chat-v11-backend-sessions.png`（聊天上方 + 侧栏真数据）。
+- 正常重启（无 extras）仍能读取 SharedPreferences 并成功 `session/list ok: 8 sessions` —— 持久化 OK。
+- 单测 **13** 条过：+`selectSession` 状态测试、+`DshModelsTest.displayTitle` 三态回退。
+- 新增 `docs/BACKEND-INTEGRATION.md`；v0.11.0（versionCode 12）bump + CHANGELOG，准备发版。
+
+### 已知限制（诚实清单）
+
+- 没有登录/配置 UI：release 用户暂时不能连真实 DSH；debug 只能 adb extras。下轮做「连接 DSH」（host + 带 token 入口 URL → 取/存 HttpOnly cookie → 测试连接）。
+- 只有 `session/list` 是真数据。`selectSession` 只改 selectedSessionId（高亮），聊天正文/标题/GoalBar 仍是样例；goal、模型目录、工作区列表、消息/流式还没接。
+- `BackendStatus` 已在 state 里，但 UI 尚无未连接/失败/已连接提示。
+- cookie 未入库（仅模拟器私有 prefs）；没有把 `_request` 换成真实分页参数（与抓包一致的空对象）。

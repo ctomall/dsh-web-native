@@ -3,6 +3,8 @@ package dev.dsh.webnative.ui.chat
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import dev.dsh.webnative.data.BackendStatus
+import dev.dsh.webnative.data.DshSessionSummary
 
 enum class PermissionMode(val label: String) {
     ReadOnly("仅可查看"),
@@ -118,6 +120,9 @@ object SampleChat {
 data class ChatUiState(
     val title: String = SampleChat.TITLE,
     val timeline: List<ChatTimelineItem> = SampleChat.timeline,
+    val sessions: List<DshSessionSummary> = emptyList(),
+    val selectedSessionId: String? = null,
+    val backendStatus: BackendStatus = BackendStatus.NotConfigured,
     val screen: AppScreen = AppScreen.Chat,
     val draft: String = "",
     val permission: PermissionMode = PermissionMode.WorkspaceWrite,
@@ -135,6 +140,17 @@ data class ChatUiState(
     val canSend: Boolean get() = draft.isNotBlank()
 
     fun withDraft(value: String): ChatUiState = copy(draft = value)
+
+    fun selectSession(sessionId: String): ChatUiState = copy(
+        selectedSessionId = sessionId,
+        screen = AppScreen.Chat,
+        sidebarOpen = false,
+        permissionMenuOpen = false,
+        modelMenuOpen = false,
+        workspaceMenuOpen = false,
+        modeMenuOpen = false,
+        moreMenuOpen = false,
+    )
 
     fun togglePermissionMenu(): ChatUiState =
         copy(

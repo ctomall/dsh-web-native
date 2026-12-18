@@ -49,12 +49,14 @@ private val SIDEBAR_WORKSPACES = listOf(
     "默认工作区",
 )
 
+data class SidebarSessionItem(val id: String, val title: String)
+
 private val SIDEBAR_SESSIONS = listOf(
-    "用安卓原生复刻 dsh 手机端",
-    "WhatsApp伴侣正式版开发与在线升级",
-    "聊城市竖屏唯美宣传片",
-    "图片剪辑30秒竖屏英文视频，增加高级运镜",
-    "湿巾工厂竖屏英文宣传片",
+    SidebarSessionItem("sample-0", "用安卓原生复刻 dsh 手机端"),
+    SidebarSessionItem("sample-1", "WhatsApp伴侣正式版开发与在线升级"),
+    SidebarSessionItem("sample-2", "聊城市竖屏唯美宣传片"),
+    SidebarSessionItem("sample-3", "图片剪辑30秒竖屏英文视频，增加高级运镜"),
+    SidebarSessionItem("sample-4", "湿巾工厂竖屏英文宣传片"),
 )
 
 /**
@@ -67,9 +69,13 @@ fun SidebarDrawer(
     modifier: Modifier = Modifier,
     onClose: () -> Unit = {},
     onNewChat: () -> Unit = {},
+    sessions: List<SidebarSessionItem>? = null,
+    selectedSessionId: String? = null,
     onSessionClick: (String) -> Unit = {},
 ) {
     val swallowInteraction = remember { MutableInteractionSource() }
+    val sessionRows = sessions ?: SIDEBAR_SESSIONS
+    val activeSessionId = selectedSessionId ?: if (sessions == null) sessionRows.firstOrNull()?.id else null
     Column(
         modifier = modifier
             .width(280.dp)
@@ -87,7 +93,12 @@ fun SidebarDrawer(
         NavSection()
         Spacer(Modifier.height(10.dp))
         WorkspaceHeader()
-        WorkspaceAndSessions(Modifier.weight(1f).fillMaxWidth(), onSessionClick = onSessionClick)
+        WorkspaceAndSessions(
+            modifier = Modifier.weight(1f).fillMaxWidth(),
+            sessions = sessionRows,
+            selectedSessionId = activeSessionId,
+            onSessionClick = onSessionClick,
+        )
         BottomMoreRow()
         Spacer(Modifier.height(4.dp))
     }
@@ -260,15 +271,20 @@ private fun HeaderIcon(icon: ImageVector, description: String) {
 }
 
 @Composable
-private fun WorkspaceAndSessions(modifier: Modifier = Modifier, onSessionClick: (String) -> Unit = {}) {
+private fun WorkspaceAndSessions(
+    modifier: Modifier = Modifier,
+    sessions: List<SidebarSessionItem>,
+    selectedSessionId: String?,
+    onSessionClick: (String) -> Unit = {},
+) {
     Column(modifier.verticalScroll(rememberScrollState())) {
         SIDEBAR_WORKSPACES.forEachIndexed { index, name ->
             if (index > 0) Spacer(Modifier.height(4.dp))
             WorkspaceRow(name, isDefault = index == SIDEBAR_WORKSPACES.lastIndex)
         }
-        SIDEBAR_SESSIONS.forEachIndexed { index, title ->
+        sessions.forEach { item ->
             Spacer(Modifier.height(2.dp))
-            SessionRow(title, selected = index == 0, onClick = { onSessionClick(title) })
+            SessionRow(item.title, selected = item.id == selectedSessionId, onClick = { onSessionClick(item.id) })
         }
         Spacer(Modifier.height(16.dp))
     }

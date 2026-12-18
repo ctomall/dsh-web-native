@@ -2,6 +2,13 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.11.0 — 2026-12-18
+
+- **开始接真实 DSH**：新增原生 `DshApiClient`（HttpURLConnection + org.json，`POST api/session/list` JSON-RPC）和连接配置存储（仅 debug 经 adb extras 注入）。
+- 侧栏会话列表改为真实数据：8 条真实会话（3 个「新会话」、5 个原标题、1 个「未命名会话」），当前会话按 sessionId 高亮；未连接时仍回退样例。
+- 模拟器端到端验证：logcat `session/list ok: 8 sessions`；正常重启不带 extras 仍可（SharedPreferences 持久化）。
+- 单测 13 条；仍只有 session/list 是真实数据，goal/消息/模型尚未接，无登录 UI。
+
 ## v0.10.0 — 2026-12-18
 
 - 新增聊天页顶栏 ⋯「更多操作」菜单：复制会话为 Markdown、下载 Session 日志、复制 Session ID、在应用中打开、反馈（含两处分隔与图标）。
