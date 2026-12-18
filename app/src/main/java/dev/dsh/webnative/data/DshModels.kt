@@ -1,5 +1,7 @@
 package dev.dsh.webnative.data
 
+import org.json.JSONObject
+
 /** One item from the real DSH `session/list` RPC (projected values flattened for the UI). */
 data class DshSessionSummary(
     val sessionId: String,
@@ -18,9 +20,53 @@ data class DshSessionSummary(
 val DshSessionSummary.displayTitle: String
     get() = title?.takeIf { it.isNotBlank() } ?: if (blank) "新会话" else "未命名会话"
 
+/** Flattened fields from the real `session/projections` values (stats / goal / pressure). */
+data class DshProjectionSummary(
+    val title: String?,
+    val goalObjective: String?,
+    val turns: Int,
+    val steps: Int,
+    val decodeTokens: Long,
+    val decodeMs: Long,
+    val uncachedInputTokens: Long,
+    val outputTokens: Long,
+    val cacheReadTokens: Long,
+    val pressureTokens: Long,
+    val contextWindow: Long,
+    val permission: String?,
+) {
+    val tokensPerSecond: Int
+        get() = if (decodeMs > 0) (decodeTokens * 1000 / decodeMs).toInt() else 0
+
+    val totalTokens: Long
+        get() = uncachedInputTokens + outputTokens + cacheReadTokens
+
+    val cacheHitPercent: Int
+        get() {
+            val input = uncachedInputTokens + cacheReadTokens
+            return if (input > 0) (cacheReadTokens * 100 / input).toInt() else 0
+        }
+
+    val contextPercent: Int
+        get() = if (contextWindow > 0) (pressureTokens * 100 / contextWindow).toInt() else 0
+}
+
 sealed interface BackendStatus {
     data object NotConfigured : BackendStatus
     data object Loading : BackendStatus
     data class Ready(val count: Int) : BackendStatus
     data class Failed(val message: String) : BackendStatus
 }
+
+data class DshHistoryRecord(
+    val seq: Long,
+    val time: Long,
+    val type: String,
+    val data: JSONObject,
+)
+
+data class DshHistoryPage(
+    val cursor: Long,
+    val hasMore: Boolean,
+    val records: List<DshHistoryRecord>,
+)

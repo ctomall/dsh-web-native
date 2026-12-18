@@ -2,6 +2,13 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.13.0 — 2026-12-18
+
+- 接入真实 `session/projections`：GoalBar 目标、标题、权限、StatsDock 的轮次/步数/tok/s/token/缓存/上下文占比全部来自 DSH。
+- 新增 `sessionProjections()` 与 `DshProjectionSummary` 派生值；无连接时仍回退样例。
+- 新增 `session/page` 原生客户端（最新页 336 records / cursor 528 / hasMore true）并验证 log；暂未映射 UI 时间线。
+- 单测 15 条全过。
+
 ## v0.12.0 — 2026-12-18
 
 - 新增原生「连接 DSH」对话框：从侧边栏底部「更多」打开，粘贴 `dsh web` 带 token 的入口链接，原生 GET 换 `dsh-auth-*` cookie，验证 `session/list` 后保存并重载真实会话。

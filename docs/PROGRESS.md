@@ -328,3 +328,22 @@
 
 - 仅 session/list 真数据；会话切换仍只改高亮；GoalBar/模型/工具事件/消息未接。
 - 对话框没有「清除连接 / 重新登录」；「更多」原来是账号菜单，这里暂借用为连接入口；无连接成功 toast。
+
+## 2026-12-18 · 第 13 轮 — 真实 projections 接入 GoalBar / 统计 / 标题 / 权限（v0.13.0）
+
+### 本轮完成
+
+- 学会并调通 `POST api/session/projections`（args `{request:{sessionId}}`）→ 真 `title`、`goal.objective`、`sessionStats`、`tokenUsage`、`contextPressure`、`permissions.currentValue`。
+- 派生数与线上截图一致：`decodeTokens*1000/decodeMs` = 289 tok/s；total 7,600,727 → 7.6M；缓存 98%；上下文 17%；permission `danger-full-access` → `PermissionMode.FullAccess`。
+- `DshApiClient.sessionProjections()`；`DshProjectionSummary`（带派生值）；`ChatUiState.projection / goalObjective`；`ChatScreen` 在 session/list 后逐会话拉 projections → 更新 title / goalObjective / permission / projection。
+- GoalBar 用 `state.goalObjective ?: SampleChat.GOAL_OBJECTIVE`；StatsDock 用真 projection（无则回退样例）；`ChatComposer→InputBar→StatsDock` 参数透传。
+- 新增 `DshApiClient.sessionPage()`（args `{request:{address:{kind:"session",sessionId}, beforeSeq?}}` → cursor/hasMore/records）；目前只打 log（`session/page ok: records=336 cursor=528 hasMore=true`）尚未映射成时间线。**全史已拉通**：两页 529 条（latest 336 seq193..528 + beforeSeq=193 → 193 seq0..192），`.tmp/dsh-web-ref/refs/session-full-history.json`。
+- 查清 web 时间线是客户端从 events 聚合（`user/message` 过滤 system-reminder；ask_user_question tool call+result 拼用户气泡；assistant 64 条仅 1 条有 text；工具→process 摘要），为下轮映射存了完整数据与思路。
+- 真机 log：`session/list ok: 8 sessions` → `session/projections ok: turns=2 …` → `session/page ok: records=336 …`。
+- 截图 `chat-v13-projection-data.png`（与 07 仍 12.47/9.6%，因为样例值本来就等于真投影值，界面像素相同）；新增 projection 派生值单测，总 **15** 条全过。
+- 新文档 `docs/BACKEND-PROJECTIONS.md`；v0.13.0（versionCode 14）bump + CHANGELOG，待发版。
+
+### 未做 / 下轮
+
+- session/page → ChatTimelineItem 映射（user/assistant/ask_user_question/流程摘要/错误/耗时）→ 替换 SampleChat 时间线；「加载更早」分页。
+- selectSession 切换仍不拉 projections/正文。

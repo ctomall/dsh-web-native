@@ -32,6 +32,67 @@ class DshApiClient(private val connection: DshConnection) {
         }
     }
 
+    /**
+     * `session/projections` for one session: real title, goal objective,
+     * sessionStats, tokenUsage, contextPressure and permissions.
+     */
+    suspend fun sessionProjections(sessionId: String): DshProjectionSummary = withContext(Dispatchers.IO) {
+        val value = rpc(
+            "session/projections",
+            JSONObject().put("request", JSONObject().put("sessionId", sessionId)),
+        )
+        val values = value.optJSONObject("values") ?: JSONObject()
+        val stats = values.optJSONObject("sessionStats")
+        val usage = values.optJSONObject("tokenUsage")
+        val pressure = values.optJSONObject("contextPressure")
+        val rawGoal = values.optJSONObject("goal")
+        val goal = rawGoal?.optJSONObject("goal") ?: rawGoal
+        DshProjectionSummary(
+            title = (values.opt("title") as? String)?.takeIf { it.isNotBlank() },
+            goalObjective = (goal?.opt("objective") as? String)?.takeIf { it.isNotBlank() },
+            turns = stats?.optInt("turns", 0) ?: 0,
+            steps = stats?.optInt("steps", 0) ?: 0,
+            decodeTokens = stats?.optLong("decodeTokens", 0) ?: 0,
+            decodeMs = stats?.optLong("decodeMs", 0) ?: 0,
+            uncachedInputTokens = usage?.optLong("uncachedInputTokens", 0) ?: 0,
+            outputTokens = usage?.optLong("outputTokens", 0) ?: 0,
+            cacheReadTokens = usage?.optLong("cacheReadTokens", 0) ?: 0,
+            pressureTokens = pressure?.optLong("pressureTokens", 0) ?: 0,
+            contextWindow = pressure?.optLong("contextWindow", 0) ?: 0,
+            permission = (values.optJSONObject("permissions")?.opt("currentValue") as? String),
+        )
+    }
+
+    /**
+     * `session/page` — one message-aligned history page (default = latest page).
+     * Pass the returned cursor as [beforeSeq] to load the earlier page.
+     */
+    suspend fun sessionPage(sessionId: String, beforeSeq: Long? = null): DshHistoryPage = withContext(Dispatchers.IO) {
+        val request = JSONObject()
+            .put("address", JSONObject().put("kind", "session").put("sessionId", sessionId))
+        if (beforeSeq != null) request.put("beforeSeq", beforeSeq)
+        val value = rpc("session/page", JSONObject().put("request", request))
+        val array = value.optJSONArray("records") ?: JSONArray()
+        val records = buildList {
+            for (i in 0 until array.length()) {
+                val event = array.optJSONObject(i)?.optJSONObject("event") ?: continue
+                add(
+                    DshHistoryRecord(
+                        seq = event.optLong("seq"),
+                        time = event.optLong("time"),
+                        type = event.optString("type"),
+                        data = event.optJSONObject("data") ?: JSONObject(),
+                    ),
+                )
+            }
+        }
+        DshHistoryPage(
+            cursor = value.optLong("cursor"),
+            hasMore = value.optBoolean("hasMore", false),
+            records = records,
+        )
+    }
+
     private fun rpc(method: String, args: JSONObject): JSONObject {
         val endpoint = URL(connection.baseUrl.trimEnd('/') + "/api/" + method)
         val conn = (endpoint.openConnection() as HttpURLConnection).apply {

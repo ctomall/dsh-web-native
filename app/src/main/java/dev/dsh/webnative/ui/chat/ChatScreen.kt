@@ -85,6 +85,7 @@ import dev.dsh.webnative.data.DshApiClient
 import dev.dsh.webnative.data.DshAuthClient
 import dev.dsh.webnative.data.DshConnection
 import dev.dsh.webnative.data.DshConnectionStore
+import dev.dsh.webnative.data.DshProjectionSummary
 import dev.dsh.webnative.data.displayTitle
 import dev.dsh.webnative.ui.icons.DshIcons
 import dev.dsh.webnative.ui.icons.DshBrand
@@ -93,6 +94,7 @@ import dev.dsh.webnative.ui.sidebar.SidebarDrawer
 import dev.dsh.webnative.ui.sidebar.SidebarSessionItem
 import dev.dsh.webnative.ui.theme.DshColors
 import kotlinx.coroutines.launch
+import java.util.Locale
 
 /**
  * First 1:1 target: the DSH web mobile chat conversation screen (390×844 CSS px reference).
@@ -129,11 +131,39 @@ fun ChatScreen(
                 ?: fetched.firstOrNull { it.title == ui.title }?.sessionId
                 ?: fetched.firstOrNull { !it.title.isNullOrBlank() }?.sessionId
                 ?: fetched.firstOrNull()?.sessionId
+            val selectedSummary = fetched.firstOrNull { it.sessionId == selected }
             ui = ui.copy(
                 sessions = fetched,
                 selectedSessionId = selected,
                 backendStatus = BackendStatus.Ready(fetched.size),
+                title = selectedSummary?.title ?: ui.title,
+                goalObjective = selectedSummary?.goalObjective ?: ui.goalObjective,
             )
+            if (selected != null) {
+                try {
+                    val projection = DshApiClient(currentConnection).sessionProjections(selected)
+                    Log.i(
+                        "DshBackend",
+                        "session/projections ok: turns=${projection.turns} steps=${projection.steps} " +
+                            "tok/s=${projection.tokensPerSecond} total=${projection.totalTokens} " +
+                            "cache=${projection.cacheHitPercent}% ctx=${projection.contextPercent}% " +
+                            "perm=${projection.permission}",
+                    )
+                    ui = ui.copy(
+                        projection = projection,
+                        title = projection.title ?: ui.title,
+                        goalObjective = projection.goalObjective ?: ui.goalObjective,
+                        permission = permissionModeFromWire(projection.permission) ?: ui.permission,
+                    )
+                    val history = DshApiClient(currentConnection).sessionPage(selected)
+                    Log.i(
+                        "DshBackend",
+                        "session/page ok: records=${history.records.size} cursor=${history.cursor} hasMore=${history.hasMore}",
+                    )
+                } catch (t: Throwable) {
+                    Log.w("DshBackend", "session/projections failed: ${t.javaClass.simpleName}: ${t.message}")
+                }
+            }
         } catch (t: Throwable) {
             Log.w("DshBackend", "session/list failed: ${t.javaClass.simpleName}: ${t.message}")
             ui = ui.copy(backendStatus = BackendStatus.Failed(t.message ?: "连接 DSH 失败"))
@@ -329,6 +359,20 @@ private fun connectionStatusText(status: BackendStatus): String = when (status) 
     BackendStatus.Loading -> "正在连接…"
     is BackendStatus.Ready -> "已连接 · ${status.count} 个会话"
     is BackendStatus.Failed -> "连接失败：${status.message}"
+}
+
+private fun permissionModeFromWire(value: String?): PermissionMode? = when (value) {
+    "read-only" -> PermissionMode.ReadOnly
+    "workspace-write" -> PermissionMode.WorkspaceWrite
+    "danger-full-access" -> PermissionMode.FullAccess
+    else -> null
+}
+
+private fun compactTokens(value: Long): String = when {
+    value >= 1_000_000_000 -> String.format(Locale.US, "%.1fB", value / 1_000_000_000.0)
+    value >= 1_000_000 -> String.format(Locale.US, "%.1fM", value / 1_000_000.0)
+    value >= 1_000 -> String.format(Locale.US, "%.1fK", value / 1_000.0)
+    else -> value.toString()
 }
 
 /**
@@ -981,7 +1025,7 @@ private fun ChatComposer(
     onSend: () -> Unit,
 ) {
     Column(Modifier.fillMaxWidth()) {
-        GoalBar(Modifier.fillMaxWidth().padding(horizontal = 32.dp))
+        GoalBar(objective = state.goalObjective, modifier = Modifier.fillMaxWidth().padding(horizontal = 32.dp))
         Spacer(Modifier.height(6.dp))
         InputBar(
             state = state,
@@ -994,7 +1038,7 @@ private fun ChatComposer(
 }
 
 @Composable
-private fun GoalBar(modifier: Modifier = Modifier) {
+private fun GoalBar(objective: String? = null, modifier: Modifier = Modifier) {
     val shape = RoundedCornerShape(12.dp)
     Row(
         modifier = modifier
@@ -1016,7 +1060,7 @@ private fun GoalBar(modifier: Modifier = Modifier) {
         )
         Spacer(Modifier.width(10.dp))
         Text(
-            text = "新建独立的 Kotlin + Jetpack Compose 原生 Android 工程，把当前 DSH 网页手机版的全部页面、视觉 UI、交互动效 1:1 复刻。",
+            text = objective ?: SampleChat.GOAL_OBJECTIVE,
             color = DshColors.labelPrimaryDimmed,
             fontSize = 13.sp,
             lineHeight = 20.sp,
@@ -1059,7 +1103,10 @@ private fun InputBar(
             onModelClick = onModelClick,
             onSend = onSend,
         )
-        StatsDock(Modifier.fillMaxWidth().height(26.dp).padding(top = 4.dp).padding(horizontal = 16.dp))
+        StatsDock(
+            projection = state.projection,
+            modifier = Modifier.fillMaxWidth().height(26.dp).padding(top = 4.dp).padding(horizontal = 16.dp),
+        )
     }
 }
 
@@ -1627,15 +1674,20 @@ private val CheckMark: ImageVector by lazy {
 }
 
 @Composable
-private fun StatsDock(modifier: Modifier = Modifier) {
+private fun StatsDock(projection: DshProjectionSummary? = null, modifier: Modifier = Modifier) {
+    val cycles = projection?.let { "${it.turns} 轮 ${it.steps} 步 · ${it.tokensPerSecond} tok/s" }
+        ?: "2 轮 64 步 · 289 tok/s"
+    val tokens = projection?.let { "${compactTokens(it.totalTokens)} tok · 缓存命中 ${it.cacheHitPercent}%" }
+        ?: "7.6M tok · 缓存命中 98%"
+    val contextPercent = projection?.contextPercent ?: 17
     ShrinkRow(
         gap = 12.dp,
         fixedCount = 1,
         modifier = modifier,
     ) {
-        StatPill(DshIcons.gaugeOutlineRegular, "2 轮 64 步 · 289 tok/s")
-        StatPill(DshIcons.databaseOutlineRegular, "7.6M tok · 缓存命中 98%")
-        StatPill(null, "17%", ringProgress = 0.17f)
+        StatPill(DshIcons.gaugeOutlineRegular, cycles)
+        StatPill(DshIcons.databaseOutlineRegular, tokens)
+        StatPill(null, "$contextPercent%", ringProgress = contextPercent / 100f)
     }
 }
 

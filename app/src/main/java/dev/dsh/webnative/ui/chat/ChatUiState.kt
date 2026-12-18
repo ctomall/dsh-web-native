@@ -4,6 +4,7 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.dsh.webnative.data.BackendStatus
+import dev.dsh.webnative.data.DshProjectionSummary
 import dev.dsh.webnative.data.DshSessionSummary
 
 enum class PermissionMode(val label: String) {
@@ -124,6 +125,8 @@ data class ChatUiState(
     val selectedSessionId: String? = null,
     val backendStatus: BackendStatus = BackendStatus.NotConfigured,
     val connectionDialogOpen: Boolean = false,
+    val projection: DshProjectionSummary? = null,
+    val goalObjective: String? = null,
     val screen: AppScreen = AppScreen.Chat,
     val draft: String = "",
     val permission: PermissionMode = PermissionMode.WorkspaceWrite,
