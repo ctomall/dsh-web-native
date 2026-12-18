@@ -73,6 +73,7 @@ fun SidebarDrawer(
     selectedSessionId: String? = null,
     onSessionClick: (String) -> Unit = {},
     onMoreClick: () -> Unit = {},
+    onAutomationClick: () -> Unit = {},
 ) {
     val swallowInteraction = remember { MutableInteractionSource() }
     val sessionRows = sessions ?: SIDEBAR_SESSIONS
@@ -91,7 +92,7 @@ fun SidebarDrawer(
         Spacer(Modifier.height(18.dp))
         NewChatButton(onClick = onNewChat)
         Spacer(Modifier.height(18.dp))
-        NavSection()
+        NavSection(onAutomationClick = onAutomationClick)
         Spacer(Modifier.height(10.dp))
         WorkspaceHeader()
         WorkspaceAndSessions(
@@ -199,22 +200,22 @@ private fun NewChatButton(onClick: () -> Unit) {
 }
 
 @Composable
-private fun NavSection() {
+private fun NavSection(onAutomationClick: () -> Unit = {}) {
     Column(Modifier.fillMaxWidth().padding(horizontal = 3.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
         NavRow(DshIcons.pluginPinwheelOutlineRegular, "插件")
-        NavRow(DshIcons.clockOutlineRegular, "自动化任务", pinned = true)
+        NavRow(DshIcons.clockOutlineRegular, "自动化任务", pinned = true, onClick = onAutomationClick)
         NavRow(DshIcons.appsAddOutlineRegular, "更多")
     }
 }
 
 @Composable
-private fun NavRow(icon: ImageVector, label: String, pinned: Boolean = false) {
+private fun NavRow(icon: ImageVector, label: String, pinned: Boolean = false, onClick: () -> Unit = {}) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .height(32.dp)
             .clip(RoundedCornerShape(12.dp))
-            .clickable {},
+            .clickable(onClick = onClick),
     ) {
         Row(
             modifier = Modifier.align(Alignment.CenterStart).padding(start = 9.dp, end = 38.dp),

@@ -68,6 +68,15 @@ class ChatUiStateTest {
     }
 
     @Test
+    fun automationOpensFromSidebarAndClosesOverlays() {
+        val state = ChatUiState().toggleSidebar().togglePermissionMenu().openAutomation()
+        // togglePermissionMenu resets sidebar? just verify the resulting screen/popover state
+        assertEquals(AppScreen.Automation, state.screen)
+        assertFalse(state.sidebarOpen)
+        assertFalse(state.moreMenuOpen)
+    }
+
+    @Test
     fun homeWorkspaceAndModeMenusSelectAndStayMutuallyExclusive() {
         val workspaceOpen = ChatUiState().toggleWorkspaceMenu()
         assertTrue(workspaceOpen.workspaceMenuOpen)

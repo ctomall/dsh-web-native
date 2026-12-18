@@ -13,7 +13,7 @@ enum class PermissionMode(val label: String) {
     FullAccess("完全权限"),
 }
 
-enum class AppScreen { Chat, Home }
+enum class AppScreen { Chat, Home, Automation }
 
 /**
  * One row in the conversation flow. `gapBefore` is the measured top margin
@@ -243,6 +243,16 @@ data class ChatUiState(
 
     fun openChat(): ChatUiState = copy(
         screen = AppScreen.Chat,
+        sidebarOpen = false,
+        permissionMenuOpen = false,
+        modelMenuOpen = false,
+        workspaceMenuOpen = false,
+        modeMenuOpen = false,
+        moreMenuOpen = false,
+    )
+
+    fun openAutomation(): ChatUiState = copy(
+        screen = AppScreen.Automation,
         sidebarOpen = false,
         permissionMenuOpen = false,
         modelMenuOpen = false,

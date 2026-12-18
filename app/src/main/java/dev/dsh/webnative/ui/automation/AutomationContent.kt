@@ -1,0 +1,395 @@
+package dev.dsh.webnative.ui.automation
+
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.AccountTree
+import androidx.compose.material.icons.outlined.Cloud
+import androidx.compose.material.icons.outlined.DateRange
+import androidx.compose.material.icons.outlined.Extension
+import androidx.compose.material.icons.outlined.FitnessCenter
+import androidx.compose.material.icons.outlined.MenuBook
+import androidx.compose.material.icons.outlined.TrackChanges
+import androidx.compose.material.icons.outlined.WbSunny
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import dev.dsh.webnative.ui.chat.ChatUiState
+import dev.dsh.webnative.ui.chat.SidebarOpener
+import dev.dsh.webnative.ui.icons.DshIcons
+import dev.dsh.webnative.ui.theme.DshColors
+
+@Immutable
+private data class AutomationRecommendation(
+    val title: String,
+    val description: String,
+    val schedule: String,
+    val icon: ImageVector,
+)
+
+private val AUTOMATION_RECOMMENDATIONS = listOf(
+    AutomationRecommendation(
+        "每日简报", "汇总工作区最近的变化和待跟进的事，列出今天先做什么。", "工作日 9:00", Icons.Outlined.WbSunny,
+    ),
+    AutomationRecommendation(
+        "每周回顾", "回顾自己这周在工作区做的事，列出没收尾的事和下周先做什么。", "周五 16:00", Icons.Outlined.DateRange,
+    ),
+    AutomationRecommendation(
+        "Issue 扫描", "把新开的 issue 分成 bug、需求、提问，标出重复的和需要回复的。", "工作日 10:00", Icons.Outlined.TrackChanges,
+    ),
+    AutomationRecommendation(
+        "插件兼容检查", "DSH 出新版本时，检查已装的插件和自己做的插件要不要改。", "每天 10:00", Icons.Outlined.Extension,
+    ),
+    AutomationRecommendation(
+        "主题和论文追踪", "搜索关注主题的新消息和 arXiv 新论文，各列几条要点。", "每天 9:00", Icons.Outlined.MenuBook,
+    ),
+    AutomationRecommendation(
+        "分支和 worktree 清理", "列出 PR 已合并或关闭的本地分支和 worktree，确认后再删。", "周五 17:00", Icons.Outlined.AccountTree,
+    ),
+    AutomationRecommendation(
+        "天气和出行", "今天和接下来三天的天气，要带伞或加衣时提一句。", "每天 7:30", Icons.Outlined.Cloud,
+    ),
+    AutomationRecommendation(
+        "一周运动计划", "按目标和每周能练的日子排好下周的运动计划。", "周日 20:00", Icons.Outlined.FitnessCenter,
+    ),
+)
+
+private val FILTER_TABS = listOf("已开启", "已暂停", "已结束", "全部")
+
+/**
+ * The DSH mobile automation-tasks page (empty "已开启" state), reproduced from
+ * the live DOM measured at 390×844 (`docs/reference/measurements/automation-metrics.json`).
+ */
+@Composable
+fun AutomationContent(state: ChatUiState, onStateChange: (ChatUiState) -> Unit) {
+    var filterIndex by remember { mutableStateOf(0) }
+    var query by remember { mutableStateOf("") }
+    val filtered = if (query.isBlank()) {
+        AUTOMATION_RECOMMENDATIONS
+    } else {
+        AUTOMATION_RECOMMENDATIONS.filter {
+            it.title.contains(query, ignoreCase = true) || it.description.contains(query, ignoreCase = true)
+        }
+    }
+    Box(Modifier.fillMaxSize().background(DshColors.bgBase)) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(end = 9.dp)
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp),
+        ) {
+            Spacer(Modifier.height(48.dp))
+            Spacer(Modifier.height(28.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth().height(32.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    "自动化任务",
+                    color = DshColors.labelPrimary,
+                    fontSize = 20.sp,
+                    lineHeight = 28.sp,
+                    fontWeight = FontWeight.Medium,
+                    modifier = Modifier.weight(1f),
+                )
+                NewAutomationActions()
+            }
+            Spacer(Modifier.height(24.dp))
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.height(28.dp),
+            ) {
+                FILTER_TABS.forEachIndexed { index, label ->
+                    Box(
+                        modifier = Modifier
+                            .height(28.dp)
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(
+                                if (index == filterIndex) Color.White.copy(alpha = 0.08f) else Color.Transparent,
+                            )
+                            .clickable { filterIndex = index }
+                            .padding(horizontal = 10.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            label,
+                            color = if (index == filterIndex) DshColors.labelPrimary else DshColors.labelTertiary,
+                            fontSize = 14.sp,
+                            lineHeight = 22.sp,
+                        )
+                    }
+                }
+            }
+            Spacer(Modifier.height(14.dp))
+            AutomationSearchField(query) { query = it }
+            Spacer(Modifier.height(16.dp))
+
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 48.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                EmptyAutomationIllustration()
+                Spacer(Modifier.height(12.dp))
+                Text(
+                    text = when (filterIndex) {
+                        0 -> "没有已开启的自动化任务"
+                        1 -> "没有已暂停的自动化任务"
+                        2 -> "没有已结束的自动化任务"
+                        else -> "还没有自动化任务"
+                    },
+                    color = DshColors.labelTertiary,
+                    fontSize = 14.sp,
+                    lineHeight = 22.4.sp,
+                )
+                Spacer(Modifier.height(24.dp))
+                Box(
+                    modifier = Modifier
+                        .height(36.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .border(1.dp, DshColors.borderL3, RoundedCornerShape(12.dp))
+                        .clickable {}
+                        .padding(horizontal = 14.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text("新建自动化任务", color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp)
+                }
+            }
+            Spacer(Modifier.height(8.dp))
+            Text(
+                "推荐",
+                color = DshColors.labelTertiary,
+                fontSize = 13.sp,
+                lineHeight = 20.sp,
+                fontWeight = FontWeight.Medium,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp),
+            )
+            Spacer(Modifier.height(6.dp))
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                filtered.forEach { item -> AutomationRecommendationRow(item) }
+            }
+            Spacer(Modifier.height(48.dp))
+        }
+        SidebarOpener(
+            modifier = Modifier.align(Alignment.TopStart).padding(start = 12.dp, top = 11.dp),
+            onClick = { onStateChange(state.toggleSidebar()) },
+        )
+    }
+}
+
+@Composable
+private fun NewAutomationActions() {
+    Row(
+        modifier = Modifier.height(32.dp).clip(RoundedCornerShape(12.dp)).background(DshColors.buttonPrimaryFill),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Row(
+            modifier = Modifier.height(32.dp).clickable {}.padding(horizontal = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                DshIcons.plusOutlineMedium,
+                contentDescription = null,
+                tint = Color(0xFF0F1115),
+                modifier = Modifier.size(16.dp),
+            )
+            Spacer(Modifier.width(4.dp))
+            Text("新建", color = Color(0xFF0F1115), fontSize = 13.sp, lineHeight = 20.sp)
+        }
+        Box(modifier = Modifier.size(32.dp).clickable {}, contentAlignment = Alignment.Center) {
+            Icon(
+                DshIcons.chevronDownOutlineRegular,
+                contentDescription = "选择创建方式",
+                tint = Color(0xFF0F1115),
+                modifier = Modifier.size(16.dp),
+            )
+        }
+    }
+}
+
+@Composable
+private fun AutomationSearchField(query: String, onQueryChange: (String) -> Unit) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(36.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .border(1.dp, DshColors.borderL3, RoundedCornerShape(12.dp))
+            .padding(horizontal = 10.dp),
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+            Icon(
+                DshIcons.searchOutlineRegular,
+                contentDescription = null,
+                tint = DshColors.labelTertiary,
+                modifier = Modifier.size(16.dp),
+            )
+            Spacer(Modifier.width(6.dp))
+            Box(Modifier.weight(1f)) {
+                if (query.isEmpty()) {
+                    Text(
+                        "搜索自动化任务",
+                        color = DshColors.labelTertiary,
+                        fontSize = 16.sp,
+                        lineHeight = 22.sp,
+                    )
+                }
+                BasicTextField(
+                    value = query,
+                    onValueChange = onQueryChange,
+                    textStyle = TextStyle(color = DshColors.labelPrimary, fontSize = 16.sp, lineHeight = 22.sp),
+                    cursorBrush = SolidColor(DshColors.accent),
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun AutomationRecommendationRow(item: AutomationRecommendation) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(114.dp)
+            .clip(RoundedCornerShape(16.dp))
+            .clickable {}
+            .padding(12.dp),
+        verticalAlignment = Alignment.Top,
+    ) {
+        Box(
+            modifier = Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(DshColors.bgLayer2),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(item.icon, contentDescription = null, tint = DshColors.accent, modifier = Modifier.size(20.dp))
+        }
+        Spacer(Modifier.width(14.dp))
+        Column(Modifier.weight(1f)) {
+            Text(
+                item.title,
+                color = DshColors.labelPrimary,
+                fontSize = 14.sp,
+                lineHeight = 22.sp,
+                fontWeight = FontWeight.Medium,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Spacer(Modifier.height(2.dp))
+            Text(
+                item.description,
+                color = DshColors.labelSecondary,
+                fontSize = 13.sp,
+                lineHeight = 20.sp,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Spacer(Modifier.height(6.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    DshIcons.clockOutlineRegular,
+                    contentDescription = null,
+                    tint = DshColors.labelTertiary,
+                    modifier = Modifier.size(14.dp),
+                )
+                Spacer(Modifier.width(6.dp))
+                Text(item.schedule, color = DshColors.labelTertiary, fontSize = 13.sp, lineHeight = 20.sp)
+            }
+        }
+    }
+}
+
+@Composable
+private fun EmptyAutomationIllustration() {
+    Canvas(Modifier.size(110.dp)) {
+        val w = size.width
+        drawCircle(Color(0xFF26272B), radius = w * 0.30f, center = Offset(w * 0.52f, w * 0.56f))
+        drawRoundRect(
+            Color(0xFF3A3B3F),
+            topLeft = Offset(w * 0.20f, w * 0.30f),
+            size = Size(w * 0.46f, w * 0.46f),
+            cornerRadius = CornerRadius(w * 0.08f),
+        )
+        drawRoundRect(
+            Color(0xFF56575C),
+            topLeft = Offset(w * 0.35f, w * 0.18f),
+            size = Size(w * 0.43f, w * 0.57f),
+            cornerRadius = CornerRadius(w * 0.05f),
+        )
+        for (i in 0..3) {
+            drawRoundRect(
+                Color(0xFF737478),
+                topLeft = Offset(w * 0.41f, w * (0.27f + i * 0.085f)),
+                size = Size(w * (if (i % 2 == 0) 0.29f else 0.20f), w * 0.035f),
+                cornerRadius = CornerRadius(w * 0.018f),
+            )
+        }
+        drawCircle(Color(0xFF34353A), radius = w * 0.14f, center = Offset(w * 0.70f, w * 0.66f))
+        drawCircle(
+            Color(0xFFB0B2B4),
+            radius = w * 0.13f,
+            center = Offset(w * 0.70f, w * 0.66f),
+            style = Stroke(width = w * 0.028f),
+        )
+        drawLine(
+            Color(0xFFB0B2B4),
+            Offset(w * 0.70f, w * 0.66f),
+            Offset(w * 0.70f, w * 0.58f),
+            strokeWidth = w * 0.025f,
+            cap = StrokeCap.Round,
+        )
+        drawLine(
+            Color(0xFFB0B2B4),
+            Offset(w * 0.70f, w * 0.66f),
+            Offset(w * 0.76f, w * 0.70f),
+            strokeWidth = w * 0.025f,
+            cap = StrokeCap.Round,
+        )
+        val spark = Color(0xFF74757A)
+        drawLine(spark, Offset(w * 0.80f, w * 0.11f), Offset(w * 0.80f, w * 0.17f), strokeWidth = w * 0.02f)
+        drawLine(spark, Offset(w * 0.77f, w * 0.14f), Offset(w * 0.83f, w * 0.14f), strokeWidth = w * 0.02f)
+        drawLine(spark, Offset(w * 0.18f, w * 0.24f), Offset(w * 0.18f, w * 0.29f), strokeWidth = w * 0.018f)
+        drawLine(spark, Offset(w * 0.155f, w * 0.265f), Offset(w * 0.205f, w * 0.265f), strokeWidth = w * 0.018f)
+        drawOval(Color(0xFF2E2F33), topLeft = Offset(w * 0.27f, w * 0.83f), size = Size(w * 0.46f, w * 0.035f))
+    }
+}

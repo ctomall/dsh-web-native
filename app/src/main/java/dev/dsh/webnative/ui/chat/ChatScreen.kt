@@ -88,6 +88,7 @@ import dev.dsh.webnative.data.DshConnectionStore
 import dev.dsh.webnative.data.DshHistoryRecord
 import dev.dsh.webnative.data.DshProjectionSummary
 import dev.dsh.webnative.data.displayTitle
+import dev.dsh.webnative.ui.automation.AutomationContent
 import dev.dsh.webnative.ui.icons.DshIcons
 import dev.dsh.webnative.ui.icons.DshBrand
 import dev.dsh.webnative.ui.icons.DshPermissionIcons
@@ -204,22 +205,23 @@ fun ChatScreen(
     BackHandler(
         enabled = ui.sidebarOpen || ui.permissionMenuOpen || ui.modelMenuOpen ||
             ui.workspaceMenuOpen || ui.modeMenuOpen || ui.moreMenuOpen || ui.connectionDialogOpen ||
-            ui.screen == AppScreen.Home,
+            ui.screen == AppScreen.Home || ui.screen == AppScreen.Automation,
     ) {
         ui = when {
             ui.connectionDialogOpen -> ui.copy(connectionDialogOpen = false)
             ui.sidebarOpen -> ui.closeSidebar()
             ui.permissionMenuOpen || ui.modelMenuOpen || ui.workspaceMenuOpen || ui.modeMenuOpen ||
                 ui.moreMenuOpen -> ui.dismissMenus()
-            ui.screen == AppScreen.Home -> ui.openChat()
+            ui.screen == AppScreen.Home || ui.screen == AppScreen.Automation -> ui.openChat()
             else -> ui
         }
     }
 
     Box(modifier.fillMaxSize().background(DshColors.bgBase)) {
-        if (ui.screen == AppScreen.Home) {
-            HomeContent(state = ui, onStateChange = { ui = it })
-        } else {
+        when (ui.screen) {
+            AppScreen.Home -> HomeContent(state = ui, onStateChange = { ui = it })
+            AppScreen.Automation -> AutomationContent(state = ui, onStateChange = { ui = it })
+            AppScreen.Chat -> {
         Column(Modifier.fillMaxSize()) {
             ChatHeader(title = ui.title, onMoreClick = { ui = ui.toggleMoreMenu() })
             Box(Modifier.fillMaxWidth().weight(1f)) {
@@ -286,6 +288,7 @@ fun ChatScreen(
             modifier = Modifier.align(Alignment.TopStart).padding(start = 12.dp, top = 11.dp),
             onClick = { ui = ui.toggleSidebar() },
         )
+            }
         }
 
         // Sidebar drawer: 50% black mask + 280px panel. The web animates the
@@ -311,6 +314,7 @@ fun ChatScreen(
                 selectedSessionId = ui.selectedSessionId,
                 onSessionClick = { id -> ui = ui.selectSession(id) },
                 onMoreClick = { ui = ui.copy(connectionDialogOpen = true) },
+                onAutomationClick = { ui = ui.openAutomation() },
             )
         }
 
@@ -886,7 +890,7 @@ private fun HeaderAction(
 }
 
 @Composable
-private fun SidebarOpener(modifier: Modifier, onClick: () -> Unit = {}) {
+internal fun SidebarOpener(modifier: Modifier, onClick: () -> Unit = {}) {
     Box(
         modifier = modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable(onClick = onClick),
         contentAlignment = Alignment.Center,

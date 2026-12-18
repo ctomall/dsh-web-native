@@ -416,3 +416,25 @@
 ### 未做 / 下轮
 
 - 没有验证成功回答（缺 API key）；没有 WebSocket 流式，只是 1.2s 轮询全量刷新；无 cancel / 发送中 UI / 模型选择。
+
+## 2026-12-18 · 第 18 轮 — 自动化任务页（空状态）v1（v0.18.0）
+
+### 本轮完成
+
+- CDP 导航到参考页自动化任务，实测 DOM 几何/颜色/字级 → `docs/reference/measurements/automation-metrics.json`、`17-automation-dark.png`。
+- 新 `ui/automation/AutomationContent.kt`：390 宽页面（顶部 48 + 内容横 padding20 /右9 gutter）：
+  - 标题「自动化任务」20/28 500 y78；右侧 102×32「+ 新建 / v」primary 组合按钮；
+  - tabs 已开启/已暂停/已结束/全部（active bg white .08，y132 h28 gap12）；
+  - 搜索框 341×36（1px 16% border，search16 + 16/22 placeholder）；
+  - 空状态：Canvas 自绘 110 插画 + 「没有已开启的自动化任务」+ 新建按钮（y274..478）；
+  - 推荐：8 条 341×114 卡（40×40 图标块、14/22 标题、13/20 描述、13/20 时间、gap4），全文案从实测录入，material 图标近似。
+- 导航：`AppScreen.Automation` / `openAutomation()`；侧栏「自动化任务」NavRow 接 onClick；根 Box 用 when(screen) 路由 Chat/Home/Automation；BackHandler 改为 Automation→Chat（首次漏 enabled 导致会退出 app，已修并验证）。
+- 交互：tab 切换（对应空状态文案按直觉）、搜索实时过滤（`issue` 只剩 Issue 扫描，uiautomator 验证）；新建/推荐卡点击目前空实现。
+- 对比：`automation-now.png` ↔ `automation-v1.png` = mean **6.95 / 5.3%**（参考带 hover tooltip）。
+- 新增 `automationOpensFromSidebarAndClosesOverlays` 单测，总 **18** 条过。
+- 新文档 `docs/AUTOMATION-INVENTORY.md`；v0.18.0（versionCode 19）bump + CHANGELOG，待发版。
+
+### 未做 / 下轮
+
+- 自动化任务真数据/API（`/api/schedule/catalog`）、创建向导、真实运行/暂停、新建按钮；插画是 Canvas 近似。
+- 其余页面：插件页、设置、右侧面板、轨迹页等。
