@@ -1,0 +1,1 @@
+JSON.stringify([...document.querySelectorAll('button')].slice(-30).map((b) => ({ text: (b.textContent || '').trim().slice(0, 50), aria: b.getAttribute('aria-label'), title: b.getAttribute('title'), cls: (b.className || '').toString().slice(0, 80), html: b.outerHTML.slice(0, 160) })))

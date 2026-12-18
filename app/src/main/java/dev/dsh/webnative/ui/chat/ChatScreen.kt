@@ -1,0 +1,934 @@
+@file:Suppress("unused")
+
+package dev.dsh.webnative.ui.chat
+
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.vector.addPathNodes
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import dev.dsh.webnative.ui.icons.DshIcons
+import dev.dsh.webnative.ui.icons.DshPermissionIcons
+import dev.dsh.webnative.ui.theme.DshColors
+
+/**
+ * First 1:1 target: the DSH web mobile chat conversation screen (390×844 CSS px reference).
+ *
+ * Geometry and colours come from the live DOM measurement captured in
+ * .tmp/dsh-web-ref/refs/chat-probe*.json and the source CSS in
+ * dsh-client-ui-{chat,conversation,primitives,goal}.
+ */
+@Composable
+fun ChatScreen(
+    modifier: Modifier = Modifier,
+    initialState: ChatUiState = ChatUiState(),
+) {
+    val scrollState = rememberScrollState()
+    var ui by remember { mutableStateOf(initialState) }
+    val scrimInteraction = remember { MutableInteractionSource() }
+
+    Box(modifier.fillMaxSize().background(DshColors.bgBase)) {
+        Column(Modifier.fillMaxSize()) {
+            ChatHeader()
+            Box(Modifier.fillMaxWidth().weight(1f)) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(end = 7.dp)
+                        .verticalScroll(scrollState)
+                        .padding(horizontal = 32.dp),
+                ) {
+                    Spacer(Modifier.height(16.dp))
+                    TimelineContent(ui.timeline)
+                }
+
+                // The web scroll area is 383 px wide at a 390px viewport (7px scrollbar gutter).
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.BottomStart)
+                        .fillMaxWidth()
+                        .padding(end = 7.dp),
+                ) {
+                    ChatComposer(
+                        state = ui,
+                        onDraftChange = { ui = ui.withDraft(it) },
+                        onPermissionClick = { ui = ui.togglePermissionMenu() },
+                        onModelClick = { ui = ui.toggleModelMenu() },
+                        onSend = {
+                            ui = ui.submit(
+                                time = java.time.LocalTime.now().format(
+                                    java.time.format.DateTimeFormatter.ofPattern("HH:mm"),
+                                ),
+                            )
+                        },
+                    )
+                }
+            }
+        }
+
+        // AppFrame floats this control above the conversation header.
+        SidebarOpener(Modifier.align(Alignment.TopStart).padding(start = 12.dp, top = 11.dp))
+
+        // Popover menus (permission / model) overlay the composer. The scrim
+        // dismisses them on any outside tap, mirroring the web Menu portal.
+        if (ui.permissionMenuOpen || ui.modelMenuOpen) {
+            Box(
+                Modifier
+                    .matchParentSize()
+                    .clickable(
+                        interactionSource = scrimInteraction,
+                        indication = null,
+                    ) { ui = ui.dismissMenus() },
+            )
+        }
+        if (ui.permissionMenuOpen) {
+            PermissionMenu(
+                current = ui.permission,
+                onSelect = { ui = ui.selectPermission(it) },
+                modifier = Modifier
+                    .align(Alignment.BottomStart)
+                    .padding(start = 64.dp, bottom = 72.dp),
+            )
+        }
+        if (ui.modelMenuOpen) {
+            ModelMenu(
+                models = ui.availableModels,
+                onSelect = { ui = ui.selectModel(it) },
+                modifier = Modifier
+                    .align(Alignment.BottomStart)
+                    .padding(start = 71.dp, bottom = 76.dp),
+            )
+        }
+    }
+
+    LaunchedEffect(scrollState.maxValue) {
+        if (scrollState.maxValue > 0) scrollState.scrollTo(scrollState.maxValue)
+    }
+}
+
+@Composable
+private fun ChatHeader() {
+    Box(Modifier.fillMaxWidth().height(76.dp)) {
+        // 0.5px rule at the bottom of the header; the active tab bar paints over it.
+        Box(
+            Modifier
+                .align(Alignment.BottomStart)
+                .fillMaxWidth()
+                .height(0.5.dp)
+                .background(DshColors.borderL3),
+        )
+
+        Row(
+            modifier = Modifier
+                .align(Alignment.TopStart)
+                .padding(start = 48.dp, top = 11.dp, end = 12.dp)
+                .fillMaxWidth()
+                .height(28.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = "用安卓原生复刻 dsh 手机端",
+                color = DshColors.labelPrimary,
+                fontSize = 14.sp,
+                lineHeight = 20.sp,
+                fontWeight = FontWeight.Medium,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f).padding(start = 8.dp),
+            )
+            HeaderAction(DshIcons.flatListOutlineRegular, "会话面板")
+            Spacer(Modifier.width(8.dp))
+            HeaderAction(DshIcons.ellipsisOutlineRegular, "更多操作")
+            Spacer(Modifier.width(8.dp))
+            HeaderAction(DshIcons.panelLeftOutlineRegular, "打开右侧边栏", flip = true)
+        }
+
+        Row(
+            modifier = Modifier
+                .align(Alignment.TopStart)
+                .padding(start = 10.dp, top = 40.dp)
+                .height(35.dp),
+            verticalAlignment = Alignment.Top,
+        ) {
+            ChatTab("对话", active = true)
+            Spacer(Modifier.width(12.dp))
+            ChatTab("轨迹", active = false)
+            Spacer(Modifier.width(10.dp))
+            Box(
+                modifier = Modifier.padding(top = 7.dp).size(22.dp).clip(RoundedCornerShape(8.dp)),
+                contentAlignment = Alignment.Center,
+            ) {
+                DshIcon(DshIcons.ellipsisOutlineRegular, DshColors.labelSecondary, Modifier.size(16.dp), "更多会话视图")
+            }
+        }
+    }
+}
+
+@Composable
+private fun ChatTab(label: String, active: Boolean) {
+    Box(Modifier.width(46.dp).height(35.dp)) {
+        Text(
+            text = label,
+            color = if (active) DshColors.accent else DshColors.labelTertiary,
+            fontSize = 13.sp,
+            lineHeight = 16.sp,
+            fontWeight = FontWeight.Medium,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.align(Alignment.TopCenter).padding(top = 10.dp),
+        )
+        if (active) {
+            Box(
+                Modifier
+                    .align(Alignment.BottomCenter)
+                    .offset(y = 1.dp)
+                    .width(26.dp)
+                    .height(2.dp)
+                    .background(DshColors.accent, RoundedCornerShape(2.dp)),
+            )
+        }
+    }
+}
+
+@Composable
+private fun HeaderAction(
+    icon: ImageVector,
+    contentDescription: String,
+    flip: Boolean = false,
+) {
+    Box(
+        modifier = Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable {},
+        contentAlignment = Alignment.Center,
+    ) {
+        DshIcon(icon, DshColors.labelSecondary, Modifier.size(16.dp), contentDescription, flip)
+    }
+}
+
+@Composable
+private fun SidebarOpener(modifier: Modifier) {
+    Box(
+        modifier = modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable {},
+        contentAlignment = Alignment.Center,
+    ) {
+        DshIcon(DshIcons.panelLeftOutlineRegular, DshColors.labelSecondary, Modifier.size(16.dp), "打开侧边栏")
+    }
+}
+
+@Composable
+private fun DshIcon(
+    icon: ImageVector,
+    tint: Color,
+    modifier: Modifier = Modifier,
+    contentDescription: String? = null,
+    flipHorizontal: Boolean = false,
+) {
+    Icon(
+        imageVector = icon,
+        contentDescription = contentDescription,
+        tint = tint,
+        modifier = if (flipHorizontal) modifier.graphicsLayer { scaleX = -1f } else modifier,
+    )
+}
+
+/** Renders the conversation flow from state (currently the frozen v1 sample). */
+@Composable
+private fun TimelineContent(items: List<ChatTimelineItem>) {
+    Column(Modifier.fillMaxWidth()) {
+        items.forEach { item ->
+            if (item.gapBefore > 0.dp) Spacer(Modifier.height(item.gapBefore))
+            when (item) {
+                is ChatTimelineItem.ProcessDone -> ProcessSummaryRow(item.label)
+                is ChatTimelineItem.Assistant -> AssistantMarkdown(item.text)
+                is ChatTimelineItem.User -> {
+                    UserBubble(item.text)
+                    MetaRow(item.time, copyText = item.text, modifier = Modifier.padding(top = 6.dp))
+                }
+                is ChatTimelineItem.Stopped -> StopProcessRow()
+                is ChatTimelineItem.ProcessSummary -> ProcessSummaryRow(item.label)
+                is ChatTimelineItem.Error -> TurnErrorBlock(item.title, item.message)
+            }
+        }
+        Spacer(Modifier.height(8.dp))
+        // Room for the sticky composer stack (172dp) plus its breathing gap.
+        Spacer(Modifier.height(185.dp))
+    }
+}
+
+@Composable
+private fun AssistantMarkdown(text: String) {
+    Text(
+        text = text,
+        color = DshColors.labelPrimary,
+        fontSize = 14.sp,
+        lineHeight = 24.sp,
+        fontWeight = FontWeight.Normal,
+        modifier = Modifier.fillMaxWidth(),
+    )
+}
+
+@Composable
+private fun UserBubble(text: String, modifier: Modifier = Modifier) {
+    Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+        Box(
+            modifier = Modifier
+                .width(261.58.dp)
+                .clip(RoundedCornerShape(20.dp))
+                .background(DshColors.bubble)
+                .padding(horizontal = 16.dp, vertical = 10.dp),
+        ) {
+            Text(
+                text = text,
+                color = DshColors.labelPrimary,
+                fontSize = 14.sp,
+                lineHeight = 22.sp,
+            )
+        }
+    }
+}
+
+@Composable
+private fun MetaRow(time: String, copyText: String, modifier: Modifier = Modifier) {
+    val clipboard = LocalClipboardManager.current
+    Row(
+        modifier = modifier.fillMaxWidth().height(28.dp),
+        horizontalArrangement = Arrangement.End,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = time,
+            color = DshColors.labelTertiary,
+            fontSize = 13.sp,
+            lineHeight = 24.sp,
+        )
+        Spacer(Modifier.width(8.dp))
+        Box(
+            modifier = Modifier
+                .size(28.dp)
+                .clip(RoundedCornerShape(8.dp))
+                .clickable { clipboard.setText(AnnotatedString(copyText)) },
+            contentAlignment = Alignment.Center,
+        ) {
+            DshIcon(DshIcons.copyOutlineRegular, DshColors.labelTertiary, Modifier.size(16.dp), "复制")
+        }
+    }
+}
+
+/**
+ * Settled turn disclosure, stopped variant: 33px high, 24px text, 8px bottom
+ * padding and a 0.5px rule (TurnProcessNodeView.module.css .root).
+ */
+@Composable
+private fun StopProcessRow(modifier: Modifier = Modifier) {
+    Column(modifier.fillMaxWidth()) {
+        Box(Modifier.fillMaxWidth().height(32.5.dp)) {
+            Text(
+                text = "已停止",
+                color = DshColors.labelTertiary,
+                fontSize = 14.sp,
+                lineHeight = 24.sp,
+                modifier = Modifier.align(Alignment.TopStart),
+            )
+        }
+        Box(Modifier.fillMaxWidth().height(0.5.dp).background(DshColors.borderL2))
+    }
+}
+
+/** "执行了命令，已写入文件，已读取文件等" process summary row. */
+@Composable
+private fun ProcessSummaryRow(text: String, modifier: Modifier = Modifier) {
+    Row(
+        modifier = modifier.fillMaxWidth().height(24.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        DshIcon(DshIcons.apiOutlineRegular, DshColors.labelTertiary, Modifier.size(16.dp))
+        Spacer(Modifier.width(6.dp))
+        Text(
+            text = text,
+            color = DshColors.labelTertiary,
+            fontSize = 14.sp,
+            lineHeight = 24.sp,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
+    }
+}
+
+@Composable
+private fun TurnErrorBlock(
+    title: String,
+    message: String,
+    modifier: Modifier = Modifier,
+) {
+    Row(modifier.fillMaxWidth().padding(vertical = 2.dp)) {
+        Box(Modifier.padding(top = 5.dp).width(10.dp), contentAlignment = Alignment.TopStart) {
+            Box(Modifier.size(6.dp).clip(CircleShape).background(DshColors.error))
+        }
+        Spacer(Modifier.width(8.dp))
+        Text(
+            text = buildAnnotatedString {
+                withStyle(SpanStyle(color = DshColors.error, fontWeight = FontWeight.SemiBold)) {
+                    append(title)
+                }
+                append(" ")
+                append(message)
+            },
+            color = DshColors.labelSecondary,
+            fontSize = 13.sp,
+            lineHeight = 20.sp,
+            modifier = Modifier.weight(1f),
+        )
+    }
+}
+
+@Composable
+private fun ChatComposer(
+    state: ChatUiState,
+    onDraftChange: (String) -> Unit,
+    onPermissionClick: () -> Unit,
+    onModelClick: () -> Unit,
+    onSend: () -> Unit,
+) {
+    Column(Modifier.fillMaxWidth()) {
+        GoalBar(Modifier.fillMaxWidth().padding(horizontal = 32.dp))
+        Spacer(Modifier.height(6.dp))
+        InputBar(
+            state = state,
+            onDraftChange = onDraftChange,
+            onPermissionClick = onPermissionClick,
+            onModelClick = onModelClick,
+            onSend = onSend,
+        )
+    }
+}
+
+@Composable
+private fun GoalBar(modifier: Modifier = Modifier) {
+    val shape = RoundedCornerShape(12.dp)
+    Row(
+        modifier = modifier
+            .height(36.dp)
+            .clip(shape)
+            .background(DshColors.menuSurface)
+            .border(0.5.dp, DshColors.borderL1, shape)
+            .padding(start = 12.dp, end = 5.dp, top = 4.dp, bottom = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        DshIcon(DshIcons.goalOutlineRegular, DshColors.labelTertiary, Modifier.size(16.dp))
+        Spacer(Modifier.width(8.dp))
+        Text(
+            text = "待继续的目标",
+            color = DshColors.labelPrimary,
+            fontSize = 13.sp,
+            lineHeight = 24.sp,
+            fontWeight = FontWeight.Medium,
+        )
+        Spacer(Modifier.width(10.dp))
+        Text(
+            text = "新建独立的 Kotlin + Jetpack Compose 原生 Android 工程，把当前 DSH 网页手机版的全部页面、视觉 UI、交互动效 1:1 复刻。",
+            color = DshColors.labelPrimaryDimmed,
+            fontSize = 13.sp,
+            lineHeight = 20.sp,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
+        Spacer(Modifier.width(10.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            GoalAction(DshIcons.editOutlineRegular, "编辑目标")
+            GoalAction(DshIcons.trashOutlineRegular, "清除目标")
+            GoalAction(DshIcons.playOutlineRegular, "恢复目标")
+        }
+    }
+}
+
+@Composable
+private fun GoalAction(icon: ImageVector, contentDescription: String) {
+    Box(
+        modifier = Modifier.size(28.dp).clip(CircleShape).clickable {},
+        contentAlignment = Alignment.Center,
+    ) {
+        DshIcon(icon, DshColors.labelTertiary, Modifier.size(16.dp), contentDescription)
+    }
+}
+
+@Composable
+private fun InputBar(
+    state: ChatUiState,
+    onDraftChange: (String) -> Unit,
+    onPermissionClick: () -> Unit,
+    onModelClick: () -> Unit,
+    onSend: () -> Unit,
+) {
+    Column(Modifier.fillMaxWidth().padding(bottom = 4.dp)) {
+        ComposerCard(
+            state = state,
+            onDraftChange = onDraftChange,
+            onPermissionClick = onPermissionClick,
+            onModelClick = onModelClick,
+            onSend = onSend,
+        )
+        StatsDock(Modifier.fillMaxWidth().height(26.dp).padding(top = 4.dp).padding(horizontal = 16.dp))
+    }
+}
+
+@Composable
+private fun ComposerCard(
+    state: ChatUiState,
+    onDraftChange: (String) -> Unit,
+    onPermissionClick: () -> Unit,
+    onModelClick: () -> Unit,
+    onSend: () -> Unit,
+) {
+    val shape = RoundedCornerShape(28.dp)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp)
+            .height(100.dp)
+            .clip(shape)
+            .background(DshColors.bubble)
+            .border(0.5.dp, DshColors.borderL2, shape)
+            .padding(top = 8.dp),
+    ) {
+        ComposerEditor(draft = state.draft, onDraftChange = onDraftChange, onSend = onSend)
+        Spacer(Modifier.height(12.dp))
+        Row(
+            modifier = Modifier.fillMaxWidth().height(44.dp).padding(start = 8.dp, end = 8.dp, top = 4.dp, bottom = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(
+                modifier = Modifier.size(32.dp).clip(CircleShape).background(DshColors.bgLayer3).clickable {},
+                contentAlignment = Alignment.Center,
+            ) {
+                DshIcon(DshIcons.plusOutlineMedium, DshColors.labelPrimary, Modifier.size(16.dp), "添加文件或调用指令")
+            }
+            Spacer(Modifier.width(8.dp))
+            PermissionTrigger(state.permission, state.permissionMenuOpen, onPermissionClick)
+            Spacer(Modifier.weight(1f))
+            ModelTrigger(state.selectedModel, state.modelMenuOpen, onModelClick)
+            Spacer(Modifier.width(16.dp))
+            SendButton(enabled = state.canSend, onClick = onSend)
+        }
+    }
+}
+
+@Composable
+private fun ComposerEditor(
+    draft: String,
+    onDraftChange: (String) -> Unit,
+    onSend: () -> Unit,
+) {
+    Box(
+        modifier = Modifier.fillMaxWidth().height(36.dp).padding(start = 14.dp, end = 8.dp, top = 4.dp),
+    ) {
+        if (draft.isEmpty()) {
+            Text(
+                text = SampleChat.INPUT_PLACEHOLDER,
+                color = DshColors.labelCaption,
+                fontSize = 16.sp,
+                lineHeight = 24.sp,
+                letterSpacing = (-0.2).sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        BasicTextField(
+            value = draft,
+            onValueChange = onDraftChange,
+            textStyle = TextStyle(color = DshColors.labelPrimary, fontSize = 16.sp, lineHeight = 24.sp),
+            cursorBrush = SolidColor(DshColors.accent),
+            singleLine = true,
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
+            keyboardActions = KeyboardActions(onSend = { onSend() }),
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+}
+
+@Composable
+private fun PermissionTrigger(mode: PermissionMode, open: Boolean, onClick: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .width(50.dp)
+            .height(28.dp)
+            .clip(RoundedCornerShape(8.dp))
+            .clickable(onClick = onClick),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        DshIcon(
+            permissionIconFor(mode),
+            DshColors.labelSecondary,
+            Modifier.size(16.dp),
+            "访问模式，当前：${mode.label}",
+        )
+        Spacer(Modifier.width(4.dp))
+        DshIcon(
+            DshIcons.chevronDownOutlineRegular,
+            DshColors.labelSecondary,
+            Modifier.size(14.dp).graphicsLayer { rotationZ = if (open) 180f else 0f },
+        )
+    }
+}
+
+private fun permissionIconFor(mode: PermissionMode): ImageVector = when (mode) {
+    PermissionMode.ReadOnly -> DshPermissionIcons.readOnlyMedium
+    PermissionMode.WorkspaceWrite -> DshPermissionIcons.workspaceWriteMedium
+    PermissionMode.FullAccess -> DshPermissionIcons.fullAccessMedium
+}
+
+@Composable
+private fun ModelTrigger(selectedModel: String?, open: Boolean, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(8.dp)
+    Row(
+        modifier = Modifier
+            .width(95.dp)
+            .height(28.dp)
+            .clip(shape)
+            .then(if (open) Modifier.border(2.dp, DshColors.accent, shape) else Modifier)
+            .clickable(onClick = onClick)
+            .padding(start = 8.dp, end = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = selectedModel ?: "请选择模型",
+            color = DshColors.labelSecondary,
+            fontSize = 13.sp,
+            lineHeight = 20.sp,
+            maxLines = 1,
+            overflow = TextOverflow.Clip,
+        )
+        Spacer(Modifier.width(3.dp))
+        DshIcon(
+            DshIcons.chevronDownOutlineRegular,
+            DshColors.labelSecondary,
+            Modifier.size(14.dp).graphicsLayer { rotationZ = if (open) 180f else 0f },
+        )
+    }
+}
+
+@Composable
+private fun SendButton(enabled: Boolean, onClick: () -> Unit) {
+    Box(
+        modifier = Modifier
+            .size(32.dp)
+            .clip(CircleShape)
+            .background(DshColors.accent)
+            .clickable(enabled = enabled, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            imageVector = SendArrowUp,
+            contentDescription = "发送消息",
+            tint = Color.White,
+            modifier = Modifier.size(16.dp),
+        )
+    }
+}
+
+private val SendArrowUp: ImageVector by lazy {
+    ImageVector.Builder(
+        name = "send-arrow-up",
+        defaultWidth = 16.dp,
+        defaultHeight = 16.dp,
+        viewportWidth = 16f,
+        viewportHeight = 16f,
+    ).apply {
+        addPath(
+            pathData = addPathNodes("M8 13V3M3.5 7.5L8 3l4.5 4.5"),
+            stroke = SolidColor(Color.Black),
+            strokeLineWidth = 1.5f,
+            strokeLineCap = StrokeCap.Round,
+            strokeLineJoin = StrokeJoin.Round,
+        )
+    }.build()
+}
+
+@Composable
+private fun PermissionMenu(
+    current: PermissionMode,
+    onSelect: (PermissionMode) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val shape = RoundedCornerShape(16.dp)
+    Column(
+        modifier = modifier
+            .width(144.dp)
+            .clip(shape)
+            .background(DshColors.menuSurface)
+            .border(0.5.dp, DshColors.borderL3, shape)
+            .padding(4.dp),
+    ) {
+        PermissionMode.entries.forEach { mode ->
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(34.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .clickable { onSelect(mode) }
+                    .padding(horizontal = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                DshIcon(permissionIconFor(mode), DshColors.labelPrimary, Modifier.size(16.dp))
+                Spacer(Modifier.width(6.dp))
+                Text(
+                    text = mode.label,
+                    color = DshColors.labelPrimary,
+                    fontSize = 13.sp,
+                    lineHeight = 20.sp,
+                    modifier = Modifier.weight(1f),
+                )
+                if (mode == current) {
+                    DshIcon(CheckMark, DshColors.labelPrimary, Modifier.size(14.dp))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ModelMenu(
+    models: List<String>,
+    onSelect: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val shape = RoundedCornerShape(16.dp)
+    Column(
+        modifier = modifier
+            .width(240.dp)
+            .clip(shape)
+            .background(DshColors.menuSurface)
+            .border(0.5.dp, DshColors.borderL3, shape)
+            .padding(4.dp),
+    ) {
+        if (models.isEmpty()) {
+            Row(
+                modifier = Modifier.fillMaxWidth().height(34.dp).padding(horizontal = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = SampleChat.NO_MODELS,
+                    color = DshColors.labelTertiary,
+                    fontSize = 13.sp,
+                    lineHeight = 20.sp,
+                )
+            }
+        } else {
+            models.forEach { model ->
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(34.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .clickable { onSelect(model) }
+                        .padding(horizontal = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = model,
+                        color = DshColors.labelPrimary,
+                        fontSize = 13.sp,
+                        lineHeight = 20.sp,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+            }
+        }
+    }
+}
+
+private val CheckMark: ImageVector by lazy {
+    ImageVector.Builder(
+        name = "check-mark",
+        defaultWidth = 16.dp,
+        defaultHeight = 16.dp,
+        viewportWidth = 16f,
+        viewportHeight = 16f,
+    ).apply {
+        addPath(
+            pathData = addPathNodes("M3.5 8.5L6.5 11.5L12.5 5"),
+            stroke = SolidColor(Color.Black),
+            strokeLineWidth = 1.5f,
+            strokeLineCap = StrokeCap.Round,
+            strokeLineJoin = StrokeJoin.Round,
+        )
+    }.build()
+}
+
+@Composable
+private fun StatsDock(modifier: Modifier = Modifier) {
+    ShrinkRow(
+        gap = 12.dp,
+        fixedCount = 1,
+        modifier = modifier,
+    ) {
+        StatPill(DshIcons.gaugeOutlineRegular, "2 轮 64 步 · 289 tok/s")
+        StatPill(DshIcons.databaseOutlineRegular, "7.6M tok · 缓存命中 98%")
+        StatPill(null, "17%", ringProgress = 0.17f)
+    }
+}
+
+/**
+ * A single-line flex row that mirrors CSS `display:flex; flex-shrink:1`:
+ * natural sizes are measured first, then scaled proportionally when the
+ * content is wider than the available slot (the stats dock does exactly this
+ * at a 390px viewport, truncating each pill's label with an ellipsis).
+ */
+@Composable
+private fun ShrinkRow(
+    gap: Dp,
+    fixedCount: Int = 0,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
+    Layout(content = content, modifier = modifier) { measurables, constraints ->
+        val gapPx = gap.roundToPx()
+        val count = measurables.size
+        if (count == 0) return@Layout layout(constraints.minWidth, 0) {}
+
+        val intrinsicHeight = if (constraints.hasBoundedHeight) constraints.maxHeight else 10000
+        // Intrinsics give the natural flex-basis without measuring a node twice.
+        val natural = measurables.map { it.maxIntrinsicWidth(intrinsicHeight).coerceAtLeast(0) }
+        val naturalTotal = natural.sum() + gapPx * (count - 1)
+        val maxWidth = if (constraints.hasBoundedWidth) constraints.maxWidth else naturalTotal
+        val widths = IntArray(count)
+
+        if (naturalTotal <= maxWidth) {
+            natural.forEachIndexed { index, width -> widths[index] = width }
+        } else {
+            // Trailing children (the context meter) are flex:none; only the
+            // stats pills shrink, proportionally to their intrinsic widths.
+            val fixed = (count - fixedCount).coerceIn(0, count)
+            val flexibleCount = fixed
+            val rigidTotal = (fixed until count).sumOf { natural[it] }
+            val flexibleAvailable = (maxWidth - gapPx * (count - 1) - rigidTotal).coerceAtLeast(0)
+            val naturalSum = (0 until fixed).sumOf { natural[it] }.coerceAtLeast(1)
+            var used = 0
+            for (index in 0 until flexibleCount) {
+                val share = if (index == flexibleCount - 1) {
+                    flexibleAvailable - used
+                } else {
+                    (natural[index].toLong() * flexibleAvailable / naturalSum).toInt()
+                }
+                widths[index] = share
+                used += share
+            }
+            for (index in fixed until count) {
+                widths[index] = natural[index]
+            }
+        }
+
+        val placeables = measurables.mapIndexed { index, measurable ->
+            measurable.measure(Constraints.fixedWidth(widths[index]))
+        }
+        val contentHeight = placeables.maxOfOrNull { it.height } ?: 0
+        val height = contentHeight.coerceIn(constraints.minHeight, constraints.maxHeight)
+        val totalWidth = widths.sum() + gapPx * (count - 1)
+
+        layout(maxWidth, height) {
+            var x = ((maxWidth - totalWidth) / 2).coerceAtLeast(0)
+            placeables.forEachIndexed { index, placeable ->
+                placeable.placeRelative(x, (height - placeable.height) / 2)
+                x += widths[index] + gapPx
+            }
+        }
+    }
+}
+
+@Composable
+private fun StatPill(icon: ImageVector?, text: String, ringProgress: Float? = null) {
+    Row(
+        modifier = Modifier.height(22.dp).clip(RoundedCornerShape(8.dp)).padding(horizontal = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        if (icon != null) {
+            DshIcon(icon, DshColors.labelTertiary, Modifier.size(14.dp))
+        } else if (ringProgress != null) {
+            RingIndicator(ringProgress)
+        }
+        Text(
+            text = text,
+            color = DshColors.labelTertiary,
+            fontSize = 12.sp,
+            lineHeight = 20.sp,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+    }
+}
+
+@Composable
+private fun RingIndicator(progress: Float) {
+    Canvas(Modifier.size(12.dp)) {
+        val stroke = 1.5.dp.toPx()
+        drawArc(
+            color = DshColors.labelTertiary.copy(alpha = 0.4f),
+            startAngle = -90f,
+            sweepAngle = 360f,
+            useCenter = false,
+            style = Stroke(width = stroke),
+        )
+        drawArc(
+            color = DshColors.labelTertiary,
+            startAngle = -90f,
+            sweepAngle = 360f * progress,
+            useCenter = false,
+            style = Stroke(width = stroke, cap = StrokeCap.Round),
+        )
+    }
+}

@@ -1,0 +1,111 @@
+# 进度记录
+
+## 2026-12-18 · 第 1 轮
+
+### 已确认的用户决定
+
+- 范围：**全部页面与功能一步到位**（不是只做视觉壳）。
+- 工程：**新建独立 Compose 工程**，不动 `dsh-mobile-src`（Whaleness）。
+- 首屏验收：**聊天会话页**。
+- 用户明确要「安卓原生」：Kotlin + Jetpack Compose，禁止 WebView 套壳。
+
+### 本轮完成
+
+- 查清运行安装为 DSH `0.3.0-rc.4`；网页客户端约 74 个 `client-ui` 包、1546 个源文件、24.6 万行。
+- 从 asar 导出 UI 源码到 `.tmp/dsh-web-ref/packages`；拿到 Theme token 目录。
+- 打通隔离参考环境：独立 `DSH_HOME` 的 `dsh web`（53999）+ headless Chrome CDP（9333）+ 移动视口 390×844 @3x。
+- 导入 7 个历史会话到隔离 home，重启参考 host 后成功在侧边栏展开工作区并打开会话。
+- 拍下 7 张基准截图并归档到 `docs/reference/screens/`：预览弹窗、开始使用弹窗、空首页、两种侧边栏、展开的会话列表、聊天会话页。
+- 新建 `dsh-web-android` 独立工程并构建成功；安装到 `emulator-5554`（AVD `pocket2`，API 36）并启动截图成功（脚手架占位）。
+
+### 参考现象（后续实现要对齐）
+
+- 默认是深色主题；空首页中央是「探索未至之境」标题 + 预览版徽标；下方是工作区/模式选择 + 大输入框卡片；小屏「对话 / 轨迹 / …」以标签页 + 蓝色下划线出现。
+- 侧边栏是覆盖式抽屉（不挤压主界面），顶部品牌、新会话按钮、插件/自动化任务/更多、工作区树（可折叠）；底部有账号「更多」。
+- 聊天页顶栏：左侧抽屉按钮、会话标题、右侧列表/更多/右侧栏按钮；第二行「对话 / 轨迹 / …」；消息区含用户气泡、过程折叠行（「执行了命令，已写入文件，已读取文件等」）、可中止状态、目标条、输入区、底部统计（轮/步/tok/s、缓存命中、百分比）。
+- 截图里出现的 `?` 兼容标识、字体等细节要在实现时从 CSS/token 精确取值。
+
+### 运行中的参考进程（下一轮可继续使用）
+
+- 参考 dsh web：background job `pwsh-748f5cb80b0b451d`，端口 53999（若失效需按 README 重启）。
+- Chrome CDP：background job `pwsh-52491f8ce3464932`，端口 9333。
+- 模拟器：background job `pwsh-9cb2a7ad04b145a7`，`emulator-5554`。
+
+### 下一步
+
+1. 建立截图对照脚本（CDP 截图 vs adb 截图，统一 390×844 dp 的验收方式）。
+2. 拆聊天会话页：DOM/CSS → 布局尺寸、颜色、字体、图标、状态机。
+3. 从 `design-platform.css` 抽真实 token 替换占位主题。
+4. 实现聊天页静态结构并和 `07-chat-dark.png` 对比，再补动效。
+
+## 2026-12-18 · 第 2 轮（goal round 1/40）
+
+### 本轮完成
+
+- 模拟器固定到 **390×844 dp**：`wm size 1170x2532` + `wm density 480`。
+  - debug 构建在 `MainActivity` 里用 `WindowInsetsControllerCompat` 隐藏系统栏，与无系统栏的网页视口对齐；release 不隐藏。
+  - 处理了 Android 首次全屏确认条（`settings put secure immersive_mode_confirmations confirmed` + 点 Got it）。
+- `Theme.kt` 换成真实暗色 alias token（`DshColors`）：bg-base #151517、bubble #2C2C2E、label 三档、accent #7AAAFF、error #F25A5A、三档 border、菜单表面 rgba(48,49,54,.64)、圆角等。
+- 从线上 SVG sprite 抽 44 个图标生成 `ui/icons/DshIcons.kt`；权限图标（workspace-write medium）另写到 `DshPermissionIcons.kt`；发送箭头自绘。
+- **聊天会话页 v1（静态样例）** 落地 `ui/chat/ChatScreen.kt`，替换脚手架占位：
+  - 顶部栏（抽屉按钮、标题、会话面板/更多/右侧栏图标、对话/轨迹标签 + 蓝色下划线）
+  - 时间线（右对齐用户气泡、时间+复制行、已停止过程行、过程摘要行、错误块、GoalBar）
+  - Composer（占位文本、加号、权限图标、模型选择、发送按钮）+ 统计 dock（两个可收缩 pill + 固定 17% 环）
+  - 初始滚到底；底部保留 185dp，让最后内容停在 GoalBar 上沿附近。
+- 细节对齐：滚动视口 383 宽（7px scrollbar gutter）→ 内容列 319；气泡宽 261.58；统计 dock 用自写 `ShrinkRow`（intrinsic 宽度，末尾 1 个 flex:none）复现 Chrome 的 `2 轮 64 步 · 28…` / `7.6M tok · 缓存…` / 完整 `17%`。
+- 新增可重复工具：`tools/screenshot.ps1`（构建+安装+启动+抓图）、`tools/compare_screens.py`（并排图+热力图+差异统计）。
+- 归档测量数据（`docs/reference/measurements/`）、抓图脚本（`docs/reference/capture-tools/`）、首版安卓截图（`docs/reference/android-screens/chat-v1.png`）、并排图/热力图（`docs/reference/compare/chat-v1-*.png`）。
+- 新写 `docs/CHAT-INVENTORY.md`：聊天页逐块尺寸、颜色、token、统计收缩规则、图标来源、当前差距。
+
+### 对照结果（07-chat-dark.png ↔ chat-v1.png，均 1170×2532）
+
+- 平均绝对差 12.47 / 像素 >24 占 9.6%；纯色块与几何基本对齐。
+- 气泡 x=268..1052 vs 参考 267..1052；气泡 y=573..1556 vs 579..1565（顶部约 -2 CSS px）。
+- Composer 卡片、目标条、统计三枚 pill 的位置/宽度/截断文字基本一致；占位文本、`请选择模型` 完整显示。
+- 已知残留：Noto vs Chrome(Windows 字体) 度量差异；个别文本行 1–4px 纵向偏移；无 backdrop 模糊；全部交互仍是空 clickable；数据写死；无 Markdown/工具卡/思考块；无亮色/平板/字号缩放。
+
+### 调试记录（防再踩）
+
+- `Modifier.padding(end=7.dp)` 要放在 `verticalScroll` 之前，才能得到 383 宽滚动视口。
+- Compose `Layout` 中同一 Measurable 不能 measure 两次；用 `maxIntrinsicWidth` 得自然宽度后再用 fixed 宽度 measure 一次（首版用 measure 两次导致崩到桌面）。
+- 全屏提示“Viewing full screen”不是崩溃；首次需确认/设 secure 设置。
+- `Screenshot.ps1` 在 390×844dp 时才和参考同尺寸。
+
+### 仍然运行的参考进程
+
+- dsh web 参考：`pwsh-748f5cb80b0b451d`（53999）
+- Chrome CDP：`pwsh-52491f8ce3464932`（9333）
+- 模拟器：`pwsh-9cb2a7ad04b145a7`（emulator-5554）
+
+### 下一步
+
+1. 交互 v1：标签切换、复制、滚动、输入/发送、权限与模型菜单、GoalAction；补按压态与键盘。
+2. 拆分 ChatUiState/消息模型，接真实 DSH 会话数据（需要研究 Web RPC/流式协议）。
+3. Markdown、工具卡、思考/过程折叠、流式消息与动效。
+4. 之后逐屏推首页/侧边栏/设置/面板。
+
+## 2026-12-18 · 第 3 轮（goal round 2/40）
+
+### 本轮完成（聊天页交互 v2）
+
+- 用 CDP 在参考页上实测交互态：点「轨迹」、点模型触发、点权限触发、聚焦输入并输入、清空。
+  - 模型菜单：固定浮层 `[71,726,240,42]`，圆角 16、padding 4，无可用模型时一行「暂无可用模型」；打开时触发按钮有 2px 蓝描边 + chevron 翻转。
+  - 权限菜单：固定浮层 `[64,662,144,110]`，圆角 16、padding 4，3 行 136×34 的 仅可查看/工作区内修改/完全权限，选中行带对勾。
+  - 输入后发送按钮 `disabled=false`；轨迹页是一张复杂表格（另存截图，暂不实现）。
+  - 截图存 `docs/reference/screens/08..11-*.png`；菜单测量存 `docs/reference/measurements/{permission,model}-menu.json`。
+- 拆出 `ChatUiState.kt`：`ChatTimelineItem`（ProcessDone/Assistant/User/Stopped/ProcessSummary/Error + gapBefore）、`SampleChat` 样例、`PermissionMode`、纯函数事件 `withDraft / togglePermissionMenu / selectPermission / toggleModelMenu / selectModel / dismissMenus / submit`。
+- ChatScreen 改为 `ChatScreen(initialState: ChatUiState = ChatUiState())` + `remember mutableStateOf(ui)`；时间线从 items 渲染，初始态与 v1 完全一致。
+- 输入框换 `BasicTextField`（singleLine、ImeAction.Send、accent 光标、placeholder 一致），输入后按钮 enabled；回车/发送触发 submit。无模型时 submit 打开模型菜单并保留草稿；有模型时追加 User 消息并清空草稿。
+- 权限 / 模型菜单用 root overlay：全屏透明无 ripple scrim 点击关闭 + 实测位置尺寸的面板；权限三种 medium 图标全部移植；对勾 CheckMark 自绘；permission 选择后图标切换。
+- 复制按钮接 `LocalClipboardManager`。
+- 新测试 `ChatUiStateTest.kt` 6 条全通过（`testDebugUnitTest`）。
+- 实机 adb 走通：权限菜单打开→选完全权限→模型菜单打开→外部点击关闭→输入 hello→收起键盘→发送→模型菜单打开。交互截图 `chat-v2-*.png` 已归档。
+- 基线无回归：`chat-v2.png` 对参考仍是 12.47 / 9.6%。
+- 修了 `tools/screenshot.ps1`：`ErrorActionPreference=Continue` + adb pull 不再 2>&1 进管道（PS5 native stderr 会触发终止）。运行方式：`powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\screenshot.ps1 -Name chat-v2`。
+
+### 还没做 / 下轮
+
+- 标签点击切换、轨迹页（需表格/筛选器/行展开）——暂不接。
+- 菜单/转场动画（chevron 瞬切，仅状态）；复制反馈提示；多行输入、输入区随行数增长；键盘细节。
+- Markdown、工具卡、过程折叠展开、加载更早、流式消息；GoalBar 的动作菜单。
+- 之后逐屏推首页/会话列表/设置，以及接真实 DSH 数据。

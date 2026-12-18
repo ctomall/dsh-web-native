@@ -1,0 +1,28 @@
+# Changelog
+
+DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
+
+## v0.4.0 — 2026-12-18
+
+- 新增“一步一版本”发布体系：`version.properties`、`CHANGELOG.md`、`tools/bump-version.mjs`、`tools/make-release.mjs`、GitHub Actions `release.yml`。
+- 每个 tag `vX.Y.Z` 自动构建签名 release APK，并发布 GitHub Release（APK + `update.json` + release body）。
+- 应用内更新：启动时静默读取 `releases/latest/download/update.json`，比较 `versionCode`；发现新版弹窗，点“一键升级”后下载 APK，校验大小 / SHA-256 / 包名 / versionCode / 签名，再打开 Android 系统安装器。
+- 处理“安装未知应用”授权（引导到系统设置，返回后继续安装）；支持再次打开安装器、重试、稍后。
+- 新增 `UpdateDialog` 深色样式与 `isNewerVersion` 单测。
+
+## v0.3.0 — 2026-12-18
+
+- `ChatUiState` 状态模型与时间线数据模型（ProcessDone / Assistant / User / Stopped / ProcessSummary / Error）。
+- 可编辑输入框（`BasicTextField`，ImeAction.Send）、发送按钮启用态；无模型提交→打开模型菜单。
+- 权限菜单（仅可查看 / 工作区内修改 / 完全权限，带对勾与图标切换）；模型菜单（暂无可用模型，蓝色描边 + chevron 翻转）；复制按钮写入剪贴板。
+- 6 条 `ChatUiState` 单元测试；交互截图归档。
+
+## v0.2.0 — 2026-12-18
+
+- 聊天会话页 v1 静态复刻：真实暗色 token、44 个从线上 sprite 提取的图标、顶部栏/标签、时间线、GoalBar、Composer 卡片与统计 dock。
+- 390×844@3x 截图对照工具；与基准图平均绝对差 12.47 / 9.6% 像素 >24。
+
+## v0.1.0 — 2026-12-18
+
+- 新建独立 Kotlin + Jetpack Compose 工程（AGP 8.7.3 / Kotlin 2.0.21 / Compose BOM 2024.12.01 / compileSdk 36 / minSdk 26）。
+- 构建安装到 `emulator-5554`（390×844dp），edge-to-edge 与暗色脚手架起步。

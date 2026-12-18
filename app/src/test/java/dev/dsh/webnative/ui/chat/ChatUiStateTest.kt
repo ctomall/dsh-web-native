@@ -1,0 +1,62 @@
+package dev.dsh.webnative.ui.chat
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class ChatUiStateTest {
+    @Test
+    fun typingEnablesSendAndKeepsText() {
+        val state = ChatUiState().withDraft("你好，测试输入")
+        assertEquals("你好，测试输入", state.draft)
+        assertTrue(state.canSend)
+    }
+
+    @Test
+    fun blankDraftCannotSubmit() {
+        val state = ChatUiState().withDraft("   ")
+        assertFalse(state.canSend)
+        assertEquals(state, state.submit("21:30"))
+    }
+
+    @Test
+    fun submitWithoutModelOpensModelMenuAndKeepsDraft() {
+        val state = ChatUiState().withDraft("hello").submit("21:30")
+        assertTrue(state.modelMenuOpen)
+        assertEquals("hello", state.draft)
+        assertEquals(SampleChat.timeline.size, state.timeline.size)
+    }
+
+    @Test
+    fun selectingPermissionClosesMenuAndUpdatesPermission() {
+        val open = ChatUiState().togglePermissionMenu()
+        assertTrue(open.permissionMenuOpen)
+        val picked = open.selectPermission(PermissionMode.FullAccess)
+        assertEquals(PermissionMode.FullAccess, picked.permission)
+        assertFalse(picked.permissionMenuOpen)
+    }
+
+    @Test
+    fun menusAreMutuallyExclusiveAndDismiss() {
+        val permission = ChatUiState().togglePermissionMenu()
+        val model = permission.toggleModelMenu()
+        assertTrue(model.modelMenuOpen)
+        assertFalse(model.permissionMenuOpen)
+        assertFalse(model.dismissMenus().modelMenuOpen)
+        assertFalse(model.dismissMenus().permissionMenuOpen)
+    }
+
+    @Test
+    fun submitWithSelectedModelAppendsUserMessageAndClearsDraft() {
+        val state = ChatUiState()
+            .withDraft("新的一条消息\n")
+            .selectModel("demo-model")
+            .submit("21:31")
+        assertEquals("", state.draft)
+        assertEquals(SampleChat.timeline.size + 1, state.timeline.size)
+        val appended = state.timeline.last() as ChatTimelineItem.User
+        assertEquals("新的一条消息", appended.text)
+        assertEquals("21:31", appended.time)
+    }
+}

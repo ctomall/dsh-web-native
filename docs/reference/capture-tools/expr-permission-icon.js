@@ -1,0 +1,1 @@
+JSON.stringify([...document.querySelectorAll('button')].filter((b) => (b.getAttribute('aria-label') || '').includes('访问')).map((b) => ({ label: b.getAttribute('aria-label'), html: b.outerHTML.slice(0, 1500), use: [...b.querySelectorAll('use')].map((u) => u.getAttribute('href')) })))

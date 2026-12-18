@@ -1,0 +1,159 @@
+package dev.dsh.webnative.ui.chat
+
+import androidx.compose.runtime.Immutable
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+
+enum class PermissionMode(val label: String) {
+    ReadOnly("仅可查看"),
+    WorkspaceWrite("工作区内修改"),
+    FullAccess("完全权限"),
+}
+
+/**
+ * One row in the conversation flow. `gapBefore` is the measured top margin
+ * from the web flow list; it keeps the 390px visual rhythm data-driven while
+ * the real DSH flow projection is still being wired in.
+ */
+@Immutable
+sealed interface ChatTimelineItem {
+    val id: String
+    val gapBefore: Dp
+
+    data class ProcessDone(
+        override val id: String,
+        val label: String,
+        override val gapBefore: Dp = 0.dp,
+    ) : ChatTimelineItem
+
+    data class Assistant(
+        override val id: String,
+        val text: String,
+        override val gapBefore: Dp = 0.dp,
+    ) : ChatTimelineItem
+
+    data class User(
+        override val id: String,
+        val text: String,
+        val time: String,
+        override val gapBefore: Dp = 0.dp,
+    ) : ChatTimelineItem
+
+    data class Stopped(
+        override val id: String = "stopped",
+        override val gapBefore: Dp = 16.dp,
+    ) : ChatTimelineItem
+
+    data class ProcessSummary(
+        override val id: String,
+        val label: String,
+        override val gapBefore: Dp = 16.dp,
+    ) : ChatTimelineItem
+
+    data class Error(
+        override val id: String,
+        val title: String,
+        val message: String,
+        override val gapBefore: Dp = 4.dp,
+    ) : ChatTimelineItem
+}
+
+/** The frozen 390×844 reference state captured as `docs/reference/screens/07-chat-dark.png`. */
+object SampleChat {
+    private const val ANSWERS = "第一版范围\n" +
+        "第一版想做到哪一步？\n" +
+        "全部页面与功能一步到位\n" +
+        "\n" +
+        "工程位置\n" +
+        "工程怎么起？我看到工作区里已有\n" +
+        "Whaleness 原生工程（dsh-mobile-\n" +
+        "src），但它是自有设计，并不是\n" +
+        "DSH 网页手机版。\n" +
+        "新建独立 Compose 工程（推荐）\n" +
+        "\n" +
+        "首屏验收\n" +
+        "第一轮先对齐哪个画面？\n" +
+        "聊天会话页（推荐）"
+
+    const val TITLE = "用安卓原生复刻 dsh 手机端"
+    const val GOAL_LABEL = "待继续的目标"
+    const val GOAL_OBJECTIVE =
+        "新建独立的 Kotlin + Jetpack Compose 原生 Android 工程，把当前 DSH 网页手机版的全部页面、视觉 UI、交互动效 1:1 复刻。"
+    const val INPUT_PLACEHOLDER = "发消息或创建任务, / 调用指令, @ 文件或对话"
+    const val NO_MODELS = "暂无可用模型"
+
+    val timeline: List<ChatTimelineItem> = listOf(
+        ChatTimelineItem.ProcessDone("turn-0-process", "已完成，用时 1秒"),
+        ChatTimelineItem.Assistant("turn-0-greeting", "你好！有什么我可以帮你的吗？", gapBefore = 12.dp),
+        ChatTimelineItem.User(
+            id = "turn-0-user",
+            text = "你可以把 dsh 网页的手机版用安卓原生的方式1:1复刻出来呢？前端视觉 ui 以及交互动效全部复刻出来呢？",
+            time = "21:00",
+            gapBefore = 12.dp,
+        ),
+        ChatTimelineItem.Stopped("turn-1-stopped", gapBefore = 16.dp),
+        ChatTimelineItem.ProcessSummary(
+            "turn-1-process",
+            "执行了命令，已写入文件，已读取文件等",
+            gapBefore = 16.dp,
+        ),
+        ChatTimelineItem.User(id = "turn-1-user", text = ANSWERS, time = "21:06", gapBefore = 12.dp),
+        ChatTimelineItem.ProcessSummary(
+            "turn-2-process",
+            "执行了命令，已搜索代码，已写入文件等",
+            gapBefore = 6.dp,
+        ),
+        ChatTimelineItem.Error(
+            id = "turn-2-error",
+            title = "任务已停止",
+            message = "DSH 进程在本轮完成前退出（例如被强制结束、崩溃或关闭超时），重新启动后本轮已中止。未完成的工具调用结果未知。",
+            gapBefore = 4.dp,
+        ),
+    )
+}
+
+@Immutable
+data class ChatUiState(
+    val title: String = SampleChat.TITLE,
+    val timeline: List<ChatTimelineItem> = SampleChat.timeline,
+    val draft: String = "",
+    val permission: PermissionMode = PermissionMode.WorkspaceWrite,
+    val permissionMenuOpen: Boolean = false,
+    val modelMenuOpen: Boolean = false,
+    val availableModels: List<String> = emptyList(),
+    val selectedModel: String? = null,
+) {
+    val canSend: Boolean get() = draft.isNotBlank()
+
+    fun withDraft(value: String): ChatUiState = copy(draft = value)
+
+    fun togglePermissionMenu(): ChatUiState =
+        copy(permissionMenuOpen = !permissionMenuOpen, modelMenuOpen = false)
+
+    fun selectPermission(mode: PermissionMode): ChatUiState =
+        copy(permission = mode, permissionMenuOpen = false)
+
+    fun toggleModelMenu(): ChatUiState =
+        copy(modelMenuOpen = !modelMenuOpen, permissionMenuOpen = false)
+
+    fun selectModel(model: String): ChatUiState =
+        copy(selectedModel = model, modelMenuOpen = false, permissionMenuOpen = false)
+
+    fun dismissMenus(): ChatUiState = copy(permissionMenuOpen = false, modelMenuOpen = false)
+
+    /**
+     * Submitting without a model opens the model picker (the reference shows
+     * "暂无可用模型"). Once a model is selected the draft becomes a local turn.
+     */
+    fun submit(time: String): ChatUiState {
+        if (draft.isBlank()) return this
+        if (selectedModel == null) return copy(modelMenuOpen = true, permissionMenuOpen = false)
+        val next = ChatTimelineItem.User(
+            id = "local-${timeline.size}",
+            text = draft.trimEnd(),
+            time = time,
+            gapBefore = 16.dp,
+        )
+        return copy(timeline = timeline + next, draft = "", modelMenuOpen = false)
+    }
+}

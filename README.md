@@ -1,0 +1,106 @@
+# DSH Web Native（Android）
+
+用 Kotlin + Jetpack Compose 原生复刻 DSH 网页手机版（基准版本 0.3.0-rc.4）的全部页面、视觉与交互动效。
+不是 WebView 套壳；不改动 `dsh-mobile-src`（Whaleness）与 DSH 安装目录。
+
+## 当前状态
+
+- 独立工程已建立并构建通过（AGP 8.7.3 / Kotlin 2.0.21 / Compose BOM 2024.12.01 / compileSdk 36 / minSdk 26）。
+- 已安装到 `emulator-5554`（设为 1170×2532 / 480dpi = 390×844dp）并逐屏截图对照。
+- **聊天会话页 v1 已落地**：深色真实 token、顶部栏 + 标签、消息区（用户气泡 / 停止行 / 过程摘要 / 错误块 / 目标条）、输入区（卡片、权限、模型、发送、统计 dock）；图标由线上 SVG sprite 转成 Compose `ImageVector`。
+- 对照结果：390×844 下与 `07-chat-dark.png` 平均绝对差 12.47 / 9.6% 像素 >24。整体几何与颜色对齐，仍存在字体度量、个别行 1–4dp 的纵向偏差。
+- **交互 v2 已接**：`ChatUiState` 状态模型 + 可编辑输入框（ImeAction.Send）、发送按钮启用态；权限菜单（3 项，选项切换、对勾）；模型菜单（暂无可用模型，触发按钮蓝描边）；复制按钮写剪贴板；无模型提交→打开模型菜单。6 条单测通过。
+- 轨迹页、动效、Markdown/工具卡、真实 DSH 数据接入仍未完成。
+- 本轮产物：`docs/CHAT-INVENTORY.md`、`docs/reference/android-screens/chat-v2*.png`、`docs/reference/screens/08..11-*.png`、`docs/reference/compare/chat-v1-*.png`。
+
+## 参考环境（只在本地用于对照）
+
+DSH Web GUI 需要启动 token。为了避免干扰用户正在使用的 Desktop host，参考截图使用**隔离的 DSH_HOME** 起了一个参考 `dsh web`：
+
+- 隔离 home：`.tmp/dsh-ref-home`
+- 端口：`http://127.0.0.1:53999`
+- 启动方式（在 workspace 根目录）：
+  `DSH_HOME=.tmp\dsh-ref-home DSH_NODE_EXECUTABLE="D:\deepseek\DeepSeek Harness.exe" ELECTRON_RUN_AS_NODE=1 <dsh>/lib/bin.js web --no-open --port 53999`
+  （在 PowerShell 中设置 `$env:DSH_HOME`、`$env:ELECTRON_RUN_AS_NODE='1'` 后调用。）
+- 参考数据：复制了用户 `~/.dsh` 中若干近期会话、`storages/workspace.json` 与 projection cache 到隔离 home；没有复制真实 profile 之外的凭据。
+- 参考浏览器：headless Chrome，CDP 端口 `9333`，Chrome profile 在 `.tmp/dsh-web-ref/chrome-profile`。
+- 移动视口：390×844 CSS px，DPR 3，Android Chrome UA；`Emulation.setDeviceMetricsOverride` + touch。
+- 注意：DevTools 连接关闭后 emulation 会被重置，每一步都要重新 `setMobile(390, 844, 3)`。
+
+### 源码参考
+
+从安装 asar 导出到 `.tmp/dsh-web-ref/packages`（只读参考）：
+- 74 个 `dsh-client-ui-*` 包（约 1546 个源文件、24.6 万行，含 CSS）
+- `dsh-web-app` / `dsh-web-frontend` / `dsh-host-authentication-token` / `dsh-host-authentication-desktop` / `dsh-host-webserver` / `dsh-api-remote-access` / `dsh-web`
+- 主题 token：`dsh-client-ui-theme/src/styles/design-platform.css`（暗/亮两套 CSS 变量）
+- 手机断点：大量 `@media (max-width: 767px)`；另有 720 / 600 / 480 / 760px 的局部断点
+
+### 截图工具
+
+`.tmp/dsh-web-ref/tools/`（已归档一份到 `docs/reference/capture-tools/`）：
+- `cdp.mjs`：最小 CDP 封装（connect / send / evaluate / screenshot / setMobile）。
+- `init-ref.mjs`：首次带 token 打开参考页。
+- `step-reload.mjs`：重载并截图。
+- `step-explore-home.mjs`：关闭弹窗、截空首页、打开侧边栏。
+- `step-sidebar2.mjs`：重载后关弹窗、开侧边栏。
+- `step-open-session.mjs <会话标题> <输出名>`：从展开的侧边栏点击会话并截图。
+- `eval-ref.mjs <表达式文件> [截图名]`：执行一段 DOM 表达式并可选截图。
+- `measure-chat.mjs chat`、`probe-chat.mjs`、`probe-chat2.mjs`：抓 DOM 几何 / 计算样式 / 主题变量。
+- `collect-icons.mjs` + `gen-icons.mjs`：抽取线上 SVG sprite 并生成 `DshIcons.kt`。
+
+测量数据在 `docs/reference/measurements/`：`chat-metrics.json`、`chat-probe*.json`、`chat-dom.html`、`icons-used.json`。
+
+基准截图在 `docs/reference/screens/`（均为 390×844 @3x）：
+
+| 文件 | 画面 |
+| --- | --- |
+| `01-preview-notice-dark.png` | 预览版说明弹窗 |
+| `02-onboarding-modal-dark.png` | 「开始使用」弹窗 |
+| `03-home-empty-dark.png` | 手机空首页（新会话） |
+| `04-sidebar-first-dark.png` | 侧边栏（初始） |
+| `05-workspace-list-dark.png` | 侧边栏（工作区列表） |
+| `06-workspace-expanded-dark.png` | 展开「默认工作区」后的会话列表 |
+| `07-chat-dark.png` | 聊天会话页（含消息、目标条、输入区、统计条） |
+
+## 构建 / 运行
+
+```powershell
+cd dsh-web-android
+.\gradlew.bat :app:assembleDebug --console=plain
+& "$env:ANDROID_HOME\platform-tools\adb.exe" install -r app\build\outputs\apk\debug\app-debug.apk
+& "$env:ANDROID_HOME\platform-tools\adb.exe" shell am start -n dev.dsh.webnative.debug/dev.dsh.webnative.MainActivity
+```
+
+一步构建 + 安装 + 截图（自动把模拟器设为 390×844dp）：
+
+```powershell
+.\tools\screenshot.ps1 -Name chat
+```
+
+对照（需要带 Pillow、numpy 的 Python）：
+
+```powershell
+python .\tools\compare_screens.py `
+  docs\reference\screens\07-chat-dark.png `
+  docs\reference\android-screens\chat-v1.png `
+  .tmp\chat-compare
+```
+
+> debug 构建会隐藏系统栏（状态栏 / 导航栏），以便与无系统栏的 390×844 网页视口逐像素对照；
+> release 构建没有隐藏。对比前先确认模拟器已设 `wm size 1170x2532`、`wm density 480`。
+> 首次进入全屏会有 Android “Viewing full screen” 确认条；模拟器上已设
+> `settings put secure immersive_mode_confirmations confirmed` 并点过 Got it。
+
+模拟器：AVD `pocket2`（Pixel 6，1080×2400，420 dpi，Android 16 / API 36），headless 启动。
+截图请用 `adb shell screencap -p /sdcard/x.png` + `adb pull`，不要把 `adb exec-out` 重定向进 PowerShell 文本管道（会损坏 PNG）。
+
+## 工程结构
+
+- `app/src/main/java/dev/dsh/webnative/MainActivity.kt`：edge-to-edge Activity
+- `app/src/main/java/dev/dsh/webnative/ui/theme/Theme.kt`：暗色真实 alias token（`DshColors`）
+- `app/src/main/java/dev/dsh/webnative/ui/chat/ChatScreen.kt`：聊天会话页 v1（静态样例）
+- `app/src/main/java/dev/dsh/webnative/ui/icons/DshIcons.kt`：44 个线上 sprite 图标（自动生成）
+- `app/src/main/java/dev/dsh/webnative/ui/icons/DshPermissionIcons.kt`：权限图标（源自 PermissionIcon.tsx）
+- `tools/screenshot.ps1`、`tools/compare_screens.py`：构建/截图/对照工具
+- `docs/CHAT-INVENTORY.md`：聊天页拆解与当前差距
+- `docs/PROGRESS.md`：逐轮进度与下一步

@@ -1,0 +1,23 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { connect } from './cdp.mjs';
+
+const outDir = process.argv[2];
+const tokenUrl = process.argv[3];
+const c = await connect(9333);
+await c.send('Page.enable');
+await c.send('Runtime.enable');
+await c.send('Network.enable');
+await c.setMobile(390, 844, 3);
+await c.send('Page.navigate', { url: tokenUrl });
+await c.wait(7000);
+console.log('url:', await c.evaluate('location.href'));
+console.log('title:', await c.evaluate('document.title'));
+console.log('viewport:', await c.evaluate('JSON.stringify({w:innerWidth,h:innerHeight,dpr:devicePixelRatio,scr:screen.width})'));
+console.log('text:', (await c.evaluate('document.body.innerText')).slice(0, 3000));
+const html = await c.evaluate('document.documentElement.outerHTML');
+fs.mkdirSync(outDir, { recursive: true });
+fs.writeFileSync(path.join(outDir, 'home.html'), html, 'utf8');
+await c.screenshot(path.join(outDir, 'home.png'));
+console.log('saved', path.join(outDir, 'home.png'), 'html bytes', html.length);
+c.close();
