@@ -102,6 +102,11 @@ python .\tools\compare_screens.py `
 - `app/src/main/java/dev/dsh/webnative/ui/chat/ChatScreen.kt`：聊天会话页 v1（静态样例）
 - `app/src/main/java/dev/dsh/webnative/ui/icons/DshIcons.kt`：44 个线上 sprite 图标（自动生成）
 - `app/src/main/java/dev/dsh/webnative/ui/icons/DshPermissionIcons.kt`：权限图标（源自 PermissionIcon.tsx）
+- `app/src/main/java/dev/dsh/webnative/ui/sidebar/SidebarDrawer.kt`：手机端侧边栏抽屉 v1（280px，实测布局）
+- `app/src/main/java/dev/dsh/webnative/ui/icons/DshBrand.kt`：官方鲸鱼标（线上 SVG 生成）
+- `app/src/main/java/dev/dsh/webnative/update/UpdateController.kt`、`UpdateDialog.kt`：GitHub 在线升级
 - `tools/screenshot.ps1`、`tools/compare_screens.py`：构建/截图/对照工具
 - `docs/CHAT-INVENTORY.md`：聊天页拆解与当前差距
+- `docs/SIDEBAR-INVENTORY.md`：侧边栏拆解
+- `docs/RELEASE.md`：一步一版本发布与在线升级
 - `docs/PROGRESS.md`：逐轮进度与下一步

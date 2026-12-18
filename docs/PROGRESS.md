@@ -143,3 +143,25 @@
 
 - 继续功能复刻：优先首页/侧边栏，或轨迹页/消息类型。
 - 可选：加手动“检查更新”入口、release notes 渲染去掉 markdown 标记、更新对话框与 web 风格统一。
+
+## 2026-12-18 · 第 5 轮（goal round 4/40）— 侧边栏抽屉 v1
+
+### 本轮完成
+
+- 用 CDP 打开参考页侧边栏并实测：`measure-sidebar.mjs` → `sidebar-metrics.json` / `sidebar-dom.html` / `sidebar-live.png`；提取品牌 SVG → `brand-svgs.json`，生成鲸鱼标 `DshBrand.kt`。
+- 新增 `ui/sidebar/SidebarDrawer.kt` 与 `ChatUiState.sidebarOpen / toggleSidebar() / closeSidebar()`：
+  - 点聊天页左上角侧栏按钮 → 50% 黑遮罩 + 280×844 `#1B1B1C` 抽屉，z 序按线上；
+  - 品牌行（鲸鱼 SVG + deepseek 文字 + HARNESS 徽章）、收起按钮；新会话按钮；插件/自动化任务/更多导航（含 pin）；工作区标题 + 搜索/视图/添加按钮；8 个工作区（默认工作区蓝色 folder-open + 两个操作按钮）；5 个会话（当前行 8% 白底高亮）、底部更多。
+  - 尺寸/位置按实测：抽屉宽 280；新会话 [12,66,256,38]；nav y122..222；工作区头 y232..268；行高 32、普通工作区 4px 间距/会话 2px 间距；列表 y268 起；底部行 y802..834。
+  - 点遮罩或收起按钮关闭；打开抽屉会关闭权限/模型菜单；抽屉本体消费点击防止穿透。
+  - `ChatUiStateTest` 增加 sidebar 测试，共 8 条单测通过。
+- 对照：同状态线上 `sidebar-live` vs 安卓 `chat-v4-sidebar.png`：平均绝对差 8.82 / 6.3% 像素 >24（参考带一个 hover tooltip 未实现）。
+- 新增 `docs/SIDEBAR-INVENTORY.md`；截图/图库：`12-sidebar-live-current-dark.png`、`chat-v4-sidebar.png`、`compare/sidebar-v1-side.png`；同步归档测量/脚本到 docs/reference。
+- 微调：普通工作区文字 end padding 14→4dp（让 odoo-deploy 可显示完整），会话文字 end 36dp（WhatsApp 标题截断更接近参考）。
+- v0.5.0（versionCode 6）已 bump + CHANGELOG，准备提交/发版。
+
+### 未做 / 下轮
+
+- 侧栏开合滑动/淡入动画；接导航（新会话 → 首页、会话切换、搜索、视图选项、添加工作区）。
+- 官方 wordmark SVG 的精确转换（当前 brand 文本近似）。
+- 首页空态（探索未至之境）、轨迹页、消息类型、其余页面。

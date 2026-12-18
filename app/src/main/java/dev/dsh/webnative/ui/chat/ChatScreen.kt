@@ -64,6 +64,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.dsh.webnative.ui.icons.DshIcons
 import dev.dsh.webnative.ui.icons.DshPermissionIcons
+import dev.dsh.webnative.ui.sidebar.SidebarDrawer
 import dev.dsh.webnative.ui.theme.DshColors
 
 /**
@@ -122,7 +123,27 @@ fun ChatScreen(
         }
 
         // AppFrame floats this control above the conversation header.
-        SidebarOpener(Modifier.align(Alignment.TopStart).padding(start = 12.dp, top = 11.dp))
+        SidebarOpener(
+            modifier = Modifier.align(Alignment.TopStart).padding(start = 12.dp, top = 11.dp),
+            onClick = { ui = ui.toggleSidebar() },
+        )
+
+        // Sidebar drawer: 50% black mask + the 280px panel above the AppFrame.
+        if (ui.sidebarOpen) {
+            Box(
+                Modifier
+                    .matchParentSize()
+                    .background(Color.Black.copy(alpha = 0.5f))
+                    .clickable(interactionSource = scrimInteraction, indication = null) {
+                        ui = ui.closeSidebar()
+                    },
+            )
+            SidebarDrawer(
+                modifier = Modifier.align(Alignment.TopStart),
+                onClose = { ui = ui.closeSidebar() },
+                onNewChat = { ui = ui.closeSidebar() },
+            )
+        }
 
         // Popover menus (permission / model) overlay the composer. The scrim
         // dismisses them on any outside tap, mirroring the web Menu portal.
@@ -259,9 +280,9 @@ private fun HeaderAction(
 }
 
 @Composable
-private fun SidebarOpener(modifier: Modifier) {
+private fun SidebarOpener(modifier: Modifier, onClick: () -> Unit = {}) {
     Box(
-        modifier = modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable {},
+        modifier = modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         DshIcon(DshIcons.panelLeftOutlineRegular, DshColors.labelSecondary, Modifier.size(16.dp), "打开侧边栏")

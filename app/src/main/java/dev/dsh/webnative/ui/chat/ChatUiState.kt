@@ -122,6 +122,7 @@ data class ChatUiState(
     val modelMenuOpen: Boolean = false,
     val availableModels: List<String> = emptyList(),
     val selectedModel: String? = null,
+    val sidebarOpen: Boolean = false,
 ) {
     val canSend: Boolean get() = draft.isNotBlank()
 
@@ -135,6 +136,12 @@ data class ChatUiState(
 
     fun toggleModelMenu(): ChatUiState =
         copy(modelMenuOpen = !modelMenuOpen, permissionMenuOpen = false)
+
+    fun toggleSidebar(): ChatUiState =
+        if (sidebarOpen) closeSidebar()
+        else copy(sidebarOpen = true, permissionMenuOpen = false, modelMenuOpen = false)
+
+    fun closeSidebar(): ChatUiState = copy(sidebarOpen = false)
 
     fun selectModel(model: String): ChatUiState =
         copy(selectedModel = model, modelMenuOpen = false, permissionMenuOpen = false)

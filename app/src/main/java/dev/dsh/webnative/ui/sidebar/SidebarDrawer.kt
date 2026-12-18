@@ -1,0 +1,375 @@
+package dev.dsh.webnative.ui.sidebar
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import dev.dsh.webnative.ui.icons.DshBrand
+import dev.dsh.webnative.ui.icons.DshIcons
+import dev.dsh.webnative.ui.theme.DshColors
+
+private val SidebarBackground = Color(0xFF1B1B1C)
+private val NewSessionFill = Color(0xFF43454A)
+
+private val SIDEBAR_WORKSPACES = listOf(
+    "erp",
+    "llama · /home/llama/erp",
+    "llama · /home/llama/cesi",
+    "hermes · /home/pro/123",
+    "llama · /home/llama/odoo-deploy",
+    "ai-ctomall",
+    "Ctomall",
+    "默认工作区",
+)
+
+private val SIDEBAR_SESSIONS = listOf(
+    "用安卓原生复刻 dsh 手机端",
+    "WhatsApp伴侣正式版开发与在线升级",
+    "聊城市竖屏唯美宣传片",
+    "图片剪辑30秒竖屏英文视频，增加高级运镜",
+    "湿巾工厂竖屏英文宣传片",
+)
+
+/**
+ * The DSH web mobile sidebar drawer, measured at 390×844: 280px wide,
+ * #1B1B1C fill over a 50% black mask, rows/labels reproduced from the live
+ * DOM (`docs/reference/measurements/sidebar-metrics.json`).
+ */
+@Composable
+fun SidebarDrawer(
+    modifier: Modifier = Modifier,
+    onClose: () -> Unit = {},
+    onNewChat: () -> Unit = {},
+) {
+    val swallowInteraction = remember { MutableInteractionSource() }
+    Column(
+        modifier = modifier
+            .width(280.dp)
+            .fillMaxHeight()
+            .background(SidebarBackground)
+            .clickable(interactionSource = swallowInteraction, indication = null) {}
+            .padding(horizontal = 8.dp)
+            .padding(top = 6.dp, bottom = 6.dp),
+    ) {
+        Spacer(Modifier.height(18.dp))
+        BrandHeader(onClose = onClose)
+        Spacer(Modifier.height(18.dp))
+        NewChatButton(onClick = onNewChat)
+        Spacer(Modifier.height(18.dp))
+        NavSection()
+        Spacer(Modifier.height(10.dp))
+        WorkspaceHeader()
+        WorkspaceAndSessions(Modifier.weight(1f).fillMaxWidth())
+        BottomMoreRow()
+        Spacer(Modifier.height(4.dp))
+    }
+}
+
+@Composable
+private fun BrandHeader(onClose: () -> Unit) {
+    Box(Modifier.fillMaxWidth().height(24.dp)) {
+        Row(
+            modifier = Modifier.align(Alignment.CenterStart).padding(start = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                imageVector = DshBrand.whale,
+                contentDescription = null,
+                tint = DshColors.labelPrimary,
+                modifier = Modifier.width(24.dp).height(17.66.dp),
+            )
+            Spacer(Modifier.width(5.dp))
+            Text(
+                text = "deepseek",
+                color = DshColors.labelPrimary,
+                fontSize = 22.sp,
+                lineHeight = 24.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = (-0.6).sp,
+            )
+            Spacer(Modifier.width(5.dp))
+            Box(
+                modifier = Modifier
+                    .border(1.dp, DshColors.labelPrimary.copy(alpha = 0.7f), RoundedCornerShape(4.dp))
+                    .padding(horizontal = 4.dp, vertical = 1.dp),
+            ) {
+                Text(
+                    text = "HARNESS",
+                    color = DshColors.labelPrimary,
+                    fontSize = 8.sp,
+                    lineHeight = 10.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 0.8.sp,
+                )
+            }
+        }
+        Box(
+            modifier = Modifier
+                .align(Alignment.CenterEnd)
+                .size(28.dp)
+                .clip(RoundedCornerShape(8.dp))
+                .clickable(onClick = onClose),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                imageVector = DshIcons.panelLeftOutlineRegular,
+                contentDescription = "收起侧边栏",
+                tint = DshColors.labelSecondary,
+                modifier = Modifier.size(16.dp),
+            )
+        }
+    }
+}
+
+@Composable
+private fun NewChatButton(onClick: () -> Unit) {
+    val shape = RoundedCornerShape(12.dp)
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 4.dp)
+            .height(38.dp)
+            .clip(shape)
+            .background(NewSessionFill)
+            .border(1.dp, DshColors.borderL3, shape)
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(
+                imageVector = DshIcons.newChatOutlineMedium,
+                contentDescription = "新会话",
+                tint = DshColors.labelPrimary,
+                modifier = Modifier.size(16.dp),
+            )
+            Spacer(Modifier.width(6.dp))
+            Text(
+                text = "新会话",
+                color = DshColors.labelPrimary,
+                fontSize = 14.sp,
+                lineHeight = 22.sp,
+                fontWeight = FontWeight.Medium,
+            )
+        }
+    }
+}
+
+@Composable
+private fun NavSection() {
+    Column(Modifier.fillMaxWidth().padding(horizontal = 3.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        NavRow(DshIcons.pluginPinwheelOutlineRegular, "插件")
+        NavRow(DshIcons.clockOutlineRegular, "自动化任务", pinned = true)
+        NavRow(DshIcons.appsAddOutlineRegular, "更多")
+    }
+}
+
+@Composable
+private fun NavRow(icon: ImageVector, label: String, pinned: Boolean = false) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(32.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .clickable {},
+    ) {
+        Row(
+            modifier = Modifier.align(Alignment.CenterStart).padding(start = 9.dp, end = 38.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(icon, contentDescription = null, tint = DshColors.labelPrimary, modifier = Modifier.size(16.dp))
+            Spacer(Modifier.width(6.dp))
+            Text(label, color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp)
+        }
+        if (pinned) {
+            Box(
+                modifier = Modifier.align(Alignment.CenterEnd).padding(end = 3.dp).size(28.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = DshIcons.pinFillRegular,
+                    contentDescription = "从侧边栏取消固定自动化任务",
+                    tint = DshColors.labelCaption,
+                    modifier = Modifier.size(16.dp),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun WorkspaceHeader() {
+    Box(Modifier.fillMaxWidth().height(36.dp)) {
+        Text(
+            text = "工作区",
+            color = DshColors.labelTertiary,
+            fontSize = 14.sp,
+            lineHeight = 20.sp,
+            modifier = Modifier.align(Alignment.CenterStart).padding(start = 12.dp),
+        )
+        Row(
+            modifier = Modifier.align(Alignment.CenterEnd).padding(end = 1.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            HeaderIcon(DshIcons.searchOutlineRegular, "搜索会话")
+            HeaderIcon(DshIcons.slidersTwoOutlineRegular, "视图选项")
+            HeaderIcon(DshIcons.projectAddOutlineRegular, "添加工作区")
+        }
+    }
+}
+
+@Composable
+private fun HeaderIcon(icon: ImageVector, description: String) {
+    Box(
+        modifier = Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable {},
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(icon, contentDescription = description, tint = DshColors.labelSecondary, modifier = Modifier.size(16.dp))
+    }
+}
+
+@Composable
+private fun WorkspaceAndSessions(modifier: Modifier = Modifier) {
+    Column(modifier.verticalScroll(rememberScrollState())) {
+        SIDEBAR_WORKSPACES.forEachIndexed { index, name ->
+            if (index > 0) Spacer(Modifier.height(4.dp))
+            WorkspaceRow(name, isDefault = index == SIDEBAR_WORKSPACES.lastIndex)
+        }
+        SIDEBAR_SESSIONS.forEachIndexed { index, title ->
+            Spacer(Modifier.height(2.dp))
+            SessionRow(title, selected = index == 0)
+        }
+        Spacer(Modifier.height(16.dp))
+    }
+}
+
+@Composable
+private fun WorkspaceRow(name: String, isDefault: Boolean) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(32.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .clickable {},
+    ) {
+        Row(
+            modifier = Modifier
+                .align(Alignment.CenterStart)
+                .padding(start = 9.dp, end = if (isDefault) 64.dp else 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                imageVector = if (isDefault) DshIcons.folderOpenRegular else DshIcons.folderCloseRegular,
+                contentDescription = null,
+                tint = if (isDefault) DshColors.accent else DshColors.labelTertiary,
+                modifier = Modifier.size(16.dp),
+            )
+            Spacer(Modifier.width(6.dp))
+            Text(
+                text = name,
+                color = DshColors.labelPrimary,
+                fontSize = 14.sp,
+                lineHeight = 20.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        if (isDefault) {
+            Row(
+                modifier = Modifier.align(Alignment.CenterEnd).padding(end = 7.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                RowIcon(DshIcons.ellipsisOutlineRegular, "工作区“默认工作区”的操作")
+                RowIcon(DshIcons.newChatOutlineRegular, "在“默认工作区”中新建会话")
+            }
+        }
+    }
+}
+
+@Composable
+private fun RowIcon(icon: ImageVector, description: String) {
+    Box(Modifier.size(24.dp).clip(RoundedCornerShape(4.dp)).clickable {}, contentAlignment = Alignment.Center) {
+        Icon(icon, contentDescription = description, tint = DshColors.labelTertiary, modifier = Modifier.size(16.dp))
+    }
+}
+
+@Composable
+private fun SessionRow(title: String, selected: Boolean) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(32.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .background(if (selected) Color.White.copy(alpha = 0.08f) else Color.Transparent)
+            .clickable {},
+    ) {
+        Text(
+            text = title,
+            color = DshColors.labelPrimary,
+            fontSize = 14.sp,
+            lineHeight = 20.sp,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.align(Alignment.CenterStart).padding(start = 34.dp, end = 36.dp),
+        )
+        Box(
+            modifier = Modifier.align(Alignment.CenterEnd).padding(end = 7.dp).size(24.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                imageVector = DshIcons.ellipsisOutlineRegular,
+                contentDescription = "会话“$title”的操作",
+                tint = DshColors.labelTertiary,
+                modifier = Modifier.size(16.dp),
+            )
+        }
+    }
+}
+
+@Composable
+private fun BottomMoreRow() {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(32.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .clickable {}
+            .padding(horizontal = 9.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(
+            imageVector = DshIcons.ellipsisOutlineRegular,
+            contentDescription = "账号菜单",
+            tint = DshColors.labelPrimary,
+            modifier = Modifier.size(16.dp),
+        )
+        Spacer(Modifier.width(8.dp))
+        Text("更多", color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 20.sp)
+    }
+}

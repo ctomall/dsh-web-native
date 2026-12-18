@@ -48,6 +48,15 @@ class ChatUiStateTest {
     }
 
     @Test
+    fun sidebarTogglesAndClosesMenus() {
+        val opened = ChatUiState().togglePermissionMenu().toggleSidebar()
+        assertTrue(opened.sidebarOpen)
+        assertFalse(opened.permissionMenuOpen)
+        assertFalse(opened.modelMenuOpen)
+        assertFalse(opened.toggleSidebar().sidebarOpen)
+    }
+
+    @Test
     fun submitWithSelectedModelAppendsUserMessageAndClearsDraft() {
         val state = ChatUiState()
             .withDraft("新的一条消息\n")
