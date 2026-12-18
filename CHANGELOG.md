@@ -2,6 +2,12 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.37.0 — 2026-12-19
+
+- 右侧边栏「工作区文件」v1：真实 `workspaceFiles/list` 列表、目录下钻、路径回上级、刷新、加载/错误/空态。
+- 真机真实 cwd 目录与 __pycache__ 子目录验证；对照 29-right-sidebar-files-dark.png：11.74 / 6.8%。
+- 点击文件无预览；搜索等占位；单测 20 条。
+
 ## v0.36.0 — 2026-12-19
 
 - 右侧边栏更多工具：浏览更多插件→Plugins 页（真机验证）；创建你的插件→Home + 预填提示词。

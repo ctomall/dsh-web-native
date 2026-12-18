@@ -718,3 +718,19 @@
 
 - 没有插件市场/创建插件页：两个入口只是复用已有 Plugins/Home；工作区文件/新建终端动作仍未接。
 - WebSocket 流式、加载更早、工具详细卡、设置剩余动作。
+
+## 2026-12-19 · 第 37 轮 — 右侧边栏「工作区文件」浏览器 v1（v0.37.0）
+
+### 本轮完成
+
+- 通过 CDP 打开参考文件页、测 DOM；探明 `workspaceFiles/list`：args 需 `workspaceFileScopeId`+非空 path（根用 `.`），本 Host 可直接用 sessionId 做 scope id（试通，返回真实根目录 entries）。
+- `DshApiClient.workspaceFilesList(scopeId,path)` + `DshWorkspaceEntry(name,type,size?)`。
+- RightSidebarContent 加 `connection` 参数；点「工作区文件」→ 同 AppScreen 切 WorkspaceFilesPanel（browserOpen）。
+- 顶部文件标签（80×28 带 Folder 橙 / 文件 / 关闭X）+ plus 占位；路径/刷新/搜索占位；LazyColumn 29.5 高行（folder/file icon、13/19.5）；加载/错误/空态；点击目录按 path/name 递归调用，点路径回上级；刷新 refreshKey。
+- 真机：默认 cwd 列出 __pycache__ 等；点 __pycache__ 列出 _verify_p11...pyc / _verify_p5...pyc。截图 `chat-v37-files.png`；对照参考 **11.74 / 6.8%**。
+- 新文档 `WORKSPACE-FILES-INVENTORY.md`；单测 20 条过；v0.37.0（versionCode 38）bump + CHANGELOG，待发版。
+
+### 未做 / 下轮
+
+- 点击文件没有预览/读取；搜索文件/自动刷新/文件资源管理器打开/新建标签页未做。
+- 新建终端页仍未做；WebSocket 流式、加载更早、工具详细卡、设置剩余动作。

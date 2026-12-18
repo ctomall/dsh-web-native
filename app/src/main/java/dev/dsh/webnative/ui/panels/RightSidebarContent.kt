@@ -13,14 +13,19 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CloseFullscreen
+import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Explore
 import androidx.compose.material.icons.outlined.Folder
+import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -29,10 +34,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.dsh.webnative.ui.chat.ChatUiState
+import dev.dsh.webnative.data.DshApiClient
+import dev.dsh.webnative.data.DshConnection
+import dev.dsh.webnative.data.DshWorkspaceEntry
 import dev.dsh.webnative.ui.icons.DshIcons
 import dev.dsh.webnative.ui.theme.DshColors
 
@@ -46,8 +56,22 @@ private val ToolOrange = Color(0xFFE6A23C)
  * 更多工具 entry cards. The deeper file browser / terminal views are not built yet.
  */
 @Composable
-fun RightSidebarContent(state: ChatUiState, onStateChange: (ChatUiState) -> Unit) {
+fun RightSidebarContent(
+    state: ChatUiState,
+    connection: DshConnection? = null,
+    onStateChange: (ChatUiState) -> Unit,
+) {
     var moreToolsOpen by remember { mutableStateOf(false) }
+    var browserOpen by remember { mutableStateOf(false) }
+    if (browserOpen) {
+        WorkspaceFilesPanel(
+            state = state,
+            connection = connection,
+            onCloseTab = { browserOpen = false },
+            onCloseSidebar = { onStateChange(state.openChat()) },
+        )
+        return
+    }
     Box(Modifier.fillMaxSize().background(DshColors.bgBase)) {
         Column(Modifier.fillMaxSize()) {
             Box(Modifier.fillMaxWidth().height(38.dp)) {
@@ -91,7 +115,10 @@ fun RightSidebarContent(state: ChatUiState, onStateChange: (ChatUiState) -> Unit
                     icon = Icons.Outlined.Folder,
                     tint = ToolOrange,
                     height = 68.dp,
-                ) { moreToolsOpen = false }
+                ) {
+                    moreToolsOpen = false
+                    browserOpen = true
+                }
                 Spacer(Modifier.height(15.dp))
                 RightToolCard(
                     title = "新建终端",
@@ -156,6 +183,176 @@ private fun MoreToolsRow(label: String, icon: ImageVector, onClick: () -> Unit) 
         Icon(icon, contentDescription = null, tint = DshColors.labelPrimary, modifier = Modifier.size(14.dp))
         Spacer(Modifier.width(6.dp))
         Text(label, color = DshColors.labelPrimary, fontSize = 13.sp, lineHeight = 20.sp)
+    }
+}
+
+@Composable
+private fun WorkspaceFilesPanel(
+    state: ChatUiState,
+    connection: DshConnection?,
+    onCloseTab: () -> Unit,
+    onCloseSidebar: () -> Unit,
+) {
+    var path by remember { mutableStateOf("") }
+    var refreshKey by remember { mutableStateOf(0) }
+    var entries by remember { mutableStateOf<List<DshWorkspaceEntry>?>(null) }
+    var loading by remember { mutableStateOf(true) }
+    var error by remember { mutableStateOf<String?>(null) }
+    val scopeId = state.selectedSessionId
+    LaunchedEffect(scopeId, path, refreshKey) {
+        if (connection == null || scopeId.isNullOrBlank()) {
+            entries = emptyList()
+            loading = false
+            error = "未连接 DSH"
+            return@LaunchedEffect
+        }
+        loading = true
+        error = null
+        try {
+            entries = DshApiClient(connection).workspaceFilesList(
+                scopeId,
+                path.ifBlank { "." },
+            )
+        } catch (t: Throwable) {
+            entries = emptyList()
+            error = t.message ?: "读取文件失败"
+        }
+        loading = false
+    }
+    val cwd = state.sessions.firstOrNull { it.sessionId == scopeId }?.cwd.orEmpty()
+    val fullPath = when {
+        cwd.isBlank() -> path
+        path.isBlank() -> cwd
+        else -> cwd.trimEnd('\\') + "\\" + path.replace('/', '\\')
+    }
+    val shownPath = if (fullPath.length > 44) "…" + fullPath.takeLast(43) else fullPath
+    Column(Modifier.fillMaxSize().background(DshColors.bgBase)) {
+        Box(Modifier.fillMaxWidth().height(38.dp)) {
+            Row(
+                modifier = Modifier.align(Alignment.CenterStart).padding(start = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Row(
+                    modifier = Modifier
+                        .width(80.dp)
+                        .height(28.dp)
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(Color(0xFF2C2C2E))
+                        .padding(horizontal = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(Icons.Outlined.Folder, contentDescription = null, tint = ToolOrange, modifier = Modifier.size(14.dp))
+                    Spacer(Modifier.width(5.dp))
+                    Text("文件", color = DshColors.labelPrimary, fontSize = 13.sp, lineHeight = 18.2.sp)
+                    Spacer(Modifier.weight(1f))
+                    Box(Modifier.size(14.dp).clickable(onClick = onCloseTab), contentAlignment = Alignment.Center) {
+                        Icon(
+                            DshIcons.plusOutlineMedium,
+                            contentDescription = "关闭文件标签",
+                            tint = DshColors.labelSecondary,
+                            modifier = Modifier.size(10.dp).graphicsLayer { rotationZ = 45f },
+                        )
+                    }
+                }
+                Spacer(Modifier.width(4.dp))
+                Box(Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable {}, contentAlignment = Alignment.Center) {
+                    Icon(DshIcons.plusOutlineMedium, contentDescription = "新建标签页", tint = DshColors.labelSecondary, modifier = Modifier.size(16.dp))
+                }
+            }
+            Row(
+                modifier = Modifier.align(Alignment.TopEnd).padding(top = 10.dp, end = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                RightTopButton(Icons.Outlined.CloseFullscreen, "退出全屏") { onCloseSidebar() }
+                Spacer(Modifier.width(4.dp))
+                RightTopButton(DshIcons.panelLeftOutlineRegular, "收起右侧边栏") { onCloseSidebar() }
+            }
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth().height(38.dp).padding(start = 16.dp, end = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                shownPath.ifBlank { "工作区" },
+                color = DshColors.labelPrimary,
+                fontSize = 12.sp,
+                lineHeight = 18.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier
+                    .weight(1f)
+                    .clickable(enabled = path.isNotBlank()) {
+                        val i = path.lastIndexOf('/')
+                        path = if (i >= 0) path.substring(0, i) else ""
+                    },
+            )
+            WorkspaceFileIcon(Icons.Outlined.Refresh, "刷新") { refreshKey++ }
+            WorkspaceFileIcon(DshIcons.searchOutlineRegular, "搜索文件") {}
+        }
+        when {
+            loading -> Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
+                Text("正在加载文件…", color = DshColors.labelTertiary, fontSize = 13.sp, lineHeight = 20.sp)
+            }
+            error != null -> Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
+                Text(
+                    "加载文件失败：${error}",
+                    color = DshColors.labelTertiary,
+                    fontSize = 13.sp,
+                    lineHeight = 20.sp,
+                )
+            }
+            entries.isNullOrEmpty() -> Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
+                Text("这个目录是空的", color = DshColors.labelTertiary, fontSize = 13.sp, lineHeight = 20.sp)
+            }
+            else -> LazyColumn(Modifier.fillMaxWidth().weight(1f).padding(horizontal = 8.dp)) {
+                items(entries.orEmpty(), key = { it.name }) { entry ->
+                    WorkspaceEntryRow(entry) {
+                        if (entry.type == "directory") {
+                            path = if (path.isBlank()) entry.name else "$path/${entry.name}"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun WorkspaceFileIcon(icon: ImageVector, description: String, onClick: () -> Unit) {
+    Box(
+        modifier = Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(icon, contentDescription = description, tint = DshColors.labelSecondary, modifier = Modifier.size(16.dp))
+    }
+}
+
+@Composable
+private fun WorkspaceEntryRow(entry: DshWorkspaceEntry, onClick: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(29.5.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(
+            if (entry.type == "directory") Icons.Outlined.Folder else Icons.Outlined.Description,
+            contentDescription = null,
+            tint = DshColors.labelSecondary,
+            modifier = Modifier.size(16.dp),
+        )
+        Spacer(Modifier.width(6.dp))
+        Text(
+            entry.name,
+            color = DshColors.labelPrimary,
+            fontSize = 13.sp,
+            lineHeight = 19.5.sp,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 

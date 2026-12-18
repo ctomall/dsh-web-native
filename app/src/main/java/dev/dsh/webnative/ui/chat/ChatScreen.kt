@@ -266,7 +266,11 @@ fun ChatScreen(
                 onStateChange = { ui = it },
                 connectionUrl = connection?.baseUrl ?: "http://127.0.0.1:53999",
             )
-            AppScreen.RightSidebar -> RightSidebarContent(state = ui, onStateChange = { ui = it })
+            AppScreen.RightSidebar -> RightSidebarContent(
+                state = ui,
+                connection = connection,
+                onStateChange = { ui = it },
+            )
             AppScreen.Chat -> {
         Column(Modifier.fillMaxSize()) {
             ChatHeader(

@@ -223,6 +223,31 @@ class DshApiClient(private val connection: DshConnection) {
         if (!reasoningEffort.isNullOrBlank()) request.put("reasoningEffort", reasoningEffort)
         rpc("session/selectModel", JSONObject().put("request", request))
     }
+
+    /**
+     * List direct workspace children. The gateway's workspaceFiles scope id is
+     * resolved from the Session id on this Host (`workspaceFileScopeId`).
+     */
+    suspend fun workspaceFilesList(scopeId: String, path: String): List<DshWorkspaceEntry> =
+        withContext(Dispatchers.IO) {
+            val args = JSONObject()
+                .put("workspaceFileScopeId", scopeId)
+                .put("path", path)
+            val value = rpc("workspaceFiles/list", args)
+            val entries = value.optJSONArray("entries") ?: JSONArray()
+            val out = mutableListOf<DshWorkspaceEntry>()
+            for (i in 0 until entries.length()) {
+                val e = entries.optJSONObject(i) ?: continue
+                val name = e.optString("name", "")
+                if (name.isBlank()) continue
+                out += DshWorkspaceEntry(
+                    name = name,
+                    type = e.optString("type", "file"),
+                    size = if (e.has("size")) e.optLong("size") else null,
+                )
+            }
+            out
+        }
 }
 
 data class DshModelOption(
@@ -230,4 +255,10 @@ data class DshModelOption(
     val providerName: String,
     val modelId: String,
     val displayName: String,
+)
+
+data class DshWorkspaceEntry(
+    val name: String,
+    val type: String,
+    val size: Long?,
 )
