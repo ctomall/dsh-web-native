@@ -126,6 +126,7 @@ python .\tools\compare_screens.py `
 - `docs/SETTINGS-INVENTORY.md`：设置「远程连接」tab v1（v0.23.0 补充节）
 - `docs/SETTINGS-INVENTORY.md`：设置「Agent 预设」tab v1（v0.24.0 补充节）
 - `docs/BACKEND-LOADING.md`：会话历史加载/失败状态（v0.25.0）
+- `docs/BACKEND-CREATE.md`：真实「新会话」创建（v0.26.0）
 - `docs/RELEASE.md`：一步一版本发布与在线升级
 - `docs/MOTION.md`：线上过渡规则与安卓落实记录
 - `docs/PROGRESS.md`：逐轮进度与下一步

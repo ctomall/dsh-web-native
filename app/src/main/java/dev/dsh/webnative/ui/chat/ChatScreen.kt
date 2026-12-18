@@ -342,7 +342,39 @@ fun ChatScreen(
                     .align(Alignment.TopStart)
                     .graphicsLayer { translationX = -(1f - sidebarFraction) * 280.dp.toPx() },
                 onClose = { ui = ui.closeSidebar() },
-                onNewChat = { ui = ui.openHome() },
+                onNewChat = {
+                    val conn = connection
+                    if (conn == null) {
+                        ui = ui.openHome()
+                    } else {
+                        composerScope.launch {
+                            try {
+                                val api = DshApiClient(conn)
+                                val cwd = ui.sessions.firstOrNull { it.sessionId == ui.selectedSessionId }?.cwd
+                                    ?: ui.sessions.firstOrNull { !it.cwd.isNullOrBlank() }?.cwd
+                                val created = api.sessionCreate(cwd)
+                                Log.i("DshBackend", "session/create ok: $created")
+                                val latest = runCatching { api.listSessions() }.getOrNull()
+                                val reopened = ui.openChat()
+                                ui = reopened.copy(
+                                    sessions = latest ?: reopened.sessions,
+                                    selectedSessionId = created,
+                                    title = "新会话",
+                                    goalObjective = null,
+                                    projection = null,
+                                    timeline = emptyList(),
+                                    historyLoading = true,
+                                    historyError = null,
+                                )
+                            } catch (t: Throwable) {
+                                Log.w("DshBackend", "session/create failed: ${t.javaClass.simpleName}: ${t.message}")
+                                ui = ui.openChat().copy(
+                                    backendStatus = BackendStatus.Failed("创建会话失败：${t.message ?: "未知错误"}"),
+                                )
+                            }
+                        }
+                    }
+                },
                 sessions = ui.sessions.takeIf { it.isNotEmpty() }
                     ?.map { SidebarSessionItem(it.sessionId, it.displayTitle) },
                 selectedSessionId = ui.selectedSessionId,

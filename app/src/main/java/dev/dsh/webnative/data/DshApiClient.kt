@@ -105,6 +105,20 @@ class DshApiClient(private val connection: DshConnection) {
         value.optBoolean("accepted", false)
     }
 
+    /**
+     * Creates (or reuses) an ordinary blank Session. A cwd is used when no
+     * workspace id is available; the Host still owns the final identity.
+     */
+    suspend fun sessionCreate(cwd: String? = null, agentPreset: String? = null): String = withContext(Dispatchers.IO) {
+        val request = JSONObject()
+        if (!cwd.isNullOrBlank()) request.put("cwd", cwd)
+        if (!agentPreset.isNullOrBlank()) request.put("agentPreset", agentPreset)
+        val value = rpc("session/create", JSONObject().put("request", request))
+        val sessionId = value.optString("sessionId", "")
+        if (sessionId.isBlank()) throw IllegalStateException("session/create returned no sessionId")
+        sessionId
+    }
+
     private fun rpc(method: String, args: JSONObject): JSONObject {
         val endpoint = URL(connection.baseUrl.trimEnd('/') + "/api/" + method)
         val conn = (endpoint.openConnection() as HttpURLConnection).apply {

@@ -2,6 +2,12 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.26.0 — 2026-12-19
+
+- 接入真实 `session/create`：侧栏「新会话」通过 cwd 创建/复用空白会话，刷新列表并选中新会话。
+- 实测 logcat `session/create ok` → 新空白会话历史 3 条 → 0 映射；UI 显示「新会话」0 轮 0 步。
+- 无连接时仍回 Home 样例；创建失败显示状态；单测 20 条。
+
 ## v0.25.0 — 2026-12-19
 
 - 会话历史加载状态：`historyLoading` / `historyError`；切会话空时间线时显示「正在加载会话…」，拉取失败显示原因。
