@@ -537,7 +537,7 @@
 - Agent 预设页：h2 + 2 行描述 +「内置」h3；5 张 358 宽卡（标准模式/聊天模式/PTC 模式/极简模式/创造模式），有 title15/21 600、badge（新任务默认白胶囊 / 内置描边胶囊）、右侧 monospace id、13/20.15 两行描述、49h footer（模式说明/如何使用 60×36 + 24×24 描边图标）；卡后「自定义」h3 + 44h「让 Agent 帮我创建预设模式」按钮。
 - 默认高亮标准模式，点击卡片可本地切换 isDefault/badge（`selectedPreset` 本地 state）；footer/自定义按钮占位。
 - 真机：settings → Agent 预设 tab → 截图 `settings-agent-v1.png`；对照参考 mean **14.64 / 9.8%**（字体换行/字重细节差异）。
-- 单测 20 条通过；新参考 screens 25/26、metrics、probe；v0.24.0（versionCode 25）bump + CHANGELOG，待发版。
+- 单测 20 条通过；新参考 screens 25/26、metrics、probe；v0.24.0（versionCode 25）已发布：workflow run `50337648229` 成功；latest manifest 指向 0.24.0（code 25，size 10,915,551）。
 
 ### 未做 / 下轮
 
