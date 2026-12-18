@@ -227,7 +227,7 @@
   - 实测：打开侧栏 → adb keyevent 4 → 收起，截图与聊天基线逐字节同（363,141 B）。
 - 新增 `docs/MOTION.md`：菜单 enter 40ms ease-out / dismiss 80ms ease-in 的线上规则已记录但**尚未实现**；reduced-motion 未接。
 - 单测 10 条仍全过；main 基线与侧栏对照无回归。
-- v0.8.0（versionCode 9）bump + CHANGELOG，准备提交/发版。
+- v0.8.0（versionCode 9）已发布：workflow run `50314860906` 成功；latest manifest 已指向 0.8.0（code 9，size 10,784,463）。
 
 ### 未做 / 下轮
 
