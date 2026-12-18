@@ -77,6 +77,14 @@ class ChatUiStateTest {
     }
 
     @Test
+    fun pluginsOpensFromSidebarAndClosesOverlays() {
+        val state = ChatUiState().toggleSidebar().openPlugins()
+        assertEquals(AppScreen.Plugins, state.screen)
+        assertFalse(state.sidebarOpen)
+        assertFalse(state.moreMenuOpen)
+    }
+
+    @Test
     fun homeWorkspaceAndModeMenusSelectAndStayMutuallyExclusive() {
         val workspaceOpen = ChatUiState().toggleWorkspaceMenu()
         assertTrue(workspaceOpen.workspaceMenuOpen)

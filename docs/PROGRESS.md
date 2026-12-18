@@ -438,3 +438,22 @@
 
 - 自动化任务真数据/API（`/api/schedule/catalog`）、创建向导、真实运行/暂停、新建按钮；插画是 Canvas 近似。
 - 其余页面：插件页、设置、右侧面板、轨迹页等。
+
+## 2026-12-18 · 第 19 轮 — 插件页 v1（v0.19.0）
+
+### 本轮完成
+
+- CDP 导航插件页测量：`plugins-metrics.json` / `18-plugins-dark.png` / DOM；DOM 结构→ `docs/PLUGINS-INVENTORY.md`。
+- 新 `ui/plugins/PluginsContent.kt`：Header（标题20/28、副标题13/20+info、刷新32、加插件64 组合）、内置插件配置5行、实验性插件6行（实验性 badge + switch）。
+  - 行 66 高 gap2；icon 50×50 border radius16；文字列 title14/20 500 + gap4 + desc13/18 单行；builtin普通行末 spacer14；带 switch 行 gap36 + 36×20 switch；on/off 颜色按实测（#F9FAFB vs white16；knob 16）。
+  - 11 条文案+完整 description 从 body innerText 录入；图标用 DshIcons / material 近似。
+- 路由：`AppScreen.Plugins` / `openPlugins()`；SidebarDrawer `onPluginsClick`；when(screen) 分支；BackHandler enabled 一并含 Plugins（Back→Chat 已 uiautomator 验证）。
+- 交互：开关改 composable 内 `switches` 本地 state（自动电脑操作默认 on，其余 off）；刷新/添加/更多/行标题/配置页均占位无后端。
+- 对比 `plugins-now.png`↔`plugins-v1.png`：mean **9.97 / 7.9%**（主要差：彩色图标→单色近似、sticky header 未做、hover tooltip）。
+- 新增 `pluginsOpensFromSidebarAndClosesOverlays` 单测，总 **19** 条过。
+- 新文档 `docs/PLUGINS-INVENTORY.md`；v0.19.0（versionCode 20）bump + CHANGELOG，待发版。
+
+### 未做 / 下轮
+
+- 插件真数据/配置详情/添加插件/发现/市场；sticky header；开关持久化与后端联动。
+- 设置、右侧面板、轨迹页等仍未做；聊天仍是轮询而非 WebSocket。

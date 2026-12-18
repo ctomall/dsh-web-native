@@ -119,6 +119,7 @@ python .\tools\compare_screens.py `
 - `docs/MARKDOWN.md`：真实消息 Markdown 渲染（v0.16.0）
 - `docs/BACKEND-SEND.md`：真实发送 session/prompt 与轮询刷新（v0.17.0）
 - `docs/AUTOMATION-INVENTORY.md`：自动化任务页（空状态）v1（v0.18.0）
+- `docs/PLUGINS-INVENTORY.md`：插件页 v1（v0.19.0）
 - `docs/RELEASE.md`：一步一版本发布与在线升级
 - `docs/MOTION.md`：线上过渡规则与安卓落实记录
 - `docs/PROGRESS.md`：逐轮进度与下一步

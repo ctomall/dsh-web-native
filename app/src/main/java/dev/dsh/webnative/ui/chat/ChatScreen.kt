@@ -92,6 +92,7 @@ import dev.dsh.webnative.ui.automation.AutomationContent
 import dev.dsh.webnative.ui.icons.DshIcons
 import dev.dsh.webnative.ui.icons.DshBrand
 import dev.dsh.webnative.ui.icons.DshPermissionIcons
+import dev.dsh.webnative.ui.plugins.PluginsContent
 import dev.dsh.webnative.ui.sidebar.SidebarDrawer
 import dev.dsh.webnative.ui.sidebar.SidebarSessionItem
 import dev.dsh.webnative.ui.theme.DshColors
@@ -205,14 +206,15 @@ fun ChatScreen(
     BackHandler(
         enabled = ui.sidebarOpen || ui.permissionMenuOpen || ui.modelMenuOpen ||
             ui.workspaceMenuOpen || ui.modeMenuOpen || ui.moreMenuOpen || ui.connectionDialogOpen ||
-            ui.screen == AppScreen.Home || ui.screen == AppScreen.Automation,
+            ui.screen == AppScreen.Home || ui.screen == AppScreen.Automation || ui.screen == AppScreen.Plugins,
     ) {
         ui = when {
             ui.connectionDialogOpen -> ui.copy(connectionDialogOpen = false)
             ui.sidebarOpen -> ui.closeSidebar()
             ui.permissionMenuOpen || ui.modelMenuOpen || ui.workspaceMenuOpen || ui.modeMenuOpen ||
                 ui.moreMenuOpen -> ui.dismissMenus()
-            ui.screen == AppScreen.Home || ui.screen == AppScreen.Automation -> ui.openChat()
+            ui.screen == AppScreen.Home || ui.screen == AppScreen.Automation || ui.screen == AppScreen.Plugins ->
+                ui.openChat()
             else -> ui
         }
     }
@@ -221,6 +223,7 @@ fun ChatScreen(
         when (ui.screen) {
             AppScreen.Home -> HomeContent(state = ui, onStateChange = { ui = it })
             AppScreen.Automation -> AutomationContent(state = ui, onStateChange = { ui = it })
+            AppScreen.Plugins -> PluginsContent(state = ui, onStateChange = { ui = it })
             AppScreen.Chat -> {
         Column(Modifier.fillMaxSize()) {
             ChatHeader(title = ui.title, onMoreClick = { ui = ui.toggleMoreMenu() })
@@ -315,6 +318,7 @@ fun ChatScreen(
                 onSessionClick = { id -> ui = ui.selectSession(id) },
                 onMoreClick = { ui = ui.copy(connectionDialogOpen = true) },
                 onAutomationClick = { ui = ui.openAutomation() },
+                onPluginsClick = { ui = ui.openPlugins() },
             )
         }
 
