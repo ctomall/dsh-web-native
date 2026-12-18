@@ -132,6 +132,7 @@ python .\tools\compare_screens.py `
 - `docs/SIDEBAR-SEARCH.md`：侧栏会话搜索 + 打开刷新 + 真实 Session ID 复制（v0.30.0）
 - `docs/TRAJECTORY-INVENTORY.md`：聊天页「轨迹」tab v1（v0.31.0）
 - `docs/RIGHT-SIDEBAR-INVENTORY.md`：右侧边栏「开始」页 v1（v0.33.0）
+- `docs/SMOKE-v0.35.md`：v0.35.0 真机全流程冒烟 + 屏幕录制
 - `docs/RELEASE.md`：一步一版本发布与在线升级
 - `docs/MOTION.md`：线上过渡规则与安卓落实记录
 - `docs/PROGRESS.md`：逐轮进度与下一步

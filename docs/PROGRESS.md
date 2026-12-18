@@ -691,3 +691,17 @@
 
 - 浏览更多插件/创建你的插件菜单项无动作；文件浏览器/终端/更多工具目标页仍未做。
 - WebSocket 流式、加载更早、工具详细卡、设置剩余动作。
+
+## 2026-12-19 · 第 35 轮 — 真机全流程冒烟 + 屏幕录制（v0.35.0）
+
+### 本轮完成
+
+- 用 debug 构建对隔离参考 host 跑：启动→开侧栏→新会话→输入 smoke→发送→轨迹→返回对话，并 `screenrecord` 录制 30s。
+- logcat：`session/create ok session-6322...` → `session/page records=3 mapped=0` → `session/prompt ok` → 约0.2s 后 `records=19 mapped=2`；UI 有 smoke 气泡、01:34、红色「处理失败 …no API key…」错误块、1 轮 1 步。
+- 产出：`docs/reference/android-videos/v0.35-smoke.mp4`（约 1.48MB）、`chat-v35-smoke-result.png`、`chat-v35-smoke-trajectory.png`；新文档 `docs/SMOKE-v0.35.md`。
+- 单测 20 条仍过；无功能代码更改（版本号 + 文档）。v0.35.0（versionCode 36）bump + CHANGELOG，待发版。
+
+### 未做 / 下轮
+
+- 无成功回答（host 没 API key）；未复查设置各 tab/自动化/插件在本次录屏流程内。
+- WebSocket 流式、加载更早、工具详细卡、设置剩余动作。
