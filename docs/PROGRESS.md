@@ -294,7 +294,7 @@
 - 验证：`adb reverse tcp:53999 tcp:53999`；从 CDP cookie 取 `dsh-auth-*`，am start extras 注入；logcat `session/list ok: 8 sessions`，逐条标题与实际 API 一致。截图 `chat-v11-backend-sessions.png`（聊天上方 + 侧栏真数据）。
 - 正常重启（无 extras）仍能读取 SharedPreferences 并成功 `session/list ok: 8 sessions` —— 持久化 OK。
 - 单测 **13** 条过：+`selectSession` 状态测试、+`DshModelsTest.displayTitle` 三态回退。
-- 新增 `docs/BACKEND-INTEGRATION.md`；v0.11.0（versionCode 12）bump + CHANGELOG，准备发版。
+- 新增 `docs/BACKEND-INTEGRATION.md`；v0.11.0（versionCode 12）已发布：workflow run `50318961550` 成功；latest manifest 指向 0.11.0（code 12，size 10,800,843）。
 
 ### 已知限制（诚实清单）
 
