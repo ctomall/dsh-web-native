@@ -2,6 +2,12 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.27.0 — 2026-12-19
+
+- 发送中发送按钮变 Stop 方块，点击走真实 `session/cancel`（accepted=true）；Stop 绑定发送的 session。
+- 发送轮询结束 / 异常 / quiet 后恢复发送箭头；真机 log 验证 prompt ↔ cancel ↔ UI 恢复。
+- 取消失败只 log；延迟收起；仍是轮询；单测 20 条。
+
 ## v0.26.0 — 2026-12-19
 
 - 接入真实 `session/create`：侧栏「新会话」通过 cwd 创建/复用空白会话，刷新列表并选中新会话。

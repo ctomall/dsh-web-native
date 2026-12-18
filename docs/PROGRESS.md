@@ -572,3 +572,18 @@
 
 - 新会话用宿主默认 preset/workspace；模型仍需手选（空菜单）；create 中无禁用/进度；错误仅状态。
 - WebSocket 流式、取消生成、加载更早、工具详细卡、轨迹页、右侧面板；设置动作仍静态。
+
+## 2026-12-19 · 第 27 轮 — 发送中 Stop + 真实取消生成（v0.27.0）
+
+### 本轮完成
+
+- 从安装包 `dsh-api-session-controller` 读取 `session/cancel`：`{request:{sessionId}}` → `{accepted:true}`。
+- `DshApiClient.sessionCancel(sessionId)`；ChatScreen 用 `sendingSessionId` 绑定发起发送的 session；`isSending` 仅在同会话为 true。
+- 发送中同一会话的发送按钮变为白色 Stop 方块；点击调用 `sessionCancel` 并 log `session/cancel ok`。轮询 quiet 结束或异常 finally 清空；切到其它会话隐藏 Stop，切回仍可见。
+- 真机验证：`session/prompt ok` → 300ms 后第二次点 → `session/cancel ok accepted=true`；等待轮询结束后「发送消息」按钮回来（uiautomator）。
+- 新文档 `docs/BACKEND-CANCEL.md`；单测 20 条；v0.27.0（versionCode 28）bump + CHANGELOG，待发版。
+
+### 未做 / 下轮
+
+- 取消失败不显示错误；Stop 收起要等约 2.4s 轮询；仍是 1.2s 全量轮询不是 WebSocket。
+- 加载更早、工具详细卡、轨迹页、右侧面板、设置动作、模型选择等。

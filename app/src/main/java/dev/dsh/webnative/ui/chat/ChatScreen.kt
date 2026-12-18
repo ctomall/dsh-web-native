@@ -119,6 +119,8 @@ fun ChatScreen(
     val context = LocalContext.current
     var connection by remember { mutableStateOf(DshConnectionStore.load(context)) }
     var refreshToken by remember { mutableStateOf(0) }
+    var sendingSessionId by remember { mutableStateOf<String?>(null) }
+    val isSending = sendingSessionId != null && sendingSessionId == ui.selectedSessionId
     val composerScope = rememberCoroutineScope()
 
     LaunchedEffect(connection) {
@@ -279,6 +281,7 @@ fun ChatScreen(
                 ) {
                     ChatComposer(
                         state = ui,
+                        isSending = isSending,
                         onDraftChange = { ui = ui.withDraft(it) },
                         onPermissionClick = { ui = ui.togglePermissionMenu() },
                         onModelClick = { ui = ui.toggleModelMenu() },
@@ -286,8 +289,20 @@ fun ChatScreen(
                             val text = ui.draft.trim()
                             val conn = connection
                             val sid = ui.selectedSessionId
-                            if (text.isNotEmpty() && conn != null && sid != null) {
+                            if (isSending) {
+                                if (conn != null && sid != null) {
+                                    composerScope.launch {
+                                        try {
+                                            val accepted = DshApiClient(conn).sessionCancel(sid)
+                                            Log.i("DshBackend", "session/cancel ok: $sid accepted=$accepted")
+                                        } catch (t: Throwable) {
+                                            Log.w("DshBackend", "session/cancel failed: ${t.javaClass.simpleName}: ${t.message}")
+                                        }
+                                    }
+                                }
+                            } else if (text.isNotEmpty() && conn != null && sid != null) {
                                 ui = ui.withDraft("")
+                                sendingSessionId = sid
                                 composerScope.launch {
                                     try {
                                         DshApiClient(conn).sessionPrompt(sid, text)
@@ -306,6 +321,8 @@ fun ChatScreen(
                                     } catch (t: Throwable) {
                                         Log.w("DshBackend", "session/prompt failed: ${t.javaClass.simpleName}: ${t.message}")
                                         if (ui.draft.isBlank()) ui = ui.withDraft(text)
+                                    } finally {
+                                        if (sendingSessionId == sid) sendingSessionId = null
                                     }
                                 }
                             } else {
@@ -1140,6 +1157,7 @@ private fun TurnErrorBlock(
 @Composable
 private fun ChatComposer(
     state: ChatUiState,
+    isSending: Boolean = false,
     onDraftChange: (String) -> Unit,
     onPermissionClick: () -> Unit,
     onModelClick: () -> Unit,
@@ -1152,6 +1170,7 @@ private fun ChatComposer(
         }
         InputBar(
             state = state,
+            isSending = isSending,
             onDraftChange = onDraftChange,
             onPermissionClick = onPermissionClick,
             onModelClick = onModelClick,
@@ -1213,6 +1232,7 @@ private fun GoalAction(icon: ImageVector, contentDescription: String) {
 @Composable
 private fun InputBar(
     state: ChatUiState,
+    isSending: Boolean = false,
     onDraftChange: (String) -> Unit,
     onPermissionClick: () -> Unit,
     onModelClick: () -> Unit,
@@ -1221,6 +1241,7 @@ private fun InputBar(
     Column(Modifier.fillMaxWidth().padding(bottom = 4.dp)) {
         ComposerCard(
             state = state,
+            isSending = isSending,
             onDraftChange = onDraftChange,
             onPermissionClick = onPermissionClick,
             onModelClick = onModelClick,
@@ -1236,6 +1257,7 @@ private fun InputBar(
 @Composable
 private fun ComposerCard(
     state: ChatUiState,
+    isSending: Boolean = false,
     onDraftChange: (String) -> Unit,
     onPermissionClick: () -> Unit,
     onModelClick: () -> Unit,
@@ -1269,7 +1291,7 @@ private fun ComposerCard(
             Spacer(Modifier.weight(1f))
             ModelTrigger(state.selectedModel, state.modelMenuOpen, onModelClick)
             Spacer(Modifier.width(16.dp))
-            SendButton(enabled = state.canSend, onClick = onSend)
+            SendButton(enabled = state.canSend || isSending, isSending = isSending, onClick = onSend)
         }
     }
 }
@@ -1369,7 +1391,7 @@ private fun ModelTrigger(selectedModel: String?, open: Boolean, onClick: () -> U
 }
 
 @Composable
-private fun SendButton(enabled: Boolean, onClick: () -> Unit) {
+private fun SendButton(enabled: Boolean, isSending: Boolean = false, onClick: () -> Unit) {
     Box(
         modifier = Modifier
             .size(32.dp)
@@ -1378,12 +1400,16 @@ private fun SendButton(enabled: Boolean, onClick: () -> Unit) {
             .clickable(enabled = enabled, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(
-            imageVector = SendArrowUp,
-            contentDescription = "发送消息",
-            tint = Color.White,
-            modifier = Modifier.size(16.dp),
-        )
+        if (isSending) {
+            Box(Modifier.size(10.dp).clip(RoundedCornerShape(2.dp)).background(Color.White))
+        } else {
+            Icon(
+                imageVector = SendArrowUp,
+                contentDescription = "发送消息",
+                tint = Color.White,
+                modifier = Modifier.size(16.dp),
+            )
+        }
     }
 }
 

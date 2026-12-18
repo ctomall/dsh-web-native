@@ -119,6 +119,15 @@ class DshApiClient(private val connection: DshConnection) {
         sessionId
     }
 
+    /** Ask the Host to cancel the Session's active Agent turn. */
+    suspend fun sessionCancel(sessionId: String): Boolean = withContext(Dispatchers.IO) {
+        val value = rpc(
+            "session/cancel",
+            JSONObject().put("request", JSONObject().put("sessionId", sessionId)),
+        )
+        value.optBoolean("accepted", false)
+    }
+
     private fun rpc(method: String, args: JSONObject): JSONObject {
         val endpoint = URL(connection.baseUrl.trimEnd('/') + "/api/" + method)
         val conn = (endpoint.openConnection() as HttpURLConnection).apply {
