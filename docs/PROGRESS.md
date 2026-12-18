@@ -248,7 +248,7 @@
 - 回归：打开权限菜单 200ms 截图 `chat-v8-permission-menu-fade.png`，位置与之前一致（菜单现在是 menuOpaque）。
 - 探索性调研（未实现）：header「更多操作」菜单 = 174×191 @204,43，5 项（复制会话为 Markdown / 下载 Session 日志 / 复制 Session ID / 在应用中打开 / 反馈），带 16 图标、两处分隔、在应用中打开右侧有 chevron；截图与 `chat-more-menu.json` 已存 `.tmp`。同时逛到插件页、自动化任务页，为后续页面清单做准备。
 - 单测 10 条仍通过；聊天/侧栏/首页基线截图未变。
-- v0.9.0（versionCode 10）bump + CHANGELOG，准备发版。
+- v0.9.0（versionCode 10）已发布：workflow run `50316160905` 成功；latest manifest 已指向 0.9.0（code 10，size 10,784,463）。
 
 ### 未做 / 下轮
 
