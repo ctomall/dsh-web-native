@@ -631,3 +631,19 @@
 
 - 搜索不调 session/search、不自动滚到选中；不显示无结果提示；打开刷新不更新选中 title/goal；复制 ID 无 toast。
 - WebSocket 流式、加载更早、工具详细卡、轨迹页、右侧面板、设置各项真实动作。
+
+## 2026-12-19 · 第 31 轮 — 聊天页「轨迹」tab v1（v0.31.0）
+
+### 本轮完成
+
+- ChatUiState 增加 `historyRecords`（真实 session/page 原始事件）；加载成功随 timeline 一起存，切会话清空。
+- ChatHeader 的 对话/轨迹 tab 可点击；`chatView` 本地 state + ChatTab onClick；切 session 重置回对话。
+- 新 `TrajectoryContent.kt`：从历史派生真实轨迹行（assistant/message 的 reasoning → 紫 sparkle；tool/call → 橙 Build，args + tool/result 结果前160字）；顶部 4 个筛选标签（占位）+ 搜索框（本地过滤）；空态；单行 ellipsis 行；底部按 goal 是否留 176/132 dp。
+- 真机点轨迹：uiautomator 得到「时长 轮次 调用 子调用」与推理/工具行；截图 `chat-v31-trajectory.png`。
+- 粗对照 golden 11：27.55 / 15.9%（golden 是 2轮64步旧状态、当前 4轮66步；缺柱状概览、分组、筛选功能；首次切换约1–2秒因一次性构建百行）。
+- 新文档 `docs/TRAJECTORY-INVENTORY.md`；单测 20 条过；v0.31.0（versionCode 32）bump + CHANGELOG，待发版。
+
+### 未做 / 下轮
+
+- 轨迹：柱状图/筛选 dropdown/分组折叠/仅工具调用/行详情/虚拟列表。
+- WebSocket 流式、加载更早、工具详细卡、右侧面板、设置主要仍静态。

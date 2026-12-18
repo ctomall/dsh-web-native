@@ -124,6 +124,11 @@ fun ChatScreen(
     val isSending = sendingSessionId != null && sendingSessionId == ui.selectedSessionId
     val composerScope = rememberCoroutineScope()
     var modelCatalog by remember { mutableStateOf(emptyList<DshModelOption>()) }
+    var chatView by remember { mutableStateOf(0) }
+
+    LaunchedEffect(ui.selectedSessionId) {
+        chatView = 0
+    }
 
     LaunchedEffect(connection) {
         val currentConnection = connection
@@ -215,7 +220,7 @@ fun ChatScreen(
                 "DshBackend",
                 "session/page ok: session=$selected pages=$pages records=${allRecords.size} mapped=${mapped.size}",
             )
-            ui = ui.copy(timeline = mapped, historyLoading = false, historyError = null)
+            ui = ui.copy(timeline = mapped, historyRecords = allRecords, historyLoading = false, historyError = null)
         } catch (t: Throwable) {
             Log.w("DshBackend", "selected session load failed: ${t.javaClass.simpleName}: ${t.message}")
             ui = ui.copy(historyLoading = false, historyError = t.message ?: "加载会话失败")
@@ -261,8 +266,16 @@ fun ChatScreen(
             )
             AppScreen.Chat -> {
         Column(Modifier.fillMaxSize()) {
-            ChatHeader(title = ui.title, onMoreClick = { ui = ui.toggleMoreMenu() })
+            ChatHeader(
+                title = ui.title,
+                onMoreClick = { ui = ui.toggleMoreMenu() },
+                selectedView = chatView,
+                onViewClick = { chatView = it },
+            )
             Box(Modifier.fillMaxWidth().weight(1f)) {
+                if (chatView == 1) {
+                    TrajectoryContent(state = ui, modifier = Modifier.fillMaxSize().padding(end = 7.dp))
+                } else {
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
@@ -309,6 +322,7 @@ fun ChatScreen(
                     } else {
                         TimelineContent(ui.timeline)
                     }
+                }
                 }
 
                 // The web scroll area is 383 px wide at a 390px viewport (7px scrollbar gutter).
@@ -946,7 +960,12 @@ private fun HeroEditor(
 }
 
 @Composable
-private fun ChatHeader(title: String, onMoreClick: () -> Unit = {}) {
+private fun ChatHeader(
+    title: String,
+    onMoreClick: () -> Unit = {},
+    selectedView: Int = 0,
+    onViewClick: (Int) -> Unit = {},
+) {
     Box(Modifier.fillMaxWidth().height(76.dp)) {
         // 0.5px rule at the bottom of the header; the active tab bar paints over it.
         Box(
@@ -989,9 +1008,9 @@ private fun ChatHeader(title: String, onMoreClick: () -> Unit = {}) {
                 .height(35.dp),
             verticalAlignment = Alignment.Top,
         ) {
-            ChatTab("对话", active = true)
+            ChatTab("对话", active = selectedView == 0) { onViewClick(0) }
             Spacer(Modifier.width(12.dp))
-            ChatTab("轨迹", active = false)
+            ChatTab("轨迹", active = selectedView == 1) { onViewClick(1) }
             Spacer(Modifier.width(10.dp))
             Box(
                 modifier = Modifier.padding(top = 7.dp).size(22.dp).clip(RoundedCornerShape(8.dp)),
@@ -1004,8 +1023,8 @@ private fun ChatHeader(title: String, onMoreClick: () -> Unit = {}) {
 }
 
 @Composable
-private fun ChatTab(label: String, active: Boolean) {
-    Box(Modifier.width(46.dp).height(35.dp)) {
+private fun ChatTab(label: String, active: Boolean, onClick: () -> Unit = {}) {
+    Box(Modifier.width(46.dp).height(35.dp).clip(RoundedCornerShape(8.dp)).clickable(onClick = onClick)) {
         Text(
             text = label,
             color = if (active) DshColors.accent else DshColors.labelTertiary,

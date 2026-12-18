@@ -130,6 +130,7 @@ python .\tools\compare_screens.py `
 - `docs/BACKEND-CANCEL.md`：发送中 Stop / 取消生成（v0.27.0）
 - `docs/BACKEND-MODELS.md`：真实模型目录 + session/selectModel（v0.29.0）
 - `docs/SIDEBAR-SEARCH.md`：侧栏会话搜索 + 打开刷新 + 真实 Session ID 复制（v0.30.0）
+- `docs/TRAJECTORY-INVENTORY.md`：聊天页「轨迹」tab v1（v0.31.0）
 - `docs/RELEASE.md`：一步一版本发布与在线升级
 - `docs/MOTION.md`：线上过渡规则与安卓落实记录
 - `docs/PROGRESS.md`：逐轮进度与下一步

@@ -4,6 +4,7 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.dsh.webnative.data.BackendStatus
+import dev.dsh.webnative.data.DshHistoryRecord
 import dev.dsh.webnative.data.DshProjectionSummary
 import dev.dsh.webnative.data.DshSessionSummary
 
@@ -121,6 +122,7 @@ object SampleChat {
 data class ChatUiState(
     val title: String = SampleChat.TITLE,
     val timeline: List<ChatTimelineItem> = SampleChat.timeline,
+    val historyRecords: List<DshHistoryRecord> = emptyList(),
     val sessions: List<DshSessionSummary> = emptyList(),
     val selectedSessionId: String? = null,
     val backendStatus: BackendStatus = BackendStatus.NotConfigured,
@@ -165,6 +167,7 @@ data class ChatUiState(
             goalObjective = if (changed) chosen?.goalObjective else goalObjective,
             projection = if (changed) null else projection,
             timeline = if (changed) emptyList() else timeline,
+            historyRecords = if (changed) emptyList() else historyRecords,
             historyLoading = if (changed) true else historyLoading,
             historyError = if (changed) null else historyError,
         )
