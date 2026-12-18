@@ -163,6 +163,19 @@ fun ChatScreen(
         }
     }
 
+    // Opening the drawer is a natural point to pick up sessions created or
+    // renamed by other clients since the last list fetch.
+    LaunchedEffect(ui.sidebarOpen) {
+        if (!ui.sidebarOpen) return@LaunchedEffect
+        val conn = connection ?: return@LaunchedEffect
+        runCatching { DshApiClient(conn).listSessions() }.onSuccess { latest ->
+            Log.i("DshBackend", "session/list refresh ok: ${latest.size} sessions")
+            ui = ui.copy(sessions = latest)
+        }.onFailure { t ->
+            Log.w("DshBackend", "session/list refresh failed: ${t.javaClass.simpleName}: ${t.message}")
+        }
+    }
+
     // Load the selected session's projections + real history. This also runs
     // after selecting another session in the sidebar, so switching re-fetches.
     LaunchedEffect(connection, ui.selectedSessionId, refreshToken) {
@@ -1790,7 +1803,8 @@ private fun ChatMoreMenu(state: ChatUiState, onDismiss: () -> Unit) {
         }
         MoreMenuRow("下载 Session 日志", Icons.Outlined.Download) { onDismiss() }
         MoreMenuRow("复制 Session ID", DshIcons.copyOutlineRegular) {
-            clipboard.setText(AnnotatedString("session-${state.title.hashCode().toUInt()}"))
+            val sessionId = state.selectedSessionId ?: "session-${state.title.hashCode().toUInt()}"
+            clipboard.setText(AnnotatedString(sessionId))
             onDismiss()
         }
         MoreMenuSeparator()

@@ -2,6 +2,12 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.30.0 — 2026-12-19
+
+- 侧栏「搜索会话」可用：点图标出现搜索框，按标题实时过滤；再点关闭。
+- 打开侧栏时刷新 session/list；修「复制 Session ID」为真实 selectedSessionId。
+- 真机验证 dsh 筛选只剩匹配会话；单测 20 条。
+
 ## v0.29.0 — 2026-12-19
 
 - 接入真实 `models/catalog`（groups→可用模型）与 `session/selectModel`：菜单点选时调用 Host 选择模型并刷新。

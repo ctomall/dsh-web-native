@@ -616,3 +616,18 @@
 
 - 参考 host groups 为空，非空菜单与 selectModel 成功路径**无法截图验证**；当前 selectedModel 未从 projection 回填；无 reasoningEffort UI、无 provider 分组样式。
 - WebSocket 流式、加载更早、工具详细卡、轨迹页、右侧面板、设置各项真实动作。
+
+## 2026-12-19 · 第 30 轮 — 侧栏搜索 + 打开刷新 + 真 Session ID 复制（v0.30.0）
+
+### 本轮完成
+
+- SidebarDrawer：`searchOpen/query` 状态；点「搜索会话」图标把「工作区」标题行换成 28 高搜索框（search14、BasicTextField 13/20、placeholder、borderL3 radius8）；再点关闭清空；按标题 contains 实时过滤 sessionRows。
+- ChatScreen `LaunchedEffect(ui.sidebarOpen)`：Open 时再拉 `session/list`，log `session/list refresh ok: 10 sessions`，失败 log。
+- ChatMoreMenu「复制 Session ID」改为复制 `state.selectedSessionId`（之前是 title hash 伪 ID）。
+- 真机：输入 dsh（收键盘后）侧栏只剩「用安卓原生复刻 dsh 手机端」；开启侧栏 log refresh ok；单测 20 条过。
+- 新文档 `docs/SIDEBAR-SEARCH.md`；v0.30.0（versionCode 31）bump + CHANGELOG，待发版。
+
+### 未做 / 下轮
+
+- 搜索不调 session/search、不自动滚到选中；不显示无结果提示；打开刷新不更新选中 title/goal；复制 ID 无 toast。
+- WebSocket 流式、加载更早、工具详细卡、轨迹页、右侧面板、设置各项真实动作。

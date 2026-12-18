@@ -17,16 +17,22 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -78,6 +84,9 @@ fun SidebarDrawer(
 ) {
     val swallowInteraction = remember { MutableInteractionSource() }
     val sessionRows = sessions ?: SIDEBAR_SESSIONS
+    var searchOpen by remember { mutableStateOf(false) }
+    var query by remember { mutableStateOf("") }
+    val shownSessions = if (query.isBlank()) sessionRows else sessionRows.filter { it.title.contains(query, ignoreCase = true) }
     val activeSessionId = selectedSessionId ?: if (sessions == null) sessionRows.firstOrNull()?.id else null
     Column(
         modifier = modifier
@@ -95,10 +104,18 @@ fun SidebarDrawer(
         Spacer(Modifier.height(18.dp))
         NavSection(onAutomationClick = onAutomationClick, onPluginsClick = onPluginsClick)
         Spacer(Modifier.height(10.dp))
-        WorkspaceHeader()
+        WorkspaceHeader(
+            searchOpen = searchOpen,
+            query = query,
+            onSearchClick = {
+                searchOpen = !searchOpen
+                if (!searchOpen) query = ""
+            },
+            onQueryChange = { query = it },
+        )
         WorkspaceAndSessions(
             modifier = Modifier.weight(1f).fillMaxWidth(),
-            sessions = sessionRows,
+            sessions = shownSessions,
             selectedSessionId = activeSessionId,
             onSessionClick = onSessionClick,
         )
@@ -243,20 +260,54 @@ private fun NavRow(icon: ImageVector, label: String, pinned: Boolean = false, on
 }
 
 @Composable
-private fun WorkspaceHeader() {
+private fun WorkspaceHeader(
+    searchOpen: Boolean = false,
+    query: String = "",
+    onSearchClick: () -> Unit = {},
+    onQueryChange: (String) -> Unit = {},
+) {
     Box(Modifier.fillMaxWidth().height(36.dp)) {
-        Text(
-            text = "工作区",
-            color = DshColors.labelTertiary,
-            fontSize = 14.sp,
-            lineHeight = 20.sp,
-            modifier = Modifier.align(Alignment.CenterStart).padding(start = 12.dp),
-        )
+        if (searchOpen) {
+            Row(
+                modifier = Modifier
+                    .align(Alignment.CenterStart)
+                    .padding(start = 6.dp, end = 102.dp)
+                    .height(28.dp)
+                    .clip(RoundedCornerShape(8.dp))
+                    .border(1.dp, DshColors.borderL3, RoundedCornerShape(8.dp))
+                    .padding(horizontal = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(DshIcons.searchOutlineRegular, contentDescription = null, tint = DshColors.labelSecondary, modifier = Modifier.size(14.dp))
+                Spacer(Modifier.width(4.dp))
+                Box(Modifier.weight(1f)) {
+                    if (query.isEmpty()) {
+                        Text("搜索会话", color = DshColors.labelTertiary, fontSize = 13.sp, lineHeight = 20.sp)
+                    }
+                    BasicTextField(
+                        value = query,
+                        onValueChange = onQueryChange,
+                        singleLine = true,
+                        textStyle = TextStyle(color = DshColors.labelPrimary, fontSize = 13.sp, lineHeight = 20.sp),
+                        cursorBrush = SolidColor(DshColors.accent),
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+            }
+        } else {
+            Text(
+                text = "工作区",
+                color = DshColors.labelTertiary,
+                fontSize = 14.sp,
+                lineHeight = 20.sp,
+                modifier = Modifier.align(Alignment.CenterStart).padding(start = 12.dp),
+            )
+        }
         Row(
             modifier = Modifier.align(Alignment.CenterEnd).padding(end = 1.dp),
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            HeaderIcon(DshIcons.searchOutlineRegular, "搜索会话")
+            HeaderIcon(DshIcons.searchOutlineRegular, "搜索会话", onClick = onSearchClick)
             HeaderIcon(DshIcons.slidersTwoOutlineRegular, "视图选项")
             HeaderIcon(DshIcons.projectAddOutlineRegular, "添加工作区")
         }
@@ -264,9 +315,9 @@ private fun WorkspaceHeader() {
 }
 
 @Composable
-private fun HeaderIcon(icon: ImageVector, description: String) {
+private fun HeaderIcon(icon: ImageVector, description: String, onClick: () -> Unit = {}) {
     Box(
-        modifier = Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable {},
+        modifier = Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         Icon(icon, contentDescription = description, tint = DshColors.labelSecondary, modifier = Modifier.size(16.dp))
