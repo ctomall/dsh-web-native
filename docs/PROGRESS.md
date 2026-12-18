@@ -521,7 +521,7 @@
 - Tab 条改为外部 `ScrollState`；横滑露出远程连接，点选后 tab 条回滚到 0 —— 与参考截图 remote active 但被裁切的形态一致。
 - 远程连接页：标题；橙色警告卡（#27241F bg、amber40% border、padding12、感叹号 + 两行主说明 + 缩进两行列表）；访问地址卡（链接框 `baseUrl/?token=…` 不含真实 token、13/20 单行 ellipsis、复制链接按钮用 ClipboardManager 真复制 baseUrl）；配对申请卡；设备管理卡（Windows 上的 Chrome + 在线绿 badge + 当前设备蓝 badge + 最近登录日期）。
 - 真机：settings → 横滑 tabs → 点远程连接 → 截图 `settings-remote-v1.png`；对照 `settings-remote.png` **mean 9.82 / 8.1%**。
-- 单测 20 条仍通过；新参考 screens 24、metrics、probe 脚本；v0.23.0（versionCode 24）bump + CHANGELOG，待发版。
+- 单测 20 条仍通过；新参考 screens 24、metrics、probe 脚本；v0.23.0（versionCode 24）已发布：workflow run `50336369739` 成功；latest manifest 指向 0.23.0（code 24，size 10,899,167）。
 
 ### 未做 / 下轮
 
