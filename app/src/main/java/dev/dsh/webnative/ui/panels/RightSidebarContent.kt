@@ -21,6 +21,10 @@ import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -43,6 +47,7 @@ private val ToolOrange = Color(0xFFE6A23C)
  */
 @Composable
 fun RightSidebarContent(state: ChatUiState, onStateChange: (ChatUiState) -> Unit) {
+    var moreToolsOpen by remember { mutableStateOf(false) }
     Box(Modifier.fillMaxSize().background(DshColors.bgBase)) {
         Column(Modifier.fillMaxSize()) {
             Box(Modifier.fillMaxWidth().height(38.dp)) {
@@ -86,7 +91,7 @@ fun RightSidebarContent(state: ChatUiState, onStateChange: (ChatUiState) -> Unit
                     icon = Icons.Outlined.Folder,
                     tint = ToolOrange,
                     height = 68.dp,
-                ) {}
+                ) { moreToolsOpen = false }
                 Spacer(Modifier.height(15.dp))
                 RightToolCard(
                     title = "新建终端",
@@ -95,7 +100,7 @@ fun RightSidebarContent(state: ChatUiState, onStateChange: (ChatUiState) -> Unit
                     tint = DshColors.accent,
                     height = 66.dp,
                     trailingChevron = true,
-                ) {}
+                ) { moreToolsOpen = false }
                 Spacer(Modifier.height(15.dp))
                 RightToolCard(
                     title = "更多工具",
@@ -103,9 +108,46 @@ fun RightSidebarContent(state: ChatUiState, onStateChange: (ChatUiState) -> Unit
                     icon = DshIcons.appsAddOutlineRegular,
                     tint = DshColors.labelTertiary,
                     height = 56.dp,
-                ) {}
+                ) { moreToolsOpen = !moreToolsOpen }
+                if (moreToolsOpen) {
+                    Spacer(Modifier.height(4.dp))
+                    MoreToolsSubmenu()
+                }
             }
         }
+    }
+}
+
+@Composable
+private fun MoreToolsSubmenu() {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(76.dp)
+            .clip(RoundedCornerShape(16.dp))
+            .background(RightCardBackground)
+            .border(1.dp, RightCardBorder, RoundedCornerShape(16.dp))
+            .padding(4.dp),
+    ) {
+        MoreToolsRow("浏览更多插件", DshIcons.pluginPinwheelOutlineRegular) {}
+        MoreToolsRow("创建你的插件", DshIcons.plusOutlineMedium) {}
+    }
+}
+
+@Composable
+private fun MoreToolsRow(label: String, icon: ImageVector, onClick: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(34.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(icon, contentDescription = null, tint = DshColors.labelPrimary, modifier = Modifier.size(14.dp))
+        Spacer(Modifier.width(6.dp))
+        Text(label, color = DshColors.labelPrimary, fontSize = 13.sp, lineHeight = 20.sp)
     }
 }
 

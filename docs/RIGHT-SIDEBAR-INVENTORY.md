@@ -30,3 +30,12 @@
 - 「工作区文件」「新建终端」「更多工具」仅卡片；没有文件浏览器、终端、工具菜单页面。
 - 无「分栏」按钮；无右侧边栏滑入动效（直接换 screen）。
 - 设备窗口/多栏等桌面布局未做；网页此页在手机布局下是全屏。
+
+## v0.34.0：更多工具子菜单
+- 参考 `docs/reference/screens/28-right-sidebar-more-dark.png` + `right-sidebar-more-metrics.json`。
+- RightSidebarContent 加 `moreToolsOpen` 本地 state：点「更多工具」卡切换展开/收起；点前两张卡会关闭子菜单。
+- 子菜单（`MoreToolsSubmenu`）：在第三张卡下 4 gap，宽342、高76、radius16、bg #232324、1px white16%、padding4；两行 334×34（padding横8、radius12、13/20、gap6）：
+  - 浏览更多插件（DshIcons.pluginPinwheelOutlineRegular 14）
+  - 创建你的插件（DshIcons.plusOutlineMedium 14）
+- 真机：右侧边栏→更多工具→截图 `chat-v34-right-more.png`，uiautomator 同时见两行文案；对照参考 **mean 3.88 / 3.5%**。
+- 两行仍为空 clickable（打开插件市场/创建插件页未做）。

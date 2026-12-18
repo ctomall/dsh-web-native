@@ -677,3 +677,17 @@
 
 - 三张卡片只有 UI，无文件浏览/终端/更多工具页；无分栏按钮和滑入动效。
 - WebSocket 流式、加载更早、工具详细卡、设置剩余动作。
+
+## 2026-12-19 · 第 34 轮 — 右侧边栏「更多工具」子菜单（v0.34.0）
+
+### 本轮完成
+
+- CDP 点参考网页的「更多工具」→ `right-more-tools.png`、新 metrics：子菜单 342×76 @[24,552.3]，radius16、padding4；两行 334×34。
+- RightSidebarContent：`moreToolsOpen` 本地 state；更多工具卡点击展开/收起；前两卡点击收起；子菜单「浏览更多插件」「创建你的插件」+14px 图标、13/20、gap6。
+- 真机：右侧边栏→更多工具 → 截图 `chat-v34-right-more.png`；对照参考 **3.88 / 3.5%**；uiautomator 两行都在。
+- 更新 `RIGHT-SIDEBAR-INVENTORY.md`；单测 20 条；v0.34.0（versionCode 35）bump + CHANGELOG，待发版。
+
+### 未做 / 下轮
+
+- 浏览更多插件/创建你的插件菜单项无动作；文件浏览器/终端/更多工具目标页仍未做。
+- WebSocket 流式、加载更早、工具详细卡、设置剩余动作。
