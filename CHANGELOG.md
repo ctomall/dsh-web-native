@@ -2,6 +2,11 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.38.0 — 2026-12-19
+
+- 工作区文件文本预览 v1：点文件用 `workspaceFiles/read` 读取，返回列表、加载/失败、等宽文本、空文件与截断提示。
+- 真机验证 `_fix_oglocale.py` 的内容；单测 20 条。
+
 ## v0.37.0 — 2026-12-19
 
 - 右侧边栏「工作区文件」v1：真实 `workspaceFiles/list` 列表、目录下钻、路径回上级、刷新、加载/错误/空态。

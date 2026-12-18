@@ -734,3 +734,17 @@
 
 - 点击文件没有预览/读取；搜索文件/自动刷新/文件资源管理器打开/新建标签页未做。
 - 新建终端页仍未做；WebSocket 流式、加载更早、工具详细卡、设置剩余动作。
+
+## 2026-12-19 · 第 38 轮 — 工作区文件文本预览 v1（v0.38.0）
+
+### 本轮完成
+
+- `workspaceFiles/read`：`DshApiClient.workspaceFilesRead(scopeId,path,offset=1,limit?)` → `DshWorkspaceFileText(text,lines,eof,offset,bytes)`；args 加 `range:{offset,limit?}`。
+- WorkspaceFilesPanel：点 file 设置 previewPath（相对路径）→ `WorkspaceFilePreview`：返回文件列表、文件名、加载/失败、等宽12/18 text 阅读，空文件提示、eof=false 时说明只有文件开头。
+- 真机：目录→点 `_fix_oglocale.py` → uiautomator 读到 `#!/usr/bin/env python3`、`# -*- coding: utf-8 -*-` 和 docstring；截图 `chat-v38-file-preview.png`。
+- 更新 WORKSPACE-FILES-INVENTORY.md；单测 20 条过；v0.38.0（versionCode 39）bump + CHANGELOG，待发版。
+
+### 未做 / 下轮
+
+- 文件阅读加载更多/二进制/图片预览/编辑/搜索高亮；顶部 chrome 与网页不完全一样。
+- 新建终端页、WebSocket 流式、加载更早、工具详细卡、设置剩余动作。

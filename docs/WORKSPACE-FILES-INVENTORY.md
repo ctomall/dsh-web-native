@@ -30,3 +30,13 @@
 - 点击文件没有预览（`workspaceFiles/read`/`readBytes` 未接）；「搜索文件」只是图标；「自动刷新」/文件变更流 / 在文件资源管理器打开未做。
 - 新建标签页空实现；关闭 X 回右侧边栏开始页；切 cwd/会话后不一定保留滚动。
 - 列很长的目录一次拉全量 entry 并按 name 做 key，没做虚拟分页/排序/大小显示。
+
+## v0.38.0：文件文本预览 v1
+- 新增 `DshApiClient.workspaceFilesRead(scopeId, path, offset=1, limit?): DshWorkspaceFileText(text,lines,eof,offset,bytes)`；RPC `workspaceFiles/read` args 包含 `workspaceFileScopeId`、`path`、`range:{offset,limit?}`（schema 还含 eof/absolutePath/version）。
+- 文件列表中点击 file（non-directory）→ `previewPath` 置为当前相对路径（保留目录 path）→ `WorkspaceFilePreview`：
+  - 顶部 38 高：`‹ 返回文件列表` + 右侧文件名（单行 ellipsis）；
+  - 1px 分隔线；`正在读取文件…` / `读取文件失败：…`；成功则 12/18 等宽 `text` 在竖向滚动里显示（空文件显示 `(空文件)`）；`eof=false` 时写「仅显示了文件开头…」。
+  - 返回按钮清 previewPath 回同一目录（目录 path 保留）；目录点击仍正常下钻。
+- 真机：工作区文件 → 点 `_fix_oglocale.py` → uiautomator 文本含 `#!/usr/bin/env python3`、`# -*- coding: utf-8 -*-`、docstring「给 websiteBuilder.ts 里 emit 闭包内…」；截图 `chat-v38-file-preview.png`。
+- 单测 20 条仍过。
+- 未做：文件内容过页/加载更多、二进制/图片预览、搜索高亮、编辑/保存、自动刷新文件变化；顶部 chrome 与网页文件页不完全一致（没有完整 tab/路径栏）。

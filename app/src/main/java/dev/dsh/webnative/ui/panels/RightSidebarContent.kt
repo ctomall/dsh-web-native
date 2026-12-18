@@ -15,7 +15,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CloseFullscreen
 import androidx.compose.material.icons.outlined.Description
@@ -198,7 +200,17 @@ private fun WorkspaceFilesPanel(
     var entries by remember { mutableStateOf<List<DshWorkspaceEntry>?>(null) }
     var loading by remember { mutableStateOf(true) }
     var error by remember { mutableStateOf<String?>(null) }
+    var previewPath by remember { mutableStateOf<String?>(null) }
     val scopeId = state.selectedSessionId
+    if (previewPath != null) {
+        WorkspaceFilePreview(
+            scopeId = scopeId,
+            connection = connection,
+            path = previewPath.orEmpty(),
+            onBack = { previewPath = null },
+        )
+        return
+    }
     LaunchedEffect(scopeId, path, refreshKey) {
         if (connection == null || scopeId.isNullOrBlank()) {
             entries = emptyList()
@@ -309,8 +321,81 @@ private fun WorkspaceFilesPanel(
                     WorkspaceEntryRow(entry) {
                         if (entry.type == "directory") {
                             path = if (path.isBlank()) entry.name else "$path/${entry.name}"
+                        } else {
+                            previewPath = if (path.isBlank()) entry.name else "$path/${entry.name}"
                         }
                     }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun WorkspaceFilePreview(
+    scopeId: String?,
+    connection: DshConnection?,
+    path: String,
+    onBack: () -> Unit,
+) {
+    var text by remember(path) { mutableStateOf<dev.dsh.webnative.data.DshWorkspaceFileText?>(null) }
+    var loading by remember(path) { mutableStateOf(true) }
+    var error by remember(path) { mutableStateOf<String?>(null) }
+    LaunchedEffect(scopeId, path) {
+        if (connection == null || scopeId.isNullOrBlank()) {
+            loading = false
+            error = "未连接 DSH"
+        } else {
+            try {
+                text = DshApiClient(connection).workspaceFilesRead(scopeId, path)
+            } catch (t: Throwable) {
+                error = t.message ?: "读取文件失败"
+            }
+            loading = false
+        }
+    }
+    Column(Modifier.fillMaxSize().background(DshColors.bgBase)) {
+        Row(
+            modifier = Modifier.fillMaxWidth().height(38.dp).padding(start = 6.dp, end = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(
+                modifier = Modifier.height(28.dp).clip(RoundedCornerShape(8.dp)).clickable(onClick = onBack).padding(horizontal = 10.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text("‹ 返回文件列表", color = DshColors.labelSecondary, fontSize = 13.sp, lineHeight = 18.2.sp)
+            }
+            Spacer(Modifier.weight(1f))
+            Text(
+                path.substringAfterLast('/'),
+                color = DshColors.labelPrimary,
+                fontSize = 13.sp,
+                lineHeight = 18.2.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        Box(Modifier.fillMaxWidth().height(1.dp).background(DshColors.borderL3))
+        when {
+            loading -> Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
+                Text("正在读取文件…", color = DshColors.labelTertiary, fontSize = 13.sp, lineHeight = 20.sp)
+            }
+            error != null -> Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
+                Text("读取文件失败：$error", color = DshColors.labelTertiary, fontSize = 13.sp, lineHeight = 20.sp)
+            }
+            else -> Column(
+                modifier = Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp),
+            ) {
+                Text(
+                    text?.text.orEmpty().ifEmpty { "(空文件)" },
+                    color = DshColors.labelSecondary,
+                    fontSize = 12.sp,
+                    lineHeight = 18.sp,
+                    fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
+                )
+                if (text?.eof == false) {
+                    Spacer(Modifier.height(12.dp))
+                    Text("— 仅显示了文件开头，更多内容尚未加载 —", color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 18.sp)
                 }
             }
         }

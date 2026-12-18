@@ -248,6 +248,29 @@ class DshApiClient(private val connection: DshConnection) {
             }
             out
         }
+
+    /** Read the first page of a UTF-8 text file from the Session workspace. */
+    suspend fun workspaceFilesRead(
+        scopeId: String,
+        path: String,
+        offset: Int = 1,
+        limit: Int? = null,
+    ): DshWorkspaceFileText = withContext(Dispatchers.IO) {
+        val range = JSONObject().put("offset", offset)
+        if (limit != null) range.put("limit", limit)
+        val args = JSONObject()
+            .put("workspaceFileScopeId", scopeId)
+            .put("path", path)
+            .put("range", range)
+        val value = rpc("workspaceFiles/read", args)
+        DshWorkspaceFileText(
+            text = value.optString("text", ""),
+            lines = value.optInt("lines", 0),
+            eof = value.optBoolean("eof", true),
+            offset = value.optInt("offset", offset),
+            bytes = if (value.has("bytes")) value.optLong("bytes") else null,
+        )
+    }
 }
 
 data class DshModelOption(
@@ -261,4 +284,12 @@ data class DshWorkspaceEntry(
     val name: String,
     val type: String,
     val size: Long?,
+)
+
+data class DshWorkspaceFileText(
+    val text: String,
+    val lines: Int,
+    val eof: Boolean,
+    val offset: Int,
+    val bytes: Long?,
 )
