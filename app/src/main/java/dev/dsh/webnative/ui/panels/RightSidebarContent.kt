@@ -31,6 +31,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -47,10 +48,12 @@ import dev.dsh.webnative.data.DshConnection
 import dev.dsh.webnative.data.DshWorkspaceEntry
 import dev.dsh.webnative.ui.icons.DshIcons
 import dev.dsh.webnative.ui.theme.DshColors
+import kotlinx.coroutines.launch
 
 private val RightCardBackground = Color(0xFF232324)
 private val RightCardBorder = Color.White.copy(alpha = 0.16f)
 private val ToolOrange = Color(0xFFE6A23C)
+private const val FILE_PREVIEW_PAGE_LINES = 200
 
 /**
  * Full-screen mobile right-sidebar start panel, measured from the live web
@@ -338,16 +341,24 @@ private fun WorkspaceFilePreview(
     path: String,
     onBack: () -> Unit,
 ) {
-    var text by remember(path) { mutableStateOf<dev.dsh.webnative.data.DshWorkspaceFileText?>(null) }
+    var loadedText by remember(path) { mutableStateOf("") }
+    var eof by remember(path) { mutableStateOf(true) }
+    var nextOffset by remember(path) { mutableStateOf(1) }
     var loading by remember(path) { mutableStateOf(true) }
     var error by remember(path) { mutableStateOf<String?>(null) }
+    var moreLoading by remember(path) { mutableStateOf(false) }
+    var moreError by remember(path) { mutableStateOf<String?>(null) }
+    val scope = rememberCoroutineScope()
     LaunchedEffect(scopeId, path) {
         if (connection == null || scopeId.isNullOrBlank()) {
             loading = false
             error = "未连接 DSH"
         } else {
             try {
-                text = DshApiClient(connection).workspaceFilesRead(scopeId, path)
+                val page = DshApiClient(connection).workspaceFilesRead(scopeId, path, limit = FILE_PREVIEW_PAGE_LINES)
+                loadedText = page.text
+                eof = page.eof
+                nextOffset = page.offset + page.lines
             } catch (t: Throwable) {
                 error = t.message ?: "读取文件失败"
             }
@@ -387,15 +398,52 @@ private fun WorkspaceFilePreview(
                 modifier = Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp),
             ) {
                 Text(
-                    text?.text.orEmpty().ifEmpty { "(空文件)" },
+                    loadedText.ifEmpty { "(空文件)" },
                     color = DshColors.labelSecondary,
                     fontSize = 12.sp,
                     lineHeight = 18.sp,
                     fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
                 )
-                if (text?.eof == false) {
+                if (!eof) {
                     Spacer(Modifier.height(12.dp))
-                    Text("— 仅显示了文件开头，更多内容尚未加载 —", color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 18.sp)
+                    Box(
+                        modifier = Modifier
+                            .height(32.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(DshColors.bgLayer3)
+                            .clickable(enabled = !moreLoading) {
+                                moreLoading = true
+                                moreError = null
+                                scope.launch {
+                                    try {
+                                        val page = if (connection != null && scopeId != null) {
+                                            DshApiClient(connection).workspaceFilesRead(scopeId, path, offset = nextOffset, limit = FILE_PREVIEW_PAGE_LINES)
+                                        } else {
+                                            throw IllegalStateException("未连接 DSH")
+                                        }
+                                        loadedText = if (loadedText.isEmpty()) page.text else loadedText + "\n" + page.text
+                                        eof = page.eof
+                                        nextOffset = page.offset + page.lines
+                                    } catch (t: Throwable) {
+                                        moreError = t.message ?: "加载更多失败"
+                                    }
+                                    moreLoading = false
+                                }
+                            }
+                            .padding(horizontal = 12.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            if (moreLoading) "加载中…" else "加载更多",
+                            color = DshColors.accent,
+                            fontSize = 12.sp,
+                            lineHeight = 18.sp,
+                        )
+                    }
+                    if (moreError != null) {
+                        Spacer(Modifier.height(4.dp))
+                        Text("加载更多失败：$moreError", color = DshColors.error, fontSize = 12.sp, lineHeight = 18.sp)
+                    }
                 }
             }
         }

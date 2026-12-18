@@ -40,3 +40,9 @@
 - 真机：工作区文件 → 点 `_fix_oglocale.py` → uiautomator 文本含 `#!/usr/bin/env python3`、`# -*- coding: utf-8 -*-`、docstring「给 websiteBuilder.ts 里 emit 闭包内…」；截图 `chat-v38-file-preview.png`。
 - 单测 20 条仍过。
 - 未做：文件内容过页/加载更多、二进制/图片预览、搜索高亮、编辑/保存、自动刷新文件变化；顶部 chrome 与网页文件页不完全一致（没有完整 tab/路径栏）。
+
+## v0.39.0：文件预览分页「加载更多」
+- `WorkspaceFilePreview` 改成分页状态：loadedText / eof / nextOffset；首次 read 显式 `limit=200`（`FILE_PREVIEW_PAGE_LINES`）。
+- 当 `eof=false` 时文本末尾显示 32 高 bgLayer3 radius12 的「加载更多」按钮（加载中显示「加载中…」）；点击用 `workspaceFilesRead(..., offset=nextOffset, limit=200)` 取下一页，追加一个换行后拼接；更新 eof 与 nextOffset = offset+lines；错误用 DshColors.error 12/18 显示在按钮下。
+- 分页 API 证据：临时 20000 行文件 `_v39_loadmore_test.txt`，`workspaceFiles/read` 不传 limit 时首屏 lines=5000、eof=false（分页模型真实存在）；测试文件已删除，工作区恢复。
+- 不足：本轮 UI 自动滚动验证未跑到「加载更多」按钮（大段文本导致多次滑屏仍在文件上部），所以 UI 分页点击路径未截图验证；仅编译/测试与 API 证据。预览顶部 chrome 仍与网页不完全一致。

@@ -748,3 +748,17 @@
 
 - 文件阅读加载更多/二进制/图片预览/编辑/搜索高亮；顶部 chrome 与网页不完全一样。
 - 新建终端页、WebSocket 流式、加载更早、工具详细卡、设置剩余动作。
+
+## 2026-12-19 · 第 39 轮 — 文件预览分页「加载更多」（v0.39.0）
+
+### 本轮完成
+
+- `WorkspaceFilePreview` 分页状态 loadedText/eof/nextOffset；首次 read `limit=200`（FILE_PREVIEW_PAGE_LINES）。
+- eof=false 时文本下方「加载更多」按钮（32 h、bgLayer3、radius12）；点击 offset=nextOffset 再读 200 行，追加文本、更新 eof/nextOffset；加载中/失败提示。
+- API 证据：临时 20000 行文件 read 不传 limit 时 lines=5000 eof=false（可分页），测试后已删除恢复工作区。
+- 不足：UI 自动滚动未成功到达「加载更多」按钮，分页点击未做真机截图验证（只有编译/单测+API）。
+- 更新 WORKSPACE-FILES-INVENTORY.md；单测 20 条过；v0.39.0（versionCode 40）bump + CHANGELOG，待发版。
+
+### 未做 / 下轮
+
+- 文件二进制/图片/编辑/搜索、新建终端页、WebSocket 流式、加载更早、工具详细卡、设置剩余动作。
