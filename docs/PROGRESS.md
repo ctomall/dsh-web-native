@@ -757,7 +757,7 @@
 - eof=false 时文本下方「加载更多」按钮（32 h、bgLayer3、radius12）；点击 offset=nextOffset 再读 200 行，追加文本、更新 eof/nextOffset；加载中/失败提示。
 - API 证据：临时 20000 行文件 read 不传 limit 时 lines=5000 eof=false（可分页），测试后已删除恢复工作区。
 - 不足：UI 自动滚动未成功到达「加载更多」按钮，分页点击未做真机截图验证（只有编译/单测+API）。
-- 更新 WORKSPACE-FILES-INVENTORY.md；单测 20 条过；v0.39.0（versionCode 40）bump + CHANGELOG，待发版。
+- 更新 WORKSPACE-FILES-INVENTORY.md；单测 20 条过；v0.39.0（versionCode 40）已发布：workflow run `50356564050` 成功；latest manifest 指向 0.39.0（code 40，size 10,964,703）。
 
 ### 未做 / 下轮
 
