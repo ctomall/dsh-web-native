@@ -2,6 +2,12 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.9.0 — 2026-12-18
+
+- 4 个弹出菜单（权限/模型/工作区/模式）接入线上同款淡入淡出：进入 40ms ease-out、退出 80ms ease-in（`AnimatedVisibility` + `FadeMenuSlot`）。
+- 验证 reduced-motion：Compose 动画时长跟随 Android `animator_duration_scale`；设为 0 时侧栏即时完成，恢复 1 后回到 300ms 过渡。
+- 归档「更多操作」菜单实测数据（5 项、两处分隔）供下一轮实现。
+
 ## v0.8.0 — 2026-12-18
 
 - 侧边栏抽屉加入线上同款 **300ms cubic-bezier(.4,0,.2,1)** 滑入/滑出：`translateX(-100%)→0`，遮罩 opacity 0→1 同步。

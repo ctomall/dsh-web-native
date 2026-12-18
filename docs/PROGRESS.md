@@ -233,3 +233,23 @@
 
 - 菜单 40/80ms fade、屏幕转场（如线上存在）、reduced-motion。
 - 轨迹页/标签切换、消息类型、设置页与后端数据。
+
+## 2026-12-18 · 第 9 轮（goal round 8/40）— 菜单 fade + reduced-motion
+
+### 本轮完成
+
+- 菜单动效：新增 `FadeMenuSlot`（外层 Box 保持对齐/边距，内部 `AnimatedVisibility`）：
+  - enter：`fadeIn(tween(40, CubicBezierEasing(0,0,.58,1)))`（CSS ease-out）；
+  - exit：`fadeOut(tween(80, CubicBezierEasing(.42,0,1,1)))`（CSS ease-in）；
+  - 4 个 popover（权限/模型/工作区/模式）全部接入；点击选中后仍立刻 sets state=false，由 exit 动画淡出；scrim 保持即时消失。
+- reduced-motion 验证：Compose `MotionDurationScale` 跟随 Android `animator_duration_scale`。
+  - 设为 0：点击侧栏后 150ms 截图侧栏已完全打开（mean abs 26.38 vs baseline）。
+  - 恢复 1：同样 150ms 仍为关闭态（约 0.01）。
+- 回归：打开权限菜单 200ms 截图 `chat-v8-permission-menu-fade.png`，位置与之前一致（菜单现在是 menuOpaque）。
+- 探索性调研（未实现）：header「更多操作」菜单 = 174×191 @204,43，5 项（复制会话为 Markdown / 下载 Session 日志 / 复制 Session ID / 在应用中打开 / 反馈），带 16 图标、两处分隔、在应用中打开右侧有 chevron；截图与 `chat-more-menu.json` 已存 `.tmp`。同时逛到插件页、自动化任务页，为后续页面清单做准备。
+- 单测 10 条仍通过；聊天/侧栏/首页基线截图未变。
+- v0.9.0（versionCode 10）bump + CHANGELOG，准备发版。
+
+### 未做 / 下轮
+
+- 更多操作菜单 UI/动作（剪贴板、下载日志等）；轨迹页与标签切换；插件页、自动化任务页、设置、后端数据。

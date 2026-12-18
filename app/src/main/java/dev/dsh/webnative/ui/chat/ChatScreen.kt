@@ -3,6 +3,9 @@
 package dev.dsh.webnative.ui.chat
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.tween
@@ -191,46 +194,54 @@ fun ChatScreen(
                     ) { ui = ui.dismissMenus() },
             )
         }
-        if (ui.permissionMenuOpen) {
+        FadeMenuSlot(
+            visible = ui.permissionMenuOpen,
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .padding(
+                    start = 64.dp,
+                    bottom = if (ui.screen == AppScreen.Home) 356.dp else 72.dp,
+                ),
+        ) {
             PermissionMenu(
                 current = ui.permission,
                 onSelect = { ui = ui.selectPermission(it) },
-                modifier = Modifier
-                    .align(Alignment.BottomStart)
-                    .padding(
-                        start = 64.dp,
-                        bottom = if (ui.screen == AppScreen.Home) 356.dp else 72.dp,
-                    ),
             )
         }
-        if (ui.modelMenuOpen) {
+        FadeMenuSlot(
+            visible = ui.modelMenuOpen,
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .padding(
+                    start = 71.dp,
+                    bottom = if (ui.screen == AppScreen.Home) 360.dp else 76.dp,
+                ),
+        ) {
             ModelMenu(
                 models = ui.availableModels,
                 onSelect = { ui = ui.selectModel(it) },
-                modifier = Modifier
-                    .align(Alignment.BottomStart)
-                    .padding(
-                        start = 71.dp,
-                        bottom = if (ui.screen == AppScreen.Home) 360.dp else 76.dp,
-                    ),
             )
         }
-        if (ui.workspaceMenuOpen) {
+        FadeMenuSlot(
+            visible = ui.workspaceMenuOpen,
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .padding(start = 20.dp, bottom = 140.dp),
+        ) {
             WorkspaceMenu(
                 current = ui.selectedWorkspace,
                 onSelect = { ui = ui.selectWorkspace(it) },
-                modifier = Modifier
-                    .align(Alignment.BottomStart)
-                    .padding(start = 20.dp, bottom = 140.dp),
             )
         }
-        if (ui.modeMenuOpen) {
+        FadeMenuSlot(
+            visible = ui.modeMenuOpen,
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .padding(start = 54.dp, bottom = 96.dp),
+        ) {
             ModeMenu(
                 current = ui.selectedMode,
                 onSelect = { ui = ui.selectMode(it) },
-                modifier = Modifier
-                    .align(Alignment.BottomStart)
-                    .padding(start = 54.dp, bottom = 96.dp),
             )
         }
     }
@@ -242,6 +253,27 @@ fun ChatScreen(
 
 private fun currentTimeLabel(): String =
     java.time.LocalTime.now().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm"))
+
+/**
+ * The web MenuSurface fades in 40ms ease-out and out 80ms ease-in.
+ * The outer Box keeps the menu's anchor/padding even while the menu is hidden.
+ */
+@Composable
+private fun FadeMenuSlot(
+    visible: Boolean,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
+    Box(modifier) {
+        AnimatedVisibility(
+            visible = visible,
+            enter = fadeIn(tween(40, easing = CubicBezierEasing(0f, 0f, 0.58f, 1f))),
+            exit = fadeOut(tween(80, easing = CubicBezierEasing(0.42f, 0f, 1f, 1f))),
+        ) {
+            content()
+        }
+    }
+}
 
 /**
  * Home / new-chat hero, measured from the live DOM
