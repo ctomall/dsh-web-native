@@ -411,7 +411,7 @@
 - `DshHistoryMapper` 支持 `turn/end reason.kind=="error"` → `Error(title="处理失败", message=error.message)`。
 - 真机链路：uiautomator 输入 `ping2` → 找到 content-desc=发送消息 → tap；logcat `session/prompt ok` → `session/page ok ... records=29 mapped=4`。截图 `chat-v17-prompt-sent.png`：用户气泡「ping2」23:32 + 真实后端错误「处理失败 llm-deepseek: no API key ...」（隔离 host 本来没有 API key，错误是预期）。
 - 单元测试 17 条仍全过。
-- 新文档 `docs/BACKEND-SEND.md`；v0.17.0（versionCode 18）bump + CHANGELOG，待发版。
+- 新文档 `docs/BACKEND-SEND.md`；v0.17.0（versionCode 18）已发布：workflow run `50327825250` 成功（新加 Gradle cache 起效），latest manifest 指向 0.17.0（code 18，size 10,833,631）。
 
 ### 未做 / 下轮
 
