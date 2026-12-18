@@ -432,7 +432,7 @@
 - 交互：tab 切换（对应空状态文案按直觉）、搜索实时过滤（`issue` 只剩 Issue 扫描，uiautomator 验证）；新建/推荐卡点击目前空实现。
 - 对比：`automation-now.png` ↔ `automation-v1.png` = mean **6.95 / 5.3%**（参考带 hover tooltip）。
 - 新增 `automationOpensFromSidebarAndClosesOverlays` 单测，总 **18** 条过。
-- 新文档 `docs/AUTOMATION-INVENTORY.md`；v0.18.0（versionCode 19）bump + CHANGELOG，待发版。
+- 新文档 `docs/AUTOMATION-INVENTORY.md`；v0.18.0（versionCode 19）已发布：workflow run `50329369452` 成功；latest manifest 指向 0.18.0（code 19，size 10,833,631）。
 
 ### 未做 / 下轮
 
