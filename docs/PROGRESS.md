@@ -581,7 +581,7 @@
 - `DshApiClient.sessionCancel(sessionId)`；ChatScreen 用 `sendingSessionId` 绑定发起发送的 session；`isSending` 仅在同会话为 true。
 - 发送中同一会话的发送按钮变为白色 Stop 方块；点击调用 `sessionCancel` 并 log `session/cancel ok`。轮询 quiet 结束或异常 finally 清空；切到其它会话隐藏 Stop，切回仍可见。
 - 真机验证：`session/prompt ok` → 300ms 后第二次点 → `session/cancel ok accepted=true`；等待轮询结束后「发送消息」按钮回来（uiautomator）。
-- 新文档 `docs/BACKEND-CANCEL.md`；单测 20 条；v0.27.0（versionCode 28）bump + CHANGELOG，待发版。
+- 新文档 `docs/BACKEND-CANCEL.md`；单测 20 条；v0.27.0（versionCode 28）已发布：workflow run `50341399158` 成功；latest manifest 指向 0.27.0（code 28，size 10,915,551）。
 
 ### 未做 / 下轮
 
