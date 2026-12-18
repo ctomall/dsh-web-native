@@ -685,7 +685,7 @@
 - CDP 点参考网页的「更多工具」→ `right-more-tools.png`、新 metrics：子菜单 342×76 @[24,552.3]，radius16、padding4；两行 334×34。
 - RightSidebarContent：`moreToolsOpen` 本地 state；更多工具卡点击展开/收起；前两卡点击收起；子菜单「浏览更多插件」「创建你的插件」+14px 图标、13/20、gap6。
 - 真机：右侧边栏→更多工具 → 截图 `chat-v34-right-more.png`；对照参考 **3.88 / 3.5%**；uiautomator 两行都在。
-- 更新 `RIGHT-SIDEBAR-INVENTORY.md`；单测 20 条；v0.34.0（versionCode 35）bump + CHANGELOG，待发版。
+- 更新 `RIGHT-SIDEBAR-INVENTORY.md`；单测 20 条；v0.34.0（versionCode 35）已发布：workflow run `50349971668` 成功；latest manifest 指向 0.34.0（code 35，size 10,948,319）。
 
 ### 未做 / 下轮
 
