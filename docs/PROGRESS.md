@@ -489,7 +489,7 @@
 - 本地 `switches: Set<String>` 状态 + 本地外观选中（不落盘，不调后端）；`PreferenceRow` 不变，新增 `SwitchPreferenceRow`/`SettingsSwitch`/`ActionPreferenceRow`/`VersionCard`。
 - 顶部画面保持 v0.20 对照 4.70/4.4%；滚到底后 `settings-v1-bottom.png` 对 `settings-bottom.png`：mean **12.96 / 10.9%**（字体换行导致内容总高度略短、底部对齐有偏移，例如「编辑快捷键」显示成「编辑快捷」）。
 - 单测 20 条仍过（无新增）。
-- 新截图 `settings-v1-bottom.png`，参考 screens 21/22；v0.21.0（versionCode 22）bump + CHANGELOG，待发版。
+- 新截图 `settings-v1-bottom.png`，参考 screens 21/22；v0.21.0（versionCode 22）已发布：workflow run `50333465603` 成功；latest manifest 指向 0.21.0（code 22，size 10,882,783）。
 
 ### 未做 / 下轮
 
