@@ -551,7 +551,7 @@
 - `ChatUiState` 新增 `historyLoading` / `historyError`；`selectSession` 切会话立即 loading true；ChatScreen 历史 effect 开始置 true、成功后随 timeline 归 false、异常置 error。
 - 空 timeline + loading 时显示「正在加载会话…」；空 timeline + error 显示「加载会话失败：…」；其它仍走 TimelineContent。刷新同一会话不清旧 timeline，不闪 loading。
 - 增加断言（切换后 historyLoading true、同一会话 false），单测 20 条全过；debug 重装启动聊天正常（uiautomator 验证）。
-- 新文档 `docs/BACKEND-LOADING.md`；v0.25.0（versionCode 26）bump + CHANGELOG，待发版。
+- 新文档 `docs/BACKEND-LOADING.md`；v0.25.0（versionCode 26）已发布：workflow run `50338991672` 成功；latest manifest 指向 0.25.0（code 26，size 10,915,551）。
 
 ### 未做 / 下轮
 
