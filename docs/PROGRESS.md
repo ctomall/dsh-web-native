@@ -641,7 +641,7 @@
 - 新 `TrajectoryContent.kt`：从历史派生真实轨迹行（assistant/message 的 reasoning → 紫 sparkle；tool/call → 橙 Build，args + tool/result 结果前160字）；顶部 4 个筛选标签（占位）+ 搜索框（本地过滤）；空态；单行 ellipsis 行；底部按 goal 是否留 176/132 dp。
 - 真机点轨迹：uiautomator 得到「时长 轮次 调用 子调用」与推理/工具行；截图 `chat-v31-trajectory.png`。
 - 粗对照 golden 11：27.55 / 15.9%（golden 是 2轮64步旧状态、当前 4轮66步；缺柱状概览、分组、筛选功能；首次切换约1–2秒因一次性构建百行）。
-- 新文档 `docs/TRAJECTORY-INVENTORY.md`；单测 20 条过；v0.31.0（versionCode 32）bump + CHANGELOG，待发版。
+- 新文档 `docs/TRAJECTORY-INVENTORY.md`；单测 20 条过；v0.31.0（versionCode 32）已发布：workflow run `50346625259` 成功；latest manifest 指向 0.31.0（code 32，size 10,931,935）。
 
 ### 未做 / 下轮
 
