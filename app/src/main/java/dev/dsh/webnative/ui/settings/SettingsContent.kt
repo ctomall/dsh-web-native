@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -67,6 +68,12 @@ private val SETTINGS_TABS = listOf(
 @Composable
 fun SettingsContent(state: ChatUiState, onStateChange: (ChatUiState) -> Unit) {
     var appearance by remember { mutableStateOf("跟随系统") }
+    var switches by remember {
+        mutableStateOf(setOf("个性化推荐", "显示代码工作视图", "在使用官方模型 API 时上传 Session Log"))
+    }
+    fun toggleSwitch(key: String) {
+        switches = if (key in switches) switches - key else switches + key
+    }
     Box(Modifier.fillMaxSize().background(SettingsBackground)) {
         Column(Modifier.fillMaxSize()) {
             SettingsHeader(onClose = { onStateChange(state.openChat()) })
@@ -92,7 +99,19 @@ fun SettingsContent(state: ChatUiState, onStateChange: (ChatUiState) -> Unit) {
                 Spacer(Modifier.height(28.dp))
                 SettingsSectionTitle("会话偏好")
                 Spacer(Modifier.height(10.dp))
-                PreferencesCard()
+                PreferencesCard(switches, ::toggleSwitch)
+                Spacer(Modifier.height(28.dp))
+                SettingsSectionTitle("交互与快捷键")
+                Spacer(Modifier.height(10.dp))
+                InteractionSettingsCard()
+                Spacer(Modifier.height(28.dp))
+                SettingsSectionTitle("数据管理")
+                Spacer(Modifier.height(10.dp))
+                DataManagementCard(switches, ::toggleSwitch)
+                Spacer(Modifier.height(28.dp))
+                SettingsSectionTitle("版本与更新")
+                Spacer(Modifier.height(10.dp))
+                VersionCard()
             }
         }
     }
@@ -317,7 +336,7 @@ private fun FontSizeStepper() {
 }
 
 @Composable
-private fun PreferencesCard() {
+private fun PreferencesCard(switches: Set<String>, onToggle: (String) -> Unit) {
     val shape = RoundedCornerShape(20.dp)
     Column(
         modifier = Modifier
@@ -338,6 +357,48 @@ private fun PreferencesCard() {
             "详细",
             82.dp,
         )
+        SettingsDivider()
+        PreferenceRow(
+            "工作步骤收起时机",
+            "选择何时自动收起工作步骤",
+            "回答结束后",
+            124.dp,
+        )
+        SettingsDivider()
+        PreferenceRow(
+            "收起后显示的回复",
+            "工作步骤收起后，保留哪些助手回复",
+            "全部回复",
+            110.dp,
+        )
+        SettingsDivider()
+        SwitchPreferenceRow(
+            title = "个性化推荐",
+            description = "针对你对 DSH 的个性化需求，在回答下方展示推荐卡片",
+            checked = "个性化推荐" in switches,
+            onClick = { onToggle("个性化推荐") },
+        )
+        SettingsDivider()
+        SwitchPreferenceRow(
+            title = "显示代码工作视图",
+            description = "开启后，显示轨迹、本轮代码差异，可选择完整的 Agent 预设切换",
+            checked = "显示代码工作视图" in switches,
+            onClick = { onToggle("显示代码工作视图") },
+        )
+        SettingsDivider()
+        PreferenceRow(
+            "性能与用量",
+            "选择性能与用量信息展示的详细程度",
+            "详细",
+            82.dp,
+        )
+        SettingsDivider()
+        SwitchPreferenceRow(
+            title = "启用新版文件预览",
+            description = null,
+            checked = "启用新版文件预览" in switches,
+            onClick = { onToggle("启用新版文件预览") },
+        )
     }
 }
 
@@ -353,5 +414,135 @@ private fun PreferenceRow(title: String, description: String, value: String, val
             Text(description, color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 18.sp)
         }
         SettingsDropdown(value, valueWidth)
+    }
+}
+
+@Composable
+private fun SwitchPreferenceRow(title: String, description: String?, checked: Boolean, onClick: () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(title, color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp)
+            if (description != null) {
+                Spacer(Modifier.height(2.dp))
+                Text(description, color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 18.sp)
+            }
+        }
+        Spacer(Modifier.width(12.dp))
+        SettingsSwitch(checked, onClick)
+    }
+}
+
+@Composable
+private fun SettingsSwitch(checked: Boolean, onClick: () -> Unit) {
+    Box(
+        modifier = Modifier
+            .width(36.dp)
+            .height(20.dp)
+            .clip(RoundedCornerShape(999.dp))
+            .background(if (checked) DshColors.buttonPrimaryFill else Color.White.copy(alpha = 0.16f))
+            .clickable(onClick = onClick),
+        contentAlignment = if (checked) Alignment.CenterEnd else Alignment.CenterStart,
+    ) {
+        Box(
+            modifier = Modifier
+                .padding(2.dp)
+                .size(16.dp)
+                .clip(CircleShape)
+                .background(if (checked) Color(0xFF0F1115) else Color(0xFFCFD3D6)),
+        )
+    }
+}
+
+@Composable
+private fun InteractionSettingsCard() {
+    val shape = RoundedCornerShape(20.dp)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .border(1.dp, SettingsBorder, shape),
+    ) {
+        PreferenceRow(
+            "繁忙时的发送行为",
+            "智能体运行时 Enter 键和发送按钮的行为；Cmd/Ctrl+Enter 使用另一行为",
+            "排队发送",
+            110.dp,
+        )
+        SettingsDivider()
+        ActionPreferenceRow(
+            "快捷键",
+            "查看和编辑当前可用的快捷键和输入操作",
+            "编辑快捷键",
+            98.dp,
+        )
+    }
+}
+
+@Composable
+private fun DataManagementCard(switches: Set<String>, onToggle: (String) -> Unit) {
+    val shape = RoundedCornerShape(20.dp)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .border(1.dp, SettingsBorder, shape),
+    ) {
+        SwitchPreferenceRow(
+            title = "在使用官方模型 API 时上传 Session Log",
+            description = "帮助改进 DeepSeek 模型与产品",
+            checked = "在使用官方模型 API 时上传 Session Log" in switches,
+            onClick = { onToggle("在使用官方模型 API 时上传 Session Log") },
+        )
+        SettingsDivider()
+        ActionPreferenceRow(
+            "导入 DeepSeek 会话",
+            "从 DeepSeek 账号或官网导出的 ZIP 文件导入聊天记录，在 DeepSeek Harness 中继续对话",
+            "导入",
+            58.dp,
+        )
+    }
+}
+
+@Composable
+private fun ActionPreferenceRow(title: String, description: String, action: String, actionWidth: Dp) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(title, color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp)
+            Spacer(Modifier.height(2.dp))
+            Text(description, color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 18.sp)
+        }
+        Spacer(Modifier.width(12.dp))
+        Box(
+            modifier = Modifier
+                .width(actionWidth)
+                .height(36.dp)
+                .clip(RoundedCornerShape(12.dp))
+                .background(FieldBackground)
+                .clickable {}
+                .padding(horizontal = 14.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(action, color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp, maxLines = 1)
+        }
+    }
+}
+
+@Composable
+private fun VersionCard() {
+    val shape = RoundedCornerShape(20.dp)
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .border(1.dp, SettingsBorder, shape)
+            .padding(horizontal = 16.dp, vertical = 16.dp),
+    ) {
+        Text("当前版本：0.3.0-rc.4", color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp)
     }
 }

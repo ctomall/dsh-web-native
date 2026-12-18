@@ -41,3 +41,20 @@
 - 返回：设置页按 Back → Chat（uiautomator 查得聊天文本）。
 - 新增单测 `accountMenuOpensSettingsAndCloseSidebarClearsMenu`，总数 **20** 条全过。
 - 另加截图：`docs/reference/android-screens/account-menu-v1.png`。
+
+## v0.21.0 补充：通用设置其余部分已补齐
+
+- 实测参考（`settings-mid.png` / `settings-bottom.png`，`probe-settings-scroll.mjs`）：设置滚动区 `scrollHeight=1919`、client 730（`settings-mid-metrics` / `settings-bottom-metrics`）。
+- 「会话偏好」卡剩余行（全部用实际文案）：
+  - 工作步骤收起时机 — 选择何时自动收起工作步骤 — 下拉「回答结束后」124×36
+  - 收起后显示的回复 — 工作步骤收起后，保留哪些助手回复 — 下拉「全部回复」110×36
+  - 个性化推荐（switch，默认 ON）—「针对你对 DSH 的个性化需求，在回答下方展示推荐卡片」
+  - 显示代码工作视图（switch，默认 ON）—「开启后，显示轨迹、本轮代码差异，可选择完整的 Agent 预设切换」
+  - 性能与用量 — 选择性能与用量信息展示的详细程度 — 下拉「详细」82×36
+  - 启用新版文件预览（switch，默认 OFF；无描述）
+- 新 section「交互与快捷键」：繁忙时的发送行为（长描述 + 下拉「排队发送」110×36）/ 快捷键（描述 + 按钮「编辑快捷键」98×36）。
+- 新 section「数据管理」：在使用官方模型 API 时上传 Session Log（switch 默认 ON）/ 导入 DeepSeek 会话（长描述 + 按钮「导入」58×36）。
+- 新 section「版本与更新」：一张卡「当前版本：0.3.0-rc.4」。
+- 本地 state：`switches` 集合（个性化推荐、显示代码工作视图、上传 Session Log 默认 true；启用新版文件预览 false），点击 switch 只切换本地高亮；所有下拉/按钮仍占位。
+- 滚动对比：把设置页滑到底后截图 `settings-v1-bottom.png` 对 `settings-bottom.png`：mean **12.96 / 10.9%**。差异来自字体换行导致总高度/底部对齐略有偏移（比如「编辑快捷键」被挤成「编辑快捷」、说明少一行），不是功能缺失。
+- 未做：模型 / Agent 预设 / 远程连接三个 tab 的内容；「打开配置文件」「编辑快捷键」「导入」等动作；持久化 / 后端；真正主题切换；字号步进真正改变字号。

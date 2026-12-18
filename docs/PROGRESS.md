@@ -475,3 +475,23 @@
 
 - 设置页其余部分（工作步骤收起/收起后回复/个性化推荐/显示代码视图/性能与用量/新版文件预览/交互快捷键/数据管理/版本更新）；模型、Agent 预设、远程连接 tabs；「打开配置文件」；外观仅为本地高亮不改主题。
 - 聊天流式/加载提示/真正成功回答仍未验证；设置正在半途。
+
+## 2026-12-19 · 第 21 轮 — 设置页通用设置全部补齐（v0.21.0）
+
+### 本轮完成
+
+- CDP 滚动设置页到中/底，截图并实测（`settings-mid.png`/`settings-bottom.png`、`settings-mid-metrics`/`settings-bottom-metrics`；scrollHeight 1919、client730）。
+- `SettingsContent.kt` 补齐「通用设置」：
+  - 会话偏好：工作步骤收起时机/收起后回复/个性化推荐 switch ON/显示代码工作视图 switch ON/性能与用量/启用新版文件预览 switch OFF；
+  - 交互与快捷键 card：繁忙时的发送行为→排队发送；快捷键→编辑快捷键；
+  - 数据管理 card：上传 Session Log switch ON；导入 DeepSeek 会话→导入；
+  - 版本与更新 card：当前版本：0.3.0-rc.4。
+- 本地 `switches: Set<String>` 状态 + 本地外观选中（不落盘，不调后端）；`PreferenceRow` 不变，新增 `SwitchPreferenceRow`/`SettingsSwitch`/`ActionPreferenceRow`/`VersionCard`。
+- 顶部画面保持 v0.20 对照 4.70/4.4%；滚到底后 `settings-v1-bottom.png` 对 `settings-bottom.png`：mean **12.96 / 10.9%**（字体换行导致内容总高度略短、底部对齐有偏移，例如「编辑快捷键」显示成「编辑快捷」）。
+- 单测 20 条仍过（无新增）。
+- 新截图 `settings-v1-bottom.png`，参考 screens 21/22；v0.21.0（versionCode 22）bump + CHANGELOG，待发版。
+
+### 未做 / 下轮
+
+- 设置：模型 / Agent 预设 / 远程连接三个 tab、打开配置文件/编辑快捷键/导入动作、外观真正改主题、字号步进生效、持久化。
+- 聊天 WebSocket 流式、加载提示、工具详细卡、轨迹页，右侧面板等。
