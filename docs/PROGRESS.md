@@ -451,7 +451,7 @@
 - 交互：开关改 composable 内 `switches` 本地 state（自动电脑操作默认 on，其余 off）；刷新/添加/更多/行标题/配置页均占位无后端。
 - 对比 `plugins-now.png`↔`plugins-v1.png`：mean **9.97 / 7.9%**（主要差：彩色图标→单色近似、sticky header 未做、hover tooltip）。
 - 新增 `pluginsOpensFromSidebarAndClosesOverlays` 单测，总 **19** 条过。
-- 新文档 `docs/PLUGINS-INVENTORY.md`；v0.19.0（versionCode 20）bump + CHANGELOG，待发版。
+- 新文档 `docs/PLUGINS-INVENTORY.md`；v0.19.0（versionCode 20）已发布：workflow run `50330700538` 成功；latest manifest 指向 0.19.0（code 20，size 10,850,015）。
 
 ### 未做 / 下轮
 
