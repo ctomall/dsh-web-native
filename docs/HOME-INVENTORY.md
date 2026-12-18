@@ -47,3 +47,41 @@
 - 对齐：顶部两个按钮、鲸鱼标/标题/徽章位置、工作区/模式行、卡片几何、占位折行（两行）、控制按钮位置、无 stats dock。
 - 差距：字体度量（标题行 329..349 最差，Noto vs Windows fallback 的题头字重/宽）、模式与工作区小图标、个别文字字重看起来略重、占位 letter-spacing 轻微差。
 - 返回聊天后截图与基线一致（`chat-v5-back.png` 363,141 B = chat-v1/v2 同尺寸/同体积）。
+
+## v2 首页选择器菜单（工作区 / 模式）
+
+参考截图：`docs/reference/screens/` 暂无归档时见 `.tmp` 采集的 `home-workspace-menu.png` / `home-mode-menu.png`；安卓：`chat-v6-workspace-menu.png`、`chat-v6-mode-menu.png`；并排：`compare/home-workspace-v1-side.png`、`compare/home-mode-v1-side.png`。
+
+### 工作区菜单（点「默认工作区」）
+
+- 浮层 `[20,410,238.4,293.5]`，圆角 16，padding 4；`menuOpaque` 近似（实测参考模糊后底色约 rgb(38,38,43)）。
+- 顶部搜索行高 40：search 图标 16 + 「搜索工作区」占位（15/20），底部 0.5px 分隔线；输入可实时过滤工作区。
+- 列表可滚动：项高 34，padding 6 8，圆角 12，gap 6，13/20；文件夹图标 16（当前项 folder-open）。8 个工作区按侧栏同序。
+- 列表尾部有分隔线和「+ 添加工作区…」项。
+- 选一项 → `selectWorkspace()` 更新 `selectedWorkspace`、关闭菜单、首页 hero 行文字随之改变。
+
+### 模式菜单（点「标准模式」）
+
+- 浮层 `[54,410,324,338]`，圆角 16，padding 4；5 个 item：316×66，padding 6 8，圆角 12。
+- 每项：标题 14/20 500 + 描述 13/18（实现字 12.5 以在宽度内放下），被选中项右侧有 ✓。
+- 内容（按实测）：
+  1. **标准模式** — 处理代码、文件和资料，适合大多数任务。Agent 会按需使用检索、编辑和终端等工具。
+  2. **聊天模式** — 接近 DeepSeek 网页端的对话体验：按需联网搜索、阅读链接后作答。不读写文件，也不运行命令。
+  3. **PTC 模式** — 包含标准模式的所有能力，更适合批量调用工具，并对结果进行筛选、整理、去重、统计或汇总的任务。
+  4. **极简模式** — Agent 使用终端和图片读取工具，并支持上下文压缩，适合测试和对比其基础表现。
+  5. **创造模式** — 用对话定制 DSH：让 Agent 编写插件，添加新功能或界面；也能组合工具和提示词，创建自己的模式。
+- 选一项 → `selectMode()` 更新 `selectedMode`、关闭菜单、hero 行文字随之改变。
+
+### 交互/状态
+
+- `ChatUiState` 新增 `workspaceMenuOpen/modeMenuOpen/selectedWorkspace/selectedMode`，所有 popover 互斥，`dismissMenus` 一并关闭；打开侧栏/切 screen 也会关闭。
+- 共用全屏透明 scrim：点外部关闭；选择后关闭。
+- 所有菜单面板（权限/模型/工作区/模式）改用不透明 `menuOpaque #26262B`，修掉半透明 .64 时底层文字穿透的鬼影；GoalBar 仍保留原来的 `menuSurface`（它背后是纯色）。
+- 实机 adb 走通：首页→打开模式菜单→点外部关闭→打开工作区菜单；截图已归档。工作区菜单可点选 `erp` 更新 hero 行（`chat-v6-workspace-selected.png`，该张为旧版半透明截屏）。
+
+### 对照结果
+
+- 工作区菜单 `home-workspace-menu.png` ↔ `chat-v6-workspace-menu.png`：平均绝对差 6.52 / 4.1% 像素 >24。
+- 模式菜单 `home-mode-menu.png` ↔ `chat-v6-mode-menu.png`：平均绝对差 10.69 / 8.4% 像素 >24。
+- 参考图都带 hover tooltip（打开侧边栏）/ 不同滚动位置；我们的菜单滚动位置默认在顶部，底部「添加工作区…」需滚动才可见（参考图滚动在底）。
+- 残留：模式描述字在 13sp Noto 下会截断，已降到 12.5sp 近似；个别描述仍可能省略；字体/滚动条细节不同。

@@ -2,6 +2,13 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.7.0 — 2026-12-18
+
+- 首页新增**工作区选择菜单**（搜索框可实时筛选 8 个工作区、选中项对勾、添加工作区入口，238×294）与**模式选择菜单**（标准/聊天/PTC/极简/创造 5 项带说明，324×338）。
+- 新增 `workspaceMenuOpen/modeMenuOpen/selectedWorkspace/selectedMode` 状态与 `toggleWorkspaceMenu/toggleModeMenu/selectWorkspace/selectMode`；所有 popover 互斥，点外部关闭。
+- 菜单面板改用不透明 `menuOpaque #26262B` 近似 backdrop blur，修掉半透明底导致底层文字穿透。
+- 实机验证菜单打开/关闭/选中；对照：工作区菜单 6.52 / 4.1%，模式菜单 10.69 / 8.4%（参考带 tooltip 与不同滚动位置）。
+
 ## v0.6.0 — 2026-12-18
 
 - 新增**首页（新会话空态）v1**：鲸鱼标 + 「探索未至之境」+ 预览版徽章、工作区/模式选择、116 高的 Hero Composer、顶部左右浮动按钮。

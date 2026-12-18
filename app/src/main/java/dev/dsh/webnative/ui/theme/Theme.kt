@@ -30,6 +30,8 @@ object DshColors {
     val borderL2 = Color.White.copy(alpha = 0.12f)
     val borderL3 = Color.White.copy(alpha = 0.16f)
     val menuSurface = Color(0.188f, 0.192f, 0.212f, 0.64f) // rgba(48,49,54,.64)
+    // Opaque approximation of the web menu surface after backdrop blur (sampled ~rgb(38,38,43)).
+    val menuOpaque = Color(0xFF26262B)
     val buttonPrimaryFill = Color(0xFFF9FAFB)
     val buttonPrimaryText = Color(0xFF0F1115)
 }

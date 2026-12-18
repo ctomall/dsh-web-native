@@ -189,3 +189,23 @@
 
 - 首页选中工作区/模式菜单、右侧栏、+ 按钮；发送后的真实新会话创建；hero 输入多行自适应；首页/聊天之间转场动画。
 - 轨迹页、消息类型/Markdown、其余设置页。
+
+## 2026-12-18 · 第 7 轮（goal round 6/40）— 首页工作区 / 模式选择菜单
+
+### 本轮完成
+
+- CDP 实测首页两个选择器（`probe-home-menus.mjs` → `home-workspace-menu.json` / `home-mode-menu.json`，截图 `14/15-*.png`）：
+  - 工作区菜单 `[20,410,238.4,293.5]`：搜索行（放大镜+搜索工作区）+ 分隔线 + 34 高可滚动列表（8 个工作区）+ 分隔线+添加工作区…。
+  - 模式菜单 `[54,410,324,338]`：5 个 66 高 item（316×66），标题+两行描述+选中 ✓；5 个模式完整文案已抄录。
+- `ChatUiState` 新字段：`workspaceMenuOpen/modeMenuOpen/selectedWorkspace/selectedMode`；新事件 `toggleWorkspaceMenu/toggleModeMenu/selectWorkspace/selectMode`；所有 popover 互斥、dismissMenus 统一切。
+- `HeroWorkspaceRow`/`HeroSelect` 接 onClick 与动态 label。
+- 新增 `WorkspaceMenu`（搜索过滤、滚动、选择、添加占位）与 `ModeMenu`（5 项、check）。
+- 菜单底改 `DshColors.menuOpaque #26262B`（参考模糊后主色约 rgb(38,38,43)）；权限/模型/工作区/模式都用它。GoalBar 仍用 menuSurface。
+- 实机：首页→模式菜单→外部点击关闭→工作区菜单→点 erp 更新 hero 文案。截图 `chat-v6-mode-menu.png`、`chat-v6-workspace-menu.png`、`chat-v6-workspace-selected.png`。对照：工作区 6.52 / 4.1%，模式 10.69 / 8.4%。
+- 单测新增 workspace/mode 互斥+选中路径，总数 **10** 条通过。
+- v0.7.0（versionCode 8）bump + CHANGELOG，准备提交/发版。
+
+### 未做 / 下轮
+
+- 模式描述个别在 12.5sp 下仍不够完整；菜单打开动画；添加工作区、真正切换工作区数据。
+- 侧栏动画、屏幕转场、轨迹页、消息类型/Markdown、设置等。

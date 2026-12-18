@@ -67,6 +67,22 @@ class ChatUiStateTest {
     }
 
     @Test
+    fun homeWorkspaceAndModeMenusSelectAndStayMutuallyExclusive() {
+        val workspaceOpen = ChatUiState().toggleWorkspaceMenu()
+        assertTrue(workspaceOpen.workspaceMenuOpen)
+        val selected = workspaceOpen.selectWorkspace("erp")
+        assertEquals("erp", selected.selectedWorkspace)
+        assertFalse(selected.workspaceMenuOpen)
+
+        val modeOpen = selected.toggleModeMenu()
+        assertTrue(modeOpen.modeMenuOpen)
+        assertFalse(modeOpen.workspaceMenuOpen)
+        val modeSelected = modeOpen.selectMode("聊天模式")
+        assertEquals("聊天模式", modeSelected.selectedMode)
+        assertFalse(modeSelected.modeMenuOpen)
+    }
+
+    @Test
     fun submitWithSelectedModelAppendsUserMessageAndClearsDraft() {
         val state = ChatUiState()
             .withDraft("新的一条消息\n")

@@ -153,7 +153,7 @@ fun ChatScreen(
 
         // Popover menus (permission / model) overlay the composer. The scrim
         // dismisses them on any outside tap, mirroring the web Menu portal.
-        if (ui.permissionMenuOpen || ui.modelMenuOpen) {
+        if (ui.permissionMenuOpen || ui.modelMenuOpen || ui.workspaceMenuOpen || ui.modeMenuOpen) {
             Box(
                 Modifier
                     .matchParentSize()
@@ -187,6 +187,24 @@ fun ChatScreen(
                     ),
             )
         }
+        if (ui.workspaceMenuOpen) {
+            WorkspaceMenu(
+                current = ui.selectedWorkspace,
+                onSelect = { ui = ui.selectWorkspace(it) },
+                modifier = Modifier
+                    .align(Alignment.BottomStart)
+                    .padding(start = 20.dp, bottom = 140.dp),
+            )
+        }
+        if (ui.modeMenuOpen) {
+            ModeMenu(
+                current = ui.selectedMode,
+                onSelect = { ui = ui.selectMode(it) },
+                modifier = Modifier
+                    .align(Alignment.BottomStart)
+                    .padding(start = 54.dp, bottom = 96.dp),
+            )
+        }
     }
 
     LaunchedEffect(scrollState.maxValue) {
@@ -217,7 +235,7 @@ private fun HomeContent(state: ChatUiState, onStateChange: (ChatUiState) -> Unit
                     HeroHeadline()
                     Spacer(Modifier.height(12.dp))
                     Spacer(Modifier.height(12.dp))
-                    HeroWorkspaceRow()
+                    HeroWorkspaceRow(state, onStateChange)
                     Spacer(Modifier.height(8.dp))
                     HeroComposer(state, onStateChange)
                     Spacer(Modifier.height(32.dp))
@@ -289,21 +307,25 @@ private fun HeroHeadline() {
 }
 
 @Composable
-private fun HeroWorkspaceRow() {
+private fun HeroWorkspaceRow(state: ChatUiState, onStateChange: (ChatUiState) -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth().height(28.dp).padding(start = 20.dp, end = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        HeroSelect(DshIcons.folderCloseRegular, "默认工作区")
+        HeroSelect(DshIcons.folderCloseRegular, state.selectedWorkspace) {
+            onStateChange(state.toggleWorkspaceMenu())
+        }
         Spacer(Modifier.width(2.dp))
-        HeroSelect(DshIcons.agentPresetOutlineRegular, "标准模式")
+        HeroSelect(DshIcons.agentPresetOutlineRegular, state.selectedMode) {
+            onStateChange(state.toggleModeMenu())
+        }
     }
 }
 
 @Composable
-private fun HeroSelect(icon: ImageVector, label: String) {
+private fun HeroSelect(icon: ImageVector, label: String, onClick: () -> Unit = {}) {
     Row(
-        modifier = Modifier.height(28.dp).clip(RoundedCornerShape(8.dp)).clickable {},
+        modifier = Modifier.height(28.dp).clip(RoundedCornerShape(8.dp)).clickable(onClick = onClick),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Spacer(Modifier.width(8.dp))
@@ -947,7 +969,7 @@ private fun PermissionMenu(
         modifier = modifier
             .width(144.dp)
             .clip(shape)
-            .background(DshColors.menuSurface)
+            .background(DshColors.menuOpaque)
             .border(0.5.dp, DshColors.borderL3, shape)
             .padding(4.dp),
     ) {
@@ -989,7 +1011,7 @@ private fun ModelMenu(
         modifier = modifier
             .width(240.dp)
             .clip(shape)
-            .background(DshColors.menuSurface)
+            .background(DshColors.menuOpaque)
             .border(0.5.dp, DshColors.borderL3, shape)
             .padding(4.dp),
     ) {
@@ -1023,6 +1045,173 @@ private fun ModelMenu(
                         lineHeight = 20.sp,
                         modifier = Modifier.weight(1f),
                     )
+                }
+            }
+        }
+    }
+}
+
+private val HOME_WORKSPACES = listOf(
+    "erp",
+    "llama · /home/llama/erp",
+    "llama · /home/llama/cesi",
+    "hermes · /home/pro/123",
+    "llama · /home/llama/odoo-deploy",
+    "ai-ctomall",
+    "Ctomall",
+    "默认工作区",
+)
+
+private data class ModeOption(val title: String, val description: String)
+
+private val HOME_MODES = listOf(
+    ModeOption("标准模式", "处理代码、文件和资料，适合大多数任务。Agent 会按需使用检索、编辑和终端等工具。"),
+    ModeOption("聊天模式", "接近 DeepSeek 网页端的对话体验：按需联网搜索、阅读链接后作答。不读写文件，也不运行命令。"),
+    ModeOption("PTC 模式", "包含标准模式的所有能力，更适合批量调用工具，并对结果进行筛选、整理、去重、统计或汇总的任务。"),
+    ModeOption("极简模式", "Agent 使用终端和图片读取工具，并支持上下文压缩，适合测试和对比其基础表现。"),
+    ModeOption("创造模式", "用对话定制 DSH：让 Agent 编写插件，添加新功能或界面；也能组合工具和提示词，创建自己的模式。"),
+)
+
+/** Workspace picker opened from the home hero row. Fixed overlay measured at [20,410,238.4,293.5]. */
+@Composable
+private fun WorkspaceMenu(
+    current: String,
+    onSelect: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    var query by remember { mutableStateOf("") }
+    val shape = RoundedCornerShape(16.dp)
+    val filtered = HOME_WORKSPACES.filter { it.contains(query, ignoreCase = true) }
+    Column(
+        modifier = modifier
+            .width(238.4.dp)
+            .height(293.5.dp)
+            .clip(shape)
+            .background(DshColors.menuOpaque)
+            .border(0.5.dp, DshColors.borderL3, shape)
+            .padding(4.dp),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().height(40.dp).padding(horizontal = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            DshIcon(DshIcons.searchOutlineRegular, DshColors.labelSecondary, Modifier.size(16.dp))
+            Spacer(Modifier.width(6.dp))
+            Box(Modifier.weight(1f)) {
+                if (query.isEmpty()) {
+                    Text(
+                        "搜索工作区",
+                        color = DshColors.labelTertiary,
+                        fontSize = 15.sp,
+                        lineHeight = 20.sp,
+                    )
+                }
+                BasicTextField(
+                    value = query,
+                    onValueChange = { query = it },
+                    textStyle = TextStyle(color = DshColors.labelPrimary, fontSize = 15.sp, lineHeight = 20.sp),
+                    cursorBrush = SolidColor(DshColors.accent),
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+        }
+        Box(Modifier.fillMaxWidth().height(0.5.dp).background(DshColors.borderL2))
+        Column(Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState())) {
+            filtered.forEach { name ->
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(34.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .clickable { onSelect(name) }
+                        .padding(horizontal = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    DshIcon(
+                        if (name == current) DshIcons.folderOpenRegular else DshIcons.folderCloseRegular,
+                        DshColors.labelPrimary,
+                        Modifier.size(16.dp),
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    Text(
+                        text = name,
+                        color = DshColors.labelPrimary,
+                        fontSize = 13.sp,
+                        lineHeight = 20.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f),
+                    )
+                    if (name == current) {
+                        DshIcon(CheckMark, DshColors.labelPrimary, Modifier.size(14.dp))
+                    }
+                }
+            }
+            Box(Modifier.fillMaxWidth().height(0.5.dp).background(DshColors.borderL2))
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(34.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .clickable {}
+                    .padding(horizontal = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                DshIcon(DshIcons.plusOutlineRegular, DshColors.labelPrimary, Modifier.size(16.dp))
+                Spacer(Modifier.width(6.dp))
+                Text("添加工作区…", color = DshColors.labelPrimary, fontSize = 13.sp, lineHeight = 20.sp)
+            }
+        }
+    }
+}
+
+/** Agent preset picker opened by the home "标准模式" selector. Measured 324×338. */
+@Composable
+private fun ModeMenu(
+    current: String,
+    onSelect: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val shape = RoundedCornerShape(16.dp)
+    Column(
+        modifier = modifier
+            .width(324.dp)
+            .height(338.dp)
+            .clip(shape)
+            .background(DshColors.menuOpaque)
+            .border(0.5.dp, DshColors.borderL3, shape)
+            .padding(4.dp),
+    ) {
+        HOME_MODES.forEach { option ->
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(66.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .clickable { onSelect(option.title) }
+                    .padding(horizontal = 8.dp, vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        text = option.title,
+                        color = DshColors.labelPrimary,
+                        fontSize = 14.sp,
+                        lineHeight = 20.sp,
+                        fontWeight = FontWeight.Medium,
+                    )
+                    Text(
+                        text = option.description,
+                        color = DshColors.labelSecondary,
+                        fontSize = 12.5.sp,
+                        lineHeight = 18.sp,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                if (option.title == current) {
+                    DshIcon(CheckMark, DshColors.labelPrimary, Modifier.size(14.dp))
                 }
             }
         }

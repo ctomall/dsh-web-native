@@ -126,23 +126,65 @@ data class ChatUiState(
     val availableModels: List<String> = emptyList(),
     val selectedModel: String? = null,
     val sidebarOpen: Boolean = false,
+    val workspaceMenuOpen: Boolean = false,
+    val modeMenuOpen: Boolean = false,
+    val selectedWorkspace: String = "默认工作区",
+    val selectedMode: String = "标准模式",
 ) {
     val canSend: Boolean get() = draft.isNotBlank()
 
     fun withDraft(value: String): ChatUiState = copy(draft = value)
 
     fun togglePermissionMenu(): ChatUiState =
-        copy(permissionMenuOpen = !permissionMenuOpen, modelMenuOpen = false)
+        copy(
+            permissionMenuOpen = !permissionMenuOpen,
+            modelMenuOpen = false,
+            workspaceMenuOpen = false,
+            modeMenuOpen = false,
+        )
 
     fun selectPermission(mode: PermissionMode): ChatUiState =
         copy(permission = mode, permissionMenuOpen = false)
 
     fun toggleModelMenu(): ChatUiState =
-        copy(modelMenuOpen = !modelMenuOpen, permissionMenuOpen = false)
+        copy(
+            modelMenuOpen = !modelMenuOpen,
+            permissionMenuOpen = false,
+            workspaceMenuOpen = false,
+            modeMenuOpen = false,
+        )
+
+    fun toggleWorkspaceMenu(): ChatUiState =
+        copy(
+            workspaceMenuOpen = !workspaceMenuOpen,
+            permissionMenuOpen = false,
+            modelMenuOpen = false,
+            modeMenuOpen = false,
+        )
+
+    fun toggleModeMenu(): ChatUiState =
+        copy(
+            modeMenuOpen = !modeMenuOpen,
+            permissionMenuOpen = false,
+            modelMenuOpen = false,
+            workspaceMenuOpen = false,
+        )
+
+    fun selectWorkspace(workspace: String): ChatUiState =
+        copy(selectedWorkspace = workspace, workspaceMenuOpen = false)
+
+    fun selectMode(mode: String): ChatUiState =
+        copy(selectedMode = mode, modeMenuOpen = false)
 
     fun toggleSidebar(): ChatUiState =
         if (sidebarOpen) closeSidebar()
-        else copy(sidebarOpen = true, permissionMenuOpen = false, modelMenuOpen = false)
+        else copy(
+            sidebarOpen = true,
+            permissionMenuOpen = false,
+            modelMenuOpen = false,
+            workspaceMenuOpen = false,
+            modeMenuOpen = false,
+        )
 
     fun closeSidebar(): ChatUiState = copy(sidebarOpen = false)
 
@@ -151,6 +193,8 @@ data class ChatUiState(
         sidebarOpen = false,
         permissionMenuOpen = false,
         modelMenuOpen = false,
+        workspaceMenuOpen = false,
+        modeMenuOpen = false,
     )
 
     fun openChat(): ChatUiState = copy(
@@ -158,12 +202,19 @@ data class ChatUiState(
         sidebarOpen = false,
         permissionMenuOpen = false,
         modelMenuOpen = false,
+        workspaceMenuOpen = false,
+        modeMenuOpen = false,
     )
 
     fun selectModel(model: String): ChatUiState =
         copy(selectedModel = model, modelMenuOpen = false, permissionMenuOpen = false)
 
-    fun dismissMenus(): ChatUiState = copy(permissionMenuOpen = false, modelMenuOpen = false)
+    fun dismissMenus(): ChatUiState = copy(
+        permissionMenuOpen = false,
+        modelMenuOpen = false,
+        workspaceMenuOpen = false,
+        modeMenuOpen = false,
+    )
 
     /**
      * Submitting without a model opens the model picker (the reference shows
@@ -171,7 +222,12 @@ data class ChatUiState(
      */
     fun submit(time: String): ChatUiState {
         if (draft.isBlank()) return this
-        if (selectedModel == null) return copy(modelMenuOpen = true, permissionMenuOpen = false)
+        if (selectedModel == null) return copy(
+            modelMenuOpen = true,
+            permissionMenuOpen = false,
+            workspaceMenuOpen = false,
+            modeMenuOpen = false,
+        )
         val next = ChatTimelineItem.User(
             id = "local-${timeline.size}",
             text = draft.trimEnd(),
