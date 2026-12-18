@@ -36,6 +36,11 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.ChevronRight
+import androidx.compose.material.icons.outlined.Download
+import androidx.compose.material.icons.outlined.OpenInNew
+import androidx.compose.material.icons.outlined.Send
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -101,11 +106,12 @@ fun ChatScreen(
 
     BackHandler(
         enabled = ui.sidebarOpen || ui.permissionMenuOpen || ui.modelMenuOpen ||
-            ui.workspaceMenuOpen || ui.modeMenuOpen || ui.screen == AppScreen.Home,
+            ui.workspaceMenuOpen || ui.modeMenuOpen || ui.moreMenuOpen || ui.screen == AppScreen.Home,
     ) {
         ui = when {
             ui.sidebarOpen -> ui.closeSidebar()
-            ui.permissionMenuOpen || ui.modelMenuOpen || ui.workspaceMenuOpen || ui.modeMenuOpen -> ui.dismissMenus()
+            ui.permissionMenuOpen || ui.modelMenuOpen || ui.workspaceMenuOpen || ui.modeMenuOpen ||
+                ui.moreMenuOpen -> ui.dismissMenus()
             ui.screen == AppScreen.Home -> ui.openChat()
             else -> ui
         }
@@ -116,7 +122,7 @@ fun ChatScreen(
             HomeContent(state = ui, onStateChange = { ui = it })
         } else {
         Column(Modifier.fillMaxSize()) {
-            ChatHeader()
+            ChatHeader(onMoreClick = { ui = ui.toggleMoreMenu() })
             Box(Modifier.fillMaxWidth().weight(1f)) {
                 Column(
                     modifier = Modifier
@@ -184,7 +190,7 @@ fun ChatScreen(
 
         // Popover menus (permission / model) overlay the composer. The scrim
         // dismisses them on any outside tap, mirroring the web Menu portal.
-        if (ui.permissionMenuOpen || ui.modelMenuOpen || ui.workspaceMenuOpen || ui.modeMenuOpen) {
+        if (ui.permissionMenuOpen || ui.modelMenuOpen || ui.workspaceMenuOpen || ui.modeMenuOpen || ui.moreMenuOpen) {
             Box(
                 Modifier
                     .matchParentSize()
@@ -243,6 +249,12 @@ fun ChatScreen(
                 current = ui.selectedMode,
                 onSelect = { ui = ui.selectMode(it) },
             )
+        }
+        FadeMenuSlot(
+            visible = ui.moreMenuOpen,
+            modifier = Modifier.align(Alignment.TopEnd).padding(end = 12.dp, top = 43.dp),
+        ) {
+            ChatMoreMenu(state = ui, onDismiss = { ui = ui.dismissMenus() })
         }
     }
 
@@ -482,7 +494,7 @@ private fun HeroEditor(
 }
 
 @Composable
-private fun ChatHeader() {
+private fun ChatHeader(onMoreClick: () -> Unit = {}) {
     Box(Modifier.fillMaxWidth().height(76.dp)) {
         // 0.5px rule at the bottom of the header; the active tab bar paints over it.
         Box(
@@ -513,7 +525,7 @@ private fun ChatHeader() {
             )
             HeaderAction(DshIcons.flatListOutlineRegular, "会话面板")
             Spacer(Modifier.width(8.dp))
-            HeaderAction(DshIcons.ellipsisOutlineRegular, "更多操作")
+            HeaderAction(DshIcons.ellipsisOutlineRegular, "更多操作", onClick = onMoreClick)
             Spacer(Modifier.width(8.dp))
             HeaderAction(DshIcons.panelLeftOutlineRegular, "打开右侧边栏", flip = true)
         }
@@ -569,9 +581,10 @@ private fun HeaderAction(
     icon: ImageVector,
     contentDescription: String,
     flip: Boolean = false,
+    onClick: () -> Unit = {},
 ) {
     Box(
-        modifier = Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable {},
+        modifier = Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         DshIcon(icon, DshColors.labelSecondary, Modifier.size(16.dp), contentDescription, flip)
@@ -1275,6 +1288,119 @@ private fun ModeMenu(
                 }
             }
         }
+    }
+}
+
+private fun sessionMarkdown(state: ChatUiState): String = buildString {
+    appendLine("# ${state.title}")
+    appendLine()
+    for (item in state.timeline) {
+        when (item) {
+            is ChatTimelineItem.User -> {
+                appendLine("**用户（${item.time}）**")
+                appendLine()
+                appendLine(item.text)
+                appendLine()
+            }
+            is ChatTimelineItem.Assistant -> {
+                appendLine("**助手**")
+                appendLine()
+                appendLine(item.text)
+                appendLine()
+            }
+            is ChatTimelineItem.Error -> {
+                appendLine("**${item.title}**")
+                appendLine()
+                appendLine(item.message)
+                appendLine()
+            }
+            is ChatTimelineItem.ProcessDone -> appendLine("> ${item.label}")
+            is ChatTimelineItem.ProcessSummary -> {
+                appendLine()
+                appendLine("> ${item.label}")
+            }
+            is ChatTimelineItem.Stopped -> appendLine("\n---")
+        }
+    }
+}
+
+/** Header "更多操作" menu: 173.9×191 at (204.1,43), 5 rows + two separators. */
+@Composable
+private fun ChatMoreMenu(state: ChatUiState, onDismiss: () -> Unit) {
+    val clipboard = LocalClipboardManager.current
+    val shape = RoundedCornerShape(16.dp)
+    Column(
+        modifier = Modifier
+            .width(173.9.dp)
+            .height(191.dp)
+            .clip(shape)
+            .background(DshColors.menuOpaque)
+            .border(0.5.dp, DshColors.borderL3, shape)
+            .padding(4.dp),
+    ) {
+        MoreMenuRow("复制会话为 Markdown", DshIcons.copyOutlineRegular) {
+            clipboard.setText(AnnotatedString(sessionMarkdown(state)))
+            onDismiss()
+        }
+        MoreMenuRow("下载 Session 日志", Icons.Outlined.Download) { onDismiss() }
+        MoreMenuRow("复制 Session ID", DshIcons.copyOutlineRegular) {
+            clipboard.setText(AnnotatedString("session-${state.title.hashCode().toUInt()}"))
+            onDismiss()
+        }
+        MoreMenuSeparator()
+        MoreMenuRow("在应用中打开", Icons.Outlined.OpenInNew, trailingChevron = true) { onDismiss() }
+        MoreMenuSeparator()
+        MoreMenuRow("反馈", Icons.Outlined.Send) { onDismiss() }
+    }
+}
+
+@Composable
+private fun MoreMenuRow(
+    label: String,
+    icon: ImageVector,
+    trailingChevron: Boolean = false,
+    onClick: () -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(34.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = DshColors.labelPrimary,
+            modifier = Modifier.size(16.dp),
+        )
+        Spacer(Modifier.width(4.dp))
+        Text(
+            text = label,
+            color = DshColors.labelPrimary,
+            fontSize = 12.2.sp,
+            lineHeight = 20.sp,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
+        if (trailingChevron) {
+            Icon(
+                imageVector = Icons.Outlined.ChevronRight,
+                contentDescription = null,
+                tint = DshColors.labelTertiary,
+                modifier = Modifier.size(14.dp),
+            )
+        }
+    }
+}
+
+@Composable
+private fun MoreMenuSeparator() {
+    Box(Modifier.fillMaxWidth().height(6.5.dp), contentAlignment = Alignment.Center) {
+        Box(Modifier.fillMaxWidth().height(0.5.dp).background(DshColors.borderL2))
     }
 }
 

@@ -128,6 +128,7 @@ data class ChatUiState(
     val sidebarOpen: Boolean = false,
     val workspaceMenuOpen: Boolean = false,
     val modeMenuOpen: Boolean = false,
+    val moreMenuOpen: Boolean = false,
     val selectedWorkspace: String = "默认工作区",
     val selectedMode: String = "标准模式",
 ) {
@@ -141,6 +142,7 @@ data class ChatUiState(
             modelMenuOpen = false,
             workspaceMenuOpen = false,
             modeMenuOpen = false,
+            moreMenuOpen = false,
         )
 
     fun selectPermission(mode: PermissionMode): ChatUiState =
@@ -152,6 +154,7 @@ data class ChatUiState(
             permissionMenuOpen = false,
             workspaceMenuOpen = false,
             modeMenuOpen = false,
+            moreMenuOpen = false,
         )
 
     fun toggleWorkspaceMenu(): ChatUiState =
@@ -160,6 +163,7 @@ data class ChatUiState(
             permissionMenuOpen = false,
             modelMenuOpen = false,
             modeMenuOpen = false,
+            moreMenuOpen = false,
         )
 
     fun toggleModeMenu(): ChatUiState =
@@ -168,6 +172,16 @@ data class ChatUiState(
             permissionMenuOpen = false,
             modelMenuOpen = false,
             workspaceMenuOpen = false,
+            moreMenuOpen = false,
+        )
+
+    fun toggleMoreMenu(): ChatUiState =
+        copy(
+            moreMenuOpen = !moreMenuOpen,
+            permissionMenuOpen = false,
+            modelMenuOpen = false,
+            workspaceMenuOpen = false,
+            modeMenuOpen = false,
         )
 
     fun selectWorkspace(workspace: String): ChatUiState =
@@ -184,6 +198,7 @@ data class ChatUiState(
             modelMenuOpen = false,
             workspaceMenuOpen = false,
             modeMenuOpen = false,
+            moreMenuOpen = false,
         )
 
     fun closeSidebar(): ChatUiState = copy(sidebarOpen = false)
@@ -195,6 +210,7 @@ data class ChatUiState(
         modelMenuOpen = false,
         workspaceMenuOpen = false,
         modeMenuOpen = false,
+        moreMenuOpen = false,
     )
 
     fun openChat(): ChatUiState = copy(
@@ -204,6 +220,7 @@ data class ChatUiState(
         modelMenuOpen = false,
         workspaceMenuOpen = false,
         modeMenuOpen = false,
+        moreMenuOpen = false,
     )
 
     fun selectModel(model: String): ChatUiState =
@@ -214,6 +231,7 @@ data class ChatUiState(
         modelMenuOpen = false,
         workspaceMenuOpen = false,
         modeMenuOpen = false,
+        moreMenuOpen = false,
     )
 
     /**
@@ -227,6 +245,7 @@ data class ChatUiState(
             permissionMenuOpen = false,
             workspaceMenuOpen = false,
             modeMenuOpen = false,
+            moreMenuOpen = false,
         )
         val next = ChatTimelineItem.User(
             id = "local-${timeline.size}",

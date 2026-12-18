@@ -253,3 +253,24 @@
 ### 未做 / 下轮
 
 - 更多操作菜单 UI/动作（剪贴板、下载日志等）；轨迹页与标签切换；插件页、自动化任务页、设置、后端数据。
+
+## 2026-12-18 · 第 10 轮（goal round 9/40）— 聊天页「更多操作」菜单
+
+### 本轮完成
+
+- 按实测实现顶栏 ⋯ 菜单（`ChatMoreMenu`）：173.9×191，x=390-12-173.9，top=43；圆角 16、padding 4、`menuOpaque`、0.5 borderL3。
+  - 5 行 34 高：复制会话为 Markdown / 下载 Session 日志 / 复制 Session ID / — / 在应用中打开（右侧 chevron）/ — / 反馈；两处分隔 6.5。
+  - 图标：copy 用 DshIcons，Download / OpenInNew / Send / ChevronRight 用 material-icons-extended 近似。
+  - 为让首项在 Noto 下完整显示：text 12.2sp、行内水平 padding 6、icon-text gap 4（原测 13sp/8/8）。
+- `ChatUiState.moreMenuOpen` + `toggleMoreMenu()`；与权限/模型/工作区/模式菜单互斥；`dismissMenus`、`toggleSidebar`、`openHome`、`openChat`、`submit`（无模型）都会清掉。
+- 接入 scrim（点外关）、BackHandler（先关菜单）、`FadeMenuSlot`（40/80ms 淡入淡出）。`HeaderAction` 添加 onClick，`ChatHeader(onMoreClick=...)`。
+- 动作：复制会话为 Markdown → LocalClipboardManager 写入由 timeline 生成的 Markdown；复制 Session ID → 占位 ID。下载日志 / 在应用中打开 / 反馈目前只关菜单，动作未实现。
+- 实机：uiautomator 找到 content-desc=更多操作 → tap → 250ms 截图 `chat-v9-more-menu.png`；tap 首项后 300ms uiautomator 不再含菜单文字（已关闭）。
+- 对照 `16-chat-more-menu-dark.png`：mean abs 13.75 / 10.3%（聊天基线 12.47，属字体噪声级）；及 `compare/chat-more-v1-side.png`。
+- 新增 `docs/CHAT-MORE-INVENTORY.md`；单测 +1（moreMenu 互斥/关闭）共 **11** 条通过。
+- v0.10.0（versionCode 11）bump + CHANGELOG，准备发版。
+
+### 未做 / 下轮
+
+- 下载 Session 日志（真正写文件/分享）、在应用中打开、反馈；剪贴板内容未能在 adb 单独读回验证。
+- 「会话面板」按钮（会话环境/文件面板）、轨迹 tab、插件页、自动化任务页、设置、后端数据。

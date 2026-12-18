@@ -83,6 +83,15 @@ class ChatUiStateTest {
     }
 
     @Test
+    fun moreMenuIsExclusiveAndDismisses() {
+        val open = ChatUiState().togglePermissionMenu().toggleMoreMenu()
+        assertTrue(open.moreMenuOpen)
+        assertFalse(open.permissionMenuOpen)
+        assertFalse(open.dismissMenus().moreMenuOpen)
+        assertFalse(open.toggleSidebar().moreMenuOpen)
+    }
+
+    @Test
     fun submitWithSelectedModelAppendsUserMessageAndClearsDraft() {
         val state = ChatUiState()
             .withDraft("新的一条消息\n")

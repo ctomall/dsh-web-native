@@ -2,6 +2,13 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.10.0 — 2026-12-18
+
+- 新增聊天页顶栏 ⋯「更多操作」菜单：复制会话为 Markdown、下载 Session 日志、复制 Session ID、在应用中打开、反馈（含两处分隔与图标）。
+- `moreMenuOpen` 状态 / 互斥 / scrim / 返回键关闭 / 40ms enter + 80ms exit 淡入淡出。
+- 「复制会话为 Markdown」由当前时间线生成 Markdown 并写入剪贴板；复制 Session ID 为占位 ID。其余三项目前只关闭菜单。
+- 单测增至 11 条；对照 13.75 / 10.3%（接近聊天基线噪声）。
+
 ## v0.9.0 — 2026-12-18
 
 - 4 个弹出菜单（权限/模型/工作区/模式）接入线上同款淡入淡出：进入 40ms ease-out、退出 80ms ease-in（`AnimatedVisibility` + `FadeMenuSlot`）。
