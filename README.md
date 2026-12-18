@@ -108,5 +108,6 @@ python .\tools\compare_screens.py `
 - `tools/screenshot.ps1`、`tools/compare_screens.py`：构建/截图/对照工具
 - `docs/CHAT-INVENTORY.md`：聊天页拆解与当前差距
 - `docs/SIDEBAR-INVENTORY.md`：侧边栏拆解
+- `docs/HOME-INVENTORY.md`：首页空态拆解
 - `docs/RELEASE.md`：一步一版本发布与在线升级
 - `docs/PROGRESS.md`：逐轮进度与下一步

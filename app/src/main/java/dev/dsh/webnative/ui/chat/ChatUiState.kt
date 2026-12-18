@@ -10,6 +10,8 @@ enum class PermissionMode(val label: String) {
     FullAccess("完全权限"),
 }
 
+enum class AppScreen { Chat, Home }
+
 /**
  * One row in the conversation flow. `gapBefore` is the measured top margin
  * from the web flow list; it keeps the 390px visual rhythm data-driven while
@@ -116,6 +118,7 @@ object SampleChat {
 data class ChatUiState(
     val title: String = SampleChat.TITLE,
     val timeline: List<ChatTimelineItem> = SampleChat.timeline,
+    val screen: AppScreen = AppScreen.Chat,
     val draft: String = "",
     val permission: PermissionMode = PermissionMode.WorkspaceWrite,
     val permissionMenuOpen: Boolean = false,
@@ -142,6 +145,20 @@ data class ChatUiState(
         else copy(sidebarOpen = true, permissionMenuOpen = false, modelMenuOpen = false)
 
     fun closeSidebar(): ChatUiState = copy(sidebarOpen = false)
+
+    fun openHome(): ChatUiState = copy(
+        screen = AppScreen.Home,
+        sidebarOpen = false,
+        permissionMenuOpen = false,
+        modelMenuOpen = false,
+    )
+
+    fun openChat(): ChatUiState = copy(
+        screen = AppScreen.Chat,
+        sidebarOpen = false,
+        permissionMenuOpen = false,
+        modelMenuOpen = false,
+    )
 
     fun selectModel(model: String): ChatUiState =
         copy(selectedModel = model, modelMenuOpen = false, permissionMenuOpen = false)

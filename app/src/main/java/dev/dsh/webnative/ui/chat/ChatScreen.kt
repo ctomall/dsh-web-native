@@ -63,6 +63,7 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.dsh.webnative.ui.icons.DshIcons
+import dev.dsh.webnative.ui.icons.DshBrand
 import dev.dsh.webnative.ui.icons.DshPermissionIcons
 import dev.dsh.webnative.ui.sidebar.SidebarDrawer
 import dev.dsh.webnative.ui.theme.DshColors
@@ -84,6 +85,9 @@ fun ChatScreen(
     val scrimInteraction = remember { MutableInteractionSource() }
 
     Box(modifier.fillMaxSize().background(DshColors.bgBase)) {
+        if (ui.screen == AppScreen.Home) {
+            HomeContent(state = ui, onStateChange = { ui = it })
+        } else {
         Column(Modifier.fillMaxSize()) {
             ChatHeader()
             Box(Modifier.fillMaxWidth().weight(1f)) {
@@ -127,6 +131,7 @@ fun ChatScreen(
             modifier = Modifier.align(Alignment.TopStart).padding(start = 12.dp, top = 11.dp),
             onClick = { ui = ui.toggleSidebar() },
         )
+        }
 
         // Sidebar drawer: 50% black mask + the 280px panel above the AppFrame.
         if (ui.sidebarOpen) {
@@ -141,7 +146,8 @@ fun ChatScreen(
             SidebarDrawer(
                 modifier = Modifier.align(Alignment.TopStart),
                 onClose = { ui = ui.closeSidebar() },
-                onNewChat = { ui = ui.closeSidebar() },
+                onNewChat = { ui = ui.openHome() },
+                onSessionClick = { ui = ui.openChat() },
             )
         }
 
@@ -163,7 +169,10 @@ fun ChatScreen(
                 onSelect = { ui = ui.selectPermission(it) },
                 modifier = Modifier
                     .align(Alignment.BottomStart)
-                    .padding(start = 64.dp, bottom = 72.dp),
+                    .padding(
+                        start = 64.dp,
+                        bottom = if (ui.screen == AppScreen.Home) 356.dp else 72.dp,
+                    ),
             )
         }
         if (ui.modelMenuOpen) {
@@ -172,13 +181,221 @@ fun ChatScreen(
                 onSelect = { ui = ui.selectModel(it) },
                 modifier = Modifier
                     .align(Alignment.BottomStart)
-                    .padding(start = 71.dp, bottom = 76.dp),
+                    .padding(
+                        start = 71.dp,
+                        bottom = if (ui.screen == AppScreen.Home) 360.dp else 76.dp,
+                    ),
             )
         }
     }
 
     LaunchedEffect(scrollState.maxValue) {
         if (scrollState.maxValue > 0) scrollState.scrollTo(scrollState.maxValue)
+    }
+}
+
+private fun currentTimeLabel(): String =
+    java.time.LocalTime.now().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm"))
+
+/**
+ * Home / new-chat hero, measured from the live DOM
+ * (`docs/reference/measurements/home-clean-metrics.json`).
+ *
+ * 40px AppFrame strip + a 383px-wide column centered in the remaining 804px:
+ * headline block 44 (32 + 12) → 12 → workspace row 28 → 8 → hero card 116 → 32.
+ */
+@Composable
+private fun HomeContent(state: ChatUiState, onStateChange: (ChatUiState) -> Unit) {
+    Box(Modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxSize()) {
+            Spacer(Modifier.height(40.dp))
+            Box(Modifier.fillMaxWidth().weight(1f)) {
+                Column(
+                    modifier = Modifier.align(Alignment.Center).width(383.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    HeroHeadline()
+                    Spacer(Modifier.height(12.dp))
+                    Spacer(Modifier.height(12.dp))
+                    HeroWorkspaceRow()
+                    Spacer(Modifier.height(8.dp))
+                    HeroComposer(state, onStateChange)
+                    Spacer(Modifier.height(32.dp))
+                }
+            }
+        }
+        SidebarOpener(
+            modifier = Modifier.align(Alignment.TopStart).padding(start = 12.dp, top = 11.dp),
+            onClick = { onStateChange(state.toggleSidebar()) },
+        )
+        Box(
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .padding(end = 12.dp, top = 11.dp)
+                .size(28.dp)
+                .clip(RoundedCornerShape(8.dp))
+                .clickable {},
+            contentAlignment = Alignment.Center,
+        ) {
+            DshIcon(
+                DshIcons.panelLeftOutlineRegular,
+                DshColors.labelSecondary,
+                Modifier.size(16.dp),
+                "打开右侧边栏",
+                flipHorizontal = true,
+            )
+        }
+    }
+}
+
+@Composable
+private fun HeroHeadline() {
+    Row(Modifier.height(32.dp), verticalAlignment = Alignment.CenterVertically) {
+        Icon(
+            imageVector = DshBrand.whale,
+            contentDescription = null,
+            tint = DshColors.labelPrimary,
+            modifier = Modifier.width(34.dp).height(25.dp),
+        )
+        Spacer(Modifier.width(10.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = "探索未至之境",
+                color = DshColors.labelPrimary,
+                fontSize = 26.sp,
+                lineHeight = 32.sp,
+                fontWeight = FontWeight.Medium,
+            )
+            Spacer(Modifier.width(7.dp))
+            Box(
+                modifier = Modifier
+                    .height(21.dp)
+                    .clip(RoundedCornerShape(999.dp))
+                    .background(Color(0xFF34415B))
+                    .border(1.dp, Color.White.copy(alpha = 0.08f), RoundedCornerShape(999.dp))
+                    .padding(horizontal = 7.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    text = "预览版",
+                    color = DshColors.labelPrimary,
+                    fontSize = 12.sp,
+                    lineHeight = 18.sp,
+                    fontWeight = FontWeight.Medium,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun HeroWorkspaceRow() {
+    Row(
+        modifier = Modifier.fillMaxWidth().height(28.dp).padding(start = 20.dp, end = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        HeroSelect(DshIcons.folderCloseRegular, "默认工作区")
+        Spacer(Modifier.width(2.dp))
+        HeroSelect(DshIcons.agentPresetOutlineRegular, "标准模式")
+    }
+}
+
+@Composable
+private fun HeroSelect(icon: ImageVector, label: String) {
+    Row(
+        modifier = Modifier.height(28.dp).clip(RoundedCornerShape(8.dp)).clickable {},
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Spacer(Modifier.width(8.dp))
+        DshIcon(icon, DshColors.labelPrimary, Modifier.size(16.dp))
+        Spacer(Modifier.width(4.dp))
+        Text(
+            text = label,
+            color = DshColors.labelPrimary,
+            fontSize = 13.sp,
+            lineHeight = 20.sp,
+            fontWeight = FontWeight.Medium,
+        )
+        Spacer(Modifier.width(4.dp))
+        DshIcon(DshIcons.chevronDownOutlineRegular, DshColors.labelPrimary, Modifier.size(14.dp))
+        Spacer(Modifier.width(8.dp))
+    }
+}
+
+@Composable
+private fun HeroComposer(state: ChatUiState, onStateChange: (ChatUiState) -> Unit) {
+    val shape = RoundedCornerShape(28.dp)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp)
+            .height(116.dp)
+            .clip(shape)
+            .background(DshColors.bubble)
+            .border(0.5.dp, DshColors.borderL2, shape)
+            .padding(top = 8.dp),
+    ) {
+        HeroEditor(
+            draft = state.draft,
+            onDraftChange = { onStateChange(state.withDraft(it)) },
+            onSend = { onStateChange(state.submit(currentTimeLabel())) },
+        )
+        Spacer(Modifier.height(12.dp))
+        Row(
+            modifier = Modifier.fillMaxWidth().height(44.dp).padding(start = 8.dp, end = 8.dp, top = 4.dp, bottom = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(
+                modifier = Modifier.size(32.dp).clip(CircleShape).background(DshColors.bgLayer3).clickable {},
+                contentAlignment = Alignment.Center,
+            ) {
+                DshIcon(DshIcons.plusOutlineMedium, DshColors.labelPrimary, Modifier.size(16.dp), "添加文件或调用指令")
+            }
+            Spacer(Modifier.width(8.dp))
+            PermissionTrigger(state.permission, state.permissionMenuOpen) {
+                onStateChange(state.togglePermissionMenu())
+            }
+            Spacer(Modifier.weight(1f))
+            ModelTrigger(state.selectedModel, state.modelMenuOpen) {
+                onStateChange(state.toggleModelMenu())
+            }
+            Spacer(Modifier.width(16.dp))
+            SendButton(enabled = state.canSend) { onStateChange(state.submit(currentTimeLabel())) }
+        }
+    }
+}
+
+@Composable
+private fun HeroEditor(
+    draft: String,
+    onDraftChange: (String) -> Unit,
+    onSend: () -> Unit,
+) {
+    Box(
+        modifier = Modifier.fillMaxWidth().height(52.dp).padding(start = 14.dp, end = 12.dp, top = 4.dp),
+    ) {
+        if (draft.isEmpty()) {
+            Text(
+                text = "描述你想要构建的内容, / 调用指令, @ 文件或\n对话",
+                color = DshColors.labelCaption,
+                fontSize = 16.sp,
+                lineHeight = 24.sp,
+                letterSpacing = (-0.2).sp,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        BasicTextField(
+            value = draft,
+            onValueChange = onDraftChange,
+            textStyle = TextStyle(color = DshColors.labelPrimary, fontSize = 16.sp, lineHeight = 24.sp),
+            cursorBrush = SolidColor(DshColors.accent),
+            singleLine = false,
+            maxLines = 2,
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
+            keyboardActions = KeyboardActions(onSend = { onSend() }),
+            modifier = Modifier.fillMaxWidth(),
+        )
     }
 }
 

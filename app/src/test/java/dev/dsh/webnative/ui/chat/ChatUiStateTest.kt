@@ -57,6 +57,16 @@ class ChatUiStateTest {
     }
 
     @Test
+    fun newChatOpensHomeAndSessionOpensChat() {
+        val home = ChatUiState().toggleSidebar().openHome()
+        assertEquals(AppScreen.Home, home.screen)
+        assertFalse(home.sidebarOpen)
+        val chat = home.openChat()
+        assertEquals(AppScreen.Chat, chat.screen)
+        assertFalse(chat.sidebarOpen)
+    }
+
+    @Test
     fun submitWithSelectedModelAppendsUserMessageAndClearsDraft() {
         val state = ChatUiState()
             .withDraft("新的一条消息\n")

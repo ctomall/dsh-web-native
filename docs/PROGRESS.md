@@ -165,3 +165,26 @@
 - 侧栏开合滑动/淡入动画；接导航（新会话 → 首页、会话切换、搜索、视图选项、添加工作区）。
 - 官方 wordmark SVG 的精确转换（当前 brand 文本近似）。
 - 首页空态（探索未至之境）、轨迹页、消息类型、其余页面。
+
+## 2026-12-18 · 第 6 轮（goal round 5/40）— 首页空态 + 新会话导航
+
+### 本轮完成
+
+- 用 CDP 从参考页点击侧边栏「新会话」进入首页并实测（`measure-home.mjs` / `measure-home-clean.mjs` → `home-clean-metrics.json`、`home-live-clean.png`）。
+- `ChatUiState` 新增 `AppScreen { Chat, Home }`、`screen` 字段、`openHome()` / `openChat()`；`ChatScreen` 根 Box 根据 `screen` 切 body，sidebar/menus overlay 共享。
+- 新增首页 `HomeContent`（在 ChatScreen.kt）：
+  - AppFrame 40px strip；383 宽 hero 列在剩余 804 高里居中（composerSeat 240 高 @y322）。
+  - Headline：34×25 鲸鱼标 + `探索未至之境` 26/32 500 + `预览版` 徽章（#34415B 圆角 999，12/18 500，1px 白 8% 边）。
+  - 工作区/模式行：`默认工作区`（folder + chevron）、`标准模式`（agentPreset + chevron），13/20 500。
+  - Hero Composer：351×116 卡片（圆角 28、#2C2C2E、白 12% 0.5 描边），52 高占位区（16/24 #81858C，两行「…文件或 / 对话」）、控制行同聊天页（+、权限、模型、发送），**无 stats dock**。
+  - 首页左上/右上两个 28×28 浮动按钮；左按钮打开共享侧栏。
+- 导航：侧栏「新会话」/品牌按钮 → `openHome()`；会话行 → `openChat()`；首页侧栏同样可用。返回聊天后滚动位置保留，截图与 chat 基线一致。
+- 菜单：首页的权限/模型菜单位置换算（bottom 356/360dp），复用 `PermissionTrigger/ModelTrigger/SendButton/PermissionMenu/ModelMenu`。
+- 聊天页基线无回归；首页 vs `03-home-empty-dark.png`：**平均绝对差 3.67，2.9% 像素 >24**（目前最佳）。
+- 新写 `docs/HOME-INVENTORY.md`；截图 `chat-v5-home.png`、`chat-v5-back.png`；对照 `docs/reference/compare/home-v1-side.png`。
+- 单测增加 openHome/openChat 状态路径，总数 9 条通过。
+
+### 未做 / 下轮
+
+- 首页选中工作区/模式菜单、右侧栏、+ 按钮；发送后的真实新会话创建；hero 输入多行自适应；首页/聊天之间转场动画。
+- 轨迹页、消息类型/Markdown、其余设置页。

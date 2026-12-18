@@ -67,6 +67,7 @@ fun SidebarDrawer(
     modifier: Modifier = Modifier,
     onClose: () -> Unit = {},
     onNewChat: () -> Unit = {},
+    onSessionClick: (String) -> Unit = {},
 ) {
     val swallowInteraction = remember { MutableInteractionSource() }
     Column(
@@ -79,24 +80,28 @@ fun SidebarDrawer(
             .padding(top = 6.dp, bottom = 6.dp),
     ) {
         Spacer(Modifier.height(18.dp))
-        BrandHeader(onClose = onClose)
+        BrandHeader(onClose = onClose, onNewChat = onNewChat)
         Spacer(Modifier.height(18.dp))
         NewChatButton(onClick = onNewChat)
         Spacer(Modifier.height(18.dp))
         NavSection()
         Spacer(Modifier.height(10.dp))
         WorkspaceHeader()
-        WorkspaceAndSessions(Modifier.weight(1f).fillMaxWidth())
+        WorkspaceAndSessions(Modifier.weight(1f).fillMaxWidth(), onSessionClick = onSessionClick)
         BottomMoreRow()
         Spacer(Modifier.height(4.dp))
     }
 }
 
 @Composable
-private fun BrandHeader(onClose: () -> Unit) {
+private fun BrandHeader(onClose: () -> Unit, onNewChat: () -> Unit) {
     Box(Modifier.fillMaxWidth().height(24.dp)) {
         Row(
-            modifier = Modifier.align(Alignment.CenterStart).padding(start = 8.dp),
+            modifier = Modifier
+                .align(Alignment.CenterStart)
+                .padding(start = 8.dp)
+                .clip(RoundedCornerShape(8.dp))
+                .clickable(onClick = onNewChat),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
@@ -255,7 +260,7 @@ private fun HeaderIcon(icon: ImageVector, description: String) {
 }
 
 @Composable
-private fun WorkspaceAndSessions(modifier: Modifier = Modifier) {
+private fun WorkspaceAndSessions(modifier: Modifier = Modifier, onSessionClick: (String) -> Unit = {}) {
     Column(modifier.verticalScroll(rememberScrollState())) {
         SIDEBAR_WORKSPACES.forEachIndexed { index, name ->
             if (index > 0) Spacer(Modifier.height(4.dp))
@@ -263,7 +268,7 @@ private fun WorkspaceAndSessions(modifier: Modifier = Modifier) {
         }
         SIDEBAR_SESSIONS.forEachIndexed { index, title ->
             Spacer(Modifier.height(2.dp))
-            SessionRow(title, selected = index == 0)
+            SessionRow(title, selected = index == 0, onClick = { onSessionClick(title) })
         }
         Spacer(Modifier.height(16.dp))
     }
@@ -320,14 +325,14 @@ private fun RowIcon(icon: ImageVector, description: String) {
 }
 
 @Composable
-private fun SessionRow(title: String, selected: Boolean) {
+private fun SessionRow(title: String, selected: Boolean, onClick: () -> Unit = {}) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .height(32.dp)
             .clip(RoundedCornerShape(12.dp))
             .background(if (selected) Color.White.copy(alpha = 0.08f) else Color.Transparent)
-            .clickable {},
+            .clickable(onClick = onClick),
     ) {
         Text(
             text = title,
