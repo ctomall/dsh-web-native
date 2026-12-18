@@ -742,7 +742,7 @@
 - `workspaceFiles/read`：`DshApiClient.workspaceFilesRead(scopeId,path,offset=1,limit?)` → `DshWorkspaceFileText(text,lines,eof,offset,bytes)`；args 加 `range:{offset,limit?}`。
 - WorkspaceFilesPanel：点 file 设置 previewPath（相对路径）→ `WorkspaceFilePreview`：返回文件列表、文件名、加载/失败、等宽12/18 text 阅读，空文件提示、eof=false 时说明只有文件开头。
 - 真机：目录→点 `_fix_oglocale.py` → uiautomator 读到 `#!/usr/bin/env python3`、`# -*- coding: utf-8 -*-` 和 docstring；截图 `chat-v38-file-preview.png`。
-- 更新 WORKSPACE-FILES-INVENTORY.md；单测 20 条过；v0.38.0（versionCode 39）bump + CHANGELOG，待发版。
+- 更新 WORKSPACE-FILES-INVENTORY.md；单测 20 条过；v0.38.0（versionCode 39）已发布：workflow run `50354544731` 成功；latest manifest 指向 0.38.0（code 39，size 10,964,703）。
 
 ### 未做 / 下轮
 
