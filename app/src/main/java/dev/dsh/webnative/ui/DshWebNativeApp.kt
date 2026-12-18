@@ -1,10 +1,18 @@
 package dev.dsh.webnative.ui
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import dev.dsh.webnative.BuildConfig
 import dev.dsh.webnative.ui.chat.ChatScreen
+import dev.dsh.webnative.ui.theme.DshColors
 import dev.dsh.webnative.update.UpdateController
 import dev.dsh.webnative.update.UpdateDialog
 
@@ -16,7 +24,19 @@ fun DshWebNativeApp() {
     // Silent startup check: a newer GitHub Release opens the one-tap update dialog.
     LaunchedEffect(Unit) { updateController.check(silent = true) }
 
-    ChatScreen()
+    // Debug builds run immersive so screenshots can be compared 1:1 with the
+    // 390×844 web viewport. Release builds keep standard Android system bars
+    // and avoid drawing the header/composer underneath them.
+    Box(Modifier.fillMaxSize().background(DshColors.bgBase)) {
+        Box(
+            Modifier
+                .fillMaxSize()
+                .then(if (BuildConfig.DEBUG) Modifier else Modifier.systemBarsPadding())
+                .imePadding(),
+        ) {
+            ChatScreen()
+        }
+    }
     UpdateDialog(
         state = updateController.state,
         onUpgrade = updateController::upgrade,

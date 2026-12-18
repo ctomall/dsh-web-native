@@ -2,6 +2,12 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.4.1 — 2026-12-18
+
+- 修复 release 构建的系统栏安全区：release 使用 `systemBarsPadding()`，不再让状态栏/导航栏盖住标题与统计条；窗口背景统一为 `#151517`。
+- 增加 `imePadding()`，软键盘弹出时不再直接压住输入区。
+- Debug 构建继续隐藏系统栏，390×844 截图对照基线无回归（12.47 / 9.6%）。
+
 ## v0.4.0 — 2026-12-18
 
 - 新增“一步一版本”发布体系：`version.properties`、`CHANGELOG.md`、`tools/bump-version.mjs`、`tools/make-release.mjs`、GitHub Actions `release.yml`。
