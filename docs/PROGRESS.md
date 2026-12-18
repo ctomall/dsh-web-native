@@ -671,7 +671,7 @@
 - 新 `AppScreen.RightSidebar` / `openRightSidebar()`；ChatHeader 的「打开右侧边栏」onClick 接入；when 分支渲染新 `ui/panels/RightSidebarContent.kt`；BackHandler 回 chat（已验证）。
 - 页面：顶部 38「开始」+ Explore；右上退出全屏/收起侧栏；居中用 Explore 46 @白18%；三张 card（工作区文件68、新建终端66、更多工具56；342宽、radius20、bg #232324、border 白16%、padding 20、gap15；Folder橙、terminal蓝、appsAdd灰；新建终端带 chevron「选择 Shell」）。
 - 对照参考截图 **mean 2.46 / 2.8%**（最接近的一页）；真机截图 `chat-v33-right-sidebar.png`；uiautomator 文本全对。
-- 新文档 `docs/RIGHT-SIDEBAR-INVENTORY.md`；单测 20 条过；v0.33.0（versionCode 34）bump + CHANGELOG，待发版。
+- 新文档 `docs/RIGHT-SIDEBAR-INVENTORY.md`；单测 20 条过；v0.33.0（versionCode 34）已发布：workflow run `50348974510` 成功；latest manifest 指向 0.33.0（code 34，size 10,948,319）。
 
 ### 未做 / 下轮
 
