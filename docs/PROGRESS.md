@@ -610,7 +610,7 @@
 - ChatScreen 连接建立 listSessions 成功后拉 catalog：存 `modelCatalog` 并写 `ui.availableModels`，log `models/catalog ok: N models`。菜单 onSelect：有 option 协程 selectModel→成功 ui.selectModel+refreshToken++；失败 log+dismiss；离线仍走本地 selectModel。
 - 真机：debug 启动 log `session/list ok: 10 sessions` → `models/catalog ok: 0 models`（参考 host 凭据缺失 groups=[]）；无视觉回归。
 - 新文档 `docs/BACKEND-MODELS.md`；单测 20 条全过。
-- v0.29.0（versionCode 30）bump + CHANGELOG，待发版。
+- v0.29.0（versionCode 30）已发布：workflow run `50343806014` 成功；latest manifest 指向 0.29.0（code 30，size 10,915,551）。
 
 ### 未做 / 下轮
 
