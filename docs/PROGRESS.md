@@ -762,3 +762,17 @@
 ### 未做 / 下轮
 
 - 文件二进制/图片/编辑/搜索、新建终端页、WebSocket 流式、加载更早、工具详细卡、设置剩余动作。
+
+## 2026-12-19 · 第 40 轮 — 最终审计（v0.40.0，目标仍未完成）
+
+### 本轮完成
+
+- 最终审计：`git status` 干净；`version.properties` 0.39.0/code40；`:app:testDebugUnitTest :app:assembleDebug` 成功（20 单测）；curl latest manifest 0.39.0/code40/10,964,703。
+- 新增 `docs/FINAL-STATUS-40.md`：明确 **目标未完成**，列已交付、仍缺/未验证、下一步优先级。
+- v0.40.0（versionCode 41）bump + CHANGELOG；最终审计发布（no functional change）。
+
+### 仍未完成（leave goal active）
+
+- WebSocket 流式、真实成功回答验证（参考 host 无 API Key）、工具详细卡/加载更早；
+- 设置页各项真实动作与持久化、主题/字号；右侧边栏新建终端/更多工具落点/文件图片预览/加载更多 UI 验证；
+- 视觉 1:1 与动效、多尺寸/无障碍/性能/UI 自动化测试。

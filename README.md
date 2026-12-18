@@ -134,6 +134,7 @@ python .\tools\compare_screens.py `
 - `docs/RIGHT-SIDEBAR-INVENTORY.md`：右侧边栏「开始」页 v1（v0.33.0）
 - `docs/SMOKE-v0.35.md`：v0.35.0 真机全流程冒烟 + 屏幕录制
 - `docs/WORKSPACE-FILES-INVENTORY.md`：右侧边栏「工作区文件」浏览器 v1（v0.37.0）
+- `docs/FINAL-STATUS-40.md`：40 轮结束时的真实状态与未完成清单（v0.40.0）
 - `docs/RELEASE.md`：一步一版本发布与在线升级
 - `docs/MOTION.md`：线上过渡规则与安卓落实记录
 - `docs/PROGRESS.md`：逐轮进度与下一步
