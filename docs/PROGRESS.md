@@ -769,7 +769,7 @@
 
 - 最终审计：`git status` 干净；`version.properties` 0.39.0/code40；`:app:testDebugUnitTest :app:assembleDebug` 成功（20 单测）；curl latest manifest 0.39.0/code40/10,964,703。
 - 新增 `docs/FINAL-STATUS-40.md`：明确 **目标未完成**，列已交付、仍缺/未验证、下一步优先级。
-- v0.40.0（versionCode 41）bump + CHANGELOG；最终审计发布（no functional change）。
+- v0.40.0（versionCode 41）最终审计已发布：workflow run `50357528075` 成功；latest manifest 指向 0.40.0（code 41，size 10,964,703）；无功能代码变更。
 
 ### 仍未完成（leave goal active）
 
