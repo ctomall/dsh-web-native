@@ -2,6 +2,13 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.14.0 — 2026-12-18
+
+- 接入真实 `session/page` 历史：自动分页拉全 529 条 records，`DshHistoryMapper` 转成 9 条时间线（用户、助手、ask_user_question 答案气泡、工具摘要、已完成/已停止/错误）。
+- 连接后聊天正文/用户气泡/时间/过程摘要不再是 SampleChat 样例；未连接仍回退样例。
+- 对照 07：13.83 / 10.2%（真实数据 + 字体换行细节；样例基线 12.47 / 9.6%）。
+- 单测 15 条仍过。
+
 ## v0.13.0 — 2026-12-18
 
 - 接入真实 `session/projections`：GoalBar 目标、标题、权限、StatsDock 的轮次/步数/tok/s/token/缓存/上下文占比全部来自 DSH。

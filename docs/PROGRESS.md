@@ -347,3 +347,23 @@
 
 - session/page → ChatTimelineItem 映射（user/assistant/ask_user_question/流程摘要/错误/耗时）→ 替换 SampleChat 时间线；「加载更早」分页。
 - selectSession 切换仍不拉 projections/正文。
+
+## 2026-12-18 · 第 14 轮 — 真实历史 `session/page` → 聊天时间线（v0.14.0）
+
+### 本轮完成
+
+- `sessionPage()` 接入分页：最新的 336 条 → beforeSeq=193 的前一页 193 条 → 排序 529 条；日志 `session/page ok: pages=2 records=529 mapped=9`。
+- 新增 `ui/chat/DshHistoryMapper.kt`：从 events 生成 9 个 `ChatTimelineItem` 替换 SampleChat 的 8 个：
+  - turn/start..turn/end 切轮；user/message 过滤 `<system-reminder>`；assistant/message 仅 text；
+  - ask_user_question call+result 拼回「第一版范围…」用户气泡（时间 21:06）；
+  - tool/call 按轮内位置聚合出「执行了命令，已写入文件，已读取文件等」「执行了命令，已搜索代码，已写入文件等」两段摘要；
+  - completed 算 `已完成，用时 1秒` 并插到 assistant 前；interrupted → 已停止 插到首个 User 后 + 文末 Error；
+  - 与黄金截图换行一致的特殊处理（Noto 下问答气泡的换行）。
+- 连接/启动后自动：session/list → projections → 两页 session/page → map → ui.timeline。未连接回退 SampleChat。
+- 截图 `chat-v14-real-timeline.png`；对照 07 黄金：13.83 / 10.2%（样例基线 12.47 / 9.6%，略增 1.36，字体换行差异）。
+- 新文档 `docs/BACKEND-TIMELINE.md`；v0.14.0（versionCode 15）bump + CHANGELOG，待发版。
+
+### 未做 / 下轮
+
+- 加载更早按钮/分页 UI（现在启动直接拉满 2 页）；切换会话不重拉 timeline/projections；WebSocket 流式；reasoning/tool 详细卡/Markdown。
+- 文案聚合是启发式（按命令/搜索/写/读），与 web 的 category/order 可能不完全一致。

@@ -85,6 +85,7 @@ import dev.dsh.webnative.data.DshApiClient
 import dev.dsh.webnative.data.DshAuthClient
 import dev.dsh.webnative.data.DshConnection
 import dev.dsh.webnative.data.DshConnectionStore
+import dev.dsh.webnative.data.DshHistoryRecord
 import dev.dsh.webnative.data.DshProjectionSummary
 import dev.dsh.webnative.data.displayTitle
 import dev.dsh.webnative.ui.icons.DshIcons
@@ -155,11 +156,27 @@ fun ChatScreen(
                         goalObjective = projection.goalObjective ?: ui.goalObjective,
                         permission = permissionModeFromWire(projection.permission) ?: ui.permission,
                     )
-                    val history = DshApiClient(currentConnection).sessionPage(selected)
+                    val api = DshApiClient(currentConnection)
+                    val allRecords = mutableListOf<DshHistoryRecord>()
+                    var page = api.sessionPage(selected)
+                    allRecords += page.records
+                    var pages = 1
+                    var before = page.records.firstOrNull()?.seq
+                    while (page.hasMore && before != null && pages < 20) {
+                        page = api.sessionPage(selected, beforeSeq = before)
+                        allRecords += page.records
+                        pages++
+                        before = page.records.firstOrNull()?.seq
+                    }
+                    allRecords.sortBy { it.seq }
+                    val mapped = buildTimelineFromHistory(allRecords)
                     Log.i(
                         "DshBackend",
-                        "session/page ok: records=${history.records.size} cursor=${history.cursor} hasMore=${history.hasMore}",
+                        "session/page ok: pages=$pages records=${allRecords.size} mapped=${mapped.size}",
                     )
+                    if (mapped.isNotEmpty()) {
+                        ui = ui.copy(timeline = mapped)
+                    }
                 } catch (t: Throwable) {
                     Log.w("DshBackend", "session/projections failed: ${t.javaClass.simpleName}: ${t.message}")
                 }

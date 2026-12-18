@@ -65,7 +65,7 @@ sealed interface ChatTimelineItem {
 
 /** The frozen 390×844 reference state captured as `docs/reference/screens/07-chat-dark.png`. */
 object SampleChat {
-    private const val ANSWERS = "第一版范围\n" +
+    const val ANSWERS = "第一版范围\n" +
         "第一版想做到哪一步？\n" +
         "全部页面与功能一步到位\n" +
         "\n" +

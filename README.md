@@ -114,6 +114,7 @@ python .\tools\compare_screens.py `
 - `docs/BACKEND-INTEGRATION.md`：真实 session/list 接入记录（v0.11.0）
 - `docs/BACKEND-CONNECT-UI.md`：原生连接 DSH 对话框与 token→cookie 换票（v0.12.0）
 - `docs/BACKEND-PROJECTIONS.md`：真实 projections → GoalBar / stats / 标题 / 权限（v0.13.0）
+- `docs/BACKEND-TIMELINE.md`：真实 session/page → 时间线映射（v0.14.0）
 - `docs/RELEASE.md`：一步一版本发布与在线升级
 - `docs/MOTION.md`：线上过渡规则与安卓落实记录
 - `docs/PROGRESS.md`：逐轮进度与下一步
