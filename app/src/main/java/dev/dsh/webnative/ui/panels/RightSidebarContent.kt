@@ -1302,6 +1302,7 @@ private fun TerminalPanel(
     var displayText by remember { mutableStateOf("") }
     var statusText by remember { mutableStateOf("正在准备终端…") }
     var command by remember { mutableStateOf("") }
+    var ctrlArmed by remember { mutableStateOf(false) }
     var terminalClient by remember { mutableStateOf<DshTerminalClient?>(null) }
     var attachEpoch by remember { mutableStateOf(0) }
     var terminalActivity by remember { mutableStateOf(0) }
@@ -1380,6 +1381,7 @@ private fun TerminalPanel(
         val toSend = command
         if (toSend.isEmpty() || terminalClient == null) return
         command = ""
+        ctrlArmed = false
         val wrote = terminalClient?.writeText(toSend + "\r") == true
         Log.i("DshTerminal", "write command chars=${toSend.length}")
         if (wrote) {
@@ -1484,6 +1486,11 @@ private fun TerminalPanel(
             modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            TerminalKeyButton(if (ctrlArmed) "Ctrl•" else "Ctrl", enabled = terminalClient != null) {
+                ctrlArmed = !ctrlArmed
+                Log.i("DshTerminal", "ctrl modifier armed=$ctrlArmed")
+            }
+            Spacer(Modifier.width(6.dp))
             listOf(
                 "Esc" to "\u001b",
                 "Tab" to "\t",
@@ -1536,7 +1543,23 @@ private fun TerminalPanel(
                 }
                 BasicTextField(
                     value = command,
-                    onValueChange = { command = it },
+                    onValueChange = { newValue ->
+                        val addition = if (newValue.startsWith(command)) newValue.substring(command.length) else ""
+                        if (ctrlArmed && addition.isNotBlank()) {
+                            val letter = addition.trim()[0].uppercaseChar()
+                            if (letter in 'A'..'Z') {
+                                val control = (letter.code - 'A'.code + 1).toChar().toString()
+                                if (terminalClient?.writeText(control) == true) {
+                                    Log.i("DshTerminal", "ctrl modifier key Ctrl+$letter sent seq=1 chars")
+                                }
+                                ctrlArmed = false
+                            } else {
+                                command = newValue
+                            }
+                        } else {
+                            command = newValue
+                        }
+                    },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
                     keyboardActions = KeyboardActions(onSend = { sendTerminalCommand() }),

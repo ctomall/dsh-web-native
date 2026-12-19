@@ -2718,3 +2718,21 @@
 ### 未做 / 限制
 
 - 仍无通用 Ctrl 修饰模式与其余组合（O/Q/S/T/V/X/Z 等）；只点验 F/H/K/N 日志；未核对 cmd 实际编辑行为；e432167d 留 running。
+
+## 2026-12-20 · 第 179 轮 — 终端 Ctrl 粘滞修饰键 + 任意 A–Z（v0.176.0）
+
+### 本轮完成
+
+- TerminalPanel 新 ctrlArmed；键条最前 TerminalKeyButton label Ctrl/Ctrl• 切换（log ctrl modifier armed）；
+  BasicTextField onValueChange：addition=去掉 command 前缀的新增文本；armed 且 addition 非空 → 取 trim 首字母 A–Z →
+  control code 1–26 写终端 + log `ctrl modifier key Ctrl+X sent seq=1 chars` + disarm + 丢弃整段 newValue；
+  非字母 fallback正常文本；sendTerminalCommand 时 disarm。
+- 真机 emulator-5556：attach e432167d → Ctrl @[52,2208][106,2256] → 点 79,2232 armed=true → 点输入框 input text probe + space →
+  log ctrl modifier key Ctrl+P sent seq=1 chars（EditText 仍空、label 回 Ctrl）→ 再点 Ctrl（键盘弹出 y1412）armed=true、label Ctrl•、
+  截图 chat-v155-terminal-ctrl-modifier.png → 再点 armed=false。
+- 44 单测 + assembleDebug；文档 TERMINAL-CTRL-MODIFIER.md；README v0.176.0/code177；v0.176.0（versionCode 177）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 只 A–Z 控制码；armed 丢弃整个新增文本（Gboard 整词只取首字母；中文非 ASCII fallback 进文本）；无超时/失焦取消；
+  只验证 Ctrl+P seq=1 日志，未核对 shell 效果；e432167d 仍 running。
