@@ -839,7 +839,7 @@
 - DshApiClient.workspaceFilesSearch + DshWorkspaceSearchMatch/Result。
 - WorkspaceFilesPanel：搜索 icon toggle → 38 高搜索输入行（BasicTextField 13/19.5、清空 X、placeholder 搜索工作区文件…、1px divider）；250ms debounce；loading/error/无匹配/空结果提示；结果行显示完整路径，点目录 path=match.path 并关搜索，点文件 previewPath。
 - 真机：搜索 dsh-web-android → directory 结果；点击进入并列出 .git .github .gitignore .gradle .kotlin app build.gradle.kts CHANGELOG.md；截图 `chat-v45-files-search.png`；23 单测过。
-- 新 probe-files-search.mjs 归档；更新 WORKSPACE-FILES-INVENTORY.md；v0.45.0（versionCode 46）bump + CHANGELOG，待发版。
+- 新 probe-files-search.mjs 归档；更新 WORKSPACE-FILES-INVENTORY.md；v0.45.0（versionCode 46）已发布：workflow run `50423138986` 成功；latest manifest 指向 0.45.0（code 46，size 11,383,398）。
 
 ### 未做 / 下轮
 
