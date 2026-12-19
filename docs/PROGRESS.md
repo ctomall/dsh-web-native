@@ -1344,7 +1344,7 @@
 
 - 增 suppressAutoScrollSize：loadEarlier 得到 earlierTimeline.size 后设置；auto-scroll effect 遇到同 size 跳过；下一次 timeline.size 变化恢复滚底；history load 开头重置 -1。
 - 临时 cap1 真机：点击加载更早 log records261 total666 hasMore=false；首屏变成最早「你好…」没有 refreshcheck，证明不自动跳底。恢复 cap20 重 build/install。
-- 追加 LOAD-EARLIER.md；28 单测 + build；v0.85.0（versionCode 86）bump + CHANGELOG，待发版。
+- 追加 LOAD-EARLIER.md；28 单测 + build；v0.85.0（versionCode 86）已发布：workflow run `50449464337` 成功；latest manifest 指向 0.85.0（code 86，size 11,448,934）。
 
 ### 未做 / 限制
 
