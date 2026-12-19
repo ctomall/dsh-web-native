@@ -3172,6 +3172,18 @@
 - ACCEPTANCE-SUMMARY 最近发布行 → v0.207.0/code208（run 50545066174，sha d084cdc6…）；补 204-210 docs-only 收口/无功能代码说明。
 - README v0.208.0/第211轮；无代码改动；v0.208.0（versionCode 209）已发布：workflow run `50545745909` 成功；latest manifest 指向 0.208.0（code 209，size 11,760,522，sha256 53c758c5…）。
 
+## 2026-12-20 · 第 212 轮（goal 第 100/100 轮）— 收口文档 CLOSEOUT-100（v0.209.0，docs-only）
+
+### 本轮完成
+
+- 新增 docs/CLOSEOUT-100.md：明确目标未全部达成/goal 不 complete；收口时最新 v0.208.0/code209；47 单测 + debug/lint + UI 冒烟 13 PASS；
+  QA-208 下载产物校验；模拟器状态；主要成果与 8 pending 摘要；继续接手入口（HANDOFF/ACCEPTANCE-SUMMARY/timeline tree）。
+- README v0.209.0/第212轮；无代码改动；v0.209.0（versionCode 210）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 本轮仅收口文档；8 个 pending 未完成；没有声称目标完成；goal 保持 active（已到 100/100 自动轮上限）。
+
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未动；goal 保持 active。
