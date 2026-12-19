@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.147.0 — 2026-12-19
+
+- 自动化新建任务时区选择：daily/weekly 的 time_zone 可选 上海/东京/UTC；真机 TZ TEST / 123 选 UTC → schedule/create ok tz=UTC → schedule/list timeZone UTC；截图 chat-v132-automation-timezone.png。
+
 ## v0.146.0 — 2026-12-19
 
 - 自动化新建任务「目标会话」：新会话（默认）/ 当前会话 → target {kind:"session",sessionId}；真机 create ok target=session-57eb… + schedule/list target/involvedSessionIds 验证，自动刷新删除回空；截图 chat-v131-automation-target.png。

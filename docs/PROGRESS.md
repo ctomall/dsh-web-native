@@ -2246,6 +2246,21 @@
   重开 dialog 截图 chat-v131-automation-target.png → 取消 → CDP 删除 → auto-refresh total=0 空。
 - 43 单测 + assembleDebug；文档 AUTOMATION-TARGET.md；README v0.146.0/code147；v0.146.0（versionCode 147）已发布：workflow run `50500142280` 成功；latest manifest 指向 0.146.0（code 147，size 11,694,986，sha256 1667944f…）。
 
+## 2026-12-19 · 第 150 轮 — 自动化新建：时区选择（daily/weekly time_zone，v0.147.0）
+
+### 本轮完成
+
+- AutomationContent 新增 createTimeZone（默认 Asia/Shanghai）；新建 dialog 选每天/每周时显示「时区」chips 上海/东京/UTC；
+  timing daily/weekly 使用 createTimeZone；log 加 tz=…；成功后重置。
+- 真机 emulator-5556：点 每天 09:00 → dump 时区 上海/东京/UTC + 目标会话；点 UTC → TZ TEST / 123 → 创建 →
+  log schedule/create ok id target=default tz=UTC + list total=1 → CDP list kind daily time 09:00:00.000 timeZone UTC →
+  重开 dialog 截图 chat-v132-automation-timezone.png → Back → CDP 删 → auto-refresh total=0。
+- 43 单测 + assembleDebug；文档 AUTOMATION-TIMEZONE.md；README v0.147.0/code148；v0.147.0（versionCode 148）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 只有 3 个时区；只对 daily/weekly；编辑不能改时区/频率；未验证 Host 实际按 UTC 触发投递。
+
 ### 未做 / 限制
 
 - 仅 默认新会话 / 当前会话 两种 target；无任意会话选择；未等任务实际投递验证 target 会话收到消息；

@@ -181,6 +181,7 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
     var createPrompt by remember { mutableStateOf("") }
     var createEvery by remember { mutableStateOf(0) }
     var createToCurrent by remember { mutableStateOf(false) }
+    var createTimeZone by remember { mutableStateOf("Asia/Shanghai") }
     var createNotice by remember { mutableStateOf<String?>(null) }
     var createBusy by remember { mutableStateOf(false) }
     var editTask by remember { mutableStateOf<DshScheduleItem?>(null) }
@@ -674,6 +675,31 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                         }
                     }
                 }
+                if (createEvery != 0) {
+                    Spacer(Modifier.height(8.dp))
+                    Text("时区", color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 18.sp)
+                    Spacer(Modifier.height(4.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        listOf("上海" to "Asia/Shanghai", "东京" to "Asia/Tokyo", "UTC" to "UTC").forEach { (label, zone) ->
+                            Box(
+                                modifier = Modifier
+                                    .height(30.dp)
+                                    .clip(RoundedCornerShape(10.dp))
+                                    .background(if (createTimeZone == zone) DshColors.accent else DshColors.bgLayer2)
+                                    .clickable(enabled = !createBusy) { createTimeZone = zone }
+                                    .padding(horizontal = 10.dp),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Text(
+                                    label,
+                                    color = if (createTimeZone == zone) Color.White else DshColors.labelPrimary,
+                                    fontSize = 12.sp,
+                                    lineHeight = 18.sp,
+                                )
+                            }
+                        }
+                    }
+                }
                 val targetSessionId = state.selectedSessionId
                 if (!targetSessionId.isNullOrBlank()) {
                     Spacer(Modifier.height(8.dp))
@@ -740,11 +766,11 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                                             val timing = when (createEvery) {
                                                 1 -> org.json.JSONObject().put("kind", "daily").put(
                                                     "daily",
-                                                    org.json.JSONObject().put("time", "09:00:00").put("time_zone", "Asia/Shanghai"),
+                                                    org.json.JSONObject().put("time", "09:00:00").put("time_zone", createTimeZone),
                                                 )
                                                 2 -> org.json.JSONObject().put("kind", "weekly").put(
                                                     "weekly",
-                                                    org.json.JSONObject().put("time", "09:00:00").put("time_zone", "Asia/Shanghai")
+                                                    org.json.JSONObject().put("time", "09:00:00").put("time_zone", createTimeZone)
                                                         .put("weekdays", org.json.JSONArray().put(1)),
                                                 )
                                                 else -> org.json.JSONObject().put("kind", "every").put("every_seconds", 3600)
@@ -755,12 +781,13 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                                                 }
                                             } else null
                                             val id = DshApiClient(conn).scheduleCreate(createTitle.trim(), createPrompt.trim(), timing, target)
-                                            Log.i("DshAutomation", "schedule/create ok: $id target=${target?.optString("sessionId") ?: "default"}")
+                                            Log.i("DshAutomation", "schedule/create ok: $id target=${target?.optString("sessionId") ?: "default"} tz=$createTimeZone")
                                             createOpen = false
                                             createTitle = ""
                                             createPrompt = ""
                                             createEvery = 0
                                             createToCurrent = false
+                                            createTimeZone = "Asia/Shanghai"
                                             val refreshed = DshApiClient(conn).scheduleList()
                                             tasks = refreshed
                                             Log.i("DshAutomation", "schedule/list ok after create: total=${refreshed.size}")
