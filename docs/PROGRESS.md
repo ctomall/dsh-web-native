@@ -2789,7 +2789,7 @@
   复用 182 轮 helper。
 - 真机 emulator-5556：点 轨迹 tab（230,160）→ 工具调用 desc y667 → 点 60,685 → dump 工具调用详情 + 「读取」badge
   @[488,690][537,724] → 截图 chat-v156-tool-detail-type-badge.png。
-- 45 单测 + assembleDebug；文档 TOOL-TRAJECTORY-TYPE.md；README v0.180.0/code181；v0.180.0（versionCode 181）bump + CHANGELOG，待发版。
+- 45 单测 + assembleDebug；文档 TOOL-TRAJECTORY-TYPE.md；README v0.180.0/code181；v0.180.0（versionCode 181）已发布：workflow run `50527162865` 成功；latest manifest 指向 0.180.0（code 181，size 11,760,522，sha256 5a8e49de…）。
 
 ### 未做 / 限制
 
