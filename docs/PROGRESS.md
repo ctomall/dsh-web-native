@@ -1357,7 +1357,7 @@
 - 新增 DshWorkspaceClient（WS workspace/follow 首 baseline）；ChatScreen 收集 title/path，更新 Home 列表/选择并把缺失的当前值改为 default-workspace。
 - HomeContent/HeroWorkspaceRow/WorkspaceMenu 接真实 titles；sendFromHome 与侧栏 newChat 的 cwd 优先 workspacePaths[selectedWorkspace]。
 - 真机：log baseline 8 workspaces；Home 显示 default-workspace；选 erp→发送→新 session 2c9e8179…；host session/list 确认 cwd=F:\erp；截图 chat-v86-home-workspace-erp.png。28 单测 + build。
-- 新文档 WORKSPACES-REAL.md；v0.86.0（versionCode 87）bump + CHANGELOG，待发版。
+- 新文档 WORKSPACES-REAL.md；v0.86.0（versionCode 87）已发布：首次 run 50450032963 因 Maven Central 429 限流失败，rerun 成功；latest manifest 指向 0.86.0（code 87，size 11,465,318）。
 
 ### 未做 / 限制
 
