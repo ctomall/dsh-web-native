@@ -1239,3 +1239,15 @@
 ### 未做 / 限制
 
 - 未实测真实失败重连/指数等待日志；无离线 health；其余 WS 缺口（snapshot/重放等）同前。
+
+## 2026-12-19 · 第 77 轮 — Home 顶部右侧边栏按钮接通（v0.77.0）
+
+### 本轮完成
+
+- HomeContent 右上「打开右侧边栏」从 clickable{} 改为 `onStateChange(state.openRightSidebar())`，与 ChatHeader 入口一致。
+- 真机：Home 右上节点 [1068,51][1116,99] 点击 → 右侧边栏开始页（工作区文件/新建终端/更多工具）文本出现。28 单测 + build。
+- 新文档 HOME-RIGHT-SIDEBAR.md；v0.77.0（versionCode 78）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- Home 的「添加工作区…」、Composer 左下「添加文件或调用指令」等 no-op 仍在；仅接通右按钮。

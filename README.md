@@ -149,6 +149,7 @@ python .\tools\compare_screens.py `
 - `docs/SESSION-FORK.md`：Chat 更多菜单创建分支会话（v0.71.0）
 - `docs/SESSION-RESTORE.md`：启动恢复上次选中会话（v0.73.0）
 - `docs/CHAT-COPY-FEEDBACK.md`：Chat 更多菜单复制反馈（v0.75.0）
+- `docs/HOME-RIGHT-SIDEBAR.md`：Home 顶部右侧边栏按钮（v0.77.0）
 - `docs/RELEASE.md`：一步一版本发布与在线升级
 - `docs/MOTION.md`：线上过渡规则与安卓落实记录
 - `docs/PROGRESS.md`：逐轮进度与下一步

@@ -1070,7 +1070,7 @@ private fun HomeContent(
                 .padding(end = 12.dp, top = 11.dp)
                 .size(28.dp)
                 .clip(RoundedCornerShape(8.dp))
-                .clickable {},
+                .clickable { onStateChange(state.openRightSidebar()) },
             contentAlignment = Alignment.Center,
         ) {
             DshIcon(
