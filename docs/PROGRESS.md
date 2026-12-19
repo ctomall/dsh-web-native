@@ -973,7 +973,7 @@
 
 - settings/describe 的 ui-theme 回填 appearance/fontSize；外观选择浅色/深色/跟随系统→light/dark/system，settingsUpdate 保存；字号步进可点（10..22），显示动态数字；成功 log/失败回滚+remoteNotice。
 - 真机：浅色 → log ui-theme.preference=light（截图 chat-v55-theme-light.png，界面仍深色）；恢复跟随系统=system；字号 14→点+→15→点-→14 两次 log 确认。23 单测 + build。
-- 更新 SETTINGS-ACTIONS.md；v0.55.0（versionCode 56）bump + CHANGELOG，待发版。
+- 更新 SETTINGS-ACTIONS.md；v0.55.0（versionCode 56）已发布：workflow run `50431388830` 成功；latest manifest 指向 0.55.0（code 56，size 11,432,550）。
 
 ### 未做 / 限制
 
