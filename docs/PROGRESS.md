@@ -3041,7 +3041,7 @@
   tap 300,710 → dark/19-files-small-360x640.png（文件标题/路径/刷新搜索/列表）→ 重启 右栏 → tap 300,1240 running 卡 →
   dark/20-terminal-small-360x640.png（终端标题/Windows 正文/Ctrl@1134/Esc@1134）。
 - 第一次点 333,620 没中，覆盖为同一张图后改正 300,710 重截。恢复 wm reset/density reset/night no、重启确认。
-- ACCEPT-DARK-THEME.md 更新（小屏 dark 8 屏）；无代码改动；README v0.198.0/code199；v0.198.0（versionCode 199）bump + CHANGELOG，待发版。
+- ACCEPT-DARK-THEME.md 更新（小屏 dark 8 屏）；无代码改动；README v0.198.0/code199；v0.198.0（versionCode 199）已发布：workflow run `50539863488` 成功；latest manifest 指向 0.198.0（code 199，size 11,760,522，sha256 e72fc18f…）。
 
 ### 未做 / 限制
 
