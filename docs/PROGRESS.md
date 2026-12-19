@@ -2956,7 +2956,7 @@
 - tools/ui-smoke.mjs 追加第 9 步：重启→轨迹 tab (230,160)→等800ms→tap(60,685)→等700ms→
   check trajectory-tool-detail（工具调用详情 / 读取 / 复制 / 关闭）→ 最后重启留 chat。
 - 本轮运行 10 个 PASS（前9 + trajectory-tool-detail）→ UI-SMOKE PASSED exit0；UI-SMOKE.md 更新（步骤/输出/限制）。
-- README v0.192.0/code193；v0.192.0（versionCode 193）bump + CHANGELOG，待发版。
+- README v0.192.0/code193；v0.192.0（versionCode 193）已发布：workflow run `50535880345` 成功；latest manifest 指向 0.192.0（code 193，size 11,760,522，sha256 76235cb0…）。
 
 ### 未做 / 限制
 
