@@ -1564,7 +1564,7 @@
 
 - DshThemePreference.codeFontSize；ChatScreen 读 ui-theme.codeFontSize 并 log；MarkdownContent 以 delta(cfs-11) 调 inline (13+delta)/code block (12+delta)；inlineMarkdown 新增参数默认13。
 - 新增 MarkdownTest 1 条（18.sp/13.sp span），总单测29→30 全过；真机 log code=16→还原11 成功；assembleDebug。
-- 新文档 CODE-FONTSIZE.md；README v0.102.0/code103、30单测；v0.102.0（versionCode 103）bump + CHANGELOG，待发版。
+- 新文档 CODE-FONTSIZE.md；README v0.102.0/code103、30单测；v0.102.0（versionCode 103）已发布：workflow run `50464397669` 成功；latest manifest 指向 0.102.0（code 103，size 11,465,318）。
 
 ### 未做 / 限制
 
