@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.138.0 — 2026-12-19
+
+- 状态快照 STATUS-137（v0.137.0 已实现/验证摘要 + 未完成诚实清单）；README 仍未完成行更新为当前真实缺口并指向 STATUS-137。docs-only。
+
 ## v0.137.0 — 2026-12-19
 
 - 文件预览 HEIC/HEIF/AVIF：从 Binary 占位移到 IMAGE_EXTENSIONS 交系统 BitmapFactory；真机 AVIF 804B 160×100、HEIC 864B 150×90 均成功显示字节·宽高；依赖系统解码器（API31+/26+）。
