@@ -799,7 +799,7 @@
 - WS 事件循环现在处理 turn/start → sessions.running=true；turn/end → running=false、清 sendingSessionId 立即收起 Stop、refreshToken++ 重拉 projections+pages，log `turn/end -> Stop cleared & projection refresh: <sid>`。
 - HTTP 发送轮询保留兜底；每次 delay 后若 sendingSessionId != sid 就 break（WS 结束不再多轮询）。
 - 真机：发 wsend → 约22s（5次retry错误turn）后 log turn/end seq639 → Stop 清掉，uiautomator「发送消息」after。
-- 更新 BACKEND-REALTIME.md；单测 20 条过；v0.42.0（versionCode 43）bump + CHANGELOG，待发版。
+- 更新 BACKEND-REALTIME.md；单测 20 条过；v0.42.0（versionCode 43）已发布：workflow run `50420885116` 成功；latest manifest 指向 0.42.0（code 43，size 11,367,014）。
 
 ### 未做 / 下轮
 
