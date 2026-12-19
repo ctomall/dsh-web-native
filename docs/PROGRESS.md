@@ -3084,7 +3084,7 @@
 - 重写 docs/HANDOFF-2026-12-20.md：同步到第 203 轮最新 v0.200.0/code201（run 50541085785，sha 1979e323…）、47 单测；
   补 182-203 进展（badge/pretty/复制、UI 冒烟 13 PASS、深色 24 屏、5x 开启动画 37 帧）、常见坐标（含小屏缩略
   opener/右栏/设置/文件卡/终端卡/摘要/复制）与下一步建议。
-- README v0.201.0/code202 + HANDOFF 链接标题；无代码改动；v0.201.0（versionCode 202）bump + CHANGELOG，待发版。
+- README v0.201.0/code202 + HANDOFF 链接标题；无代码改动；v0.201.0（versionCode 202）已发布：workflow run `50541605837` 成功；latest manifest 指向 0.201.0（code 202，size 11,760,522，sha256 c99c7512…）。
 
 ### 未做 / 限制
 
