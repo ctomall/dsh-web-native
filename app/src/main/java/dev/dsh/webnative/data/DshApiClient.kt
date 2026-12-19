@@ -643,6 +643,34 @@ class DshApiClient(private val connection: DshConnection) {
         out
     }
 
+    /** `commands/execute` — parse and run a slash command without sending it to the model. Null when the line doesn't resolve. */
+    suspend fun commandsExecute(
+        agentId: String,
+        line: String,
+        attachmentReceiptIds: List<String> = emptyList(),
+    ): DshCommandOutcome? = withContext(Dispatchers.IO) {
+        val attachments = JSONArray()
+        for (receiptId in attachmentReceiptIds) {
+            attachments.put(JSONObject().put("type", "file").put("receiptId", receiptId))
+        }
+        val result = rpcResult(
+            "commands/execute",
+            JSONObject().put("agentId", agentId).put("line", line).put("submittedAttachments", attachments),
+        )
+        if (!result.optBoolean("ok", false)) {
+            throw IOException("DSH error: ${result.opt("error")?.toString() ?: result.toString().take(200)}")
+        }
+        val value = result.opt("value")
+        if (value === null || value === JSONObject.NULL) return@withContext null
+        val obj = value as? JSONObject ?: return@withContext null
+        val outcome = obj.optJSONObject("result")
+        DshCommandOutcome(
+            commandId = obj.optString("commandId", ""),
+            kind = outcome?.optString("kind").orEmpty(),
+            text = outcome?.optString("text").orEmpty(),
+        )
+    }
+
     suspend fun terminalCreate(agentId: String, id: String, cols: Int = 80, rows: Int = 24): DshTerminalInfo =
         withContext(Dispatchers.IO) {
             val args = JSONObject().put("agentId", agentId).put(
@@ -1033,6 +1061,12 @@ data class DshScheduleHistory(
     val earlierRecordsPruned: Boolean,
     val retentionDays: Int,
     val retentionRecords: Int,
+)
+
+data class DshCommandOutcome(
+    val commandId: String,
+    val kind: String,
+    val text: String,
 )
 
 data class DshUploadReceipt(

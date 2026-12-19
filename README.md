@@ -3,19 +3,19 @@
 用 Kotlin + Jetpack Compose 原生复刻 DSH 网页手机版（基准版本 0.3.0-rc.4）的全部页面、视觉与交互动效。
 不是 WebView 套壳；不改动 `dsh-mobile-src`（Whaleness）与 DSH 安装目录。
 
-## 当前状态（v0.157.0，第 160 轮）
+## 当前状态（v0.158.0，第 161 轮）
 
 - 独立 Kotlin + Jetpack Compose 原生工程（AGP 8.7.3 / Kotlin 2.0.21 / Compose BOM 2024.12.01 / compileSdk 36 / minSdk 26），不是 WebView；不改 DSH 安装目录或 dsh-mobile-src。
-- 已实现：Chat 真实时间线（session/list→projections→page 分页、手动加载更早）、Markdown、错误块、工具调用详情卡（过程摘要「N 项 ›」→ dialog 看参数/结果/失败，可展开收起）、GoalBar/StatsDock（phase+activation 标签、暂停/恢复、编辑含 maxGoalRounds、清除、防连点）、Composer（发送/Stop/草稿/复制、@ 提及选择器：fileReferences/list + sessionReferenceResolver/candidates、/ 指令选择器 commands/list、附件上传 fileUploads/upload → session/prompt file receipt）、权限与模型菜单、更多菜单（Markdown/Session ID 复制、Session 日志导出、fork 分支会话（含完成行「分支」atSeq 精确裁切）、反馈）、session/follow WS 实时事件 + 退避重连、Home 新会话发送、模式→agentPreset、真实工作区 baseline + workspace/follow 持续增量（置顶/归档外部变更实时）与 cwd 选择、本地会话/模式/工作区恢复。
+- 已实现：Chat 真实时间线（session/list→projections→page 分页、手动加载更早）、Markdown、错误块、工具调用详情卡（过程摘要「N 项 ›」→ dialog 看参数/结果/失败，可展开收起）、GoalBar/StatsDock（phase+activation 标签、暂停/恢复、编辑含 maxGoalRounds、清除、防连点）、Composer（发送/Stop/草稿/复制、@ 提及选择器：fileReferences/list + sessionReferenceResolver/candidates、/ 指令选择器 commands/list、附件上传 fileUploads/upload → session/prompt file receipt、commands/execute 发送 / 指令）、权限与模型菜单、更多菜单（Markdown/Session ID 复制、Session 日志导出、fork 分支会话（含完成行「分支」atSeq 精确裁切）、反馈）、session/follow WS 实时事件 + 退避重连、Home 新会话发送、模式→agentPreset、真实工作区 baseline + workspace/follow 持续增量（置顶/归档外部变更实时）与 cwd 选择、本地会话/模式/工作区恢复。
 - 设置：settings/describe 回填通用开关/下拉、ui-theme 真实浅/深主题与 fontSize 缩放、API key credentials 保存/移除；Agent 预设 tab 读 agentPresets/list，「新任务默认」写 settings/update agent-preset-registry.selectedDefault；「打开配置文件」Dialog 展示 settings/describe 只读 JSON；模型 tab 列表读 llm-deepseek.models，可添加（id/name）与删除（settings/update）；远程连接「设备管理」读 deviceHub/list 真实设备行；模型菜单在 catalog 为空时用 llm-deepseek 设置模型 fallback（无路由时提示配置 API key）。
 - 右侧边栏：工作区文件浏览/搜索、目录与当前预览文件 `workspaceFiles/changes` watch 自动刷新、文本预览分页、图片预览（multipart `workspaceFiles/readBytes` → BitmapFactory，显示宽高/字节；SVG 走 AndroidSVG → Bitmap；HEIC/HEIF/AVIF 交系统 BitmapFactory）与已知二进制容器的「暂不支持预览」占位、新建终端（terminalCreate/attach、IME 发送、xterm 风格键条 Esc/Tab/Ctrl+C/方向键、idle snapshot 刷新、terminal/close）、开始页 terminal/list「继续已有终端」列表→重新 attach、新建标签页回开始。
 - 轨迹：详情 dialog + 复制。
 - 会话管理：侧栏会话行 … 菜单（置顶/取消置顶、重命名、归档/取消归档），置顶排前带 pin 标记，已归档收进可展开的「已归档（N）」区，归档前确认。
 - 工作区：侧栏改用真实 workspace/follow baseline 列表；每行 … 菜单可「重命名工作区 / 删除工作区」（确认框参考文案）；默认工作区行的「在…中新建会话」图标用该工作区 path 作为 cwd 新建会话；菜单还可上移/下移（insertBefore）。
-- 发布：每步一版本，GitHub Actions 自动构建签名 APK 与 update.json；当前 v0.157.0 / versionCode 158（v0.157.0 及以前均已发布）。app 内可检查更新、下载、调用系统安装器。
+- 发布：每步一版本，GitHub Actions 自动构建签名 APK 与 update.json；当前 v0.158.0 / versionCode 159（v0.157.0 及以前均已发布）。app 内可检查更新、下载、调用系统安装器。
 - 测试：43 条 JVM 单测；`assembleDebug` 通过；各轮截图/录屏在 docs/reference/，逐轮记录在 docs/PROGRESS.md。v0.92 QA：公开 v0.91 APK 下载 size 11,465,318 与 sha256 均与 update.json 一致（docs/QA-92.md）。
 - 真实模型链路已验证（隔离参考 host 设置 DEEPSEEK_API_KEY）：models/catalog 2 模型、成功回答、7 段 text-delta 流、切到 DeepSeek-V4-Pro 后回复 OK；见 [docs/REAL-MODEL-VERIFICATION.md](docs/REAL-MODEL-VERIFICATION.md)。
-- **仍未完成**：设置快捷键编辑 / 导入 DeepSeek 会话 / 添加模型提供商 / 高级设置 / 语言切换；文件多标签、TIFF、office/pdf；mention 高亮 / commands/execute 发送执行（附件上传、@mention、/ 指令选择器、+ 菜单已做）；终端宽字符/其它 Ctrl 组合（D/Z/L/R 已加，terminal watch 已做）；插件页静态；完整动效逐帧、无障碍、UI 自动化与全页面多尺寸对照。详细诚实清单见 [docs/STATUS-137.md](docs/STATUS-137.md)、[docs/SESSION-DELETE-TRIAGE.md](docs/SESSION-DELETE-TRIAGE.md)（Host 无 session 删除 remote，此缺口 retire）与 [docs/PROGRESS.md](docs/PROGRESS.md)。
+- **仍未完成**：设置快捷键编辑 / 导入 DeepSeek 会话 / 添加模型提供商 / 高级设置 / 语言切换；文件多标签、TIFF、office/pdf；mention 高亮（附件上传、@mention、/ 指令选择器、+ 菜单、commands/execute 已做）；终端宽字符/其它 Ctrl 组合（D/Z/L/R 已加，terminal watch 已做）；插件页静态；完整动效逐帧、无障碍、UI 自动化与全页面多尺寸对照。详细诚实清单见 [docs/STATUS-137.md](docs/STATUS-137.md)、[docs/SESSION-DELETE-TRIAGE.md](docs/SESSION-DELETE-TRIAGE.md)（Host 无 session 删除 remote，此缺口 retire）与 [docs/PROGRESS.md](docs/PROGRESS.md)。
 ## 参考环境（只在本地用于对照）
 
 DSH Web GUI 需要启动 token。为了避免干扰用户正在使用的 Desktop host，参考截图使用**隔离的 DSH_HOME** 起了一个参考 `dsh web`：
@@ -215,6 +215,7 @@ python .\tools\compare_screens.py `
 - `docs/MENTION-PICKER.md`：Composer @ 提及选择器（fileReferences/list + sessionReferenceResolver/candidates，v0.139.0）
 - `docs/ATTACHMENT-UPLOAD.md`：Composer 附件上传 fileUploads/upload → session/prompt receipt（v0.156.0）
 - `docs/ATTACH-MENU.md`：Composer「+」菜单 附件 / @ 提及 / / 指令（v0.157.0）
+- `docs/COMMANDS-EXECUTE.md`：Composer 发送 / 指令 commands/execute（v0.158.0）
 - `docs/SLASH-COMMANDS.md`：Composer / 指令选择器（commands/list → 6 条指令，v0.141.0）
 - `docs/SESSION-DELETE-TRIAGE.md`：「会话删除」缺口复核（Host 无 session 删除 remote → retire）
 - `docs/REQUIREMENTS-95.md`：第 95 轮目标要求逐条对照（部分达成，整体未完成）

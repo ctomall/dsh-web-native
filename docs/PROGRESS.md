@@ -2426,3 +2426,21 @@
 ### 未做 / 限制
 
 - 菜单是自定义 3 项 Dialog（居中，不贴按钮）；无更多条目/键盘导航；附件限制沿用上轮。
+
+## 2026-12-20 · 第 161 轮 — Composer 发送 / 指令：commands/execute（v0.158.0）
+
+### 本轮完成
+
+- DshApiClient：DshCommandOutcome(commandId, kind, text) + commandsExecute(agentId, line, attachmentReceiptIds) →
+  commands/execute args {agentId,line,submittedAttachments:[{type:"file",receiptId}]}；value null → null；解析 result.kind/text。
+- ChatScreen onSend：trim 后 startsWith("/") 时先 commandsExecute；outcome != null → log DshCommands commands/execute ok
+  (line,kind,commandId,text) + Toast text.take(300) + pendingUploads 清空 + refreshToken +=1 + return@launch（不调 sessionPrompt）；
+  outcome null → fallthrough sessionPrompt。
+- 真机 emulator-5556：plus → 插入 / 指令 → /goal → draft "/goal " → 发送 → log DshCommands ok /goal kind=success
+  commandId=cmd-acbded50-2 text=No goal is currently set. + Usage 行 → 无 session/prompt、timeline 无新用户气泡、session/page 刷新。
+- 43 单测 + assembleDebug；文档 COMMANDS-EXECUTE.md；README v0.158.0/code159；v0.158.0（versionCode 159）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 简单 startsWith("/")；unresolved 回退 sessionPrompt 未真测；结果仅 Toast（不持久化/不解析结构化变更）；kind:error 也只 Toast；
+  无参数补全/hint；未单独处理 image 附件。

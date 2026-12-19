@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.158.0 — 2026-12-20
+
+- Composer 发送 / 指令：DshApiClient.commandsExecute（commands/execute agentId/line/submittedAttachments）；onSend 对以 / 开头的文本先走命令，成功 → Toast result.text + log DshCommands + refresh，不再当普通 prompt；真机 /goal → kind=success cmd-acbded50-2 text=No goal is currently set. + Usage，无 session/prompt。
+
 ## v0.157.0 — 2026-12-20
 
 - Composer「+」菜单：Dialog「添加附件或指令」→ 添加附件（系统选择器）/ 插入 @ 提及 / 插入 / 指令；真机三项分别拉起 mention picker（files=20 sessions=21）、slash picker（6 指令）、DocumentsUI；Back 取消。

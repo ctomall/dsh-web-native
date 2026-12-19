@@ -1203,6 +1203,23 @@ fun ChatScreen(
                                 composerScope.launch {
                                     try {
                                         val receipts = pendingUploads.map { it.receiptId }
+                                        val commandLine = text.trim()
+                                        if (commandLine.startsWith("/")) {
+                                            val outcome = DshApiClient(conn).commandsExecute(sid, commandLine, receipts)
+                                            if (outcome != null) {
+                                                Log.i(
+                                                    "DshCommands",
+                                                    "commands/execute ok: $commandLine kind=${outcome.kind} " +
+                                                        "commandId=${outcome.commandId} text=${outcome.text.take(200)}",
+                                                )
+                                                if (outcome.text.isNotBlank()) {
+                                                    Toast.makeText(context, outcome.text.take(300), Toast.LENGTH_LONG).show()
+                                                }
+                                                pendingUploads = emptyList()
+                                                refreshToken += 1
+                                                return@launch
+                                            }
+                                        }
                                         DshApiClient(conn).sessionPrompt(sid, text, receipts)
                                         Log.i("DshBackend", "session/prompt ok: $sid attachments=${receipts.size}")
                                         pendingUploads = emptyList()
