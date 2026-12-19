@@ -2244,7 +2244,7 @@
 - 真机 emulator-5556：新建 dialog 有 目标会话 两个 chip → 输入 TG TEST/12345 → 点 当前会话（显示 → session-57eb…）→ 创建 →
   log target=session-57eb… + list total=1 → CDP schedule/list target kind=session sessionId=… + involvedSessionIds → 卡片出现 →
   重开 dialog 截图 chat-v131-automation-target.png → 取消 → CDP 删除 → auto-refresh total=0 空。
-- 43 单测 + assembleDebug；文档 AUTOMATION-TARGET.md；README v0.146.0/code147；v0.146.0（versionCode 147）bump + CHANGELOG，待发版。
+- 43 单测 + assembleDebug；文档 AUTOMATION-TARGET.md；README v0.146.0/code147；v0.146.0（versionCode 147）已发布：workflow run `50500142280` 成功；latest manifest 指向 0.146.0（code 147，size 11,694,986，sha256 1667944f…）。
 
 ### 未做 / 限制
 
