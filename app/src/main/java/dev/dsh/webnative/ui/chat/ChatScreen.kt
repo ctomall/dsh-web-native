@@ -372,7 +372,7 @@ fun ChatScreen(
             ui = ui.copy(
                 projection = projection,
                 title = projection.title ?: ui.title,
-                goalObjective = projection.goalObjective ?: ui.goalObjective,
+                goalObjective = projection.goalObjective ?: if (projection.goalId == null) null else ui.goalObjective,
                 permission = permissionModeFromWire(projection.permission) ?: ui.permission,
                 selectedModel = projection.selectedModelId?.let { id ->
                     modelCatalog.firstOrNull { it.modelId == id }?.displayName ?: id

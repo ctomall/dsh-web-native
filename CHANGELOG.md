@@ -2,6 +2,11 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.106.0 — 2026-12-19
+
+- goals/clear 真机验证（临时 goal）并修清除后 GoalBar 残留：projection goalId==null 时清 goalObjective；重启后 GoalBar 消失。
+- 30 单测。
+
 ## v0.105.0 — 2026-12-19
 
 - GoalBar 编辑/清除/恢复 v1：projection goal id/revision/phase 解析 + goals/edit/clear/resume API + 编辑/清除确认 dialog；真机 edit rev1→resume rev2 成功。

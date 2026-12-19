@@ -1607,3 +1607,15 @@
 ### 未做 / 限制
 
 - clear 真机未确认；edit 仅相同文本验证；无 busy/防连点/maxGoalRounds 编辑/phase 标签动态。
+
+## 2026-12-19 · 第 109 轮 — goals/clear 真机验证 + 清除后 GoalBar 修复（v0.106.0）
+
+### 本轮完成
+
+- smoke 会话新建临时目标（goal-682b0703… objective 临时目标验证 clear/max3）；UI GoalBar 显示 → 清除确认 → log `goals/clear ok … rev=1`。
+- 发现清除后 UI 仍显示旧 GoalBar：projection goalId 变 null 而 goalObjective 沿用旧值；修 `goalObjective = projection.goalObjective ?: if (projection.goalId == null) null else ui.goalObjective`；重建安装重启后 GoalBar 消失（历史仍含文本）。
+- 30单测+build；追加 GOAL-ACTIONS.md；README v0.106.0/code107；v0.106.0（versionCode 107）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- clear 不可撤销；未再建新 goal；busy/防连点未做。
