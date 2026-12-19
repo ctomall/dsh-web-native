@@ -55,3 +55,7 @@
   - 结果用 LazyColumn 29.5 高行展示完整路径；点目录 `path=match.path` 并关闭搜索，点 file → previewPath 进入文本预览；点路径文本回上级（沿用旧逻辑）。
 - 真机：搜索 `dsh-web-android` 得到 directory；点结果进入 `…\default-workspace\dsh-web-android` 列出 `.git .github .gitignore .gradle .kotlin app build.gradle.kts CHANGELOG.md`；截图 `chat-v45-files-search.png`。
 - 未做：网页搜索的完整视觉未对照；`truncated/incomplete` 未显示；固定 excludedPaths=[] / includeHidden=false / respectGitignore=true，无可调选项；不搜索文件内容（按 entry/path 名匹配为 API 行为）。
+
+## v0.46.0：分页 UI 真机验收
+- 用新增的文件搜索进入临时 250 行 `_v46_loadmore_check.txt`（已删）：首屏 200 行；8 次上滑后 uiautomator 见「加载更多」[84,2421][234,2475]；点击后 XML 出现 line 201 与 line 250，按钮消失（eof）。
+- 截图 `chat-v46-loadmore.png`；完整步骤 `docs/SMOKE-v0.46.md`。无功能代码变更。

@@ -2,6 +2,11 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.46.0 — 2026-12-19
+
+- 工作区文件预览「加载更多」真机验收：250 行文件首屏 200 行、按钮点击后载入 line201–250、EOF 收起；无代码改动。
+- 新增 docs/SMOKE-v0.46.md 与 chat-v46-loadmore.png。
+
 ## v0.45.0 — 2026-12-19
 
 - 工作区文件搜索：调用真实 `workspaceFiles/search`，搜索 icon 打开输入行、250ms debounce、结果点击进目录或文件预览。
