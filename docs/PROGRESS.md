@@ -3131,7 +3131,7 @@
 - apksigner verify --print-certs：证书 DN CN=DSH Web Native, OU=Android, O=ctomall, L=Local, ST=Local, C=CN；
   cert SHA-256 dbcdeaef… / SHA-1 480868de… / MD5 c9ca0336…。
 - aapt2 dump badging：package dev.dsh.webnative versionCode 205 versionName 0.204.0；minSdk26 targetSdk36 compileSdk36。
-- 新增 docs/QA-208.md；README v0.205.0/第208轮 + QA 链接；无代码改动；v0.205.0（versionCode 206）bump + CHANGELOG，待发版。
+- 新增 docs/QA-208.md；README v0.205.0/第208轮 + QA 链接；无代码改动；v0.205.0（versionCode 206）已发布：workflow run `50544145308` 成功；latest manifest 指向 0.205.0（code 206，size 11,760,522，sha256 f7d2fafa…）。
 
 ### 未做 / 限制
 
