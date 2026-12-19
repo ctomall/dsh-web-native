@@ -2356,7 +2356,7 @@
 - RightSidebarContent 键条在 Ctrl+C 后追加 Ctrl+D(\u0004)、Ctrl+Z(\u001a)、Ctrl+L(\u000c)、Ctrl+R(\u0012)；沿用 TerminalKeyButton/writeText 与横滚行。
 - 真机 emulator-5556：右栏开始页点已有终端卡 attach → dump 7 个 Ctrl/键条项；点 Ctrl+L → log key Ctrl+L sent seq=1 chars；
   点 Ctrl+D → log key Ctrl+D sent seq=1 chars + ack sequence=2；截图 chat-v136-terminal-ctrl-keys.png。
-- 43 单测 + assembleDebug；文档 TERMINAL-CTRL-KEYS.md；README v0.153.0/code154；v0.153.0（versionCode 154）bump + CHANGELOG，待发版。
+- 43 单测 + assembleDebug；文档 TERMINAL-CTRL-KEYS.md；README v0.153.0/code154；v0.153.0（versionCode 154）已发布：workflow run `50505910257` 成功；latest manifest 指向 0.153.0（code 154，size 11,711,370，sha256 1f39a1b9…）。
 
 ### 未做 / 限制
 
