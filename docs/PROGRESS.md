@@ -2329,3 +2329,22 @@
 ### 未做 / 限制
 
 - 只支持 targetSessionId 存在时跳转；只解析毫秒 ISO Z；时区用设备默认；无跳转指示/返回栈。
+
+## 2026-12-19 · 第 155 轮 — 自动化新建：after / at / rrule 三种更多频率（v0.152.0）
+
+### 本轮完成
+
+- 探明 schema：after{kind,after_seconds}；at string ISO 或 {date,time,time_zone}（time 需秒）；rrule 需 DTSTART+RRULE 两行；
+  并实测报错文案与成功响应。
+- AutomationContent 频率第二行 chips 之后/定点/RRULE（createEvery=4/5/6）；新增 createAfterSeconds(600)、
+  createAt(now+24h ISO+offset)、createRrule(明天09:00Z DTSTART+DAILY COUNT=1) + defaultRruleText()；
+  三个输入框；时区 chip 仅 1..3；创建校验含 4/5/6；timing 分支；成功重置。
+- 真机 emulator-5556：之后(AF TEST) → schedule-327325c1… afterSeconds 600 + 卡片「之后 600 秒」；
+  定点(ATTESTED) → schedule-2b409206… scheduledAt 2026-12-20T15:27:01.000Z；RRULE(RR TEST) →
+  schedule-5f4b4bb9… rrule 两行 + scheduledAt 09:00Z；三张卡截图 chat-v135-automation-more-frequencies.png →
+  CDP 全删 → auto-refresh total=0。
+- 43 单测 + assembleDebug；文档 AUTOMATION-MORE-TIMINGS.md；README v0.152.0/code153；v0.152.0（versionCode 153）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- after 只填秒；at 只填 ISO 字符串（无日期选择器）；rrule 原样传 Host 无客户端校验；三者不使用时区 chip；未验证实际触发。

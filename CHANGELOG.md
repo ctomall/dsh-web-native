@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.152.0 — 2026-12-19
+
+- 自动化新建更多频率：之后（after_seconds）/ 定点（at ISO 含时区）/ RRULE（DTSTART+RRULE）；第二行 chips + 各自输入框与默认值；真机创建 AF TEST（after 600）、ATTESTED（at → 15:27:01Z）、RR TEST（rrule 两行、09:00Z）三卡同屏；CDP 全删回空。
+
 ## v0.151.0 — 2026-12-19
 
 - 自动化交付历史：deliveredAt 由原始 ISO UTC 改为本地 yyyy/M/d HH:mm:ss（15:18:33Z → 23:18:33 +8）；记录卡可点击 → selectSession(targetSessionId) 跳目标会话；真机点记录后 log + UI 切到 Chat。

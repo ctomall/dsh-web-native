@@ -186,6 +186,14 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
     var createToCurrent by remember { mutableStateOf(false) }
     var createTimeZone by remember { mutableStateOf("Asia/Shanghai") }
     var createCron by remember { mutableStateOf("") }
+    var createAfterSeconds by remember { mutableStateOf("600") }
+    var createAt by remember {
+        mutableStateOf(
+            java.time.OffsetDateTime.now().plusHours(24).withNano(0)
+                .format(java.time.format.DateTimeFormatter.ISO_OFFSET_DATE_TIME),
+        )
+    }
+    var createRrule by remember { mutableStateOf(defaultRruleText()) }
     var createNotice by remember { mutableStateOf<String?>(null) }
     var createBusy by remember { mutableStateOf(false) }
     var editTask by remember { mutableStateOf<DshScheduleItem?>(null) }
@@ -737,6 +745,27 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                         }
                     }
                 }
+                Spacer(Modifier.height(6.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    listOf(4 to "之后", 5 to "定点", 6 to "RRULE").forEach { (index, label) ->
+                        Box(
+                            modifier = Modifier
+                                .height(30.dp)
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(if (createEvery == index) DshColors.accent else DshColors.bgLayer2)
+                                .clickable(enabled = !createBusy) { createEvery = index }
+                                .padding(horizontal = 10.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(
+                                label,
+                                color = if (createEvery == index) Color.White else DshColors.labelPrimary,
+                                fontSize = 12.sp,
+                                lineHeight = 18.sp,
+                            )
+                        }
+                    }
+                }
                 if (createEvery == 3) {
                     Spacer(Modifier.height(8.dp))
                     Text("Cron 表达式（分 时 日 月 周）", color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 18.sp)
@@ -755,7 +784,7 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                         )
                     }
                 }
-                if (createEvery != 0) {
+                if (createEvery in 1..3) {
                     Spacer(Modifier.height(8.dp))
                     Text("时区", color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 18.sp)
                     Spacer(Modifier.height(4.dp))
@@ -778,6 +807,59 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                                 )
                             }
                         }
+                    }
+                }
+                if (createEvery == 4) {
+                    Spacer(Modifier.height(8.dp))
+                    Text("延迟秒数（正安全整数）", color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 18.sp)
+                    Spacer(Modifier.height(4.dp))
+                    Box(
+                        modifier = Modifier.fillMaxWidth().height(36.dp).clip(RoundedCornerShape(12.dp)).background(DshColors.bgLayer2).padding(horizontal = 10.dp),
+                        contentAlignment = Alignment.CenterStart,
+                    ) {
+                        BasicTextField(
+                            value = createAfterSeconds,
+                            onValueChange = { createAfterSeconds = it },
+                            singleLine = true,
+                            textStyle = TextStyle(color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 20.sp),
+                            cursorBrush = SolidColor(DshColors.accent),
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
+                }
+                if (createEvery == 5) {
+                    Spacer(Modifier.height(8.dp))
+                    Text("指定时刻（ISO 8601，含时区）", color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 18.sp)
+                    Spacer(Modifier.height(4.dp))
+                    Box(
+                        modifier = Modifier.fillMaxWidth().height(36.dp).clip(RoundedCornerShape(12.dp)).background(DshColors.bgLayer2).padding(horizontal = 10.dp),
+                        contentAlignment = Alignment.CenterStart,
+                    ) {
+                        BasicTextField(
+                            value = createAt,
+                            onValueChange = { createAt = it },
+                            singleLine = true,
+                            textStyle = TextStyle(color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 20.sp),
+                            cursorBrush = SolidColor(DshColors.accent),
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
+                }
+                if (createEvery == 6) {
+                    Spacer(Modifier.height(8.dp))
+                    Text("RRULE（DTSTART 一行 + RRULE 一行）", color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 18.sp)
+                    Spacer(Modifier.height(4.dp))
+                    Box(
+                        modifier = Modifier.fillMaxWidth().height(86.dp).clip(RoundedCornerShape(12.dp)).background(DshColors.bgLayer2).padding(10.dp),
+                        contentAlignment = Alignment.TopStart,
+                    ) {
+                        BasicTextField(
+                            value = createRrule,
+                            onValueChange = { createRrule = it },
+                            textStyle = TextStyle(color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 20.sp),
+                            cursorBrush = SolidColor(DshColors.accent),
+                            modifier = Modifier.fillMaxWidth(),
+                        )
                     }
                 }
                 val targetSessionId = state.selectedSessionId
@@ -835,8 +917,8 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                         modifier = Modifier
                             .height(32.dp)
                             .clip(RoundedCornerShape(10.dp))
-                            .background(if (!createBusy && createTitle.isNotBlank() && createPrompt.isNotBlank() && (createEvery != 3 || createCron.isNotBlank())) DshColors.accent else DshColors.bgLayer3)
-                            .clickable(enabled = !createBusy && createTitle.isNotBlank() && createPrompt.isNotBlank() && (createEvery != 3 || createCron.isNotBlank())) {
+                            .background(if (!createBusy && createTitle.isNotBlank() && createPrompt.isNotBlank() && (createEvery != 3 || createCron.isNotBlank()) && (createEvery != 4 || ((createAfterSeconds.trim().toLongOrNull() ?: 0L) > 0L)) && (createEvery != 5 || createAt.isNotBlank()) && (createEvery != 6 || createRrule.isNotBlank())) DshColors.accent else DshColors.bgLayer3)
+                            .clickable(enabled = !createBusy && createTitle.isNotBlank() && createPrompt.isNotBlank() && (createEvery != 3 || createCron.isNotBlank()) && (createEvery != 4 || ((createAfterSeconds.trim().toLongOrNull() ?: 0L) > 0L)) && (createEvery != 5 || createAt.isNotBlank()) && (createEvery != 6 || createRrule.isNotBlank())) {
                                 val conn = connection
                                 if (conn != null) {
                                     createBusy = true
@@ -857,6 +939,10 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                                                     "cron",
                                                     org.json.JSONObject().put("expression", createCron.trim().replace('＊', '*')).put("time_zone", createTimeZone),
                                                 )
+                                                4 -> org.json.JSONObject().put("kind", "after")
+                                                    .put("after_seconds", createAfterSeconds.trim().toLongOrNull() ?: 0L)
+                                                5 -> org.json.JSONObject().put("kind", "at").put("at", createAt.trim())
+                                                6 -> org.json.JSONObject().put("kind", "rrule").put("rrule", createRrule.trim())
                                                 else -> org.json.JSONObject().put("kind", "every").put("every_seconds", 3600)
                                             }
                                             val target = if (createToCurrent) {
@@ -873,6 +959,10 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                                             createToCurrent = false
                                             createTimeZone = "Asia/Shanghai"
                                             createCron = ""
+                                            createAfterSeconds = "600"
+                                            createAt = java.time.OffsetDateTime.now().plusHours(24).withNano(0)
+                                                .format(java.time.format.DateTimeFormatter.ISO_OFFSET_DATE_TIME)
+                                            createRrule = defaultRruleText()
                                             val refreshed = DshApiClient(conn).scheduleList()
                                             tasks = refreshed
                                             Log.i("DshAutomation", "schedule/list ok after create: total=${refreshed.size}")
@@ -1017,6 +1107,11 @@ private fun NewAutomationActions(onNew: () -> Unit = {}) {
             )
         }
     }
+}
+
+private fun defaultRruleText(): String {
+    val date = java.time.LocalDate.now().plusDays(1).toString().replace("-", "")
+    return "DTSTART:${date}T090000Z\nRRULE:FREQ=DAILY;COUNT=1"
 }
 
 private fun formatHistoryTime(iso: String): String {
