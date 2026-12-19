@@ -3139,7 +3139,7 @@
 
 - 更新 docs/ACCEPTANCE-SUMMARY.md 的最近发布/QA 行：v0.205.0/code206 (run 50544145308, sha f7d2fafa…)；
   补 v0.204.0 APK 独立校验（QA-208：sha/size/证书 DN/aapt2 包版本）。
-- README v0.206.0/第209轮；无代码改动；v0.206.0（versionCode 207）bump + CHANGELOG，待发版。
+- README v0.206.0/第209轮；无代码改动；v0.206.0（versionCode 207）已发布：workflow run `50544631002` 成功；latest manifest 指向 0.206.0（code 207，size 11,760,522，sha256 edf594b1…）。
 
 ### 未做 / 限制
 
