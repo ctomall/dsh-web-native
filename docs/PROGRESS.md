@@ -1270,7 +1270,7 @@
 
 - Home HeroComposer plus → state.withDraft(draft+"@")；Chat Composer 新增 onAttachClick 并贯穿 InputBar/ComposerCard，ChatScreen 传 draft+"@"。
 - 真机：Chat 底部「添加文件或调用指令」[96,2346][144,2394] → tap → EditText text=`@`；force-stop 清草稿。28 单测 + build。
-- 新文档 COMPOSER-ATTACH-BUTTON.md；v0.79.0（versionCode 80）bump + CHANGELOG，待发版。
+- 新文档 COMPOSER-ATTACH-BUTTON.md；v0.79.0（versionCode 80）已发布：workflow run `50445860914` 成功；latest manifest 指向 0.79.0（code 80，size 11,448,934）。
 
 ### 未做 / 限制
 
