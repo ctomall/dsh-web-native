@@ -3,6 +3,7 @@ package dev.dsh.webnative.ui.plugins
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -47,8 +48,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -138,6 +141,7 @@ fun PluginsContent(
     var bundlesError by remember { mutableStateOf<String?>(null) }
     var bundlesLimit by remember { mutableStateOf(8) }
     var refreshKey by remember { mutableStateOf(0) }
+    var pluginQuery by remember { mutableStateOf("") }
     var pluginActionBusy by remember { mutableStateOf(emptySet<String>()) }
     var pluginActionMessage by remember { mutableStateOf<String?>(null) }
     val pluginScope = rememberCoroutineScope()
@@ -179,6 +183,11 @@ fun PluginsContent(
             bundlesError = t.message ?: "加载失败"
             Log.w("DshPlugins", "pluginManager/listBundles failed: ${t.javaClass.simpleName}: ${t.message}")
         }
+    }
+    LaunchedEffect(pluginQuery) {
+        enabledLimit = 12
+        disabledLimit = 12
+        bundlesLimit = 8
     }
     fun toggleBundle(bundle: DshPluginBundle) {
         val conn = connection ?: return
@@ -255,6 +264,29 @@ fun PluginsContent(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
                 verticalArrangement = Arrangement.spacedBy(28.dp),
             ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(38.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(DshColors.bgLayer1)
+                        .border(1.dp, DshColors.borderL3, RoundedCornerShape(12.dp))
+                        .padding(horizontal = 12.dp),
+                    contentAlignment = Alignment.CenterStart,
+                ) {
+                    if (pluginQuery.isEmpty()) {
+                        Text("搜索插件 / 插件包", color = DshColors.labelTertiary, fontSize = 13.sp, lineHeight = 18.sp)
+                    }
+                    BasicTextField(
+                        value = pluginQuery,
+                        onValueChange = { pluginQuery = it },
+                        singleLine = true,
+                        textStyle = TextStyle(color = DshColors.labelPrimary, fontSize = 13.sp, lineHeight = 18.sp),
+                        cursorBrush = SolidColor(DshColors.accent),
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+                val query = pluginQuery.trim().lowercase()
                 val currentInventory = inventory
                 val actionMessage = pluginActionMessage
                 if (actionMessage != null) {
@@ -270,16 +302,29 @@ fun PluginsContent(
                         lineHeight = 20.sp,
                     )
                 } else if (currentInventory != null) {
-                    val enabledEntries = currentInventory.entries.filter { it.enabled }
-                    val disabledEntries = currentInventory.entries.filterNot { it.enabled }
+                    val allEnabled = currentInventory.entries.filter { it.enabled }
+                    val allDisabled = currentInventory.entries.filterNot { it.enabled }
+                    fun matchesQuery(info: DshPluginInfo): Boolean =
+                        query.isEmpty() ||
+                            info.title.lowercase().contains(query) ||
+                            info.description.lowercase().contains(query) ||
+                            info.moduleName.lowercase().contains(query) ||
+                            info.entryId.lowercase().contains(query)
+                    val enabledEntries = allEnabled.filter { matchesQuery(it) }
+                    val disabledEntries = allDisabled.filter { matchesQuery(it) }
+                    val matchedCount = enabledEntries.size + disabledEntries.size
                     Text(
-                        "本机插件 ${currentInventory.entries.size} 项 · 已启用 ${enabledEntries.size} · 未启用 ${disabledEntries.size}" +
+                        "本机插件 ${currentInventory.entries.size} 项 · 已启用 ${allEnabled.size} · 未启用 ${allDisabled.size}" +
+                            (if (query.isEmpty()) "" else " · 匹配 $matchedCount 项") +
                             if (currentInventory.managementAvailable) "" else " · 只读",
                         color = DshColors.labelSecondary,
                         fontSize = 12.sp,
                         lineHeight = 18.sp,
                     )
-                    val currentBundles = bundles
+                    val allBundles = bundles
+                    val currentBundles = allBundles?.filter {
+                        query.isEmpty() || it.name.lowercase().contains(query) || it.description.lowercase().contains(query)
+                    }
                     if (bundlesError != null) {
                         Text(
                             "插件包加载失败：$bundlesError",
@@ -320,6 +365,9 @@ fun PluginsContent(
                                 )
                             }
                         }
+                    }
+                    if (query.isNotEmpty() && enabledEntries.isEmpty() && disabledEntries.isEmpty() && currentBundles.isNullOrEmpty()) {
+                        Text("没有匹配的插件或插件包", color = DshColors.labelTertiary, fontSize = 13.sp, lineHeight = 20.sp)
                     }
                     if (enabledEntries.isNotEmpty()) {
                         RealPluginSection(

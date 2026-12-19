@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.173.0 — 2026-12-20
+
+- 插件页搜索/过滤：pluginQuery + 38dp BasicTextField（占位 搜索插件 / 插件包）；title/description/moduleName/entryId 小写包含过滤 enabled/disabled，bundles 按 name/description；summary 加「匹配 N 项」；query 变重置 limit；真机输入 session → 匹配 21 项 / 插件包 5 项（dsh-headless、sdk-minimal、session-titles、session-search 等）；截图 chat-v152-plugins-search.png。
+
 ## v0.172.0 — 2026-12-20
 
 - 插件页刷新按钮：refreshKey state 让两个 LaunchedEffect(connection, refreshKey) 重跑；PluginsHeader(onRefresh) 的刷新图标 clickable 接到 onRefresh → log refresh requested key=1 → 再拉 pluginInventory/list（239/208）+ listBundles（29/2/0）；真机点 774,242 后日志/UI 验证；截图 chat-v151-plugins-refresh.png。

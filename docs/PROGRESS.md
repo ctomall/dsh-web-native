@@ -2675,3 +2675,19 @@
 ### 未做 / 限制
 
 - 刷新无专门 spinner；不重置 Show more 的 limit；无防抖/并发保护；添加/安装/移除/搜索仍有缺。
+
+## 2026-12-20 · 第 176 轮 — 插件页搜索 / 过滤插件与插件包（v0.173.0）
+
+### 本轮完成
+
+- PluginsContent pluginQuery state + 38dp BasicTextField 搜索框（占位「搜索插件 / 插件包」）；
+  query=lowercase trim；matchesQuery(title/description/moduleName/entryId) 过滤 enabled/disabled；bundles 按 name/desc 过滤；
+  summary 追加「 · 匹配 N 项」；LaunchedEffect(query) 重置 limit；空态「没有匹配的插件或插件包」。
+- 真机 emulator-5556：进入插件页 EditText bounds [85,407][995,533]；输入 session + space 提交后 text=session；
+  dump 本机插件 239/208/31 + 匹配 21 项、插件包 5 项；可见 dsh-headless/sdk-minimal/session-titles/session-search；
+  截图 chat-v152-plugins-search.png。
+- 44 单测 + assembleDebug；文档 PLUGIN-SEARCH.md；README v0.173.0/code174；v0.173.0（versionCode 174）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 仅 lowercase contains；无高亮/历史/防抖/清除按钮；无启用状态筛选；空态未截图；query 变更重置 Show more limit；只测 session。
