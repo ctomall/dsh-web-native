@@ -2871,7 +2871,7 @@
 - font_scale 1.3 + night yes → 重启 → dark/11-chat-1.3.png（聊天 1.3 字号深色：用户气泡、2 项摘要、已完成14秒、
   hello attachment 代码块；composer 占位截断、无重叠）→ 点 69,66 → dark/12-sidebar-1.3.png（侧栏 1.3 深色，标题 ellipsis）。
 - 恢复 font_scale 1.0 + night no → 重启 → settings 输出 1.0，Night mode: no。更新 ACCEPT-DARK-THEME.md。
-- 无代码改动；README v0.186.0/code187；v0.186.0（versionCode 187）bump + CHANGELOG，待发版。
+- 无代码改动；README v0.186.0/code187；v0.186.0（versionCode 187）已发布：首次 workflow 因 Maven Central 429 失败，rerun 成功；latest manifest 指向 0.186.0（code 187，size 11,760,522，sha256 7570ad5f…）。
 
 ### 未做 / 限制
 
