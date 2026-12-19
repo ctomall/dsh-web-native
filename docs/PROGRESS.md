@@ -1308,7 +1308,7 @@
 
 - session/selectModel 的 catch 新增 Toast「模型选择失败：…」截断140字，保留 log，随后 dismissMenus。
 - 28 单测 + build；通用失败路径真机未触发（fallback 被前置拦截，host 无有效 catalog）。
-- 追加 MODEL-MENU-FALLBACK.md；v0.82.0（versionCode 83）bump + CHANGELOG，待发版。
+- 追加 MODEL-MENU-FALLBACK.md；v0.82.0（versionCode 83）已发布：workflow run `50447721671` 成功；latest manifest 指向 0.82.0（code 83，size 11,448,934）。
 
 ### 未做 / 限制
 
