@@ -1577,7 +1577,7 @@
 - DshProjectionSummary 尾部新增 selectedModelProvider/selectedModelId（默认 null）；sessionProjections 读 modelSelection.next ?: lastUsed 的 provider/model。
 - ChatScreen projection load 设置 selectedModel=modelCatalog 按 modelId 的 displayName ?: raw id ?: 旧值；fallback 后到也做 id→displayName 再映射。
 - 真机：投影 turns1 steps1 + fallback 2 models 后 uiautomator 模型标签显示 DeepSeek-V4.1-Flash（之前请选择模型）；截图 chat-v106-model-projection.png。30单测+build。
-- 新文档 MODEL-PROJECTION.md；README v0.103.0/code104；v0.103.0（versionCode 104）bump + CHANGELOG，待发版。
+- 新文档 MODEL-PROJECTION.md；README v0.103.0/code104；v0.103.0（versionCode 104）已发布：workflow run `50464982219` 成功；latest manifest 指向 0.103.0（code 104，size 11,465,318）。
 
 ### 未做 / 限制
 
