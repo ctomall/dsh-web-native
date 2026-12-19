@@ -1,4 +1,4 @@
-﻿# DSH Web Native（Android）
+# DSH Web Native（Android）
 
 用 Kotlin + Jetpack Compose 原生复刻 DSH 网页手机版（基准版本 0.3.0-rc.4）的全部页面、视觉与交互动效。
 不是 WebView 套壳；不改动 `dsh-mobile-src`（Whaleness）与 DSH 安装目录。
@@ -157,6 +157,7 @@ python .\tools\compare_screens.py `
 - `docs/WORKSPACES-REAL.md`：Home 工作区选择器接真实 baseline（v0.86.0）
 - `docs/FEEDBACK-ACTION.md`：Chat 更多菜单反馈动作（v0.88.0）
 - `docs/STATUS-90.md`：v0.90 里程碑状态与剩余缺口
+- `docs/QA-92.md`：v0.92 公开 APK/哈希自洽 QA 快照
 - `docs/RELEASE.md`：一步一版本发布与在线升级
 - `docs/MOTION.md`：线上过渡规则与安卓落实记录
 - `docs/PROGRESS.md`：逐轮进度与下一步

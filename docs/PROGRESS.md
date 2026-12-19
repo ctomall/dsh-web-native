@@ -1422,3 +1422,15 @@
 ### 未做 / 限制
 
 - 同 STATUS-90；README 只是摘要，逐项限制仍需看专题文档。
+
+## 2026-12-19 · 第 92 轮 — 公开 release 产物与哈希自洽 QA（v0.92.0）
+
+### 本轮完成
+
+- 跑 28 单测 + assembleDebug 成功；git fetch 后 local==origin/main==ceff682，status 干净。
+- 下载公开 latest v0.91.0 APK：11,465,318 bytes；SHA256 5363510e…46fe 与 update.json 完全一致；manifest code92。
+- 新文档 QA-92.md。无功能代码改动；v0.92.0（versionCode 93）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 未 clean install 全新设备；未测 release 签名覆盖 debug；非功能完成。
