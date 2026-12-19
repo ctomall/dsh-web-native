@@ -238,10 +238,11 @@ fun ChatScreen(
     LaunchedEffect(connection, ui.selectedSessionId) {
         val conn = connection ?: return@LaunchedEffect
         val sid = ui.selectedSessionId ?: return@LaunchedEffect
-        val realtime = DshRealtimeClient(conn, sid)
-        realtime.connect()
-        try {
-            for (value in realtime.events) {
+        while (true) {
+            val realtime = DshRealtimeClient(conn, sid)
+            realtime.connect()
+            try {
+                for (value in realtime.events) {
                 when (value.optString("type")) {
                     "assistant-stream" -> {
                         val frame = value.optJSONObject("frame") ?: continue
@@ -287,9 +288,14 @@ fun ChatScreen(
                         Log.i("DshRealtime", "event ${record.type} seq=${record.seq} rows=${merged.size}")
                     }
                 }
+                }
+            } finally {
+                realtime.close()
             }
-        } finally {
-            realtime.close()
+            streamingText = ""
+            refreshToken += 1
+            Log.i("DshRealtime", "stream ended; reconnect in 2000ms: $sid")
+            delay(2000)
         }
     }
 

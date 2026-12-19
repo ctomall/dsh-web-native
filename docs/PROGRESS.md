@@ -818,3 +818,15 @@
 ### 未做 / 下轮
 
 - 成功回答的逐 token 文本渲染未验证；reasoning-delta、tool-call-delta、block 事件未显示；无重连 rebaseline；成功回答/snapshot 等缺口同前。
+
+## 2026-12-19 · 第 44 轮 — WebSocket 断线自动重连 + HTTP 补偿（v0.44.0）
+
+### 本轮完成
+
+- ChatScreen WS 循环改为 while(true)：创建 client/connect → channel 结束（onFailure/onClosed）→ close → 清 streamingText → refreshToken++（HTTP 重拉补回断线期间历史）→ delay(2000) → 再 connect；日志 `stream ended; reconnect in 2000ms: <sid>`。切会话/取消时协程取消退出。
+- 真机重启安装：7 秒内只有一次 ws open、没有立即重连循环；单测 23 条 + assembleDebug 通过。
+- 更新 BACKEND-REALTIME.md；v0.44.0（versionCode 45）bump + CHANGELOG，待发版。
+
+### 未做 / 下轮
+
+- 没有主动断网演练重连成功；固定 2s 无退避/无限重试；断线期间 transient 文本不补；其它同前。

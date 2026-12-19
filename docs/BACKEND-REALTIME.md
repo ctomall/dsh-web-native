@@ -48,3 +48,9 @@
 - 单测新增 3 条 `DshRealtimeTest`：text-delta、text-chunks 拼接、reasoning/finish 返回空（纯字符串重载，避免 android.jar JSONObject stub），总 **23 条全过**。
 - 真机（host 无 API key）：发 streamprobe 后抓到 `stream start attempt=...:27` → `stream end outcome=committed`，以及后续 attempts（错误重试）；没有 text-delta 文本，因此没有真实文本流验证。
 - 未做/未验证：成功回答的逐 token 文本渲染；reasoning-delta、tool-call-delta、block-start/end 的临时工具/思考卡片；stream 重连 rebaseline。
+
+## v0.44.0：WebSocket 断线后自动重连 + 重连后 HTTP 补偿
+- ChatScreen WS LaunchedEffect 现在 `while (true)`：每次创建一个 DshRealtimeClient → connect → 收完 channel（onFailure/onClosed）→ close → 清 streamingText → `refreshToken += 1`（HTTP 重拉 history/projection 补回断线期间事件）→ `delay(2000)` → 再 connect。
+- 日志 `stream ended; reconnect in 2000ms: <sid>`；取消/切会话时 coroutine 取消，finally close 后不会继续 delay。
+- 真机启动后仍只有一个 ws open（7 秒内），没有立刻重连循环；23 条单测 + assembleDebug 通过。
+- 未真实演练断网后重连成功（没有主动断开 host）；没有指数退避/最大重试限制，delay 固定 2s；断开期间错过的 transient assistant-stream 文本无法从 HTTP 恢复（历史页只含持久化事件）。
