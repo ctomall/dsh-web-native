@@ -1882,7 +1882,7 @@
   设置「打开配置文件」width(94.dp)→widthIn(min=94.dp)+padding(horizontal=10.dp)（不再裁成「打开配置文」）。
 - 其余 1.3 裁切记录：语言下拉中文、字号 stepper、tab 4、模型名 DeepSeek-V4、统计 dock ellipsis。截图 docs/reference/android-screens/large-font-130/。
 - 已恢复 wm size reset / density reset / font_scale 1.0；42 单测 + assembleDebug。
-- 文档 ACCEPT-SIZE-FONT.md；README v0.123.0/code124；v0.123.0（versionCode 124）bump + CHANGELOG，待发版。
+- 文档 ACCEPT-SIZE-FONT.md；README v0.123.0/code124；v0.123.0（versionCode 124）已发布：workflow run `50481799803` 成功；latest manifest 指向 0.123.0（code 124，size 11,547,438，sha256 eeb0b0a3…）。
 
 ### 未做 / 限制
 
