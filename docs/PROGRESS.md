@@ -1614,7 +1614,7 @@
 
 - smoke 会话新建临时目标（goal-682b0703… objective 临时目标验证 clear/max3）；UI GoalBar 显示 → 清除确认 → log `goals/clear ok … rev=1`。
 - 发现清除后 UI 仍显示旧 GoalBar：projection goalId 变 null 而 goalObjective 沿用旧值；修 `goalObjective = projection.goalObjective ?: if (projection.goalId == null) null else ui.goalObjective`；重建安装重启后 GoalBar 消失（历史仍含文本）。
-- 30单测+build；追加 GOAL-ACTIONS.md；README v0.106.0/code107；v0.106.0（versionCode 107）bump + CHANGELOG，待发版。
+- 30单测+build；追加 GOAL-ACTIONS.md；README v0.106.0/code107；v0.106.0（versionCode 107）已发布：workflow run `50466938313` 成功；latest manifest 指向 0.106.0（code 107，size 11,481,702）。
 
 ### 未做 / 限制
 
