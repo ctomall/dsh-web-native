@@ -2890,3 +2890,17 @@
 ### 未做 / 限制
 
 - 只是交接文档，无功能/验收新增；仍缺项见 HANDOFF 与 timeline 的 8 个 pending。
+
+## 2026-12-20 · 第 191 轮 — UI 冒烟自动化脚本（v0.188.0）
+
+### 本轮完成
+
+- 新 tools/ui-smoke.mjs：Node 调 adb -s emulator-5556：force-stop/start → uiautomator dump → 文本断言；
+  清屏左栏/右栏入口，失败 exit 1。
+- 本轮运行输出：PASS chat（对话/轨迹/OK）→ PASS left-sidebar（插件/自动化任务/新会话/工作区）→
+  PASS right-sidebar-start（工作区文件/新建终端/更多工具）→ UI-SMOKE PASSED，exit=0。脚本最后重启 app 留在 chat。
+- 文档 UI-SMOKE.md（用法/断言/限制）；README v0.188.0/code189 + 文档链接；v0.188.0（versionCode 189）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 只 3 屏静态文本 contains；不覆盖视觉像素/颜色/动效/更多页/键盘/错误态/无障碍；未接 CI；只运行过 1 次 PASS。

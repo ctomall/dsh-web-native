@@ -1,0 +1,63 @@
+// UI smoke automation: adb + uiautomator dump assertions for the fixed emulator.
+// Usage: node tools/ui-smoke.mjs [emulator-5556]
+import { execFileSync } from 'node:child_process';
+import path from 'node:path';
+
+const serial = process.argv[2] || 'emulator-5556';
+const adb = process.env.ANDROID_HOME
+  ? path.join(process.env.ANDROID_HOME, 'platform-tools', 'adb.exe')
+  : 'adb';
+const pkg = 'dev.dsh.webnative.debug';
+const activity = 'dev.dsh.webnative.debug/dev.dsh.webnative.MainActivity';
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+function sh(args) {
+  return execFileSync(adb, ['-s', serial, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+}
+function dump() {
+  sh(['shell', 'uiautomator', 'dump', '/sdcard/dsh-ui-smoke.xml']);
+  const xml = sh(['exec-out', 'cat', '/sdcard/dsh-ui-smoke.xml']);
+  if (!xml.includes('<hierarchy')) throw new Error('uiautomator dump did not return a hierarchy');
+  return xml;
+}
+function tap(x, y) {
+  sh(['shell', 'input', 'tap', String(x), String(y)]);
+}
+function restart() {
+  sh(['shell', 'am', 'force-stop', pkg]);
+  sh(['shell', 'am', 'start', '-W', '-n', activity]);
+}
+function check(label, xml, needles) {
+  const missing = needles.filter((needle) => !xml.includes(needle));
+  if (missing.length) {
+    console.error(`FAIL ${label}: missing ${missing.map((x) => JSON.stringify(x)).join(', ')}`);
+    process.exitCode = 1;
+    return false;
+  }
+  console.log(`PASS ${label}: ${needles.map((x) => JSON.stringify(x)).join(', ')}`);
+  return true;
+}
+
+async function main() {
+  console.log(`device=${serial} adb=${adb}`);
+  // 1) chat after cold restart
+  restart();
+  await sleep(4000);
+  check('chat', dump(), ['text="对话"', 'text="轨迹"', 'text="OK"']);
+  // 2) left sidebar
+  tap(69, 66);
+  await sleep(650);
+  check('left-sidebar', dump(), ['text="插件"', 'text="自动化任务"', 'text="新会话"', 'text="工作区"']);
+  // 3) right sidebar from fresh chat
+  restart();
+  await sleep(4000);
+  tap(1011, 66);
+  await sleep(1200);
+  check('right-sidebar-start', dump(), ['text="工作区文件"', 'text="新建终端"', 'text="更多工具"']);
+  // leave app on fresh chat
+  restart();
+  await sleep(3000);
+  console.log(process.exitCode ? 'UI-SMOKE FAILED' : 'UI-SMOKE PASSED');
+}
+
+await main();
