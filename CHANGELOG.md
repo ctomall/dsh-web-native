@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.122.0 — 2026-12-19
+
+- 右侧边栏开始页接入 terminal/list：显示「继续已有终端（N）」+ 最多 3 张运行中终端卡片，点击 attach 到该终端（不新建）；新建终端仍新建；真机 CDP 建 2 终端 → 列表 → attach snapshot → 新建后 count 3 → 清理。
+
 ## v0.121.0 — 2026-12-19
 
 - 文件/目录 watch 自动刷新：新增 DshWorkspaceChangesClient（workspaceFiles/changes）；目录变更 → refreshKey++ 重拉列表/搜索；文件预览变更 → watchReload 重读文本/图片；真机创建文件列表自动出现、改文件预览 v1→v2 自动更新。

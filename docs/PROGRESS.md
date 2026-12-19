@@ -1855,3 +1855,20 @@
 ### 未做 / 限制
 
 - absent/类型变化重订阅未演练；watch 失败仅 log，无 UI 提示/无轮询回退；每目录一条 WS 未复用。
+
+## 2026-12-19 · 第 125 轮 — 已有终端列表 + 重新 attach（v0.122.0）
+
+### 本轮完成
+
+- RightSidebarContent 开始页：LaunchedEffect(startScopeId, connection, terminalOpen, browserOpen) → terminalList(scopeId) →
+  runningTerminals；log terminal/list ok: count=N …；开始页 Column 加 verticalScroll；新建终端卡片后加「继续已有终端（N）」+
+  最多 3 张 RightToolCard（title/state·id8）→ terminalAttachId=id; terminalOpen=true。
+- TerminalPanel(initialTerminalId)：terminalId 初始 initialTerminalId；非空则直接 attach 不再 terminalCreate；
+  新建终端卡片先 terminalAttachId=null；关闭清 attachId。
+- 真机 emulator-5556：CDP 建 2 个终端 → 开始页 terminal/list ok count=2 + UI 两卡片；点第一张 → ws open terminal=21560ee2… snapshot seq4 147 chars；
+  + → 新建终端 → 新 id 2cbf845c…（不复用）；再回开始 count=3；截图 chat-v117-terminal-list.png；CDP close 3 个 → list []。
+- 文档 TERMINAL-LIST-RESUME.md；README v0.122.0/code123；42 单测；v0.122.0（versionCode 123）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 只显示前3（N 为总数）；无 watch 自动刷新；未测已退出终端 attach；仍单标签终端，无并行多标签切换。

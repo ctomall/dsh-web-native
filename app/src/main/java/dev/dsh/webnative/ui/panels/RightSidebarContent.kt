@@ -91,6 +91,29 @@ fun RightSidebarContent(
     var moreToolsOpen by remember { mutableStateOf(false) }
     var browserOpen by remember { mutableStateOf(false) }
     var terminalOpen by remember { mutableStateOf(false) }
+    var terminalAttachId by remember { mutableStateOf<String?>(null) }
+    var runningTerminals by remember { mutableStateOf<List<DshTerminalInfo>>(emptyList()) }
+    var terminalListError by remember { mutableStateOf<String?>(null) }
+    val startScopeId = state.selectedSessionId
+    LaunchedEffect(startScopeId, connection, terminalOpen, browserOpen) {
+        if (terminalOpen || browserOpen) return@LaunchedEffect
+        if (connection == null || startScopeId.isNullOrBlank()) {
+            runningTerminals = emptyList()
+            return@LaunchedEffect
+        }
+        try {
+            runningTerminals = DshApiClient(connection).terminalList(startScopeId)
+            terminalListError = null
+            Log.i(
+                "DshTerminal",
+                "terminal/list ok: count=${runningTerminals.size} " +
+                    runningTerminals.joinToString(",") { "${it.id.take(8)}:${it.state}" },
+            )
+        } catch (t: Throwable) {
+            terminalListError = t.message
+            Log.w("DshTerminal", "terminal/list failed: ${t.javaClass.simpleName}: ${t.message}")
+        }
+    }
     if (browserOpen) {
         WorkspaceFilesPanel(
             state = state,
@@ -105,7 +128,8 @@ fun RightSidebarContent(
         TerminalPanel(
             state = state,
             connection = connection,
-            onCloseTab = { terminalOpen = false },
+            initialTerminalId = terminalAttachId,
+            onCloseTab = { terminalOpen = false; terminalAttachId = null },
             onCloseSidebar = { onStateChange(state.openChat()) },
             onNewTab = { terminalOpen = false },
         )
@@ -137,7 +161,7 @@ fun RightSidebarContent(
                 }
             }
             Column(
-                modifier = Modifier.fillMaxSize().padding(horizontal = 24.dp),
+                modifier = Modifier.fillMaxSize().padding(horizontal = 24.dp).verticalScroll(rememberScrollState()),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Spacer(Modifier.height(216.dp))
@@ -168,7 +192,34 @@ fun RightSidebarContent(
                     trailingChevron = true,
                 ) {
                     moreToolsOpen = false
+                    terminalAttachId = null
                     terminalOpen = true
+                }
+                if (runningTerminals.isNotEmpty()) {
+                    Spacer(Modifier.height(14.dp))
+                    Text(
+                        "继续已有终端（${runningTerminals.size}）",
+                        color = DshColors.labelTertiary,
+                        fontSize = 12.sp,
+                        lineHeight = 18.sp,
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    runningTerminals.take(3).forEach { term ->
+                        RightToolCard(
+                            title = term.title.ifBlank { "终端 ${term.id.take(8)}" },
+                            subtitle = "${term.state} · ${term.id.take(8)}",
+                            icon = DshIcons.terminalOutlineRegular,
+                            tint = DshColors.accent,
+                            height = 56.dp,
+                            trailingChevron = true,
+                        ) {
+                            moreToolsOpen = false
+                            terminalAttachId = term.id
+                            terminalOpen = true
+                        }
+                        Spacer(Modifier.height(6.dp))
+                    }
                 }
                 Spacer(Modifier.height(15.dp))
                 RightToolCard(
@@ -744,6 +795,7 @@ private fun WorkspaceEntryRow(entry: DshWorkspaceEntry, onClick: () -> Unit) {
 private fun TerminalPanel(
     state: ChatUiState,
     connection: DshConnection?,
+    initialTerminalId: String? = null,
     onCloseTab: () -> Unit,
     onCloseSidebar: () -> Unit,
     onNewTab: () -> Unit,
@@ -757,7 +809,7 @@ private fun TerminalPanel(
     var attachEpoch by remember { mutableStateOf(0) }
     var terminalActivity by remember { mutableStateOf(0) }
     var sendToken by remember { mutableStateOf(0) }
-    var terminalId by remember { mutableStateOf<String?>(null) }
+    var terminalId by remember(initialTerminalId) { mutableStateOf<String?>(initialTerminalId) }
     val terminalFontSize = DshThemePreference.terminalFontSize.coerceIn(8, 24)
     val terminalActionScope = rememberCoroutineScope()
     val scroll = rememberScrollState()
