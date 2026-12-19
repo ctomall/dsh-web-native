@@ -1956,7 +1956,7 @@
 - 真机 emulator-5556：新建终端 9a9e50e5… → 键条7键出现；输入 echo 12345 发送 → write command chars=10 → ack/output →
   idle snapshot → snapshot 229 chars；点 ↑ → write seq=1 chars=3 → output；UI prompt 回显 echo 12345；
   点 Ctrl+C → ack/output → prompt 重置。截图 chat-v120-terminal-keybar.png；42 单测 + assembleDebug。
-- 文档 TERMINAL-KEYS.md；README v0.128.0/code129；v0.128.0（versionCode 129）bump + CHANGELOG，待发版。
+- 文档 TERMINAL-KEYS.md；README v0.128.0/code129；v0.128.0（versionCode 129）已发布：workflow run `50486362173` 成功；latest manifest 指向 0.128.0（code 129，size 11,547,438，sha256 ca83feb7…）。
 
 ### 未做 / 限制
 
