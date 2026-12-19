@@ -2555,7 +2555,7 @@
   返回文件列表不清 tabs。
 - 真机 emulator-5556：右栏工作区→ 打开 _fix_oglocale.py → 返回 → 开 _inspect2.py → 两 tab 同屏；点第一 tab →
   标题回 _fix_oglocale.py；点第一 tab × → 只剩 _inspect2.py 并自动切到它；点最后 × → 回文件列表；截图 chat-v145-file-tabs.png。
-- 43 单测 + assembleDebug；文档 FILE-TABS.md；README v0.165.0/code166；v0.165.0（versionCode 166）bump + CHANGELOG，待发版。
+- 43 单测 + assembleDebug；文档 FILE-TABS.md；README v0.165.0/code166；v0.165.0（versionCode 166）已发布：workflow run `50515586517` 成功；latest manifest 指向 0.165.0（code 166，size 11,744,138，sha256 d89e1f06…）。
 
 ### 未做 / 限制
 
