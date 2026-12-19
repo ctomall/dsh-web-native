@@ -1173,7 +1173,7 @@
 - DshApiClient.sessionFork → session/fork {request:{sessionId}} → 新 sessionId。
 - ChatMoreMenu 加「创建分支会话」行（高度191→225dp），ChatScreen 传 onForkSession：关闭菜单 → Toast/失败；成功 log、Toast、ui.selectSession(newId) 触发历史/WS 重新加载。
 - 真机：73391 → fork 到 f32ae7b8…；projection turns8 steps70；page records667（源666 + fork边界）；成功切换并重载。截图 chat-v71-fork-menu.png；26单测 + build。
-- 新文档 SESSION-FORK.md；v0.71.0（versionCode 72）bump + CHANGELOG，待发版。
+- 新文档 SESSION-FORK.md；v0.71.0（versionCode 72）已发布：workflow run `50441452702` 成功；latest manifest 指向 0.71.0（code 72，size 11,448,934）。
 
 ### 未做 / 限制
 
