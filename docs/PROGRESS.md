@@ -3133,6 +3133,18 @@
 - aapt2 dump badging：package dev.dsh.webnative versionCode 205 versionName 0.204.0；minSdk26 targetSdk36 compileSdk36。
 - 新增 docs/QA-208.md；README v0.205.0/第208轮 + QA 链接；无代码改动；v0.205.0（versionCode 206）已发布：workflow run `50544145308` 成功；latest manifest 指向 0.205.0（code 206，size 11,760,522，sha256 f7d2fafa…）。
 
+## 2026-12-20 · 第 209 轮 — 验收总览同步到 v0.205.0（v0.206.0，docs-only）
+
+### 本轮完成
+
+- 更新 docs/ACCEPTANCE-SUMMARY.md 的最近发布/QA 行：v0.205.0/code206 (run 50544145308, sha f7d2fafa…)；
+  补 v0.204.0 APK 独立校验（QA-208：sha/size/证书 DN/aapt2 包版本）。
+- README v0.206.0/第209轮；无代码改动；v0.206.0（versionCode 207）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 同步；8 pending 未动；goal 保持 active。
+
 ### 未做 / 限制
 
 - 未把 release APK 装到 emulator（debug 验收包不同，避免扰动）；只校验资产哈希/签名/包版本；8 pending 仍未动。

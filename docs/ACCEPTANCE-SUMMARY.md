@@ -9,7 +9,8 @@
 
 - 47 条 JVM 单测（含 ToolDetailFormattingTest 3 条）、`:app:assembleDebug`、`:app:lintDebug` 通过。
 - 每轮一版本：SemVer minor +1，versionCode +1；GitHub Actions 自动签名 APK + update.json；app 内检查更新/下载/安装。
-- 最近发布：v0.201.0 / code 202（run `50541605837`，sha256 `c99c7512…`）；上一版 v0.200.0 / code 201。
+- 最近发布：v0.205.0 / code 206（run `50544145308`，sha256 `f7d2fafa…`）；上一版 v0.204.0 / code 205。
+  发布产物独立校验（v0.204.0 APK）：SHA256 66e4a554… / 11,760,522 bytes 与 manifest 一致、apksigner 证书 CN=DSH Web Native、aapt2 包版本 205/0.204.0 — 见 `docs/QA-208.md`。
 - 发布 workflow 偶发 Maven Central 429，`gh run rerun <id> --failed` 后成功（180、189 轮）。
 - 47 单测、验收脚本、截图、视频、主进度：`docs/PROGRESS.md`、`docs/UI-SMOKE.md`、
   `docs/reference/android-screens/`、`docs/reference/android-videos/`。
