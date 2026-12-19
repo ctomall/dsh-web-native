@@ -29,3 +29,13 @@
 - 返回 Chat → 打开右侧边栏 → 截图 `chat-v69-light-right.png`：白底「开始」、三个白卡片（细灰边、图标橙/蓝/灰）与说明文字仍清晰；无深色残留。
 - Settings 浅色、Chat 浅色由 v0.68 截图验证；这几屏的主要浅色走查未见阻断性问题。仍**未走查**浅色 file browser / terminal / plugins / automation / trajectory detail dialog 的逐屏截图。
 - 走查后 settings/update preference=system，force-stop/start 回默认深色；26 单测 + build。
+
+## v0.70.0：浅色主题下一批页面真机走查（无功能代码变更）
+- 置 light 重开 app → 逐屏截图走查：
+  - 轨迹工具详情 dialog：白底深字，代码/参数/复制/关闭均清晰；scrim 正常；`chat-v70-light-trajectory-detail.png`。
+  - 插件页：白底、内置插件图标、黑色主按钮/开关（开）清晰；`chat-v70-light-plugins.png`。
+  - 自动化页：白底深字、黑色新建按钮、浅灰搜索/筛选、插画仍为深灰（可接受）；`chat-v70-light-automation.png`。
+  - 右侧工作区文件浏览器：白底深字、橙色文件夹图标；`chat-v70-light-files.png`。
+  - 新建终端：等待 snapshot 到达后白底深字（cmd.exe banner/prompt）；`chat-v70-light-terminal.png`。首次 2.5s 截图尚未收到 snapshot，多等1.5s后已正常填充。
+- 上述各屏未见阻断性对比度/跑版问题。之后 preference=system，重启回深色。26 单测 + build（无 code 变更）。
+- 未逐屏检查：浅色文件文本预览、file search、terminal 长内容/error、settings remaining tabs、dialogs/menu；静态深色插图等残余仍在。

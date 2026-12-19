@@ -1153,3 +1153,15 @@
 ### 未做 / 限制
 
 - 浅色 file browser / terminal / plugins / automation / trajectory detail dialog 未逐屏截图走查；其它浅色固定色风险仍同 v0.68。
+
+## 2026-12-19 · 第 70 轮 — 浅色主题下一批页面真机走查（v0.70.0）
+
+### 本轮完成
+
+- 置 light 重开 app，逐屏截图：轨迹详情 dialog、插件页、自动化页、工作区文件浏览器、新建终端（等 snapshot 后）。
+- 结果：详情白底深字清晰；插件/自动化白底深字、开关与按钮可读；文件列表正常；终端白底深字。未见阻断性对比度/跑版；自动化插画仍深灰可接受。截图 chat-v70-light-* 共5张。
+- 之后 preference=system，重启回深色。26 单测 + build；无代码变更。追加 THEME.md；v0.70.0（versionCode 71）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 未逐屏检查浅色文件文本预览/搜索、terminal 长内容、其余设置 tab、菜单/dialog；静态深色图标等残余风险仍在。
