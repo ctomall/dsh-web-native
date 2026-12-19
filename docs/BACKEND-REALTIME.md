@@ -54,3 +54,9 @@
 - 日志 `stream ended; reconnect in 2000ms: <sid>`；取消/切会话时 coroutine 取消，finally close 后不会继续 delay。
 - 真机启动后仍只有一个 ws open（7 秒内），没有立刻重连循环；23 条单测 + assembleDebug 通过。
 - 未真实演练断网后重连成功（没有主动断开 host）；没有指数退避/最大重试限制，delay 固定 2s；断开期间错过的 transient assistant-stream 文本无法从 HTTP 恢复（历史页只含持久化事件）。
+
+## v0.76.0：WS 重连指数退避 + 单测
+- ChatScreen 的 session/follow reconnect while-loop 增加 reconnectAttempt：任意帧收到就 reset=0；流结束 → attempt=min(attempt+1,6) → realtimeReconnectDelayMs(attempt)（2s,4s,8s,16s,30s,30s）；log `stream ended; reconnect in Xms attempt=N: <sid>`；新一轮连接成功并收到任意 value 即回到2s。
+- 抽出 `internal fun realtimeReconnectDelayMs(attempt)` 到 DshRealtime.kt。
+- 新增 DshRealtimeBackoffTest 2 条：翻倍/cap30s、attempt<=0/99 归一化；总单测 26→**28** 全过。assembleDebug + 真机正常启动 ws open 验证。
+- 断网演练未成功：移除 adb reverse tcp:53999 后既有 WS 未断开、无 stream ended 日志；恢复 reverse 后正常。因此退避分支目前只有单测覆盖，没有真实失败重连日志；连接仍未离线处理/health 检查。

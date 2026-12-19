@@ -2,6 +2,11 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.76.0 — 2026-12-19
+
+- WS session/follow 重连改指数退避（2/4/8/16/30s，收到任意帧 reset）；新增 backoff 单测2条，总28。
+- 断网未触发 stream ended，退避仅单测覆盖；正常 ws open 回归。
+
 ## v0.75.0 — 2026-12-19
 
 - Chat 更多菜单「复制会话为 Markdown / 复制 Session ID」增加 log + Toast 反馈；真机 chars=251 / len=44。

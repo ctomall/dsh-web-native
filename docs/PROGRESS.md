@@ -1227,3 +1227,15 @@
 ### 未做 / 限制
 
 - 仅 Toast/log；未读回系统剪贴板逐字验证；无复制失败处理。
+
+## 2026-12-19 · 第 76 轮 — WS 重连指数退避 + 单测（v0.76.0）
+
+### 本轮完成
+
+- ChatScreen WS reconnect loop：any frame reset attempt；stream ended attempt+1(cap6) → realtimeReconnectDelayMs 2/4/8/16/30/30s；log 新格式；正常启动 ws open 验证。
+- 抽 helper 到 DshRealtime.kt；新增 DshRealtimeBackoffTest 2条，总单测26→28全过；build。
+- 尝试断网：adb reverse remove 后既有 WS 未断（无 stream ended），恢复后正常，故退避分支仅单测覆盖。追加 BACKEND-REALTIME.md；v0.76.0（versionCode 77）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 未实测真实失败重连/指数等待日志；无离线 health；其余 WS 缺口（snapshot/重放等）同前。

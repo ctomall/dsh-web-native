@@ -97,6 +97,7 @@ import dev.dsh.webnative.data.DshProjectionSummary
 import dev.dsh.webnative.data.displayTitle
 import dev.dsh.webnative.data.dshHistoryRecordFromRealtimeEvent
 import dev.dsh.webnative.data.assistantStreamTextChunk
+import dev.dsh.webnative.data.realtimeReconnectDelayMs
 import dev.dsh.webnative.ui.automation.AutomationContent
 import dev.dsh.webnative.ui.icons.DshIcons
 import dev.dsh.webnative.ui.icons.DshBrand
@@ -300,11 +301,13 @@ fun ChatScreen(
     LaunchedEffect(connection, ui.selectedSessionId) {
         val conn = connection ?: return@LaunchedEffect
         val sid = ui.selectedSessionId ?: return@LaunchedEffect
+        var reconnectAttempt = 0
         while (true) {
             val realtime = DshRealtimeClient(conn, sid)
             realtime.connect()
             try {
                 for (value in realtime.events) {
+                reconnectAttempt = 0
                 when (value.optString("type")) {
                     "assistant-stream" -> {
                         val frame = value.optJSONObject("frame") ?: continue
@@ -356,8 +359,10 @@ fun ChatScreen(
             }
             streamingText = ""
             refreshToken += 1
-            Log.i("DshRealtime", "stream ended; reconnect in 2000ms: $sid")
-            delay(2000)
+            reconnectAttempt = (reconnectAttempt + 1).coerceAtMost(6)
+            val reconnectDelayMs = realtimeReconnectDelayMs(reconnectAttempt)
+            Log.i("DshRealtime", "stream ended; reconnect in ${reconnectDelayMs}ms attempt=$reconnectAttempt: $sid")
+            delay(reconnectDelayMs)
         }
     }
 

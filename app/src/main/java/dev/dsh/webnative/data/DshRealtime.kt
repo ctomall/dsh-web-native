@@ -128,3 +128,9 @@ internal fun assistantStreamTextChunk(type: String, text: String, texts: List<St
         "text-chunks" -> texts.orEmpty().joinToString("")
         else -> ""
     }
+
+/** Exponential reconnect backoff: 2s,4s,8s,16s,30s (cap), reset after any frame. */
+internal fun realtimeReconnectDelayMs(attempt: Int): Long {
+    val normalized = attempt.coerceIn(1, 6)
+    return (2000L shl (normalized - 1)).coerceAtMost(30_000L)
+}
