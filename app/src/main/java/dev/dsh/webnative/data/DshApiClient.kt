@@ -729,6 +729,31 @@ class DshApiClient(private val connection: DshConnection) {
         )
     }
 
+    /** `pluginManager/listBundles` — bundles/patch layers available for the current profile. */
+    suspend fun pluginListBundles(): List<DshPluginBundle> = withContext(Dispatchers.IO) {
+        val result = rpcResult("pluginManager/listBundles", JSONObject())
+        if (!result.optBoolean("ok", false)) {
+            throw IOException("DSH error: ${result.opt("error")?.toString() ?: result.toString().take(200)}")
+        }
+        val arr = result.optJSONArray("value") ?: JSONArray()
+        val out = mutableListOf<DshPluginBundle>()
+        for (i in 0 until arr.length()) {
+            val o = arr.optJSONObject(i) ?: continue
+            val meta = o.optJSONObject("meta")
+            out += DshPluginBundle(
+                name = o.optString("name", ""),
+                version = if (o.isNull("version")) "" else o.optString("version", ""),
+                enabled = o.optBoolean("enabled", false),
+                installed = o.optBoolean("installed", false),
+                optional = o.optBoolean("optional", false),
+                removable = o.optBoolean("removable", false),
+                description = localizedMetaText(meta?.opt("description"))
+                    .ifBlank { o.optString("description", "") },
+            )
+        }
+        out
+    }
+
     suspend fun terminalCreate(agentId: String, id: String, cols: Int = 80, rows: Int = 24): DshTerminalInfo =
         withContext(Dispatchers.IO) {
             val args = JSONObject().put("agentId", agentId).put(
@@ -1046,6 +1071,16 @@ data class DshPluginToggleResult(
     val changed: Boolean,
     val application: String,
     val warningCount: Int,
+)
+
+data class DshPluginBundle(
+    val name: String,
+    val version: String,
+    val enabled: Boolean,
+    val installed: Boolean,
+    val optional: Boolean,
+    val removable: Boolean,
+    val description: String,
 )
 
 data class DshModelOption(

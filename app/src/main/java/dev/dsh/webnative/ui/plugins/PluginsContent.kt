@@ -42,6 +42,7 @@ import dev.dsh.webnative.data.DshApiClient
 import dev.dsh.webnative.data.DshConnection
 import dev.dsh.webnative.data.DshPluginInfo
 import dev.dsh.webnative.data.DshPluginInventory
+import dev.dsh.webnative.data.DshPluginBundle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -133,6 +134,9 @@ fun PluginsContent(
     var inventoryLoading by remember { mutableStateOf(false) }
     var enabledLimit by remember { mutableStateOf(12) }
     var disabledLimit by remember { mutableStateOf(12) }
+    var bundles by remember { mutableStateOf<List<DshPluginBundle>?>(null) }
+    var bundlesError by remember { mutableStateOf<String?>(null) }
+    var bundlesLimit by remember { mutableStateOf(8) }
     var pluginActionBusy by remember { mutableStateOf(emptySet<String>()) }
     var pluginActionMessage by remember { mutableStateOf<String?>(null) }
     val pluginScope = rememberCoroutineScope()
@@ -158,6 +162,21 @@ fun PluginsContent(
             Log.w("DshPlugins", "pluginInventory/list failed: ${t.javaClass.simpleName}: ${t.message}")
         } finally {
             inventoryLoading = false
+        }
+    }
+    LaunchedEffect(connection) {
+        val conn = connection ?: return@LaunchedEffect
+        try {
+            val list = DshApiClient(conn).pluginListBundles()
+            bundles = list
+            bundlesError = null
+            Log.i(
+                "DshPlugins",
+                "pluginManager/listBundles ok: count=${list.size} enabled=${list.count { it.enabled }} installed=${list.count { it.installed }}",
+            )
+        } catch (t: Throwable) {
+            bundlesError = t.message ?: "加载失败"
+            Log.w("DshPlugins", "pluginManager/listBundles failed: ${t.javaClass.simpleName}: ${t.message}")
         }
     }
     fun togglePlugin(info: DshPluginInfo) {
@@ -226,6 +245,42 @@ fun PluginsContent(
                         fontSize = 12.sp,
                         lineHeight = 18.sp,
                     )
+                    val currentBundles = bundles
+                    if (bundlesError != null) {
+                        Text(
+                            "插件包加载失败：$bundlesError",
+                            color = DshColors.labelSecondary,
+                            fontSize = 12.sp,
+                            lineHeight = 18.sp,
+                        )
+                    } else if (currentBundles != null) {
+                        Text(
+                            "插件包 ${currentBundles.size} 项 · 已启用 ${currentBundles.count { it.enabled }} · 已安装 ${currentBundles.count { it.installed }}",
+                            color = DshColors.labelSecondary,
+                            fontSize = 12.sp,
+                            lineHeight = 18.sp,
+                        )
+                        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            currentBundles.take(bundlesLimit).forEach { bundle -> RealPluginBundleRow(bundle) }
+                        }
+                        if (bundlesLimit < currentBundles.size) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(36.dp)
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .clickable { bundlesLimit = minOf(bundlesLimit + 20, currentBundles.size) },
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text(
+                                    "显示更多插件包（还有 ${currentBundles.size - bundlesLimit} 项）",
+                                    color = DshColors.accent,
+                                    fontSize = 12.sp,
+                                    lineHeight = 18.sp,
+                                )
+                            }
+                        }
+                    }
                     if (enabledEntries.isNotEmpty()) {
                         RealPluginSection(
                             title = "已启用（${enabledEntries.size}）",
@@ -313,6 +368,54 @@ private fun PluginsHeader() {
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun RealPluginBundleRow(bundle: DshPluginBundle) {
+    Row(
+        modifier = Modifier.fillMaxWidth().height(58.dp).padding(vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            modifier = Modifier
+                .size(38.dp)
+                .clip(RoundedCornerShape(12.dp))
+                .border(1.dp, DshColors.borderL3, RoundedCornerShape(12.dp)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text("包", color = DshColors.labelSecondary, fontSize = 14.sp, lineHeight = 20.sp, fontWeight = FontWeight.Medium)
+        }
+        Spacer(Modifier.width(10.dp))
+        Column(Modifier.weight(1f)) {
+            Text(
+                bundle.name,
+                color = DshColors.labelPrimary,
+                fontSize = 13.sp,
+                lineHeight = 18.sp,
+                fontWeight = FontWeight.Medium,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Spacer(Modifier.height(2.dp))
+            Text(
+                bundle.description.ifBlank { bundle.version.ifBlank { "—" } },
+                color = DshColors.labelTertiary,
+                fontSize = 12.sp,
+                lineHeight = 16.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        Spacer(Modifier.width(6.dp))
+        Text(
+            (if (bundle.enabled) "已启用" else "未启用") +
+                (if (bundle.installed) " · 已安装" else "") +
+                (if (bundle.optional) " · 可选" else ""),
+            color = DshColors.labelCaption,
+            fontSize = 9.sp,
+            lineHeight = 12.sp,
+        )
     }
 }
 

@@ -2513,3 +2513,18 @@
 
 - UI 禁用已启用插件路径未复核（只 UI 启用 + CDP 改回）；无确认弹窗；未校验 readOnlyReason；busy 只是“…”；一次一个；
   bundles/安装/移除/添加/刷新/搜索仍缺。
+
+## 2026-12-20 · 第 166 轮 — 插件页真实插件包清单 pluginManager/listBundles（v0.163.0）
+
+### 本轮完成
+
+- DshPluginBundle + DshApiClient.pluginListBundles()；PluginsContent bundles/bundlesError/bundlesLimit=8 + 独立 LaunchedEffect →
+  log pluginManager/listBundles ok count=29 enabled=2 installed=0；summary 插件包29/已启用2/已安装0；
+  RealPluginBundleRow（包字块、name、desc、状态 已启用/未启用 · 已安装 · 可选）+ 显示更多插件包 +20；纯只读。
+- 真机 emulator-5556：sidebar 插件 → log listBundles + inventory → UI dump 插件包 summary、base/web-app/inspector 条目、
+  `显示更多插件包（还有 21 项）` → 点 274,2037 → 滚动见第 9 项 voice-input 等（已展开）；截图 chat-v143-plugin-bundles.png。
+- 43 单测 + assembleDebug；文档 PLUGIN-BUNDLES.md；README v0.163.0/code164；v0.163.0（versionCode 164）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- bundles 只读（无 setBundleEnabled/install/remove 开关）；未显示 readOnlyReason/rows/availability/version；显示更多 +20；无搜索。
