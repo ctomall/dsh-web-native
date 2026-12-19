@@ -1740,3 +1740,18 @@
 ### 未做 / 限制
 
 - 无按工具类型的专用卡（diff/终端/搜索/图片）；image 结果不显示；isError 红字分支未真机验证。
+
+## 2026-12-19 · 第 118 轮 — 消息级 fork atSeq + 轮尾「分支」按钮（v0.115.0）
+
+### 本轮完成
+
+- DshApiClient.sessionFork(sessionId, atSeq: Long? = null)（request.atSeq 仅非 null 时传，Host 语义为 inclusive 边界）。
+- ChatTimelineItem.ProcessDone 加 atSeq（mapper 写 end.seq）；ProcessSummaryRow 在 atSeq != null 时行尾渲染 branch 图标+「分支」按钮；
+  TimelineContent 传 onForkAt；ChatScreen 抽出局部 forkCurrentSession(atSeq)，more-menu fork 复用（null）。
+- 真机 emulator-5556（58fb，真实会话）：3 个完成行出现「分支」；点最新轮 → atSeq=52 → session-7b395650（records54 mapped11）；
+  在新会话点更早一轮 → atSeq=21 → session-bd4f1312（records23 mapped3，UI 只剩 1 轮 1 步）证明精确裁切。
+- 截图 chat-v113-fork-at-turn.png；文档 FORK-AT-SEQ.md；README v0.115.0/code116；42 单测；v0.115.0（versionCode 116）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 未复刻 branchUnavailable（有后续 chat node 时禁用分支）与快捷键；未验证 open 轮/migration 分支。

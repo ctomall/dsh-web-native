@@ -158,6 +158,7 @@ private fun buildTurn(
         val done = ChatTimelineItem.ProcessDone(
             id = "history-$turn-done",
             label = if (seconds > 0) "已完成，用时 ${seconds}秒" else "已完成",
+            atSeq = end.seq,
             gapBefore = 16.dp,
         )
         val at = out.indexOfFirst { it is ChatTimelineItem.Assistant }.let { if (it < 0) out.size else it }

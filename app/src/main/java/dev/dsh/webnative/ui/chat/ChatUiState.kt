@@ -29,6 +29,7 @@ sealed interface ChatTimelineItem {
     data class ProcessDone(
         override val id: String,
         val label: String,
+        val atSeq: Long? = null,
         override val gapBefore: Dp = 0.dp,
     ) : ChatTimelineItem
 

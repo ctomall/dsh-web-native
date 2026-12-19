@@ -167,6 +167,36 @@ fun ChatScreen(
     var addWorkspaceError by remember { mutableStateOf<String?>(null) }
     var goalActionPending by remember { mutableStateOf(false) }
 
+    // Fork the selected session (null atSeq = latest completed turn; a turn's
+    // ProcessDone carries the turn/end seq for an exact-boundary branch).
+    fun forkCurrentSession(atSeq: Long?) {
+        val sourceId = ui.selectedSessionId
+        val conn = connection
+        if (sourceId.isNullOrBlank() || conn == null) {
+            Toast.makeText(context, "当前会话不可创建分支", Toast.LENGTH_SHORT).show()
+            return
+        }
+        composerScope.launch {
+            try {
+                val api = DshApiClient(conn)
+                val newId = api.sessionFork(sourceId, atSeq)
+                Log.i("DshBackend", "session/fork ok: $sourceId atSeq=$atSeq -> $newId")
+                val latest = runCatching { api.listSessions() }.getOrNull()
+                if (latest != null) {
+                    Log.i("DshBackend", "session/fork list refresh ok: ${latest.size} sessions")
+                }
+                if (sendingSessionId == sourceId) sendingSessionId = null
+                streamingText = ""
+                Toast.makeText(context, if (atSeq != null) "已从该轮创建分支会话" else "已创建分支会话", Toast.LENGTH_SHORT).show()
+                val selected = ui.selectSession(newId)
+                ui = if (latest != null) selected.copy(sessions = latest) else selected
+            } catch (t: Throwable) {
+                Log.w("DshBackend", "session/fork failed: ${t.javaClass.simpleName}: ${t.message}")
+                Toast.makeText(context, "创建分支会话失败：${t.message}", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
     LaunchedEffect(Unit) {
         val savedMode = context.getSharedPreferences("dsh_ui_prefs", 0)
             .getString("selected_mode", null)
@@ -824,7 +854,7 @@ fun ChatScreen(
                         }
                     } else {
                         if (streamingText.isEmpty()) {
-                            TimelineContent(ui.timeline)
+                            TimelineContent(ui.timeline, onForkAt = { seq -> forkCurrentSession(seq) })
                         } else {
                             TimelineContent(
                                 ui.timeline + ChatTimelineItem.Assistant(
@@ -832,6 +862,7 @@ fun ChatScreen(
                                     text = streamingText,
                                     gapBefore = 12.dp,
                                 ),
+                                onForkAt = { seq -> forkCurrentSession(seq) },
                             )
                         }
                     }
@@ -1246,33 +1277,7 @@ fun ChatScreen(
             ChatMoreMenu(
                 state = ui,
                 onDismiss = { ui = ui.dismissMenus() },
-                onForkSession = fork@{
-                    val sourceId = ui.selectedSessionId
-                    val conn = connection
-                    if (sourceId.isNullOrBlank() || conn == null) {
-                        Toast.makeText(context, "当前会话不可创建分支", Toast.LENGTH_SHORT).show()
-                        return@fork
-                    }
-                    composerScope.launch {
-                        try {
-                            val api = DshApiClient(conn)
-                            val newId = api.sessionFork(sourceId)
-                            Log.i("DshBackend", "session/fork ok: $sourceId -> $newId")
-                            val latest = runCatching { api.listSessions() }.getOrNull()
-                            if (latest != null) {
-                                Log.i("DshBackend", "session/fork list refresh ok: ${latest.size} sessions")
-                            }
-                            if (sendingSessionId == sourceId) sendingSessionId = null
-                            streamingText = ""
-                            Toast.makeText(context, "已创建分支会话", Toast.LENGTH_SHORT).show()
-                            val selected = ui.selectSession(newId)
-                            ui = if (latest != null) selected.copy(sessions = latest) else selected
-                        } catch (t: Throwable) {
-                            Log.w("DshBackend", "session/fork failed: ${t.javaClass.simpleName}: ${t.message}")
-                            Toast.makeText(context, "创建分支会话失败：${t.message}", Toast.LENGTH_SHORT).show()
-                        }
-                    }
-                },
+                onForkSession = { forkCurrentSession(null) },
             )
         }
         if (ui.connectionDialogOpen) {
@@ -1835,12 +1840,12 @@ private fun DshIcon(
 
 /** Renders the conversation flow from state (currently the frozen v1 sample). */
 @Composable
-private fun TimelineContent(items: List<ChatTimelineItem>) {
+private fun TimelineContent(items: List<ChatTimelineItem>, onForkAt: (Long) -> Unit = {}) {
     Column(Modifier.fillMaxWidth()) {
         items.forEach { item ->
             if (item.gapBefore > 0.dp) Spacer(Modifier.height(item.gapBefore))
             when (item) {
-                is ChatTimelineItem.ProcessDone -> ProcessSummaryRow(item.label)
+                is ChatTimelineItem.ProcessDone -> ProcessSummaryRow(item.label, atSeq = item.atSeq, onForkAt = onForkAt)
                 is ChatTimelineItem.Assistant -> AssistantMarkdown(item.text)
                 is ChatTimelineItem.User -> {
                     UserBubble(item.text)
@@ -1940,6 +1945,8 @@ private fun ProcessSummaryRow(
     text: String,
     modifier: Modifier = Modifier,
     details: List<ToolCallDetail> = emptyList(),
+    atSeq: Long? = null,
+    onForkAt: (Long) -> Unit = {},
 ) {
     var showDetails by remember { mutableStateOf(false) }
     Row(
@@ -1968,6 +1975,20 @@ private fun ProcessSummaryRow(
                 fontSize = 12.sp,
                 lineHeight = 18.sp,
             )
+        }
+        if (atSeq != null) {
+            Spacer(Modifier.width(6.dp))
+            Row(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(6.dp))
+                    .clickable { onForkAt(atSeq) }
+                    .padding(horizontal = 4.dp, vertical = 2.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                DshIcon(DshIcons.branchOutlineRegular, DshColors.labelTertiary, Modifier.size(13.dp))
+                Spacer(Modifier.width(2.dp))
+                Text("分支", color = DshColors.labelTertiary, fontSize = 11.sp, lineHeight = 16.sp)
+            }
         }
     }
     if (showDetails) {

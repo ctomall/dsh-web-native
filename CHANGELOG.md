@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.115.0 — 2026-12-19
+
+- 消息级 fork：完成行（ProcessDone）带 turn/end seq（atSeq），行尾出现「分支」按钮；sessionFork 传 atSeq 精确裁切前缀（含该 seq）。真机 58fb：atSeq52 新会话 54 records / atSeq21 只余 1 轮 23 records。
+
 ## v0.114.0 — 2026-12-19
 
 - 工具调用详情卡：ProcessSummary 带 details（callId/name/arguments/resultText/isError），mapper 收集 tool/call 与 tool/result；过程摘要行显示「N 项 ›」，点开 dialog 看每个工具的等宽参数/结果，可展开收起、错误红字；真机 V4-Pro 触发 pwsh echo hi 验证。

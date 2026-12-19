@@ -129,8 +129,9 @@ class DshApiClient(private val connection: DshConnection) {
     }
 
     /** Fork the latest completed-turn prefix of a session into a new session. */
-    suspend fun sessionFork(sessionId: String): String = withContext(Dispatchers.IO) {
+    suspend fun sessionFork(sessionId: String, atSeq: Long? = null): String = withContext(Dispatchers.IO) {
         val request = JSONObject().put("sessionId", sessionId)
+        if (atSeq != null) request.put("atSeq", atSeq)
         val value = rpc("session/fork", JSONObject().put("request", request))
         value.optString("sessionId", "").ifBlank { error("session/fork returned no sessionId") }
     }
