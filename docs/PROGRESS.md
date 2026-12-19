@@ -825,7 +825,7 @@
 
 - ChatScreen WS 循环改为 while(true)：创建 client/connect → channel 结束（onFailure/onClosed）→ close → 清 streamingText → refreshToken++（HTTP 重拉补回断线期间历史）→ delay(2000) → 再 connect；日志 `stream ended; reconnect in 2000ms: <sid>`。切会话/取消时协程取消退出。
 - 真机重启安装：7 秒内只有一次 ws open、没有立即重连循环；单测 23 条 + assembleDebug 通过。
-- 更新 BACKEND-REALTIME.md；v0.44.0（versionCode 45）bump + CHANGELOG，待发版。
+- 更新 BACKEND-REALTIME.md；v0.44.0（versionCode 45）已发布：workflow run `50422376092` 成功；latest manifest 指向 0.44.0（code 45，size 11,383,398）。
 
 ### 未做 / 下轮
 
