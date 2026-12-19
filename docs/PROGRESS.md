@@ -2132,7 +2132,7 @@
 - ChatComposer/MentionPickerCard：文件与目录/会话 各最多 8 条、圆角卡片 300dp 内滚动、点击选择；红字错误；+ 仍插 @。
 - 真机 emulator-5556：+ → picker files=20 sessions=21 截图 chat-v128-mention-picker.png；点 Weftrix → draft @Weftrix ；
   滚动会话段 → 点会话 → draft @[用安卓原生复刻 dsh 手机端](dsh-session:…) 截图 chat-v128-mention-session.png；重启清 draft。
-- 43 单测 + assembleDebug；文档 MENTION-PICKER.md；README v0.139.0/code140；v0.139.0（versionCode 140）bump + CHANGELOG，待发版。
+- 43 单测 + assembleDebug；文档 MENTION-PICKER.md；README v0.139.0/code140；v0.139.0（versionCode 140）已发布：workflow run `50494988403` 成功；latest manifest 指向 0.139.0（code 140，size 11,678,602，sha256 73218fc5…）。
 
 ### 未做 / 限制
 
