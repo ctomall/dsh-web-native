@@ -554,15 +554,21 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         historyRecords.forEach { rec ->
+                            val jumpTo = rec.targetSessionId
                             Column(
                                 Modifier
                                     .fillMaxWidth()
                                     .clip(RoundedCornerShape(10.dp))
                                     .background(DshColors.bgLayer2)
+                                    .clickable(enabled = jumpTo.isNotBlank()) {
+                                        historyTaskId = null
+                                        Log.i("DshAutomation", "history open target session: $jumpTo")
+                                        onStateChange(state.selectSession(jumpTo))
+                                    }
                                     .padding(10.dp),
                             ) {
                                 Text(
-                                    rec.deliveredAt.ifBlank { rec.scheduledAt }.ifBlank { "—" },
+                                    formatHistoryTime(rec.deliveredAt.ifBlank { rec.scheduledAt }),
                                     color = DshColors.labelPrimary,
                                     fontSize = 12.sp,
                                     lineHeight = 18.sp,
@@ -1010,6 +1016,18 @@ private fun NewAutomationActions(onNew: () -> Unit = {}) {
                 modifier = Modifier.size(16.dp),
             )
         }
+    }
+}
+
+private fun formatHistoryTime(iso: String): String {
+    if (iso.isBlank()) return "—"
+    return try {
+        val parser = java.text.SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", java.util.Locale.US)
+        parser.timeZone = java.util.TimeZone.getTimeZone("UTC")
+        val date = parser.parse(iso) ?: return iso
+        java.text.SimpleDateFormat("yyyy/M/d HH:mm:ss", java.util.Locale.getDefault()).format(date)
+    } catch (t: Throwable) {
+        iso
     }
 }
 

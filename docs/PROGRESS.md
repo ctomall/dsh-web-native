@@ -2314,3 +2314,18 @@
 ### 未做 / 限制
 
 - 只测 added=0 路径（未造 >20 条真多页追加）；无去重/滚动位置；每页固定 20 只有按钮加载。
+
+## 2026-12-19 · 第 154 轮 — 自动化交付历史：本地时间 + 点击跳目标会话（v0.151.0）
+
+### 本轮完成
+
+- AutomationContent 新增 formatHistoryTime(iso)：UTC ISO 解析 → 本地 `yyyy/M/d HH:mm:ss`（失败回退原文）；
+  记录卡第一行改用它；记录卡 clickable → historyTaskId=null + log history open target session: <id> + onStateChange(state.selectSession(id))。
+- 真机 emulator-5556：CDP 再建 MoreProbe（schedule-7c8393c7-…）+ run → records=1 → 设备历史显示 `2026/12/19 23:18:33`
+  （原 15:18:33Z + 8）→ 点记录 → log history open target session: session-57eb… → UI 切到 Chat「OK」→ 随后 models/catalog refresh ok
+  → CDP 删 MoreProbe。
+- 43 单测 + assembleDebug；文档 AUTOMATION-HISTORY-JUMP.md；README v0.151.0/code152；v0.151.0（versionCode 152）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 只支持 targetSessionId 存在时跳转；只解析毫秒 ISO Z；时区用设备默认；无跳转指示/返回栈。

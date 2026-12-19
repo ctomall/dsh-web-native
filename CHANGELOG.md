@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.151.0 — 2026-12-19
+
+- 自动化交付历史：deliveredAt 由原始 ISO UTC 改为本地 yyyy/M/d HH:mm:ss（15:18:33Z → 23:18:33 +8）；记录卡可点击 → selectSession(targetSessionId) 跳目标会话；真机点记录后 log + UI 切到 Chat。
+
 ## v0.150.0 — 2026-12-19
 
 - 自动化交付历史「加载更早的交付记录」：schedule/history before=最旧 messageId → 追加更早记录/显示「没有更早的记录了」；真机 MoreProbe records=1 → 点加载更多 → log added=0 total=1 → 结束文案；截图 chat-v134-automation-history-more.png。
