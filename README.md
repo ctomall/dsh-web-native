@@ -145,6 +145,7 @@ python .\tools\compare_screens.py `
 - `docs/HOME-SEND.md`：Home 首屏输入发送到真实新会话（v0.59.0）
 - `docs/SESSION-LOG-EXPORT.md`：Chat 更多菜单下载 Session 日志 JSON（v0.64.0）
 - `docs/SMOKE-v0.65.md`：45 秒真机录屏冒烟（v0.65.0）
+- `docs/THEME.md`：真实明暗主题 v1（v0.68.0）
 - `docs/RELEASE.md`：一步一版本发布与在线升级
 - `docs/MOTION.md`：线上过渡规则与安卓落实记录
 - `docs/PROGRESS.md`：逐轮进度与下一步

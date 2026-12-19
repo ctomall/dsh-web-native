@@ -49,8 +49,8 @@ import dev.dsh.webnative.data.DshSessionSearchHit
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-private val SidebarBackground = Color(0xFF1B1B1C)
-private val NewSessionFill = Color(0xFF43454A)
+private val SidebarBackground: Color get() = DshColors.sidebarBackground
+private val NewSessionFill: Color get() = DshColors.newSessionFill
 
 private val SIDEBAR_WORKSPACES = listOf(
     "erp",
@@ -553,7 +553,7 @@ private fun SessionRow(
             .fillMaxWidth()
             .height(if (snippet == null) 32.dp else 46.dp)
             .clip(RoundedCornerShape(12.dp))
-            .background(if (selected) Color.White.copy(alpha = 0.08f) else Color.Transparent)
+            .background(if (selected) DshColors.interactiveHover else Color.Transparent)
             .clickable(onClick = onClick),
     ) {
         if (snippet == null) {

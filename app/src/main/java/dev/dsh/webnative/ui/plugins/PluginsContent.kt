@@ -199,7 +199,7 @@ private fun PluginsHeader() {
                     Icon(
                         DshIcons.plusOutlineMedium,
                         contentDescription = "添加插件",
-                        tint = Color(0xFF0F1115),
+        tint = DshColors.buttonPrimaryText,
                         modifier = Modifier.size(16.dp),
                     )
                 }
@@ -208,7 +208,7 @@ private fun PluginsHeader() {
                     Icon(
                         DshIcons.chevronDownOutlineRegular,
                         contentDescription = "选择添加插件方式",
-                        tint = Color(0xFF0F1115),
+        tint = DshColors.buttonPrimaryText,
                         modifier = Modifier.size(16.dp),
                     )
                 }
@@ -334,7 +334,7 @@ private fun PluginRow(item: PluginEntry, isOn: Boolean, onToggle: () -> Unit) {
                     .width(36.dp)
                     .height(20.dp)
                     .clip(RoundedCornerShape(999.dp))
-                    .background(if (isOn) DshColors.buttonPrimaryFill else Color.White.copy(alpha = 0.16f))
+            .background(if (isOn) DshColors.buttonPrimaryFill else DshColors.borderL3)
                     .clickable(onClick = onToggle),
                 contentAlignment = if (isOn) Alignment.CenterEnd else Alignment.CenterStart,
             ) {
@@ -343,7 +343,7 @@ private fun PluginRow(item: PluginEntry, isOn: Boolean, onToggle: () -> Unit) {
                         .padding(2.dp)
                         .size(16.dp)
                         .clip(CircleShape)
-                        .background(if (isOn) Color(0xFF0F1115) else Color(0xFFCFD3D6)),
+            .background(if (isOn) DshColors.buttonPrimaryText else DshColors.switchThumb),
                 )
             }
         } else {

@@ -2,6 +2,11 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.68.0 — 2026-12-19
+
+- 真实明暗主题 v1：从 DSH design-platform.css 取浅/深 token，DshColors 动态化 + DshThemePreference/DshTheme 按 ui-theme.preference 切换；主要屏幕固定色改语义 token。
+- 真机浅色设置/浅色聊天截图；system 还原深色；26 单测。
+
 ## v0.67.0 — 2026-12-19
 
 - Home 模式选择映射 agentPreset 并传给 session/create（standard/chat/ptc/minimal/cordis）；真机聊天模式 → persisted=chat。

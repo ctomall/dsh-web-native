@@ -107,6 +107,7 @@ import dev.dsh.webnative.ui.settings.SettingsContent
 import dev.dsh.webnative.ui.sidebar.SidebarDrawer
 import dev.dsh.webnative.ui.sidebar.SidebarSessionItem
 import dev.dsh.webnative.ui.theme.DshColors
+import dev.dsh.webnative.ui.theme.DshThemePreference
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
@@ -199,8 +200,10 @@ fun ChatScreen(
             Log.w("DshBackend", "models/catalog refresh failed: ${t.javaClass.simpleName}: ${t.message}")
         }
         runCatching { DshApiClient(currentConnection).settingsDescribe() }.onSuccess { namespaces ->
-            val size = namespaces.firstOrNull { it.ns == "ui-theme" }?.value?.optInt("fontSize", 14) ?: 14
+            val theme = namespaces.firstOrNull { it.ns == "ui-theme" }?.value
+            val size = theme?.optInt("fontSize", 14) ?: 14
             chatFontSize = size.coerceIn(10, 22)
+            DshThemePreference.preference = theme?.optString("preference", "system") ?: "system"
             Log.i("DshTheme", "chat font size=$chatFontSize (ui-theme.fontSize)")
         }.onFailure { t ->
             Log.w("DshTheme", "ui-theme.fontSize read failed: ${t.javaClass.simpleName}: ${t.message}")
@@ -930,7 +933,7 @@ private fun ConnectionDialog(
                 ) {
                     Text(
                         if (busy) "连接中…" else "连接",
-                        color = if (busy) DshColors.labelTertiary else Color(0xFF151517),
+                        color = if (busy) DshColors.labelTertiary else DshColors.buttonPrimaryText,
                         fontSize = 13.sp,
                         lineHeight = 20.sp,
                         fontWeight = FontWeight.Medium,
@@ -1050,7 +1053,7 @@ private fun HeroHeadline() {
             ) {
                 Text(
                     text = "预览版",
-                    color = DshColors.labelPrimary,
+                    color = Color.White,
                     fontSize = 12.sp,
                     lineHeight = 18.sp,
                     fontWeight = FontWeight.Medium,

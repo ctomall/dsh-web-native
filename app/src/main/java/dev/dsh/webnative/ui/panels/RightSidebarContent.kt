@@ -65,8 +65,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import java.util.UUID
 
-private val RightCardBackground = Color(0xFF232324)
-private val RightCardBorder = Color.White.copy(alpha = 0.16f)
+private val RightCardBackground: Color get() = DshColors.bgLayer1
+private val RightCardBorder: Color get() = DshColors.borderL3
 private val ToolOrange = Color(0xFFE6A23C)
 private const val FILE_PREVIEW_PAGE_LINES = 200
 
@@ -135,7 +135,7 @@ fun RightSidebarContent(
                 Icon(
                     Icons.Outlined.Explore,
                     contentDescription = null,
-                    tint = Color.White.copy(alpha = 0.18f),
+                    tint = DshColors.labelCaption.copy(alpha = 0.6f),
                     modifier = Modifier.size(46.dp),
                 )
                 Spacer(Modifier.height(30.dp))
@@ -309,7 +309,7 @@ private fun WorkspaceFilesPanel(
                         .width(80.dp)
                         .height(28.dp)
                         .clip(RoundedCornerShape(8.dp))
-                        .background(Color(0xFF2C2C2E))
+                        .background(DshColors.bgLayer2)
                         .padding(horizontal = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -740,7 +740,7 @@ private fun TerminalPanel(
                         .width(110.dp)
                         .height(28.dp)
                         .clip(RoundedCornerShape(8.dp))
-                        .background(Color(0xFF2C2C2E))
+                        .background(DshColors.bgLayer2)
                         .padding(horizontal = 9.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {

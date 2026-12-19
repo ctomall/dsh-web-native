@@ -1128,3 +1128,16 @@
 ### 未做 / 限制
 
 - 仅映射 5 个已知 label，未知 fallback standard；不支持自定义预设；selectedMode 只内存不持久化。
+
+## 2026-12-19 · 第 68 轮 — 真实明暗主题 v1（v0.68.0）
+
+### 本轮完成
+
+- 从 design-platform.css 解析浅/深 alias tokens；DshColors 改动态 getter（lightMode state）并补 selectedControl/sidebarBackground/newSessionFill/switchThumb；DshThemePreference 状态 + DshTheme 组合 isSystemInDarkTheme/pref → 动态 darkColorScheme。
+- SettingsContent/ChatScreen 的 ui-theme describe 与 selectAppearance 同步 DshThemePreference（失败回滚）；替换主要屏幕固定 surface/border/button ink/switch 颜色为语义 token。
+- 真机：设置点浅色 → log preference=light；设置页白底/选中浅灰/深字，截图 chat-v68-light-settings.png；返回 Chat 白底、浅蓝用户气泡、红错误、蓝发送按钮，截图 chat-v68-light-chat.png。API 恢复 preference=system 并重启回深色。26 单测 + build。
+- 新文档 THEME.md；v0.68.0（versionCode 69）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 浅色只覆盖主要 set；部分插画/图标/徽标/warning/静态 alpha 仍深色采样，未全量对照网页浅色；codeFontSize/terminalFontSize/字体族未接。

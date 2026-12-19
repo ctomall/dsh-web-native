@@ -229,17 +229,17 @@ private fun NewAutomationActions() {
             Icon(
                 DshIcons.plusOutlineMedium,
                 contentDescription = null,
-                tint = Color(0xFF0F1115),
+                tint = DshColors.buttonPrimaryText,
                 modifier = Modifier.size(16.dp),
             )
             Spacer(Modifier.width(4.dp))
-            Text("新建", color = Color(0xFF0F1115), fontSize = 13.sp, lineHeight = 20.sp)
+            Text("新建", color = DshColors.buttonPrimaryText, fontSize = 13.sp, lineHeight = 20.sp)
         }
         Box(modifier = Modifier.size(32.dp).clickable {}, contentAlignment = Alignment.Center) {
             Icon(
                 DshIcons.chevronDownOutlineRegular,
                 contentDescription = "选择创建方式",
-                tint = Color(0xFF0F1115),
+            tint = DshColors.buttonPrimaryText,
                 modifier = Modifier.size(16.dp),
             )
         }

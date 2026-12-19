@@ -65,15 +65,16 @@ import androidx.compose.ui.unit.sp
 import dev.dsh.webnative.ui.chat.ChatUiState
 import dev.dsh.webnative.ui.icons.DshIcons
 import dev.dsh.webnative.ui.theme.DshColors
+import dev.dsh.webnative.ui.theme.DshThemePreference
 import dev.dsh.webnative.data.DshApiClient
 import dev.dsh.webnative.data.DshConnection
 import kotlinx.coroutines.launch
 import org.json.JSONObject
 
-private val SettingsBackground = Color(0xFF2C2C2E)
-private val FieldBackground = Color(0xFF353638)
-private val SelectedControl = Color(0xFF43454A)
-private val SettingsBorder = Color.White.copy(alpha = 0.2f)
+private val SettingsBackground: Color get() = DshColors.bgLayer2
+private val FieldBackground: Color get() = DshColors.bgLayer3
+private val SelectedControl: Color get() = DshColors.selectedControl
+private val SettingsBorder: Color get() = DshColors.borderL3
 
 private data class SettingsTab(val label: String, val icon: ImageVector, val width: Dp)
 
@@ -195,7 +196,9 @@ fun SettingsContent(
         }
         if (label == appearance) return
         val old = appearance
+        val oldPref = DshThemePreference.preference
         appearance = label
+        DshThemePreference.preference = pref
         if (connection == null) return
         val conn = connection
         settingsScope.launch {
@@ -205,6 +208,7 @@ fun SettingsContent(
                 Log.i("DshSettings", "settings/update ok: ui-theme.preference=$pref")
             } catch (t: Throwable) {
                 appearance = old
+                DshThemePreference.preference = oldPref
                 remoteNotice = "设置保存失败：${t.message ?: "未知错误"}"
                 Log.w("DshSettings", "settings/update failed: ui-theme: ${t.message}")
             }
@@ -277,6 +281,7 @@ fun SettingsContent(
                     "dark" -> "深色"
                     else -> "跟随系统"
                 }
+                DshThemePreference.preference = theme.optString("preference", "system")
                 val size = theme.optInt("fontSize", 14)
                 if (size in 10..22) fontSize = size
             }
@@ -546,7 +551,7 @@ private fun AppearanceOption(label: String, icon: ImageVector, selected: Boolean
             .height(84.dp)
             .clip(shape)
             .background(if (selected) SelectedControl else FieldBackground)
-            .then(if (selected) Modifier.border(1.dp, Color(0xFF979DA6), shape) else Modifier)
+            .then(if (selected) Modifier.border(1.dp, DshColors.labelTertiary, shape) else Modifier)
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
@@ -745,7 +750,7 @@ private fun SettingsSwitch(checked: Boolean, onClick: () -> Unit) {
             .width(36.dp)
             .height(20.dp)
             .clip(RoundedCornerShape(999.dp))
-            .background(if (checked) DshColors.buttonPrimaryFill else Color.White.copy(alpha = 0.16f))
+            .background(if (checked) DshColors.buttonPrimaryFill else DshColors.borderL3)
             .clickable(onClick = onClick),
         contentAlignment = if (checked) Alignment.CenterEnd else Alignment.CenterStart,
     ) {
@@ -754,7 +759,7 @@ private fun SettingsSwitch(checked: Boolean, onClick: () -> Unit) {
                 .padding(2.dp)
                 .size(16.dp)
                 .clip(CircleShape)
-                .background(if (checked) Color(0xFF0F1115) else Color(0xFFCFD3D6)),
+            .background(if (checked) DshColors.buttonPrimaryText else DshColors.switchThumb),
         )
     }
 }
@@ -1029,7 +1034,7 @@ private fun ProviderCard(
                     .clickable(enabled = !saving && apiKey.isNotBlank(), onClick = onSave),
                 contentAlignment = Alignment.Center,
             ) {
-                Text("保存", color = Color(0xFF0F1115), fontSize = 14.sp, lineHeight = 22.sp)
+                Text("保存", color = DshColors.buttonPrimaryText, fontSize = 14.sp, lineHeight = 22.sp)
             }
         }
     }
@@ -1042,7 +1047,7 @@ private fun ApiKeyField(value: String, onValueChange: (String) -> Unit) {
             .fillMaxWidth()
             .height(32.dp)
             .clip(RoundedCornerShape(12.dp))
-            .background(Color(0xFF202023))
+        .background(DshColors.bgLayer1)
             .border(1.dp, DshColors.borderL3, RoundedCornerShape(12.dp)),
         contentAlignment = Alignment.CenterStart,
     ) {
@@ -1269,7 +1274,7 @@ private fun RemoteAddressCard(connectionUrl: String) {
                     .fillMaxWidth()
                     .height(28.dp)
                     .clip(RoundedCornerShape(8.dp))
-                    .border(1.dp, Color.White.copy(alpha = 0.12f), RoundedCornerShape(8.dp))
+            .border(1.dp, DshColors.borderL2, RoundedCornerShape(8.dp))
                     .padding(horizontal = 10.dp),
                 contentAlignment = Alignment.CenterStart,
             ) {
@@ -1449,7 +1454,7 @@ private fun AgentPresetCard(preset: AgentPresetInfo, isDefault: Boolean, onSelec
             .fillMaxWidth()
             .clip(shape)
             .background(FieldBackground)
-            .border(1.dp, if (isDefault) Color(0xFFADB2B8) else SettingsBorder, shape),
+                    .border(1.dp, if (isDefault) DshColors.labelTertiary else SettingsBorder, shape),
     ) {
         Column(
             modifier = Modifier.fillMaxWidth().clickable(onClick = onSelect).padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 12.dp),
