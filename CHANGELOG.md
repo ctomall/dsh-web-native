@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.126.0 — 2026-12-19
+
+- 工作区重命名同名冲突真机验证：host 返回 workspace/name-conflict；重命名保存加诊断日志（rename dialog save click / workspace/rename failed）；CDP 临时把 Ctomall 改 ABCD → UI erp 改名 ABCD → 红字错误「重命名失败：…」截图 → 还原；合法保存 erp→erp 验证。
+
 ## v0.125.0 — 2026-12-19
 
 - 动效录屏解码打通：imageio-ffmpeg 0.8.2 解码 360×800 emulator screenrecord（105 帧、v0.125-motion-360x800.mp4）；关闭侧栏过渡抓到 13 个亮度中间值（128→255），开启动画只抓到 253→126 跳变；accept-motion 仍 pending。

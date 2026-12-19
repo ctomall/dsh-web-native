@@ -1916,3 +1916,19 @@
 ### 未做 / 限制
 
 - accept-motion 仍 pending：未抓到 30fps+ 连续帧/开启动画中间帧，无法逐帧核对 easing 与 300ms；菜单 fade 等未录。
+
+## 2026-12-19 · 第 129 轮 — 工作区重命名同名冲突真机验证（v0.126.0）
+
+### 本轮完成
+
+- CDP：workspace/rename 冲突 → ok:false code workspace/name-conflict message "Workspace name 'Ctomall' is already in use" details name。
+- SidebarDrawer 重命名保存加诊断日志：rename dialog save click: name=… new=…；workspace/rename failed: <class>: <message>（并加 android.util.Log import）。
+- 真机：CDP Ctomall→ABCD，使冲突标题可被 adb 输入（Gboard 需空格 commit）；erp 重命名→ABCD→保存 →
+  log rename dialog save click / workspace/rename failed IOException: DSH error {workspace/name-conflict…}；截图红字「重命名失败：…」；
+  取消；CDP 改回 Ctomall；合法保存 erp→erp ok 日志也验证。
+- 文档 WORKSPACE-CONFLICT.md + 截图 chat-v118-workspace-name-conflict.png；42 单测；README v0.126.0/code127；
+  v0.126.0（versionCode 127）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 错误红字是 raw DSH error JSON，未本地化美化；一次「对话框打开时 CDP 改 baseline 后保存点击无反应」未复现/未定位（重启后成功）。
