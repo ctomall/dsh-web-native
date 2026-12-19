@@ -1932,3 +1932,17 @@
 ### 未做 / 限制
 
 - 错误红字是 raw DSH error JSON，未本地化美化；一次「对话框打开时 CDP 改 baseline 后保存点击无反应」未复现/未定位（重启后成功）。
+
+## 2026-12-19 · 第 130 轮 — 设置「打开配置文件」只读文档 dialog（v0.127.0）
+
+### 本轮完成
+
+- SettingsContent 新增 configDialogOpen/configText/configError/configLoading + openSettingsDocument()：
+  settingsDescribe → JSONObject {ns:{revision,value}} → toString(2)，log settings document ok: namespaces=33 chars=6591。
+- SettingsHeader 新增 onOpenConfig 回调，按钮 clickable 接上；新增 Dialog（340dp / heightIn max 580dp / 内文 max 430dp verticalScroll / 等宽 JSON / 读取中、失败、关闭 X）。
+- 真机 emulator-5556：点打开配置文件 → log + dialog 显示 → 上滑换段 → 点 X 回到设置；截图 chat-v119-config-file-dialog.png；42 单测 + assembleDebug。
+- 文档 SETTINGS-DOCUMENT.md；README v0.127.0/code128；v0.127.0（versionCode 128）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 只读 settings/describe 文档，不是宿主机实际配置文件/编辑器；不可编辑/搜索/复制；不含 credentials。

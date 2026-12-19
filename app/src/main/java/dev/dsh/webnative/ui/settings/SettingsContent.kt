@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -63,6 +64,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
 import dev.dsh.webnative.ui.chat.ChatUiState
 import dev.dsh.webnative.ui.icons.DshIcons
 import dev.dsh.webnative.ui.theme.DshColors
@@ -166,7 +168,38 @@ fun SettingsContent(
     var optionValues by remember {
         mutableStateOf(REMOTE_OPTIONS.associate { it.title to it.defaultValue })
     }
+    var configDialogOpen by remember { mutableStateOf(false) }
+    var configText by remember { mutableStateOf("") }
+    var configError by remember { mutableStateOf<String?>(null) }
+    var configLoading by remember { mutableStateOf(false) }
     val settingsScope = rememberCoroutineScope()
+    fun openSettingsDocument() {
+        configDialogOpen = true
+        configError = null
+        configText = ""
+        val conn = connection
+        if (conn == null) {
+            configError = "未连接 DSH"
+            return
+        }
+        configLoading = true
+        settingsScope.launch {
+            try {
+                val namespaces = DshApiClient(conn).settingsDescribe()
+                val root = JSONObject()
+                for (n in namespaces) {
+                    root.put(n.ns, JSONObject().put("revision", n.revision).put("value", n.value))
+                }
+                configText = root.toString(2)
+                configError = null
+                Log.i("DshSettings", "settings document ok: namespaces=${namespaces.size} chars=${configText.length}")
+            } catch (t: Throwable) {
+                configError = t.message ?: "读取设置文档失败"
+                Log.w("DshSettings", "settings document failed: ${t.javaClass.simpleName}: ${t.message}")
+            }
+            configLoading = false
+        }
+    }
     fun changeOption(title: String, value: String) {
         val binding = REMOTE_OPTIONS.firstOrNull { it.title == title } ?: return
         val old = optionValues[title] ?: binding.defaultValue
@@ -300,7 +333,10 @@ fun SettingsContent(
     LaunchedEffect(tabIndex) { settingsScroll.scrollTo(0) }
     Box(Modifier.fillMaxSize().background(SettingsBackground)) {
         Column(Modifier.fillMaxSize()) {
-            SettingsHeader(onClose = { onStateChange(state.openChat()) })
+            SettingsHeader(
+                onClose = { onStateChange(state.openChat()) },
+                onOpenConfig = { openSettingsDocument() },
+            )
             SettingsTabStrip(
                 selectedIndex = tabIndex,
                 scrollState = tabScroll,
@@ -371,10 +407,74 @@ fun SettingsContent(
             }
         }
     }
+    if (configDialogOpen) {
+        Dialog(onDismissRequest = { configDialogOpen = false }) {
+            Column(
+                modifier = Modifier
+                    .width(340.dp)
+                    .heightIn(max = 580.dp)
+                    .clip(RoundedCornerShape(18.dp))
+                    .background(DshColors.bgLayer1)
+                    .border(1.dp, DshColors.borderL3, RoundedCornerShape(18.dp))
+                    .padding(16.dp),
+            ) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        "配置文件",
+                        color = DshColors.labelPrimary,
+                        fontSize = 16.sp,
+                        lineHeight = 24.sp,
+                        fontWeight = FontWeight.Medium,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Box(
+                        Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable { configDialogOpen = false },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            DshIcons.plusOutlineMedium,
+                            contentDescription = "关闭配置文件",
+                            tint = DshColors.labelPrimary,
+                            modifier = Modifier.size(16.dp).graphicsLayer { rotationZ = 45f },
+                        )
+                    }
+                }
+                Spacer(Modifier.height(6.dp))
+                Text("settings/describe 当前值（只读）", color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 18.sp)
+                Spacer(Modifier.height(8.dp))
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(max = 430.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(DshColors.bgLayer2)
+                        .verticalScroll(rememberScrollState())
+                        .padding(10.dp),
+                ) {
+                    when {
+                        configLoading -> Text("读取中…", color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 18.sp)
+                        configError != null -> Text(
+                            "读取失败：$configError",
+                            color = DshColors.error,
+                            fontSize = 12.sp,
+                            lineHeight = 18.sp,
+                        )
+                        else -> Text(
+                            configText,
+                            color = DshColors.labelSecondary,
+                            fontSize = 11.sp,
+                            lineHeight = 16.sp,
+                            fontFamily = FontFamily.Monospace,
+                        )
+                    }
+                }
+            }
+        }
+    }
 }
 
 @Composable
-private fun SettingsHeader(onClose: () -> Unit) {
+private fun SettingsHeader(onClose: () -> Unit, onOpenConfig: () -> Unit = {}) {
     Box(Modifier.fillMaxWidth().height(48.dp)) {
         Text(
             "设置",
@@ -394,7 +494,7 @@ private fun SettingsHeader(onClose: () -> Unit) {
                     .widthIn(min = 94.dp)
                     .clip(RoundedCornerShape(8.dp))
                     .border(1.dp, DshColors.borderL3, RoundedCornerShape(8.dp))
-                    .clickable {}
+                    .clickable(onClick = onOpenConfig)
                     .padding(horizontal = 10.dp),
                 contentAlignment = Alignment.Center,
             ) {

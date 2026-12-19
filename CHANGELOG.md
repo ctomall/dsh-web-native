@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.127.0 — 2026-12-19
+
+- 设置「打开配置文件」接上真实数据：Dialog 展示 settings/describe 的 ns/revision/value 只读等宽 JSON（33 namespaces / 6591 chars），可滚动、可关闭、读取中/错误态；真机 log + 截图 + 上滑验证。
+
 ## v0.126.0 — 2026-12-19
 
 - 工作区重命名同名冲突真机验证：host 返回 workspace/name-conflict；重命名保存加诊断日志（rename dialog save click / workspace/rename failed）；CDP 临时把 Ctomall 改 ABCD → UI erp 改名 ABCD → 红字错误「重命名失败：…」截图 → 还原；合法保存 erp→erp 验证。
