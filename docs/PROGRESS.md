@@ -907,7 +907,7 @@
 - SidebarDrawer：SessionRow 省略号从装饰变为可点击 → 打开 300 宽圆角 Dialog：标题、预填当前标题 BasicTextField、取消/保存、busy/错误提示、空标题禁用保存。
 - ChatScreen 传 suspend lambda：rename 成功 log `session/rename ok` 并更新 ui.sessions.title + 当前 ui.title。
 - 真机：点首条 ellipsis → dialog 原标题 → 末尾追加 ` V50` → 隐藏键盘 → 保存 → 侧栏标题变 `… V50`；log success；截图 `chat-v50-rename.png`；随后同 API 还原原标题成功（seq665）。23 单测 + build 过。
-- 新文档 `SESSION-RENAME.md`；v0.50.0（versionCode 51）bump + CHANGELOG，待发版。
+- 新文档 `SESSION-RENAME.md`；v0.50.0（versionCode 51）已发布：workflow run `50427802285` 成功；latest manifest 指向 0.50.0（code 51，size 11,416,166）。
 
 ### 未做 / 限制
 
