@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.184.0 — 2026-12-20
+
+- ToolDetailsDialog 参数 JSON 多行缩进：internal prettyToolArguments 纯 Kotlin 扫描器（字符串/转义/括号深度；非法回退 raw）；ToolCallDetailCard 参数 Text 改用 pretty；新增 pretty 测试 → 46 单测；真机从 已搜索代码，已读取文件等 / 2 项 打开 dialog：glob {"pattern":"**/upload-probe.txt"} 三行，read file_path 缩进；截图 chat-v158-tool-details-pretty-args.png。
+
 ## v0.183.0 — 2026-12-20
 
 - 验收补验：从 对话 摘要真正打开 ToolDetailsDialog（测试 session 发 read 请求 → 已搜索代码，已读取文件等 / 2 项 → 点开）：glob 卡「搜索」badge、read 卡「读取」badge、参数/结果/展开均可见；截图 chat-v157-tool-details-dialog-types.png。补上 182 轮未验证的 UI 路径；无代码改动。

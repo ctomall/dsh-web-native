@@ -2309,6 +2309,41 @@ internal fun toolTypeLabel(name: String): String? {
     }
 }
 
+internal fun prettyToolArguments(raw: String): String {
+    if (raw.isBlank()) return raw
+    val text = raw.trim()
+    if (text == "{}" || text == "[]") return text
+    if (!text.startsWith("{") && !text.startsWith("[")) return raw
+    val out = StringBuilder()
+    var depth = 0
+    var inString = false
+    var escaped = false
+    for (ch in text) {
+        if (inString) {
+            out.append(ch)
+            if (escaped) escaped = false
+            else if (ch == '\\') escaped = true
+            else if (ch == '"') inString = false
+            continue
+        }
+        when (ch) {
+            '"' -> { inString = true; out.append(ch) }
+            '{', '[' -> { depth++; out.append(ch).append('\n').append("  ".repeat(depth)) }
+            '}', ']' -> {
+                depth--
+                if (depth < 0) return raw
+                out.append('\n').append("  ".repeat(depth)).append(ch)
+            }
+            ',' -> out.append(",\n").append("  ".repeat(depth))
+            ':' -> out.append(": ")
+            ' ', '\n', '\r', '\t' -> {}
+            else -> out.append(ch)
+        }
+    }
+    if (depth != 0 || inString || escaped) return raw
+    return out.toString()
+}
+
 internal fun looksLikeDiff(text: String): Boolean =
     text.lineSequence().any { it.startsWith("@@") } ||
         text.lineSequence().any { (it.startsWith("+") && !it.startsWith("+++")) || (it.startsWith("-") && !it.startsWith("---")) }
@@ -2377,7 +2412,7 @@ private fun ToolCallDetailCard(detail: ToolCallDetail) {
         Spacer(Modifier.height(4.dp))
         Text("参数", color = DshColors.labelTertiary, fontSize = 11.sp, lineHeight = 16.sp)
         Text(
-            text = detail.arguments.ifBlank { "(空)" },
+            text = prettyToolArguments(detail.arguments).ifBlank { "(空)" },
             color = DshColors.labelSecondary,
             fontSize = 11.sp,
             lineHeight = 16.sp,

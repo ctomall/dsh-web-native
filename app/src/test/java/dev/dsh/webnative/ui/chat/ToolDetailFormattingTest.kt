@@ -28,4 +28,11 @@ class ToolDetailFormattingTest {
         val styled = diffHighlighted("@@ -1 +1 @@\n-old\n+new")
         assertEquals(3, styled.spanStyles.size)
     }
+
+    @Test
+    fun prettyToolArgumentsFormatsJsonOrKeepsRaw() {
+        assertEquals("{\n  \"a\": 1\n}", prettyToolArguments("{\"a\":1}"))
+        assertEquals("not json", prettyToolArguments("not json"))
+        assertEquals("", prettyToolArguments(""))
+    }
 }

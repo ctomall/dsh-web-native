@@ -2835,3 +2835,17 @@
 ### 未做 / 限制
 
 - 未点「展开」验证完整结果；两条结果非 diff（diff 高亮仍只 helper 单测）；当前测试 session 多 1 轮。
+
+## 2026-12-20 · 第 187 轮 — ToolDetailsDialog 参数 JSON 多行缩进（v0.184.0）
+
+### 本轮完成
+
+- ChatScreen 新 internal prettyToolArguments 纯 Kotlin 扫描器（inString/escaped/depth；{ [ , } ] 换行缩进，: 后空格；
+  非法/未闭合回退 raw）；ToolCallDetailCard 参数 Text 用它再 ifBlank (空)；新 ToolDetailFormattingTest 第 2 个测试 → 46 单测通过。
+- 真机安装重启 → dump 上轮摘要 y1528/2 项 → 点 500,1560 打开 dialog → 截图 chat-v158-tool-details-pretty-args.png：
+  glob 参数三行 { "pattern": "**/upload-probe.txt" }；read 参数换行缩进；badge 搜索/读取仍在。dump 不呈现多行参数文本，以截图为准。
+- 文档 TOOL-ARG-PRETTY.md；README v0.184.0/code185；v0.184.0（versionCode 185）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 扫描器非完整 JSON 解析器；空对象嵌套/深度过大回退原串未测；仅参数 Text 改 pretty；未验证展开后完整参数；无着色/折叠。
