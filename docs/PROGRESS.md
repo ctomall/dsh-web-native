@@ -2194,7 +2194,7 @@
   Agent 预设 标准模式 新任务默认 standard 一行完整；远程 tab 警告/说明换行、访问地址省略号完整；文件列表/路径省略号完整；
   终端 banner 正常、键条 Esc/Tab/Ctrl+C/←/↑/↓ 可见（→ 需横滚）。
 - 新建终端标签已关闭；恢复 wm size reset / density reset / font_scale 1.0 并重启。更新 ACCEPT-SIZE-FONT.md 第三轮补充。
-- docs-only；43 单测沿用；v0.143.0（versionCode 144）bump + CHANGELOG，待发版。
+- docs-only；43 单测沿用；v0.143.0（versionCode 144）已发布：workflow run `50497863491` 成功；latest manifest 指向 0.143.0（code 144，size 11,678,602，sha256 075f9de2…）。
 
 ### 未做 / 限制
 
