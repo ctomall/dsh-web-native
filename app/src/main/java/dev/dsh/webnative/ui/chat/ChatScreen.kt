@@ -159,6 +159,7 @@ fun ChatScreen(
     var suppressAutoScrollSize by remember { mutableStateOf(-1) }
     var workspaceTitles by remember { mutableStateOf<List<String>>(emptyList()) }
     var workspacePaths by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
+    var workspaceIds by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
     var pinnedSessionIds by remember { mutableStateOf<List<String>>(emptyList()) }
     var archivedSessionIds by remember { mutableStateOf<List<String>>(emptyList()) }
     var addWorkspaceDialogOpen by remember { mutableStateOf(false) }
@@ -294,24 +295,26 @@ fun ChatScreen(
         val items = baselineValue.optJSONArray("items") ?: return
         pinnedSessionIds = stringIds(baselineValue.optJSONArray("pinnedSessionIds"))
         archivedSessionIds = stringIds(baselineValue.optJSONArray("archivedSessionIds"))
-        val pairs = buildList {
+        val rows = buildList {
             for (i in 0 until items.length()) {
                 val item = items.optJSONObject(i) ?: continue
                 val title = item.optString("title", "").ifBlank { item.optString("path", "") }
                 val path = item.optString("path", "")
-                if (title.isNotBlank()) add(title to path)
+                val id = item.optString("workspaceId", "")
+                if (title.isNotBlank()) add(Triple(title, path, id))
             }
         }
-        if (pairs.isEmpty()) return
-        workspaceTitles = pairs.map { it.first }.distinct()
-        workspacePaths = pairs.toMap()
+        if (rows.isEmpty()) return
+        workspaceTitles = rows.map { it.first }.distinct()
+        workspacePaths = rows.associate { it.first to it.second }
+        workspaceIds = rows.associate { it.first to it.third }
         if (ui.selectedWorkspace !in workspaceTitles) {
             val fallbackTitle = workspaceTitles.firstOrNull { it == "default-workspace" } ?: workspaceTitles.first()
             ui = ui.copy(selectedWorkspace = fallbackTitle)
         }
         Log.i(
             "DshWorkspace",
-            "workspace/follow baseline ok: ${pairs.size} workspaces pinned=${pinnedSessionIds.size} archived=${archivedSessionIds.size} titles=${workspaceTitles.joinToString("|")}",
+            "workspace/follow baseline ok: ${rows.size} workspaces pinned=${pinnedSessionIds.size} archived=${archivedSessionIds.size} titles=${workspaceTitles.joinToString("|")}",
         )
     }
 
@@ -1155,6 +1158,24 @@ fun ChatScreen(
                             Toast.makeText(context, (if (archive) "归档失败：" else "取消归档失败：") + (t.message ?: "").take(120), Toast.LENGTH_SHORT).show()
                         }
                     }
+                },
+                workspaces = workspaceTitles,
+                defaultWorkspaceTitle = workspaceTitles.firstOrNull { it == "default-workspace" } ?: "默认工作区",
+                onRenameWorkspace = { name, newTitle ->
+                    val conn = connection ?: throw IllegalStateException("未连接 DSH")
+                    val id = workspaceIds[name] ?: throw IllegalStateException("找不到工作区：$name")
+                    val accepted = DshApiClient(conn).workspaceRename(id, newTitle)
+                    Log.i("DshWorkspace", "workspace/rename ok: $id title=$accepted")
+                    refreshWorkspaces(conn)
+                    if (ui.selectedWorkspace == name) ui = ui.copy(selectedWorkspace = accepted)
+                    accepted
+                },
+                onDeleteWorkspace = { name ->
+                    val conn = connection ?: throw IllegalStateException("未连接 DSH")
+                    val id = workspaceIds[name] ?: throw IllegalStateException("找不到工作区：$name")
+                    DshApiClient(conn).workspaceDelete(id)
+                    Log.i("DshWorkspace", "workspace/delete ok: $id")
+                    refreshWorkspaces(conn)
                 },
             )
         }

@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.116.0 — 2026-12-19
+
+- 侧栏工作区改用 workspace/follow baseline 的真实列表（不再硬编码「默认工作区」样例）；每行「…」打开工作区菜单：重命名工作区 / 删除工作区（确认框参考文案）；DshApiClient.workspaceRename/workspaceDelete；真机 erp→ERP2→还原、CDP 新建 dsh-app(upsert 刷新)→UI 删除回到 8 个工作区。
+
 ## v0.115.0 — 2026-12-19
 
 - 消息级 fork：完成行（ProcessDone）带 turn/end seq（atSeq），行尾出现「分支」按钮；sessionFork 传 atSeq 精确裁切前缀（含该 seq）。真机 58fb：atSeq52 新会话 54 records / atSeq21 只余 1 轮 23 records。

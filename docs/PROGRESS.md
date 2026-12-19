@@ -1755,3 +1755,20 @@
 ### 未做 / 限制
 
 - 未复刻 branchUnavailable（有后续 chat node 时禁用分支）与快捷键；未验证 open 轮/migration 分支。
+
+## 2026-12-19 · 第 119 轮 — 工作区菜单：重命名/删除 + 侧栏真实工作区列表（v0.116.0）
+
+### 本轮完成
+
+- applyWorkspaceBaseline 解析 workspaceId → workspaceIds；workspaceTitles 仍是真实 titles。
+- DshApiClient.workspaceRename / workspaceDelete；SidebarDrawer 新参数 workspaces/defaultWorkspaceTitle/onRenameWorkspace/onDeleteWorkspace；
+  侧栏工作区改用真实 baseline 列表（空时回退样例）；WorkspaceRow 每行…→工作区菜单（重命名工作区/删除工作区）；
+  重命名 dialog 预填+红字错误；删除确认框（参考文案）；默认行仍保留新会话图标（空实现）。
+- 真机 emulator-5556：侧栏真实 titles（default-workspace 结尾）；erp→ERP2 rename ok + baseline 更新；CDP 还原 erp；
+  CDP workspace/create F:\dsh-app → upsert 帧触发 baseline 9 个工作区；UI 删除 dsh-app → delete ok → baseline 8 个、侧栏消失；
+  截图 chat-v114-workspace-menu.png；42 单测 + assembleDebug。
+- 文档 WORKSPACE-MENU.md；README v0.116.0/code117；v0.116.0（versionCode 117）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 工作区 new-chat 图标空实现；无排序/归档所有；同名冲突错误未真机验证；order 帧未验证。

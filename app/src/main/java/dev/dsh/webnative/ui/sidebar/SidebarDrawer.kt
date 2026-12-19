@@ -120,9 +120,15 @@ fun SidebarDrawer(
     archivedSessionIds: List<String> = emptyList(),
     onSetPinned: (String, Boolean) -> Unit = { _, _ -> },
     onSetArchived: (String, Boolean) -> Unit = { _, _ -> },
+    workspaces: List<String>? = null,
+    defaultWorkspaceTitle: String? = null,
+    onRenameWorkspace: suspend (String, String) -> String = { _, title -> title },
+    onDeleteWorkspace: suspend (String) -> Unit = {},
 ) {
     val swallowInteraction = remember { MutableInteractionSource() }
     val sessionRows = sessions ?: SIDEBAR_SESSIONS
+    val workspaceRows = workspaces?.takeIf { it.isNotEmpty() } ?: SIDEBAR_WORKSPACES
+    val defaultWorkspace = defaultWorkspaceTitle ?: workspaceRows.lastOrNull()
     var searchOpen by remember { mutableStateOf(false) }
     var query by remember { mutableStateOf("") }
     var searchHits by remember { mutableStateOf<List<DshSessionSearchHit>>(emptyList()) }
@@ -135,6 +141,13 @@ fun SidebarDrawer(
     var menuTarget by remember { mutableStateOf<SidebarSessionItem?>(null) }
     var archiveTarget by remember { mutableStateOf<SidebarSessionItem?>(null) }
     var showArchived by remember { mutableStateOf(false) }
+    var workspaceMenuTarget by remember { mutableStateOf<String?>(null) }
+    var workspaceRenameTarget by remember { mutableStateOf<String?>(null) }
+    var workspaceRenameText by remember { mutableStateOf("") }
+    var workspaceRenameError by remember { mutableStateOf<String?>(null) }
+    var workspaceDeleteTarget by remember { mutableStateOf<String?>(null) }
+    var workspaceDeleteError by remember { mutableStateOf<String?>(null) }
+    var workspaceBusy by remember { mutableStateOf(false) }
     val renameScope = rememberCoroutineScope()
     LaunchedEffect(searchOpen, query, connection) {
         val q = query.trim()
@@ -215,6 +228,9 @@ fun SidebarDrawer(
             onSessionClick = onSessionClick,
             snippets = hitBySession.mapValues { it.value.snippet },
             onOpenMenu = { item -> menuTarget = item },
+            workspaces = workspaceRows,
+            defaultWorkspace = defaultWorkspace,
+            onWorkspaceMenu = { name -> workspaceMenuTarget = name },
         )
         BottomMoreRow(onClick = onMoreClick)
         Spacer(Modifier.height(4.dp))
@@ -393,6 +409,178 @@ fun SidebarDrawer(
                             .padding(horizontal = 12.dp),
                         contentAlignment = Alignment.Center,
                     ) { Text(if (archiving.running) "停止并归档" else "归档", color = Color.White, fontSize = 13.sp, lineHeight = 18.sp) }
+                }
+            }
+        }
+    }
+    val wsMenu = workspaceMenuTarget
+    if (wsMenu != null) {
+        Dialog(onDismissRequest = { workspaceMenuTarget = null }) {
+            Column(
+                modifier = Modifier
+                    .width(240.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(DshColors.bgLayer1)
+                    .border(0.5.dp, DshColors.borderL3, RoundedCornerShape(16.dp))
+                    .padding(8.dp),
+            ) {
+                Text(
+                    text = wsMenu,
+                    color = DshColors.labelTertiary,
+                    fontSize = 12.sp,
+                    lineHeight = 18.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                )
+                SessionMenuRow("重命名工作区") {
+                    workspaceMenuTarget = null
+                    workspaceRenameTarget = wsMenu
+                    workspaceRenameText = wsMenu
+                    workspaceRenameError = null
+                }
+                SessionMenuRow("删除工作区") {
+                    workspaceMenuTarget = null
+                    workspaceDeleteTarget = wsMenu
+                    workspaceDeleteError = null
+                }
+            }
+        }
+    }
+    val wsRename = workspaceRenameTarget
+    if (wsRename != null) {
+        Dialog(onDismissRequest = { if (!workspaceBusy) workspaceRenameTarget = null }) {
+            Column(
+                modifier = Modifier
+                    .width(300.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(DshColors.bgLayer1)
+                    .border(0.5.dp, DshColors.borderL3, RoundedCornerShape(16.dp))
+                    .padding(16.dp),
+            ) {
+                Text("重命名工作区", color = DshColors.labelPrimary, fontSize = 15.sp, lineHeight = 21.sp)
+                Spacer(Modifier.height(8.dp))
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(36.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(DshColors.bgLayer2)
+                        .padding(horizontal = 12.dp),
+                    contentAlignment = Alignment.CenterStart,
+                ) {
+                    BasicTextField(
+                        value = workspaceRenameText,
+                        onValueChange = { workspaceRenameText = it },
+                        singleLine = true,
+                        textStyle = TextStyle(color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 20.sp),
+                        cursorBrush = SolidColor(DshColors.accent),
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+                if (workspaceRenameError != null) {
+                    Spacer(Modifier.height(6.dp))
+                    Text("重命名失败：$workspaceRenameError", color = DshColors.error, fontSize = 11.sp, lineHeight = 16.sp)
+                }
+                Spacer(Modifier.height(12.dp))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                    Box(
+                        modifier = Modifier
+                            .height(32.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .clickable(enabled = !workspaceBusy) { workspaceRenameTarget = null }
+                            .padding(horizontal = 12.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text("取消", color = DshColors.labelSecondary, fontSize = 13.sp, lineHeight = 18.sp)
+                    }
+                    Spacer(Modifier.width(4.dp))
+                    Box(
+                        modifier = Modifier
+                            .height(32.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(if (!workspaceBusy && workspaceRenameText.isNotBlank()) DshColors.accent else DshColors.bgLayer3)
+                            .clickable(enabled = !workspaceBusy && workspaceRenameText.isNotBlank()) {
+                                workspaceBusy = true
+                                workspaceRenameError = null
+                                renameScope.launch {
+                                    try {
+                                        onRenameWorkspace(wsRename, workspaceRenameText.trim())
+                                        workspaceRenameTarget = null
+                                    } catch (t: Throwable) {
+                                        workspaceRenameError = t.message ?: "重命名失败"
+                                    }
+                                    workspaceBusy = false
+                                }
+                            }
+                            .padding(horizontal = 12.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text("保存", color = Color.White, fontSize = 13.sp, lineHeight = 18.sp)
+                    }
+                }
+            }
+        }
+    }
+    val wsDelete = workspaceDeleteTarget
+    if (wsDelete != null) {
+        Dialog(onDismissRequest = { if (!workspaceBusy) workspaceDeleteTarget = null }) {
+            Column(
+                modifier = Modifier
+                    .width(300.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(DshColors.bgLayer1)
+                    .border(0.5.dp, DshColors.borderL3, RoundedCornerShape(16.dp))
+                    .padding(16.dp),
+            ) {
+                Text("删除工作区？", color = DshColors.labelPrimary, fontSize = 15.sp, lineHeight = 21.sp)
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    "将把“$wsDelete”从工作区列表中移除。文件夹与会话记录会保留，其会话将显示在“未分组”下。",
+                    color = DshColors.labelSecondary,
+                    fontSize = 13.sp,
+                    lineHeight = 19.sp,
+                )
+                if (workspaceDeleteError != null) {
+                    Spacer(Modifier.height(6.dp))
+                    Text("删除失败：$workspaceDeleteError", color = DshColors.error, fontSize = 11.sp, lineHeight = 16.sp)
+                }
+                Spacer(Modifier.height(12.dp))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                    Box(
+                        modifier = Modifier
+                            .height(32.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .clickable(enabled = !workspaceBusy) { workspaceDeleteTarget = null }
+                            .padding(horizontal = 12.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text("取消", color = DshColors.labelSecondary, fontSize = 13.sp, lineHeight = 18.sp)
+                    }
+                    Spacer(Modifier.width(4.dp))
+                    Box(
+                        modifier = Modifier
+                            .height(32.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(DshColors.error)
+                            .clickable(enabled = !workspaceBusy) {
+                                workspaceBusy = true
+                                workspaceDeleteError = null
+                                renameScope.launch {
+                                    try {
+                                        onDeleteWorkspace(wsDelete)
+                                        workspaceDeleteTarget = null
+                                    } catch (t: Throwable) {
+                                        workspaceDeleteError = t.message ?: "删除失败"
+                                    }
+                                    workspaceBusy = false
+                                }
+                            }
+                            .padding(horizontal = 12.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text("删除", color = Color.White, fontSize = 13.sp, lineHeight = 18.sp)
+                    }
                 }
             }
         }
@@ -626,12 +814,20 @@ private fun WorkspaceAndSessions(
     onSessionClick: (String) -> Unit = {},
     snippets: Map<String, String> = emptyMap(),
     onOpenMenu: (SidebarSessionItem) -> Unit = {},
+    workspaces: List<String> = SIDEBAR_WORKSPACES,
+    defaultWorkspace: String? = null,
+    onWorkspaceMenu: (String) -> Unit = {},
 ) {
     val pinnedSet = pinnedSessionIds.toSet()
+    val defaultName = defaultWorkspace ?: workspaces.lastOrNull()
     Column(modifier.verticalScroll(rememberScrollState())) {
-        SIDEBAR_WORKSPACES.forEachIndexed { index, name ->
+        workspaces.forEachIndexed { index, name ->
             if (index > 0) Spacer(Modifier.height(4.dp))
-            WorkspaceRow(name, isDefault = index == SIDEBAR_WORKSPACES.lastIndex)
+            WorkspaceRow(
+                name,
+                isDefault = name == defaultName,
+                onMenu = { onWorkspaceMenu(name) },
+            )
         }
         sessions.forEach { item ->
             Spacer(Modifier.height(2.dp))
@@ -682,7 +878,7 @@ private fun WorkspaceAndSessions(
 }
 
 @Composable
-private fun WorkspaceRow(name: String, isDefault: Boolean) {
+private fun WorkspaceRow(name: String, isDefault: Boolean, onMenu: () -> Unit = {}) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -693,7 +889,7 @@ private fun WorkspaceRow(name: String, isDefault: Boolean) {
         Row(
             modifier = Modifier
                 .align(Alignment.CenterStart)
-                .padding(start = 9.dp, end = if (isDefault) 64.dp else 4.dp),
+                .padding(start = 9.dp, end = if (isDefault) 64.dp else 36.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
@@ -712,21 +908,21 @@ private fun WorkspaceRow(name: String, isDefault: Boolean) {
                 overflow = TextOverflow.Ellipsis,
             )
         }
-        if (isDefault) {
-            Row(
-                modifier = Modifier.align(Alignment.CenterEnd).padding(end = 7.dp),
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
-                RowIcon(DshIcons.ellipsisOutlineRegular, "工作区“默认工作区”的操作")
-                RowIcon(DshIcons.newChatOutlineRegular, "在“默认工作区”中新建会话")
+        Row(
+            modifier = Modifier.align(Alignment.CenterEnd).padding(end = 7.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            RowIcon(DshIcons.ellipsisOutlineRegular, "工作区“$name”的操作", onClick = onMenu)
+            if (isDefault) {
+                RowIcon(DshIcons.newChatOutlineRegular, "在“$name”中新建会话")
             }
         }
     }
 }
 
 @Composable
-private fun RowIcon(icon: ImageVector, description: String) {
-    Box(Modifier.size(24.dp).clip(RoundedCornerShape(4.dp)).clickable {}, contentAlignment = Alignment.Center) {
+private fun RowIcon(icon: ImageVector, description: String, onClick: () -> Unit = {}) {
+    Box(Modifier.size(24.dp).clip(RoundedCornerShape(4.dp)).clickable(onClick = onClick), contentAlignment = Alignment.Center) {
         Icon(icon, contentDescription = description, tint = DshColors.labelTertiary, modifier = Modifier.size(16.dp))
     }
 }

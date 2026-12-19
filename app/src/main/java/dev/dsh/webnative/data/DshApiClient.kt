@@ -308,6 +308,24 @@ class DshApiClient(private val connection: DshConnection) {
         workspace?.optString("title", "")?.ifBlank { workspace.optString("path", "") }.orEmpty()
     }
 
+    /** Rename a registered Workspace; returns its accepted title. */
+    suspend fun workspaceRename(workspaceId: String, title: String): String = withContext(Dispatchers.IO) {
+        val value = rpc(
+            "workspace/rename",
+            JSONObject().put("request", JSONObject().put("workspaceId", workspaceId).put("title", title)),
+        )
+        value.optJSONObject("workspace")?.optString("title", "")?.ifBlank { title } ?: title
+    }
+
+    /** Remove a Workspace from the registry (its folder and sessions stay). */
+    suspend fun workspaceDelete(workspaceId: String): Boolean = withContext(Dispatchers.IO) {
+        val value = rpc(
+            "workspace/delete",
+            JSONObject().put("request", JSONObject().put("workspaceId", workspaceId)),
+        )
+        value.optBoolean("deleted", true)
+    }
+
     private fun stringArray(value: JSONObject, key: String): List<String> {
         val arr = value.optJSONArray(key) ?: return emptyList()
         return buildList {
