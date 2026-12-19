@@ -672,12 +672,13 @@ class DshApiClient(private val connection: DshConnection) {
     }
 
     /** `schedule/create` — returns the created task id. */
-    suspend fun scheduleCreate(title: String, prompt: String, timing: JSONObject): String =
+    suspend fun scheduleCreate(title: String, prompt: String, timing: JSONObject, target: JSONObject? = null): String =
         withContext(Dispatchers.IO) {
             val request = JSONObject()
                 .put("title", title)
                 .put("prompt", prompt)
                 .put("timing", timing)
+            if (target != null) request.put("target", target)
             val value = rpc("schedule/create", JSONObject().put("request", request))
             value.optString("id")
         }

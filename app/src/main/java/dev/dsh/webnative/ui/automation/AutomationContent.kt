@@ -180,6 +180,7 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
     var createTitle by remember { mutableStateOf("") }
     var createPrompt by remember { mutableStateOf("") }
     var createEvery by remember { mutableStateOf(0) }
+    var createToCurrent by remember { mutableStateOf(false) }
     var createNotice by remember { mutableStateOf<String?>(null) }
     var createBusy by remember { mutableStateOf(false) }
     var editTask by remember { mutableStateOf<DshScheduleItem?>(null) }
@@ -673,6 +674,43 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                         }
                     }
                 }
+                val targetSessionId = state.selectedSessionId
+                if (!targetSessionId.isNullOrBlank()) {
+                    Spacer(Modifier.height(8.dp))
+                    Text("目标会话", color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 18.sp)
+                    Spacer(Modifier.height(4.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        listOf("新会话（默认）" to false, "当前会话" to true).forEach { (label, toCurrent) ->
+                            Box(
+                                modifier = Modifier
+                                    .height(30.dp)
+                                    .clip(RoundedCornerShape(10.dp))
+                                    .background(if (createToCurrent == toCurrent) DshColors.accent else DshColors.bgLayer2)
+                                    .clickable(enabled = !createBusy) { createToCurrent = toCurrent }
+                                    .padding(horizontal = 10.dp),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Text(
+                                    label,
+                                    color = if (createToCurrent == toCurrent) Color.White else DshColors.labelPrimary,
+                                    fontSize = 12.sp,
+                                    lineHeight = 18.sp,
+                                )
+                            }
+                        }
+                    }
+                    if (createToCurrent) {
+                        Spacer(Modifier.height(4.dp))
+                        Text(
+                            "→ $targetSessionId",
+                            color = DshColors.labelTertiary,
+                            fontSize = 10.sp,
+                            lineHeight = 15.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                }
                 if (createNotice != null) {
                     Spacer(Modifier.height(6.dp))
                     Text(createNotice.orEmpty(), color = DshColors.error, fontSize = 11.sp, lineHeight = 16.sp)
@@ -711,12 +749,18 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                                                 )
                                                 else -> org.json.JSONObject().put("kind", "every").put("every_seconds", 3600)
                                             }
-                                            val id = DshApiClient(conn).scheduleCreate(createTitle.trim(), createPrompt.trim(), timing)
-                                            Log.i("DshAutomation", "schedule/create ok: $id")
+                                            val target = if (createToCurrent) {
+                                                state.selectedSessionId?.takeIf { it.isNotBlank() }?.let {
+                                                    org.json.JSONObject().put("kind", "session").put("sessionId", it)
+                                                }
+                                            } else null
+                                            val id = DshApiClient(conn).scheduleCreate(createTitle.trim(), createPrompt.trim(), timing, target)
+                                            Log.i("DshAutomation", "schedule/create ok: $id target=${target?.optString("sessionId") ?: "default"}")
                                             createOpen = false
                                             createTitle = ""
                                             createPrompt = ""
                                             createEvery = 0
+                                            createToCurrent = false
                                             val refreshed = DshApiClient(conn).scheduleList()
                                             tasks = refreshed
                                             Log.i("DshAutomation", "schedule/list ok after create: total=${refreshed.size}")

@@ -2233,3 +2233,20 @@
 
 - 固定 10s 轮询非推送；无手动刷新/刷新指示；历史 dialog 不自动刷新；其它页/后台不轮。
 - v0.145.0（versionCode 146）已发布：workflow run `50499459638` 成功；latest manifest 指向 0.145.0（code 146，size 11,694,986，sha256 764c1bce…）。
+
+## 2026-12-19 · 第 149 轮 — 自动化新建：目标会话选择（target=当前会话/默认，v0.146.0）
+
+### 本轮完成
+
+- DshApiClient.scheduleCreate 加 target: JSONObject? = null（非空才 put("target")，缺省保持 new_once）。
+- AutomationContent 新增 createToCurrent；新建 dialog 在频率后显示「目标会话」chips：新会话（默认）/当前会话（选中显示 → sessionId）；
+  创建时当前会话 → {kind:"session",sessionId:state.selectedSessionId}；log schedule/create ok: <id> target=<sessionId|default>。
+- 真机 emulator-5556：新建 dialog 有 目标会话 两个 chip → 输入 TG TEST/12345 → 点 当前会话（显示 → session-57eb…）→ 创建 →
+  log target=session-57eb… + list total=1 → CDP schedule/list target kind=session sessionId=… + involvedSessionIds → 卡片出现 →
+  重开 dialog 截图 chat-v131-automation-target.png → 取消 → CDP 删除 → auto-refresh total=0 空。
+- 43 单测 + assembleDebug；文档 AUTOMATION-TARGET.md；README v0.146.0/code147；v0.146.0（versionCode 147）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 仅 默认新会话 / 当前会话 两种 target；无任意会话选择；未等任务实际投递验证 target 会话收到消息；
+  编辑不能改 target；无时区/自定义频率。
