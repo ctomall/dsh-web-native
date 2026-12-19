@@ -1035,7 +1035,7 @@
 
 - TerminalPanel 增 terminalActivity/sendToken；每次 attach value +1 活动计数；write 后启动 150ms 轮询 watcher，在 elapsed≥300 且 quiet≥600ms 或 8s 上限时 attachEpoch++（新 attach snapshot 刷新），log idle snapshot refresh token=N after Nms；新发送使旧 watcher 作废。
 - 真机：echo v60idle → write seq1 → ack → log idle snapshot refresh token=1 after 750ms → 第二次 ws open → uiautomator v60idle 两次（回显+输出）尾部 prompt；截图 chat-v60-terminal-idle.png。23 单测 + build。
-- 更新 RIGHT-SIDEBAR-TERMINAL.md；v0.60.0（versionCode 61）bump + CHANGELOG，待发版。
+- 更新 RIGHT-SIDEBAR-TERMINAL.md；v0.60.0（versionCode 61）已发布：workflow run `50434298053` 成功；latest manifest 指向 0.60.0（code 61，size 11,432,550）。
 
 ### 未做 / 限制
 
