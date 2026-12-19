@@ -1527,7 +1527,7 @@
 
 - ChatScreen baseline 抓取提为 refreshWorkspaces(conn)；新增 LaunchedEffect(connection, ui.workspaceMenuOpen) 打开菜单时重抓 baseline（启动仍抓一次）。
 - 真机：启动 baseline 15:51:28.644；进 Home 点 erp 开菜单后 15:51:37.867 再次 baseline ok。29 单测 + build。
-- 追加 WORKSPACES-REAL.md；README v0.99.0/code100；v0.99.0（versionCode 100）bump + CHANGELOG，待发版。
+- 追加 WORKSPACES-REAL.md；README v0.99.0/code100；v0.99.0（versionCode 100）已发布：workflow run `50462055128` 成功；latest manifest 指向 0.99.0（code 100，size 11,465,318）。
 
 ### 未做 / 限制
 
