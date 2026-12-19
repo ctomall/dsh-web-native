@@ -81,6 +81,22 @@ async function main() {
   tap(200, 450);
   await sleep(1000);
   check('automation', dump(), ['text="自动化任务"', 'text="新建"', 'text="已开启"', 'text="已暂停"']);
+  // 7) workspace files list (right sidebar → 工作区文件)
+  restart();
+  await sleep(4000);
+  tap(1011, 66);
+  await sleep(1200);
+  tap(500, 930);
+  await sleep(1300);
+  check('files', dump(), ['text="文件"', 'text="__pycache__"', '搜索文件']);
+  // 8) running terminal attach (right sidebar → running e432167d card)
+  restart();
+  await sleep(4000);
+  tap(1011, 66);
+  await sleep(1200);
+  tap(500, 1660);
+  await sleep(1400);
+  check('terminal', dump(), ['text="终端"', 'Microsoft Windows', 'Ctrl+C', '关闭终端标签']);
   // leave app on fresh chat
   restart();
   await sleep(3000);

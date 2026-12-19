@@ -2918,3 +2918,17 @@
 ### 未做 / 限制
 
 - 仍只静态文本 contains；不覆盖视觉/颜色/动效、terminal/dialog/file list/键盘/错误态/无障碍；未接 CI；未做失败注入。
+
+## 2026-12-20 · 第 193 轮 — UI 冒烟脚本再扩 files / terminal 到 8 入口 9 PASS（v0.190.0）
+
+### 本轮完成
+
+- tools/ui-smoke.mjs 追加：files（重启→右栏→工作区文件500,930→ 文件 / __pycache__ / 搜索文件）与
+  terminal（重启→右栏→running e432167d 卡500,1660→ 终端 / Microsoft Windows / Ctrl+C / 关闭终端标签）。
+- 本轮运行 9 个 PASS（chat/left-sidebar/right-sidebar-start/plugins/more-menu/settings/automation/files/terminal）→ UI-SMOKE PASSED exit0。
+- 更新 UI-SMOKE.md（8 入口、步骤、输出、坐标依赖）；README v0.190.0/code191；v0.190.0（versionCode 191）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 仍静态文本 contains；不覆盖视觉/颜色/动效/dialog详情/键盘/错误态/无障碍；未接 CI/失败注入；
+  files 依赖 __pycache__，terminal 依赖 e432167d 卡与 Microsoft Windows 文本。
