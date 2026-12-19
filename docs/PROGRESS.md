@@ -1456,3 +1456,15 @@
 ### 未做 / 限制
 
 - 同 STATUS-90 清单；交接文档不上替代实测证据。
+
+## 2026-12-19 · 第 95 轮 — 目标要求逐条对照（v0.95.0）
+
+### 本轮完成
+
+- 新增 docs/REQUIREMENTS-95.md：对原目标各项（独立工程/聊天先行/逐屏/1:1/动效/全量功能/截图录屏/一步一版本/GitHub 在线升级/不虚报完成）逐条列状态与证据，结论部分达成整体未完成。
+- README 版本同步 v0.95.0/code96 + 链接 REQUIREMENTS-95。
+- 28 单测 + build（上轮已验，随后仅文档）；无功能代码改动；v0.95.0（versionCode 96）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 同 REQUIREMENTS-95/STATUS-90；目标仍 active，未调用 update_goal complete。
