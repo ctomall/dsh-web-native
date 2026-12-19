@@ -2858,7 +2858,7 @@
   svc wifi disable → 等 3s 仍显示同一对话，logcat 仅 GMS SERVICE_DISABLED，无 Dsh 连接错误。
 - 判断 emulator→host 10.0.2.2:53999 走虚拟以太网，airplane/wifi 开关无法切断。恢复 wifi enable、airplane disable →
   force-stop/restart → OK 对话、10 轮12步、221.2K tok 缓存命中81%。未得到错误态截图。文档 ACCEPT-ERROR-PROBE.md。
-- 无代码改动；README v0.185.0/code186；v0.185.0（versionCode 186）bump + CHANGELOG，待发版。
+- 无代码改动；README v0.185.0/code186；v0.185.0（versionCode 186）已发布：workflow run `50530528412` 成功；latest manifest 指向 0.185.0（code 186，size 11,760,522，sha256 ec5924b9…）。
 
 ### 未做 / 限制
 
