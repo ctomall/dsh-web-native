@@ -3013,7 +3013,7 @@
   dark/15-plugins-small-360x640.png：标题/副标题/刷新/添加/选择添加方式、搜索占位、本机 239/208/31、插件包 29/2/0、
   多个 bundle 卡与开关深色可读（desc 添加插件/刷新/选择添加方式可见）。
 - 恢复 wm reset→1080x2400、density reset→420、night no、重启；输出确认。更新 ACCEPT-DARK-THEME.md（小屏第 3 屏）。
-- 无代码改动；README v0.196.0/code197；v0.196.0（versionCode 197）bump + CHANGELOG，待发版。
+- 无代码改动；README v0.196.0/code197；v0.196.0（versionCode 197）已发布：workflow run `50538548551` 成功；latest manifest 指向 0.196.0（code 197，size 11,760,522，sha256 5f6a4681…）。
 
 ### 未做 / 限制
 
