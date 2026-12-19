@@ -3027,7 +3027,7 @@
   自动化标题/新建/选择创建方式/已开启/已暂停；重启 → 46,48 → 更多111,1225 → 菜单 设置 @[48,960][106,1000] → 点 77,980 →
   dark/17-settings-small-360x640.png：设置/打开配置文件/关闭/通用设置/模型 tabs 深色可读。
 - 恢复 wm reset→1080x2400、density reset→420、night no、重启；输出确认。ACCEPT-DARK-THEME.md 更新（小屏 dark 5 屏）。
-- 无代码改动；README v0.197.0/code198；v0.197.0（versionCode 198）bump + CHANGELOG，待发版。
+- 无代码改动；README v0.197.0/code198；v0.197.0（versionCode 198）已发布：workflow run `50539214224` 成功；latest manifest 指向 0.197.0（code 198，size 11,760,522，sha256 41520b9a…）。
 
 ### 未做 / 限制
 
