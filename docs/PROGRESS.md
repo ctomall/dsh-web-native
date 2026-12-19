@@ -1320,7 +1320,7 @@
 
 - 增历史分页本地状态 historyHasMore/historyOldestSeq/loadingEarlier；初始 cap 后保留 hasMore；顶部显示「加载更早的消息」，点击按 beforeSeq 取更早页合并去重排序更新 timeline。
 - 临时把初始 cap 改 1 来真机触发：73391 首屏 records405 hasMore=true；顶部按钮 [409,264][740,408]；点击 → earlier log records261 total666 hasMore=false，按钮消失；截图 chat-v83-load-earlier.png。验证后恢复 cap20 重 build/install。
-- 28 单测 + build；新文档 LOAD-EARLIER.md；v0.83.0（versionCode 84）bump + CHANGELOG，待发版。
+- 28 单测 + build；新文档 LOAD-EARLIER.md；v0.83.0（versionCode 84）已发布：workflow run `50448374949` 成功；latest manifest 指向 0.83.0（code 84，size 11,448,934）。
 
 ### 未做 / 限制
 
