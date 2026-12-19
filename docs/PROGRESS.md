@@ -2604,7 +2604,7 @@
 - FilePreviewKindTest 追加 pptx 断言（仍 44 条）。
 - 真机 emulator-5556：PowerShell ZipFile 生成 748B 2 页 pptx-probe.pptx → 工作区搜索 probe → 点结果 → UI 两页文本顺序正确 →
   截图 chat-v148-pptx-preview.png；删除探针。
-- 44 单测 + assembleDebug；文档 PPTX-PREVIEW.md；README v0.168.0/code169；v0.168.0（versionCode 169）bump + CHANGELOG，待发版。
+- 44 单测 + assembleDebug；文档 PPTX-PREVIEW.md；README v0.168.0/code169；v0.168.0（versionCode 169）已发布：workflow run `50517944291` 成功；latest manifest 指向 0.168.0（code 169，size 11,744,138，sha256 17dc0324…）。
 
 ### 未做 / 限制
 
