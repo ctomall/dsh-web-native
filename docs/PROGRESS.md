@@ -3164,3 +3164,14 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 个 pending 仍未完成；goal 保持 active。
+
+## 2026-12-20 · 第 211 轮 — 验收总览同步到 v0.207.0（v0.208.0，docs-only）
+
+### 本轮完成
+
+- ACCEPTANCE-SUMMARY 最近发布行 → v0.207.0/code208（run 50545066174，sha d084cdc6…）；补 204-210 docs-only 收口/无功能代码说明。
+- README v0.208.0/第211轮；无代码改动；v0.208.0（versionCode 209）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 同步；8 pending 未动；goal 保持 active。
