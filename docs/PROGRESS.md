@@ -1718,7 +1718,7 @@
 - 再发 `Reply OK`：stream text len=2 → committed → turn/end；UI 出现 model changed 系统提示 +「已完成，用时 2秒」+「OK」；
   projections turns=2 steps=2 tok/s=141 total=33069 ctx=1%；截图 chat-v111-real-answer-ok.png。
 - 新文档 REAL-MODEL-VERIFICATION.md；README 移除已解决的“成功回答/真实流式未验证”条目（并更新其它已做项）；本轮无代码改动，42 单测沿用；
-  v0.113.0（versionCode 114）bump + CHANGELOG，待发版。
+  v0.113.0（versionCode 114）已发布：workflow run `50473368532` 成功；latest manifest 指向 0.113.0（code 114，size 11,514,670，sha256 065e6ac2…）。
 
 ### 未做 / 限制
 
