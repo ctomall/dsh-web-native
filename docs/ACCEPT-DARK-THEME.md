@@ -62,3 +62,15 @@
 - `cmd uimode night no` 恢复（Night mode: no）。
 - 累计 dark 10 屏：chat/sidebar/plugins/automation/right-sidebar/files/terminal/settings/trajectory-detail/chat-keyboard。
   仍缺：错误态、小屏+1.3 的 dark；仍为目视定性验收，无像素 diff / 录屏。
+
+## 第 189 轮补测（v0.186.0）：1.3 字号 + dark 组合 2 屏
+
+- `settings put system font_scale 1.3` + `cmd uimode night yes` → 重启 →
+  `dark/11-chat-1.3.png`：聊天文字放大（用户气泡、`已搜索代码，已读取文件等 2 项 ›`、已完成 14秒、
+  `已读取 upload-probe.txt，全文如下：` + hello attachment 代码块），composer 占位被截成 `发消息或创建任务，/ 调用指令，@ 文件…`，
+  底部 10 轮 12 步/221.2K tok 也随字号放大；文字未截断重叠。
+- 点 (69,66) → `dark/12-sidebar-1.3.png`：侧栏 1.3 字号深色：商标、新会话、插件/自动化任务/更多、工作区列表、
+  当前 OK 高亮、多会话标题、底部更多均可读；侧栏过宽标题自动 ellipsis。
+- 恢复 `settings put system font_scale 1.0` + `cmd uimode night no` → 重启 → 读到 `1.0` / `Night mode: no`。
+- 只补了 chat/sidebar 的 1.3+dark 组合；dialogs、右栏、terminal、plugins 等的 1.3+dark 仍未测；
+  小屏（360×640dp）+dark 组合仍未测。

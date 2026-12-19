@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.186.0 — 2026-12-20
+
+- 验收：1.3 字号 + 深色组合 2 屏 → docs/reference/android-screens/dark/11-chat-1.3.png（聊天字号放大：摘要/已完成14秒/hello attachment 代码块；composer 占位截断）、12-sidebar-1.3.png（侧栏 1.3 深色、标题 ellipsis）；恢复 font_scale 1.0 + night no 并确认；更新 ACCEPT-DARK-THEME.md。无代码改动。
+
 ## v0.185.0 — 2026-12-20
 
 - 错误态验收尝试（未触发）：airplane-mode enable / svc wifi disable 均未切断 emulator→host 10.0.2.2；重启后仍显示 OK 对话与完整历史，无错误提示。已恢复 airplane disable/wifi enable 并确认 app 连接正常（10 轮 12 步 221.2K tok）。记录 ACCEPT-ERROR-PROBE.md；错误态缺口保持 pending；无代码改动。
