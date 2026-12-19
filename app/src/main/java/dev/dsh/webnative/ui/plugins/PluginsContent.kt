@@ -34,6 +34,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.LaunchedEffect
+import android.util.Log
+import dev.dsh.webnative.data.DshApiClient
+import dev.dsh.webnative.data.DshConnection
+import dev.dsh.webnative.data.DshPluginInfo
+import dev.dsh.webnative.data.DshPluginInventory
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -115,8 +121,40 @@ private val EXPERIMENTAL_PLUGINS = listOf(
  * (`docs/reference/measurements/plugins-metrics.json`).
  */
 @Composable
-fun PluginsContent(state: ChatUiState, onStateChange: (ChatUiState) -> Unit) {
-    var switches by remember { mutableStateOf(setOf("自动电脑操作")) }
+fun PluginsContent(
+    state: ChatUiState,
+    onStateChange: (ChatUiState) -> Unit,
+    connection: DshConnection? = null,
+) {
+    var inventory by remember { mutableStateOf<DshPluginInventory?>(null) }
+    var inventoryError by remember { mutableStateOf<String?>(null) }
+    var inventoryLoading by remember { mutableStateOf(false) }
+    var enabledLimit by remember { mutableStateOf(12) }
+    var disabledLimit by remember { mutableStateOf(12) }
+    LaunchedEffect(connection) {
+        val conn = connection
+        if (conn == null) {
+            inventoryError = "未连接 DSH"
+            inventory = null
+            return@LaunchedEffect
+        }
+        inventoryLoading = true
+        inventoryError = null
+        try {
+            val loaded = DshApiClient(conn).pluginInventoryList()
+            inventory = loaded
+            Log.i(
+                "DshPlugins",
+                "pluginInventory/list ok: entries=${loaded.entries.size} enabled=${loaded.entries.count { it.enabled }} " +
+                    "agentPresets=${loaded.agentPresets} managementAvailable=${loaded.managementAvailable}",
+            )
+        } catch (t: Throwable) {
+            inventoryError = t.message ?: "加载失败"
+            Log.w("DshPlugins", "pluginInventory/list failed: ${t.javaClass.simpleName}: ${t.message}")
+        } finally {
+            inventoryLoading = false
+        }
+    }
     Box(Modifier.fillMaxSize().background(DshColors.bgBase)) {
         Column(
             modifier = Modifier
@@ -129,25 +167,45 @@ fun PluginsContent(state: ChatUiState, onStateChange: (ChatUiState) -> Unit) {
             Spacer(Modifier.height(32.dp))
             Column(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
-                verticalArrangement = Arrangement.spacedBy(32.dp),
+                verticalArrangement = Arrangement.spacedBy(28.dp),
             ) {
-                PluginSection(
-                    title = "内置插件配置",
-                    items = BUILTIN_PLUGINS,
-                    switches = switches,
-                    onToggle = { title ->
-                        switches = if (title in switches) switches - title else switches + title
-                    },
-                )
-                PluginSection(
-                    title = "实验性插件",
-                    items = EXPERIMENTAL_PLUGINS,
-                    switches = switches,
-                    onToggle = { title ->
-                        switches = if (title in switches) switches - title else switches + title
-                    },
-                    showMore = true,
-                )
+                val currentInventory = inventory
+                if (inventoryLoading && currentInventory == null) {
+                    Text("正在读取插件清单…", color = DshColors.labelSecondary, fontSize = 13.sp, lineHeight = 20.sp)
+                } else if (inventoryError != null) {
+                    Text(
+                        "插件清单加载失败：$inventoryError",
+                        color = DshColors.labelSecondary,
+                        fontSize = 13.sp,
+                        lineHeight = 20.sp,
+                    )
+                } else if (currentInventory != null) {
+                    val enabledEntries = currentInventory.entries.filter { it.enabled }
+                    val disabledEntries = currentInventory.entries.filterNot { it.enabled }
+                    Text(
+                        "本机插件 ${currentInventory.entries.size} 项 · 已启用 ${enabledEntries.size} · 未启用 ${disabledEntries.size}" +
+                            if (currentInventory.managementAvailable) "" else " · 只读",
+                        color = DshColors.labelSecondary,
+                        fontSize = 12.sp,
+                        lineHeight = 18.sp,
+                    )
+                    if (enabledEntries.isNotEmpty()) {
+                        RealPluginSection(
+                            title = "已启用（${enabledEntries.size}）",
+                            items = enabledEntries.take(enabledLimit),
+                            total = enabledEntries.size,
+                            onMore = { enabledLimit = minOf(enabledLimit + 40, enabledEntries.size) },
+                        )
+                    }
+                    if (disabledEntries.isNotEmpty()) {
+                        RealPluginSection(
+                            title = "未启用（${disabledEntries.size}）",
+                            items = disabledEntries.take(disabledLimit),
+                            total = disabledEntries.size,
+                            onMore = { disabledLimit = minOf(disabledLimit + 40, disabledEntries.size) },
+                        )
+                    }
+                }
             }
         }
         SidebarOpener(
@@ -213,6 +271,95 @@ private fun PluginsHeader() {
                     )
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun RealPluginSection(
+    title: String,
+    items: List<DshPluginInfo>,
+    total: Int,
+    onMore: () -> Unit,
+) {
+    Column(Modifier.fillMaxWidth()) {
+        Text(
+            title,
+            color = DshColors.labelPrimary,
+            fontSize = 14.sp,
+            lineHeight = 22.sp,
+            fontWeight = FontWeight.Medium,
+        )
+        Spacer(Modifier.height(8.dp))
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            items.forEach { info -> RealPluginRow(info) }
+        }
+        if (items.size < total) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(36.dp)
+                    .clip(RoundedCornerShape(8.dp))
+                    .clickable(onClick = onMore),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    "显示更多（还有 ${total - items.size} 项）",
+                    color = DshColors.accent,
+                    fontSize = 12.sp,
+                    lineHeight = 18.sp,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun RealPluginRow(info: DshPluginInfo) {
+    Row(
+        modifier = Modifier.fillMaxWidth().height(58.dp).padding(vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            modifier = Modifier
+                .size(38.dp)
+                .clip(RoundedCornerShape(12.dp))
+                .border(1.dp, DshColors.borderL3, RoundedCornerShape(12.dp)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                info.title.take(1).ifBlank { "?" },
+                color = DshColors.labelSecondary,
+                fontSize = 15.sp,
+                lineHeight = 20.sp,
+                fontWeight = FontWeight.Medium,
+            )
+        }
+        Spacer(Modifier.width(10.dp))
+        Column(Modifier.weight(1f)) {
+            Text(
+                info.title,
+                color = DshColors.labelPrimary,
+                fontSize = 14.sp,
+                lineHeight = 20.sp,
+                fontWeight = FontWeight.Medium,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Spacer(Modifier.height(2.dp))
+            Text(
+                info.description,
+                color = DshColors.labelTertiary,
+                fontSize = 12.sp,
+                lineHeight = 16.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        val phase = info.fiberPhase
+        if (!phase.isNullOrBlank()) {
+            Spacer(Modifier.width(6.dp))
+            Text(phase, color = DshColors.labelCaption, fontSize = 10.sp, lineHeight = 14.sp)
         }
     }
 }

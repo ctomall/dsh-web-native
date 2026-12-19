@@ -2477,3 +2477,21 @@
 ### 未做 / 限制
 
 - 只 4 种 MIME；无预览/压缩；20MB 上限；会话模型切到 Flash 未恢复；commands/execute + image、多图/混合顺序未真测。
+
+## 2026-12-20 · 第 164 轮 — 插件页接真实清单 pluginInventory/list（v0.161.0）
+
+### 本轮完成
+
+- 新 DshPluginInfo/DshPluginInventory + DshApiClient.pluginInventoryList() + localizedMetaText（zh→en→任意）；
+  PluginsContent(connection) 拉 pluginInventory/list → inventory/error/loading + enabledLimit/disabledLimit=12；
+  summary「本机插件 239 项 · 已启用 208 · 未启用 31」+ RealPluginSection/Row（title、desc、fiberPhase、显示更多 +40）；
+  ChatScreen AppScreen.Plugins 传 connection。
+- 真机 emulator-5556：sidebar 插件 → log pluginInventory/list ok entries=239 enabled=208 managementAvailable=true →
+  UI 真实条目（插件管理服务/计时服务/插件热重载…）→ 滚动见 显示更多（还有 196 项）/未启用（31）/显示更多（还有 19 项）→
+  点未启用显示更多 → 该项消失全展开 → 截图 chat-v141-plugins-inventory.png。
+- 43 单测 + assembleDebug；文档 PLUGIN-INVENTORY.md；README v0.161.0/code162；v0.161.0（versionCode 162）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 只读：无启用禁用/安装移除/bundles 29/添加/刷新；分组改为真实 已启用/未启用 平铺，旧静态区块保留未调用；
+  agentPresets 按 int 得 0；无搜索/过滤。

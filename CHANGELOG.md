@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.161.0 — 2026-12-20
+
+- 插件页真实清单：DshApiClient.pluginInventoryList（pluginInventory/list）→ 239 条（enabled 208 / 未启用 31），中文 meta.title/description；已启用/未启用两段真实条目 + fiberPhase + 显示更多（+40）；真机 log entries=239 enabled=208 managementAvailable=true、UI 条目标题与「显示更多（还有 196 项）」→ 展开校验；截图 chat-v141-plugins-inventory.png。
+
 ## v0.160.0 — 2026-12-20
 
 - Composer 图片附件：DshInlineImage + sessionPrompt/commandsExecute inlineImages → {type:"image",mediaType,data,name}；picker 按 MIME 分流（png/jpeg/webp/gif inline）；pendingImages 行「图片 name png N B ×」；真机 PNG 26437B → V4-Pro 报 MODEL_DOES_NOT_SUPPORT_IMAGES（pending 保留）→ 切 DeepSeek-V4.1-Flash → session/prompt ok images=1 → 模型回复；截图 chat-v140-image-attachment.png。

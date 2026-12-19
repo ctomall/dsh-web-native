@@ -972,7 +972,7 @@ fun ChatScreen(
                 }
             }
             AppScreen.Automation -> AutomationContent(state = ui, connection = connection, onStateChange = { ui = it })
-            AppScreen.Plugins -> PluginsContent(state = ui, onStateChange = { ui = it })
+            AppScreen.Plugins -> PluginsContent(state = ui, onStateChange = { ui = it }, connection = connection)
             AppScreen.Settings -> SettingsContent(
                 state = ui,
                 onStateChange = { ui = it },

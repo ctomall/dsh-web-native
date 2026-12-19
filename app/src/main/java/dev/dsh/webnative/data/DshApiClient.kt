@@ -683,6 +683,34 @@ class DshApiClient(private val connection: DshConnection) {
         )
     }
 
+    /** `pluginInventory/list` — current-profile plugin inventory (239 entries on the reference host). */
+    suspend fun pluginInventoryList(): DshPluginInventory = withContext(Dispatchers.IO) {
+        val result = rpcResult("pluginInventory/list", JSONObject())
+        if (!result.optBoolean("ok", false)) {
+            throw IOException("DSH error: ${result.opt("error")?.toString() ?: result.toString().take(200)}")
+        }
+        val value = result.optJSONObject("value") ?: JSONObject()
+        val arr = value.optJSONArray("entries") ?: JSONArray()
+        val entries = mutableListOf<DshPluginInfo>()
+        for (i in 0 until arr.length()) {
+            val o = arr.optJSONObject(i) ?: continue
+            val meta = o.optJSONObject("meta")
+            entries += DshPluginInfo(
+                entryId = o.optString("entryId", ""),
+                moduleName = o.optString("moduleName", ""),
+                enabled = o.optBoolean("enabled", false),
+                fiberPhase = if (o.isNull("fiberPhase")) null else o.optString("fiberPhase"),
+                title = localizedMetaText(meta?.opt("title")).ifBlank { o.optString("entryId", "") },
+                description = localizedMetaText(meta?.opt("description")).ifBlank { o.optString("moduleName", "") },
+            )
+        }
+        DshPluginInventory(
+            entries = entries,
+            agentPresets = value.optInt("agentPresets", 0),
+            managementAvailable = value.optBoolean("managementAvailable", false),
+        )
+    }
+
     suspend fun terminalCreate(agentId: String, id: String, cols: Int = 80, rows: Int = 24): DshTerminalInfo =
         withContext(Dispatchers.IO) {
             val args = JSONObject().put("agentId", agentId).put(
@@ -964,6 +992,36 @@ class DshApiClient(private val connection: DshConnection) {
         )
     }
 }
+
+private fun localizedMetaText(raw: Any?): String {
+    if (raw is String) return raw
+    if (raw !is JSONObject) return ""
+    for (key in listOf("zh", "zh-CN", "en")) {
+        val value = raw.optString(key)
+        if (value.isNotBlank()) return value
+    }
+    val keys = raw.keys()
+    while (keys.hasNext()) {
+        val value = raw.optString(keys.next())
+        if (value.isNotBlank()) return value
+    }
+    return ""
+}
+
+data class DshPluginInfo(
+    val entryId: String,
+    val moduleName: String,
+    val enabled: Boolean,
+    val fiberPhase: String?,
+    val title: String,
+    val description: String,
+)
+
+data class DshPluginInventory(
+    val entries: List<DshPluginInfo>,
+    val agentPresets: Int,
+    val managementAvailable: Boolean,
+)
 
 data class DshModelOption(
     val provider: String,
