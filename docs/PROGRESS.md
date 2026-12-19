@@ -1772,3 +1772,19 @@
 ### 未做 / 限制
 
 - 工作区 new-chat 图标空实现；无排序/归档所有；同名冲突错误未真机验证；order 帧未验证。
+
+## 2026-12-19 · 第 120 轮 — 在指定工作区中新建会话（v0.117.0）
+
+### 本轮完成
+
+- 抽出局部 createNewChat(workspaceTitle: String?)：chosenWorkspace = 参数 ?: selectedWorkspace；cwd=workspacePaths[chosen] 兜底；
+  sessionCreate → listSessions → openChat().copy(selectedSessionId, title 新会话, selectedWorkspace=chosen, 清 goal/timeline/historyLoading)；
+  log 带 workspace=<title> cwd=<path>；conn==null 仍 openHome。
+- 侧栏顶部新会话 → createNewChat(null)；新增 onWorkspaceNewChat 透传；默认工作区行 new-chat RowIcon 接 onClick（RowIcon 之前写死 clickable{}）。
+- 真机 emulator-5556：点 default-workspace 行新会话图标 → session/create ok session-8dfdadd0… workspace=default-workspace cwd=…\default-workspace；
+  turns0 steps0 records3 mapped0；顶部新会话回归 → session-57eb4fe0… 正常。
+- 文档 WORKSPACE-NEWCHAT.md；README v0.117.0/code118；42 单测；v0.117.0（versionCode 118）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 非默认工作区行无 new-chat 图标（按参考测量只有默认行有）；未做排序/order 帧和同名冲突错误验证。

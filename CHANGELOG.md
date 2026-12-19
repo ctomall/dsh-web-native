@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.117.0 — 2026-12-19
+
+- 工作区新会话入口：抽出 createNewChat(workspaceTitle)（shared 顶部按钮）；默认工作区行「在…中新建会话」图标接 onClick → session/create 用该工作区 path 为 cwd、selectedWorkspace 跟随；log 带 workspace/cwd。
+
 ## v0.116.0 — 2026-12-19
 
 - 侧栏工作区改用 workspace/follow baseline 的真实列表（不再硬编码「默认工作区」样例）；每行「…」打开工作区菜单：重命名工作区 / 删除工作区（确认框参考文案）；DshApiClient.workspaceRename/workspaceDelete；真机 erp→ERP2→还原、CDP 新建 dsh-app(upsert 刷新)→UI 删除回到 8 个工作区。

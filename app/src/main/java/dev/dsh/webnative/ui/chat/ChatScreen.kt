@@ -198,6 +198,52 @@ fun ChatScreen(
         }
     }
 
+    // Create a blank session in the given workspace title (null = currently
+    // selected workspace). Wired to the sidebar 新会话 button and the
+    // per-workspace "在…中新建会话" icon.
+    fun createNewChat(workspaceTitle: String?) {
+        val conn = connection
+        if (conn == null) {
+            ui = ui.openHome()
+            return
+        }
+        composerScope.launch {
+            try {
+                val api = DshApiClient(conn)
+                val chosenWorkspace = workspaceTitle ?: ui.selectedWorkspace
+                val cwd = workspacePaths[chosenWorkspace]?.takeIf { it.isNotBlank() }
+                    ?: ui.sessions.firstOrNull { it.sessionId == ui.selectedSessionId }?.cwd
+                    ?: ui.sessions.firstOrNull { !it.cwd.isNullOrBlank() }?.cwd
+                val created = api.sessionCreate(cwd, agentPreset = agentPresetIdFor(ui.selectedMode))
+                Log.i("DshBackend", "session/create ok: $created preset=${agentPresetIdFor(ui.selectedMode)} workspace=$chosenWorkspace cwd=$cwd")
+                val latest = runCatching { api.listSessions() }.getOrNull()
+                val reopened = ui.openChat()
+                ui = reopened.copy(
+                    sessions = latest ?: reopened.sessions,
+                    selectedSessionId = created,
+                    title = "新会话",
+                    selectedWorkspace = chosenWorkspace,
+                    goalObjective = null,
+                    goalId = null,
+                    goalRevision = 0,
+                    goalPhase = null,
+                    goalActivation = null,
+                    goalMaxRounds = 0,
+                    goalRoundsStarted = 0,
+                    projection = null,
+                    timeline = emptyList(),
+                    historyLoading = true,
+                    historyError = null,
+                )
+            } catch (t: Throwable) {
+                Log.w("DshBackend", "session/create failed: ${t.javaClass.simpleName}: ${t.message}")
+                ui = ui.openChat().copy(
+                    backendStatus = BackendStatus.Failed("创建会话失败：${t.message ?: "未知错误"}"),
+                )
+            }
+        }
+    }
+
     LaunchedEffect(Unit) {
         val savedMode = context.getSharedPreferences("dsh_ui_prefs", 0)
             .getString("selected_mode", null)
@@ -1063,46 +1109,8 @@ fun ChatScreen(
                     .align(Alignment.TopStart)
                     .graphicsLayer { translationX = -(1f - sidebarFraction) * 280.dp.toPx() },
                 onClose = { ui = ui.closeSidebar() },
-                onNewChat = {
-                    val conn = connection
-                    if (conn == null) {
-                        ui = ui.openHome()
-                    } else {
-                        composerScope.launch {
-                            try {
-                                val api = DshApiClient(conn)
-                                val cwd = workspacePaths[ui.selectedWorkspace]?.takeIf { it.isNotBlank() }
-                                    ?: ui.sessions.firstOrNull { it.sessionId == ui.selectedSessionId }?.cwd
-                                    ?: ui.sessions.firstOrNull { !it.cwd.isNullOrBlank() }?.cwd
-                                val created = api.sessionCreate(cwd, agentPreset = agentPresetIdFor(ui.selectedMode))
-                                Log.i("DshBackend", "session/create ok: $created preset=${agentPresetIdFor(ui.selectedMode)}")
-                                val latest = runCatching { api.listSessions() }.getOrNull()
-                                val reopened = ui.openChat()
-                                ui = reopened.copy(
-                                    sessions = latest ?: reopened.sessions,
-                                    selectedSessionId = created,
-                                    title = "新会话",
-                                goalObjective = null,
-                                goalId = null,
-                                goalRevision = 0,
-                                goalPhase = null,
-                                goalActivation = null,
-                                goalMaxRounds = 0,
-                                goalRoundsStarted = 0,
-                                    projection = null,
-                                    timeline = emptyList(),
-                                    historyLoading = true,
-                                    historyError = null,
-                                )
-                            } catch (t: Throwable) {
-                                Log.w("DshBackend", "session/create failed: ${t.javaClass.simpleName}: ${t.message}")
-                                ui = ui.openChat().copy(
-                                    backendStatus = BackendStatus.Failed("创建会话失败：${t.message ?: "未知错误"}"),
-                                )
-                            }
-                        }
-                    }
-                },
+                onNewChat = { createNewChat(null) },
+                onWorkspaceNewChat = { name -> createNewChat(name) },
                 sessions = ui.sessions.takeIf { it.isNotEmpty() }
                     ?.map { SidebarSessionItem(it.sessionId, it.displayTitle, it.running) },
                 selectedSessionId = ui.selectedSessionId,

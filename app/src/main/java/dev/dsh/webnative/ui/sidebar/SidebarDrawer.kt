@@ -124,6 +124,7 @@ fun SidebarDrawer(
     defaultWorkspaceTitle: String? = null,
     onRenameWorkspace: suspend (String, String) -> String = { _, title -> title },
     onDeleteWorkspace: suspend (String) -> Unit = {},
+    onWorkspaceNewChat: (String) -> Unit = {},
 ) {
     val swallowInteraction = remember { MutableInteractionSource() }
     val sessionRows = sessions ?: SIDEBAR_SESSIONS
@@ -231,6 +232,7 @@ fun SidebarDrawer(
             workspaces = workspaceRows,
             defaultWorkspace = defaultWorkspace,
             onWorkspaceMenu = { name -> workspaceMenuTarget = name },
+            onWorkspaceNewChat = onWorkspaceNewChat,
         )
         BottomMoreRow(onClick = onMoreClick)
         Spacer(Modifier.height(4.dp))
@@ -817,6 +819,7 @@ private fun WorkspaceAndSessions(
     workspaces: List<String> = SIDEBAR_WORKSPACES,
     defaultWorkspace: String? = null,
     onWorkspaceMenu: (String) -> Unit = {},
+    onWorkspaceNewChat: (String) -> Unit = {},
 ) {
     val pinnedSet = pinnedSessionIds.toSet()
     val defaultName = defaultWorkspace ?: workspaces.lastOrNull()
@@ -827,6 +830,7 @@ private fun WorkspaceAndSessions(
                 name,
                 isDefault = name == defaultName,
                 onMenu = { onWorkspaceMenu(name) },
+                onNewChat = { onWorkspaceNewChat(name) },
             )
         }
         sessions.forEach { item ->
@@ -878,7 +882,7 @@ private fun WorkspaceAndSessions(
 }
 
 @Composable
-private fun WorkspaceRow(name: String, isDefault: Boolean, onMenu: () -> Unit = {}) {
+private fun WorkspaceRow(name: String, isDefault: Boolean, onMenu: () -> Unit = {}, onNewChat: () -> Unit = {}) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -914,7 +918,7 @@ private fun WorkspaceRow(name: String, isDefault: Boolean, onMenu: () -> Unit = 
         ) {
             RowIcon(DshIcons.ellipsisOutlineRegular, "工作区“$name”的操作", onClick = onMenu)
             if (isDefault) {
-                RowIcon(DshIcons.newChatOutlineRegular, "在“$name”中新建会话")
+                RowIcon(DshIcons.newChatOutlineRegular, "在“$name”中新建会话", onClick = onNewChat)
             }
         }
     }
