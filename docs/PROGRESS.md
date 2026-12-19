@@ -2948,3 +2948,16 @@
 
 - 5x 放慢不能推断正常 300ms/easing；只侧栏开启一条；菜单 fade/tab/dialog/关闭（旧13帧）/滚动未录；帧数/PTS 差2；
   单点亮度无逐像素diff；accept-motion 仍 pending。
+
+## 2026-12-20 · 第 195 轮 — UI 冒烟加轨迹工具详情 dialog（10 PASS，v0.192.0）
+
+### 本轮完成
+
+- tools/ui-smoke.mjs 追加第 9 步：重启→轨迹 tab (230,160)→等800ms→tap(60,685)→等700ms→
+  check trajectory-tool-detail（工具调用详情 / 读取 / 复制 / 关闭）→ 最后重启留 chat。
+- 本轮运行 10 个 PASS（前9 + trajectory-tool-detail）→ UI-SMOKE PASSED exit0；UI-SMOKE.md 更新（步骤/输出/限制）。
+- README v0.192.0/code193；v0.192.0（versionCode 193）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 只加一条轨迹详情断言；仍含静态文本 contains；不覆盖对话摘要 ToolDetailsDialog、文件预览内容、输入/键盘、错误态、无障碍；未接 CI。

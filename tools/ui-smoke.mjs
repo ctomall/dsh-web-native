@@ -97,6 +97,14 @@ async function main() {
   tap(500, 1660);
   await sleep(1400);
   check('terminal', dump(), ['text="终端"', 'Microsoft Windows', 'Ctrl+C', '关闭终端标签']);
+  // 9) trajectory tab → tool call detail dialog (read badge)
+  restart();
+  await sleep(4000);
+  tap(230, 160);
+  await sleep(800);
+  tap(60, 685);
+  await sleep(700);
+  check('trajectory-tool-detail', dump(), ['工具调用详情', '读取', '复制', '关闭']);
   // leave app on fresh chat
   restart();
   await sleep(3000);
