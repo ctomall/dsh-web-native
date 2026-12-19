@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.164.0 — 2026-12-20
+
+- 插件包开关：DshApiClient.pluginSetBundleEnabled（pluginManager/setBundleEnabled {name,enabled}）→ 重新拉 listBundles + inventory 并提示；bundle 行末尾 36×20 开关；真机 inspector-profile 开关 → enabled=true changed=true application=applied warnings=0、插件包 已启用 2→3；再点 → false applied → 2 并回 未启用 · 可选；截图 chat-v144-plugin-bundle-toggle.png。
+
 ## v0.163.0 — 2026-12-20
 
 - 插件包清单：DshApiClient.pluginListBundles（pluginManager/listBundles）→ 29 项（已启用 2、已安装 0）；插件页 summary「插件包 29 项 · 已启用 2 · 已安装 0」+ RealPluginBundleRow（包/name/desc/状态）+ 显示更多插件包 +20；真机 log count=29 enabled=2 installed=0，点 274,2037 后见第 9 项 voice-input；截图 chat-v143-plugin-bundles.png。

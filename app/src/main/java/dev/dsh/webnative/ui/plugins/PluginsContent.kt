@@ -179,6 +179,35 @@ fun PluginsContent(
             Log.w("DshPlugins", "pluginManager/listBundles failed: ${t.javaClass.simpleName}: ${t.message}")
         }
     }
+    fun toggleBundle(bundle: DshPluginBundle) {
+        val conn = connection ?: return
+        if (bundle.name in pluginActionBusy) return
+        pluginActionBusy = pluginActionBusy + bundle.name
+        pluginActionMessage = null
+        pluginScope.launch {
+            try {
+                val result = DshApiClient(conn).pluginSetBundleEnabled(bundle.name, !bundle.enabled)
+                Log.i(
+                    "DshPlugins",
+                    "setBundleEnabled ok: name=${bundle.name} enabled=${result.enabled} changed=${result.changed} " +
+                        "application=${result.application} warnings=${result.warningCount}",
+                )
+                val shownBundles = DshApiClient(conn).pluginListBundles()
+                bundles = shownBundles
+                Log.i(
+                    "DshPlugins",
+                    "pluginManager/listBundles after toggle: count=${shownBundles.size} enabled=${shownBundles.count { it.enabled }}",
+                )
+                inventory = DshApiClient(conn).pluginInventoryList()
+                pluginActionMessage = "已${if (result.enabled) "启用" else "禁用"}插件包 ${bundle.name}（${result.application}）"
+            } catch (t: Throwable) {
+                pluginActionMessage = "插件包切换失败：${t.message ?: "未知错误"}"
+                Log.w("DshPlugins", "setBundleEnabled failed: ${t.javaClass.simpleName}: ${t.message}")
+            } finally {
+                pluginActionBusy = pluginActionBusy - bundle.name
+            }
+        }
+    }
     fun togglePlugin(info: DshPluginInfo) {
         val conn = connection ?: return
         if (info.entryId in pluginActionBusy) return
@@ -261,7 +290,13 @@ fun PluginsContent(
                             lineHeight = 18.sp,
                         )
                         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                            currentBundles.take(bundlesLimit).forEach { bundle -> RealPluginBundleRow(bundle) }
+                            currentBundles.take(bundlesLimit).forEach { bundle ->
+                                RealPluginBundleRow(
+                                    bundle,
+                                    pending = bundle.name in pluginActionBusy,
+                                    onToggle = { toggleBundle(bundle) },
+                                )
+                            }
                         }
                         if (bundlesLimit < currentBundles.size) {
                             Row(
@@ -372,7 +407,11 @@ private fun PluginsHeader() {
 }
 
 @Composable
-private fun RealPluginBundleRow(bundle: DshPluginBundle) {
+private fun RealPluginBundleRow(
+    bundle: DshPluginBundle,
+    pending: Boolean = false,
+    onToggle: (() -> Unit)? = null,
+) {
     Row(
         modifier = Modifier.fillMaxWidth().height(58.dp).padding(vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -416,6 +455,28 @@ private fun RealPluginBundleRow(bundle: DshPluginBundle) {
             fontSize = 9.sp,
             lineHeight = 12.sp,
         )
+        Spacer(Modifier.width(8.dp))
+        Box(
+            modifier = Modifier
+                .width(36.dp)
+                .height(20.dp)
+                .clip(RoundedCornerShape(999.dp))
+                .background(if (bundle.enabled) DshColors.buttonPrimaryFill else DshColors.borderL3)
+                .clickable(enabled = !pending) { onToggle?.invoke() },
+            contentAlignment = if (bundle.enabled) Alignment.CenterEnd else Alignment.CenterStart,
+        ) {
+            if (pending) {
+                Text("…", color = DshColors.buttonPrimaryText, fontSize = 10.sp)
+            } else {
+                Box(
+                    modifier = Modifier
+                        .padding(2.dp)
+                        .size(16.dp)
+                        .clip(CircleShape)
+                        .background(if (bundle.enabled) DshColors.buttonPrimaryText else DshColors.switchThumb),
+                )
+            }
+        }
     }
 }
 

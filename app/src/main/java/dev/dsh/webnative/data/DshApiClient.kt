@@ -729,6 +729,25 @@ class DshApiClient(private val connection: DshConnection) {
         )
     }
 
+    /** `pluginManager/setBundleEnabled` — select or remove a bundle layer (name = package name). */
+    suspend fun pluginSetBundleEnabled(name: String, enabled: Boolean): DshPluginToggleResult =
+        withContext(Dispatchers.IO) {
+            val result = rpcResult(
+                "pluginManager/setBundleEnabled",
+                JSONObject().put("name", name).put("enabled", enabled),
+            )
+            if (!result.optBoolean("ok", false)) {
+                throw IOException("DSH error: ${result.opt("error")?.toString() ?: result.toString().take(200)}")
+            }
+            val value = result.optJSONObject("value") ?: JSONObject()
+            DshPluginToggleResult(
+                enabled = value.optBoolean("enabled", enabled),
+                changed = value.optBoolean("changed", false),
+                application = value.optString("application", ""),
+                warningCount = value.optJSONArray("warnings")?.length() ?: 0,
+            )
+        }
+
     /** `pluginManager/listBundles` — bundles/patch layers available for the current profile. */
     suspend fun pluginListBundles(): List<DshPluginBundle> = withContext(Dispatchers.IO) {
         val result = rpcResult("pluginManager/listBundles", JSONObject())

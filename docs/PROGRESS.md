@@ -2528,3 +2528,20 @@
 ### 未做 / 限制
 
 - bundles 只读（无 setBundleEnabled/install/remove 开关）；未显示 readOnlyReason/rows/availability/version；显示更多 +20；无搜索。
+
+## 2026-12-20 · 第 167 轮 — 插件页 bundle 启用/禁用：pluginManager/setBundleEnabled（v0.164.0）
+
+### 本轮完成
+
+- DshApiClient.pluginSetBundleEnabled(name,enabled) → DshPluginToggleResult；PluginsContent.toggleBundle() 用 pluginActionBusy
+  （key=bundle.name）→ log setBundleEnabled ok + after toggle count=29 enabled=3 → 重新 listBundles + inventory →
+  message 已启用/禁用插件包（applied）；RealPluginBundleRow pending/onToggle + 36×20 开关。
+- 真机 emulator-5556：插件页点 inspector-profile 开关（980,1195）→ enabled=true changed=true application=applied warnings=0
+  → 插件包 29 项 已启用 3 → 同一行移 y1175 再点（980,1199）→ enabled=false applied → 已启用 2 + message 已禁用插件包 …
+  → 状态回 未启用 · 可选；截图 chat-v144-plugin-bundle-toggle.png。
+- 43 单测 + assembleDebug；文档 PLUGIN-BUNDLE-TOGGLE.md；README v0.164.0/code165；v0.164.0（versionCode 165）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 只测 optional inspector-profile 开→关一次；无 readOnlyReason 保护/确认弹窗；warnings 只计数；
+  installBundle/removeBundle/添加/刷新/搜索仍缺；bundle 显示 8+20。
