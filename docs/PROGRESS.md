@@ -2758,7 +2758,7 @@
 - cmd uimode night yes → 重启 → 侧栏 自动化任务 → dark/04-automation.png；
   重启 → 右栏 → dark/05-right-sidebar.png（工作区文件/新建终端/继续已有终端2/全部2 运行中1 已结束1/两卡）；
   点工作区文件 → dark/06-files.png；cmd uimode night no 恢复。无代码改动。
-- 更新 ACCEPT-DARK-THEME.md（第 181 轮补测）；README v0.178.0/code179；v0.178.0（versionCode 179）bump + CHANGELOG，待发版。
+- 更新 ACCEPT-DARK-THEME.md（第 181 轮补测）；README v0.178.0/code179；v0.178.0（versionCode 179）已发布：workflow run `50525623670` 成功；latest manifest 指向 0.178.0（code 179，size 11,760,522，sha256 1b6cc489…）。
 
 ### 未做 / 限制
 
