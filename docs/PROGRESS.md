@@ -2545,3 +2545,18 @@
 
 - 只测 optional inspector-profile 开→关一次；无 readOnlyReason 保护/确认弹窗；warnings 只计数；
   installBundle/removeBundle/添加/刷新/搜索仍缺；bundle 显示 8+20。
+
+## 2026-12-20 · 第 168 轮 — 右侧文件面板多文件标签（v0.165.0）
+
+### 本轮完成
+
+- RightSidebarContent：fileTabs 状态 + openFileTab；列表/搜索点文件改调 openFileTab；preview 分支传 tabs/onSelectTab/onCloseTab；
+  WorkspaceFilePreview 新参数 + 34dp horizontalScroll tab 行（basename、active bgLayer2、× 关闭，关闭 active 切最后剩余或回列表）；
+  返回文件列表不清 tabs。
+- 真机 emulator-5556：右栏工作区→ 打开 _fix_oglocale.py → 返回 → 开 _inspect2.py → 两 tab 同屏；点第一 tab →
+  标题回 _fix_oglocale.py；点第一 tab × → 只剩 _inspect2.py 并自动切到它；点最后 × → 回文件列表；截图 chat-v145-file-tabs.png。
+- 43 单测 + assembleDebug；文档 FILE-TABS.md；README v0.165.0/code166；v0.165.0（versionCode 166）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 只测 2 个 .py；图像/SVG/二进制未逐一；tab 状态只当前组合（不持久化、无上限）；切 tab 重读重 watch；切 session 不清 fileTabs。

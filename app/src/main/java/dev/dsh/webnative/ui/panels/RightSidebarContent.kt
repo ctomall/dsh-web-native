@@ -368,17 +368,30 @@ private fun WorkspaceFilesPanel(
     var loading by remember { mutableStateOf(true) }
     var error by remember { mutableStateOf<String?>(null) }
     var previewPath by remember { mutableStateOf<String?>(null) }
+    var fileTabs by remember { mutableStateOf<List<String>>(emptyList()) }
     var searchOpen by remember { mutableStateOf(false) }
     var searchQuery by remember { mutableStateOf("") }
     var searchResult by remember { mutableStateOf<DshWorkspaceSearchResult?>(null) }
     var searchLoading by remember { mutableStateOf(false) }
     var searchError by remember { mutableStateOf<String?>(null) }
     val scopeId = state.selectedSessionId
+    fun openFileTab(filePath: String) {
+        if (filePath.isBlank()) return
+        if (filePath !in fileTabs) fileTabs = fileTabs + filePath
+        previewPath = filePath
+    }
     if (previewPath != null) {
         WorkspaceFilePreview(
             scopeId = scopeId,
             connection = connection,
             path = previewPath.orEmpty(),
+            tabs = fileTabs,
+            onSelectTab = { previewPath = it },
+            onCloseTab = { closing ->
+                val remaining = fileTabs.filterNot { it == closing }
+                fileTabs = remaining
+                if (previewPath == closing) previewPath = remaining.lastOrNull()
+            },
             onBack = { previewPath = null },
         )
         return
@@ -601,7 +614,7 @@ private fun WorkspaceFilesPanel(
                     WorkspaceEntryRow(DshWorkspaceEntry(match.path, match.type, null)) {
                         searchOpen = false
                         searchQuery = ""
-                        if (match.type == "directory") path = match.path else previewPath = match.path
+                        if (match.type == "directory") path = match.path else openFileTab(match.path)
                     }
                 }
             }
@@ -625,7 +638,7 @@ private fun WorkspaceFilesPanel(
                         if (entry.type == "directory") {
                             path = if (path.isBlank()) entry.name else "$path/${entry.name}"
                         } else {
-                            previewPath = if (path.isBlank()) entry.name else "$path/${entry.name}"
+                            openFileTab(if (path.isBlank()) entry.name else "$path/${entry.name}")
                         }
                     }
                 }
@@ -660,6 +673,9 @@ private fun WorkspaceFilePreview(
     scopeId: String?,
     connection: DshConnection?,
     path: String,
+    tabs: List<String>,
+    onSelectTab: (String) -> Unit,
+    onCloseTab: (String) -> Unit,
     onBack: () -> Unit,
 ) {
     val previewKind = filePreviewKind(path)
@@ -760,6 +776,45 @@ private fun WorkspaceFilePreview(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
+        }
+        if (tabs.isNotEmpty()) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(34.dp)
+                    .horizontalScroll(rememberScrollState())
+                    .padding(horizontal = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                tabs.forEach { tab ->
+                    val active = tab == path
+                    Row(
+                        modifier = Modifier
+                            .padding(end = 4.dp)
+                            .height(28.dp)
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(if (active) DshColors.bgLayer2 else Color.Transparent)
+                            .clickable { onSelectTab(tab) }
+                            .padding(start = 8.dp, end = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            tab.substringAfterLast('/').ifBlank { tab },
+                            color = if (active) DshColors.labelPrimary else DshColors.labelSecondary,
+                            fontSize = 12.sp,
+                            lineHeight = 18.sp,
+                            maxLines = 1,
+                        )
+                        Spacer(Modifier.width(4.dp))
+                        Box(
+                            modifier = Modifier.size(20.dp).clip(RoundedCornerShape(6.dp)).clickable { onCloseTab(tab) },
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text("×", color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 14.sp)
+                        }
+                    }
+                }
+            }
         }
         Box(Modifier.fillMaxWidth().height(1.dp).background(DshColors.borderL3))
         when {

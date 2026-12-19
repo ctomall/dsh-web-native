@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.165.0 — 2026-12-20
+
+- 文件多标签：WorkspaceFilesPanel fileTabs + openFileTab；WorkspaceFilePreview 头部加 34dp 横向 tab 行（basename、active 高亮、× 关闭）；关闭 active 自动切最后剩余或回列表；真机 _fix_oglocale.py → 返回 → _inspect2.py → 两 tab 同屏 → 切第一 tab（标题回 fix）→ 关第一 tab 自动留 inspect → 关最后回列表；截图 chat-v145-file-tabs.png。
+
 ## v0.164.0 — 2026-12-20
 
 - 插件包开关：DshApiClient.pluginSetBundleEnabled（pluginManager/setBundleEnabled {name,enabled}）→ 重新拉 listBundles + inventory 并提示；bundle 行末尾 36×20 开关；真机 inspector-profile 开关 → enabled=true changed=true application=applied warnings=0、插件包 已启用 2→3；再点 → false applied → 2 并回 未启用 · 可选；截图 chat-v144-plugin-bundle-toggle.png。
