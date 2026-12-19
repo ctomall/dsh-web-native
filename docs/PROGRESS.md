@@ -1850,7 +1850,7 @@
 - 真机 emulator-5556：打开工作区文件 → watch open/ready: .；PC 创建 watchprobe.txt → change -> refresh list；
   列表打开时创建 __watchprobe_b.txt → UI 自动出现（dump）；点开预览 v1 → PC 改 v2 → change -> reload preview → UI v2；
   清理 probe 文件；42 单测 + assembleDebug。
-- 文档 FILES-WATCH.md；README v0.121.0/code122；v0.121.0（versionCode 122）bump + CHANGELOG，待发版。
+- 文档 FILES-WATCH.md；README v0.121.0/code122；v0.121.0（versionCode 122）已发布：workflow run `50480101464` 成功；latest manifest 指向 0.121.0（code 122，size 11,547,438，sha256 893cd2ab…）。
 
 ### 未做 / 限制
 
