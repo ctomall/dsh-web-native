@@ -3089,3 +3089,14 @@
 ### 未做 / 限制
 
 - docs-only 交接刷新；8 个 timeline pending 未动（见 HANDOFF）；goal 不标 complete。
+
+## 2026-12-20 · 第 205 轮 — 验收总览文档 + 最终质量门（v0.202.0，docs-only）
+
+### 本轮完成
+
+- 新增 docs/ACCEPTANCE-SUMMARY.md：明确「目标未全部达成」；列当前质量门（47 单测/lint/build/发布）、已有并验证概览、
+  8 个 pending 缺口逐条、建议下一步。README 加链接；无代码改动；v0.202.0（versionCode 203）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only：没有新功能；8 个 pending 保持；不标 complete。

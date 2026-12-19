@@ -1,0 +1,54 @@
+# 验收总览（第 205 轮，v0.202.0 起）
+
+## 结论
+
+**目标未全部达成**，goal 仍保持 active。主要聊天/会话/设置/文件/插件/终端/工具详情页面均有可运行实现，
+并做了大量真机验收、冒烟自动化与发布；但下面「仍未完成」是真实功能或验收缺口，不能视为完成。
+
+## 当前质量门 / 发布
+
+- 47 条 JVM 单测（含 ToolDetailFormattingTest 3 条）、`:app:assembleDebug`、`:app:lintDebug` 通过。
+- 每轮一版本：SemVer minor +1，versionCode +1；GitHub Actions 自动签名 APK + update.json；app 内检查更新/下载/安装。
+- 最近发布：v0.201.0 / code 202（run `50541605837`，sha256 `c99c7512…`）；上一版 v0.200.0 / code 201。
+- 发布 workflow 偶发 Maven Central 429，`gh run rerun <id> --failed` 后成功（180、189 轮）。
+- 47 单测、验收脚本、截图、视频、主进度：`docs/PROGRESS.md`、`docs/UI-SMOKE.md`、
+  `docs/reference/android-screens/`、`docs/reference/android-videos/`。
+
+## 已有并验证（概览）
+
+- **Chat**：真实 session timeline / 历史分页 / Markdown / 流式文本 / GoalBar / StatsDock / Composer / 附件上传（含 inline image）/
+  @ 文件与 session 提及、/ 指令、命令执行 / 模型与权限菜单 / 复制/导出/fork/反馈 / WS follow 重连 / 新会话 / 模式 / 工作区。
+- **会话与工作区**：置顶/重命名/归档/工作区改名删除/排序/新建、本地恢复。
+- **设置**：settings/describe 回填、外观/字号真实主题、API key 保存、Agent 预设默认、
+  打开配置文件 JSON、模型列表读/加/删、deviceHub/list 真实设备。
+- **文件预览**：多文件标签、文本分页、图片/HEIC/SVG、PDF 前 10 页、DOCX/PPTX/XLSX/ODF 文本；
+  workspaceFiles/changes 自动刷新、搜索、路径导航；仍无 TIFF/xls。
+- **插件**：239 inventory 清单 + setPluginEnabled 开关；29 bundles list + setBundleEnabled 开关；刷新；搜索过滤（session→匹配 21/包 5）。
+- **终端**：terminalCreate/attach/close、start 页 terminal/list 继续已有终端、exitCode 筛选 chips、terminal/watch 刷新；
+  键条 Esc/Tab/Ctrl+C/方向 + 多个固定 Ctrl 组合 + 粘滞 Ctrl（A–Z control code）+ 5s 超时。
+- **工具详情**：统一 dialog；两处 dialog 类型 badge（编辑/终端/图片/搜索/读取）+ diff 行高亮 helper；
+  ToolDetailsDialog 参数 JSON 多行缩进、复制全部→已复制；真机验证 搜索/读取 badge、pretty 参数、复制。
+- **动效证据**：关闭侧栏渐变 13 中间帧（128 轮）；5x animator_duration_scale 开启侧栏 37 中间帧 / 11 个亮度值
+  （PTS 49→85 ≈0.954s；194 轮）。
+- **验收**：系统深色 **24 屏**（10 基础 + 1.3 字号 2 + 小屏 10 + 小屏1.3 极端组合 2）；
+  小屏 360×640dp / 1.3 / 小屏1.3 组合 10 页（此前轮）；`tools/ui-smoke.mjs` 13 PASS（8 入口 + 两处 dialog/复制）。
+- **错误态尝试**：airplane-mode / wifi disable 未切断 emulator→host 10.0.2.2，未得到 error UI（188 轮）。
+
+## 仍未完成（timeline 8 个 pending）
+
+1. `gap-settings`：快捷键编辑 / 导入 DeepSeek 会话 / 添加模型提供商 / 语言切换。host `shortcuts` 仅 stopSequenceMs、
+   `locale` keys 空、`llm-pi-ai.providers` schema 复杂。
+2. `gap-files`：TIFF、xls；office 无格式/图片/表格结构、ODS 单元格各自成行。
+3. `gap-terminal`：宽字符/光标覆盖（输出去 ANSI 的纯文本）、失焦取消 Ctrl 等细节；未核对 shell 实际效果。
+4. `gap-motion` / `accept-motion`：菜单 fade、tab、dialog、滚动等其它动效；正常时长/easing 未比对（5x 只是定性）。
+5. `gap-tools`：每类型独立卡；read_image 图像结果；终端/搜索专用视图；diff 高亮仅 helper 单测、复制未回读剪贴板。
+6. `accept-screens`：错误态未触发；其它页小屏 1.3+dark、无障碍、UI 自动化只覆盖文本 contains（不覆盖像素/动效）。
+7. `gap-plugins`：installBundle、removeBundle、添加插件、readOnlyReason。
+
+## 交付建议（下一接手）
+
+- 先把 README / HANDOFF-2026-12-20.md / PROGRESS 末尾读一遍；清单以 timeline pending + 本文件为准。
+- 先补大缺口再做 rounding：settings 需查 host API；plugins install 需要 installBundle/waitForInstall 流；
+  terminal 宽字符需要真正 terminal emulator（当前仅纯文本）；无障碍需 review semantics/contentDescription。
+- 勿把 goal 标 complete；每条新改动保持：单测/lint → 新 docs → PROGRESS/CHANGELOG/README → bump → tag → workflow watch →
+  latest manifest 核对 → release docs commit → timeline → 中文总结。
