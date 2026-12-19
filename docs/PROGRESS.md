@@ -1362,3 +1362,15 @@
 ### 未做 / 限制
 
 - 仅首个 baseline，未持续 follow 增量/重连；选择不持久化；添加工作区仍占位；baseline 前显示静态列表；cwd fallback 仍在。
+
+## 2026-12-19 · 第 87 轮 — 所选工作区本地持久化（v0.87.0）
+
+### 本轮完成
+
+- dsh_ui_prefs 新 selected_workspace + workspaceRestored 门控读写，与 baseline 有序配合。
+- 真机：首次保存 default-workspace；Home 选 erp→prefs erp；force-stop/start 后 prefs 仍 erp，Home 显示 erp。28 单测 + build。
+- 追加 WORKSPACES-REAL.md；v0.87.0（versionCode 88）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 仅本地 title；workspace 删除/改名时回退 default；添加工作区/增量 follow 仍未做。

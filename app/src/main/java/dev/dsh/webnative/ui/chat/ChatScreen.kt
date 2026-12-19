@@ -147,6 +147,7 @@ fun ChatScreen(
     var creatingHomeSession by remember { mutableStateOf(false) }
     var chatFontSize by remember { mutableStateOf(14) }
     var modeRestored by remember { mutableStateOf(false) }
+    var workspaceRestored by remember { mutableStateOf(false) }
     var historyHasMore by remember { mutableStateOf(false) }
     var historyOldestSeq by remember { mutableStateOf<Long?>(null) }
     var loadingEarlier by remember { mutableStateOf(false) }
@@ -159,11 +160,22 @@ fun ChatScreen(
             .getString("selected_mode", null)
         if (!savedMode.isNullOrBlank()) ui = ui.copy(selectedMode = savedMode)
         modeRestored = true
+        val savedWorkspace = context.getSharedPreferences("dsh_ui_prefs", 0)
+            .getString("selected_workspace", null)
+        if (!savedWorkspace.isNullOrBlank()) ui = ui.copy(selectedWorkspace = savedWorkspace)
+        workspaceRestored = true
     }
     LaunchedEffect(ui.selectedMode, modeRestored) {
         if (modeRestored) {
             context.getSharedPreferences("dsh_ui_prefs", 0).edit()
                 .putString("selected_mode", ui.selectedMode)
+                .apply()
+        }
+    }
+    LaunchedEffect(ui.selectedWorkspace, workspaceRestored) {
+        if (workspaceRestored) {
+            context.getSharedPreferences("dsh_ui_prefs", 0).edit()
+                .putString("selected_workspace", ui.selectedWorkspace)
                 .apply()
         }
     }

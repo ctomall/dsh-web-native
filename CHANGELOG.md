@@ -2,6 +2,11 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.87.0 — 2026-12-19
+
+- 所选工作区本地持久化（selected_workspace + workspaceRestored）；真机选 erp 重启 Home 仍显示 erp。
+- 28 单测。
+
 ## v0.86.0 — 2026-12-19
 
 - Home 工作区选择器接真实 workspace/follow baseline（8个真实 title/path）；选 erp 发送 → 新 session cwd=F:\erp。

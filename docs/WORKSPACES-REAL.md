@@ -20,3 +20,12 @@
 - 只用 workspace/follow 的首个 baseline；未持续 follow 后续 rename/create/delete/pin/archive 增量和重连。
 - 选择 workspace 只在内存，不持久化；「添加工作区…」仍 no-op。
 - baseline 失败时退回静态 HOME_WORKSPACES；baseline 前用户可能短暂看到「默认工作区」；cwd 旧 fallback 仍保留。
+
+## v0.87.0：所选工作区本地持久化
+- SharedPreferences dsh_ui_prefs 新 key selected_workspace；同 selected_mode 用 workspaceRestored 门控：
+  - LaunchedEffect(Unit) 读 saved → 非空 ui.copy(selectedWorkspace=saved) → workspaceRestored=true；
+  - LaunchedEffect(ui.selectedWorkspace, workspaceRestored) 在 restored 后写回。
+- 与 baseline 交互：启动 saved=erp 时 baseline titles 含 erp → 保留；saved 无效时 baseline 的 fallback 逻辑会切到 default-workspace 并写回新值。
+- 真机：首次启动保存 selected_workspace=default-workspace；Home 选 erp → prefs=erp；force-stop/start 后 prefs 仍 erp，再进 Home uiautomator 显示「erp | 标准模式」。
+- 28 单测 + assembleDebug 通过。
+- 限制：仅本地 title，不跨设备；baseline 更换 title/删除 workspace 时回退 default；「添加工作区」仍占位、follow 增量仍未接。
