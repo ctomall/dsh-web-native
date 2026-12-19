@@ -2634,7 +2634,7 @@
 - cmd uimode night yes → 重启当前 HEAD APK，截图 dark/01-chat.png（深色 bg/bubble/label/行内代码/composer）、
   dark/02-sidebar.png（深色抽屉 插件/自动化会话）、dark/03-plugins.png（深色插件页 239/208/31、29/2/0、条目）；
   dump 验证页面数据正常；cmd uimode night no 恢复浅色。无代码改动。
-- 文档 ACCEPT-DARK-THEME.md；README v0.170.0/code171；v0.170.0（versionCode 171）bump + CHANGELOG，待发版。
+- 文档 ACCEPT-DARK-THEME.md；README v0.170.0/code171；v0.170.0（versionCode 171）已发布：workflow run `50519440389` 成功；latest manifest 指向 0.170.0（code 171，size 11,744,138，sha256 066114b7…）。
 - 插曲：试过把 tif/tiff 加入 IMAGE_EXTENSIONS + ImageDecoder fallback；BitmapFactory 和 ImageDecoder 均无法解码 TIFF
   （读取文件失败：无法解码图片），随后 git restore 两文件并删除 tiff-probe.tiff；该尝试未提交、不在此版本。
 
