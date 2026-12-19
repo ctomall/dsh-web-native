@@ -2472,7 +2472,7 @@
 - 真机 emulator-5556：push PNG 26437B → 选图 → log image inline staged png 26437 → 空文本发送（V4-Pro）→ 错误
   MODEL_DOES_NOT_SUPPORT_IMAGES（pending 保留）→ 切 DeepSeek-V4.1-Flash → 再发送 → session/prompt ok images=1 →
   模型回复询问要对图片做什么；截图 chat-v140-image-attachment.png。
-- 43 单测 + assembleDebug；文档 IMAGE-ATTACHMENT.md；README v0.160.0/code161；v0.160.0（versionCode 161）bump + CHANGELOG，待发版。
+- 43 单测 + assembleDebug；文档 IMAGE-ATTACHMENT.md；README v0.160.0/code161；v0.160.0（versionCode 161）已发布：workflow run `50511640868` 成功；latest manifest 指向 0.160.0（code 161，size 11,727,750，sha256 7fde12f7…）。
 
 ### 未做 / 限制
 
