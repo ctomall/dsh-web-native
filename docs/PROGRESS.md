@@ -1065,3 +1065,16 @@
 ### 未做 / 限制
 
 - plus 新标签、多终端切换未做；旧 running terminal 不自动清理（需手动关闭）；关闭 kill 不可撤销。
+
+## 2026-12-19 · 第 63 轮 — 终端 IME Send + scrub 单测（v0.63.0）
+
+### 本轮完成
+
+- 终端发送逻辑抽为 sendTerminalCommand；底部 BasicTextField 加 ImeAction.Send + KeyboardActions(onSend) 和按钮复用；行为不变。
+- 真机点输入框输入 echo v63ime → 直接按 Enter → log write seq1/写12、idle refresh 750ms → v63ime 两次；截图 chat-v63-terminal-ime.png。
+- 新增 DshTerminalTextTest 3 条（CSI/OSC/DSR/BEL/CRLF scrub），总单测 23→26 全过；build 通过。
+- 更新 RIGHT-SIDEBAR-TERMINAL.md；v0.63.0（versionCode 64）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 反斜杠/中文输入/粘贴/方向键/Backspace 的 xterm 键盘映射未做；scrub 未处理光标移动/宽字符；其它同前。

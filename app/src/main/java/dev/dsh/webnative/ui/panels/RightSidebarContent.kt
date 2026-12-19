@@ -19,6 +19,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CloseFullscreen
@@ -45,6 +47,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.dsh.webnative.ui.chat.ChatUiState
@@ -691,6 +694,41 @@ private fun TerminalPanel(
             onCloseTab()
         }
     }
+    fun sendTerminalCommand() {
+        val toSend = command
+        if (toSend.isEmpty() || terminalClient == null) return
+        command = ""
+        val wrote = terminalClient?.writeText(toSend + "\r") == true
+        Log.i("DshTerminal", "write command chars=${toSend.length}")
+        if (wrote) {
+            // Re-fetch a fresh attach snapshot once output goes quiet (not a
+            // fixed delay); this makes the latest prompt/output visible even
+            // when live incremental text scrolling is stale.
+            sendToken += 1
+            val token = sendToken
+            terminalActionScope.launch {
+                var lastActivity = terminalActivity
+                var quietMs = 0
+                var elapsed = 0
+                while (elapsed < 8000 && sendToken == token) {
+                    delay(150)
+                    elapsed += 150
+                    val activity = terminalActivity
+                    if (activity != lastActivity) {
+                        lastActivity = activity
+                        quietMs = 0
+                    } else {
+                        quietMs += 150
+                    }
+                    if (elapsed >= 300 && quietMs >= 600) break
+                }
+                if (sendToken == token) {
+                    Log.i("DshTerminal", "idle snapshot refresh token=$token after ${elapsed}ms")
+                    attachEpoch += 1
+                }
+            }
+        }
+    }
     Column(Modifier.fillMaxSize().background(DshColors.bgBase)) {
         Box(Modifier.fillMaxWidth().height(38.dp)) {
             Row(
@@ -780,6 +818,8 @@ private fun TerminalPanel(
                     value = command,
                     onValueChange = { command = it },
                     singleLine = true,
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
+                    keyboardActions = KeyboardActions(onSend = { sendTerminalCommand() }),
                     textStyle = TextStyle(
                         color = DshColors.labelPrimary,
                         fontSize = 13.sp,
@@ -797,40 +837,7 @@ private fun TerminalPanel(
                     .width(54.dp)
                     .clip(RoundedCornerShape(12.dp))
                     .background(if (terminalClient != null && command.isNotEmpty()) DshColors.accent else DshColors.bgLayer3)
-                    .clickable(enabled = terminalClient != null && command.isNotEmpty()) {
-                        val toSend = command
-                        command = ""
-                        val wrote = terminalClient?.writeText(toSend + "\r") == true
-                        Log.i("DshTerminal", "write command chars=${toSend.length}")
-                        if (wrote) {
-                            // Re-fetch a fresh attach snapshot once output goes quiet
-                            // (not a fixed delay); this makes the latest prompt/output
-                            // visible even when live incremental text scrolling is stale.
-                            sendToken += 1
-                            val token = sendToken
-                            terminalActionScope.launch {
-                                var lastActivity = terminalActivity
-                                var quietMs = 0
-                                var elapsed = 0
-                                while (elapsed < 8000 && sendToken == token) {
-                                    delay(150)
-                                    elapsed += 150
-                                    val activity = terminalActivity
-                                    if (activity != lastActivity) {
-                                        lastActivity = activity
-                                        quietMs = 0
-                                    } else {
-                                        quietMs += 150
-                                    }
-                                    if (elapsed >= 300 && quietMs >= 600) break
-                                }
-                                if (sendToken == token) {
-                                    Log.i("DshTerminal", "idle snapshot refresh token=$token after ${elapsed}ms")
-                                    attachEpoch += 1
-                                }
-                            }
-                        }
-                    },
+                    .clickable(enabled = terminalClient != null && command.isNotEmpty(), onClick = { sendTerminalCommand() }),
                 contentAlignment = Alignment.Center,
             ) {
                 Text("发送", color = Color.White, fontSize = 13.sp, lineHeight = 18.sp)

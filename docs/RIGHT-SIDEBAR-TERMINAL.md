@@ -67,3 +67,9 @@
 - TerminalPanel 效果改为：terminalId==null 时调 terminalCreate(scopeId,UUID) 并设置 title；后续 attachEpoch（空闲 snapshot refresh）只复用当前 terminalId，不再 terminalList 找第一个 running。
 - 真机：`55d446b0…` 仍在 running 时点新建终端 → ws open 新 terminal `d16ab70e-d0f1-4d84-a119-d4725e4bd83d`（不是 55d4），界面显示 Windows banner；发送 echo v62new → idle snapshot refresh 750ms → 再次 ws open 同一 d16a id → uiautomator v62new 两次（回显+输出）。截图 chat-v62-new-terminal.png。23 单测 + build。
 - 未做：plus 新标签仍占位；多终端切换/关闭其它旧终端需手动 X；新建产生的旧 running terminal 不会自动清理。
+
+## v0.63.0：键盘 IME Send + 终端 scrub 单测
+- TerminalPanel 发送逻辑提为本地 sendTerminalCommand()；Bottom BasicTextField 加 KeyboardOptions(imeAction=ImeAction.Send) + KeyboardActions(onSend={sendTerminalCommand()})；按钮 clickable 复用同一函数（发送清空/写 write/空闲 watcher 行为不变）。
+- 真机：打开新终端后点输入框，输入 echo v63ime，直接按 Enter（不隐藏键盘）→ log `write seq=1 chars=12`、`write command chars=11`、`idle snapshot refresh token=1 after 750ms` → uiautomator v63ime 两次（命令回显+输出）。截图 `chat-v63-terminal-ime.png`。
+- 新增 DshTerminalTextTest 3 条：CSI 颜色去除+CRLF→LF；OSC 标题剥离+`\r`→换行；DSR `ESC[6n` 与 BEL 去除。总单测 23→**26** 全过；assembleDebug 通过。
+- 未做：反斜杠/中文输入/粘贴/方向键/Backspace 的 xterm 键盘映射仍没有；终端纯文本 scrub 仍未处理光标移动/覆盖/宽字符。

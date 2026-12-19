@@ -2,6 +2,11 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.63.0 — 2026-12-19
+
+- 终端输入框支持 IME Send（Enter 直接发送）；真机 echo v63ime 输出两次。
+- 新增 3 条 terminalPlainText scrub 单测，总单测 26。
+
 ## v0.62.0 — 2026-12-19
 
 - 「新建终端」卡总是 terminalCreate 新终端（不再复用已有 running）；idle 重连仍复用当前 terminalId。
