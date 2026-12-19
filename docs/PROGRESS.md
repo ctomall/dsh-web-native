@@ -2942,7 +2942,7 @@
 - imageio 读 146 帧；ffmpeg showinfo 144 PTS；亮度采样 (330,400)：49–85 帧共有 11 个不同亮度（253→170→159→146→143→139→137→132→130→128→126），
   PTS 49=2.7506s → 85=3.7044s（5x 放慢下约 0.954s）；保存 9 张代表帧 docs/reference/android-screens/motion-open5x/open-*.png
   （open-060 目视半开侧栏 + 变暗 scrim）。
-- 文档 MOTION-OPEN5X.md；README 加链接；v0.191.0（versionCode 192）bump + CHANGELOG，待发版。
+- 文档 MOTION-OPEN5X.md；README 加链接；v0.191.0（versionCode 192）已发布：workflow run `50535146280` 成功；latest manifest 指向 0.191.0（code 192，size 11,760,522，sha256 1250b849…）。
 
 ### 未做 / 限制
 
