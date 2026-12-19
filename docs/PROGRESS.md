@@ -2844,7 +2844,7 @@
   非法/未闭合回退 raw）；ToolCallDetailCard 参数 Text 用它再 ifBlank (空)；新 ToolDetailFormattingTest 第 2 个测试 → 46 单测通过。
 - 真机安装重启 → dump 上轮摘要 y1528/2 项 → 点 500,1560 打开 dialog → 截图 chat-v158-tool-details-pretty-args.png：
   glob 参数三行 { "pattern": "**/upload-probe.txt" }；read 参数换行缩进；badge 搜索/读取仍在。dump 不呈现多行参数文本，以截图为准。
-- 文档 TOOL-ARG-PRETTY.md；README v0.184.0/code185；v0.184.0（versionCode 185）bump + CHANGELOG，待发版。
+- 文档 TOOL-ARG-PRETTY.md；README v0.184.0/code185；v0.184.0（versionCode 185）已发布：workflow run `50529910856` 成功；latest manifest 指向 0.184.0（code 185，size 11,760,522，sha256 3fb4d7a5…）。
 
 ### 未做 / 限制
 
