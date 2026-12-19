@@ -38,3 +38,15 @@
 - 点 工作区文件（500,930）→ `dark/06-files.png`：深色文件列表正常显示。
 - `cmd uimode night no` 恢复（Night mode: no）。
 - 仍缺：settings、terminal 深色正文/键条、dialogs、键盘、错误态、小屏+1.3 的 dark；仍是目视验收，无像素 diff/录屏。
+
+## 第 184 轮补测（v0.181.0，再 2 屏：terminal / settings）
+
+- `cmd uimode night yes` → 重启 → 右栏 attach running e432167d → `dark/07-terminal.png`：terminal 标题/关闭/新建标签、
+  深色终端正文（cmd.exe 输出，含 ^K^N 残留）、键条/输入区深色都正常；dump 首行 `终端 @[100,26][210,75]`，
+  正文 `Microsoft Windows [版本 10.0.26300.10251]…`。
+- 重启 → 左栏（69,66）→ 最底「更多」（145,2332）展开菜单出现 `设置 @[64,1980][139,2033]` → 点 110,2000 →
+  `dark/08-settings.png`：设置标题/打开配置文件/关闭、通用设置/模型/Agent 预设 tabs、语言「中文」dropdown、
+  外观三选（浅色/深色/跟随系统，深色选项文案与卡片可读）、字号大小 14 px、会话偏好（会话默认权限/工作步骤展示）等均为深色。
+- `cmd uimode night no` 恢复（Night mode: no）。
+- 至此系统 dark 已走查 8 屏：chat/sidebar/plugins/automation/right-sidebar/files/terminal/settings。
+  仍缺：dialogs、键盘、错误态、小屏+1.3 的 dark；仍为目视定性验收，无像素 diff / 录屏。

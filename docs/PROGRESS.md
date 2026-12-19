@@ -2794,3 +2794,17 @@
 ### 未做 / 限制
 
 - 只真机看 read→读取 badge；其它类别仅单测；diff 高亮仅 helper 单测无真实 diff 工具视觉；仍是统一详情框非独立卡。
+
+## 2026-12-20 · 第 184 轮 — 验收：系统深色主题再 2 屏（terminal / settings）（v0.181.0）
+
+### 本轮完成
+
+- cmd uimode night yes → 重启 → 右栏 attach e432167d → 截图 dark/07-terminal.png（终端正文/标题/键条/输入区深色正常）；
+  重启 → 左栏 69,66 → 更多 145,2332 → 菜单出现 设置 @[64,1980][139,2033] → 点 110,2000 → dark/08-settings.png
+  （设置标题/tabs/语言中文/外观三选/字号14px/会话偏好等深色可读）→ cmd uimode night no。
+- 更新 ACCEPT-DARK-THEME.md（第 184 轮补测，共 8 屏）；README v0.181.0/code182；v0.181.0（versionCode 182）bump + CHANGELOG，待发版。
+- 无代码改动。
+
+### 未做 / 限制
+
+- 仍缺 dialogs/键盘/错误态/小屏+1.3 的 dark；目视定性验收无像素 diff/录屏。
