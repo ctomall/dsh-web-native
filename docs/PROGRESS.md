@@ -2539,7 +2539,7 @@
 - 真机 emulator-5556：插件页点 inspector-profile 开关（980,1195）→ enabled=true changed=true application=applied warnings=0
   → 插件包 29 项 已启用 3 → 同一行移 y1175 再点（980,1199）→ enabled=false applied → 已启用 2 + message 已禁用插件包 …
   → 状态回 未启用 · 可选；截图 chat-v144-plugin-bundle-toggle.png。
-- 43 单测 + assembleDebug；文档 PLUGIN-BUNDLE-TOGGLE.md；README v0.164.0/code165；v0.164.0（versionCode 165）bump + CHANGELOG，待发版。
+- 43 单测 + assembleDebug；文档 PLUGIN-BUNDLE-TOGGLE.md；README v0.164.0/code165；v0.164.0（versionCode 165）已发布：workflow run `50514692779` 成功；latest manifest 指向 0.164.0（code 165，size 11,744,138，sha256 9f4eb436…）。
 
 ### 未做 / 限制
 
