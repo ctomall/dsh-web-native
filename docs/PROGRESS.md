@@ -1661,3 +1661,17 @@
 ### 未做 / 限制
 
 - activation 只在投影加载时读一次，未订阅 goal/activation-changed 推送；未做 revision 冲突 UI 提示；沿用另一会话共用 emulator-5554 的冲突，故验证换了独立 emulator-5556。
+
+## 2026-12-19 · 第 113 轮 — 会话置顶 / 归档 / 取消归档 + 侧栏行菜单（v0.110.0）
+
+### 本轮完成
+
+- DshApiClient 新增 workspacePinSession / workspaceUnpinSession / workspaceArchiveSession(stopActivity) / workspaceUnarchiveSession（args `{request:{sessionId[,stopActivity]}}`，返回 pinnedSessionIds / archivedSessionIds 全量数组）。
+- ChatScreen：`pinnedSessionIds` / `archivedSessionIds` 状态，refreshWorkspaces 解析 workspace/follow baseline 的这两个数组；置顶/取消置顶/归档/取消归档回调成功用返回值替换数组，失败 Toast + log。
+- SidebarDrawer：行尾 … 从直接重命名改为会话菜单（置顶会话/取消置顶、重命名、归档会话/取消归档）；置顶行显示 pin 图标并排最前（pinnedSessionIds 顺序）；已归档会话移出普通列表，底部「已归档（N）」可展开；归档先确认（运行中「停止并归档」）；新增纯函数 orderSidebarSessions / archivedSidebarSessions。
+- 真机 emulator-5556 / smoke 会话：pinSession ok pinned=3（smoke 到顶 + 已置顶）→ archiveSession ok archived=9（smoke 消失、已归档（1）出现、菜单只有重命名/取消归档）→ unarchiveSession ok archived=8（恢复）→ unpinSession ok pinned=2（回基线顺序）；重命名 dialog 可从菜单打开；截图 chat-v109-session-menu.png。
+- 36 单测（+3 SidebarSessionOrderTest）+ assembleDebug 通过；新增文档 SESSION-MANAGE.md；README v0.110.0/code111；v0.110.0（versionCode 111）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 未订阅 workspace/follow 增量；无「归档所有会话」及完整视图筛选；无撤销 Toast；running 会话的「停止并归档」分支未真机执行；归档当前选中会话仍停留聊天页。

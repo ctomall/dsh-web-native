@@ -63,7 +63,32 @@ private val SIDEBAR_WORKSPACES = listOf(
     "默认工作区",
 )
 
-data class SidebarSessionItem(val id: String, val title: String)
+data class SidebarSessionItem(val id: String, val title: String, val running: Boolean = false)
+
+/**
+ * Sidebar order: pinned sessions first in the Host's pinnedSessionIds order
+ * (newest pin first), then the remaining live sessions in session/list order.
+ * Archived sessions are excluded here and rendered in their own section.
+ */
+fun orderSidebarSessions(
+    sessions: List<SidebarSessionItem>,
+    pinnedSessionIds: List<String>,
+    archivedSessionIds: List<String>,
+): List<SidebarSessionItem> {
+    val archived = archivedSessionIds.toSet()
+    val live = sessions.filter { it.id !in archived }
+    val pinnedSet = pinnedSessionIds.toSet()
+    val pinned = pinnedSessionIds.mapNotNull { id -> live.firstOrNull { it.id == id } }
+    return pinned + live.filter { it.id !in pinnedSet }
+}
+
+fun archivedSidebarSessions(
+    sessions: List<SidebarSessionItem>,
+    archivedSessionIds: List<String>,
+): List<SidebarSessionItem> {
+    val archived = archivedSessionIds.toSet()
+    return sessions.filter { it.id in archived }
+}
 
 private val SIDEBAR_SESSIONS = listOf(
     SidebarSessionItem("sample-0", "用安卓原生复刻 dsh 手机端"),
@@ -91,6 +116,10 @@ fun SidebarDrawer(
     onPluginsClick: () -> Unit = {},
     connection: DshConnection? = null,
     onRenameSession: suspend (String, String) -> String = { _, title -> title },
+    pinnedSessionIds: List<String> = emptyList(),
+    archivedSessionIds: List<String> = emptyList(),
+    onSetPinned: (String, Boolean) -> Unit = { _, _ -> },
+    onSetArchived: (String, Boolean) -> Unit = { _, _ -> },
 ) {
     val swallowInteraction = remember { MutableInteractionSource() }
     val sessionRows = sessions ?: SIDEBAR_SESSIONS
@@ -103,6 +132,9 @@ fun SidebarDrawer(
     var renameText by remember { mutableStateOf("") }
     var renameError by remember { mutableStateOf<String?>(null) }
     var renameBusy by remember { mutableStateOf(false) }
+    var menuTarget by remember { mutableStateOf<SidebarSessionItem?>(null) }
+    var archiveTarget by remember { mutableStateOf<SidebarSessionItem?>(null) }
+    var showArchived by remember { mutableStateOf(false) }
     val renameScope = rememberCoroutineScope()
     LaunchedEffect(searchOpen, query, connection) {
         val q = query.trim()
@@ -130,9 +162,11 @@ fun SidebarDrawer(
         searchLoading = false
     }
     val hitBySession = searchHits.associateBy { it.sessionId }
-    val shownSessions = if (query.isBlank()) sessionRows else {
-        val local = sessionRows.filter { it.title.contains(query, ignoreCase = true) }
-        val content = sessionRows.filter { hitBySession.containsKey(it.id) }
+    val liveSessions = if (sessions == null) sessionRows else orderSidebarSessions(sessionRows, pinnedSessionIds, archivedSessionIds)
+    val archivedSessions = if (sessions == null) emptyList() else archivedSidebarSessions(sessionRows, archivedSessionIds)
+    val shownSessions = if (query.isBlank()) liveSessions else {
+        val local = liveSessions.filter { it.title.contains(query, ignoreCase = true) }
+        val content = liveSessions.filter { hitBySession.containsKey(it.id) }
         (local + content).distinctBy { it.id }
     }
     val activeSessionId = selectedSessionId ?: if (sessions == null) sessionRows.firstOrNull()?.id else null
@@ -173,14 +207,14 @@ fun SidebarDrawer(
         WorkspaceAndSessions(
             modifier = Modifier.weight(1f).fillMaxWidth(),
             sessions = shownSessions,
+            archivedSessions = if (query.isBlank()) archivedSessions else emptyList(),
+            showArchived = showArchived,
+            onToggleArchived = { showArchived = !showArchived },
+            pinnedSessionIds = pinnedSessionIds,
             selectedSessionId = activeSessionId,
             onSessionClick = onSessionClick,
             snippets = hitBySession.mapValues { it.value.snippet },
-            onRename = { item ->
-                renameTarget = item
-                renameText = item.title
-                renameError = null
-            },
+            onOpenMenu = { item -> menuTarget = item },
         )
         BottomMoreRow(onClick = onMoreClick)
         Spacer(Modifier.height(4.dp))
@@ -259,6 +293,124 @@ fun SidebarDrawer(
                 }
             }
         }
+    }
+    val menuItem = menuTarget
+    if (menuItem != null) {
+        val pinned = menuItem.id in pinnedSessionIds
+        val archived = menuItem.id in archivedSessionIds
+        Dialog(onDismissRequest = { menuTarget = null }) {
+            Column(
+                modifier = Modifier
+                    .width(240.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(DshColors.bgLayer1)
+                    .border(0.5.dp, DshColors.borderL3, RoundedCornerShape(16.dp))
+                    .padding(8.dp),
+            ) {
+                Text(
+                    text = menuItem.title,
+                    color = DshColors.labelTertiary,
+                    fontSize = 12.sp,
+                    lineHeight = 18.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                )
+                if (!archived) {
+                    SessionMenuRow(if (pinned) "取消置顶" else "置顶会话") {
+                        menuTarget = null
+                        onSetPinned(menuItem.id, !pinned)
+                    }
+                }
+                SessionMenuRow("重命名") {
+                    menuTarget = null
+                    renameTarget = menuItem
+                    renameText = menuItem.title
+                    renameError = null
+                }
+                if (archived) {
+                    SessionMenuRow("取消归档") {
+                        menuTarget = null
+                        onSetArchived(menuItem.id, false)
+                    }
+                } else {
+                    SessionMenuRow("归档会话") {
+                        menuTarget = null
+                        archiveTarget = menuItem
+                    }
+                }
+            }
+        }
+    }
+    val archiving = archiveTarget
+    if (archiving != null) {
+        Dialog(onDismissRequest = { archiveTarget = null }) {
+            Column(
+                modifier = Modifier
+                    .width(300.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(DshColors.bgLayer1)
+                    .border(0.5.dp, DshColors.borderL3, RoundedCornerShape(16.dp))
+                    .padding(16.dp),
+            ) {
+                Text(
+                    if (archiving.running) "停止并归档此会话？" else "归档此会话？",
+                    color = DshColors.labelPrimary,
+                    fontSize = 15.sp,
+                    lineHeight = 21.sp,
+                )
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    if (archiving.running)
+                        "“${archiving.title}”仍有正在进行的工作。归档会先停止这些工作；之后可在侧栏「已归档」中恢复会话，被停止的工作不会自动继续。"
+                    else
+                        "“${archiving.title}”将从会话列表收起；之后可在侧栏「已归档」中恢复会话。",
+                    color = DshColors.labelSecondary,
+                    fontSize = 13.sp,
+                    lineHeight = 19.sp,
+                )
+                Spacer(Modifier.height(12.dp))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                    Box(
+                        modifier = Modifier
+                            .height(32.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .clickable { archiveTarget = null }
+                            .padding(horizontal = 12.dp),
+                        contentAlignment = Alignment.Center,
+                    ) { Text("取消", color = DshColors.labelSecondary, fontSize = 13.sp, lineHeight = 18.sp) }
+                    Spacer(Modifier.width(4.dp))
+                    Box(
+                        modifier = Modifier
+                            .height(32.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(DshColors.error)
+                            .clickable {
+                                val target = archiving
+                                archiveTarget = null
+                                onSetArchived(target.id, true)
+                            }
+                            .padding(horizontal = 12.dp),
+                        contentAlignment = Alignment.Center,
+                    ) { Text(if (archiving.running) "停止并归档" else "归档", color = Color.White, fontSize = 13.sp, lineHeight = 18.sp) }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SessionMenuRow(label: String, onClick: () -> Unit) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(38.dp)
+            .clip(RoundedCornerShape(10.dp))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 10.dp),
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        Text(label, color = DshColors.labelPrimary, fontSize = 13.sp, lineHeight = 20.sp)
     }
 }
 
@@ -466,11 +618,16 @@ private fun HeaderIcon(icon: ImageVector, description: String, onClick: () -> Un
 private fun WorkspaceAndSessions(
     modifier: Modifier = Modifier,
     sessions: List<SidebarSessionItem>,
-    selectedSessionId: String?,
+    archivedSessions: List<SidebarSessionItem> = emptyList(),
+    showArchived: Boolean = false,
+    onToggleArchived: () -> Unit = {},
+    pinnedSessionIds: List<String> = emptyList(),
+    selectedSessionId: String? = null,
     onSessionClick: (String) -> Unit = {},
     snippets: Map<String, String> = emptyMap(),
-    onRename: (SidebarSessionItem) -> Unit = {},
+    onOpenMenu: (SidebarSessionItem) -> Unit = {},
 ) {
+    val pinnedSet = pinnedSessionIds.toSet()
     Column(modifier.verticalScroll(rememberScrollState())) {
         SIDEBAR_WORKSPACES.forEachIndexed { index, name ->
             if (index > 0) Spacer(Modifier.height(4.dp))
@@ -482,9 +639,43 @@ private fun WorkspaceAndSessions(
                 item.title,
                 selected = item.id == selectedSessionId,
                 snippet = snippets[item.id],
+                pinned = item.id in pinnedSet,
                 onClick = { onSessionClick(item.id) },
-                onRename = { onRename(item) },
+                onOpenMenu = { onOpenMenu(item) },
             )
+        }
+        if (archivedSessions.isNotEmpty()) {
+            Spacer(Modifier.height(8.dp))
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(32.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .clickable(onClick = onToggleArchived),
+                contentAlignment = Alignment.CenterStart,
+            ) {
+                Text(
+                    text = if (showArchived) "已归档（${archivedSessions.size}）· 收起" else "已归档（${archivedSessions.size}）",
+                    color = DshColors.labelTertiary,
+                    fontSize = 12.sp,
+                    lineHeight = 18.sp,
+                    modifier = Modifier.padding(start = 10.dp),
+                )
+            }
+            if (showArchived) {
+                archivedSessions.forEach { item ->
+                    Spacer(Modifier.height(2.dp))
+                    SessionRow(
+                        item.title,
+                        selected = item.id == selectedSessionId,
+                        snippet = null,
+                        pinned = false,
+                        archived = true,
+                        onClick = { onSessionClick(item.id) },
+                        onOpenMenu = { onOpenMenu(item) },
+                    )
+                }
+            }
         }
         Spacer(Modifier.height(16.dp))
     }
@@ -545,8 +736,10 @@ private fun SessionRow(
     title: String,
     selected: Boolean,
     snippet: String? = null,
+    pinned: Boolean = false,
+    archived: Boolean = false,
     onClick: () -> Unit = {},
-    onRename: (() -> Unit)? = null,
+    onOpenMenu: (() -> Unit)? = null,
 ) {
     Box(
         modifier = Modifier
@@ -556,6 +749,14 @@ private fun SessionRow(
             .background(if (selected) DshColors.interactiveHover else Color.Transparent)
             .clickable(onClick = onClick),
     ) {
+        if (pinned) {
+            Icon(
+                imageVector = DshIcons.pinFillRegular,
+                contentDescription = "已置顶",
+                tint = DshColors.labelTertiary,
+                modifier = Modifier.align(Alignment.CenterStart).padding(start = 12.dp).size(12.dp),
+            )
+        }
         if (snippet == null) {
             Text(
                 text = title,
@@ -593,7 +794,7 @@ private fun SessionRow(
                 .align(Alignment.CenterEnd)
                 .padding(end = 7.dp)
                 .size(24.dp)
-                .clickable(enabled = onRename != null) { onRename?.invoke() },
+                .clickable(enabled = onOpenMenu != null) { onOpenMenu?.invoke() },
             contentAlignment = Alignment.Center,
         ) {
             Icon(

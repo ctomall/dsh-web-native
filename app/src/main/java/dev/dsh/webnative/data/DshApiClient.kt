@@ -307,6 +307,50 @@ class DshApiClient(private val connection: DshConnection) {
         workspace?.optString("title", "")?.ifBlank { workspace.optString("path", "") }.orEmpty()
     }
 
+    private fun stringArray(value: JSONObject, key: String): List<String> {
+        val arr = value.optJSONArray(key) ?: return emptyList()
+        return buildList {
+            for (i in 0 until arr.length()) {
+                val s = arr.optString(i, "")
+                if (s.isNotBlank()) add(s)
+            }
+        }
+    }
+
+    /** Pin a Session to the sidebar; returns the new pinnedSessionIds order (newest first). */
+    suspend fun workspacePinSession(sessionId: String): List<String> = withContext(Dispatchers.IO) {
+        val value = rpc(
+            "workspace/pinSession",
+            JSONObject().put("request", JSONObject().put("sessionId", sessionId)),
+        )
+        stringArray(value, "pinnedSessionIds")
+    }
+
+    suspend fun workspaceUnpinSession(sessionId: String): List<String> = withContext(Dispatchers.IO) {
+        val value = rpc(
+            "workspace/unpinSession",
+            JSONObject().put("request", JSONObject().put("sessionId", sessionId)),
+        )
+        stringArray(value, "pinnedSessionIds")
+    }
+
+    /** Archive a Session; with [stopActivity] the Host first stops its running turn/subagents/jobs. */
+    suspend fun workspaceArchiveSession(sessionId: String, stopActivity: Boolean = false): List<String> =
+        withContext(Dispatchers.IO) {
+            val request = JSONObject().put("sessionId", sessionId)
+            if (stopActivity) request.put("stopActivity", true)
+            val value = rpc("workspace/archiveSession", JSONObject().put("request", request))
+            stringArray(value, "archivedSessionIds")
+        }
+
+    suspend fun workspaceUnarchiveSession(sessionId: String): List<String> = withContext(Dispatchers.IO) {
+        val value = rpc(
+            "workspace/unarchiveSession",
+            JSONObject().put("request", JSONObject().put("sessionId", sessionId)),
+        )
+        stringArray(value, "archivedSessionIds")
+    }
+
     /**
      * List direct workspace children. The gateway's workspaceFiles scope id is
      * resolved from the Session id on this Host (`workspaceFileScopeId`).

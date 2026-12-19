@@ -157,6 +157,8 @@ fun ChatScreen(
     var suppressAutoScrollSize by remember { mutableStateOf(-1) }
     var workspaceTitles by remember { mutableStateOf<List<String>>(emptyList()) }
     var workspacePaths by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
+    var pinnedSessionIds by remember { mutableStateOf<List<String>>(emptyList()) }
+    var archivedSessionIds by remember { mutableStateOf<List<String>>(emptyList()) }
     var addWorkspaceDialogOpen by remember { mutableStateOf(false) }
     var addWorkspacePath by remember { mutableStateOf("") }
     var addWorkspaceBusy by remember { mutableStateOf(false) }
@@ -251,7 +253,22 @@ fun ChatScreen(
         try {
             client.connect()
             for (baseline in client.baselines) {
-                val items = baseline.optJSONObject("value")?.optJSONArray("items") ?: continue
+                val baselineValue = baseline.optJSONObject("value") ?: continue
+                val items = baselineValue.optJSONArray("items") ?: continue
+                val pinnedArr = baselineValue.optJSONArray("pinnedSessionIds")
+                val archivedArr = baselineValue.optJSONArray("archivedSessionIds")
+                pinnedSessionIds = buildList {
+                    if (pinnedArr != null) for (i in 0 until pinnedArr.length()) {
+                        val s = pinnedArr.optString(i, "")
+                        if (s.isNotBlank()) add(s)
+                    }
+                }
+                archivedSessionIds = buildList {
+                    if (archivedArr != null) for (i in 0 until archivedArr.length()) {
+                        val s = archivedArr.optString(i, "")
+                        if (s.isNotBlank()) add(s)
+                    }
+                }
                 val pairs = buildList {
                     for (i in 0 until items.length()) {
                         val item = items.optJSONObject(i) ?: continue
@@ -1006,7 +1023,7 @@ fun ChatScreen(
                     }
                 },
                 sessions = ui.sessions.takeIf { it.isNotEmpty() }
-                    ?.map { SidebarSessionItem(it.sessionId, it.displayTitle) },
+                    ?.map { SidebarSessionItem(it.sessionId, it.displayTitle, it.running) },
                 selectedSessionId = ui.selectedSessionId,
                 onSessionClick = { id -> ui = ui.selectSession(id) },
                 onMoreClick = { ui = ui.openAccountMenu() },
@@ -1024,6 +1041,42 @@ fun ChatScreen(
                         title = if (ui.selectedSessionId == id) accepted else ui.title,
                     )
                     accepted
+                },
+                pinnedSessionIds = pinnedSessionIds,
+                archivedSessionIds = archivedSessionIds,
+                onSetPinned = { id, pin ->
+                    val conn = connection
+                    if (conn != null) composerScope.launch {
+                        try {
+                            val ids = if (pin) DshApiClient(conn).workspacePinSession(id)
+                            else DshApiClient(conn).workspaceUnpinSession(id)
+                            pinnedSessionIds = ids
+                            Log.i("DshWorkspace", "workspace/${if (pin) "pinSession" else "unpinSession"} ok: $id pinned=${ids.size}")
+                        } catch (t: Throwable) {
+                            Log.w("DshWorkspace", "workspace/${if (pin) "pinSession" else "unpinSession"} failed: ${t.javaClass.simpleName}: ${t.message}")
+                            Toast.makeText(context, (if (pin) "置顶失败：" else "取消置顶失败：") + (t.message ?: "").take(120), Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                },
+                onSetArchived = { id, archive ->
+                    val conn = connection
+                    if (conn != null) composerScope.launch {
+                        try {
+                            val running = ui.sessions.firstOrNull { it.sessionId == id }?.running == true
+                            val ids = if (archive) DshApiClient(conn).workspaceArchiveSession(id, stopActivity = running)
+                            else DshApiClient(conn).workspaceUnarchiveSession(id)
+                            archivedSessionIds = ids
+                            Log.i("DshWorkspace", "workspace/${if (archive) "archiveSession" else "unarchiveSession"} ok: $id archived=${ids.size}")
+                            if (archive) {
+                                ui = ui.copy(
+                                    sessions = ui.sessions.map { if (it.sessionId == id) it.copy(running = false) else it },
+                                )
+                            }
+                        } catch (t: Throwable) {
+                            Log.w("DshWorkspace", "workspace/${if (archive) "archiveSession" else "unarchiveSession"} failed: ${t.javaClass.simpleName}: ${t.message}")
+                            Toast.makeText(context, (if (archive) "归档失败：" else "取消归档失败：") + (t.message ?: "").take(120), Toast.LENGTH_SHORT).show()
+                        }
+                    }
                 },
             )
         }
