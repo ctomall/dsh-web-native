@@ -1767,7 +1767,7 @@
 - 真机 emulator-5556：侧栏真实 titles（default-workspace 结尾）；erp→ERP2 rename ok + baseline 更新；CDP 还原 erp；
   CDP workspace/create F:\dsh-app → upsert 帧触发 baseline 9 个工作区；UI 删除 dsh-app → delete ok → baseline 8 个、侧栏消失；
   截图 chat-v114-workspace-menu.png；42 单测 + assembleDebug。
-- 文档 WORKSPACE-MENU.md；README v0.116.0/code117；v0.116.0（versionCode 117）bump + CHANGELOG，待发版。
+- 文档 WORKSPACE-MENU.md；README v0.116.0/code117；v0.116.0（versionCode 117）已发布：workflow run `50475878868` 成功；latest manifest 指向 0.116.0（code 117，size 11,531,050，sha256 6e94fb5d…）。
 
 ### 未做 / 限制
 
