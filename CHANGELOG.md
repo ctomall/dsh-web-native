@@ -2,6 +2,11 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.42.0 — 2026-12-19
+
+- WebSocket turn/start、turn/end 驱动 sessions.running 与发送状态：turn/end 立即清 Stop 并触发刷新。
+- HTTP 轮询在 WS 已结束时提前 break；真机 log 验证 turn/end seq=639；单测 20 条。
+
 ## v0.41.0 — 2026-12-19
 
 - WebSocket `/api/remote.mux` + `session/follow` 实时事件接入 v1：持久化事件实时并入 timeline（OkHttp、Cookie、20s ping）。

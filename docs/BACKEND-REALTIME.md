@@ -28,3 +28,11 @@
 - 发送后仍有 1.2s HTTP 轮询和 immediate refresh；WS 目前是并行追加。
 - 隔离参考 host 无 API key，所以未验证成功生成时文本流、工具流、turn/end 正常结束；只验证到错误重试事件。
 - 单测 20 条全过（未新增 WS 单测）。
+
+## v0.42.0：turn/start、turn/end 驱动发送状态
+- ChatScreen 的 WS 事件循环现会改 sessions running 状态：
+  - `turn/start` → 该 session `running=true`；
+  - `turn/end` → `running=false`，若 `sendingSessionId == sid` 立即清空 Stop（不再等 HTTP 轮询 quiet），并 `refreshToken += 1` 重拉 projections+pages，log `turn/end -> Stop cleared & projection refresh: <sid>`。
+- 发送后的 HTTP 轮询保留为兜底；循环每次 delay 后若 `sendingSessionId != sid` 就 break（避免 WS 已结束时继续轮询）。
+- 真机：启动 log `ws open for session-73391...` → 发 `wsend` → 约 22 秒后（宿主 5 次 retry 的错误 turn）log `turn/end -> Stop cleared & projection refresh: ...`、`event turn/end seq=639 rows=640`；uiautomator 显示「发送消息」已回来、`Stop` 消失。
+- 未做/未验证：turn/end 的端到端发生在无 API key 的 host；正常回答 turn 未验；assistant-stream chunk 仍没消费；重连/补偿未做。

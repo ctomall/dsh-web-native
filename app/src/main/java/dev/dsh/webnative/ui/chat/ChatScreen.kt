@@ -243,7 +243,21 @@ fun ChatScreen(
                 if (record.seq <= 0L || ui.selectedSessionId != sid) continue
                 if (ui.historyRecords.any { it.seq == record.seq }) continue
                 val merged = (ui.historyRecords + record).sortedBy { it.seq }
-                ui = ui.copy(historyRecords = merged, timeline = buildTimelineFromHistory(merged))
+                var next = ui.copy(historyRecords = merged, timeline = buildTimelineFromHistory(merged))
+                when (record.type) {
+                    "turn/start" -> next = next.copy(
+                        sessions = next.sessions.map { if (it.sessionId == sid) it.copy(running = true) else it },
+                    )
+                    "turn/end" -> {
+                        next = next.copy(
+                            sessions = next.sessions.map { if (it.sessionId == sid) it.copy(running = false) else it },
+                        )
+                        if (sendingSessionId == sid) sendingSessionId = null
+                        refreshToken += 1
+                        Log.i("DshRealtime", "turn/end -> Stop cleared & projection refresh: $sid")
+                    }
+                }
+                ui = next
                 Log.i("DshRealtime", "event ${record.type} seq=${record.seq} rows=${merged.size}")
             }
         } finally {
@@ -396,6 +410,7 @@ fun ChatScreen(
                                         var quiet = 0
                                         while (attempts < 60 && quiet < 2) {
                                             delay(1200)
+                                            if (sendingSessionId != sid) break
                                             attempts++
                                             refreshToken += 1
                                             val latest = runCatching { DshApiClient(conn).listSessions() }.getOrNull()

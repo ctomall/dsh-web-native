@@ -791,3 +791,16 @@
 
 - 只接持久化 event；assistant-stream chunk 没消费（无逐 token 渲染）；snapshot 未替代 HTTP；无重连/补偿；$events/sessionStatus/projection 实时未接；轮询仍在。
 - 成功回答仍因 host 无 API key 无法验证；其它 UI/设置缺口同 v0.40 审计。
+
+## 2026-12-19 · 第 42 轮 — WS turn 状态驱动 Stop 与刷新（v0.42.0）
+
+### 本轮完成
+
+- WS 事件循环现在处理 turn/start → sessions.running=true；turn/end → running=false、清 sendingSessionId 立即收起 Stop、refreshToken++ 重拉 projections+pages，log `turn/end -> Stop cleared & projection refresh: <sid>`。
+- HTTP 发送轮询保留兜底；每次 delay 后若 sendingSessionId != sid 就 break（WS 结束不再多轮询）。
+- 真机：发 wsend → 约22s（5次retry错误turn）后 log turn/end seq639 → Stop 清掉，uiautomator「发送消息」after。
+- 更新 BACKEND-REALTIME.md；单测 20 条过；v0.42.0（versionCode 43）bump + CHANGELOG，待发版。
+
+### 未做 / 下轮
+
+- assistant-stream chunk 文本仍未消费；没有正常回答验证；重连/补偿/snapshot/projection 实时未接；其它 UI/设置缺口同 v0.40 审计。
