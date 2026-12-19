@@ -1,5 +1,6 @@
 package dev.dsh.webnative.ui.settings
 
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -62,7 +63,10 @@ import androidx.compose.ui.unit.sp
 import dev.dsh.webnative.ui.chat.ChatUiState
 import dev.dsh.webnative.ui.icons.DshIcons
 import dev.dsh.webnative.ui.theme.DshColors
+import dev.dsh.webnative.data.DshApiClient
+import dev.dsh.webnative.data.DshConnection
 import kotlinx.coroutines.launch
+import org.json.JSONObject
 
 private val SettingsBackground = Color(0xFF2C2C2E)
 private val FieldBackground = Color(0xFF353638)
@@ -78,6 +82,14 @@ private val SETTINGS_TABS = listOf(
     SettingsTab("远程连接", DshIcons.apiOutlineRegular, 108.dp),
 )
 
+private data class DshSwitchBinding(val label: String, val ns: String, val field: String)
+
+private val REMOTE_SWITCHES = listOf(
+    DshSwitchBinding("在使用官方模型 API 时上传 Session Log", "session-log-deepseek", "enabled"),
+    DshSwitchBinding("启用新版文件预览", "ui-sidebar-documentpreview", "newFilePreview"),
+    DshSwitchBinding("个性化推荐", "action-cards", "enabled"),
+)
+
 /**
  * Settings dialog (通用设置, top of the page) measured from the live mobile
  * DOM at 390×844 (`docs/reference/measurements/settings-metrics.json`).
@@ -88,13 +100,55 @@ fun SettingsContent(
     state: ChatUiState,
     onStateChange: (ChatUiState) -> Unit,
     connectionUrl: String = "http://127.0.0.1:53999",
+    connection: DshConnection? = null,
 ) {
     var appearance by remember { mutableStateOf("跟随系统") }
     var switches by remember {
         mutableStateOf(setOf("个性化推荐", "显示代码工作视图", "在使用官方模型 API 时上传 Session Log"))
     }
+    var remoteNotice by remember { mutableStateOf<String?>(null) }
+    val settingsScope = rememberCoroutineScope()
     fun toggleSwitch(key: String) {
-        switches = if (key in switches) switches - key else switches + key
+        val wasOn = key in switches
+        val binding = REMOTE_SWITCHES.firstOrNull { it.label == key }
+        if (connection != null && binding != null) {
+            val conn = connection
+            switches = if (wasOn) switches - key else switches + key
+            settingsScope.launch {
+                try {
+                    DshApiClient(conn).settingsUpdate(
+                        binding.ns,
+                        JSONObject().put(binding.field, !wasOn),
+                    )
+                    remoteNotice = null
+                    Log.i("DshSettings", "settings/update ok: ${binding.ns}.${binding.field}=${!wasOn}")
+                } catch (t: Throwable) {
+                    switches = if (wasOn) switches + key else switches - key
+                    remoteNotice = "设置保存失败：${t.message ?: "未知错误"}"
+                    Log.w("DshSettings", "settings/update failed: ${binding.ns}: ${t.message}")
+                }
+            }
+        } else {
+            switches = if (wasOn) switches - key else switches + key
+        }
+    }
+    LaunchedEffect(connection) {
+        val conn = connection ?: return@LaunchedEffect
+        try {
+            val namespaces = DshApiClient(conn).settingsDescribe()
+            var next = switches
+            for (binding in REMOTE_SWITCHES) {
+                val view = namespaces.firstOrNull { it.ns == binding.ns } ?: continue
+                if (!view.value.has(binding.field)) continue
+                next = if (view.value.optBoolean(binding.field)) next + binding.label else next - binding.label
+            }
+            switches = next
+            remoteNotice = null
+            Log.i("DshSettings", "settings/describe ok: namespaces=${namespaces.size}")
+        } catch (t: Throwable) {
+            remoteNotice = "读取设置失败：${t.message ?: "未知错误"}"
+            Log.w("DshSettings", "settings/describe failed: ${t.message}")
+        }
     }
     var tabIndex by remember { mutableStateOf(0) }
     val settingsScroll = rememberScrollState()
@@ -128,6 +182,10 @@ fun SettingsContent(
                             lineHeight = 28.sp,
                             fontWeight = FontWeight.Medium,
                         )
+                        if (remoteNotice != null) {
+                            Spacer(Modifier.height(4.dp))
+                            Text(remoteNotice.orEmpty(), color = DshColors.error, fontSize = 11.sp, lineHeight = 16.sp)
+                        }
                         Spacer(Modifier.height(24.dp))
                         SettingsSectionTitle("常规")
                         Spacer(Modifier.height(10.dp))

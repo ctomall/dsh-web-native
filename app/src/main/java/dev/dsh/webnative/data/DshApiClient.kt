@@ -356,6 +356,29 @@ class DshApiClient(private val connection: DshConnection) {
             value.optString("title", title).ifBlank { title }
         }
 
+    suspend fun settingsDescribe(): List<DshSettingsNamespace> =
+        withContext(Dispatchers.IO) {
+            val value = rpc("settings/describe", JSONObject())
+            val arr = value.optJSONArray("namespaces") ?: JSONArray()
+            val out = mutableListOf<DshSettingsNamespace>()
+            for (i in 0 until arr.length()) {
+                val ns = arr.optJSONObject(i) ?: continue
+                val key = ns.optString("ns", "")
+                if (key.isBlank()) continue
+                out += DshSettingsNamespace(
+                    ns = key,
+                    value = ns.optJSONObject("value") ?: JSONObject(),
+                    revision = ns.optInt("revision", 0),
+                )
+            }
+            out
+        }
+
+    suspend fun settingsUpdate(ns: String, patch: JSONObject): JSONObject =
+        withContext(Dispatchers.IO) {
+            rpc("settings/update", JSONObject().put("ns", ns).put("patch", patch))
+        }
+
     private fun parseTerminalInfo(t: JSONObject): DshTerminalInfo? {
         val id = t.optString("id", "")
         if (id.isBlank()) return null
@@ -419,4 +442,10 @@ data class DshSessionSearchHit(
 data class DshSessionSearchResult(
     val hits: List<DshSessionSearchHit>,
     val hasMore: Boolean,
+)
+
+data class DshSettingsNamespace(
+    val ns: String,
+    val value: JSONObject,
+    val revision: Int,
 )

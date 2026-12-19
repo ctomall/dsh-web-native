@@ -2,6 +2,11 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.51.0 — 2026-12-19
+
+- 通用设置真实读写 v1：settings/describe 校正开关，settings/update 保存上传日志/新版文件预览/个性化推荐映射项；失败回滚提示。
+- 真机上传日志开关 true→false→true + server describe 验证；23 单测。
+
 ## v0.50.0 — 2026-12-19
 
 - 会话重命名 v1：`session/rename` + 侧栏会话省略号打开重命名 Dialog；成功更新当前/列表标题。

@@ -912,3 +912,17 @@
 ### 未做 / 限制
 
 - 省略号直接开重命名 dialog（无菜单）、其它会话操作未做；无长度校验、无 seq 冲突处理、无重新拉 session/list；网页入口视觉未对照。
+
+## 2026-12-19 · 第 51 轮 — 通用设置真实读写 v1（v0.51.0）
+
+### 本轮完成
+
+- 探明 `settings/describe`（33 namespaces）与 `settings/update {ns,patch}`；新增 DshApiClient.settingsDescribe/settingsUpdate + DshSettingsNamespace。
+- SettingsContent 接收 connection；进入时 describe 校正 3 个开关：上传日志↔session-log-deepseek.enabled、新版文件预览↔ui-sidebar-documentpreview.newFilePreview、个性化推荐↔action-cards.enabled（语义映射）。
+- toggleSwitch 对映射项 optimistic 更新→settingsUpdate→成功 log；失败回滚并在通用标题下显示 error；未映射仍本地。
+- 真机：进设置 log `settings/describe ok: namespaces=33`；滚动到「在使用官方模型 API 时上传 Session Log」点 switch：log `settings/update ok: session-log-deepseek.enabled=false`，再点 true；直接 API describe 读到 value/user enabled:true 已恢复。截图 `chat-v51-settings-toggle.png`。
+- 新文档 `SETTINGS-ACTIONS.md`；23 单测 + build；v0.51.0（versionCode 52）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 只有 3 个开关接真 API；外观/字号/下拉/API Key/模型增删/快捷键等仍未做；未传 expectedRevision、无冲突处理、成功后不重 describe；action-cards 映射为推测。
