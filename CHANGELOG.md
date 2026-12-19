@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.145.0 — 2026-12-19
+
+- 自动化任务页 10 秒轮询自动刷新：第二个 LaunchedEffect 循环 scheduleList，列表变动才写 tasks + log auto-refresh；真机 CDP 建/删 AutoRefreshProbe 不碰界面 → auto-refresh total=1/total=0 且卡片出现/清空。
+
 ## v0.144.0 — 2026-12-19
 
 - 自动化任务交付历史：详情 dialog 加「历史」→ schedule/history {request:{id,limit}} → 「交付历史」Dialog（deliveredAt/prompt/targetSessionId/messageId、保留 30 天 / 200 条）；真机 HistProbe records=1 → 显示 → 删除回空；详情 5 按钮 padding 12→8 修「关闭」换行裁切。

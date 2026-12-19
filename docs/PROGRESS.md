@@ -2217,3 +2217,18 @@
 ### 未做 / 限制
 
 - 只取第一页 20 条，before 游标未做加载更多；未测 pruned/unavailable；ISO 时间原样显示；点击记录不跳会话；无自动刷新。
+
+## 2026-12-19 · 第 148 轮 — 自动化任务页：10 秒轮询自动刷新（v0.145.0）
+
+### 本轮完成
+
+- AutomationContent 新增第二个 LaunchedEffect(connection)：while(true) { delay(10_000); scheduleList(); if (list != tasks) { tasks=list;
+  tasksError=null; Log.i("DshAutomation","schedule/list auto-refresh: total=N") } }；异常仅 log.w；离开页面即取消。
+- 真机 emulator-5556：进入自动化页 log total=0 → 不碰 UI，CDP schedule/create AutoRefreshProbe →
+  ~10s 后 log auto-refresh total=1 → dump 卡片 AutoRefreshProbe 出现 → CDP 删除 → ~10s 后 log auto-refresh total=0 →
+  dump「没有已开启的自动化任务」。测试任务已清理。
+- 43 单测 + assembleDebug；文档 AUTOMATION-REFRESH.md；README v0.145.0/code146；v0.145.0（versionCode 146）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 固定 10s 轮询非推送；无手动刷新/刷新指示；历史 dialog 不自动刷新；其它页/后台不轮。

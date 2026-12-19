@@ -65,6 +65,7 @@ import dev.dsh.webnative.ui.chat.ChatUiState
 import dev.dsh.webnative.ui.chat.SidebarOpener
 import dev.dsh.webnative.ui.icons.DshIcons
 import dev.dsh.webnative.ui.theme.DshColors
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 @Immutable
@@ -134,6 +135,23 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
         } catch (t: Throwable) {
             tasksError = t.message ?: "读取自动化任务失败"
             Log.w("DshAutomation", "schedule/list failed: ${t.javaClass.simpleName}: ${t.message}")
+        }
+    }
+    // Auto refresh: poll schedule/list every 10s while the automation page is composed.
+    LaunchedEffect(connection) {
+        val conn = connection ?: return@LaunchedEffect
+        while (true) {
+            delay(10_000)
+            try {
+                val list = DshApiClient(conn).scheduleList()
+                if (list != tasks) {
+                    tasks = list
+                    tasksError = null
+                    Log.i("DshAutomation", "schedule/list auto-refresh: total=${list.size}")
+                }
+            } catch (t: Throwable) {
+                Log.w("DshAutomation", "schedule/list auto-refresh failed: ${t.javaClass.simpleName}: ${t.message}")
+            }
         }
     }
     val shownTasks = tasks.orEmpty().filter { item ->
