@@ -1258,7 +1258,7 @@
 
 - WorkspaceFilesPanel/TerminalPanel 增 onNewTab；right-sidebar 两处 plus 从 clickable{} 改为回 start（browserOpen=false/terminalOpen=false）。
 - 真机：文件 plus [300,33][348,81] → start；终端 plus [390,33][438,81] → start。28 单测 + build。
-- 新文档 RIGHT-SIDEBAR-NEW-TAB.md；v0.78.0（versionCode 79）bump + CHANGELOG，待发版。
+- 新文档 RIGHT-SIDEBAR-NEW-TAB.md；v0.78.0（versionCode 79）已发布：workflow run `50445311780` 成功；latest manifest 指向 0.78.0（code 79，size 11,448,934）。
 
 ### 未做 / 限制
 
