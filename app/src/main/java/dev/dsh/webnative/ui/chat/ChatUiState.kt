@@ -54,6 +54,7 @@ sealed interface ChatTimelineItem {
         override val id: String,
         val label: String,
         override val gapBefore: Dp = 16.dp,
+        val details: List<ToolCallDetail> = emptyList(),
     ) : ChatTimelineItem
 
     data class Error(
@@ -63,6 +64,16 @@ sealed interface ChatTimelineItem {
         override val gapBefore: Dp = 4.dp,
     ) : ChatTimelineItem
 }
+
+/** One raw tool call and its result, kept for the process-summary detail dialog. */
+@Immutable
+data class ToolCallDetail(
+    val callId: String,
+    val name: String,
+    val arguments: String,
+    val resultText: String? = null,
+    val isError: Boolean = false,
+)
 
 /** The frozen 390×844 reference state captured as `docs/reference/screens/07-chat-dark.png`. */
 object SampleChat {

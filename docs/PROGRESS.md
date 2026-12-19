@@ -1723,3 +1723,20 @@
 ### 未做 / 限制
 
 - 只有文档/证据轮；单 session 真实验证，未演练网络错误/限流/断流重试；参考 host 保持设置了该 key（隔离 DSH_HOME）。
+
+## 2026-12-19 · 第 117 轮 — 工具调用详情卡（v0.114.0）
+
+### 本轮完成
+
+- 新增 ToolCallDetail(callId,name,arguments,resultText,isError)；ProcessSummary 增 details 列表（默认空）。
+- DshHistoryMapper：工具集合改 linkedMap<callId, ToolCallDetail>；tool/call 记参数；tool/result 回填结果文本与 isError；flushTools 附 details（label 不变）；实时路径复用同一 mapper。
+- ChatScreen：ProcessSummaryRow 有 details 时显示「N 项 ›」可点开 ToolDetailsDialog（340dp 宽、max 560dp、滚动）；
+  ToolCallDetailCard 显示工具名/失败标记/展开收起、参数与结果等宽文本（折叠 3/4 行，展开全部；空显示「(空)」）。
+- 真机 emulator-5556（V4-Pro，58fb session）：CDP 发 prompt 让模型用 pwsh echo hi；logcat tool/call seq43→job→tool/result seq46→stream→turn/end；
+  UI 出现「执行了命令等 1 项 ›」；点开 dialog 显示 pwsh / 参数 {"command":"echo hi","description":"Echo hi"} / 结果 hi；
+  点展开变收起；截图 chat-v112-tool-details.png。42 单测 + assembleDebug 通过。
+- 文档 TOOL-DETAILS.md；README v0.114.0/code115；v0.114.0（versionCode 115）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 无按工具类型的专用卡（diff/终端/搜索/图片）；image 结果不显示；isError 红字分支未真机验证。

@@ -72,6 +72,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
@@ -1846,7 +1847,7 @@ private fun TimelineContent(items: List<ChatTimelineItem>) {
                     MetaRow(item.time, copyText = item.text, modifier = Modifier.padding(top = 6.dp))
                 }
                 is ChatTimelineItem.Stopped -> StopProcessRow()
-                is ChatTimelineItem.ProcessSummary -> ProcessSummaryRow(item.label)
+                is ChatTimelineItem.ProcessSummary -> ProcessSummaryRow(item.label, details = item.details)
                 is ChatTimelineItem.Error -> TurnErrorBlock(item.title, item.message)
             }
         }
@@ -1933,11 +1934,20 @@ private fun StopProcessRow(modifier: Modifier = Modifier) {
     }
 }
 
-/** "执行了命令，已写入文件，已读取文件等" process summary row. */
+/** "执行了命令，已写入文件，已读取文件等" process summary row. Tap to open tool details. */
 @Composable
-private fun ProcessSummaryRow(text: String, modifier: Modifier = Modifier) {
+private fun ProcessSummaryRow(
+    text: String,
+    modifier: Modifier = Modifier,
+    details: List<ToolCallDetail> = emptyList(),
+) {
+    var showDetails by remember { mutableStateOf(false) }
     Row(
-        modifier = modifier.fillMaxWidth().height(24.dp),
+        modifier = modifier
+            .fillMaxWidth()
+            .height(24.dp)
+            .clip(RoundedCornerShape(6.dp))
+            .clickable(enabled = details.isNotEmpty()) { showDetails = true },
         verticalAlignment = Alignment.CenterVertically,
     ) {
         DshIcon(DshIcons.apiOutlineRegular, DshColors.labelTertiary, Modifier.size(16.dp))
@@ -1951,6 +1961,119 @@ private fun ProcessSummaryRow(text: String, modifier: Modifier = Modifier) {
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )
+        if (details.isNotEmpty()) {
+            Text(
+                text = "${details.size} 项 ›",
+                color = DshColors.labelTertiary,
+                fontSize = 12.sp,
+                lineHeight = 18.sp,
+            )
+        }
+    }
+    if (showDetails) {
+        ToolDetailsDialog(details) { showDetails = false }
+    }
+}
+
+@Composable
+private fun ToolDetailsDialog(details: List<ToolCallDetail>, onDismiss: () -> Unit) {
+    Dialog(onDismissRequest = onDismiss) {
+        Column(
+            modifier = Modifier
+                .width(340.dp)
+                .heightIn(max = 560.dp)
+                .clip(RoundedCornerShape(18.dp))
+                .background(DshColors.bgLayer1)
+                .border(1.dp, DshColors.borderL3, RoundedCornerShape(18.dp))
+                .padding(14.dp),
+        ) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text("工具调用详情", color = DshColors.labelPrimary, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.Medium)
+                Spacer(Modifier.width(6.dp))
+                Text("${details.size} 项", color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 18.sp)
+                Spacer(Modifier.weight(1f))
+                Text(
+                    "关闭",
+                    color = DshColors.accent,
+                    fontSize = 13.sp,
+                    lineHeight = 20.sp,
+                    modifier = Modifier.clickable(onClick = onDismiss).padding(horizontal = 6.dp, vertical = 4.dp),
+                )
+            }
+            Spacer(Modifier.height(8.dp))
+            Column(Modifier.fillMaxWidth().weight(1f, fill = false).verticalScroll(rememberScrollState())) {
+                details.forEach { detail ->
+                    ToolCallDetailCard(detail)
+                    Spacer(Modifier.height(8.dp))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ToolCallDetailCard(detail: ToolCallDetail) {
+    var expanded by remember(detail.callId) { mutableStateOf(false) }
+    val shape = RoundedCornerShape(12.dp)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(DshColors.bgLayer2)
+            .border(0.5.dp, DshColors.borderL2, shape)
+            .padding(10.dp),
+    ) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = detail.name.ifBlank { "工具" },
+                color = DshColors.labelPrimary,
+                fontSize = 12.sp,
+                lineHeight = 18.sp,
+                fontWeight = FontWeight.Medium,
+                fontFamily = FontFamily.Monospace,
+            )
+            if (detail.isError) {
+                Spacer(Modifier.width(6.dp))
+                Text("失败", color = DshColors.error, fontSize = 11.sp, lineHeight = 16.sp)
+            }
+            Spacer(Modifier.weight(1f))
+            Text(
+                text = if (expanded) "收起" else "展开",
+                color = DshColors.accent,
+                fontSize = 11.sp,
+                lineHeight = 16.sp,
+                modifier = Modifier.clickable { expanded = !expanded }.padding(horizontal = 4.dp),
+            )
+        }
+        Spacer(Modifier.height(4.dp))
+        Text("参数", color = DshColors.labelTertiary, fontSize = 11.sp, lineHeight = 16.sp)
+        Text(
+            text = detail.arguments.ifBlank { "(空)" },
+            color = DshColors.labelSecondary,
+            fontSize = 11.sp,
+            lineHeight = 16.sp,
+            fontFamily = FontFamily.Monospace,
+            maxLines = if (expanded) Int.MAX_VALUE else 3,
+            overflow = TextOverflow.Ellipsis,
+        )
+        if (detail.resultText != null) {
+            Spacer(Modifier.height(6.dp))
+            Text(
+                if (detail.isError) "错误输出" else "结果",
+                color = DshColors.labelTertiary,
+                fontSize = 11.sp,
+                lineHeight = 16.sp,
+            )
+            Text(
+                text = detail.resultText.ifEmpty { "(空)" },
+                color = if (detail.isError) DshColors.error else DshColors.labelSecondary,
+                fontSize = 11.sp,
+                lineHeight = 16.sp,
+                fontFamily = FontFamily.Monospace,
+                maxLines = if (expanded) Int.MAX_VALUE else 4,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
     }
 }
 

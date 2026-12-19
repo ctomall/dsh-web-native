@@ -51,15 +51,16 @@ private fun buildTurn(
     end: DshHistoryRecord?,
 ): List<ChatTimelineItem> {
     val out = mutableListOf<ChatTimelineItem>()
-    val tools = mutableSetOf<String>()
+    val tools = linkedMapOf<String, ToolCallDetail>()
     val pendingQuestions = mutableMapOf<String, JSONArray>()
 
     fun flushTools() {
         if (tools.isEmpty()) return
         out += ChatTimelineItem.ProcessSummary(
             id = "history-$turn-process-${out.size}",
-            label = processLabel(tools),
+            label = processLabel(tools.values.map { it.name }.toSet()),
             gapBefore = 12.dp,
+            details = tools.values.toList(),
         )
         tools.clear()
     }
@@ -112,14 +113,29 @@ private fun buildTurn(
                     } catch (_: Exception) {
                     }
                 } else {
-                    tools += record.data.optString("name")
+                    val callId = record.data.optString("callId")
+                    tools[callId.ifBlank { "call-${record.seq}" }] = ToolCallDetail(
+                        callId = callId,
+                        name = record.data.optString("name"),
+                        arguments = record.data.optString("arguments"),
+                    )
                 }
             }
 
             "tool/result" -> {
                 val message = record.data.optJSONObject("message") ?: continue@recordLoop
                 val callId = message.optString("toolCallId")
-                val questions = pendingQuestions.remove(callId) ?: continue@recordLoop
+                val questions = pendingQuestions.remove(callId)
+                if (questions == null) {
+                    val existing = tools[callId]
+                    if (existing != null) {
+                        tools[callId] = existing.copy(
+                            resultText = contentText(message.optJSONArray("content")),
+                            isError = message.optBoolean("isError", false),
+                        )
+                    }
+                    continue@recordLoop
+                }
                 val resultText = contentText(message.optJSONArray("content"))
                 val answerText = displayAnswer(buildAnswerText(questions, resultText))
                 if (answerText.isNotBlank()) {
