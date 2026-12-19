@@ -1990,7 +1990,7 @@
   delete → log schedule/edit delete ok → 重拉 scheduleList → total=0 → 关 dialog 回空状态。
 - 真机 emulator-5556：CDP 建 Runtime Probe（schedule-83c49bf4…）→ 点卡片 dialog 截图 chat-v122-automation-task-dialog.png →
   立即运行 ok → 删除 ok → log total=0 + UI 空状态 + CDP list []。
-- 42 单测 + assembleDebug；文档 AUTOMATION-ACTIONS.md；README v0.130.0/code131；v0.130.0（versionCode 131）bump + CHANGELOG，待发版。
+- 42 单测 + assembleDebug；文档 AUTOMATION-ACTIONS.md；README v0.130.0/code131；v0.130.0（versionCode 131）已发布：workflow run `50487983211` 成功；latest manifest 指向 0.130.0（code 131，size 11,563,822，sha256 39cdaeab…）。
 
 ### 未做 / 限制
 
