@@ -935,7 +935,7 @@
 - DshApiClient：credentialsDescribe→Map<String,DshCredentialInfo>、credentialsSet、credentialsUnset。
 - ModelsSettingsTab(connection)：进入 describe 取 configured；保存调 credentials/set（成功清空字段、configured=true、notice API 密钥已保存，log 只记 ref）；取消清空；失败提示；警告仅 configured=false 且 input 空时显示。
 - 真机：模型 tab log configured=false → 输入 dummy key → 保存 log `credentials/set ok` → UI「API 密钥已保存」→ API describe configured=true/source=file/masked/writable；截图 `chat-v52-apikey.png`；随后 credentials/unset 还原 configured=false。
-- 更新 SETTINGS-ACTIONS.md；23 单测 + build；v0.52.0（versionCode 53）bump + CHANGELOG，待发版。
+- 更新 SETTINGS-ACTIONS.md；23 单测 + build；v0.52.0（versionCode 53）已发布：workflow run `50429458946` 成功；latest manifest 指向 0.52.0（code 53，size 11,416,166）。
 
 ### 未做 / 限制
 
