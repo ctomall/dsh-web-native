@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.pdf.PdfRenderer
 import android.os.ParcelFileDescriptor
+import android.util.Xml
 import android.graphics.Canvas
 import android.util.Log
 import androidx.compose.foundation.Image
@@ -78,8 +79,11 @@ import dev.dsh.webnative.ui.theme.DshThemePreference
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
+import java.io.ByteArrayInputStream
 import java.io.File
 import java.util.UUID
+import java.util.zip.ZipInputStream
+import org.xmlpull.v1.XmlPullParser
 
 private val RightCardBackground: Color get() = DshColors.bgLayer1
 private val RightCardBorder: Color get() = DshColors.borderL3
@@ -752,6 +756,49 @@ private fun WorkspaceFilePreview(
                 Log.w("DshFiles", "pdf preview failed: ${t.javaClass.simpleName}: ${t.message}")
             }
             loading = false
+        } else if (previewKind == FilePreviewKind.Docx) {
+            try {
+                val file = DshApiClient(connection).workspaceFilesReadBytes(scopeId, path)
+                val documentBytes = ZipInputStream(ByteArrayInputStream(file.data)).use { zip ->
+                    var found: ByteArray? = null
+                    while (true) {
+                        val entry = zip.nextEntry ?: break
+                        if (entry.name.replace('\\', '/') == "word/document.xml") {
+                            found = zip.readBytes()
+                            break
+                        }
+                    }
+                    found
+                } ?: throw IllegalStateException("DOCX 缺少 word/document.xml")
+                val parser = Xml.newPullParser()
+                parser.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, false)
+                parser.setInput(ByteArrayInputStream(documentBytes), "UTF-8")
+                val extracted = StringBuilder()
+                var event = parser.eventType
+                while (event != XmlPullParser.END_DOCUMENT) {
+                    if (event == XmlPullParser.START_TAG) {
+                        when (parser.name.substringAfter(':')) {
+                            "t" -> {
+                                extracted.append(parser.nextText())
+                                event = parser.eventType
+                            }
+                            "tab" -> extracted.append('\t')
+                            "br", "cr" -> extracted.append('\n')
+                        }
+                    } else if (event == XmlPullParser.END_TAG && parser.name.substringAfter(':') == "p") {
+                        extracted.append('\n')
+                    }
+                    event = parser.next()
+                }
+                loadedText = extracted.toString().trimEnd('\n')
+                eof = true
+                nextOffset = 1
+                Log.i("DshFiles", "workspaceFiles/docx preview ok: $path bytes=${file.data.size} chars=${loadedText.length}")
+            } catch (t: Throwable) {
+                error = t.message ?: "读取 Word 文档失败"
+                Log.w("DshFiles", "docx preview failed: ${t.javaClass.simpleName}: ${t.message}")
+            }
+            loading = false
         } else if (previewKind == FilePreviewKind.Binary) {
             // The reference document preview shows an unsupported state for known
             // binary containers rather than a garbled text page.
@@ -905,6 +952,15 @@ private fun WorkspaceFilePreview(
                     } else {
                         Text("无法渲染 PDF", color = DshColors.labelTertiary, fontSize = 13.sp, lineHeight = 20.sp)
                     }
+                } else if (previewKind == FilePreviewKind.Docx) {
+                    Text("Word 文档 · 提取文本", color = DshColors.labelTertiary, fontSize = 11.sp, lineHeight = 16.sp)
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        loadedText.ifEmpty { "(空文档)" },
+                        color = DshColors.labelSecondary,
+                        fontSize = 12.sp,
+                        lineHeight = 18.sp,
+                    )
                 } else if (previewKind == FilePreviewKind.Binary) {
                     Text(
                         "该文件为二进制格式，暂不支持预览。",

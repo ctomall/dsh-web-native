@@ -2576,3 +2576,20 @@
 ### 未做 / 限制
 
 - 只支持 PDF；office docx/xlsx/pptx 仍为二进制不支持；PDF 只前 10 页、1.5x 固定、无缩放/翻页/文字选择；未测多页/损坏/加密。
+
+## 2026-12-20 · 第 170 轮 — 文件预览 DOCX 文本提取（v0.167.0）
+
+### 本轮完成
+
+- FilePreviewKind 加 Docx + ext docx → Docx；RightSidebarContent 新 Docx 加载分支：readBytes → ZipInputStream 找
+  word/document.xml（name.replace('\\','/') 兼容）→ XmlPullParser 提取 w:t/tab/br/p 换行 → loadedText；log
+  workspaceFiles/docx preview ok bytes=390 chars=43；渲染分支「Word 文档 · 提取文本」+ 文本。
+- FilePreviewKindTest 更新：report.xlsx 仍 Binary；新增 pdfAndDocxHaveDedicatedPreviewKinds → 44 条单测全部通过。
+- 真机 emulator-5556：PowerShell ZipFile 生成 390B docx-probe.docx → 工作区搜索 docx → 点结果 → log preview ok →
+  UI 三段 Hello DSH DOCX!/第二段：Word 文本提取测试。/Third line → 截图 chat-v147-docx-preview.png；删除探针。
+- 44 单测 + assembleDebug；文档 DOCX-PREVIEW.md；README v0.167.0/code168；v0.167.0（versionCode 168）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 只提取 word/document.xml 纯文本（无格式/图片/表格/编号/页眉页脚）；仅 .docx（非 .doc）；xlsx/pptx 等仍 Binary；
+  大文档整读无分页/搜索；未测加密/损坏 docx。

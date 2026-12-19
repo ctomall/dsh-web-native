@@ -25,8 +25,16 @@ class FilePreviewKindTest {
     fun knownBinaryContainersGetTheUnsupportedState() {
         assertEquals(FilePreviewKind.Binary, filePreviewKind("build/app.apk.zip"))
         assertEquals(FilePreviewKind.Binary, filePreviewKind("music.mp3"))
-        assertEquals(FilePreviewKind.Binary, filePreviewKind("report.docx"))
+        assertEquals(FilePreviewKind.Binary, filePreviewKind("report.xlsx"))
         assertEquals(FilePreviewKind.Binary, filePreviewKind("clips/a.mp4"))
+    }
+
+    @Test
+    fun pdfAndDocxHaveDedicatedPreviewKinds() {
+        assertEquals(FilePreviewKind.Pdf, filePreviewKind("docs/guide.pdf"))
+        assertEquals(FilePreviewKind.Pdf, filePreviewKind("A.PDF"))
+        assertEquals(FilePreviewKind.Docx, filePreviewKind("docs/report.docx"))
+        assertEquals(FilePreviewKind.Docx, filePreviewKind("A.DOCX"))
     }
 
     @Test
