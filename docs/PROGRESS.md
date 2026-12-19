@@ -2976,3 +2976,17 @@
 
 - 未回读剪贴板实际文本（只 UI 状态 + helper 单测）；纯文本拼接非结构化 JSON；已复制无 Toast/超时；
   轨迹 dialog 的复制仍是原 entry.detail 未统一；未测系统粘贴。
+
+## 2026-12-20 · 第 197 轮 — UI 冒烟再加对话摘要 dialog + 复制 → 13 PASS（v0.194.0）
+
+### 本轮完成
+
+- tools/ui-smoke.mjs 追加第 10 步：重启→等4s→断言 chat-process-summary（已搜索代码 / 2 项 ›）→tap(500,1560)→等700ms→
+  断言 tool-details-dialog（工具调用详情/2 项/搜索/读取/复制/关闭）→tap(755,660)→等300ms→断言 tool-details-copied（已复制）→重启留 chat。
+- 本轮 13 个 PASS → UI-SMOKE PASSED exit0；UI-SMOKE.md 更新（步骤/输出/限制标注坐标依赖）。
+- README v0.194.0/code195；v0.194.0（versionCode 195）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 仍文本 contains；不覆盖视觉/颜色/动效/键盘/错误态/无障碍；未接 CI/失败注入；
+  依赖重启后摘要位置 (500,1560) 与复制按钮 (755,660)，会话/文案/文案变化需改脚本。

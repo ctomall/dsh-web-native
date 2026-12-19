@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.194.0 — 2026-12-20
+
+- UI 冒烟再加对话摘要 dialog + 复制：重启→摘要(500,1560)→断言 工具调用详情/2 项/搜索/读取/复制/关闭→点 755,660→断言 已复制；本轮 13 个 PASS → UI-SMOKE PASSED；UI-SMOKE.md 更新。
+
 ## v0.193.0 — 2026-12-20
 
 - ToolDetailsDialog 加「复制」全部详情：toolDetailsAsText（name/参数 pretty/结果或错误输出/失败）→ LocalClipboardManager.setText；按钮 复制→已复制；47 单测（+toolDetailsAsText 测试）；真机 dump 复制 @[706,601][809,722] → 点后 已复制 @[682,601][809,722]，截图 chat-v159-tool-details-copy-all.png；docs/TOOL-COPY-ALL.md。

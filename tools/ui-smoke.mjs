@@ -105,6 +105,16 @@ async function main() {
   tap(60, 685);
   await sleep(700);
   check('trajectory-tool-detail', dump(), ['工具调用详情', '读取', '复制', '关闭']);
+  // 10) chat process summary → ToolDetailsDialog → 复制/已复制
+  restart();
+  await sleep(4000);
+  check('chat-process-summary', dump(), ['已搜索代码', '2 项 ›']);
+  tap(500, 1560);
+  await sleep(700);
+  check('tool-details-dialog', dump(), ['工具调用详情', '2 项', '搜索', '读取', '复制', '关闭']);
+  tap(755, 660);
+  await sleep(300);
+  check('tool-details-copied', dump(), ['已复制']);
   // leave app on fresh chat
   restart();
   await sleep(3000);

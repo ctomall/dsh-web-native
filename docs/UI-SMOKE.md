@@ -1,4 +1,4 @@
-# adb/uiautomator UI 冒烟自动化（v0.188.0 初版 / v0.189.0 6 屏 / v0.190.0 8 入口 / v0.192.0 加轨迹 dialog，第 191-193、195 轮）
+# adb/uiautomator UI 冒烟自动化（v0.188.0 初版 / v0.189.0 6 屏 / v0.190.0 8 入口 / v0.192.0 轨迹 dialog / v0.194.0 对话摘要 dialog+复制，13 PASS，第 191-193、195-197 轮）
 
 ## 前因
 
@@ -25,7 +25,10 @@ accept-screens 仍缺「UI 自动化」。前几轮验收都靠手动 adb tap + 
      `Microsoft Windows`、`Ctrl+C`、`关闭终端标签`。
   9. 重启 → 点 轨迹 tab (230,160) → 等 800ms → 点工具调用行 (60,685) → 等 700ms → 断言 trajectory-tool-detail:
      `工具调用详情`、`读取`、`复制`、`关闭`（打开的是 TrajectoryDetailDialog）。
- 10. 重启 → 等 3s 把 app 留在新 chat；最后打印 `UI-SMOKE PASSED` / `UI-SMOKE FAILED`（exit code）。
+ 10. 重启 → 等 4s → 断言 chat-process-summary: `已搜索代码`、`2 项 ›` → tap (500,1560) → 等 700ms →
+     断言 tool-details-dialog: `工具调用详情`、`2 项`、`搜索`、`读取`、`复制`、`关闭` → tap (755,660) → 等 300ms →
+     断言 tool-details-copied: `已复制`。
+ 11. 重启 → 等 3s 把 app 留在新 chat；最后打印 `UI-SMOKE PASSED` / `UI-SMOKE FAILED`（exit code）。
 - 不改 host 设置、不改插件开关、不改字体/主题；只是冷启 + 导航 + dump。
 
 ## 本次运行（emulator-5556，light/font1.0）
@@ -42,6 +45,9 @@ PASS automation: "text=\"自动化任务\"", "text=\"新建\"", "text=\"已开�
 PASS files: "text=\"文件\"", "text=\"__pycache__\"", "搜索文件"
 PASS terminal: "text=\"终端\"", "Microsoft Windows", "Ctrl+C", "关闭终端标签"
 PASS trajectory-tool-detail: "工具调用详情", "读取", "复制", "关闭"
+PASS chat-process-summary: "已搜索代码", "2 项 ›"
+PASS tool-details-dialog: "工具调用详情", "2 项", "搜索", "读取", "复制", "关闭"
+PASS tool-details-copied: "已复制"
 UI-SMOKE PASSED
 exit=0
 ```
@@ -49,10 +55,12 @@ exit=0
 ## 未做 / 限制
 
 - 覆盖 8 个入口的静态文本存在性（chat、左栏、右栏开始页、plugins、more-menu→settings、automation、files、terminal）
-  + 轨迹工具详情 dialog（`轨迹` tab → 工具调用行），共 10 个 PASS 标签；
-  不覆盖视觉像素/颜色/动效、对话摘要的 ToolDetailsDialog、键盘、错误态、无障碍。
+  + 轨迹工具详情 dialog（`轨迹` tab → 工具调用行）+ 对话摘要 ToolDetailsDialog/复制→已复制，共 13 个 PASS 标签；
+  不覆盖视觉像素/颜色/动效、键盘、错误态、无障碍。
 - 断言是字符串 contains，不校验节点可点击/层级/语义；文案改变会假失败，需同步脚本。
 - 依赖 uiautomator 的 XML 文本（多行参数/无 text 的组件不可见）；未接入 Gradle/CI，仅本地手动执行。
-- 跑过 4 轮（round 191 3 屏 PASS、round 192 扩 6 屏、round 193 扩 8 入口 9 PASS、round 195 加轨迹 dialog 10 PASS），未做连续重复/失败注入测试。
+- 跑过 5 轮（round 191 3 屏 PASS、round 192 扩 6 屏、round 193 扩 8 入口 9 PASS、round 195 加轨迹 dialog 10 PASS、round 197 加对话摘要 dialog/复制 13 PASS），未做连续重复/失败注入测试。
 - files 断言依赖 `__pycache__` 目录存在；terminal 断言依赖 running e432167d 卡在 (500,1660) 以及「Microsoft Windows」正文；
-  trajectory-tool-detail 依赖 轨迹 tab 的首批 tool/call 行在 (60,685) 且 badge 为「读取」；换会话/关闭终端需要更新脚本坐标或标签。
+  trajectory-tool-detail 依赖 轨迹 tab 的首批 tool/call 行在 (60,685) 且 badge 为「读取」；
+  chat-process-summary 依赖重启后滚动底部位置、摘要 `已搜索代码`/`2 项 ›` 在 (500,1560)，tool-details 的 复制按钮依赖坐标 (755,660)；
+  换会话/关闭终端/改文案需要更新脚本坐标或标签。
