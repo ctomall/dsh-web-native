@@ -1251,3 +1251,15 @@
 ### 未做 / 限制
 
 - Home 的「添加工作区…」、Composer 左下「添加文件或调用指令」等 no-op 仍在；仅接通右按钮。
+
+## 2026-12-19 · 第 78 轮 — 右栏文件/终端「新建标签页」+ 按钮（v0.78.0）
+
+### 本轮完成
+
+- WorkspaceFilesPanel/TerminalPanel 增 onNewTab；right-sidebar 两处 plus 从 clickable{} 改为回 start（browserOpen=false/terminalOpen=false）。
+- 真机：文件 plus [300,33][348,81] → start；终端 plus [390,33][438,81] → start。28 单测 + build。
+- 新文档 RIGHT-SIDEBAR-NEW-TAB.md；v0.78.0（versionCode 79）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 实际不是多标签栈；只回 start；当前文件路径/终端 tab 未保留；old terminal 需 X close 才 kill。

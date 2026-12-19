@@ -90,6 +90,7 @@ fun RightSidebarContent(
             connection = connection,
             onCloseTab = { browserOpen = false },
             onCloseSidebar = { onStateChange(state.openChat()) },
+            onNewTab = { browserOpen = false },
         )
         return
     }
@@ -99,6 +100,7 @@ fun RightSidebarContent(
             connection = connection,
             onCloseTab = { terminalOpen = false },
             onCloseSidebar = { onStateChange(state.openChat()) },
+            onNewTab = { terminalOpen = false },
         )
         return
     }
@@ -225,6 +227,7 @@ private fun WorkspaceFilesPanel(
     connection: DshConnection?,
     onCloseTab: () -> Unit,
     onCloseSidebar: () -> Unit,
+    onNewTab: () -> Unit,
 ) {
     var path by remember { mutableStateOf("") }
     var refreshKey by remember { mutableStateOf(0) }
@@ -327,7 +330,7 @@ private fun WorkspaceFilesPanel(
                     }
                 }
                 Spacer(Modifier.width(4.dp))
-                Box(Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable {}, contentAlignment = Alignment.Center) {
+                Box(Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable(onClick = onNewTab), contentAlignment = Alignment.Center) {
                     Icon(DshIcons.plusOutlineMedium, contentDescription = "新建标签页", tint = DshColors.labelSecondary, modifier = Modifier.size(16.dp))
                 }
             }
@@ -615,6 +618,7 @@ private fun TerminalPanel(
     connection: DshConnection?,
     onCloseTab: () -> Unit,
     onCloseSidebar: () -> Unit,
+    onNewTab: () -> Unit,
 ) {
     val scopeId = state.selectedSessionId
     var title by remember { mutableStateOf("终端") }
@@ -765,7 +769,7 @@ private fun TerminalPanel(
                     }
                 }
                 Spacer(Modifier.width(4.dp))
-                Box(Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable {}, contentAlignment = Alignment.Center) {
+                Box(Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable(onClick = onNewTab), contentAlignment = Alignment.Center) {
                     Icon(DshIcons.plusOutlineMedium, contentDescription = "新建标签页", tint = DshColors.labelSecondary, modifier = Modifier.size(16.dp))
                 }
             }
