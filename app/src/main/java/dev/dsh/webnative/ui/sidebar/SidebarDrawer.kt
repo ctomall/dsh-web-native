@@ -26,6 +26,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -38,6 +39,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
 import dev.dsh.webnative.ui.icons.DshBrand
 import dev.dsh.webnative.ui.icons.DshIcons
 import dev.dsh.webnative.ui.theme.DshColors
@@ -45,6 +47,7 @@ import dev.dsh.webnative.data.DshApiClient
 import dev.dsh.webnative.data.DshConnection
 import dev.dsh.webnative.data.DshSessionSearchHit
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 private val SidebarBackground = Color(0xFF1B1B1C)
 private val NewSessionFill = Color(0xFF43454A)
@@ -87,6 +90,7 @@ fun SidebarDrawer(
     onAutomationClick: () -> Unit = {},
     onPluginsClick: () -> Unit = {},
     connection: DshConnection? = null,
+    onRenameSession: suspend (String, String) -> String = { _, title -> title },
 ) {
     val swallowInteraction = remember { MutableInteractionSource() }
     val sessionRows = sessions ?: SIDEBAR_SESSIONS
@@ -95,6 +99,11 @@ fun SidebarDrawer(
     var searchHits by remember { mutableStateOf<List<DshSessionSearchHit>>(emptyList()) }
     var searchLoading by remember { mutableStateOf(false) }
     var searchError by remember { mutableStateOf<String?>(null) }
+    var renameTarget by remember { mutableStateOf<SidebarSessionItem?>(null) }
+    var renameText by remember { mutableStateOf("") }
+    var renameError by remember { mutableStateOf<String?>(null) }
+    var renameBusy by remember { mutableStateOf(false) }
+    val renameScope = rememberCoroutineScope()
     LaunchedEffect(searchOpen, query, connection) {
         val q = query.trim()
         if (!searchOpen || q.isEmpty()) {
@@ -167,9 +176,89 @@ fun SidebarDrawer(
             selectedSessionId = activeSessionId,
             onSessionClick = onSessionClick,
             snippets = hitBySession.mapValues { it.value.snippet },
+            onRename = { item ->
+                renameTarget = item
+                renameText = item.title
+                renameError = null
+            },
         )
         BottomMoreRow(onClick = onMoreClick)
         Spacer(Modifier.height(4.dp))
+    }
+    val target = renameTarget
+    if (target != null) {
+        Dialog(onDismissRequest = { if (!renameBusy) renameTarget = null }) {
+            Column(
+                modifier = Modifier
+                    .width(300.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(DshColors.bgLayer1)
+                    .border(0.5.dp, DshColors.borderL3, RoundedCornerShape(16.dp))
+                    .padding(16.dp),
+            ) {
+                Text("重命名会话", color = DshColors.labelPrimary, fontSize = 15.sp, lineHeight = 21.sp)
+                Spacer(Modifier.height(8.dp))
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(36.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(DshColors.bgLayer2)
+                        .padding(horizontal = 12.dp),
+                    contentAlignment = Alignment.CenterStart,
+                ) {
+                    BasicTextField(
+                        value = renameText,
+                        onValueChange = { renameText = it },
+                        singleLine = true,
+                        textStyle = TextStyle(color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 20.sp),
+                        cursorBrush = SolidColor(DshColors.accent),
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+                if (renameError != null) {
+                    Spacer(Modifier.height(6.dp))
+                    Text("重命名失败：$renameError", color = DshColors.error, fontSize = 11.sp, lineHeight = 16.sp)
+                }
+                Spacer(Modifier.height(12.dp))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                    Box(
+                        modifier = Modifier
+                            .height(32.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .clickable(enabled = !renameBusy) { renameTarget = null }
+                            .padding(horizontal = 12.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text("取消", color = DshColors.labelSecondary, fontSize = 13.sp, lineHeight = 18.sp)
+                    }
+                    Spacer(Modifier.width(4.dp))
+                    Box(
+                        modifier = Modifier
+                            .height(32.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(if (!renameBusy && renameText.isNotBlank()) DshColors.accent else DshColors.bgLayer3)
+                            .clickable(enabled = !renameBusy && renameText.isNotBlank()) {
+                                renameBusy = true
+                                renameError = null
+                                renameScope.launch {
+                                    try {
+                                        onRenameSession(target.id, renameText.trim())
+                                        renameTarget = null
+                                    } catch (t: Throwable) {
+                                        renameError = t.message ?: "重命名失败"
+                                    }
+                                    renameBusy = false
+                                }
+                            }
+                            .padding(horizontal = 12.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text("保存", color = Color.White, fontSize = 13.sp, lineHeight = 18.sp)
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -380,6 +469,7 @@ private fun WorkspaceAndSessions(
     selectedSessionId: String?,
     onSessionClick: (String) -> Unit = {},
     snippets: Map<String, String> = emptyMap(),
+    onRename: (SidebarSessionItem) -> Unit = {},
 ) {
     Column(modifier.verticalScroll(rememberScrollState())) {
         SIDEBAR_WORKSPACES.forEachIndexed { index, name ->
@@ -393,6 +483,7 @@ private fun WorkspaceAndSessions(
                 selected = item.id == selectedSessionId,
                 snippet = snippets[item.id],
                 onClick = { onSessionClick(item.id) },
+                onRename = { onRename(item) },
             )
         }
         Spacer(Modifier.height(16.dp))
@@ -455,6 +546,7 @@ private fun SessionRow(
     selected: Boolean,
     snippet: String? = null,
     onClick: () -> Unit = {},
+    onRename: (() -> Unit)? = null,
 ) {
     Box(
         modifier = Modifier
@@ -497,7 +589,11 @@ private fun SessionRow(
             }
         }
         Box(
-            modifier = Modifier.align(Alignment.CenterEnd).padding(end = 7.dp).size(24.dp),
+            modifier = Modifier
+                .align(Alignment.CenterEnd)
+                .padding(end = 7.dp)
+                .size(24.dp)
+                .clickable(enabled = onRename != null) { onRename?.invoke() },
             contentAlignment = Alignment.Center,
         ) {
             Icon(

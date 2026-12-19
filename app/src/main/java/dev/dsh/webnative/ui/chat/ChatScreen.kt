@@ -544,6 +544,18 @@ fun ChatScreen(
                 onAutomationClick = { ui = ui.openAutomation() },
                 onPluginsClick = { ui = ui.openPlugins() },
                 connection = connection,
+                onRenameSession = { id, newTitle ->
+                    val conn = connection ?: throw IllegalStateException("未连接 DSH")
+                    val accepted = DshApiClient(conn).sessionRename(id, newTitle)
+                    Log.i("DshBackend", "session/rename ok: $id title=$accepted")
+                    ui = ui.copy(
+                        sessions = ui.sessions.map {
+                            if (it.sessionId == id) it.copy(title = accepted) else it
+                        },
+                        title = if (ui.selectedSessionId == id) accepted else ui.title,
+                    )
+                    accepted
+                },
             )
         }
 

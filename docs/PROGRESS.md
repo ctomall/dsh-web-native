@@ -898,3 +898,17 @@
 ### 未做 / 未验证
 
 - 该 Host 禁用了内容索引，snippet 渲染未真实验证；hasMore 未翻页；wstest 无本地命中时空白无空态；搜索 loading/error 非列表内状态。
+
+## 2026-12-19 · 第 50 轮 — 会话重命名 v1（v0.50.0）
+
+### 本轮完成
+
+- 接入 `session/rename {request:{sessionId,title}}` → accepted title；新增 DshApiClient.sessionRename。
+- SidebarDrawer：SessionRow 省略号从装饰变为可点击 → 打开 300 宽圆角 Dialog：标题、预填当前标题 BasicTextField、取消/保存、busy/错误提示、空标题禁用保存。
+- ChatScreen 传 suspend lambda：rename 成功 log `session/rename ok` 并更新 ui.sessions.title + 当前 ui.title。
+- 真机：点首条 ellipsis → dialog 原标题 → 末尾追加 ` V50` → 隐藏键盘 → 保存 → 侧栏标题变 `… V50`；log success；截图 `chat-v50-rename.png`；随后同 API 还原原标题成功（seq665）。23 单测 + build 过。
+- 新文档 `SESSION-RENAME.md`；v0.50.0（versionCode 51）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 省略号直接开重命名 dialog（无菜单）、其它会话操作未做；无长度校验、无 seq 冲突处理、无重新拉 session/list；网页入口视觉未对照。

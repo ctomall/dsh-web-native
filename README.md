@@ -139,6 +139,7 @@ python .\tools\compare_screens.py `
 - `docs/SMOKE-v0.46.md`：工作区文件预览「加载更多」真机验收（v0.46.0）
 - `docs/RIGHT-SIDEBAR-TERMINAL.md`：右侧边栏「新建终端」v1（v0.47.0）
 - `docs/SESSION-SEARCH.md`：侧栏会话搜索（标题 + session/search 内容命中）v1（v0.49.0）
+- `docs/SESSION-RENAME.md`：会话重命名 v1（v0.50.0）
 - `docs/RELEASE.md`：一步一版本发布与在线升级
 - `docs/MOTION.md`：线上过渡规则与安卓落实记录
 - `docs/PROGRESS.md`：逐轮进度与下一步

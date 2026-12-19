@@ -346,6 +346,16 @@ class DshApiClient(private val connection: DshConnection) {
             DshSessionSearchResult(out, value.optBoolean("hasMore", false))
         }
 
+    suspend fun sessionRename(sessionId: String, title: String): String =
+        withContext(Dispatchers.IO) {
+            val args = JSONObject().put(
+                "request",
+                JSONObject().put("sessionId", sessionId).put("title", title),
+            )
+            val value = rpc("session/rename", args)
+            value.optString("title", title).ifBlank { title }
+        }
+
     private fun parseTerminalInfo(t: JSONObject): DshTerminalInfo? {
         val id = t.optString("id", "")
         if (id.isBlank()) return null
