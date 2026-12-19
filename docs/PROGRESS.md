@@ -1492,3 +1492,15 @@
 ### 未做 / 限制
 
 - 未从 host 读回新会话已选模型（投影无该字段，且 host 无路由）；只清旧显示。
+
+## 2026-12-19 · 第 98 轮 — 发布前只读验收（无新版本）
+
+### 本轮完成
+
+- 重新运行 29 单测 + assembleDebug 成功；git fetch 后 local==origin/main=47cf270e，worktree clean。
+- README 相对链接检查 0 missing；最新 release workflow v0.97.0 completed success。
+- 本轮只读验收，无功能代码改动，不发新版本；当前 latest 仍 0.97.0/code98/size 11,465,318。
+
+### 未做 / 限制
+
+- 整体目标仍未完成：成功回答/真实 API 路由、全量设置/终端/文件/workspace 增量、完整 1:1 与 UI 自动化等仍在 REQUIREMENTS-95.md 的未完成清单。
