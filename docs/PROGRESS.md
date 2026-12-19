@@ -1704,3 +1704,22 @@
 ### 未做 / 限制
 
 - upsert/remove/order 仅重取 baseline，未真机验证工作区行变化；未做真实断网演练；工作区菜单动作未做。
+
+## 2026-12-19 · 第 116 轮 — 真实模型链路验证：成功回答 / text-delta / 模型切换（v0.113.0）
+
+### 本轮完成
+
+- 只在隔离参考 host（`.tmp/dsh-ref-home`）通过 CDP `credentials/set` 设置了 `DEEPSEEK_API_KEY`（值来自本机 .credentials.yaml refs；不打印不入库）；
+  models/catalog 由 groups=[] 变为 2 个模型（DeepSeek API：DeepSeek-V4.1-Flash / DeepSeek-V4-Pro），routableProviders=["deepseek-official"]。
+- 重启 app：models/catalog ok: 2 models；模型菜单显示两项；侧栏新会话 → session/create ok session-58fb7e6b…（turns0 steps0）。
+- 输入 prompt 发送：DshRealtime `stream text len=4..30` → assistant/message seq=19 committed → turn/end → projections turns=1 steps=1 tok/s=167 total=16465；
+  UI「已完成，用时 3秒」+ 真实模型回复；截图 chat-v111-real-answer.png。
+- 模型菜单选 DeepSeek-V4-Pro → `session/selectModel ok: deepseek-official/deepseek-v4-pro`，标签随之变化。
+- 再发 `Reply OK`：stream text len=2 → committed → turn/end；UI 出现 model changed 系统提示 +「已完成，用时 2秒」+「OK」；
+  projections turns=2 steps=2 tok/s=141 total=33069 ctx=1%；截图 chat-v111-real-answer-ok.png。
+- 新文档 REAL-MODEL-VERIFICATION.md；README 移除已解决的“成功回答/真实流式未验证”条目（并更新其它已做项）；本轮无代码改动，42 单测沿用；
+  v0.113.0（versionCode 114）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 只有文档/证据轮；单 session 真实验证，未演练网络错误/限流/断流重试；参考 host 保持设置了该 key（隔离 DSH_HOME）。

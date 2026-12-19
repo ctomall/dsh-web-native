@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.113.0 — 2026-12-19
+
+- 真实模型链路验证（隔离参考 host 设 DEEPSEEK_API_KEY，不入库）：models/catalog 2 模型、真实成功回答、7 段 text-delta 流、session/selectModel 切到 DeepSeek-V4-Pro 后回复 OK；无代码改动（文档/证据）。
+
 ## v0.112.0 — 2026-12-19
 
 - workspace/follow 持续增量：常驻 WS 订阅 pinned/archived 帧实时更新侧栏置顶/已归档（外部 pin→置顶、archive→已归档 不再需要手动刷新）；upsert/remove/order 触发 baseline 重取；断线重连退避 1s→10s。
