@@ -1820,3 +1820,20 @@
 ### 未做 / 限制
 
 - 只 iptables 伪造断网，无弱网/真实网络切换；未显示离线提示；reload 用 HTTP 全量（最多20页）非 seq 增量；emulator 仍为 adb root，规则已删、reverse 存在。
+
+## 2026-12-19 · 第 123 轮 — Agent 预设「新任务默认」接真实数据（v0.120.0）
+
+### 本轮完成
+
+- DshApiClient.agentPresetsList → agentPresets/list（presets:[{id,order,isDefault}]）+ DshAgentPresetRow。
+- SettingsContent.AgentPresetsTab(connection)：LaunchedEffect 载入 roster（日志 agentPresets/list ok: … default=…），
+  isDefault → 选中 + 「新任务默认」徽标；点卡片 → settingsUpdate("agent-preset-registry", {selectedDefault:id}) →
+  log settings/update ok → 重新 list 确认；错误红字 presetNotice；presetSaving 防连点；无 connection 静态回退。
+- 实测 agentPresets/select 对已开始会话返回 agent-preset/locked（This session has already started），故只改 new-task default。
+- 真机 emulator-5556：tab 打开 → 5 卡 + 标准模式徽标；点聊天模式 → selectedDefault=chat → 徽标移动（截图 chat-v116-agent-preset-default.png）；
+  点回标准模式 → selectedDefault=standard → 徽标归位；CDP list 确认 isDefault。42 单测 + assembleDebug。
+- 文档 AGENT-PRESET-DEFAULT.md；README v0.120.0/code121；v0.120.0（versionCode 121）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 只改新任务默认；未接 select；title/description 仍本地文案；创建自定义预设等按钮仍占位。

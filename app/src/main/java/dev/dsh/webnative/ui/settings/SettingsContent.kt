@@ -355,7 +355,7 @@ fun SettingsContent(
                         VersionCard()
                     }
                     1 -> ModelsSettingsTab(connection)
-                    2 -> AgentPresetsTab()
+                    2 -> AgentPresetsTab(connection)
                     3 -> RemoteSettingsTab(connectionUrl)
                     else -> {
                         Spacer(Modifier.height(16.dp))
@@ -1406,8 +1406,27 @@ private val AGENT_PRESETS = listOf(
 )
 
 @Composable
-private fun AgentPresetsTab() {
+private fun AgentPresetsTab(connection: DshConnection? = null) {
     var selectedPreset by remember { mutableStateOf("standard") }
+    var presetIds by remember { mutableStateOf<List<String>>(emptyList()) }
+    var presetNotice by remember { mutableStateOf<String?>(null) }
+    var presetSaving by remember { mutableStateOf(false) }
+    val presetScope = rememberCoroutineScope()
+    LaunchedEffect(connection) {
+        val conn = connection ?: return@LaunchedEffect
+        try {
+            val roster = DshApiClient(conn).agentPresetsList()
+            presetIds = roster.sortedBy { it.order }.map { it.id }
+            selectedPreset = roster.firstOrNull { it.isDefault }?.id ?: presetIds.firstOrNull() ?: "standard"
+            Log.i("DshSettings", "agentPresets/list ok: ${presetIds.joinToString("|")} default=$selectedPreset")
+        } catch (t: Throwable) {
+            presetNotice = "读取 Agent 预设失败：${t.message ?: "未知错误"}"
+            Log.w("DshSettings", "agentPresets/list failed: ${t.javaClass.simpleName}: ${t.message}")
+        }
+    }
+    val shownPresets = if (presetIds.isEmpty()) AGENT_PRESETS else presetIds.map { id ->
+        AGENT_PRESETS.firstOrNull { it.id == id } ?: AgentPresetInfo(id, id, "")
+    }
     Column(Modifier.fillMaxWidth()) {
         Text("Agent 预设", color = DshColors.labelPrimary, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.Medium)
         Spacer(Modifier.height(4.dp))
@@ -1417,15 +1436,48 @@ private fun AgentPresetsTab() {
             fontSize = 14.sp,
             lineHeight = 22.sp,
         )
+        if (presetNotice != null) {
+            Spacer(Modifier.height(8.dp))
+            Text(presetNotice!!, color = DshColors.error, fontSize = 12.sp, lineHeight = 18.sp)
+        }
         Spacer(Modifier.height(24.dp))
         Text("内置", color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium)
         Spacer(Modifier.height(10.dp))
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            AGENT_PRESETS.forEach { preset ->
+            shownPresets.forEach { preset ->
                 AgentPresetCard(
                     preset = preset,
                     isDefault = preset.id == selectedPreset,
-                    onSelect = { selectedPreset = preset.id },
+                    onSelect = {
+                        if (!presetSaving && preset.id != selectedPreset) {
+                            val conn = connection
+                            if (conn == null) {
+                                selectedPreset = preset.id
+                            } else {
+                                presetSaving = true
+                                presetNotice = null
+                                presetScope.launch {
+                                    try {
+                                        DshApiClient(conn).settingsUpdate(
+                                            "agent-preset-registry",
+                                            JSONObject().put("selectedDefault", preset.id),
+                                        )
+                                        selectedPreset = preset.id
+                                        Log.i("DshSettings", "settings/update ok: agent-preset-registry.selectedDefault=${preset.id}")
+                                        val refreshed = runCatching { DshApiClient(conn).agentPresetsList() }.getOrNull()
+                                        if (refreshed != null) {
+                                            presetIds = refreshed.sortedBy { it.order }.map { it.id }
+                                            selectedPreset = refreshed.firstOrNull { it.isDefault }?.id ?: preset.id
+                                        }
+                                    } catch (t: Throwable) {
+                                        presetNotice = "保存失败：${t.message ?: "未知错误"}"
+                                        Log.w("DshSettings", "settings/update failed: agent-preset-registry: ${t.message}")
+                                    }
+                                    presetSaving = false
+                                }
+                            }
+                        }
+                    },
                 )
             }
         }

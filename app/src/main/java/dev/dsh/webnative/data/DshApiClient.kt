@@ -584,6 +584,20 @@ class DshApiClient(private val connection: DshConnection) {
             value.optString("title", title).ifBlank { title }
         }
 
+    /** `agentPresets/list` — roster rows (id/order/isDefault) for the new-task default. */
+    suspend fun agentPresetsList(): List<DshAgentPresetRow> = withContext(Dispatchers.IO) {
+        val value = rpc("agentPresets/list", JSONObject())
+        val arr = value.optJSONArray("presets") ?: JSONArray()
+        val out = mutableListOf<DshAgentPresetRow>()
+        for (i in 0 until arr.length()) {
+            val o = arr.optJSONObject(i) ?: continue
+            val id = o.optString("id", "")
+            if (id.isBlank()) continue
+            out += DshAgentPresetRow(id = id, order = o.optInt("order", 0), isDefault = o.optBoolean("isDefault", false))
+        }
+        out
+    }
+
     suspend fun settingsDescribe(): List<DshSettingsNamespace> =
         withContext(Dispatchers.IO) {
             val value = rpc("settings/describe", JSONObject())
@@ -714,6 +728,12 @@ data class DshSettingsNamespace(
     val ns: String,
     val value: JSONObject,
     val revision: Int,
+)
+
+data class DshAgentPresetRow(
+    val id: String,
+    val order: Int,
+    val isDefault: Boolean,
 )
 
 data class DshCredentialInfo(
