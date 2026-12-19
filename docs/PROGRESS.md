@@ -921,7 +921,7 @@
 - SettingsContent 接收 connection；进入时 describe 校正 3 个开关：上传日志↔session-log-deepseek.enabled、新版文件预览↔ui-sidebar-documentpreview.newFilePreview、个性化推荐↔action-cards.enabled（语义映射）。
 - toggleSwitch 对映射项 optimistic 更新→settingsUpdate→成功 log；失败回滚并在通用标题下显示 error；未映射仍本地。
 - 真机：进设置 log `settings/describe ok: namespaces=33`；滚动到「在使用官方模型 API 时上传 Session Log」点 switch：log `settings/update ok: session-log-deepseek.enabled=false`，再点 true；直接 API describe 读到 value/user enabled:true 已恢复。截图 `chat-v51-settings-toggle.png`。
-- 新文档 `SETTINGS-ACTIONS.md`；23 单测 + build；v0.51.0（versionCode 52）bump + CHANGELOG，待发版。
+- 新文档 `SETTINGS-ACTIONS.md`；23 单测 + build；v0.51.0（versionCode 52）已发布：workflow run `50428457080` 成功；latest manifest 指向 0.51.0（code 52，size 11,416,166）。
 
 ### 未做 / 限制
 
