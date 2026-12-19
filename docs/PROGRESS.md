@@ -1515,7 +1515,7 @@
 
 - 文件搜索 result 增加日志 matches/truncated/incomplete；结果列表顶部在 truncated 或 incomplete 时显示小字提示（截断 / 部分目录未搜索）。
 - 真机：搜索 a → log matches=512 truncated=true incomplete=false → uiautomator 文本「结果已截断，请缩小搜索范围」；截图 chat-v101-files-truncated.png。
-- 29 单测 + build；新文档 FILE-SEARCH-TRUNCATION.md；README 同步 v0.98.0/code99；v0.98.0（versionCode 99）bump + CHANGELOG，待发版。
+- 29 单测 + build；新文档 FILE-SEARCH-TRUNCATION.md；README 同步 v0.98.0/code99；v0.98.0（versionCode 99）已发布：workflow run `50461588701` 成功；latest manifest 指向 0.98.0（code 99，size 11,465,318）。
 
 ### 未做 / 限制
 
