@@ -2670,7 +2670,7 @@
 - 真机 emulator-5556：插件页初始 inventory/bundles logs → dump 刷新 @[751,219][798,266] → 点 774,242 →
   refresh requested key=1 → pluginInventory/list ok 239 enabled=208 → listBundles count=29 enabled=2 installed=0 →
   UI 239/208/31 + 29/2/0 仍在；截图 chat-v151-plugins-refresh.png。
-- 44 单测 + assembleDebug；文档 PLUGIN-REFRESH.md；README v0.172.0/code173；v0.172.0（versionCode 173）bump + CHANGELOG，待发版。
+- 44 单测 + assembleDebug；文档 PLUGIN-REFRESH.md；README v0.172.0/code173；v0.172.0（versionCode 173）已发布：workflow run `50520793749` 成功；latest manifest 指向 0.172.0（code 173，size 11,744,138，sha256 ba437d0a…）。
 
 ### 未做 / 限制
 
