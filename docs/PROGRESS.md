@@ -1896,7 +1896,7 @@
 - FontSizeStepper Box widthIn(min=72)+数字 widthIn(min=20)：1.3 显示完整 14。
 - ModelTrigger width(95)→widthIn(min=95)+overflow Ellipsis：1.3 composer 显示 DeepSeek-V4-Pro。
 - 截图 05-chat-after-model-width.png / 06-settings-after-responsive-widths.png；已恢复 font_scale 1.0 并重启正常。
-- 文档 ACCEPT-SIZE-FONT.md 追加第二轮；README v0.124.0/code125；42 单测；v0.124.0（versionCode 125）bump + CHANGELOG，待发版。
+- 文档 ACCEPT-SIZE-FONT.md 追加第二轮；README v0.124.0/code125；42 单测；v0.124.0（versionCode 125）已发布：workflow run `50482511849` 成功；latest manifest 指向 0.124.0（code 125，size 11,547,438，sha256 16577a5d…）。
 
 ### 未做 / 限制
 
