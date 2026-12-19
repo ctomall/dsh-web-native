@@ -1684,7 +1684,7 @@
 - 新增 `filePreviewKind(path)`：png/jpg/jpeg/gif/webp/bmp → Image；参考 unviewable.ts 的二进制容器列表 → Binary；其余 Text。
 - WorkspaceFilePreview：Image 走 readBytes → BitmapFactory → Image 全宽 Fit + 「字节数 · 宽×高」；Binary 显示「该文件为二进制格式，暂不支持预览。」；文本分页原样。
 - 真机 emulator-5556：临时 preview-test.png（244496 字节 1080×2400）→ `DshFiles: workspaceFiles/readBytes ok … bytes=244496`，UI 「图片预览：preview-test.png」「244496 字节 · 1080×2400」，截图 chat-v110-image-preview.png；临时 zip → 二进制占位，截图 chat-v110-binary-preview.png；验证后已删临时文件。
-- 42 单测（+6：DshMultipartTest×3、FilePreviewKindTest×3）+ assembleDebug 通过；新增文档 FILE-BYTES-PREVIEW.md；README v0.111.0/code112；v0.111.0（versionCode 112）bump + CHANGELOG，待发版。
+- 42 单测（+6：DshMultipartTest×3、FilePreviewKindTest×3）+ assembleDebug 通过；新增文档 FILE-BYTES-PREVIEW.md；README v0.111.0/code112；v0.111.0（versionCode 112）已发布：workflow run `50471843302` 成功；latest manifest 指向 0.111.0（code 112，size 11,514,666，sha256 714da6d6…）。
 
 ### 未做 / 限制
 
