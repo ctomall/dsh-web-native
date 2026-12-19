@@ -1073,7 +1073,7 @@
 - 终端发送逻辑抽为 sendTerminalCommand；底部 BasicTextField 加 ImeAction.Send + KeyboardActions(onSend) 和按钮复用；行为不变。
 - 真机点输入框输入 echo v63ime → 直接按 Enter → log write seq1/写12、idle refresh 750ms → v63ime 两次；截图 chat-v63-terminal-ime.png。
 - 新增 DshTerminalTextTest 3 条（CSI/OSC/DSR/BEL/CRLF scrub），总单测 23→26 全过；build 通过。
-- 更新 RIGHT-SIDEBAR-TERMINAL.md；v0.63.0（versionCode 64）bump + CHANGELOG，待发版。
+- 更新 RIGHT-SIDEBAR-TERMINAL.md；v0.63.0（versionCode 64）已发布：workflow run `50436149382` 成功；latest manifest 指向 0.63.0（code 64，size 11,432,550）。
 
 ### 未做 / 限制
 
