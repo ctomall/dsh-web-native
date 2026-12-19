@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -390,13 +391,20 @@ private fun SettingsHeader(onClose: () -> Unit) {
             Box(
                 modifier = Modifier
                     .height(28.dp)
-                    .width(94.dp)
+                    .widthIn(min = 94.dp)
                     .clip(RoundedCornerShape(8.dp))
                     .border(1.dp, DshColors.borderL3, RoundedCornerShape(8.dp))
-                    .clickable {},
+                    .clickable {}
+                    .padding(horizontal = 10.dp),
                 contentAlignment = Alignment.Center,
             ) {
-                Text("打开配置文件", color = DshColors.labelPrimary, fontSize = 12.sp, lineHeight = 18.sp)
+                Text(
+                    "打开配置文件",
+                    color = DshColors.labelPrimary,
+                    fontSize = 12.sp,
+                    lineHeight = 18.sp,
+                    maxLines = 1,
+                )
             }
             Spacer(Modifier.width(8.dp))
             Box(

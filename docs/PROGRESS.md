@@ -1872,3 +1872,18 @@
 ### 未做 / 限制
 
 - 只显示前3（N 为总数）；无 watch 自动刷新；未测已退出终端 attach；仍单标签终端，无并行多标签切换。
+
+## 2026-12-19 · 第 126 轮 — 多尺寸 / 大字号验收第一轮（v0.123.0）
+
+### 本轮完成
+
+- 小屏 360×640dp（wm size 720x1280 + density 320）：聊天/侧栏/设置三个 tab/自动化共 6 张截图 → docs/reference/android-screens/small-360x640/；无崩溃、无关键裁切。
+- 1.3 字体缩放：发现并修 ProcessSummaryRow 固定 height(24.dp)→heightIn(min=24.dp)（完成行不再上下截断）；
+  设置「打开配置文件」width(94.dp)→widthIn(min=94.dp)+padding(horizontal=10.dp)（不再裁成「打开配置文」）。
+- 其余 1.3 裁切记录：语言下拉中文、字号 stepper、tab 4、模型名 DeepSeek-V4、统计 dock ellipsis。截图 docs/reference/android-screens/large-font-130/。
+- 已恢复 wm size reset / density reset / font_scale 1.0；42 单测 + assembleDebug。
+- 文档 ACCEPT-SIZE-FONT.md；README v0.123.0/code124；v0.123.0（versionCode 124）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 只是 accept-screens 的抽样第一轮；剩余 1.3 字号裁切未修；未做全页面 × 多配置逐张对照。

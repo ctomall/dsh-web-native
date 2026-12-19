@@ -1996,7 +1996,7 @@ private fun ProcessSummaryRow(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .height(24.dp)
+            .heightIn(min = 24.dp)
             .clip(RoundedCornerShape(6.dp))
             .clickable(enabled = details.isNotEmpty()) { showDetails = true },
         verticalAlignment = Alignment.CenterVertically,

@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.123.0 — 2026-12-19
+
+- 多尺寸/大字号验收第一轮：360×640dp 小屏抽样 6 页截图正常；1.3 字体缩放发现并修 2 处裁切（完成行固定高度→heightIn(min)=24dp；设置「打开配置文件」固定宽 94dp→widthIn(min)），记录剩余裁切项。
+
 ## v0.122.0 — 2026-12-19
 
 - 右侧边栏开始页接入 terminal/list：显示「继续已有终端（N）」+ 最多 3 张运行中终端卡片，点击 attach 到该终端（不新建）；新建终端仍新建；真机 CDP 建 2 终端 → 列表 → attach snapshot → 新建后 count 3 → 清理。
