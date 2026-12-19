@@ -161,6 +161,7 @@ fun ChatScreen(
     var addWorkspacePath by remember { mutableStateOf("") }
     var addWorkspaceBusy by remember { mutableStateOf(false) }
     var addWorkspaceError by remember { mutableStateOf<String?>(null) }
+    var goalActionPending by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         val savedMode = context.getSharedPreferences("dsh_ui_prefs", 0)
@@ -369,6 +370,16 @@ fun ChatScreen(
                     "cache=${projection.cacheHitPercent}% ctx=${projection.contextPercent}% " +
                     "perm=${projection.permission}",
             )
+            val liveGoal = if (projection.goalId != null) {
+                try {
+                    api.goalGet(selected).also {
+                        Log.i("DshGoal", "goals/get ok: phase=${it?.phase} activation=${it?.activation} rounds=${it?.roundsStarted}/${it?.maxGoalRounds}")
+                    }
+                } catch (t: Throwable) {
+                    Log.w("DshGoal", "goals/get failed: ${t.javaClass.simpleName}: ${t.message}")
+                    null
+                }
+            } else null
             ui = ui.copy(
                 projection = projection,
                 title = projection.title ?: ui.title,
@@ -380,6 +391,7 @@ fun ChatScreen(
                 goalId = projection.goalId,
                 goalRevision = projection.goalRevision,
                 goalPhase = projection.goalPhase,
+                goalActivation = liveGoal?.activation,
                 goalMaxRounds = projection.goalMaxRounds,
                 goalRoundsStarted = projection.goalRoundsStarted,
             )
@@ -542,6 +554,7 @@ fun ChatScreen(
                 goalId = null,
                 goalRevision = 0,
                 goalPhase = null,
+                goalActivation = null,
                 goalMaxRounds = 0,
                 goalRoundsStarted = 0,
                     projection = null,
@@ -771,26 +784,32 @@ fun ChatScreen(
                     ChatComposer(
                         state = ui,
                         isSending = isSending,
+                        goalPending = goalActionPending,
                         onDraftChange = { ui = ui.withDraft(it) },
                         onAttachClick = { ui = ui.withDraft(ui.draft + "@") },
                     onPermissionClick = { ui = ui.togglePermissionMenu() },
                     onModelClick = { ui = ui.toggleModelMenu() },
-                    onGoalEdit = { objective ->
+                    onGoalEdit = { objective, maxRounds ->
                         val conn = connection
                         val sid = ui.selectedSessionId
                         val goalId = ui.goalId
-                        if (conn == null || sid == null || goalId == null) {
+                        if (goalActionPending) {
+                            // A CAS request is already in flight; ignore the repeated tap.
+                        } else if (conn == null || sid == null || goalId == null) {
                             Toast.makeText(context, "当前会话没有可编辑的目标", Toast.LENGTH_SHORT).show()
                         } else {
                             val rev = ui.goalRevision
+                            goalActionPending = true
                             composerScope.launch {
                                 try {
-                                    DshApiClient(conn).goalsEdit(sid, goalId, rev, objective)
-                                    Log.i("DshGoal", "goals/edit ok: $goalId rev=$rev")
+                                    DshApiClient(conn).goalsEdit(sid, goalId, rev, objective, maxRounds)
+                                    Log.i("DshGoal", "goals/edit ok: $goalId rev=$rev max=$maxRounds")
                                     refreshToken += 1
                                 } catch (t: Throwable) {
                                     Log.w("DshGoal", "goals/edit failed: ${t.javaClass.simpleName}: ${t.message}")
                                     Toast.makeText(context, "编辑目标失败：${(t.message ?: "").take(140)}", Toast.LENGTH_SHORT).show()
+                                } finally {
+                                    goalActionPending = false
                                 }
                             }
                         }
@@ -799,10 +818,13 @@ fun ChatScreen(
                         val conn = connection
                         val sid = ui.selectedSessionId
                         val goalId = ui.goalId
-                        if (conn == null || sid == null || goalId == null) {
+                        if (goalActionPending) {
+                            // ignore repeated taps while a goal mutation is in flight
+                        } else if (conn == null || sid == null || goalId == null) {
                             Toast.makeText(context, "当前会话没有可清除的目标", Toast.LENGTH_SHORT).show()
                         } else {
                             val rev = ui.goalRevision
+                            goalActionPending = true
                             composerScope.launch {
                                 try {
                                     DshApiClient(conn).goalsClear(sid, goalId, rev)
@@ -811,6 +833,8 @@ fun ChatScreen(
                                 } catch (t: Throwable) {
                                     Log.w("DshGoal", "goals/clear failed: ${t.javaClass.simpleName}: ${t.message}")
                                     Toast.makeText(context, "清除目标失败：${(t.message ?: "").take(140)}", Toast.LENGTH_SHORT).show()
+                                } finally {
+                                    goalActionPending = false
                                 }
                             }
                         }
@@ -819,10 +843,13 @@ fun ChatScreen(
                         val conn = connection
                         val sid = ui.selectedSessionId
                         val goalId = ui.goalId
-                        if (conn == null || sid == null || goalId == null) {
+                        if (goalActionPending) {
+                            // ignore repeated taps while a goal mutation is in flight
+                        } else if (conn == null || sid == null || goalId == null) {
                             Toast.makeText(context, "当前会话没有可恢复的目标", Toast.LENGTH_SHORT).show()
                         } else {
                             val rev = ui.goalRevision
+                            goalActionPending = true
                             composerScope.launch {
                                 try {
                                     DshApiClient(conn).goalsResume(sid, goalId, rev)
@@ -831,6 +858,33 @@ fun ChatScreen(
                                 } catch (t: Throwable) {
                                     Log.w("DshGoal", "goals/resume failed: ${t.javaClass.simpleName}: ${t.message}")
                                     Toast.makeText(context, "恢复目标失败：${(t.message ?: "").take(140)}", Toast.LENGTH_SHORT).show()
+                                } finally {
+                                    goalActionPending = false
+                                }
+                            }
+                        }
+                    },
+                    onGoalPause = {
+                        val conn = connection
+                        val sid = ui.selectedSessionId
+                        val goalId = ui.goalId
+                        if (goalActionPending) {
+                            // ignore repeated taps while a goal mutation is in flight
+                        } else if (conn == null || sid == null || goalId == null) {
+                            Toast.makeText(context, "当前会话没有可暂停的目标", Toast.LENGTH_SHORT).show()
+                        } else {
+                            val rev = ui.goalRevision
+                            goalActionPending = true
+                            composerScope.launch {
+                                try {
+                                    DshApiClient(conn).goalsPause(sid, goalId, rev)
+                                    Log.i("DshGoal", "goals/pause ok: $goalId rev=$rev")
+                                    refreshToken += 1
+                                } catch (t: Throwable) {
+                                    Log.w("DshGoal", "goals/pause failed: ${t.javaClass.simpleName}: ${t.message}")
+                                    Toast.makeText(context, "暂停目标失败：${(t.message ?: "").take(140)}", Toast.LENGTH_SHORT).show()
+                                } finally {
+                                    goalActionPending = false
                                 }
                             }
                         }
@@ -934,6 +988,7 @@ fun ChatScreen(
                                 goalId = null,
                                 goalRevision = 0,
                                 goalPhase = null,
+                                goalActivation = null,
                                 goalMaxRounds = 0,
                                 goalRoundsStarted = 0,
                                     projection = null,
@@ -1831,22 +1886,29 @@ private fun TurnErrorBlock(
 private fun ChatComposer(
     state: ChatUiState,
     isSending: Boolean = false,
+    goalPending: Boolean = false,
     onDraftChange: (String) -> Unit,
     onAttachClick: () -> Unit,
     onPermissionClick: () -> Unit,
     onModelClick: () -> Unit,
     onSend: () -> Unit,
-    onGoalEdit: (String) -> Unit = {},
+    onGoalEdit: (String, Int?) -> Unit = { _, _ -> },
     onGoalClear: () -> Unit = {},
     onGoalResume: () -> Unit = {},
+    onGoalPause: () -> Unit = {},
 ) {
     Column(Modifier.fillMaxWidth()) {
-        if (state.goalObjective != null || state.sessions.isEmpty()) {
+        if ((state.goalObjective != null || state.sessions.isEmpty()) && state.goalPhase != "complete") {
             GoalBar(
                 objective = state.goalObjective,
+                phase = state.goalPhase,
+                activation = state.goalActivation,
+                pending = goalPending,
+                maxRounds = state.goalMaxRounds,
                 onEdit = onGoalEdit,
                 onClear = onGoalClear,
                 onResume = onGoalResume,
+                onPause = onGoalPause,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 32.dp),
             )
             Spacer(Modifier.height(6.dp))
@@ -1866,15 +1928,24 @@ private fun ChatComposer(
 @Composable
 private fun GoalBar(
     objective: String? = null,
-    onEdit: (String) -> Unit = {},
+    phase: String? = null,
+    activation: String? = null,
+    pending: Boolean = false,
+    maxRounds: Int = 0,
+    onEdit: (String, Int?) -> Unit = { _, _ -> },
     onClear: () -> Unit = {},
     onResume: () -> Unit = {},
+    onPause: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     var editing by remember { mutableStateOf(false) }
     var editDraft by remember { mutableStateOf("") }
+    var editMaxRounds by remember { mutableStateOf("") }
     var confirmingClear by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(12.dp)
+    val label = if (phase == null) "待继续的目标" else goalStripLabel(phase, activation)
+    val showsResume = goalShowsResume(phase, activation)
+    val toggleEnabled = goalToggleEnabled(phase, activation, pending)
     Row(
         modifier = modifier
             .height(36.dp)
@@ -1887,7 +1958,7 @@ private fun GoalBar(
         DshIcon(DshIcons.goalOutlineRegular, DshColors.labelTertiary, Modifier.size(16.dp))
         Spacer(Modifier.width(8.dp))
         Text(
-            text = "待继续的目标",
+            text = label,
             color = DshColors.labelPrimary,
             fontSize = 13.sp,
             lineHeight = 24.sp,
@@ -1905,31 +1976,40 @@ private fun GoalBar(
         )
         Spacer(Modifier.width(10.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            GoalAction(DshIcons.editOutlineRegular, "编辑目标") {
+            GoalAction(DshIcons.editOutlineRegular, "编辑目标", enabled = !pending) {
                 editDraft = objective.orEmpty()
+                editMaxRounds = if (maxRounds > 0) maxRounds.toString() else ""
                 editing = true
             }
-            GoalAction(DshIcons.trashOutlineRegular, "清除目标") { confirmingClear = true }
-            GoalAction(DshIcons.playOutlineRegular, "恢复目标") { onResume() }
+            GoalAction(DshIcons.trashOutlineRegular, "清除目标", enabled = !pending) { confirmingClear = true }
+            if (showsResume) {
+                GoalAction(DshIcons.playOutlineRegular, "恢复目标", enabled = toggleEnabled) { onResume() }
+            } else {
+                GoalAction(DshIcons.pauseOutlineRegular, "暂停目标", enabled = toggleEnabled) { onPause() }
+            }
         }
     }
     if (editing) {
         EditGoalDialog(
             draft = editDraft,
             onDraftChange = { editDraft = it },
-            onDismiss = { editing = false },
+            maxRoundsDraft = editMaxRounds,
+            onMaxRoundsDraftChange = { editMaxRounds = it.filter { ch -> ch.isDigit() }.take(6) },
+            pending = pending,
+            onDismiss = { if (!pending) editing = false },
             onConfirm = {
                 val next = editDraft.trim()
-                if (next.isNotEmpty()) {
+                val rounds = editMaxRounds.toIntOrNull()
+                if (next.isNotEmpty() && (editMaxRounds.isBlank() || (rounds != null && rounds > 0))) {
                     editing = false
-                    onEdit(next)
+                    onEdit(next, rounds?.takeIf { it > 0 })
                 }
             },
         )
     }
     if (confirmingClear) {
         ConfirmGoalClearDialog(
-            onDismiss = { confirmingClear = false },
+            onDismiss = { if (!pending) confirmingClear = false },
             onConfirm = {
                 confirmingClear = false
                 onClear()
@@ -1939,12 +2019,13 @@ private fun GoalBar(
 }
 
 @Composable
-private fun GoalAction(icon: ImageVector, contentDescription: String, onClick: () -> Unit = {}) {
+private fun GoalAction(icon: ImageVector, contentDescription: String, enabled: Boolean = true, onClick: () -> Unit = {}) {
     Box(
-        modifier = Modifier.size(28.dp).clip(CircleShape).clickable(onClick = onClick),
+        modifier = Modifier.size(28.dp).clip(CircleShape).clickable(enabled = enabled, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        DshIcon(icon, DshColors.labelTertiary, Modifier.size(16.dp), contentDescription)
+        val tint = if (enabled) DshColors.labelTertiary else DshColors.labelTertiary.copy(alpha = 0.4f)
+        DshIcon(icon, tint, Modifier.size(16.dp), contentDescription)
     }
 }
 
@@ -1952,9 +2033,14 @@ private fun GoalAction(icon: ImageVector, contentDescription: String, onClick: (
 private fun EditGoalDialog(
     draft: String,
     onDraftChange: (String) -> Unit,
+    maxRoundsDraft: String = "",
+    onMaxRoundsDraftChange: (String) -> Unit = {},
+    pending: Boolean = false,
     onDismiss: () -> Unit,
     onConfirm: () -> Unit,
 ) {
+    val maxRoundsValid = maxRoundsDraft.isBlank() || (maxRoundsDraft.toIntOrNull()?.let { it > 0 } == true)
+    val canSave = draft.isNotBlank() && maxRoundsValid && !pending
     Dialog(onDismissRequest = onDismiss) {
         Column(
             modifier = Modifier
@@ -1984,6 +2070,35 @@ private fun EditGoalDialog(
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
+            Spacer(Modifier.height(12.dp))
+            Text("最大轮次", color = DshColors.labelSecondary, fontSize = 12.sp, lineHeight = 18.sp)
+            Spacer(Modifier.height(6.dp))
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(40.dp)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(DshColors.bgLayer3)
+                    .border(1.dp, if (maxRoundsValid) DshColors.borderL2 else DshColors.error, RoundedCornerShape(10.dp))
+                    .padding(horizontal = 10.dp),
+                contentAlignment = Alignment.CenterStart,
+            ) {
+                BasicTextField(
+                    value = maxRoundsDraft,
+                    onValueChange = onMaxRoundsDraftChange,
+                    singleLine = true,
+                    textStyle = TextStyle(color = DshColors.labelPrimary, fontSize = 13.sp, lineHeight = 20.sp),
+                    cursorBrush = SolidColor(DshColors.accent),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+            Spacer(Modifier.height(4.dp))
+            Text(
+                if (maxRoundsValid) "留空则保持当前上限" else "请输入正整数",
+                color = if (maxRoundsValid) DshColors.labelTertiary else DshColors.error,
+                fontSize = 11.sp,
+                lineHeight = 16.sp,
+            )
             Spacer(Modifier.height(14.dp))
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
                 Box(
@@ -2001,8 +2116,8 @@ private fun EditGoalDialog(
                     modifier = Modifier
                         .height(36.dp)
                         .clip(RoundedCornerShape(10.dp))
-                        .background(if (draft.isBlank()) DshColors.bgLayer3 else DshColors.buttonPrimaryFill)
-                        .clickable(enabled = draft.isNotBlank(), onClick = onConfirm)
+                        .background(if (canSave) DshColors.buttonPrimaryFill else DshColors.bgLayer3)
+                        .clickable(enabled = canSave, onClick = onConfirm)
                         .padding(horizontal = 16.dp),
                     contentAlignment = Alignment.Center,
                 ) {

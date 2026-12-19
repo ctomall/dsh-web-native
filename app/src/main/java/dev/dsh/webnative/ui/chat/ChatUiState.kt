@@ -148,6 +148,7 @@ data class ChatUiState(
     val goalId: String? = null,
     val goalRevision: Int = 0,
     val goalPhase: String? = null,
+    val goalActivation: String? = null,
     val goalMaxRounds: Int = 0,
     val goalRoundsStarted: Int = 0,
 ) {
@@ -179,6 +180,7 @@ data class ChatUiState(
             goalId = if (changed) null else goalId,
             goalRevision = if (changed) 0 else goalRevision,
             goalPhase = if (changed) null else goalPhase,
+            goalActivation = if (changed) null else goalActivation,
             goalMaxRounds = if (changed) 0 else goalMaxRounds,
             goalRoundsStarted = if (changed) 0 else goalRoundsStarted,
         )
@@ -359,3 +361,26 @@ data class ChatUiState(
         return copy(timeline = timeline + next, draft = "", modelMenuOpen = false)
     }
 }
+
+/**
+ * Goal strip label from the durable phase + process-local activation.
+ * Mirrors the reference `goal` locale: active armed = 进行中的目标,
+ * active disarmed = 待继续的目标, paused = 已暂停的目标, blocked = 受阻的目标.
+ */
+fun goalStripLabel(phase: String?, activation: String?): String = when (phase) {
+    "active" -> if (activation == "disarmed") "待继续的目标" else "进行中的目标"
+    "paused" -> "已暂停的目标"
+    "blocked" -> "受阻的目标"
+    else -> "待继续的目标"
+}
+
+/** Whether the strip's toggle shows Resume (play) instead of Pause. Legacy sample state stays Resume. */
+fun goalShowsResume(phase: String?, activation: String?): Boolean = when (phase) {
+    "active" -> activation == "disarmed"
+    "paused", "blocked" -> true
+    else -> true
+}
+
+/** The reference disables the toggle for an active goal until activation has been read. */
+fun goalToggleEnabled(phase: String?, activation: String?, pending: Boolean = false): Boolean =
+    !pending && !(phase == "active" && activation == null)

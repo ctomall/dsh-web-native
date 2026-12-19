@@ -939,6 +939,30 @@ object DshIcons {
             )
     }.build()
 
+    val pauseOutlineRegular: ImageVector = ImageVector.Builder(
+        name = "dsw-icon-pause-outline-regular",
+        defaultWidth = 16.dp,
+        defaultHeight = 16.dp,
+        viewportWidth = 16.0f,
+        viewportHeight = 16.0f,
+    ).apply {
+            addPath(
+                pathData = addPathNodes("M8 14.5C11.5899 14.5 14.5 11.5899 14.5 8C14.5 4.41015 11.5899 1.5 8 1.5C4.41015 1.5 1.5 4.41015 1.5 8C1.5 11.5899 4.41015 14.5 8 14.5Z"),
+                stroke = SolidColor(Color.Black),
+                strokeLineWidth = 1.0f,
+            )
+            addPath(
+                pathData = addPathNodes("M6.5 5V11"),
+                stroke = SolidColor(Color.Black),
+                strokeLineWidth = 1.0f,
+            )
+            addPath(
+                pathData = addPathNodes("M9.5 5V11"),
+                stroke = SolidColor(Color.Black),
+                strokeLineWidth = 1.0f,
+            )
+    }.build()
+
     val plusOutlineMedium: ImageVector = ImageVector.Builder(
         name = "dsw-icon-plus-outline-medium",
         defaultWidth = 16.dp,

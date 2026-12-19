@@ -250,14 +250,21 @@ class DshApiClient(private val connection: DshConnection) {
     private fun goalRef(goalId: String, revision: Int): JSONObject =
         JSONObject().put("id", goalId).put("revision", revision)
 
-    suspend fun goalsEdit(agentId: String, goalId: String, revision: Int, objective: String) =
-        withContext(Dispatchers.IO) {
+    suspend fun goalsEdit(
+        agentId: String,
+        goalId: String,
+        revision: Int,
+        objective: String,
+        maxGoalRounds: Int? = null,
+    ) = withContext(Dispatchers.IO) {
+            val request = JSONObject().put("objective", objective)
+            if (maxGoalRounds != null) request.put("maxGoalRounds", maxGoalRounds)
             rpc(
                 "goals/edit",
                 JSONObject()
                     .put("agentId", agentId)
                     .put("ref", goalRef(goalId, revision))
-                    .put("request", JSONObject().put("objective", objective)),
+                    .put("request", request),
             )
         }
 
@@ -276,6 +283,19 @@ class DshApiClient(private val connection: DshConnection) {
                 JSONObject().put("agentId", agentId).put("ref", goalRef(goalId, revision)),
             )
         }
+
+    suspend fun goalsPause(agentId: String, goalId: String, revision: Int) =
+        withContext(Dispatchers.IO) {
+            rpc(
+                "goals/pause",
+                JSONObject().put("agentId", agentId).put("ref", goalRef(goalId, revision)),
+            )
+        }
+
+    /** `goals/get` — live GoalView including the process-local activation (`armed` / `disarmed`). */
+    suspend fun goalGet(agentId: String): DshGoalView? = withContext(Dispatchers.IO) {
+        parseGoalView(rpc("goals/get", JSONObject().put("agentId", agentId)))
+    }
 
     /** Register an existing host directory as a Workspace (idempotent by path). */
     suspend fun workspaceCreate(path: String): String = withContext(Dispatchers.IO) {

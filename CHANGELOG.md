@@ -2,6 +2,11 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.109.0 — 2026-12-19
+
+- GoalBar 状态对齐：goals/get activation（armed/disarmed）+ goalPhase →「进行中的目标/待继续的目标/已暂停的目标/受阻的目标」；active+armed 暂停键（新增 pause 图标 + goals/pause），complete 隐藏；activation 未取到禁用切换。
+- Goal 操作防连点（goalActionPending 禁用图标与保存/清除），编辑 dialog 新增「最大轮次」正整数输入并传 request.maxGoalRounds；真机 emulator-5556 验证 disarmed→resume rev1 armed→pause rev2 paused→edit rev3 max45；33 单测。
+
 ## v0.108.0 — 2026-12-19
 
 - Android lint 首次跑通并修复：androidTest Compose BOM、API27 主题属性 values-v27、GET_SIGNING_CERTIFICATES 版本判断；0 errors/15 warnings；30单测。

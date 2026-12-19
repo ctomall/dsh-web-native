@@ -1647,3 +1647,17 @@
 
 - 原会话 goal 已暂停（rev9，activation=disarmed）并取消在途 turn，agent 回到 idle；本会话接手同一目标、同一仓库与发布线，新 timeline `tree-23fda552dba66d60`。
 - v0.108.0 发布已由接手会话核对：run `50468197397` 成功，update.json versionName=0.108.0 / versionCode=109 / sizeBytes=11481902 / sha256=a70b4c13…。
+
+## 2026-12-19 · 第 112 轮 — GoalBar 状态/激活对齐 + 防连点 + maxGoalRounds 编辑（v0.109.0）
+
+### 本轮完成
+
+- `goals/get` + `DshGoalView`/`parseGoalView` 读进程内 activation；ChatUiState 加 `goalActivation`（切会话/新会话清空）。
+- 参考 goal locale 对齐：active+armed=进行中的目标、active+disarmed=待继续的目标、paused=已暂停的目标、blocked=受阻的目标；complete 隐藏条；新增 pause 图标与 `goalsPause`（`goals/pause`）；active+armed 显示暂停，否则恢复；pending/activation 未知时禁用切换。
+- 防连点：`goalActionPending` 包住 edit/clear/resume/pause 四动作并禁用图标；编辑 dialog 加「最大轮次」数字输入（留空保持上限，正整数校验），`goalsEdit(…, maxGoalRounds)`。
+- 真机（隔离 emulator-5556 / AVD pocket，参考 host 副本会话 2c6b…）：disarmed→「待继续的目标」；resume rev1 → armed→「进行中的目标」+暂停键；pause rev2 → paused→「已暂停的目标」；编辑 40→45 → `goals/edit ok rev=3 max=45`，goals/get rounds=1/45；截图 chat-v108-goal-paused.png。
+- 33 单测（+3）+ assembleDebug 通过；文档 GOAL-ACTIONS.md 追加、LINT-FIXES 不动；README v0.109.0/code110；v0.109.0（versionCode 110）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- activation 只在投影加载时读一次，未订阅 goal/activation-changed 推送；未做 revision 冲突 UI 提示；沿用另一会话共用 emulator-5554 的冲突，故验证换了独立 emulator-5556。

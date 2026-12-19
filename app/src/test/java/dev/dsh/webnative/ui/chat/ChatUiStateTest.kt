@@ -173,4 +173,34 @@ class ChatUiStateTest {
         assertEquals("demo-model", state.selectSession("a").selectedModel)
         assertEquals(null, state.selectSession("b").selectedModel)
     }
+
+    @Test
+    fun goalStripLabelFollowsPhaseAndActivation() {
+        assertEquals("进行中的目标", goalStripLabel("active", "armed"))
+        assertEquals("待继续的目标", goalStripLabel("active", "disarmed"))
+        assertEquals("已暂停的目标", goalStripLabel("paused", null))
+        assertEquals("受阻的目标", goalStripLabel("blocked", null))
+        assertEquals("待继续的目标", goalStripLabel(null, null))
+    }
+
+    @Test
+    fun goalToggleShowsResumeOrPauseMatchingPhase() {
+        assertFalse(goalShowsResume("active", "armed"))
+        assertTrue(goalShowsResume("active", "disarmed"))
+        assertTrue(goalShowsResume("paused", null))
+        assertTrue(goalShowsResume("blocked", null))
+        assertTrue(goalToggleEnabled("paused", null))
+        assertTrue(goalToggleEnabled("active", "armed"))
+        // Active goal without a live activation read keeps the toggle disabled (web parity).
+        assertFalse(goalToggleEnabled("active", null))
+        assertFalse(goalToggleEnabled("active", "armed", pending = true))
+        assertFalse(goalToggleEnabled("paused", null, pending = true))
+    }
+
+    @Test
+    fun switchingSessionClearsGoalActivation() {
+        val base = ChatUiState(selectedSessionId = "a", goalActivation = "armed")
+        assertEquals("armed", base.selectSession("a").goalActivation)
+        assertEquals(null, base.selectSession("b").goalActivation)
+    }
 }

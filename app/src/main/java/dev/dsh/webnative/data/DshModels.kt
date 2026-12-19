@@ -58,6 +58,31 @@ data class DshProjectionSummary(
         get() = if (contextWindow > 0) (pressureTokens * 100 / contextWindow).toInt() else 0
 }
 
+/** Live `goals/get` view: durable fields plus process-local activation (`armed` / `disarmed`). */
+data class DshGoalView(
+    val id: String,
+    val revision: Int,
+    val objective: String,
+    val phase: String?,
+    val maxGoalRounds: Int,
+    val roundsStarted: Int,
+    val activation: String?,
+)
+
+/** Parse a `goals/get` value; returns null for the `undefined` reply when the session has no goal. */
+fun parseGoalView(o: JSONObject): DshGoalView? {
+    val id = o.optString("id").takeIf { it.isNotBlank() } ?: return null
+    return DshGoalView(
+        id = id,
+        revision = o.optInt("revision", 0),
+        objective = o.optString("objective"),
+        phase = o.optString("phase").takeIf { it.isNotBlank() },
+        maxGoalRounds = o.optInt("maxGoalRounds", 0),
+        roundsStarted = o.optInt("roundsStarted", 0),
+        activation = o.optString("activation").takeIf { it.isNotBlank() },
+    )
+}
+
 sealed interface BackendStatus {
     data object NotConfigured : BackendStatus
     data object Loading : BackendStatus
