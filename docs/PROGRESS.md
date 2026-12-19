@@ -1085,7 +1085,7 @@
 
 - ChatMoreMenu 的「下载 Session 日志」不再只是 onDismiss：IO 协程写 JSON {sessionId,title,exportedAt,records[{seq,time,type,data}]} 到 app external files/Download，Toast 成功/失败，log DshExport。
 - 真机：更多操作 → 下载 Session 日志 → 1.5s 后文件 1,835,975 bytes；Node JSON.parse 验证 records=666、首 permission/preset、末 session/title；截图 chat-v64-export.png。26 单测 + build。
-- 新文档 SESSION-LOG-EXPORT.md；v0.64.0（versionCode 65）bump + CHANGELOG，待发版。
+- 新文档 SESSION-LOG-EXPORT.md；v0.64.0（versionCode 65）已发布：workflow run `50436781982` 成功；latest manifest 指向 0.64.0（code 65，size 11,448,934）。
 
 ### 未做 / 限制
 
