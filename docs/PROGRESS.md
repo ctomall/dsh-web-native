@@ -1136,7 +1136,7 @@
 - 从 design-platform.css 解析浅/深 alias tokens；DshColors 改动态 getter（lightMode state）并补 selectedControl/sidebarBackground/newSessionFill/switchThumb；DshThemePreference 状态 + DshTheme 组合 isSystemInDarkTheme/pref → 动态 darkColorScheme。
 - SettingsContent/ChatScreen 的 ui-theme describe 与 selectAppearance 同步 DshThemePreference（失败回滚）；替换主要屏幕固定 surface/border/button ink/switch 颜色为语义 token。
 - 真机：设置点浅色 → log preference=light；设置页白底/选中浅灰/深字，截图 chat-v68-light-settings.png；返回 Chat 白底、浅蓝用户气泡、红错误、蓝发送按钮，截图 chat-v68-light-chat.png。API 恢复 preference=system 并重启回深色。26 单测 + build。
-- 新文档 THEME.md；v0.68.0（versionCode 69）bump + CHANGELOG，待发版。
+- 新文档 THEME.md；v0.68.0（versionCode 69）已发布：workflow run `50439799251` 成功；latest manifest 指向 0.68.0（code 69，size 11,448,934）。
 
 ### 未做 / 限制
 
