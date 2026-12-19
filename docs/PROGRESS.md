@@ -1398,3 +1398,14 @@
 ### 未做 / 限制
 
 - 仍未做 workspace/follow 增量/重连（一次性 baseline 后断开）。
+
+## 2026-12-19 · 第 90 轮 — v0.90 里程碑状态与剩余清单（v0.90.0）
+
+### 本轮完成
+
+- 新增 docs/STATUS-90.md：汇总 v0.81–v0.89 新增与仍未完成项；README 链接。
+- 复跑 28 单测 + assembleDebug 通过；无功能代码变更；v0.90.0（versionCode 91）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 同 STATUS-90 的保持 goal active 清单；整目标未完成。

@@ -157,6 +157,7 @@ python .\tools\compare_screens.py `
 - `docs/LOAD-EARLIER.md`：Chat 手动加载更早消息（v0.83.0）
 - `docs/WORKSPACES-REAL.md`：Home 工作区选择器接真实 baseline（v0.86.0）
 - `docs/FEEDBACK-ACTION.md`：Chat 更多菜单反馈动作（v0.88.0）
+- `docs/STATUS-90.md`：v0.90 里程碑状态与剩余缺口
 - `docs/RELEASE.md`：一步一版本发布与在线升级
 - `docs/MOTION.md`：线上过渡规则与安卓落实记录
 - `docs/PROGRESS.md`：逐轮进度与下一步
