@@ -2,6 +2,11 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.69.0 — 2026-12-19
+
+- 浅色主题多页面走查：浅色左侧栏、浅色右侧边栏开始页截图；未见阻断性问题；system 恢复深色。
+- 无代码变更，26 单测。
+
 ## v0.68.0 — 2026-12-19
 
 - 真实明暗主题 v1：从 DSH design-platform.css 取浅/深 token，DshColors 动态化 + DshThemePreference/DshTheme 按 ui-theme.preference 切换；主要屏幕固定色改语义 token。

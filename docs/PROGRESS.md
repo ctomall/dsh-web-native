@@ -1141,3 +1141,15 @@
 ### 未做 / 限制
 
 - 浅色只覆盖主要 set；部分插画/图标/徽标/warning/静态 alpha 仍深色采样，未全量对照网页浅色；codeFontSize/terminalFontSize/字体族未接。
+
+## 2026-12-19 · 第 69 轮 — 浅色主题多页面真机走查（v0.69.0）
+
+### 本轮完成
+
+- host 置 light → 重开 app → 截图浅色左侧栏（浅灰底/深字/浅灰选中/浅蓝新会话/scrim）与浅色右侧边栏开始页（白卡灰边、图标清晰）；设置+Chat 沿用 v0.68 截图。
+- 走查结果：这几屏未见阻断性残留或跑版；settings/update preference=system 后重启回深色。26 单测 + build；无功能代码变更。
+- 追加 THEME.md；v0.69.0（versionCode 70）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 浅色 file browser / terminal / plugins / automation / trajectory detail dialog 未逐屏截图走查；其它浅色固定色风险仍同 v0.68。

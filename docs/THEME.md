@@ -23,3 +23,9 @@
 - 部分原本白 alpha 静态色（如少量 border/overlay）未替换；浅色下可能对比不足。
 - system 模式跟随设备 isSystemInDarkTheme; emulator 默认 dark。没有持久化到本地（靠 host ui-theme 读回）。
 - `codeFontSize`/`terminalFontSize`/字体族仍未接；系统主题变更只在重组时读取。
+
+## v0.69.0：浅色主题多页面真机走查（无功能代码变更）
+- 把 host ui-theme.preference 置 light → 重开 app → Chat 变浅；点侧边栏 opener（content-desc「打开侧边栏」bounds [54,51][102,99]）→ 截图 `chat-v69-light-sidebar.png`：浅灰底侧栏、深字、选中会话浅灰圆角、新会话浅蓝填充、半透明黑色 scrim 保留；可读性正常，layout 未跑版。
+- 返回 Chat → 打开右侧边栏 → 截图 `chat-v69-light-right.png`：白底「开始」、三个白卡片（细灰边、图标橙/蓝/灰）与说明文字仍清晰；无深色残留。
+- Settings 浅色、Chat 浅色由 v0.68 截图验证；这几屏的主要浅色走查未见阻断性问题。仍**未走查**浅色 file browser / terminal / plugins / automation / trajectory detail dialog 的逐屏截图。
+- 走查后 settings/update preference=system，force-stop/start 回默认深色；26 单测 + build。
