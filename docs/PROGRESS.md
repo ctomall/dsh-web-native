@@ -2293,7 +2293,7 @@
   每项标 ✅真机验证 / 🟡部分 / ⬜未做 / 🚫Host无能力，并引用专项文档证据。
 - 结论：核心主路径都有真机证据；缺口如实列出（快捷键、导入、提供商、语言、多标签、TIFF、office/pdf、附件、mention 高亮、
   终端余项、rrule/at/after、历史加载更多、插件真实动作、动效逐帧/无障碍/UI 自动化/错误态对照）。
-- 无代码改动；43 单测沿用；v0.149.0（versionCode 150）docs-only bump + CHANGELOG，待发版。
+- 无代码改动；43 单测沿用；v0.149.0（versionCode 150）已发布：workflow run `50502709838` 成功；latest manifest 指向 0.149.0（code 150，size 11,694,986，sha256 deb33e68…）。
 
 ### 未做 / 限制
 
