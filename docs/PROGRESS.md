@@ -2913,7 +2913,7 @@
   more-menu→settings（左栏→更多145,2332→设置110,2000→设置/通用设置/模型/Agent 预设/语言）、
   automation（左栏→200,450→自动化任务/新建/已开启/已暂停）；共 7 个断言标签（含 more-menu）。
 - 本轮运行：7 个 PASS → UI-SMOKE PASSED exit0（chat、left-sidebar、right-sidebar-start、plugins、more-menu、settings、automation）。
-- 更新 UI-SMOKE.md（6 入口/输出/限制）；README v0.189.0/code190；v0.189.0（versionCode 190）bump + CHANGELOG，待发版。
+- 更新 UI-SMOKE.md（6 入口/输出/限制）；README v0.189.0/code190；v0.189.0（versionCode 190）已发布：workflow run `50533516495` 成功；latest manifest 指向 0.189.0（code 190，size 11,760,522，sha256 6b7a6436…）。
 
 ### 未做 / 限制
 
