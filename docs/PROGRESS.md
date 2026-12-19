@@ -3018,3 +3018,17 @@
 ### 未做 / 限制
 
 - 小屏 dark 仅 chat/sidebar/plugins；settings/automation/right-sidebar/files/terminal/dialog/keyboard 的小屏 dark 与小屏 1.3+dark 未测。
+
+## 2026-12-20 · 第 200 轮 — 验收：小屏 + dark 再 2 屏 automation / settings（v0.197.0）
+
+### 本轮完成
+
+- wm 720x1280+density320+night yes → 重启 → 46,48 → 自动化 140,343 → dark/16-automation-small-360x640.png：
+  自动化标题/新建/选择创建方式/已开启/已暂停；重启 → 46,48 → 更多111,1225 → 菜单 设置 @[48,960][106,1000] → 点 77,980 →
+  dark/17-settings-small-360x640.png：设置/打开配置文件/关闭/通用设置/模型 tabs 深色可读。
+- 恢复 wm reset→1080x2400、density reset→420、night no、重启；输出确认。ACCEPT-DARK-THEME.md 更新（小屏 dark 5 屏）。
+- 无代码改动；README v0.197.0/code198；v0.197.0（versionCode 198）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 小屏 dark 仅 chat/sidebar/plugins/automation/settings；右栏/files/terminal/dialog/keyboard 小屏 dark 与小屏 1.3+dark 未测。

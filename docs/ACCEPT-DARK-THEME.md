@@ -96,3 +96,14 @@
   experimental…未启用·可选、dsh-headless 未启用、底部 dsh-sdk-app 部分可见）及开关、描述 ellipsis 均深色可读。
 - 恢复：wm size reset→1080x2400、wm density reset→420、night no、重启 app；输出确认 1080x2400/420/Night mode: no。
 - 仍只有 chat/sidebar/plugins 的小屏+dark；settings/automation/right-sidebar/files/terminal/dialog/keyboard 小屏 dark 与小屏 1.3+dark 未测。
+
+## 第 200 轮补测（v0.197.0）：小屏 + dark 再 2 屏 automation / settings
+
+- wm 720x1280 + density 320 + night yes → 重启 → tap (46,48) → tap 自动化任务 (140,343) → 等 1s →
+  `dark/16-automation-small-360x640.png`：自动化任务标题 @[40,155]、新建 @[520,164]、选择创建方式 desc、
+  已开启 @[60,270]、已暂停 @[211,270] 等小屏深色可读。
+- 重启 → 侧栏 (46,48) → 更多 (111,1225) → 菜单 设置 @[48,960][106,1000] → 点 (77,980) → 等 1s →
+  `dark/17-settings-small-360x640.png`：设置 @[32,44][98,92]、打开配置文件 @[446,50][596,86]、关闭 desc、
+  通用设置 @[106,138][222,182]、模型 @[359,138][417,182] 等小屏深色可读。
+- 恢复 wm size reset→1080x2400、wm density reset→420、night no、重启 app；输出确认 1080x2400/420/Night mode: no。
+- 小屏 dark 已 5 屏（chat/sidebar/plugins/automation/settings）；right-sidebar/files/terminal/dialog/keyboard 小屏 dark 与小屏 1.3+dark 仍未测。
