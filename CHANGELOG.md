@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.140.0 — 2026-12-19
+
+- 「会话删除」缺口复核：app.asar 的 sessionController 20 个方法无 delete/remove，全量 delete 端点无会话删除，CDP /api/session/delete → 404；新增 SESSION-DELETE-TRIAGE.md，README 移除该缺口（归档即可用会话动作）。docs-only。
+
 ## v0.139.0 — 2026-12-19
 
 - Composer @ 提及选择器：输入/「+」后自动拉 fileReferences/list + sessionReferenceResolver/candidates → MentionPickerCard（文件与目录/会话各最多8条，可滚动）；选中文件插入 @path，会话插入 @[label](dsh-session:…) 规范串；真机验证空 query files=20 sessions=21、选文件、滚动选会话。

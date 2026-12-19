@@ -2137,3 +2137,17 @@
 ### 未做 / 限制
 
 - 未做附件上传 / `/` 命令选择器；mention 为纯文本串无高亮；每段最多 8 条；真机过滤词输入未验证（Gboard 组合输入）；+ 无菜单。
+
+## 2026-12-19 · 第 143 轮 — 「会话删除」缺口复核：Host 无此 remote → retire（v0.140.0，docs-only）
+
+### 本轮完成
+
+- 从 app.asar 提取 sessionController 全部 20 个方法（无 delete/remove）；全量 delete-ish 方法只有 schedule/deleteInactive、pluginManager/removeBundle、
+  messageFeedback/delete、workspace/delete、connectors/removeServer、liveshareShares/removeSessions（非删会话）；CDP POST /api/session/delete → 404。
+- 新增 docs/SESSION-DELETE-TRIAGE.md 记录证据/结论：会话级可用动作是归档（已做）；该缺口 retire，不是未实现 UI。
+- README 仍未完成行移除「会话删除」并链接 triage 文档；README 文档列表加 SESSION-DELETE-TRIAGE。
+- 无代码改动；43 单测沿用；v0.140.0（versionCode 141）docs-only bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 若未来 Host 提供 session 删除 remote，再评估；其它缺口不变，goal 保持 active。
