@@ -2984,7 +2984,7 @@
 - tools/ui-smoke.mjs 追加第 10 步：重启→等4s→断言 chat-process-summary（已搜索代码 / 2 项 ›）→tap(500,1560)→等700ms→
   断言 tool-details-dialog（工具调用详情/2 项/搜索/读取/复制/关闭）→tap(755,660)→等300ms→断言 tool-details-copied（已复制）→重启留 chat。
 - 本轮 13 个 PASS → UI-SMOKE PASSED exit0；UI-SMOKE.md 更新（步骤/输出/限制标注坐标依赖）。
-- README v0.194.0/code195；v0.194.0（versionCode 195）bump + CHANGELOG，待发版。
+- README v0.194.0/code195；v0.194.0（versionCode 195）已发布：workflow run `50537415127` 成功；latest manifest 指向 0.194.0（code 195，size 11,760,522，sha256 6851c59f…）。
 
 ### 未做 / 限制
 
