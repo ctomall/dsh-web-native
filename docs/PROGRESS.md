@@ -1589,7 +1589,7 @@
 
 - ModelMenu 增 current 参数；ChatScreen 传 ui.selectedModel；当前模型行末画 CheckMark 14dp。
 - 真机：标签 DeepSeek-V4.1-Flash → 点开菜单（两选项），截图 chat-v107-model-menu-check.png；30 单测 + build。
-- 追加 MODEL-PROJECTION.md；README v0.104.0/code105；v0.104.0（versionCode 105）bump + CHANGELOG，待发版。
+- 追加 MODEL-PROJECTION.md；README v0.104.0/code105；v0.104.0（versionCode 105）已发布：workflow run `50465630649` 成功；latest manifest 指向 0.104.0（code 105，size 11,465,318）。
 
 ### 未做 / 限制
 
