@@ -2713,7 +2713,7 @@
 - 真机 emulator-5556：右栏 start 见 exited 9a9e + running e432167d → 点 500,1660 attach；键行 swipe 1000→200,2232 →
   dump Ctrl+F/H/J/K/N/P/Y；点 64/226/550/713,2232 → log key Ctrl+F/H/K/N sent seq=1 chars；
   截图 chat-v154-terminal-more-ctrl-keys-2.png。
-- 44 单测 + assembleDebug；文档 TERMINAL-CTRL-KEYS-MORE2.md；README v0.175.0/code176；v0.175.0（versionCode 176）bump + CHANGELOG，待发版。
+- 44 单测 + assembleDebug；文档 TERMINAL-CTRL-KEYS-MORE2.md；README v0.175.0/code176；v0.175.0（versionCode 176）已发布：workflow run `50522966074` 成功；latest manifest 指向 0.175.0（code 176，size 11,744,138，sha256 1e92586b…）。
 
 ### 未做 / 限制
 
