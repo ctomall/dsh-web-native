@@ -598,6 +598,52 @@ class DshApiClient(private val connection: DshConnection) {
         out
     }
 
+    /** `schedule/list` — real automation tasks (newest first from Host). */
+    suspend fun scheduleList(): List<DshScheduleItem> = withContext(Dispatchers.IO) {
+        val value = rpc("schedule/list", JSONObject().put("request", JSONObject()))
+        val arr = value.optJSONArray("items") ?: JSONArray()
+        val out = mutableListOf<DshScheduleItem>()
+        for (i in 0 until arr.length()) {
+            val o = arr.optJSONObject(i) ?: continue
+            val id = o.optString("id", "")
+            if (id.isBlank()) continue
+            val kind = o.optString("kind", "")
+            val schedule = when (kind) {
+                "every" -> {
+                    val s = o.optLong("everySeconds", 0L)
+                    when {
+                        s >= 3600 && s % 3600 == 0L -> "每 ${s / 3600} 小时"
+                        s >= 60 && s % 60 == 0L -> "每 ${s / 60} 分钟"
+                        else -> "每 $s 秒"
+                    }
+                }
+                "daily" -> o.optJSONObject("daily")?.let {
+                    "每天 ${it.optString("time")} (${it.optString("timeZone")})"
+                } ?: "每天"
+                "weekly" -> o.optJSONObject("weekly")?.let { w ->
+                    val days = w.optJSONArray("weekdays")?.let { a ->
+                        (0 until a.length()).joinToString(",") { a.optInt(it).toString() }
+                    }.orEmpty()
+                    "每周 $days ${w.optString("time")}"
+                } ?: "每周"
+                "cron" -> o.optJSONObject("cron")?.optString("expression")?.let { "cron $it" } ?: "cron"
+                "rrule" -> o.optString("rrule")
+                "after" -> "之后 ${o.optLong("afterSeconds")} 秒"
+                "at" -> "一次性 ${o.optString("scheduledAt")}"
+                else -> o.optString("scheduledAt")
+            }
+            out += DshScheduleItem(
+                id = id,
+                title = o.optString("title").ifBlank { o.optString("prompt").lineSequence().firstOrNull().orEmpty().take(60) },
+                prompt = o.optString("prompt"),
+                status = o.optString("status", "active"),
+                kind = kind,
+                schedule = schedule,
+            )
+        }
+        out
+    }
+
     suspend fun settingsDescribe(): List<DshSettingsNamespace> =
         withContext(Dispatchers.IO) {
             val value = rpc("settings/describe", JSONObject())
@@ -734,6 +780,15 @@ data class DshAgentPresetRow(
     val id: String,
     val order: Int,
     val isDefault: Boolean,
+)
+
+data class DshScheduleItem(
+    val id: String,
+    val title: String,
+    val prompt: String,
+    val status: String,
+    val kind: String,
+    val schedule: String,
 )
 
 data class DshCredentialInfo(

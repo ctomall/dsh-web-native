@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.129.0 — 2026-12-19
+
+- 自动化任务页接真实 schedule/list：DshScheduleItem + 按 kind 生成 schedule 摘要；状态 tab(active/paused/其它/全部)+搜索过滤；真实任务卡（title/状态/prompt/schedule）；真机 CDP 创建 Runtime Probe → 显示每1小时 → 删除后回到空状态；新建/编辑 UI 仍未做。
+
 ## v0.128.0 — 2026-12-19
 
 - 终端 xterm 风格键条：Esc/Tab/Ctrl+C/←↑↓→ 按钮（writeText 转义序列）；真机 ↑ 回显上条命令 echo 12345、Ctrl+C 重置提示符；日志 key … sent seq=N chars。

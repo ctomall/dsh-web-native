@@ -1,5 +1,6 @@
 package dev.dsh.webnative.ui.automation
 
+import android.util.Log
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -31,6 +32,7 @@ import androidx.compose.material.icons.outlined.WbSunny
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -52,6 +54,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import dev.dsh.webnative.data.DshApiClient
+import dev.dsh.webnative.data.DshConnection
+import dev.dsh.webnative.data.DshScheduleItem
 import dev.dsh.webnative.ui.chat.ChatUiState
 import dev.dsh.webnative.ui.chat.SidebarOpener
 import dev.dsh.webnative.ui.icons.DshIcons
@@ -99,7 +104,7 @@ private val FILTER_TABS = listOf("已开启", "已暂停", "已结束", "全部"
  * the live DOM measured at 390×844 (`docs/reference/measurements/automation-metrics.json`).
  */
 @Composable
-fun AutomationContent(state: ChatUiState, onStateChange: (ChatUiState) -> Unit) {
+fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onStateChange: (ChatUiState) -> Unit) {
     var filterIndex by remember { mutableStateOf(0) }
     var query by remember { mutableStateOf("") }
     val filtered = if (query.isBlank()) {
@@ -108,6 +113,35 @@ fun AutomationContent(state: ChatUiState, onStateChange: (ChatUiState) -> Unit) 
         AUTOMATION_RECOMMENDATIONS.filter {
             it.title.contains(query, ignoreCase = true) || it.description.contains(query, ignoreCase = true)
         }
+    }
+    var tasks by remember { mutableStateOf<List<DshScheduleItem>?>(null) }
+    var tasksError by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(connection) {
+        val conn = connection ?: return@LaunchedEffect
+        try {
+            val list = DshApiClient(conn).scheduleList()
+            tasks = list
+            tasksError = null
+            Log.i(
+                "DshAutomation",
+                "schedule/list ok: total=${list.size} statuses=${list.groupingBy { it.status }.eachCount()}",
+            )
+        } catch (t: Throwable) {
+            tasksError = t.message ?: "读取自动化任务失败"
+            Log.w("DshAutomation", "schedule/list failed: ${t.javaClass.simpleName}: ${t.message}")
+        }
+    }
+    val shownTasks = tasks.orEmpty().filter { item ->
+        val statusOk = when (filterIndex) {
+            0 -> item.status == "active"
+            1 -> item.status == "paused"
+            2 -> item.status != "active" && item.status != "paused"
+            else -> true
+        }
+        val queryOk = query.isBlank() ||
+            item.title.contains(query, ignoreCase = true) ||
+            item.prompt.contains(query, ignoreCase = true)
+        statusOk && queryOk
     }
     Box(Modifier.fillMaxSize().background(DshColors.bgBase)) {
         Column(
@@ -164,35 +198,45 @@ fun AutomationContent(state: ChatUiState, onStateChange: (ChatUiState) -> Unit) 
             AutomationSearchField(query) { query = it }
             Spacer(Modifier.height(16.dp))
 
-            Column(
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 48.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                EmptyAutomationIllustration()
-                Spacer(Modifier.height(12.dp))
-                Text(
-                    text = when (filterIndex) {
-                        0 -> "没有已开启的自动化任务"
-                        1 -> "没有已暂停的自动化任务"
-                        2 -> "没有已结束的自动化任务"
-                        else -> "还没有自动化任务"
-                    },
-                    color = DshColors.labelTertiary,
-                    fontSize = 14.sp,
-                    lineHeight = 22.4.sp,
-                )
-                Spacer(Modifier.height(24.dp))
-                Box(
-                    modifier = Modifier
-                        .height(36.dp)
-                        .clip(RoundedCornerShape(12.dp))
-                        .border(1.dp, DshColors.borderL3, RoundedCornerShape(12.dp))
-                        .clickable {}
-                        .padding(horizontal = 14.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text("新建自动化任务", color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp)
+            if (shownTasks.isNotEmpty()) {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    shownTasks.forEach { AutomationTaskCard(it) }
                 }
+            } else {
+                Column(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 48.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    EmptyAutomationIllustration()
+                    Spacer(Modifier.height(12.dp))
+                    Text(
+                        text = when (filterIndex) {
+                            0 -> "没有已开启的自动化任务"
+                            1 -> "没有已暂停的自动化任务"
+                            2 -> "没有已结束的自动化任务"
+                            else -> "还没有自动化任务"
+                        },
+                        color = DshColors.labelTertiary,
+                        fontSize = 14.sp,
+                        lineHeight = 22.4.sp,
+                    )
+                    Spacer(Modifier.height(24.dp))
+                    Box(
+                        modifier = Modifier
+                            .height(36.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .border(1.dp, DshColors.borderL3, RoundedCornerShape(12.dp))
+                            .clickable {}
+                            .padding(horizontal = 14.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text("新建自动化任务", color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp)
+                    }
+                }
+            }
+            if (tasksError != null) {
+                Spacer(Modifier.height(8.dp))
+                Text("读取失败：$tasksError", color = DshColors.error, fontSize = 12.sp, lineHeight = 18.sp)
             }
             Spacer(Modifier.height(8.dp))
             Text(
@@ -284,6 +328,53 @@ private fun AutomationSearchField(query: String, onQueryChange: (String) -> Unit
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun AutomationTaskCard(item: DshScheduleItem) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .border(1.dp, DshColors.borderL3, RoundedCornerShape(16.dp))
+            .padding(14.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                item.title.ifBlank { "（未命名）" },
+                color = DshColors.labelPrimary,
+                fontSize = 14.sp,
+                lineHeight = 22.sp,
+                fontWeight = FontWeight.Medium,
+                modifier = Modifier.weight(1f),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                when (item.status) {
+                    "active" -> "已开启"
+                    "paused" -> "已暂停"
+                    else -> "已结束"
+                },
+                color = DshColors.labelTertiary,
+                fontSize = 11.sp,
+                lineHeight = 16.sp,
+            )
+        }
+        if (item.prompt.isNotBlank()) {
+            Spacer(Modifier.height(2.dp))
+            Text(
+                item.prompt,
+                color = DshColors.labelTertiary,
+                fontSize = 12.sp,
+                lineHeight = 18.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        Spacer(Modifier.height(6.dp))
+        Text(item.schedule, color = DshColors.labelSecondary, fontSize = 13.sp, lineHeight = 20.sp)
     }
 }
 

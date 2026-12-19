@@ -1961,3 +1961,21 @@
 ### 未做 / 限制
 
 - 单次点击无重复；无 Ctrl 其它组合/Shift+Tab/Alt；无 Enter 按钮；宽字符/光标覆盖仍未做；terminal/watch 未做。
+
+## 2026-12-19 · 第 132 轮 — 自动化任务页接真实 schedule/list（v0.129.0）
+
+### 本轮完成
+
+- DshApiClient.scheduleList → schedule/list {request:{}}；DshScheduleItem(id,title,prompt,status,kind,schedule)；
+  schedule 摘要 every→每1小时、daily/weekly/cron/rrule/after/at。
+- AutomationContent(state, connection, onStateChange)（ChatScreen 传 connection）：LaunchedEffect 载入 → log
+  DshAutomation schedule/list ok total/statuses；filterIndex(active/paused/其它/全部)+query 过滤；非空显示 AutomationTaskCard
+  （title/状态/prompt/schedule）；空回空插画；tasksError 红字；推荐区保留。
+- 真机 emulator-5556：CDP schedule/create Runtime Probe(every 3600s, session 57eb) → 自动化页 total=1 statuses={active=1}，
+  UI 见 Runtime Probe/已开启/Reply OK/每1小时；已暂停→空，全部→又见；CDP schedule/edit delete → list [] → 再进页面 total=0 空状态。
+- 截图 chat-v121-automation-list.png；42 单测 + assembleDebug；文档 AUTOMATION-LIST.md；README v0.129.0/code130；
+  v0.129.0（versionCode 130）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 新建/编辑/运行/删除 UI、history 未做；新建按钮仍 no-op；星期数字未本地化；无倒计时/详情；只在进入页面加载一次无 watch。
