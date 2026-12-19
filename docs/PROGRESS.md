@@ -3178,7 +3178,7 @@
 
 - 新增 docs/CLOSEOUT-100.md：明确目标未全部达成/goal 不 complete；收口时最新 v0.208.0/code209；47 单测 + debug/lint + UI 冒烟 13 PASS；
   QA-208 下载产物校验；模拟器状态；主要成果与 8 pending 摘要；继续接手入口（HANDOFF/ACCEPTANCE-SUMMARY/timeline tree）。
-- README v0.209.0/第212轮；无代码改动；v0.209.0（versionCode 210）bump + CHANGELOG，待发版。
+- README v0.209.0/第212轮；无代码改动；v0.209.0（versionCode 210）已发布：workflow run `50546289514` 成功；latest manifest 指向 0.209.0（code 210，size 11,760,522，sha256 85aebee3…）。
 
 ### 未做 / 限制
 
