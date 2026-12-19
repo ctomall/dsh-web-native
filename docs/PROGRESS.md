@@ -3095,7 +3095,7 @@
 ### 本轮完成
 
 - 新增 docs/ACCEPTANCE-SUMMARY.md：明确「目标未全部达成」；列当前质量门（47 单测/lint/build/发布）、已有并验证概览、
-  8 个 pending 缺口逐条、建议下一步。README 加链接；无代码改动；v0.202.0（versionCode 203）bump + CHANGELOG，待发版。
+  8 个 pending 缺口逐条、建议下一步。README 加链接；无代码改动；v0.202.0（versionCode 203）已发布：workflow run `50542103415` 成功；latest manifest 指向 0.202.0（code 203，size 11,760,522，sha256 7c681ce5…）。
 
 ### 未做 / 限制
 
