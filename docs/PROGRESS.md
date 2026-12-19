@@ -1429,7 +1429,7 @@
 
 - 跑 28 单测 + assembleDebug 成功；git fetch 后 local==origin/main==ceff682，status 干净。
 - 下载公开 latest v0.91.0 APK：11,465,318 bytes；SHA256 5363510e…46fe 与 update.json 完全一致；manifest code92。
-- 新文档 QA-92.md。无功能代码改动；v0.92.0（versionCode 93）bump + CHANGELOG，待发版。
+- 新文档 QA-92.md。无功能代码改动；v0.92.0（versionCode 93）已发布：workflow run `50453493029` 成功；latest manifest 0.92.0（code 93，size 11,465,318，sha256 b5ac0321…bd7）。
 
 ### 未做 / 限制
 
