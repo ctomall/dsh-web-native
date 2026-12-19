@@ -1619,3 +1619,14 @@
 ### 未做 / 限制
 
 - clear 不可撤销；未再建新 goal；busy/防连点未做。
+
+## 2026-12-19 · 第 110 轮 — v0.110 里程碑状态快照（v0.107.0）
+
+### 本轮完成
+
+- 新增 docs/STATUS-110.md：汇总 v0.98–v0.106 新增（file search提示/workspace baseline+添加/terminal+code fontSize/model projection+checkmark/GoalBar actions/clear修复）与未完成清单；README 链接。
+- 30 单测 + build（本轮仅文档）；v0.107.0（versionCode 108）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 同 STATUS-110/REQUIREMENTS-95；整体未完成保持 active。
