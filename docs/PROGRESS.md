@@ -985,7 +985,7 @@
 
 - ProviderCard configured=true 显示 accent「已配置 API 密钥」+ error「移除」按钮；点击 credentialsUnset → 成功 configured=false、notice 已移除保存的 API 密钥、log credentials/unset ok；失败提示。
 - 真机：模型 tab dummy key 保存 → log credentials/set ok → UI 同时见已保存/已配置/移除；点移除 → log credentials/unset ok → 警告「未检测到环境变量…」重现 + notice；credentials/describe configured=false 恢复。23 单测 + build。
-- 更新 SETTINGS-ACTIONS.md；v0.56.0（versionCode 57）bump + CHANGELOG，待发版。
+- 更新 SETTINGS-ACTIONS.md；v0.56.0（versionCode 57）已发布：workflow run `50432104017` 成功；latest manifest 指向 0.56.0（code 57，size 11,432,550）。
 
 ### 未做 / 限制
 
