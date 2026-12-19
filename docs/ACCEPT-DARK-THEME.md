@@ -107,3 +107,17 @@
   通用设置 @[106,138][222,182]、模型 @[359,138][417,182] 等小屏深色可读。
 - 恢复 wm size reset→1080x2400、wm density reset→420、night no、重启 app；输出确认 1080x2400/420/Night mode: no。
 - 小屏 dark 已 5 屏（chat/sidebar/plugins/automation/settings）；right-sidebar/files/terminal/dialog/keyboard 小屏 dark 与小屏 1.3+dark 仍未测。
+
+## 第 201 轮补测（v0.198.0）：小屏 + dark 再 3 屏 right-sidebar / files / terminal
+
+- wm 720x1280 + density 320 + night yes → 重启 → tap 右栏打开 (668,50) → 等 1.2s →
+  `dark/18-right-sidebar-small-360x640.png`：开始 @[62,20]（退出全屏/收起右栏 desc 可见）、
+  工作区文件 @[156,689][301,729]、新建终端 @[156,853][272,893]、继续已有终端（2）@[56,986][664,1022]、
+  exited 9a9e50e5 退出码 9009、cmd.exe 行等深色可读。
+- tap 工作区文件卡 (300,710) → 等 1.3s → `dark/19-files-small-360x640.png`：文件 @[78,20]、关闭文件标签/新建标签页 desc、
+  workspace 路径行、刷新/搜索文件 desc、条目列表均深色。第一次误点 (333,620) 没切换（仍同一张图），后改 300,710 生效。
+- 重启 → 右栏 (668,50) → running e432167d 卡 (300,1240) → 等 1.4s → `dark/20-terminal-small-360x640.png`：
+  终端 @[76,20]、关闭终端标签/新建标签页 desc、cmd.exe Microsoft Windows 正文、键条 Ctrl @[40,1134]、Esc @[134,1134] 深色可读。
+- 恢复 wm size reset→1080x2400、wm density reset→420、night no、重启；输出确认 1080x2400/420/Night mode: no。
+- 小屏 dark 已 8 屏（chat/sidebar/plugins/automation/settings/right-sidebar/files/terminal）；
+  dialog/keyboard 小屏 dark 与小屏 1.3+dark 仍未测。

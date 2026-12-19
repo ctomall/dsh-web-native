@@ -3032,3 +3032,17 @@
 ### 未做 / 限制
 
 - 小屏 dark 仅 chat/sidebar/plugins/automation/settings；右栏/files/terminal/dialog/keyboard 小屏 dark 与小屏 1.3+dark 未测。
+
+## 2026-12-20 · 第 201 轮 — 验收：小屏 + dark 再 3 屏 right-sidebar / files / terminal（v0.198.0）
+
+### 本轮完成
+
+- wm 720x1280+density320+night yes → 重启 → 右栏 668,50 → dark/18-right-sidebar-small-360x640.png（开始/工作区文件/新建终端/继续已有终端2）；
+  tap 300,710 → dark/19-files-small-360x640.png（文件标题/路径/刷新搜索/列表）→ 重启 右栏 → tap 300,1240 running 卡 →
+  dark/20-terminal-small-360x640.png（终端标题/Windows 正文/Ctrl@1134/Esc@1134）。
+- 第一次点 333,620 没中，覆盖为同一张图后改正 300,710 重截。恢复 wm reset/density reset/night no、重启确认。
+- ACCEPT-DARK-THEME.md 更新（小屏 dark 8 屏）；无代码改动；README v0.198.0/code199；v0.198.0（versionCode 199）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 小屏 dark 已 chat/sidebar/plugins/automation/settings/right-sidebar/files/terminal；dialog/keyboard 小屏 dark 与小屏 1.3+dark 未测。
