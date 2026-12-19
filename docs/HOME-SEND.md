@@ -33,3 +33,10 @@ Home 的 HeroComposer 直接调 `ChatUiState.submit`：只在本地 timeline 追
 - 不检查 selectedModel（Home 原 `submit` 在 selectedModel null 时只开菜单）；现在直接发送，若以后模型路由不可用会由服务端报错。
 - 新建会话成功后不改 Home 的 selectedWorkspace（只用现有 cwd）；不会自动关闭 Home 状态以外菜单（openChat 已清）。
 - 失败时若 session 已创建，draft 会填到新会话 Composer；若 create 失败仍在 Home 恢复 draft。
+
+## v0.67.0：Home 所选模式映射为真实 agentPreset
+- ChatScreen 新增 `agentPresetIdFor(label)`：标准模式→standard、聊天模式→chat、PTC 模式→ptc、极简模式→minimal、创造模式→cordis。
+- sendFromHome 调 `sessionCreate(cwd, agentPreset=presetId)`，log `session/create ok: <id> preset=<id>`；listSessions 后 log `session/create preset persisted=<summary.agentPreset>`。侧栏 onNewChat 也传当前 selectedMode 的 preset。
+- 真机：右栏→更多工具→创建你的插件→Home 标准模式改为「聊天模式」→点发送 → log `session/create ok: session-98bae0ff… preset=chat`；紧接着 `session/create preset persisted=chat`；prompt accepted 后真实 no API key 错误。证明模式选择进入真实 session 创建。
+- 26 单测 + build 通过。
+- 限制：Home 的「标准模式/聊天模式/…」只映射到这 5 个已知 id（未知 label fallback standard）；其他 mode 菜单项/自定义 preset 未支持；已选 mode 只保存在内存，不持久化。

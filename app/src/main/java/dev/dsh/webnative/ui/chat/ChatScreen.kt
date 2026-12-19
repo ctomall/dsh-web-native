@@ -348,9 +348,11 @@ fun ChatScreen(
                 val api = DshApiClient(conn)
                 val cwd = ui.sessions.firstOrNull { it.sessionId == ui.selectedSessionId }?.cwd
                     ?: ui.sessions.firstOrNull { !it.cwd.isNullOrBlank() }?.cwd
-                created = api.sessionCreate(cwd)
-                Log.i("DshBackend", "session/create ok: $created")
+                val presetId = agentPresetIdFor(ui.selectedMode)
+                created = api.sessionCreate(cwd, agentPreset = presetId)
+                Log.i("DshBackend", "session/create ok: $created preset=$presetId")
                 val latest = runCatching { api.listSessions() }.getOrNull()
+                Log.i("DshBackend", "session/create preset persisted=${latest?.firstOrNull { it.sessionId == created }?.agentPreset}")
                 ui = ui.openChat().copy(
                     sessions = latest ?: ui.sessions,
                     selectedSessionId = created,
@@ -611,8 +613,8 @@ fun ChatScreen(
                                 val api = DshApiClient(conn)
                                 val cwd = ui.sessions.firstOrNull { it.sessionId == ui.selectedSessionId }?.cwd
                                     ?: ui.sessions.firstOrNull { !it.cwd.isNullOrBlank() }?.cwd
-                                val created = api.sessionCreate(cwd)
-                                Log.i("DshBackend", "session/create ok: $created")
+                                val created = api.sessionCreate(cwd, agentPreset = agentPresetIdFor(ui.selectedMode))
+                                Log.i("DshBackend", "session/create ok: $created preset=${agentPresetIdFor(ui.selectedMode)}")
                                 val latest = runCatching { api.listSessions() }.getOrNull()
                                 val reopened = ui.openChat()
                                 ui = reopened.copy(
@@ -779,6 +781,14 @@ private fun connectionStatusText(status: BackendStatus): String = when (status) 
     BackendStatus.Loading -> "正在连接…"
     is BackendStatus.Ready -> "已连接 · ${status.count} 个会话"
     is BackendStatus.Failed -> "连接失败：${status.message}"
+}
+
+private fun agentPresetIdFor(label: String): String = when (label) {
+    "聊天模式" -> "chat"
+    "PTC 模式" -> "ptc"
+    "极简模式" -> "minimal"
+    "创造模式" -> "cordis"
+    else -> "standard"
 }
 
 private fun permissionModeFromWire(value: String?): PermissionMode? = when (value) {
