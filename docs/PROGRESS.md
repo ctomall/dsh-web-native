@@ -1927,7 +1927,7 @@
   log rename dialog save click / workspace/rename failed IOException: DSH error {workspace/name-conflict…}；截图红字「重命名失败：…」；
   取消；CDP 改回 Ctomall；合法保存 erp→erp ok 日志也验证。
 - 文档 WORKSPACE-CONFLICT.md + 截图 chat-v118-workspace-name-conflict.png；42 单测；README v0.126.0/code127；
-  v0.126.0（versionCode 127）bump + CHANGELOG，待发版。
+  v0.126.0（versionCode 127）已发布：workflow run `50484542735` 成功；latest manifest 指向 0.126.0（code 127，size 11,547,438，sha256 eceb51a4…）。
 
 ### 未做 / 限制
 
