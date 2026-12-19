@@ -2507,7 +2507,7 @@
 - 真机 emulator-5556：滚动到未启用 → 点 插件管理工具 开关 → log setPluginEnabled ok id=include:tool-plugin-manager
   enabled=true changed=true application=applied warnings=0 → after toggle entries=239 enabled=209 → UI 未启用（30）→
   CDP 改回 false applied → 重启 UI 本机插件239/已启用208/未启用31；截图 chat-v142-plugins-toggle.png。
-- 43 单测 + assembleDebug；文档 PLUGIN-TOGGLE.md；README v0.162.0/code163；v0.162.0（versionCode 163）bump + CHANGELOG，待发版。
+- 43 单测 + assembleDebug；文档 PLUGIN-TOGGLE.md；README v0.162.0/code163；v0.162.0（versionCode 163）已发布：workflow run `50513120291` 成功；latest manifest 指向 0.162.0（code 163，size 11,744,138，sha256 7271ee54…）。
 
 ### 未做 / 限制
 
