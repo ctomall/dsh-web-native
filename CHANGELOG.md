@@ -2,6 +2,11 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.55.0 — 2026-12-19
+
+- 外观 preference 与字号 fontSize 接 ui-theme：describe 回填、选择/步进 settingsUpdate、失败回滚；真机 light/system、fontSize 14→15→14。
+- 仅存储/显示，未真正切换 App 主题/字号；23 单测。
+
 ## v0.54.0 — 2026-12-19
 
 - 通用设置 5 个下拉选项接 settings/update：工作步骤展示/收起时机/保留回复/性能与用量/繁忙发送行为；describe 回填、菜单选择、失败回滚。

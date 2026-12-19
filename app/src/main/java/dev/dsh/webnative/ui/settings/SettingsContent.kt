@@ -156,6 +156,7 @@ fun SettingsContent(
     connection: DshConnection? = null,
 ) {
     var appearance by remember { mutableStateOf("跟随系统") }
+    var fontSize by remember { mutableStateOf(14) }
     var switches by remember {
         mutableStateOf(setOf("个性化推荐", "显示代码工作视图", "在使用官方模型 API 时上传 Session Log"))
     }
@@ -183,6 +184,48 @@ fun SettingsContent(
                 optionValues = optionValues + (title to old)
                 remoteNotice = "设置保存失败：${t.message ?: "未知错误"}"
                 Log.w("DshSettings", "settings/update failed: ${binding.ns}: ${t.message}")
+            }
+        }
+    }
+    fun selectAppearance(label: String) {
+        val pref = when (label) {
+            "浅色" -> "light"
+            "深色" -> "dark"
+            else -> "system"
+        }
+        if (label == appearance) return
+        val old = appearance
+        appearance = label
+        if (connection == null) return
+        val conn = connection
+        settingsScope.launch {
+            try {
+                DshApiClient(conn).settingsUpdate("ui-theme", JSONObject().put("preference", pref))
+                remoteNotice = null
+                Log.i("DshSettings", "settings/update ok: ui-theme.preference=$pref")
+            } catch (t: Throwable) {
+                appearance = old
+                remoteNotice = "设置保存失败：${t.message ?: "未知错误"}"
+                Log.w("DshSettings", "settings/update failed: ui-theme: ${t.message}")
+            }
+        }
+    }
+    fun changeFontSize(delta: Int) {
+        val next = (fontSize + delta).coerceIn(10, 22)
+        if (next == fontSize) return
+        val old = fontSize
+        fontSize = next
+        if (connection == null) return
+        val conn = connection
+        settingsScope.launch {
+            try {
+                DshApiClient(conn).settingsUpdate("ui-theme", JSONObject().put("fontSize", next))
+                remoteNotice = null
+                Log.i("DshSettings", "settings/update ok: ui-theme.fontSize=$next")
+            } catch (t: Throwable) {
+                fontSize = old
+                remoteNotice = "设置保存失败：${t.message ?: "未知错误"}"
+                Log.w("DshSettings", "settings/update failed: ui-theme: ${t.message}")
             }
         }
     }
@@ -228,6 +271,15 @@ fun SettingsContent(
                 if (binding.choices.any { it.value == value }) nextOptions = nextOptions + (binding.title to value)
             }
             optionValues = nextOptions
+            namespaces.firstOrNull { it.ns == "ui-theme" }?.value?.let { theme ->
+                appearance = when (theme.optString("preference")) {
+                    "light" -> "浅色"
+                    "dark" -> "深色"
+                    else -> "跟随系统"
+                }
+                val size = theme.optInt("fontSize", 14)
+                if (size in 10..22) fontSize = size
+            }
             remoteNotice = null
             Log.i("DshSettings", "settings/describe ok: namespaces=${namespaces.size}")
         } catch (t: Throwable) {
@@ -274,7 +326,12 @@ fun SettingsContent(
                         Spacer(Modifier.height(24.dp))
                         SettingsSectionTitle("常规")
                         Spacer(Modifier.height(10.dp))
-                        GeneralSettingsCard(appearance, onAppearance = { appearance = it })
+                        GeneralSettingsCard(
+                            appearance = appearance,
+                            onAppearance = { selectAppearance(it) },
+                            fontSize = fontSize,
+                            onFontSizeChange = { changeFontSize(it) },
+                        )
                         Spacer(Modifier.height(28.dp))
                         SettingsSectionTitle("会话偏好")
                         Spacer(Modifier.height(10.dp))
@@ -396,7 +453,12 @@ private fun SettingsSectionTitle(text: String) {
 }
 
 @Composable
-private fun GeneralSettingsCard(appearance: String, onAppearance: (String) -> Unit) {
+private fun GeneralSettingsCard(
+    appearance: String,
+    onAppearance: (String) -> Unit,
+    fontSize: Int,
+    onFontSizeChange: (Int) -> Unit,
+) {
     val shape = RoundedCornerShape(20.dp)
     Column(
         modifier = Modifier
@@ -432,7 +494,7 @@ private fun GeneralSettingsCard(appearance: String, onAppearance: (String) -> Un
                 Text("仅影响会话内容的字号", color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 18.sp)
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
-                FontSizeStepper()
+                FontSizeStepper(fontSize, onFontSizeChange)
                 Spacer(Modifier.width(8.dp))
                 Text("px", color = DshColors.labelSecondary, fontSize = 14.sp, lineHeight = 22.sp)
                 Spacer(Modifier.width(8.dp))
@@ -497,17 +559,20 @@ private fun AppearanceOption(label: String, icon: ImageVector, selected: Boolean
 }
 
 @Composable
-private fun FontSizeStepper() {
+private fun FontSizeStepper(fontSize: Int, onFontSizeChange: (Int) -> Unit) {
     Box(
         modifier = Modifier.width(72.dp).height(36.dp).clip(RoundedCornerShape(12.dp)).background(FieldBackground),
         contentAlignment = Alignment.Center,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Spacer(Modifier.width(16.dp))
-            Text("14", color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp, modifier = Modifier.width(20.dp), textAlign = TextAlign.Center)
+            Text(fontSize.toString(), color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp, modifier = Modifier.width(20.dp), textAlign = TextAlign.Center)
             Spacer(Modifier.width(10.dp))
             Column(verticalArrangement = Arrangement.spacedBy(0.dp)) {
-                Box(Modifier.size(18.dp, 12.dp), contentAlignment = Alignment.Center) {
+                Box(
+                    Modifier.size(18.dp, 12.dp).clickable(enabled = fontSize < 22) { onFontSizeChange(1) },
+                    contentAlignment = Alignment.Center,
+                ) {
                     Icon(
                         DshIcons.chevronDownOutlineRegular,
                         contentDescription = "增大字号",
@@ -515,7 +580,10 @@ private fun FontSizeStepper() {
                         modifier = Modifier.size(10.dp).graphicsLayer { rotationZ = 180f },
                     )
                 }
-                Box(Modifier.size(18.dp, 12.dp), contentAlignment = Alignment.Center) {
+                Box(
+                    Modifier.size(18.dp, 12.dp).clickable(enabled = fontSize > 10) { onFontSizeChange(-1) },
+                    contentAlignment = Alignment.Center,
+                ) {
                     Icon(
                         DshIcons.chevronDownOutlineRegular,
                         contentDescription = "减小字号",

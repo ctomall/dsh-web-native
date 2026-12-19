@@ -58,3 +58,11 @@
 - 真机：打开通用设置滚动到性能与用量（当前 详细）→ 点下拉 → 菜单出现 简洁/详细 → 点 简洁 → log `settings/update ok: ui-chat.performanceUsage=compact`，UI 变 简洁；再选 详细 → log `...=detailed`，UI 恢复 详细。截图 `chat-v54-settings-options.png`（菜单打开）。
 - 23 单测 + build 过。中文选项标签除当前默认外为按语义命名，未逐一对照网页。
 - 未做：会话默认权限/permission 默认、外观/字号、模型增删；transcriptView/foldedReplies 等设置对本 App 的聊天 UI 行为尚未实际生效（目前只读写 DSH settings）；option 缺失默认按本 App 的 detailed/completion/all。
+
+## v0.55.0：外观 preference 与字号 fontSize 接 ui-theme
+- schema 枚举：preference {light,dark,system}，fontSize number step1 min10 max22 default14。
+- SettingsContent：appearance/fontSize 从 settings/describe 的 ui-theme 回填；GeneralSettingsCard 接收 fontSize 与 onFontSizeChange。
+- 外观选择：浅色→light / 深色→dark / 跟随系统→system；点击若与当前不同 → optimistic appearance → settingsUpdate("ui-theme",{preference})；成功 log，失败回滚 + remoteNotice。
+- 字号步进：FontSizeStepper 显示动态 fontSize，上/下箭头 Box 可点 → ±1 within 10..22 → settingsUpdate("ui-theme",{fontSize})；成功/失败同模式。屏幕坐标实测：增高在 y≈1265，降低在 y≈1300（图示 Dp 对齐）。
+- 真机：浅色 → log `settings/update ok: ui-theme.preference=light` 截图 `chat-v55-theme-light.png`；跟随系统 → `...=system`；点字号 + → `ui-theme.fontSize=15` UI 数字 15；再点 - → `fontSize=14` 恢复。23 单测 + build。
+- 重要限制：**仅读写/显示偏好，本 App 颜色和聊天字号仍未实际随 ui-theme 改变**（截图仍深色）；语言下拉/更多字体设置（codeFontSize/terminalFontSize/字体族）仍未接。
