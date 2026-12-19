@@ -1078,3 +1078,15 @@
 ### 未做 / 限制
 
 - 反斜杠/中文输入/粘贴/方向键/Backspace 的 xterm 键盘映射未做；scrub 未处理光标移动/宽字符；其它同前。
+
+## 2026-12-19 · 第 64 轮 — 下载 Session 日志 JSON 导出（v0.64.0）
+
+### 本轮完成
+
+- ChatMoreMenu 的「下载 Session 日志」不再只是 onDismiss：IO 协程写 JSON {sessionId,title,exportedAt,records[{seq,time,type,data}]} 到 app external files/Download，Toast 成功/失败，log DshExport。
+- 真机：更多操作 → 下载 Session 日志 → 1.5s 后文件 1,835,975 bytes；Node JSON.parse 验证 records=666、首 permission/preset、末 session/title；截图 chat-v64-export.png。26 单测 + build。
+- 新文档 SESSION-LOG-EXPORT.md；v0.64.0（versionCode 65）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 仅 app-specific Download，无公共 Downloads/分享；自定义 JSON 非同官方格式；只导出已加载 historyRecords（最多20页可能不全）；无压缩/附件。

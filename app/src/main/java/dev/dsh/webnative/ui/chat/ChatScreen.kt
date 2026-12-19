@@ -80,6 +80,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import android.os.Environment
+import android.widget.Toast
 import dev.dsh.webnative.data.BackendStatus
 import dev.dsh.webnative.data.DshApiClient
 import dev.dsh.webnative.data.DshAuthClient
@@ -104,6 +106,11 @@ import dev.dsh.webnative.ui.sidebar.SidebarSessionItem
 import dev.dsh.webnative.ui.theme.DshColors
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.File
 import java.util.Locale
 
 /**
@@ -1993,6 +2000,8 @@ private fun sessionMarkdown(state: ChatUiState): String = buildString {
 @Composable
 private fun ChatMoreMenu(state: ChatUiState, onDismiss: () -> Unit) {
     val clipboard = LocalClipboardManager.current
+    val exportContext = LocalContext.current
+    val exportScope = rememberCoroutineScope()
     val shape = RoundedCornerShape(16.dp)
     Column(
         modifier = Modifier
@@ -2007,7 +2016,48 @@ private fun ChatMoreMenu(state: ChatUiState, onDismiss: () -> Unit) {
             clipboard.setText(AnnotatedString(sessionMarkdown(state)))
             onDismiss()
         }
-        MoreMenuRow("下载 Session 日志", Icons.Outlined.Download) { onDismiss() }
+        MoreMenuRow("下载 Session 日志", Icons.Outlined.Download) {
+            val records = state.historyRecords
+            val sessionId = state.selectedSessionId.orEmpty()
+            val safeId = sessionId.replace(Regex("[^A-Za-z0-9._-]"), "_").take(80).ifBlank { "local" }
+            val fileName = "dsh-session-$safeId-${System.currentTimeMillis()}.json"
+            exportScope.launch {
+                val saved = withContext(Dispatchers.IO) {
+                    try {
+                        val events = JSONArray()
+                        for (record in records) {
+                            events.put(
+                                JSONObject()
+                                    .put("seq", record.seq)
+                                    .put("time", record.time)
+                                    .put("type", record.type)
+                                    .put("data", record.data),
+                            )
+                        }
+                        val root = JSONObject()
+                            .put("sessionId", sessionId)
+                            .put("title", state.title)
+                            .put("exportedAt", System.currentTimeMillis())
+                            .put("records", events)
+                        val dir = exportContext.getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS) ?: exportContext.filesDir
+                        dir.mkdirs()
+                        val file = File(dir, fileName)
+                        file.writeText(root.toString())
+                        file.absolutePath
+                    } catch (t: Throwable) {
+                        Log.w("DshExport", "session log export failed: ${t.javaClass.simpleName}: ${t.message}")
+                        null
+                    }
+                }
+                Log.i("DshExport", "session log saved: $saved records=${records.size}")
+                Toast.makeText(
+                    exportContext,
+                    if (saved != null) "已导出 ${records.size} 条日志" else "导出 Session 日志失败",
+                    Toast.LENGTH_SHORT,
+                ).show()
+            }
+            onDismiss()
+        }
         MoreMenuRow("复制 Session ID", DshIcons.copyOutlineRegular) {
             val sessionId = state.selectedSessionId ?: "session-${state.title.hashCode().toUInt()}"
             clipboard.setText(AnnotatedString(sessionId))

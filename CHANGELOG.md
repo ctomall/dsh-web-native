@@ -2,6 +2,11 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.64.0 — 2026-12-19
+
+- Chat 更多菜单「下载 Session 日志」改真实 JSON 导出到 app Download 目录 + Toast；真机解析验证 records=666。
+- 26 单测。
+
 ## v0.63.0 — 2026-12-19
 
 - 终端输入框支持 IME Send（Enter 直接发送）；真机 echo v63ime 输出两次。
