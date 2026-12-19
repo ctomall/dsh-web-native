@@ -1974,7 +1974,7 @@
 - 真机 emulator-5556：CDP schedule/create Runtime Probe(every 3600s, session 57eb) → 自动化页 total=1 statuses={active=1}，
   UI 见 Runtime Probe/已开启/Reply OK/每1小时；已暂停→空，全部→又见；CDP schedule/edit delete → list [] → 再进页面 total=0 空状态。
 - 截图 chat-v121-automation-list.png；42 单测 + assembleDebug；文档 AUTOMATION-LIST.md；README v0.129.0/code130；
-  v0.129.0（versionCode 130）bump + CHANGELOG，待发版。
+  v0.129.0（versionCode 130）已发布：workflow run `50487175955` 成功；latest manifest 指向 0.129.0（code 130，size 11,547,438，sha256 e9f8f607…）。
 
 ### 未做 / 限制
 
