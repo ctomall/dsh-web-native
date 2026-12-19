@@ -880,7 +880,7 @@
 - 复核：snapshotFlow 自动滚动后，发送 v47final 的输出仍未出现在截图；但重开标签的新 attach snapshot 含输出。确认是实时追加后的滚动/布局更新问题。
 - 采用“快照式刷新”修复：TerminalPanel 增 attachEpoch；发送按钮 writeText 成功后 `delay(800); attachEpoch += 1`，LaunchedEffect(scopeId,connection,attachEpoch) 重建 attach WS（旧连接 finally close），新 snapshot 重置 raw 并重绘。
 - 真机：发送 echo v48check → log write seq=1、ack=1、output39/40 → 800ms 后第二次 ws open → uiautomator v48check 出现 **2 次**（回显+输出）尾部 prompt；截图 `chat-v48-terminal.png`。23 单测 + assembleDebug 通过。
-- 更新 RIGHT-SIDEBAR-TERMINAL.md；v0.48.0（versionCode 49）bump + CHANGELOG，待发版。
+- 更新 RIGHT-SIDEBAR-TERMINAL.md；v0.48.0（versionCode 49）已发布：workflow run `50426203805` 成功；latest manifest 指向 0.48.0（code 49，size 11,399,782）。
 
 ### 未做 / 限制
 
