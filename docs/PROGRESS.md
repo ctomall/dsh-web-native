@@ -1369,7 +1369,7 @@
 
 - dsh_ui_prefs 新 selected_workspace + workspaceRestored 门控读写，与 baseline 有序配合。
 - 真机：首次保存 default-workspace；Home 选 erp→prefs erp；force-stop/start 后 prefs 仍 erp，Home 显示 erp。28 单测 + build。
-- 追加 WORKSPACES-REAL.md；v0.87.0（versionCode 88）bump + CHANGELOG，待发版。
+- 追加 WORKSPACES-REAL.md；v0.87.0（versionCode 88）已发布：workflow run `50450808629` 成功；latest manifest 指向 0.87.0（code 88，size 11,465,318）。
 
 ### 未做 / 限制
 
