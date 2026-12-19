@@ -1287,3 +1287,17 @@
 ### 未做 / 限制
 
 - 同上 STATUS-80 诚实清单；openSettingsDocument 未集成且行为需进一步验证。
+
+## 2026-12-19 · 第 81 轮 — 模型菜单设置 fallback + sessionSelectModel IO 修复（v0.81.0）
+
+### 本轮完成
+
+- Chat 屏 settingsDescribe 成功且 modelCatalog 为空时读 llm-deepseek.models（deepseek-flash→DeepSeek-V4.1-Flash、deepseek-v4-pro→DeepSeek-V4-Pro）填 fallback availableModels；修复初始/models refresh 的空 catalog 结果覆盖 fallback 竞态。
+- 修复 DshApiClient.sessionSelectModel 缺 withContext(IO)：真机选择曾抛 NetworkOnMainThreadException；改 IO 后请求被 host session/model-unavailable 拒绝。
+- 加 modelsFallback 保护：点击 fallback 模型仅 Toast「请先配置 API 密钥后再选择模型」+ log，不发 selectModel；原有效 catalog 路径不变。
+- 真机：启动 log fallback 2 models；菜单显示两模型；点击 Flash blocked log，仍「请选择模型」。截图 chat-v81-model-available-hint.png；28 单测 + build。
+- 新文档 MODEL-MENU-FALLBACK.md；v0.81.0（versionCode 82）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- fallback 仅设置里的模型清单非可路由；无 key 不能选；无 Toast 跳转模型设置；有效 key 后的真实 session/selectModel 成功仍未验证。

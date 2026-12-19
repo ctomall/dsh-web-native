@@ -140,6 +140,7 @@ fun ChatScreen(
     val isSending = sendingSessionId != null && sendingSessionId == ui.selectedSessionId
     val composerScope = rememberCoroutineScope()
     var modelCatalog by remember { mutableStateOf(emptyList<DshModelOption>()) }
+    var modelsFallback by remember { mutableStateOf(false) }
     var chatView by remember { mutableStateOf(0) }
     var streamingText by remember { mutableStateOf("") }
     var creatingHomeSession by remember { mutableStateOf(false) }
@@ -201,10 +202,13 @@ fun ChatScreen(
                 title = selectedSummary?.title ?: ui.title,
                 goalObjective = selectedSummary?.goalObjective ?: ui.goalObjective,
             )
-            runCatching { DshApiClient(currentConnection).modelsCatalog() }.onSuccess { models ->
+        runCatching { DshApiClient(currentConnection).modelsCatalog() }.onSuccess { models ->
+            if (models.isNotEmpty()) {
                 modelCatalog = models
+                modelsFallback = false
                 ui = ui.copy(availableModels = models.map { it.displayName }.distinct())
-                Log.i("DshBackend", "models/catalog ok: ${models.size} models")
+            }
+            Log.i("DshBackend", "models/catalog ok: ${models.size} models")
             }.onFailure { t ->
                 Log.w("DshBackend", "models/catalog failed: ${t.javaClass.simpleName}: ${t.message}")
             }
@@ -220,8 +224,11 @@ fun ChatScreen(
         if (ui.screen != AppScreen.Chat) return@LaunchedEffect
         val currentConnection = connection ?: return@LaunchedEffect
         runCatching { DshApiClient(currentConnection).modelsCatalog() }.onSuccess { models ->
-            modelCatalog = models
-            ui = ui.copy(availableModels = models.map { it.displayName }.distinct())
+            if (models.isNotEmpty()) {
+                modelCatalog = models
+                modelsFallback = false
+                ui = ui.copy(availableModels = models.map { it.displayName }.distinct())
+            }
             Log.i("DshBackend", "models/catalog refresh ok: ${models.size} models")
         }.onFailure { t ->
             Log.w("DshBackend", "models/catalog refresh failed: ${t.javaClass.simpleName}: ${t.message}")
@@ -232,6 +239,26 @@ fun ChatScreen(
             chatFontSize = size.coerceIn(10, 22)
             DshThemePreference.preference = theme?.optString("preference", "system") ?: "system"
             Log.i("DshTheme", "chat font size=$chatFontSize (ui-theme.fontSize)")
+            if (modelCatalog.isEmpty()) {
+                val modelsArray = namespaces.firstOrNull { it.ns == "llm-deepseek" }?.value?.optJSONArray("models")
+                val fallback = buildList {
+                    if (modelsArray != null) {
+                        for (i in 0 until modelsArray.length()) {
+                            val item = modelsArray.optJSONObject(i) ?: continue
+                            val id = item.optString("id", "")
+                            if (id.isBlank()) continue
+                            val name = item.optString("name", id).ifBlank { id }
+                            add(DshModelOption("deepseek-official", "DeepSeek", id, name))
+                        }
+                    }
+                }
+                if (fallback.isNotEmpty()) {
+                    modelCatalog = fallback
+                    modelsFallback = true
+                    ui = ui.copy(availableModels = fallback.map { it.displayName }.distinct())
+                    Log.i("DshBackend", "models/catalog fallback from settings: ${fallback.size} models")
+                }
+            }
         }.onFailure { t ->
             Log.w("DshTheme", "ui-theme.fontSize read failed: ${t.javaClass.simpleName}: ${t.message}")
         }
@@ -743,6 +770,12 @@ fun ChatScreen(
             ModelMenu(
                 models = ui.availableModels,
                 onSelect = { name ->
+                    if (modelsFallback) {
+                        Log.i("DshBackend", "model select ignored: no routable provider (configure API key first)")
+                        Toast.makeText(context, "请先配置 API 密钥后再选择模型", Toast.LENGTH_SHORT).show()
+                        ui = ui.dismissMenus()
+                        return@ModelMenu
+                    }
                     val option = modelCatalog.firstOrNull { it.displayName == name }
                     val conn = connection
                     val sid = ui.selectedSessionId

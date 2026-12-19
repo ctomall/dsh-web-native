@@ -2,6 +2,11 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.81.0 — 2026-12-19
+
+- 模型菜单无 catalog 时用 llm-deepseek 设置模型 fallback（2项）+ 无密钥点击 Toast 保护；修空 catalog 竞态。
+- 修 sessionSelectModel 缺 Dispatchers.IO（曾 NetworkOnMainThreadException）；28 单测。
+
 ## v0.80.0 — 2026-12-19
 
 - v0.80 里程碑状态盘点 docs/STATUS-80.md（已完成/剩余缺口诚实清单）；无功能代码变更。

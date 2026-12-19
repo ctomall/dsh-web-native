@@ -228,13 +228,14 @@ class DshApiClient(private val connection: DshConnection) {
         provider: String,
         model: String,
         reasoningEffort: String? = null,
-    ) {
+    ) = withContext(Dispatchers.IO) {
         val request = JSONObject()
             .put("sessionId", sessionId)
             .put("provider", provider)
             .put("model", model)
         if (!reasoningEffort.isNullOrBlank()) request.put("reasoningEffort", reasoningEffort)
         rpc("session/selectModel", JSONObject().put("request", request))
+        Unit
     }
 
     /**
