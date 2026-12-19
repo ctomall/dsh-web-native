@@ -1282,7 +1282,7 @@
 
 - 新增 docs/STATUS-80.md：汇总工程/发布、已完成功能、主要剩余缺口（诚实清单）。README 加链接。
 - 尝试 `settings/openSettingsDocument` 探针：host 打开了 Notepad（新建 文本文档 (2).txt），RPC 未在30s内返回（open 后疑似等待编辑器接受），关闭该 Notepad 后 eval 仍挂起 → 已 kill job；**未集成**设置页「打开配置文件」仍是占位。当时未留 notepad 进程。
-- 28 单测 + build 未变；v0.80.0（versionCode 81）bump/CHANGELOG，待发版。
+- 28 单测 + build 未变；v0.80.0（versionCode 81）已发布：workflow run `50446490427` 成功；latest manifest 指向 0.80.0（code 81，size 11,448,934）。
 
 ### 未做 / 限制
 
