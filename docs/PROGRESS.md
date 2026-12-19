@@ -947,7 +947,7 @@
 
 - ChatScreen 增 `LaunchedEffect(connection, ui.screen)`：仅 AppScreen.Chat 时调 modelsCatalog 更新 modelCatalog/availableModels；成功 log `models/catalog refresh ok: N models`，失败 warning。
 - 真机：启动 log refresh ok 0 models（另有旧连接 effect 的 `models/catalog ok: 0 models`）；进 Settings 后按 back 回 Chat 再出现 refresh ok；当前 host 无有效 key，仍 0 模型。
-- 更新 SETTINGS-ACTIONS.md；23 单测 + build；v0.53.0（versionCode 54）bump + CHANGELOG，待发版。
+- 更新 SETTINGS-ACTIONS.md；23 单测 + build；v0.53.0（versionCode 54）已发布：首次 run 50430142188 因 Gradle wrapper 下载 10s 超时失败，rerun 后成功；latest manifest 指向 0.53.0（code 54，size 11,416,166）。
 
 ### 未做 / 未验证
 
