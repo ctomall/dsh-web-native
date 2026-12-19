@@ -961,7 +961,7 @@
 - 新增 REMOTE_OPTIONS；SettingsContent optionValues 从 describe 回填；PreferenceRow 支持 options/onOptionSelect，SettingsDropdown 可点击开 Material3 DropdownMenu；changeOption optimistic→settingsUpdate→成功 log/失败回滚+remoteNotice。
 - 映射 5 个下拉：工作步骤展示、工作步骤收起时机、收起后显示的回复、性能与用量、繁忙时的发送行为；中文选项标签除当前默认外为语义命名未对照网页。
 - 真机：性能与用量 详细→打开菜单→简洁 → log `settings/update ok: ui-chat.performanceUsage=compact` UI 变简洁；再选详细 → log detailed 恢复；截图 `chat-v54-settings-options.png`。23 单测 + build。
-- 更新 SETTINGS-ACTIONS.md；v0.54.0（versionCode 55）bump + CHANGELOG，待发版。
+- 更新 SETTINGS-ACTIONS.md；v0.54.0（versionCode 55）已发布：workflow run `50430828725` 成功；latest manifest 指向 0.54.0（code 55，size 11,432,550）。
 
 ### 未做 / 限制
 
