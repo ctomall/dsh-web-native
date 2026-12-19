@@ -2,6 +2,11 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.43.0 — 2026-12-19
+
+- assistant-stream 文本 chunk：text-delta / text-chunks 拼接成 streamingText，临时 assistant 气泡显示；assistant/message 或 turn/end 清空。
+- 新增 3 条 DshRealtimeTest，总 23 条；真机只抓到错误流的 start/end，未验证成功文本流。
+
 ## v0.42.0 — 2026-12-19
 
 - WebSocket turn/start、turn/end 驱动 sessions.running 与发送状态：turn/end 立即清 Stop 并触发刷新。

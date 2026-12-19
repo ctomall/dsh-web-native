@@ -69,9 +69,9 @@ class DshRealtimeClient(
                     if (frame.optString("streamId") != streamId) return
                     if (frame.optString("type") != "item") return
                     val value = frame.optJSONObject("value") ?: return
-                    if (value.optString("type") == "event") {
-                        val event = value.optJSONObject("event") ?: return
-                        events.trySend(event)
+                    val type = value.optString("type")
+                    if (type == "event" || type == "assistant-stream") {
+                        events.trySend(value)
                     }
                 } catch (t: Throwable) {
                     Log.w("DshRealtime", "bad ws frame: ${t.javaClass.simpleName}: ${t.message}")
@@ -114,3 +114,17 @@ fun dshHistoryRecordFromRealtimeEvent(event: JSONObject): DshHistoryRecord =
         type = event.optString("type"),
         data = event.optJSONObject("data") ?: JSONObject(),
     )
+
+/** The visible text carried by one transient assistant stream chunk. */
+fun assistantStreamTextChunk(chunk: JSONObject): String {
+    val rawTexts = chunk.optJSONArray("texts")
+    val texts = if (rawTexts == null) null else (0 until rawTexts.length()).map { rawTexts.optString(it) }
+    return assistantStreamTextChunk(chunk.optString("type"), chunk.optString("text"), texts)
+}
+
+internal fun assistantStreamTextChunk(type: String, text: String, texts: List<String>? = null): String =
+    when (type) {
+        "text-delta" -> text
+        "text-chunks" -> texts.orEmpty().joinToString("")
+        else -> ""
+    }

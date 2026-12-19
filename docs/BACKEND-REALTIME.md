@@ -36,3 +36,15 @@
 - 发送后的 HTTP 轮询保留为兜底；循环每次 delay 后若 `sendingSessionId != sid` 就 break（避免 WS 已结束时继续轮询）。
 - 真机：启动 log `ws open for session-73391...` → 发 `wsend` → 约 22 秒后（宿主 5 次 retry 的错误 turn）log `turn/end -> Stop cleared & projection refresh: ...`、`event turn/end seq=639 rows=640`；uiautomator 显示「发送消息」已回来、`Stop` 消失。
 - 未做/未验证：turn/end 的端到端发生在无 API key 的 host；正常回答 turn 未验；assistant-stream chunk 仍没消费；重连/补偿未做。
+
+## v0.43.0：消费 assistant-stream 的文本 chunk + 临时流式气泡
+- `DshRealtimeClient` 的 Channel 从「只发 event」改为对 `value.type=="event" | "assistant-stream"` 都转发 value。
+- 新 `assistantStreamTextChunk(chunk: JSONObject)`：读取 `frame.chunk` 的 type：
+  - `text-delta` → `chunk.text`
+  - `text-chunks` → `texts[]` 拼起来（持久化 stream 中看到的分组形式）
+  - reasoning-delta/finish/其他 → ""（暂不渲染思考与工具 delta）。
+- ChatScreen 的 WS 循环：`frame.type=="start"` 清空 streamingText；`"chunk"` 追加 text（log `stream text len=N`）；`"end"` 只记 log；收到 `assistant/message` 事件或 `turn/end` 时清空 streamingText。
+- 若 streamingText 非空，TimelineContent 末尾追加一个临时 `ChatTimelineItem.Assistant("ws-streaming", streamingText, gapBefore=12.dp)`；服务端 final `assistant/message` 事件入 timeline 时由正式气泡接替（避免重复）。
+- 单测新增 3 条 `DshRealtimeTest`：text-delta、text-chunks 拼接、reasoning/finish 返回空（纯字符串重载，避免 android.jar JSONObject stub），总 **23 条全过**。
+- 真机（host 无 API key）：发 streamprobe 后抓到 `stream start attempt=...:27` → `stream end outcome=committed`，以及后续 attempts（错误重试）；没有 text-delta 文本，因此没有真实文本流验证。
+- 未做/未验证：成功回答的逐 token 文本渲染；reasoning-delta、tool-call-delta、block-start/end 的临时工具/思考卡片；stream 重连 rebaseline。

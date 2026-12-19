@@ -91,6 +91,7 @@ import dev.dsh.webnative.data.DshRealtimeClient
 import dev.dsh.webnative.data.DshProjectionSummary
 import dev.dsh.webnative.data.displayTitle
 import dev.dsh.webnative.data.dshHistoryRecordFromRealtimeEvent
+import dev.dsh.webnative.data.assistantStreamTextChunk
 import dev.dsh.webnative.ui.automation.AutomationContent
 import dev.dsh.webnative.ui.icons.DshIcons
 import dev.dsh.webnative.ui.icons.DshBrand
@@ -128,9 +129,11 @@ fun ChatScreen(
     val composerScope = rememberCoroutineScope()
     var modelCatalog by remember { mutableStateOf(emptyList<DshModelOption>()) }
     var chatView by remember { mutableStateOf(0) }
+    var streamingText by remember { mutableStateOf("") }
 
     LaunchedEffect(ui.selectedSessionId) {
         chatView = 0
+        streamingText = ""
     }
 
     LaunchedEffect(connection) {
@@ -238,27 +241,52 @@ fun ChatScreen(
         val realtime = DshRealtimeClient(conn, sid)
         realtime.connect()
         try {
-            for (event in realtime.events) {
-                val record = dshHistoryRecordFromRealtimeEvent(event)
-                if (record.seq <= 0L || ui.selectedSessionId != sid) continue
-                if (ui.historyRecords.any { it.seq == record.seq }) continue
-                val merged = (ui.historyRecords + record).sortedBy { it.seq }
-                var next = ui.copy(historyRecords = merged, timeline = buildTimelineFromHistory(merged))
-                when (record.type) {
-                    "turn/start" -> next = next.copy(
-                        sessions = next.sessions.map { if (it.sessionId == sid) it.copy(running = true) else it },
-                    )
-                    "turn/end" -> {
-                        next = next.copy(
-                            sessions = next.sessions.map { if (it.sessionId == sid) it.copy(running = false) else it },
-                        )
-                        if (sendingSessionId == sid) sendingSessionId = null
-                        refreshToken += 1
-                        Log.i("DshRealtime", "turn/end -> Stop cleared & projection refresh: $sid")
+            for (value in realtime.events) {
+                when (value.optString("type")) {
+                    "assistant-stream" -> {
+                        val frame = value.optJSONObject("frame") ?: continue
+                        when (frame.optString("type")) {
+                            "start" -> {
+                                streamingText = ""
+                                Log.i("DshRealtime", "stream start attempt=${frame.optString("attemptId")}")
+                            }
+                            "chunk" -> {
+                                val chunk = frame.optJSONObject("chunk") ?: continue
+                                val delta = assistantStreamTextChunk(chunk)
+                                if (delta.isNotEmpty()) {
+                                    streamingText += delta
+                                    Log.i("DshRealtime", "stream text len=${streamingText.length}")
+                                }
+                            }
+                            "end" -> Log.i("DshRealtime", "stream end outcome=${frame.optJSONObject("outcome")?.optString("kind")}")
+                        }
+                    }
+                    "event" -> {
+                        val event = value.optJSONObject("event") ?: continue
+                        val record = dshHistoryRecordFromRealtimeEvent(event)
+                        if (record.seq <= 0L || ui.selectedSessionId != sid) continue
+                        if (ui.historyRecords.any { it.seq == record.seq }) continue
+                        val merged = (ui.historyRecords + record).sortedBy { it.seq }
+                        var next = ui.copy(historyRecords = merged, timeline = buildTimelineFromHistory(merged))
+                        when (record.type) {
+                            "turn/start" -> next = next.copy(
+                                sessions = next.sessions.map { if (it.sessionId == sid) it.copy(running = true) else it },
+                            )
+                            "turn/end" -> {
+                                next = next.copy(
+                                    sessions = next.sessions.map { if (it.sessionId == sid) it.copy(running = false) else it },
+                                )
+                                if (sendingSessionId == sid) sendingSessionId = null
+                                streamingText = ""
+                                refreshToken += 1
+                                Log.i("DshRealtime", "turn/end -> Stop cleared & projection refresh: $sid")
+                            }
+                            "assistant/message" -> streamingText = ""
+                        }
+                        ui = next
+                        Log.i("DshRealtime", "event ${record.type} seq=${record.seq} rows=${merged.size}")
                     }
                 }
-                ui = next
-                Log.i("DshRealtime", "event ${record.type} seq=${record.seq} rows=${merged.size}")
             }
         } finally {
             realtime.close()
@@ -365,7 +393,17 @@ fun ChatScreen(
                             )
                         }
                     } else {
-                        TimelineContent(ui.timeline)
+                        if (streamingText.isEmpty()) {
+                            TimelineContent(ui.timeline)
+                        } else {
+                            TimelineContent(
+                                ui.timeline + ChatTimelineItem.Assistant(
+                                    id = "ws-streaming",
+                                    text = streamingText,
+                                    gapBefore = 12.dp,
+                                ),
+                            )
+                        }
                     }
                 }
                 }
