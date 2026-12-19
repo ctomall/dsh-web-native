@@ -2802,7 +2802,7 @@
 - cmd uimode night yes → 重启 → 右栏 attach e432167d → 截图 dark/07-terminal.png（终端正文/标题/键条/输入区深色正常）；
   重启 → 左栏 69,66 → 更多 145,2332 → 菜单出现 设置 @[64,1980][139,2033] → 点 110,2000 → dark/08-settings.png
   （设置标题/tabs/语言中文/外观三选/字号14px/会话偏好等深色可读）→ cmd uimode night no。
-- 更新 ACCEPT-DARK-THEME.md（第 184 轮补测，共 8 屏）；README v0.181.0/code182；v0.181.0（versionCode 182）bump + CHANGELOG，待发版。
+- 更新 ACCEPT-DARK-THEME.md（第 184 轮补测，共 8 屏）；README v0.181.0/code182；v0.181.0（versionCode 182）已发布：workflow run `50527820315` 成功；latest manifest 指向 0.181.0（code 182，size 11,760,522，sha256 0e2be8d5…）。
 - 无代码改动。
 
 ### 未做 / 限制
