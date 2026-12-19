@@ -1941,7 +1941,7 @@
   settingsDescribe → JSONObject {ns:{revision,value}} → toString(2)，log settings document ok: namespaces=33 chars=6591。
 - SettingsHeader 新增 onOpenConfig 回调，按钮 clickable 接上；新增 Dialog（340dp / heightIn max 580dp / 内文 max 430dp verticalScroll / 等宽 JSON / 读取中、失败、关闭 X）。
 - 真机 emulator-5556：点打开配置文件 → log + dialog 显示 → 上滑换段 → 点 X 回到设置；截图 chat-v119-config-file-dialog.png；42 单测 + assembleDebug。
-- 文档 SETTINGS-DOCUMENT.md；README v0.127.0/code128；v0.127.0（versionCode 128）bump + CHANGELOG，待发版。
+- 文档 SETTINGS-DOCUMENT.md；README v0.127.0/code128；v0.127.0（versionCode 128）已发布：workflow run `50485475279` 成功；latest manifest 指向 0.127.0（code 128，size 11,547,438，sha256 81877ab3…）。
 
 ### 未做 / 限制
 
