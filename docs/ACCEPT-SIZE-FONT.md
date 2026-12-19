@@ -71,6 +71,17 @@
 | 05-plugins.png | 插件 | 标题/副标题/刷新/添加插件按钮完整；`内置插件配置` 与 子智能体/网页搜索与获取/Agent 循环/终端 的标题&描述完整，描述换行正常。 |
 
 - 全程无崩溃；截图后已恢复 `wm size reset` / `wm density reset` / `font_scale 1.0` 并重启（读回 1080×2400 / 420 / 1.0）。
-- 未覆盖（所以 accept-screens 仍不关闭）：设置 模型/Agent 预设/远程连接 三个 tab 在组合配置下未重新截图；右侧边栏文件/终端、错误态、
-  键盘弹出时的布局未逐张对照；无障碍/UI 自动化未做。
+### 第三轮补充：同配置补齐设置其余 tab 与右栏（同日）
+
+| 截图 | 页面 | 结果 |
+|---|---|---|
+| 06-settings-models.png | 设置→模型 | 标题/说明换行正常；DeepSeek API + deepseek-official、API 密钥标题、两行模型（deepseek-flash / deepseek-v4-pro，右侧 chevron + 删除）、添加模型按钮完整。API 密钥输入框的占位提示在 1.3 下只显示「留空使用环境认证」（原文含 `DEEPSEEK_API_KEY`，被单行截短；可接受）。 |
+| 07-settings-agent-preset.png | 设置→Agent 预设 | 标题/说明换行；「内置」「标准模式 新任务默认 standard」一行完整；描述换行；模式说明 / 如何使用 两个按钮在；下方聊天模式行正常。 |
+| 08-settings-remote.png | 设置→远程连接 | 顶部横幅警告文字换行正常；1./2. 两条说明换行；访问地址行 `http://127.0.0.1:53999/?token=…` 省略号完整。设备管理在下方（需滚动）。 |
+| 09-right-files.png | 右侧边栏→工作区文件 | 文件 tab 头（关闭/新建标签/退出全屏/收起）、路径行（省略号）、刷新/搜索图标、长文件列表（_p10b-append-docs.py 等单行）完整。 |
+| 10-right-terminal.png | 右侧边栏→新建终端 | cmd.exe 标题+关闭终端标签/新建标签；终端正文（Windows 版本 banner）正常；xterm 键条在 1.3 下显示 Esc / Tab / Ctrl+C / ← / ↑ / ↓（→ 需横向滚动，可滚）。 |
+
+- 已覆盖组合配置下的主要页面 10 张（01–10）。
+- 仍未覆盖（accept-screens 未关闭）：错误态/键盘弹出时的布局未逐张对照；无障碍/UI 自动化未做；dark theme 未在本组合配置截图。
+- 本轮新建的终端标签已关闭；恢复默认 1080×2400@420dpi + font_scale 1.0 并重启。
 

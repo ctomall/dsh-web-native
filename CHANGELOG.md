@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.143.0 — 2026-12-19
+
+- 360×640dp + font_scale 1.3 组合验收补齐 5 张：设置→模型 / Agent预设 / 远程连接、右侧边栏文件 / 终端（small-font130/06–10）；观察记录（API key 占位单行截短、终端 → 键需横滚）；恢复默认配置并记录 docs-only。
+
 ## v0.142.0 — 2026-12-19
 
 - 多尺寸/大字号验收第三轮：360×640dp + font_scale 1.3 组合抽 5 页（chat/sidebar/settings 通用/automation/plugins）→ 无崩溃，纪录 5 张截图 small-font130/；已恢复默认 1080×2400@420dpi + font_scale 1.0。docs-only。

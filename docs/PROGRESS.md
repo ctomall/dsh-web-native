@@ -2184,3 +2184,18 @@
 ### 未做 / 限制
 
 - accept-screens 仍不关闭：全页面×多配置未逐张对照，无障碍/UI 自动化未做。
+
+## 2026-12-19 · 第 146 轮 — 360×640dp + 1.3 字号：补齐设置其余 tab 与右栏（v0.143.0，docs-only）
+
+### 本轮完成
+
+- 同配置补齐 5 张截图 small-font130/：06-settings-models、07-settings-agent-preset、08-settings-remote、09-right-files、10-right-terminal。
+- 观察：模型 tab 描述换行、两行模型+删除/添加模型完整；API key 占位在 1.3 下被单行截短（留空使用环境认证）；
+  Agent 预设 标准模式 新任务默认 standard 一行完整；远程 tab 警告/说明换行、访问地址省略号完整；文件列表/路径省略号完整；
+  终端 banner 正常、键条 Esc/Tab/Ctrl+C/←/↑/↓ 可见（→ 需横滚）。
+- 新建终端标签已关闭；恢复 wm size reset / density reset / font_scale 1.0 并重启。更新 ACCEPT-SIZE-FONT.md 第三轮补充。
+- docs-only；43 单测沿用；v0.143.0（versionCode 144）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- accept-screens 未关闭：错误态/键盘弹出布局、dark theme 组合、无障碍/UI 自动化未做。
