@@ -2038,7 +2038,7 @@
 - 真机 emulator-5556：建 __svgtest.svg（200×120/263B）→ 打开文件列表点它 → log svg decoded 200x120 + readBytes ok 263；
   UI「图片预览：__svgtest.svg」「263 字节 · 200×120」；截图 chat-v125-svg-preview.png；删除测试文件。
 - 单测 42→43（新增 svg）；assembleDebug；文档 SVG-PREVIEW.md；README v0.133.0/code134；
-  v0.133.0（versionCode 134）bump + CHANGELOG，待发版。
+  v0.133.0（versionCode 134）已发布：workflow run `50490289615` 成功；latest manifest 指向 0.133.0（code 134，size 11,662,218，sha256 1f51b33f…）。
 
 ### 未做 / 限制
 
