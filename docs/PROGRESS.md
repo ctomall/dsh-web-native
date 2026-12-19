@@ -2007,7 +2007,7 @@
 - 创建 → log schedule/create ok + schedule/list ok after create total=1；失败红字。
 - 真机 emulator-5556：空状态点新建 → dialog（截图 chat-v123-automation-create-dialog.png）→ 输 TEST123/12345 → 创建 →
   log id schedule-d06c0f66… + total1 → UI 卡片 TEST123 / 12345 / 每1小时 → 详情节删除 → total0 空；CDP list []。
-- 42 单测 + assembleDebug；文档 AUTOMATION-CREATE.md；README v0.131.0/code132；v0.131.0（versionCode 132）bump + CHANGELOG，待发版。
+- 42 单测 + assembleDebug；文档 AUTOMATION-CREATE.md；README v0.131.0/code132；v0.131.0（versionCode 132）已发布：workflow run `50488626180` 成功；latest manifest 指向 0.131.0（code 132，size 11,563,822，sha256 fad7046e…）。
 
 ### 未做 / 限制
 
