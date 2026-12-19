@@ -2571,7 +2571,7 @@
   log workspaceFiles/readBytes pdf ok bytes=589 pages=1 rendered=1；渲染分支逐页 Image(contentDescription "PDF 第 N 页") + meta。
 - 真机 emulator-5556：Node 生成 1 页 589B PDF "Hello DSH PDF!" 到 host 工作区；右栏工作区文件 → 搜索 probe → 点结果 →
   日志/UI/截屏确认文字渲染；截图 chat-v146-pdf-preview.png；测试后删除 pdf-probe.pdf。
-- 43 单测 + assembleDebug；文档 PDF-PREVIEW.md；README v0.166.0/code167；v0.166.0（versionCode 167）bump + CHANGELOG，待发版。
+- 43 单测 + assembleDebug；文档 PDF-PREVIEW.md；README v0.166.0/code167；v0.166.0（versionCode 167）已发布：workflow run `50516424929` 成功；latest manifest 指向 0.166.0（code 167，size 11,744,138，sha256 d3bd1f05…）。
 
 ### 未做 / 限制
 
