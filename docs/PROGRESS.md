@@ -1186,7 +1186,7 @@
 - fork 成功追加 listSessions → ui.selectSession(newId).copy(sessions=latest)（失败不影响导航，fail-soft）；log fork list refresh ok N。
 - 清 sendingSessionId（若等于源）与 streamingText；分支行换 DshIcons.branchOutlineRegular。
 - 真机：f32ae7b8 → 再次 fork 2c6bc2d8…；紧接着 log list refresh ok 16 sessions。26 单测 + build。
-- 追加 SESSION-FORK.md；v0.72.0（versionCode 73）bump + CHANGELOG，待发版。
+- 追加 SESSION-FORK.md；v0.72.0（versionCode 73）已发布：workflow run `50441931839` 成功；latest manifest 指向 0.72.0（code 73，size 11,448,934）。
 
 ### 未做 / 限制
 
