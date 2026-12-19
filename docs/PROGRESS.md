@@ -2489,7 +2489,7 @@
 - 真机 emulator-5556：sidebar 插件 → log pluginInventory/list ok entries=239 enabled=208 managementAvailable=true →
   UI 真实条目（插件管理服务/计时服务/插件热重载…）→ 滚动见 显示更多（还有 196 项）/未启用（31）/显示更多（还有 19 项）→
   点未启用显示更多 → 该项消失全展开 → 截图 chat-v141-plugins-inventory.png。
-- 43 单测 + assembleDebug；文档 PLUGIN-INVENTORY.md；README v0.161.0/code162；v0.161.0（versionCode 162）bump + CHANGELOG，待发版。
+- 43 单测 + assembleDebug；文档 PLUGIN-INVENTORY.md；README v0.161.0/code162；v0.161.0（versionCode 162）已发布：workflow run `50512334261` 成功；latest manifest 指向 0.161.0（code 162，size 11,727,750，sha256 4955a921…）。
 
 ### 未做 / 限制
 
