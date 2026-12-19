@@ -1468,3 +1468,15 @@
 ### 未做 / 限制
 
 - 同 REQUIREMENTS-95/STATUS-90；目标仍 active，未调用 update_goal complete。
+
+## 2026-12-19 · 第 96 轮 — 第 96 轮最终状态自检（v0.96.0）
+
+### 本轮完成
+
+- 重新跑 28 单测 + assembleDebug 成功；git fetch 后 local==origin/main=d54c4bf，worktree clean；release workflow v0.95.0 最新 success；latest manifest 0.95.0 code96 size 11,465,318 asset dsh-web-native-v0.95.0.apk。
+- README 版本同步 v0.96.0/code97（v0.95.0 及以前已发布）；无功能代码改动。
+- v0.96.0（versionCode 97）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 同 REQUIREMENTS-95 的未达成项；目标仍 active。
