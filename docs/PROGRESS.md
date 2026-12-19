@@ -2699,7 +2699,7 @@
 - RightSidebarContent 键条在 Ctrl+C 后加 Ctrl+A(\u0001)、Ctrl+E(\u0005)、Ctrl+U(\u0015)、Ctrl+W(\u0017)。
 - 真机 emulator-5556：右栏点 新建终端 → 新终端 e432167d；dump 键条 Esc/Tab/Ctrl+C/Ctrl+A/Ctrl+E/Ctrl+U/Ctrl+W；
   依次点 507/670/831/998,2232 → log key Ctrl+A/E/U/W sent seq=1 chars；截图 chat-v153-terminal-more-ctrl-keys.png。
-- 44 单测 + assembleDebug；文档 TERMINAL-CTRL-KEYS-MORE.md；README v0.174.0/code175；v0.174.0（versionCode 175）bump + CHANGELOG，待发版。
+- 44 单测 + assembleDebug；文档 TERMINAL-CTRL-KEYS-MORE.md；README v0.174.0/code175；v0.174.0（versionCode 175）已发布：workflow run `50522301545` 成功；latest manifest 指向 0.174.0（code 175，size 11,744,138，sha256 25ec5814…）。
 
 ### 未做 / 限制
 
