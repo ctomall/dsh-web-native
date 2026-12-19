@@ -74,3 +74,15 @@
 - 恢复 `settings put system font_scale 1.0` + `cmd uimode night no` → 重启 → 读到 `1.0` / `Night mode: no`。
 - 只补了 chat/sidebar 的 1.3+dark 组合；dialogs、右栏、terminal、plugins 等的 1.3+dark 仍未测；
   小屏（360×640dp）+dark 组合仍未测。
+
+## 第 198 轮补测（v0.195.0）：360×640dp 小屏 + dark 2 屏
+
+- `wm size 720x1280` + `wm density 320`（360×640dp）+ `cmd uimode night yes` → 重启 →
+  `dark/13-chat-small-360x640.png`（720×1280 PNG）：OK 标题/对话轨迹 tabs、用户气泡 `read upload－probe。`、
+  `已搜索代码，已读取文件等 2 项 ›`、`已完成，用时 14秒`、`已读取 upload-probe.txt，全文如下：` + hello attachment 代码块；
+  composer 占位截断为 `发消息或创建任务，/ 调用指令，@ 文件或…`，底部 10 轮 12 步/221.2K tok 仍在；文字无重叠，深色正常。
+- 小屏 tap (46,48)（缩放后的侧栏 opener）→ `dark/14-sidebar-small-360x640.png`：deepseek/HARNESS 商标、收起侧边栏 desc、
+  新会话、插件/自动化任务等；截图从 dump 看第一屏是插件入口等已展开；可读、深色。
+- 恢复：`wm size reset` → 1080x2400，`wm density reset` → 420，`cmd uimode night no`；重启 app 后读回 `Night mode: no`。
+- 只补了 chat/sidebar 的小屏+dark；plugins/settings/automation/right-sidebar/files/terminal/dialog/keyboard 的小屏+dark 仍未测；
+  小屏 1.3+dark 仍未测。

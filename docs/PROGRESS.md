@@ -2990,3 +2990,17 @@
 
 - 仍文本 contains；不覆盖视觉/颜色/动效/键盘/错误态/无障碍；未接 CI/失败注入；
   依赖重启后摘要位置 (500,1560) 与复制按钮 (755,660)，会话/文案/文案变化需改脚本。
+
+## 2026-12-20 · 第 198 轮 — 验收：360×640dp 小屏 + dark 2 屏（v0.195.0）
+
+### 本轮完成
+
+- wm size 720x1280 + density 320（360×640dp）+ night yes → 重启 → dark/13-chat-small-360x640.png（720×1280）：
+  chat 深色、用户气泡、2 项摘要、已完成14秒、hello attachment 代码块、composer 占位截断、底部 10 轮 12 步/221.2K tok 正常。
+- tap (46,48) 小屏缩放 opener → dark/14-sidebar-small-360x640.png：deepseek/HARNESS、新会话、插件/自动化任务等深色可读。
+- 恢复 wm size reset→1080x2400、wm density reset→420、night no；重启读回 Night mode: no。更新 ACCEPT-DARK-THEME.md。
+- 无代码改动；README v0.195.0/code196；v0.195.0（versionCode 196）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 仅 chat/sidebar 小屏+dark；其它页小屏 dark、小屏 1.3+dark 仍未测。
