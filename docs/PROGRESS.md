@@ -1867,7 +1867,7 @@
   新建终端卡片先 terminalAttachId=null；关闭清 attachId。
 - 真机 emulator-5556：CDP 建 2 个终端 → 开始页 terminal/list ok count=2 + UI 两卡片；点第一张 → ws open terminal=21560ee2… snapshot seq4 147 chars；
   + → 新建终端 → 新 id 2cbf845c…（不复用）；再回开始 count=3；截图 chat-v117-terminal-list.png；CDP close 3 个 → list []。
-- 文档 TERMINAL-LIST-RESUME.md；README v0.122.0/code123；42 单测；v0.122.0（versionCode 123）bump + CHANGELOG，待发版。
+- 文档 TERMINAL-LIST-RESUME.md；README v0.122.0/code123；42 单测；v0.122.0（versionCode 123）已发布：workflow run `50480861503` 成功；latest manifest 指向 0.122.0（code 123，size 11,547,438，sha256 c21574bf…）。
 
 ### 未做 / 限制
 
