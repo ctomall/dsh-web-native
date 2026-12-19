@@ -1191,3 +1191,15 @@
 ### 未做 / 限制
 
 - 仍无确认/loading/防连点/自定义 atSeq；fork 仍复制源标题，无分支 UI 标记。
+
+## 2026-12-19 · 第 73 轮 — 启动恢复上次选中会话（v0.73.0）
+
+### 本轮完成
+
+- SharedPreferences dsh_ui_prefs 的 last_session_id 在 selectedSessionId 变化时保存；session/list 首次加载选择顺序改为 existing ui selection → saved（仍存在）→ title 匹配 → 非空标题 → 第一个；log restoredLast。
+- 真机：侧栏选 smoke（6322cb72…），prefs 写入该 id；force-stop/start 后 log restoredLast=true，投影 turns1 steps1，标题 smoke（非默认标题）。26 单测 + build。
+- 新文档 SESSION-RESTORE.md；v0.73.0（versionCode 74）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 只恢复 sessionId；不记滚动位置/草稿/右栏 tab；无效 id 回退 title fallback；无清理；本地 prefs 非 host 持久化。

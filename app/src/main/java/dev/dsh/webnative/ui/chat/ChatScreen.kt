@@ -147,6 +147,12 @@ fun ChatScreen(
     LaunchedEffect(ui.selectedSessionId) {
         chatView = 0
         streamingText = ""
+        val selectedId = ui.selectedSessionId
+        if (!selectedId.isNullOrBlank()) {
+            context.getSharedPreferences("dsh_ui_prefs", 0).edit()
+                .putString("last_session_id", selectedId)
+                .apply()
+        }
     }
 
     LaunchedEffect(connection) {
@@ -162,10 +168,15 @@ fun ChatScreen(
             for (s in fetched) {
                 Log.i("DshBackend", "  ${s.sessionId} title=${s.title} blank=${s.blank} goal=${s.goalObjective?.take(24)}")
             }
+            val savedId = context.getSharedPreferences("dsh_ui_prefs", 0)
+                .getString("last_session_id", null)
+                ?.takeIf { id -> fetched.any { it.sessionId == id } }
             val selected = ui.selectedSessionId?.takeIf { id -> fetched.any { it.sessionId == id } }
+                ?: savedId
                 ?: fetched.firstOrNull { it.title == ui.title }?.sessionId
                 ?: fetched.firstOrNull { !it.title.isNullOrBlank() }?.sessionId
                 ?: fetched.firstOrNull()?.sessionId
+            Log.i("DshBackend", "session/list selected=$selected restoredLast=${savedId != null && selected == savedId}")
             val selectedSummary = fetched.firstOrNull { it.sessionId == selected }
             ui = ui.copy(
                 sessions = fetched,

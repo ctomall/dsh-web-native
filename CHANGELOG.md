@@ -2,6 +2,11 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.73.0 — 2026-12-19
+
+- 启动恢复上次选中会话：SharedPreferences last_session_id，session/list 选择链优先 saved；真机选 smoke → 重启 restoredLast=true 且标题 smoke。
+- 26 单测。
+
 ## v0.72.0 — 2026-12-19
 
 - fork 后立即 listSessions 刷新列表并 select 新会话；清旧 sending/streaming；分支行换 branch 图标；真机 f32→2c6b 刷新16 sessions。
