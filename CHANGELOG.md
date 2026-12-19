@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.168.0 — 2026-12-20
+
+- 文件预览 PPTX：FilePreviewKind.Pptx + 读 ppt/slides/slideN.xml → XmlPullParser 抽 a:t/tab/br/p → 「—— 幻灯片 N ——」+ 文本；「PowerPoint 文档 · 提取文本」；真机 748B 2 页 PPTX → log slides=2 chars=85 → UI Hello DSH PPTX!/第一页第二段/第二张幻灯片 Slide 2 text.；截图 chat-v148-pptx-preview.png；44 单测（追加 pptx kind 断言）。
+
 ## v0.167.0 — 2026-12-20
 
 - 文件预览 DOCX：FilePreviewKind.Docx + readBytes → ZipInputStream 找 word/document.xml → XmlPullParser 提 w:t/tab/br/p；「Word 文档 · 提取文本」+ 文本；真机 390B docx → log preview ok bytes=390 chars=43 → UI 三段 Hello DSH DOCX!/第二段/Third line；截图 chat-v147-docx-preview.png；单测更新 report.xlsx 仍 Binary + 新增 pdf/docx kind 测试（44 条）。

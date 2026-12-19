@@ -2593,3 +2593,19 @@
 
 - 只提取 word/document.xml 纯文本（无格式/图片/表格/编号/页眉页脚）；仅 .docx（非 .doc）；xlsx/pptx 等仍 Binary；
   大文档整读无分页/搜索；未测加密/损坏 docx。
+
+## 2026-12-20 · 第 171 轮 — 文件预览 PPTX 幻灯片文本提取（v0.168.0）
+
+### 本轮完成
+
+- FilePreviewKind.Pptx + ext pptx；WorkspaceFilePreview 新 Pptx 分支：readBytes → ZipInputStream 收集 ppt/slides/slideN.xml
+  → 按 N 排序 → XmlPullParser 提 a:t/tab/br/p 换行 + `—— 幻灯片 N ——` 前缀 → loadedText；
+  log workspaceFiles/pptx preview ok bytes=748 slides=2 chars=85；渲染「PowerPoint 文档 · 提取文本」+ 文本；空 → (空演示文稿)。
+- FilePreviewKindTest 追加 pptx 断言（仍 44 条）。
+- 真机 emulator-5556：PowerShell ZipFile 生成 748B 2 页 pptx-probe.pptx → 工作区搜索 probe → 点结果 → UI 两页文本顺序正确 →
+  截图 chat-v148-pptx-preview.png；删除探针。
+- 44 单测 + assembleDebug；文档 PPTX-PREVIEW.md；README v0.168.0/code169；v0.168.0（versionCode 169）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 只抽 a:t 纯文本；无版式/表格/图片/图表/备注/母版；只 ppt/slides/slideN.xml（按 N，不读 rels 顺序）；不支持 .ppt；xlsx 仍 Binary。

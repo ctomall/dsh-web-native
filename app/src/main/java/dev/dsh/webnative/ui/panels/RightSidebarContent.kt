@@ -799,6 +799,54 @@ private fun WorkspaceFilePreview(
                 Log.w("DshFiles", "docx preview failed: ${t.javaClass.simpleName}: ${t.message}")
             }
             loading = false
+        } else if (previewKind == FilePreviewKind.Pptx) {
+            try {
+                val file = DshApiClient(connection).workspaceFilesReadBytes(scopeId, path)
+                val slides = mutableMapOf<Int, ByteArray>()
+                ZipInputStream(ByteArrayInputStream(file.data)).use { zip ->
+                    while (true) {
+                        val entry = zip.nextEntry ?: break
+                        val name = entry.name.replace('\\', '/')
+                        if (name.startsWith("ppt/slides/slide") && name.endsWith(".xml")) {
+                            val number = name.removePrefix("ppt/slides/slide").removeSuffix(".xml").toIntOrNull()
+                            if (number != null) slides[number] = zip.readBytes()
+                        }
+                    }
+                }
+                if (slides.isEmpty()) throw IllegalStateException("PPTX 缺少幻灯片")
+                val extracted = StringBuilder()
+                for ((number, data) in slides.toSortedMap()) {
+                    extracted.append("—— 幻灯片 $number ——\n")
+                    val parser = Xml.newPullParser()
+                    parser.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, false)
+                    parser.setInput(ByteArrayInputStream(data), "UTF-8")
+                    var event = parser.eventType
+                    while (event != XmlPullParser.END_DOCUMENT) {
+                        if (event == XmlPullParser.START_TAG) {
+                            when (parser.name.substringAfter(':')) {
+                                "t" -> {
+                                    extracted.append(parser.nextText())
+                                    event = parser.eventType
+                                }
+                                "tab" -> extracted.append('\t')
+                                "br" -> extracted.append('\n')
+                            }
+                        } else if (event == XmlPullParser.END_TAG && parser.name.substringAfter(':') == "p") {
+                            extracted.append('\n')
+                        }
+                        event = parser.next()
+                    }
+                    extracted.append('\n')
+                }
+                loadedText = extracted.toString().trimEnd('\n')
+                eof = true
+                nextOffset = 1
+                Log.i("DshFiles", "workspaceFiles/pptx preview ok: $path bytes=${file.data.size} slides=${slides.size} chars=${loadedText.length}")
+            } catch (t: Throwable) {
+                error = t.message ?: "读取 PowerPoint 文档失败"
+                Log.w("DshFiles", "pptx preview failed: ${t.javaClass.simpleName}: ${t.message}")
+            }
+            loading = false
         } else if (previewKind == FilePreviewKind.Binary) {
             // The reference document preview shows an unsupported state for known
             // binary containers rather than a garbled text page.
@@ -957,6 +1005,15 @@ private fun WorkspaceFilePreview(
                     Spacer(Modifier.height(8.dp))
                     Text(
                         loadedText.ifEmpty { "(空文档)" },
+                        color = DshColors.labelSecondary,
+                        fontSize = 12.sp,
+                        lineHeight = 18.sp,
+                    )
+                } else if (previewKind == FilePreviewKind.Pptx) {
+                    Text("PowerPoint 文档 · 提取文本", color = DshColors.labelTertiary, fontSize = 11.sp, lineHeight = 16.sp)
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        loadedText.ifEmpty { "(空演示文稿)" },
                         color = DshColors.labelSecondary,
                         fontSize = 12.sp,
                         lineHeight = 18.sp,

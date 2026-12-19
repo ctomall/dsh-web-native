@@ -35,6 +35,8 @@ class FilePreviewKindTest {
         assertEquals(FilePreviewKind.Pdf, filePreviewKind("A.PDF"))
         assertEquals(FilePreviewKind.Docx, filePreviewKind("docs/report.docx"))
         assertEquals(FilePreviewKind.Docx, filePreviewKind("A.DOCX"))
+        assertEquals(FilePreviewKind.Pptx, filePreviewKind("talk.pptx"))
+        assertEquals(FilePreviewKind.Pptx, filePreviewKind("A.PPTX"))
     }
 
     @Test
