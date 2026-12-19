@@ -2885,7 +2885,7 @@
   emulator 状态（font1.0/night no，e432167d running/9a9e exited）、最新完成（插件搜索、终端 Ctrl、工具详情 badge+pretty）、
   仍未完成（gap-settings/files/terminal/motion/tools/accept-screens/plugins 安装移除）、常用 UI 坐标/输入坑/验证配方。
 - README 状态更新到 v0.187.0/第190轮 + HANDOFF 链接；README 测试数保持 46。
-- 无代码改动；v0.187.0（versionCode 188）bump + CHANGELOG，待发版。
+- 无代码改动；v0.187.0（versionCode 188）已发布：workflow run `50532184881` 成功；latest manifest 指向 0.187.0（code 188，size 11,760,522，sha256 e9f0a364…）。
 
 ### 未做 / 限制
 
