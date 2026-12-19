@@ -3117,7 +3117,7 @@
 - 重跑 `node tools\ui-smoke.mjs` → 13 个 PASS → UI-SMOKE PASSED，exit 0。
 - 读回 emulator：font_scale 1.0 / Physical size 1080x2400 / Physical density 420 / Night mode: no。
 - 47 条单测 + assembleDebug + lintDebug 在 bump 前重跑通过；无代码改动；README v0.204.0/第207轮；
-  v0.204.0（versionCode 205）bump + CHANGELOG，待发版。
+  v0.204.0（versionCode 205）已发布：workflow run `50543492526` 成功；latest manifest 指向 0.204.0（code 205，size 11,760,522，sha256 66e4a554…）。
 
 ### 未做 / 限制
 
