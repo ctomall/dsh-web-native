@@ -531,7 +531,7 @@ private fun SettingsDivider() {
 private fun SettingsDropdown(label: String, width: Dp, onClick: () -> Unit = {}) {
     Row(
         modifier = Modifier
-            .width(width)
+            .widthIn(min = width)
             .height(36.dp)
             .clip(RoundedCornerShape(12.dp))
             .background(FieldBackground)
@@ -539,7 +539,7 @@ private fun SettingsDropdown(label: String, width: Dp, onClick: () -> Unit = {})
             .padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(label, color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp, modifier = Modifier.weight(1f), maxLines = 1)
+        Text(label, color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp, maxLines = 1)
         Spacer(Modifier.width(6.dp))
         Icon(
             DshIcons.chevronDownOutlineRegular,
@@ -574,12 +574,12 @@ private fun AppearanceOption(label: String, icon: ImageVector, selected: Boolean
 @Composable
 private fun FontSizeStepper(fontSize: Int, onFontSizeChange: (Int) -> Unit) {
     Box(
-        modifier = Modifier.width(72.dp).height(36.dp).clip(RoundedCornerShape(12.dp)).background(FieldBackground),
+        modifier = Modifier.widthIn(min = 72.dp).height(36.dp).clip(RoundedCornerShape(12.dp)).background(FieldBackground),
         contentAlignment = Alignment.Center,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Spacer(Modifier.width(16.dp))
-            Text(fontSize.toString(), color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp, modifier = Modifier.width(20.dp), textAlign = TextAlign.Center)
+            Text(fontSize.toString(), color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp, modifier = Modifier.widthIn(min = 20.dp), textAlign = TextAlign.Center)
             Spacer(Modifier.width(10.dp))
             Column(verticalArrangement = Arrangement.spacedBy(0.dp)) {
                 Box(

@@ -2597,7 +2597,7 @@ private fun ModelTrigger(selectedModel: String?, open: Boolean, onClick: () -> U
     val shape = RoundedCornerShape(8.dp)
     Row(
         modifier = Modifier
-            .width(95.dp)
+            .widthIn(min = 95.dp)
             .height(28.dp)
             .clip(shape)
             .then(if (open) Modifier.border(2.dp, DshColors.accent, shape) else Modifier)
@@ -2611,7 +2611,7 @@ private fun ModelTrigger(selectedModel: String?, open: Boolean, onClick: () -> U
             fontSize = 13.sp,
             lineHeight = 20.sp,
             maxLines = 1,
-            overflow = TextOverflow.Clip,
+            overflow = TextOverflow.Ellipsis,
         )
         Spacer(Modifier.width(3.dp))
         DshIcon(

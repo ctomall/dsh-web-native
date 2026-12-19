@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.124.0 — 2026-12-19
+
+- 1.3 字号裁切第二批：SettingsDropdown 改 widthIn(min=width) 且文字 wrap（中文 / 工作区内修改完整）；FontSizeStepper 框与数字改 widthIn(min)（显示 14）；ModelTrigger 改 widthIn(min=95)+Ellipsis（显示 DeepSeek-V4-Pro）。
+
 ## v0.123.0 — 2026-12-19
 
 - 多尺寸/大字号验收第一轮：360×640dp 小屏抽样 6 页截图正常；1.3 字体缩放发现并修 2 处裁切（完成行固定高度→heightIn(min)=24dp；设置「打开配置文件」固定宽 94dp→widthIn(min)），记录剩余裁切项。

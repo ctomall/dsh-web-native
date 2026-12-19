@@ -40,3 +40,20 @@
 - 这不是完整 accept-screens：仍是抽样页面 + 两种配置，尚未做全页面 × 多配置的逐张对照。
 
 42 单测 + assembleDebug 通过。配置文件末尾已恢复正常显示配置（1080x2400 @420dpi、font_scale 1.0）。
+
+## 第二轮（v0.124.0，第 127 轮）：固定宽度控件改为 min 宽度
+
+- `SettingsDropdown`：`.width(width)` → `.widthIn(min = width)`，Text 去掉 `weight(1f)`（wrap content）→ 1.3 字号下
+  「中文」完整（dump `中文 @[805,626][906,704]`）、「工作区内修改」完整（`@[602,2167][906,2245]`）。
+- `FontSizeStepper`：Box `.width(72.dp)` → `.widthIn(min = 72.dp)`；数字 Text `.width(20.dp)` → `.widthIn(min = 20.dp)`
+  → 1.3 字号下显示完整 `14`（06-settings-after-responsive-widths.png），不再只露出 `1`。
+- `ModelTrigger`：`.width(95.dp)` → `.widthIn(min = 95.dp)`、overflow `Clip` → `Ellipsis` →
+  1.3 字号下 composer 显示完整 `DeepSeek-V4-Pro`（05-chat-after-model-width.png / dump 有 `DeepSeek-V4-Pro`）。
+- 已把 `font_scale` 恢复 1.0 并重启：1080x2400 聊天页正常（首屏 对话/轨迹 等与之前一致）。
+
+仍留：
+
+- 设置 tab 条第 4 个在 1.3 下完全在屏外（可横向滚动，既有设计；截图里只露 `远…` 前缀）。
+- 底部统计 dock `3 轮 3 步 · …`、`49.3K tok · 缓存…` 仍是 ellipsis（宽度所限，可接受）。
+- 说明文字在 1.3 下会换行把行撑高（流式，正常）；更长的选项值若超过屏幕约束仍会挤压，需要大字号全页走查时继续看。
+

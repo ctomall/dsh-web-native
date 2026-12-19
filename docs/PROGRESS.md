@@ -1887,3 +1887,17 @@
 ### 未做 / 限制
 
 - 只是 accept-screens 的抽样第一轮；剩余 1.3 字号裁切未修；未做全页面 × 多配置逐张对照。
+
+## 2026-12-19 · 第 127 轮 — 1.3 字号第二修复批：固定宽度控件改 min 宽（v0.124.0）
+
+### 本轮完成
+
+- SettingsDropdown width→widthIn(min) + Text 去 weight（wrap）：1.3 字号「中文」「工作区内修改」完整。
+- FontSizeStepper Box widthIn(min=72)+数字 widthIn(min=20)：1.3 显示完整 14。
+- ModelTrigger width(95)→widthIn(min=95)+overflow Ellipsis：1.3 composer 显示 DeepSeek-V4-Pro。
+- 截图 05-chat-after-model-width.png / 06-settings-after-responsive-widths.png；已恢复 font_scale 1.0 并重启正常。
+- 文档 ACCEPT-SIZE-FONT.md 追加第二轮；README v0.124.0/code125；42 单测；v0.124.0（versionCode 125）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- tab 条第4个在1.3屏外（可滚）、统计 dock ellipsis 仍留；未做全页面×多配置逐张对照。
