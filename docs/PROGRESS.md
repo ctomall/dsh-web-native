@@ -2343,7 +2343,7 @@
   定点(ATTESTED) → schedule-2b409206… scheduledAt 2026-12-20T15:27:01.000Z；RRULE(RR TEST) →
   schedule-5f4b4bb9… rrule 两行 + scheduledAt 09:00Z；三张卡截图 chat-v135-automation-more-frequencies.png →
   CDP 全删 → auto-refresh total=0。
-- 43 单测 + assembleDebug；文档 AUTOMATION-MORE-TIMINGS.md；README v0.152.0/code153；v0.152.0（versionCode 153）bump + CHANGELOG，待发版。
+- 43 单测 + assembleDebug；文档 AUTOMATION-MORE-TIMINGS.md；README v0.152.0/code153；v0.152.0（versionCode 153）已发布：workflow run `50505085035` 成功；latest manifest 指向 0.152.0（code 153，size 11,711,370，sha256 d3f26d16…）。
 
 ### 未做 / 限制
 
