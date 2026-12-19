@@ -2146,7 +2146,7 @@
   messageFeedback/delete、workspace/delete、connectors/removeServer、liveshareShares/removeSessions（非删会话）；CDP POST /api/session/delete → 404。
 - 新增 docs/SESSION-DELETE-TRIAGE.md 记录证据/结论：会话级可用动作是归档（已做）；该缺口 retire，不是未实现 UI。
 - README 仍未完成行移除「会话删除」并链接 triage 文档；README 文档列表加 SESSION-DELETE-TRIAGE。
-- 无代码改动；43 单测沿用；v0.140.0（versionCode 141）docs-only bump + CHANGELOG，待发版。
+- 无代码改动；43 单测沿用；v0.140.0（versionCode 141）已发布：workflow run `50495654646` 成功；latest manifest 指向 0.140.0（code 141，size 11,678,602，sha256 8e0d2788…）。
 
 ### 未做 / 限制
 
