@@ -851,7 +851,7 @@
 
 - 新增 `docs/SMOKE-v0.46.md`：在参考工作区根建临时 250 行文件（已删）→ 文件搜索进入预览 → 首屏 200 行 → 8 次上滑后 uiautomator 见「加载更多」[84,2421][234,2475] → 点击后 900ms XML 出现 line201 与 line250、按钮消失。
 - 截图 `chat-v46-loadmore.png`；补上 v0.39 未跑通的 UI 证据。无功能代码变更；23 单测 + 构建。
-- 更新 WORKSPACE-FILES-INVENTORY.md；v0.46.0（versionCode 47）bump + CHANGELOG，待发版。
+- 更新 WORKSPACE-FILES-INVENTORY.md；v0.46.0（versionCode 47）已发布：workflow run `50423666730` 成功；latest manifest 指向 0.46.0（code 47，size 11,383,398）。
 
 ### 未做 / 下轮
 
