@@ -1545,3 +1545,15 @@
 ### 未做 / 限制
 
 - 只手输宿主绝对路径；无目录选择器/路径浏览/校验/重名校验 UI；F:/erp 已存在只验证幂等；失败路径未真机。
+
+## 2026-12-19 · 第 104 轮 — 终端应用 ui-theme.terminalFontSize（v0.101.0）
+
+### 本轮完成
+
+- DshThemePreference.terminalFontSize + ChatScreen 读 ui-theme.terminalFontSize（coerce 8..24，log 修复插值）；TerminalPanel 输出/输入引用该值（输出 lineHeight×1.423、输入×1.5）。
+- 真机：settings/update terminalFontSize=16 → 重启 log terminal=16 → 新终端显示 F:\erp> banner，截图 chat-v104-terminal-font16.png；随后 API 还原13 并重启 log terminal=13。
+- 29 单测 + build；新文档 TERMINAL-FONTSIZE.md；README v0.101.0/code102；v0.101.0（versionCode 102）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- App 通用设置 UI 无独立 terminalFontSize 控件，仅 host 设置生效；codeFontSize/fontFamily 未做；终端仍非 xterm。

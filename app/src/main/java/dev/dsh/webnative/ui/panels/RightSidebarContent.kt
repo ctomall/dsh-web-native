@@ -60,6 +60,7 @@ import dev.dsh.webnative.data.DshTerminalInfo
 import dev.dsh.webnative.data.terminalPlainText
 import dev.dsh.webnative.ui.icons.DshIcons
 import dev.dsh.webnative.ui.theme.DshColors
+import dev.dsh.webnative.ui.theme.DshThemePreference
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
@@ -647,6 +648,7 @@ private fun TerminalPanel(
     var terminalActivity by remember { mutableStateOf(0) }
     var sendToken by remember { mutableStateOf(0) }
     var terminalId by remember { mutableStateOf<String?>(null) }
+    val terminalFontSize = DshThemePreference.terminalFontSize.coerceIn(8, 24)
     val terminalActionScope = rememberCoroutineScope()
     val scroll = rememberScrollState()
     LaunchedEffect(scopeId, connection, attachEpoch) {
@@ -811,8 +813,8 @@ private fun TerminalPanel(
                     Text(
                         displayText,
                         color = DshColors.labelPrimary,
-                        fontSize = 13.sp,
-                        lineHeight = 18.5.sp,
+                        fontSize = terminalFontSize.sp,
+                        lineHeight = (terminalFontSize * 1.423f).sp,
                         fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
                     )
                 }
@@ -843,8 +845,8 @@ private fun TerminalPanel(
                     keyboardActions = KeyboardActions(onSend = { sendTerminalCommand() }),
                     textStyle = TextStyle(
                         color = DshColors.labelPrimary,
-                        fontSize = 13.sp,
-                        lineHeight = 19.5.sp,
+                        fontSize = terminalFontSize.sp,
+                        lineHeight = (terminalFontSize * 1.5f).sp,
                         fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
                     ),
                     cursorBrush = SolidColor(DshColors.accent),

@@ -2,6 +2,11 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.101.0 — 2026-12-19
+
+- 终端应用 ui-theme.terminalFontSize：13→16 真机 log/截图，随后还原13；输出与输入字号/行高跟随。
+- 29 单测。
+
 ## v0.100.0 — 2026-12-19
 
 - Home「添加工作区…」对话框 v1：手输宿主绝对路径 → workspace/create → refresh baseline → 选中新工作区；真机 F:/erp 幂等成功。

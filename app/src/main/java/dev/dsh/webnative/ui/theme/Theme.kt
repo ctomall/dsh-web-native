@@ -12,6 +12,7 @@ import androidx.compose.ui.graphics.Color
 /** Shared `ui-theme.preference`: system / light / dark. */
 object DshThemePreference {
     var preference: String by mutableStateOf("system")
+    var terminalFontSize: Int by mutableStateOf(13)
 }
 
 /**

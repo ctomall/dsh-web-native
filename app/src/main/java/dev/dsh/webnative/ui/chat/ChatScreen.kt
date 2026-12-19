@@ -302,7 +302,8 @@ fun ChatScreen(
             val size = theme?.optInt("fontSize", 14) ?: 14
             chatFontSize = size.coerceIn(10, 22)
             DshThemePreference.preference = theme?.optString("preference", "system") ?: "system"
-            Log.i("DshTheme", "chat font size=$chatFontSize (ui-theme.fontSize)")
+            DshThemePreference.terminalFontSize = (theme?.optInt("terminalFontSize", 13) ?: 13).coerceIn(8, 24)
+            Log.i("DshTheme", "chat font size=$chatFontSize (ui-theme.fontSize) terminal=${DshThemePreference.terminalFontSize}")
             if (modelCatalog.isEmpty()) {
                 val modelsArray = namespaces.firstOrNull { it.ns == "llm-deepseek" }?.value?.optJSONArray("models")
                 val fallback = buildList {
