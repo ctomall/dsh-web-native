@@ -2495,3 +2495,21 @@
 
 - 只读：无启用禁用/安装移除/bundles 29/添加/刷新；分组改为真实 已启用/未启用 平铺，旧静态区块保留未调用；
   agentPresets 按 int 得 0；无搜索/过滤。
+
+## 2026-12-20 · 第 165 轮 — 插件页启用/禁用：pluginManager/setPluginEnabled（v0.162.0）
+
+### 本轮完成
+
+- DshApiClient.pluginSetEnabled(id,enabled) → DshPluginToggleResult + 解析 stage/application/warnings；
+  PluginsContent pluginActionBusy/pluginActionMessage/rememberCoroutineScope + togglePlugin()（调 setPluginEnabled →
+  log DshPlugins → 重新 pluginInventoryList → 更新 inventory + message）；RealPluginSection busyIds/onToggle；
+  RealPluginRow 新 36×20 开关（pending “…”、应用 buttonPrimaryFill/borderL3、thumb 左右）。
+- 真机 emulator-5556：滚动到未启用 → 点 插件管理工具 开关 → log setPluginEnabled ok id=include:tool-plugin-manager
+  enabled=true changed=true application=applied warnings=0 → after toggle entries=239 enabled=209 → UI 未启用（30）→
+  CDP 改回 false applied → 重启 UI 本机插件239/已启用208/未启用31；截图 chat-v142-plugins-toggle.png。
+- 43 单测 + assembleDebug；文档 PLUGIN-TOGGLE.md；README v0.162.0/code163；v0.162.0（versionCode 163）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- UI 禁用已启用插件路径未复核（只 UI 启用 + CDP 改回）；无确认弹窗；未校验 readOnlyReason；busy 只是“…”；一次一个；
+  bundles/安装/移除/添加/刷新/搜索仍缺。

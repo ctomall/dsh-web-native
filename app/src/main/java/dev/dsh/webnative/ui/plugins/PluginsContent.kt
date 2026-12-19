@@ -35,6 +35,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import android.util.Log
 import dev.dsh.webnative.data.DshApiClient
 import dev.dsh.webnative.data.DshConnection
@@ -131,6 +133,9 @@ fun PluginsContent(
     var inventoryLoading by remember { mutableStateOf(false) }
     var enabledLimit by remember { mutableStateOf(12) }
     var disabledLimit by remember { mutableStateOf(12) }
+    var pluginActionBusy by remember { mutableStateOf(emptySet<String>()) }
+    var pluginActionMessage by remember { mutableStateOf<String?>(null) }
+    val pluginScope = rememberCoroutineScope()
     LaunchedEffect(connection) {
         val conn = connection
         if (conn == null) {
@@ -155,6 +160,34 @@ fun PluginsContent(
             inventoryLoading = false
         }
     }
+    fun togglePlugin(info: DshPluginInfo) {
+        val conn = connection ?: return
+        if (info.entryId in pluginActionBusy) return
+        pluginActionBusy = pluginActionBusy + info.entryId
+        pluginActionMessage = null
+        pluginScope.launch {
+            try {
+                val result = DshApiClient(conn).pluginSetEnabled(info.entryId, !info.enabled)
+                Log.i(
+                    "DshPlugins",
+                    "setPluginEnabled ok: id=${info.entryId} enabled=${result.enabled} changed=${result.changed} " +
+                        "application=${result.application} warnings=${result.warningCount}",
+                )
+                val loaded = DshApiClient(conn).pluginInventoryList()
+                inventory = loaded
+                Log.i(
+                    "DshPlugins",
+                    "pluginInventory/list after toggle: entries=${loaded.entries.size} enabled=${loaded.entries.count { it.enabled }}",
+                )
+                pluginActionMessage = "已${if (result.enabled) "启用" else "禁用"} ${info.title}（${result.application}）"
+            } catch (t: Throwable) {
+                pluginActionMessage = "切换失败：${t.message ?: "未知错误"}"
+                Log.w("DshPlugins", "setPluginEnabled failed: ${t.javaClass.simpleName}: ${t.message}")
+            } finally {
+                pluginActionBusy = pluginActionBusy - info.entryId
+            }
+        }
+    }
     Box(Modifier.fillMaxSize().background(DshColors.bgBase)) {
         Column(
             modifier = Modifier
@@ -170,6 +203,10 @@ fun PluginsContent(
                 verticalArrangement = Arrangement.spacedBy(28.dp),
             ) {
                 val currentInventory = inventory
+                val actionMessage = pluginActionMessage
+                if (actionMessage != null) {
+                    Text(actionMessage, color = DshColors.accent, fontSize = 12.sp, lineHeight = 18.sp)
+                }
                 if (inventoryLoading && currentInventory == null) {
                     Text("正在读取插件清单…", color = DshColors.labelSecondary, fontSize = 13.sp, lineHeight = 20.sp)
                 } else if (inventoryError != null) {
@@ -195,6 +232,8 @@ fun PluginsContent(
                             items = enabledEntries.take(enabledLimit),
                             total = enabledEntries.size,
                             onMore = { enabledLimit = minOf(enabledLimit + 40, enabledEntries.size) },
+                            busyIds = pluginActionBusy,
+                            onToggle = { togglePlugin(it) },
                         )
                     }
                     if (disabledEntries.isNotEmpty()) {
@@ -203,6 +242,8 @@ fun PluginsContent(
                             items = disabledEntries.take(disabledLimit),
                             total = disabledEntries.size,
                             onMore = { disabledLimit = minOf(disabledLimit + 40, disabledEntries.size) },
+                            busyIds = pluginActionBusy,
+                            onToggle = { togglePlugin(it) },
                         )
                     }
                 }
@@ -281,6 +322,8 @@ private fun RealPluginSection(
     items: List<DshPluginInfo>,
     total: Int,
     onMore: () -> Unit,
+    busyIds: Set<String>,
+    onToggle: (DshPluginInfo) -> Unit,
 ) {
     Column(Modifier.fillMaxWidth()) {
         Text(
@@ -292,7 +335,9 @@ private fun RealPluginSection(
         )
         Spacer(Modifier.height(8.dp))
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            items.forEach { info -> RealPluginRow(info) }
+            items.forEach { info ->
+                RealPluginRow(info, pending = info.entryId in busyIds, onToggle = { onToggle(info) })
+            }
         }
         if (items.size < total) {
             Row(
@@ -315,7 +360,11 @@ private fun RealPluginSection(
 }
 
 @Composable
-private fun RealPluginRow(info: DshPluginInfo) {
+private fun RealPluginRow(
+    info: DshPluginInfo,
+    pending: Boolean = false,
+    onToggle: (() -> Unit)? = null,
+) {
     Row(
         modifier = Modifier.fillMaxWidth().height(58.dp).padding(vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -358,8 +407,30 @@ private fun RealPluginRow(info: DshPluginInfo) {
         }
         val phase = info.fiberPhase
         if (!phase.isNullOrBlank()) {
-            Spacer(Modifier.width(6.dp))
-            Text(phase, color = DshColors.labelCaption, fontSize = 10.sp, lineHeight = 14.sp)
+            Spacer(Modifier.width(4.dp))
+            Text(phase, color = DshColors.labelCaption, fontSize = 9.sp, lineHeight = 12.sp)
+        }
+        Spacer(Modifier.width(8.dp))
+        Box(
+            modifier = Modifier
+                .width(36.dp)
+                .height(20.dp)
+                .clip(RoundedCornerShape(999.dp))
+                .background(if (info.enabled) DshColors.buttonPrimaryFill else DshColors.borderL3)
+                .clickable(enabled = !pending) { onToggle?.invoke() },
+            contentAlignment = if (info.enabled) Alignment.CenterEnd else Alignment.CenterStart,
+        ) {
+            if (pending) {
+                Text("…", color = DshColors.buttonPrimaryText, fontSize = 10.sp)
+            } else {
+                Box(
+                    modifier = Modifier
+                        .padding(2.dp)
+                        .size(16.dp)
+                        .clip(CircleShape)
+                        .background(if (info.enabled) DshColors.buttonPrimaryText else DshColors.switchThumb),
+                )
+            }
         }
     }
 }

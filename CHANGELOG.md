@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.162.0 — 2026-12-20
+
+- 插件开关：DshApiClient.pluginSetEnabled（pluginManager/setPluginEnabled {id,enabled}）→ 重新拉 pluginInventory/list 刷新；每行 36×20 开关（pending …）；真机点 插件管理工具 开关 → log enabled=true changed=true application=applied warnings=0、enabled 208→209、UI 未启用（30）；CDP 改回并重启确认 208/31；截图 chat-v142-plugins-toggle.png。
+
 ## v0.161.0 — 2026-12-20
 
 - 插件页真实清单：DshApiClient.pluginInventoryList（pluginInventory/list）→ 239 条（enabled 208 / 未启用 31），中文 meta.title/description；已启用/未启用两段真实条目 + fiberPhase + 显示更多（+40）；真机 log entries=239 enabled=208 managementAvailable=true、UI 条目标题与「显示更多（还有 196 项）」→ 展开校验；截图 chat-v141-plugins-inventory.png。

@@ -711,6 +711,24 @@ class DshApiClient(private val connection: DshConnection) {
         )
     }
 
+    /** `pluginManager/setPluginEnabled` — persist a plugin entry's desired enablement. */
+    suspend fun pluginSetEnabled(id: String, enabled: Boolean): DshPluginToggleResult = withContext(Dispatchers.IO) {
+        val result = rpcResult(
+            "pluginManager/setPluginEnabled",
+            JSONObject().put("id", id).put("enabled", enabled),
+        )
+        if (!result.optBoolean("ok", false)) {
+            throw IOException("DSH error: ${result.opt("error")?.toString() ?: result.toString().take(200)}")
+        }
+        val value = result.optJSONObject("value") ?: JSONObject()
+        DshPluginToggleResult(
+            enabled = value.optBoolean("enabled", enabled),
+            changed = value.optBoolean("changed", false),
+            application = value.optString("application", ""),
+            warningCount = value.optJSONArray("warnings")?.length() ?: 0,
+        )
+    }
+
     suspend fun terminalCreate(agentId: String, id: String, cols: Int = 80, rows: Int = 24): DshTerminalInfo =
         withContext(Dispatchers.IO) {
             val args = JSONObject().put("agentId", agentId).put(
@@ -1021,6 +1039,13 @@ data class DshPluginInventory(
     val entries: List<DshPluginInfo>,
     val agentPresets: Int,
     val managementAvailable: Boolean,
+)
+
+data class DshPluginToggleResult(
+    val enabled: Boolean,
+    val changed: Boolean,
+    val application: String,
+    val warningCount: Int,
 )
 
 data class DshModelOption(
