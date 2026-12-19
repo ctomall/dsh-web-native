@@ -2114,7 +2114,7 @@
 - 新增 docs/STATUS-137.md：v0.137.0/code138 状态快照（已实现/已验证摘要，未完成诚实清单）。
 - 更新 README 的「仍未完成」行为当前真实状态：会话删除；设置快捷键/导入/添加提供商/高级设置/语言；文件多标签/TIFF/office-pdf；
   附件 mention；终端余项；自动化历史/自动刷新/自定义频率；插件静态；动效逐帧/无障碍/UI 自动化/多尺寸全量；并指向 STATUS-137。
-- 无代码改动；43 单测沿用；v0.138.0（versionCode 139）docs-only bump + CHANGELOG，待发版。
+- 无代码改动；43 单测沿用；v0.138.0（versionCode 139）已发布：workflow run `50493838960` 成功；latest manifest 指向 0.138.0（code 139，size 11,678,602，sha256 8aa850ad…）。
 
 ### 未做 / 限制
 
