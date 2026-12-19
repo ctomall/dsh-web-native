@@ -2763,3 +2763,19 @@
 ### 未做 / 限制
 
 - 仍缺 settings/terminal正文+dialogs/键盘/错误态/小屏+1.3 的 dark；目视验收，无像素 diff/录屏。
+
+## 2026-12-20 · 第 182 轮 — 工具调用详情：类型标签与 diff 高亮（v0.179.0）
+
+### 本轮完成
+
+- ChatScreen 新 internal toolTypeLabel（编辑/终端/图片/搜索/读取/null）、looksLikeDiff、diffHighlighted
+  （@@ accent、+ 绿 #2E9E5B、- error）；ToolCallDetailCard 名后加 badge；结果 Text 在 !isError 且 diff-like 时用 diffHighlighted。
+- 新 ToolDetailFormattingTest（标签映射、diff 判定、3 个 span）→ 45 条单测通过；:app:assembleDebug 通过；已安装。
+- 真机尝试打开 ToolDetailsDialog 未成功：对话的已完成摘要不响应/无含 details 的摘要；轨迹 tab 的工具调用打开的是另一个轨迹详情 dialog
+  （工具: read / Call ID / 参数 JSON / 结果），非本轮改的 ToolCallDetailCard → 本轮 UI 改动未视觉截图验证。
+- 文档 TOOL-DETAIL-TYPES.md；README v0.179.0/code180；v0.179.0（versionCode 180）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 类型判定只是工具名 contains；只做 badge + diff 结果文本高亮，非每类型独立卡；参数仍原 JSON；image 结果不渲染；
+  当前对话摘要打开 ToolDetailsDialog 的正常路径未验证。

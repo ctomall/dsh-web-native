@@ -2297,6 +2297,37 @@ private fun ToolDetailsDialog(details: List<ToolCallDetail>, onDismiss: () -> Un
     }
 }
 
+internal fun toolTypeLabel(name: String): String? {
+    val lower = name.lowercase()
+    return when {
+        "diff" in lower || "patch" in lower || "edit" in lower || "write" in lower -> "编辑"
+        "bash" in lower || "pwsh" in lower || "shell" in lower || "terminal" in lower || "command" in lower -> "终端"
+        "read_image" in lower || "image" in lower -> "图片"
+        "search" in lower || "grep" in lower || "glob" in lower || "find" in lower -> "搜索"
+        "read" in lower || "view" in lower -> "读取"
+        else -> null
+    }
+}
+
+internal fun looksLikeDiff(text: String): Boolean =
+    text.lineSequence().any { it.startsWith("@@") } ||
+        text.lineSequence().any { (it.startsWith("+") && !it.startsWith("+++")) || (it.startsWith("-") && !it.startsWith("---")) }
+
+internal fun diffHighlighted(text: String) = buildAnnotatedString {
+    append(text)
+    var offset = 0
+    text.lineSequence().forEach { line ->
+        val color = when {
+            line.startsWith("@@") -> DshColors.accent
+            line.startsWith("+") && !line.startsWith("+++") -> Color(0xFF2E9E5B)
+            line.startsWith("-") && !line.startsWith("---") -> DshColors.error
+            else -> null
+        }
+        if (color != null && line.isNotEmpty()) addStyle(SpanStyle(color = color), offset, offset + line.length)
+        offset += line.length + 1
+    }
+}
+
 @Composable
 private fun ToolCallDetailCard(detail: ToolCallDetail) {
     var expanded by remember(detail.callId) { mutableStateOf(false) }
@@ -2318,6 +2349,18 @@ private fun ToolCallDetailCard(detail: ToolCallDetail) {
                 fontWeight = FontWeight.Medium,
                 fontFamily = FontFamily.Monospace,
             )
+            val typeLabel = toolTypeLabel(detail.name)
+            if (typeLabel != null) {
+                Spacer(Modifier.width(5.dp))
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(5.dp))
+                        .background(DshColors.bgLayer3)
+                        .padding(horizontal = 5.dp, vertical = 1.dp),
+                ) {
+                    Text(typeLabel, color = DshColors.labelSecondary, fontSize = 9.sp, lineHeight = 12.sp)
+                }
+            }
             if (detail.isError) {
                 Spacer(Modifier.width(6.dp))
                 Text("失败", color = DshColors.error, fontSize = 11.sp, lineHeight = 16.sp)
@@ -2350,15 +2393,28 @@ private fun ToolCallDetailCard(detail: ToolCallDetail) {
                 fontSize = 11.sp,
                 lineHeight = 16.sp,
             )
-            Text(
-                text = detail.resultText.ifEmpty { "(空)" },
-                color = if (detail.isError) DshColors.error else DshColors.labelSecondary,
-                fontSize = 11.sp,
-                lineHeight = 16.sp,
-                fontFamily = FontFamily.Monospace,
-                maxLines = if (expanded) Int.MAX_VALUE else 4,
-                overflow = TextOverflow.Ellipsis,
-            )
+            val resultText = detail.resultText.orEmpty()
+            if (!detail.isError && looksLikeDiff(resultText)) {
+                Text(
+                    text = diffHighlighted(resultText),
+                    color = DshColors.labelSecondary,
+                    fontSize = 11.sp,
+                    lineHeight = 16.sp,
+                    fontFamily = FontFamily.Monospace,
+                    maxLines = if (expanded) Int.MAX_VALUE else 4,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            } else {
+                Text(
+                    text = resultText.ifEmpty { "(空)" },
+                    color = if (detail.isError) DshColors.error else DshColors.labelSecondary,
+                    fontSize = 11.sp,
+                    lineHeight = 16.sp,
+                    fontFamily = FontFamily.Monospace,
+                    maxLines = if (expanded) Int.MAX_VALUE else 4,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
         }
     }
 }

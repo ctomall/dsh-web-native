@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.179.0 — 2026-12-20
+
+- 工具调用详情类型化：toolTypeLabel 给工具名加 编辑/终端/图片/搜索/读取 badge；looksLikeDiff + diffHighlighted 对 diff 结果行高亮（@@ accent、+ 绿、- error）；新 ToolDetailFormattingTest（标签/判定/3 span）→ 45 单测。注：真机未成功打开该 dialog（轨迹 tab 的是另一个详情框），本轮 UI 无截图验证。
+
 ## v0.178.0 — 2026-12-20
 
 - 验收：系统深色主题再 3 屏（第 181 轮）→ docs/reference/android-screens/dark/04-automation.png、05-right-sidebar.png、06-files.png：自动化、右栏开始页（全部2/运行中1/已结束1、exited/running 两张卡）、文件列表在 dark 下正常；cmd uimode night no 恢复。更新 ACCEPT-DARK-THEME.md。无代码改动。
