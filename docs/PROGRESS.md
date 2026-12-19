@@ -2255,7 +2255,7 @@
 - 真机 emulator-5556：点 每天 09:00 → dump 时区 上海/东京/UTC + 目标会话；点 UTC → TZ TEST / 123 → 创建 →
   log schedule/create ok id target=default tz=UTC + list total=1 → CDP list kind daily time 09:00:00.000 timeZone UTC →
   重开 dialog 截图 chat-v132-automation-timezone.png → Back → CDP 删 → auto-refresh total=0。
-- 43 单测 + assembleDebug；文档 AUTOMATION-TIMEZONE.md；README v0.147.0/code148；v0.147.0（versionCode 148）bump + CHANGELOG，待发版。
+- 43 单测 + assembleDebug；文档 AUTOMATION-TIMEZONE.md；README v0.147.0/code148；v0.147.0（versionCode 148）已发布：workflow run `50500941819` 成功；latest manifest 指向 0.147.0（code 148，size 11,694,986，sha256 18d9f38f…）。
 
 ### 未做 / 限制
 
