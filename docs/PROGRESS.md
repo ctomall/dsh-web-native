@@ -2773,7 +2773,7 @@
 - 新 ToolDetailFormattingTest（标签映射、diff 判定、3 个 span）→ 45 条单测通过；:app:assembleDebug 通过；已安装。
 - 真机尝试打开 ToolDetailsDialog 未成功：对话的已完成摘要不响应/无含 details 的摘要；轨迹 tab 的工具调用打开的是另一个轨迹详情 dialog
   （工具: read / Call ID / 参数 JSON / 结果），非本轮改的 ToolCallDetailCard → 本轮 UI 改动未视觉截图验证。
-- 文档 TOOL-DETAIL-TYPES.md；README v0.179.0/code180；v0.179.0（versionCode 180）bump + CHANGELOG，待发版。
+- 文档 TOOL-DETAIL-TYPES.md；README v0.179.0/code180；v0.179.0（versionCode 180）已发布：workflow run `50526395728` 成功；latest manifest 指向 0.179.0（code 180，size 11,760,522，sha256 0a5c6e08…）。
 
 ### 未做 / 限制
 
