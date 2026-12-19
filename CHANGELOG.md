@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.187.0 — 2026-12-20
+
+- 新增交接快照 docs/HANDOFF-2026-12-20.md：最新发布 v0.186.0、环境与 emulator 状态、常用 UI 坐标/输入坑/验收配方、已完成清单与 8 个 pending 缺口、发布流程及 Maven 429 重试提示；README 当前状态与 HANDOFF 链接更新。无代码改动。
+
 ## v0.186.0 — 2026-12-20
 
 - 验收：1.3 字号 + 深色组合 2 屏 → docs/reference/android-screens/dark/11-chat-1.3.png（聊天字号放大：摘要/已完成14秒/hello attachment 代码块；composer 占位截断）、12-sidebar-1.3.png（侧栏 1.3 深色、标题 ellipsis）；恢复 font_scale 1.0 + night no 并确认；更新 ACCEPT-DARK-THEME.md。无代码改动。

@@ -2876,3 +2876,17 @@
 ### 未做 / 限制
 
 - 只 chat/sidebar 的 1.3+dark；右栏/dialogs/terminal/plugins 的 1.3+dark 与小屏+dark 仍未测。
+
+## 2026-12-20 · 第 190 轮 — 交接快照文档（v0.187.0）
+
+### 本轮完成
+
+- 新增 docs/HANDOFF-2026-12-20.md：当前 v0.186.0/code187（本轮 bump 到 0.187.0 前）、仓库/发布流程（含 429 rerun）、
+  emulator 状态（font1.0/night no，e432167d running/9a9e exited）、最新完成（插件搜索、终端 Ctrl、工具详情 badge+pretty）、
+  仍未完成（gap-settings/files/terminal/motion/tools/accept-screens/plugins 安装移除）、常用 UI 坐标/输入坑/验证配方。
+- README 状态更新到 v0.187.0/第190轮 + HANDOFF 链接；README 测试数保持 46。
+- 无代码改动；v0.187.0（versionCode 188）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 只是交接文档，无功能/验收新增；仍缺项见 HANDOFF 与 timeline 的 8 个 pending。
