@@ -3159,7 +3159,7 @@
 
 - doc 头部/仓库发布现状更新为 v0.206.0 / code 207（run 50544631002，sha edf594b1…）、前序 v0.204 APK QA 通过、
   204-210 docs-only 收口说明；其余内容沿用 204 轮全量刷新（47 单测、dark24、UI smoke13 PASS、5x 开启37帧、小屏坐标）。
-- README v0.207.0/第210轮；无代码改动；v0.207.0（versionCode 208）bump + CHANGELOG，待发版。
+- README v0.207.0/第210轮；无代码改动；v0.207.0（versionCode 208）已发布：workflow run `50545066174` 成功；latest manifest 指向 0.207.0（code 208，size 11,760,522，sha256 d084cdc6…）。
 
 ### 未做 / 限制
 
