@@ -1010,7 +1010,7 @@
 
 - TrajectoryDetailDialog 标题行加「复制」按钮（LocalClipboardManager + AnnotatedString(entry.detail)）；点击变 accent「已复制」。
 - 真机轨迹 tab → pwsh 行 → dialog 显示复制 bounds [795,489][870,543] → 点后 uiautomator「已复制」；截图 chat-v58-trajectory-copy.png。23 单测 + build。
-- 更新 TRAJECTORY-DETAIL.md；v0.58.0（versionCode 59）bump + CHANGELOG，待发版。
+- 更新 TRAJECTORY-DETAIL.md；v0.58.0（versionCode 59）已发布：workflow run `50433227883` 成功；latest manifest 指向 0.58.0（code 59，size 11,432,550）。
 
 ### 未做 / 限制
 
