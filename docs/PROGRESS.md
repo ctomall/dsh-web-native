@@ -2092,3 +2092,17 @@
 
 - app 请求 currentDeviceId=null → 当前设备徽标没显示；无 requestLogout；无轮询/pollIntervalMs；标签未用 model；
   远程连接其它卡片仍静态。
+
+## 2026-12-19 · 第 140 轮 — 文件预览：HEIC/HEIF/AVIF 走系统解码（v0.137.0）
+
+### 本轮完成
+
+- FilePreviewKind：IMAGE_EXTENSIONS + heic/heif/avif，从 UNVIEWABLE 移除这三项（tiff 仍 Binary）；测试加 3 断言。
+- 真机 emulator-5556：Pillow 生成 __aviftest.avif（804B,160×100）→ 列表点开 readBytes ok + 图片预览/804 字节 · 160×100；
+  pillow-heif 生成 __heictest.heic（864B,150×90）→ 864 字节 · 150×90；截图 chat-v127-avif-preview.png / chat-v127-heic-preview.png；
+  测试文件已删；43 单测 + assembleDebug。
+- 文档 HEIC-AVIF-PREVIEW.md；README v0.137.0/code138；v0.137.0（versionCode 138）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 依赖系统解码器（AVIF API31+，HEIC API26+）；旧设备 AVIF 会解码失败；TIFF/office/pdf 仍不支持；多帧未处理。

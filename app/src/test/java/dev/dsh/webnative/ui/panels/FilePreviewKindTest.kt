@@ -10,6 +10,9 @@ class FilePreviewKindTest {
         assertEquals(FilePreviewKind.Image, filePreviewKind("a.b.JPG"))
         assertEquals(FilePreviewKind.Image, filePreviewKind("C:\\tmp\\x.webp"))
         assertEquals(FilePreviewKind.Image, filePreviewKind("anim.gif"))
+        assertEquals(FilePreviewKind.Image, filePreviewKind("photo.heic"))
+        assertEquals(FilePreviewKind.Image, filePreviewKind("photo.HEIF"))
+        assertEquals(FilePreviewKind.Image, filePreviewKind("next.avif"))
     }
 
     @Test

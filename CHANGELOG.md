@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.137.0 — 2026-12-19
+
+- 文件预览 HEIC/HEIF/AVIF：从 Binary 占位移到 IMAGE_EXTENSIONS 交系统 BitmapFactory；真机 AVIF 804B 160×100、HEIC 864B 150×90 均成功显示字节·宽高；依赖系统解码器（API31+/26+）。
+
 ## v0.136.0 — 2026-12-19
 
 - 设置→远程连接 设备管理接真实 deviceHub/list：DshDeviceInfo/DshDeviceList + deviceHubList；设备行显示 Android 上的 Chrome/Android · phone、在线/准备中、最近登录；移除假的 Windows 上的 Chrome 数据；app 请求 currentDeviceId=null（无当前设备徽标）。

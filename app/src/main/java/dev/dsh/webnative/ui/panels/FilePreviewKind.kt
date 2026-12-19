@@ -2,7 +2,7 @@ package dev.dsh.webnative.ui.panels
 
 enum class FilePreviewKind { Image, Svg, Binary, Text }
 
-private val IMAGE_EXTENSIONS = setOf("png", "jpg", "jpeg", "gif", "webp", "bmp")
+private val IMAGE_EXTENSIONS = setOf("png", "jpg", "jpeg", "gif", "webp", "bmp", "heic", "heif", "avif")
 private val SVG_EXTENSIONS = setOf("svg")
 
 /**
@@ -26,7 +26,7 @@ private val UNVIEWABLE_BINARY_EXTENSIONS = setOf(
     // disk images and databases
     "dmg", "iso", "img", "sqlite", "db",
     // design documents and image formats without a native decoder here
-    "psd", "ai", "sketch", "tiff", "tif", "heic", "heif", "avif",
+    "psd", "ai", "sketch", "tiff", "tif",
 )
 
 /** Pick the file preview path: native image decoder, unviewable binary, or text pager. */
