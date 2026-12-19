@@ -2970,7 +2970,7 @@
   加复制/已复制 Text（accent→labelTertiary）；新单测（第3个）→ 47 条单测通过。
 - 真机安装重启 → 摘要 y1528 → 点 (500,1560) 打开 dialog → dump 复制 CLICK @[706,601][809,722]、关闭 @[809..935] → 点 (755,660) →
   dump 已复制 CLICK @[682,601][809,722]；截图 chat-v159-tool-details-copy-all.png；重启留 chat。
-- 文档 TOOL-COPY-ALL.md；README v0.193.0/code194（测试数 47）；v0.193.0（versionCode 194）bump + CHANGELOG，待发版。
+- 文档 TOOL-COPY-ALL.md；README v0.193.0/code194（测试数 47）；v0.193.0（versionCode 194）已发布：workflow run `50536647629` 成功；latest manifest 指向 0.193.0（code 194，size 11,760,522，sha256 870d5da0…）。
 
 ### 未做 / 限制
 
