@@ -1060,7 +1060,7 @@
 
 - TerminalPanel 首次进入（terminalId==null）调用 terminalCreate(UUID) 并 title；后续 idle attachEpoch 只复用当前 terminalId，不再 terminalList 选 running。
 - 真机：55d4 仍 running 时点新建终端 → ws open 新 d16ab70e…（非 55d4），出现 Windows banner；echo v62new → idle refresh 750ms → 再 ws open 同 d16a → v62new 两次。截图 chat-v62-new-terminal.png。23 单测 + build。
-- 更新 RIGHT-SIDEBAR-TERMINAL.md；v0.62.0（versionCode 63）bump + CHANGELOG，待发版。
+- 更新 RIGHT-SIDEBAR-TERMINAL.md；v0.62.0（versionCode 63）已发布：workflow run `50435443722` 成功；latest manifest 指向 0.62.0（code 63，size 11,432,550）。
 
 ### 未做 / 限制
 
