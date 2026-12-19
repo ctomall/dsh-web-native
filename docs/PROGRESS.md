@@ -1451,7 +1451,7 @@
 ### 本轮完成
 
 - 新增 docs/HANDOFF-94.md：当前基线/发布流程、环境、验证过的能力、优先未做项、快速回归命令与 PowerShell logcat 注意。
-- README 当前状态版本同步 v0.94.0/code95，并链接 HANDOFF-94；28 单测之前已过；无功能代码改动；v0.94.0（versionCode 95）bump + CHANGELOG，待发版。
+- README 当前状态版本同步 v0.94.0/code95，并链接 HANDOFF-94；28 单测之前已过；无功能代码改动；v0.94.0（versionCode 95）已发布：workflow run `50454500584` 成功；latest manifest 指向 0.94.0（code 95，size 11,465,318）。
 
 ### 未做 / 限制
 
