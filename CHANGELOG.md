@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.170.0 — 2026-12-20
+
+- 验收：系统深色主题 3 屏走查（chat / sidebar 抽屉 / plugins 真实数据）→ docs/reference/android-screens/dark/01-chat.png、02-sidebar.png、03-plugins.png；无白块/崩，之后 cmd uimode night no 恢复浅色。文档 ACCEPT-DARK-THEME.md。无代码改动（TIFF 原生解码尝试失败已回滚）。
+
 ## v0.169.0 — 2026-12-20
 
 - 文件预览 XLSX：FilePreviewKind.Xlsx + ZipInputStream 收 sharedStrings + worksheets/sheetN → XmlPullParser 解析 si/t、row/c/v（t=s 查 sharedStrings，inlineStr）→ " | " 拼列、换行分行、每表 200 行、`—— 工作表 sheetN ——`；「Excel 工作簿 · 提取文本（每表前 200 行）」；真机 974B 2-sheet xlsx → log sheets=2 rows=4 chars=85 → UI sheet1 Hello DSH XLSX!/姓名 | 分数/Alice | 42 + sheet2 Second sheet 文本；截图 chat-v149-xlsx-preview.png；44 单测（report.ods 仍 Binary + xlsx 断言）。

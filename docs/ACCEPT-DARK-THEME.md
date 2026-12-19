@@ -1,0 +1,31 @@
+# 验收：系统深色主题 3 屏走查（v0.170.0，第 173 轮）
+
+## 目的
+
+- `accept-screens` 三批小屏/字号之外还缺 dark theme 组合。本轮不写功能，只做系统深色走查并留截图证据。
+
+## 方法
+
+1. emulator-5556 默认 1080×2400@420dpi、font_scale 1.0；已安装当前 HEAD（v0.169.0）的 debug APK（TIFF 尝试已回滚，未提交）。
+2. `adb shell cmd uimode night yes` → `am force-stop` + `am start -W …MainActivity`；`cmd uimode night` 输出 `Night mode: yes`。
+   Host `ui-theme.preference` 为 system（Theme.kt：dark = isSystemInDarkTheme()）。
+3. 截图：
+   - `dark/01-chat.png`：chat 会话（OK / model changed / 图片回答，深色 bgBase #151517、bubble #2C2C2E、浅色 label 文本、
+     行内代码深灰底、composer 深灰气泡、发送按钮 accent 蓝）。
+   - `dark/02-sidebar.png`：点左上栏（69,66）打开侧栏抽屉（深色抽屉 + 插件/自动化任务/会话列表；dump 有插件/自动化条目）。
+   - `dark/03-plugins.png`：从侧栏点「插件」→ 深色插件页（标题 插件/安装、启用和配置插件；本机插件 239 项 · 已启用 208 · 未启用 31；
+     插件包 29 项 · 已启用 2 · 已安装 0；真实条目与开关仍可读）。
+4. 走查后 `cmd uimode night no` 恢复系统浅色（输出 `Night mode: no`），未留 dark 设置。
+
+## 结果
+
+- 3 屏均能切到 dark palette：无白块/崩（聊天正文、气泡、输入框、侧栏抽屉、插件页真实数据、开关可见），没有改代码。
+- 截图保存在 `docs/reference/android-screens/dark/`。
+- 44 条单测仍通过（本轮未动代码）。
+
+## 仍未覆盖 / 限制
+
+- 只看了 3 屏（chat / sidebar / plugins）；settings、automation、右栏文件/终端、dialogs、键盘、错误态、loading、
+  360×640+1.3 组合下的 dark 未逐一走查。
+- 是截图目视 + dump 的定性验收，不做像素/diff 数值比较；没有录屏。
+- 系统 night 切换时 host 的 ui-theme.preference 仍是 system；没测 settings 里「深色」preference 与 system dark 的组合。

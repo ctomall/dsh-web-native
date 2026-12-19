@@ -2626,3 +2626,18 @@
 ### 未做 / 限制
 
 - 只纯文本值（无格式/合并/日期/公式表达式/图表/图片）；仅 sheetN 按 N，不读 workbook.xml 名称/隐藏；每表 200 行；xls/ods/tiff 仍 Binary。
+
+## 2026-12-20 · 第 173 轮 — 验收：系统深色主题 3 屏走查（v0.170.0）
+
+### 本轮完成
+
+- cmd uimode night yes → 重启当前 HEAD APK，截图 dark/01-chat.png（深色 bg/bubble/label/行内代码/composer）、
+  dark/02-sidebar.png（深色抽屉 插件/自动化会话）、dark/03-plugins.png（深色插件页 239/208/31、29/2/0、条目）；
+  dump 验证页面数据正常；cmd uimode night no 恢复浅色。无代码改动。
+- 文档 ACCEPT-DARK-THEME.md；README v0.170.0/code171；v0.170.0（versionCode 171）bump + CHANGELOG，待发版。
+- 插曲：试过把 tif/tiff 加入 IMAGE_EXTENSIONS + ImageDecoder fallback；BitmapFactory 和 ImageDecoder 均无法解码 TIFF
+  （读取文件失败：无法解码图片），随后 git restore 两文件并删除 tiff-probe.tiff；该尝试未提交、不在此版本。
+
+### 未做 / 限制
+
+- 仅 chat/sidebar/plugins 3 屏；未看 settings/automation/右栏/dialog/键盘/错误态/小屏+1.3 的 dark；定性截图非像素 diff；无录屏。
