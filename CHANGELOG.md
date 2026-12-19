@@ -2,6 +2,11 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.148.0 — 2026-12-19
+
+- 自动化新建 自定义 Cron 频率：频率第 4 chip「自定义」→ Cron 表达式输入（分 时 日 月 周）+ 时区 → timing cron；全角 ＊ 归一化；真机 0 9 * * * UTC 创建成功，CDP list expression/timeZone/scheduledAt 核对。
+- 修 schedule/list 摘要解析：daily/weekly/cron 字段是顶层（time/timeZone/weekdays/expression）→ 卡片现在显示 `cron 0 9 * * * (UTC)` / `每天 09:00:00 (UTC)`。
+
 ## v0.147.0 — 2026-12-19
 
 - 自动化新建任务时区选择：daily/weekly 的 time_zone 可选 上海/东京/UTC；真机 TZ TEST / 123 选 UTC → schedule/create ok tz=UTC → schedule/list timeZone UTC；截图 chat-v132-automation-timezone.png。

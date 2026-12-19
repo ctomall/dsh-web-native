@@ -729,16 +729,33 @@ class DshApiClient(private val connection: DshConnection) {
                         else -> "每 $s 秒"
                     }
                 }
-                "daily" -> o.optJSONObject("daily")?.let {
-                    "每天 ${it.optString("time")} (${it.optString("timeZone")})"
-                } ?: "每天"
-                "weekly" -> o.optJSONObject("weekly")?.let { w ->
+                "daily" -> {
+                    val d = o.optJSONObject("daily") ?: o
+                    val time = d.optString("time").removeSuffix(".000")
+                    val tz = d.optString("timeZone").ifBlank { d.optString("time_zone") }
+                    if (time.isNotBlank()) {
+                        "每天 $time" + if (tz.isNotBlank()) " ($tz)" else ""
+                    } else "每天"
+                }
+                "weekly" -> {
+                    val w = o.optJSONObject("weekly") ?: o
                     val days = w.optJSONArray("weekdays")?.let { a ->
                         (0 until a.length()).joinToString(",") { a.optInt(it).toString() }
                     }.orEmpty()
-                    "每周 $days ${w.optString("time")}"
-                } ?: "每周"
-                "cron" -> o.optJSONObject("cron")?.optString("expression")?.let { "cron $it" } ?: "cron"
+                    val time = w.optString("time").removeSuffix(".000")
+                    val tz = w.optString("timeZone").ifBlank { w.optString("time_zone") }
+                    if (days.isNotBlank() || time.isNotBlank()) {
+                        "每周 $days $time".trimEnd() + if (tz.isNotBlank()) " ($tz)" else ""
+                    } else "每周"
+                }
+                "cron" -> {
+                    val c = o.optJSONObject("cron") ?: o
+                    val expr = c.optString("expression")
+                    val tz = c.optString("timeZone").ifBlank { c.optString("time_zone") }
+                    if (expr.isNotBlank()) {
+                        "cron $expr" + if (tz.isNotBlank()) " ($tz)" else ""
+                    } else "cron"
+                }
                 "rrule" -> o.optString("rrule")
                 "after" -> "之后 ${o.optLong("afterSeconds")} 秒"
                 "at" -> "一次性 ${o.optString("scheduledAt")}"

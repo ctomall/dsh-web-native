@@ -2265,3 +2265,22 @@
 
 - 仅 默认新会话 / 当前会话 两种 target；无任意会话选择；未等任务实际投递验证 target 会话收到消息；
   编辑不能改 target；无时区/自定义频率。
+
+## 2026-12-19 · 第 151 轮 — 自动化新建：自定义 Cron 频率 + daily/weekly/cron 摘要修正（v0.148.0）
+
+### 本轮完成
+
+- AutomationContent 频率 chips 加第 4 个「自定义」；createCron + 「Cron 表达式（分 时 日 月 周）」输入框；
+  时区行覆盖 cron；校验要求 cron 非空；timing 3 → {kind:"cron",cron:{expression,time_zone}}；
+  Gboard 全角 ＊ 归一化为 *；成功后清 createCron。
+- DshApiClient.scheduleList 摘要修 bug：Host list 的 daily/weekly/cron 字段平铺顶层(time/timeZone/weekdays/expression)，
+  原只读 nested 导致只显示「每天/每周/cron」。改为顶层优先 + nested fallback；daily 去 .000 显示时区。
+- 真机 emulator-5556：自定义 → dump Cron 表达式 + 输入框 → CRON UI / 123 / 0 9 ＊ ＊ ＊ → UTC → 创建 →
+  log schedule/create ok schedule-5ed63af8-… target=default tz=UTC + list total=1 → CDP list kind cron expression 0 9 * * * timeZone UTC
+  scheduledAt 2026-12-20T09:00:00.000Z → 摘要修后卡片 `cron 0 9 * * * (UTC)` → 截图 chat-v133-automation-cron.png → 删 → total=0。
+- 另 CDP 创建 weekly probe 验证 list 顶层 time/timeZone/weekdays 字段并清理。
+- 43 单测 + assembleDebug；文档 AUTOMATION-CRON.md；README v0.148.0/code149；v0.148.0（versionCode 149）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 只做 cron，其余 rrule/at/after 无 UI；无 cron 客户端校验；时区仍 3 选；编辑不能改频率；未验证 cron 实际触发。

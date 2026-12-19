@@ -182,6 +182,7 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
     var createEvery by remember { mutableStateOf(0) }
     var createToCurrent by remember { mutableStateOf(false) }
     var createTimeZone by remember { mutableStateOf("Asia/Shanghai") }
+    var createCron by remember { mutableStateOf("") }
     var createNotice by remember { mutableStateOf<String?>(null) }
     var createBusy by remember { mutableStateOf(false) }
     var editTask by remember { mutableStateOf<DshScheduleItem?>(null) }
@@ -656,7 +657,7 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                 Text("频率", color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 18.sp)
                 Spacer(Modifier.height(4.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    listOf("每小时", "每天 09:00", "每周一 09:00").forEachIndexed { index, label ->
+                    listOf("每小时", "每天 09:00", "每周一 09:00", "自定义").forEachIndexed { index, label ->
                         Box(
                             modifier = Modifier
                                 .height(30.dp)
@@ -673,6 +674,24 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                                 lineHeight = 18.sp,
                             )
                         }
+                    }
+                }
+                if (createEvery == 3) {
+                    Spacer(Modifier.height(8.dp))
+                    Text("Cron 表达式（分 时 日 月 周）", color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 18.sp)
+                    Spacer(Modifier.height(4.dp))
+                    Box(
+                        modifier = Modifier.fillMaxWidth().height(36.dp).clip(RoundedCornerShape(12.dp)).background(DshColors.bgLayer2).padding(horizontal = 10.dp),
+                        contentAlignment = Alignment.CenterStart,
+                    ) {
+                        BasicTextField(
+                            value = createCron,
+                            onValueChange = { createCron = it },
+                            singleLine = true,
+                            textStyle = TextStyle(color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 20.sp),
+                            cursorBrush = SolidColor(DshColors.accent),
+                            modifier = Modifier.fillMaxWidth(),
+                        )
                     }
                 }
                 if (createEvery != 0) {
@@ -755,8 +774,8 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                         modifier = Modifier
                             .height(32.dp)
                             .clip(RoundedCornerShape(10.dp))
-                            .background(if (!createBusy && createTitle.isNotBlank() && createPrompt.isNotBlank()) DshColors.accent else DshColors.bgLayer3)
-                            .clickable(enabled = !createBusy && createTitle.isNotBlank() && createPrompt.isNotBlank()) {
+                            .background(if (!createBusy && createTitle.isNotBlank() && createPrompt.isNotBlank() && (createEvery != 3 || createCron.isNotBlank())) DshColors.accent else DshColors.bgLayer3)
+                            .clickable(enabled = !createBusy && createTitle.isNotBlank() && createPrompt.isNotBlank() && (createEvery != 3 || createCron.isNotBlank())) {
                                 val conn = connection
                                 if (conn != null) {
                                     createBusy = true
@@ -773,6 +792,10 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                                                     org.json.JSONObject().put("time", "09:00:00").put("time_zone", createTimeZone)
                                                         .put("weekdays", org.json.JSONArray().put(1)),
                                                 )
+                                                3 -> org.json.JSONObject().put("kind", "cron").put(
+                                                    "cron",
+                                                    org.json.JSONObject().put("expression", createCron.trim().replace('＊', '*')).put("time_zone", createTimeZone),
+                                                )
                                                 else -> org.json.JSONObject().put("kind", "every").put("every_seconds", 3600)
                                             }
                                             val target = if (createToCurrent) {
@@ -788,6 +811,7 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                                             createEvery = 0
                                             createToCurrent = false
                                             createTimeZone = "Asia/Shanghai"
+                                            createCron = ""
                                             val refreshed = DshApiClient(conn).scheduleList()
                                             tasks = refreshed
                                             Log.i("DshAutomation", "schedule/list ok after create: total=${refreshed.size}")
