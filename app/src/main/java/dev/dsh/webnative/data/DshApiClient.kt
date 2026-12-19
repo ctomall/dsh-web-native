@@ -64,6 +64,11 @@ class DshApiClient(private val connection: DshConnection) {
             permission = (values.optJSONObject("permissions")?.opt("currentValue") as? String),
             selectedModelProvider = selectedModel?.optString("provider")?.takeIf { it.isNotBlank() },
             selectedModelId = selectedModel?.optString("model")?.takeIf { it.isNotBlank() },
+            goalId = goal?.optString("id")?.takeIf { it.isNotBlank() },
+            goalRevision = goal?.optInt("revision", 0) ?: 0,
+            goalPhase = goal?.optString("phase")?.takeIf { it.isNotBlank() },
+            goalMaxRounds = goal?.optInt("maxGoalRounds", 0) ?: 0,
+            goalRoundsStarted = rawGoal?.optInt("roundsStarted", 0) ?: 0,
         )
     }
 
@@ -241,6 +246,36 @@ class DshApiClient(private val connection: DshConnection) {
         rpc("session/selectModel", JSONObject().put("request", request))
         Unit
     }
+
+    private fun goalRef(goalId: String, revision: Int): JSONObject =
+        JSONObject().put("id", goalId).put("revision", revision)
+
+    suspend fun goalsEdit(agentId: String, goalId: String, revision: Int, objective: String) =
+        withContext(Dispatchers.IO) {
+            rpc(
+                "goals/edit",
+                JSONObject()
+                    .put("agentId", agentId)
+                    .put("ref", goalRef(goalId, revision))
+                    .put("request", JSONObject().put("objective", objective)),
+            )
+        }
+
+    suspend fun goalsClear(agentId: String, goalId: String, revision: Int) =
+        withContext(Dispatchers.IO) {
+            rpc(
+                "goals/clear",
+                JSONObject().put("agentId", agentId).put("ref", goalRef(goalId, revision)),
+            )
+        }
+
+    suspend fun goalsResume(agentId: String, goalId: String, revision: Int) =
+        withContext(Dispatchers.IO) {
+            rpc(
+                "goals/resume",
+                JSONObject().put("agentId", agentId).put("ref", goalRef(goalId, revision)),
+            )
+        }
 
     /** Register an existing host directory as a Workspace (idempotent by path). */
     suspend fun workspaceCreate(path: String): String = withContext(Dispatchers.IO) {

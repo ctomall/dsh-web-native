@@ -36,6 +36,11 @@ data class DshProjectionSummary(
     val permission: String?,
     val selectedModelProvider: String? = null,
     val selectedModelId: String? = null,
+    val goalId: String? = null,
+    val goalRevision: Int = 0,
+    val goalPhase: String? = null,
+    val goalMaxRounds: Int = 0,
+    val goalRoundsStarted: Int = 0,
 ) {
     val tokensPerSecond: Int
         get() = if (decodeMs > 0) (decodeTokens * 1000 / decodeMs).toInt() else 0

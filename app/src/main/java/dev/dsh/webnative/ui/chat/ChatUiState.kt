@@ -145,6 +145,11 @@ data class ChatUiState(
     val moreMenuOpen: Boolean = false,
     val selectedWorkspace: String = "默认工作区",
     val selectedMode: String = "标准模式",
+    val goalId: String? = null,
+    val goalRevision: Int = 0,
+    val goalPhase: String? = null,
+    val goalMaxRounds: Int = 0,
+    val goalRoundsStarted: Int = 0,
 ) {
     val canSend: Boolean get() = draft.isNotBlank()
 
@@ -171,6 +176,11 @@ data class ChatUiState(
             historyLoading = if (changed) true else historyLoading,
             historyError = if (changed) null else historyError,
             selectedModel = if (changed) null else selectedModel,
+            goalId = if (changed) null else goalId,
+            goalRevision = if (changed) 0 else goalRevision,
+            goalPhase = if (changed) null else goalPhase,
+            goalMaxRounds = if (changed) 0 else goalMaxRounds,
+            goalRoundsStarted = if (changed) 0 else goalRoundsStarted,
         )
     }
 

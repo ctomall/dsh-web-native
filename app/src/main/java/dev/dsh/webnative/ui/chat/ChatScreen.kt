@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -376,6 +377,11 @@ fun ChatScreen(
                 selectedModel = projection.selectedModelId?.let { id ->
                     modelCatalog.firstOrNull { it.modelId == id }?.displayName ?: id
                 } ?: ui.selectedModel,
+                goalId = projection.goalId,
+                goalRevision = projection.goalRevision,
+                goalPhase = projection.goalPhase,
+                goalMaxRounds = projection.goalMaxRounds,
+                goalRoundsStarted = projection.goalRoundsStarted,
             )
             val allRecords = mutableListOf<DshHistoryRecord>()
             var page = api.sessionPage(selected)
@@ -532,7 +538,12 @@ fun ChatScreen(
                     sessions = latest ?: ui.sessions,
                     selectedSessionId = created,
                     title = "新会话",
-                    goalObjective = null,
+                goalObjective = null,
+                goalId = null,
+                goalRevision = 0,
+                goalPhase = null,
+                goalMaxRounds = 0,
+                goalRoundsStarted = 0,
                     projection = null,
                     timeline = emptyList(),
                     historyRecords = emptyList(),
@@ -762,9 +773,69 @@ fun ChatScreen(
                         isSending = isSending,
                         onDraftChange = { ui = ui.withDraft(it) },
                         onAttachClick = { ui = ui.withDraft(ui.draft + "@") },
-                        onPermissionClick = { ui = ui.togglePermissionMenu() },
-                        onModelClick = { ui = ui.toggleModelMenu() },
-                        onSend = {
+                    onPermissionClick = { ui = ui.togglePermissionMenu() },
+                    onModelClick = { ui = ui.toggleModelMenu() },
+                    onGoalEdit = { objective ->
+                        val conn = connection
+                        val sid = ui.selectedSessionId
+                        val goalId = ui.goalId
+                        if (conn == null || sid == null || goalId == null) {
+                            Toast.makeText(context, "当前会话没有可编辑的目标", Toast.LENGTH_SHORT).show()
+                        } else {
+                            val rev = ui.goalRevision
+                            composerScope.launch {
+                                try {
+                                    DshApiClient(conn).goalsEdit(sid, goalId, rev, objective)
+                                    Log.i("DshGoal", "goals/edit ok: $goalId rev=$rev")
+                                    refreshToken += 1
+                                } catch (t: Throwable) {
+                                    Log.w("DshGoal", "goals/edit failed: ${t.javaClass.simpleName}: ${t.message}")
+                                    Toast.makeText(context, "编辑目标失败：${(t.message ?: "").take(140)}", Toast.LENGTH_SHORT).show()
+                                }
+                            }
+                        }
+                    },
+                    onGoalClear = {
+                        val conn = connection
+                        val sid = ui.selectedSessionId
+                        val goalId = ui.goalId
+                        if (conn == null || sid == null || goalId == null) {
+                            Toast.makeText(context, "当前会话没有可清除的目标", Toast.LENGTH_SHORT).show()
+                        } else {
+                            val rev = ui.goalRevision
+                            composerScope.launch {
+                                try {
+                                    DshApiClient(conn).goalsClear(sid, goalId, rev)
+                                    Log.i("DshGoal", "goals/clear ok: $goalId rev=$rev")
+                                    refreshToken += 1
+                                } catch (t: Throwable) {
+                                    Log.w("DshGoal", "goals/clear failed: ${t.javaClass.simpleName}: ${t.message}")
+                                    Toast.makeText(context, "清除目标失败：${(t.message ?: "").take(140)}", Toast.LENGTH_SHORT).show()
+                                }
+                            }
+                        }
+                    },
+                    onGoalResume = {
+                        val conn = connection
+                        val sid = ui.selectedSessionId
+                        val goalId = ui.goalId
+                        if (conn == null || sid == null || goalId == null) {
+                            Toast.makeText(context, "当前会话没有可恢复的目标", Toast.LENGTH_SHORT).show()
+                        } else {
+                            val rev = ui.goalRevision
+                            composerScope.launch {
+                                try {
+                                    DshApiClient(conn).goalsResume(sid, goalId, rev)
+                                    Log.i("DshGoal", "goals/resume ok: $goalId rev=$rev")
+                                    refreshToken += 1
+                                } catch (t: Throwable) {
+                                    Log.w("DshGoal", "goals/resume failed: ${t.javaClass.simpleName}: ${t.message}")
+                                    Toast.makeText(context, "恢复目标失败：${(t.message ?: "").take(140)}", Toast.LENGTH_SHORT).show()
+                                }
+                            }
+                        }
+                    },
+                    onSend = {
                             val text = ui.draft.trim()
                             val conn = connection
                             val sid = ui.selectedSessionId
@@ -859,7 +930,12 @@ fun ChatScreen(
                                     sessions = latest ?: reopened.sessions,
                                     selectedSessionId = created,
                                     title = "新会话",
-                                    goalObjective = null,
+                                goalObjective = null,
+                                goalId = null,
+                                goalRevision = 0,
+                                goalPhase = null,
+                                goalMaxRounds = 0,
+                                goalRoundsStarted = 0,
                                     projection = null,
                                     timeline = emptyList(),
                                     historyLoading = true,
@@ -1760,10 +1836,19 @@ private fun ChatComposer(
     onPermissionClick: () -> Unit,
     onModelClick: () -> Unit,
     onSend: () -> Unit,
+    onGoalEdit: (String) -> Unit = {},
+    onGoalClear: () -> Unit = {},
+    onGoalResume: () -> Unit = {},
 ) {
     Column(Modifier.fillMaxWidth()) {
         if (state.goalObjective != null || state.sessions.isEmpty()) {
-            GoalBar(objective = state.goalObjective, modifier = Modifier.fillMaxWidth().padding(horizontal = 32.dp))
+            GoalBar(
+                objective = state.goalObjective,
+                onEdit = onGoalEdit,
+                onClear = onGoalClear,
+                onResume = onGoalResume,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 32.dp),
+            )
             Spacer(Modifier.height(6.dp))
         }
         InputBar(
@@ -1779,7 +1864,16 @@ private fun ChatComposer(
 }
 
 @Composable
-private fun GoalBar(objective: String? = null, modifier: Modifier = Modifier) {
+private fun GoalBar(
+    objective: String? = null,
+    onEdit: (String) -> Unit = {},
+    onClear: () -> Unit = {},
+    onResume: () -> Unit = {},
+    modifier: Modifier = Modifier,
+) {
+    var editing by remember { mutableStateOf(false) }
+    var editDraft by remember { mutableStateOf("") }
+    var confirmingClear by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(12.dp)
     Row(
         modifier = modifier
@@ -1811,20 +1905,154 @@ private fun GoalBar(objective: String? = null, modifier: Modifier = Modifier) {
         )
         Spacer(Modifier.width(10.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            GoalAction(DshIcons.editOutlineRegular, "编辑目标")
-            GoalAction(DshIcons.trashOutlineRegular, "清除目标")
-            GoalAction(DshIcons.playOutlineRegular, "恢复目标")
+            GoalAction(DshIcons.editOutlineRegular, "编辑目标") {
+                editDraft = objective.orEmpty()
+                editing = true
+            }
+            GoalAction(DshIcons.trashOutlineRegular, "清除目标") { confirmingClear = true }
+            GoalAction(DshIcons.playOutlineRegular, "恢复目标") { onResume() }
+        }
+    }
+    if (editing) {
+        EditGoalDialog(
+            draft = editDraft,
+            onDraftChange = { editDraft = it },
+            onDismiss = { editing = false },
+            onConfirm = {
+                val next = editDraft.trim()
+                if (next.isNotEmpty()) {
+                    editing = false
+                    onEdit(next)
+                }
+            },
+        )
+    }
+    if (confirmingClear) {
+        ConfirmGoalClearDialog(
+            onDismiss = { confirmingClear = false },
+            onConfirm = {
+                confirmingClear = false
+                onClear()
+            },
+        )
+    }
+}
+
+@Composable
+private fun GoalAction(icon: ImageVector, contentDescription: String, onClick: () -> Unit = {}) {
+    Box(
+        modifier = Modifier.size(28.dp).clip(CircleShape).clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        DshIcon(icon, DshColors.labelTertiary, Modifier.size(16.dp), contentDescription)
+    }
+}
+
+@Composable
+private fun EditGoalDialog(
+    draft: String,
+    onDraftChange: (String) -> Unit,
+    onDismiss: () -> Unit,
+    onConfirm: () -> Unit,
+) {
+    Dialog(onDismissRequest = onDismiss) {
+        Column(
+            modifier = Modifier
+                .width(330.dp)
+                .clip(RoundedCornerShape(18.dp))
+                .background(DshColors.bgLayer1)
+                .border(1.dp, DshColors.borderL3, RoundedCornerShape(18.dp))
+                .padding(18.dp),
+        ) {
+            Text("编辑目标", color = DshColors.labelPrimary, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.Medium)
+            Spacer(Modifier.height(10.dp))
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 84.dp)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(DshColors.bgLayer3)
+                    .border(1.dp, DshColors.borderL2, RoundedCornerShape(10.dp))
+                    .padding(10.dp),
+            ) {
+                BasicTextField(
+                    value = draft,
+                    onValueChange = onDraftChange,
+                    maxLines = 4,
+                    textStyle = TextStyle(color = DshColors.labelPrimary, fontSize = 13.sp, lineHeight = 20.sp),
+                    cursorBrush = SolidColor(DshColors.accent),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+            Spacer(Modifier.height(14.dp))
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    modifier = Modifier
+                        .height(36.dp)
+                        .clip(RoundedCornerShape(10.dp))
+                        .clickable(onClick = onDismiss)
+                        .padding(horizontal = 12.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text("取消", color = DshColors.labelSecondary, fontSize = 13.sp, lineHeight = 20.sp)
+                }
+                Spacer(Modifier.width(8.dp))
+                Box(
+                    modifier = Modifier
+                        .height(36.dp)
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(if (draft.isBlank()) DshColors.bgLayer3 else DshColors.buttonPrimaryFill)
+                        .clickable(enabled = draft.isNotBlank(), onClick = onConfirm)
+                        .padding(horizontal = 16.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text("保存", color = DshColors.buttonPrimaryText, fontSize = 13.sp, lineHeight = 20.sp)
+                }
+            }
         }
     }
 }
 
 @Composable
-private fun GoalAction(icon: ImageVector, contentDescription: String) {
-    Box(
-        modifier = Modifier.size(28.dp).clip(CircleShape).clickable {},
-        contentAlignment = Alignment.Center,
-    ) {
-        DshIcon(icon, DshColors.labelTertiary, Modifier.size(16.dp), contentDescription)
+private fun ConfirmGoalClearDialog(onDismiss: () -> Unit, onConfirm: () -> Unit) {
+    Dialog(onDismissRequest = onDismiss) {
+        Column(
+            modifier = Modifier
+                .width(330.dp)
+                .clip(RoundedCornerShape(18.dp))
+                .background(DshColors.bgLayer1)
+                .border(1.dp, DshColors.borderL3, RoundedCornerShape(18.dp))
+                .padding(18.dp),
+        ) {
+            Text("清除目标", color = DshColors.labelPrimary, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.Medium)
+            Spacer(Modifier.height(8.dp))
+            Text("确认清除当前目标？此操作会保留历史墓碑。", color = DshColors.labelSecondary, fontSize = 13.sp, lineHeight = 20.sp)
+            Spacer(Modifier.height(14.dp))
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    modifier = Modifier
+                        .height(36.dp)
+                        .clip(RoundedCornerShape(10.dp))
+                        .clickable(onClick = onDismiss)
+                        .padding(horizontal = 12.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text("取消", color = DshColors.labelSecondary, fontSize = 13.sp, lineHeight = 20.sp)
+                }
+                Spacer(Modifier.width(8.dp))
+                Box(
+                    modifier = Modifier
+                        .height(36.dp)
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(DshColors.error)
+                        .clickable(onClick = onConfirm)
+                        .padding(horizontal = 16.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text("清除", color = Color.White, fontSize = 13.sp, lineHeight = 20.sp)
+                }
+            }
+        }
     }
 }
 

@@ -1594,3 +1594,16 @@
 ### 未做 / 限制
 
 - checkmark 无 content-desc；fallback 无路由点击仍 toast；有效 catalog 模型切换仍未验。
+
+## 2026-12-19 · 第 108 轮 — GoalBar 编辑/清除/恢复 v1（v0.105.0）
+
+### 本轮完成
+
+- Projection 增 goalId/revision/phase/maxGoalRounds/roundsStarted 解析；ChatUiState 保存并在切换/新会话清除；DshApiClient goalsEdit/Clear/Resume（agentId,ref,request）。
+- GoalBar 三个 icon 接通 EditGoalDialog / ConfirmGoalClearDialog / goalsResume；ChatComposer 透传；成功 log+refreshToken，失败 Toast。
+- 真机：编辑 dialog 预填121字，Back 不改 revision1；清除确认框显示，未执行；不改文本保存 → `goals/edit ok … rev=1` + projections 刷新；点恢复 → `goals/resume ok … rev=2`。30单测+build。
+- 新文档 GOAL-ACTIONS.md；README v0.105.0/code106；v0.105.0（versionCode 106）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- clear 真机未确认；edit 仅相同文本验证；无 busy/防连点/maxGoalRounds 编辑/phase 标签动态。
