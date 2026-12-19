@@ -2086,7 +2086,7 @@
   id==current 才 当前设备、最近登录格式化）；空/错误；去掉假数据。
 - 真机 emulator-5556：设置左滑 tab → 远程连接 → log + UI dump Android 上的 Chrome/在线/Android · phone/准备中/最近登录；
   截图 chat-v126-remote-devices.png；43 单测 + assembleDebug。
-- 文档 REMOTE-DEVICES.md；README v0.136.0/code137；v0.136.0（versionCode 137）bump + CHANGELOG，待发版。
+- 文档 REMOTE-DEVICES.md；README v0.136.0/code137；v0.136.0（versionCode 137）已发布：workflow run `50492604967` 成功；latest manifest 指向 0.136.0（code 137，size 11,678,602，sha256 395a4a43…）。
 
 ### 未做 / 限制
 
