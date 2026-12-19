@@ -1434,3 +1434,14 @@
 ### 未做 / 限制
 
 - 未 clean install 全新设备；未测 release 签名覆盖 debug；非功能完成。
+
+## 2026-12-19 · 第 93 轮 — README 版本/QA 信息同步到 v0.93（v0.93.0）
+
+### 本轮完成
+
+- README 当前状态版本抬头 v0.91→v0.93、versionCode 92→94、发布措辞改 v0.92.0 及以前均已发布；测试 bullet 加 v0.92 QA（公开 APK size/sha 与 update.json 一致）。
+- 无功能代码改动；28 单测 + build 此前已过；v0.93.0（versionCode 94）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 同 STATUS-90；本轮仅文档同步。
