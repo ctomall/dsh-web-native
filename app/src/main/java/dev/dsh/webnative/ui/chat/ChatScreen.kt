@@ -788,6 +788,11 @@ fun ChatScreen(
                                 refreshToken += 1
                             } catch (t: Throwable) {
                                 Log.w("DshBackend", "session/selectModel failed: ${t.javaClass.simpleName}: ${t.message}")
+                                Toast.makeText(
+                                    context,
+                                    "模型选择失败：${(t.message ?: "未知错误").take(140)}",
+                                    Toast.LENGTH_SHORT,
+                                ).show()
                                 ui = ui.dismissMenus()
                             }
                         }

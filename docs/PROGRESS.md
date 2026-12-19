@@ -1301,3 +1301,15 @@
 ### 未做 / 限制
 
 - fallback 仅设置里的模型清单非可路由；无 key 不能选；无 Toast 跳转模型设置；有效 key 后的真实 session/selectModel 成功仍未验证。
+
+## 2026-12-19 · 第 82 轮 — 模型选择失败反馈（v0.82.0）
+
+### 本轮完成
+
+- session/selectModel 的 catch 新增 Toast「模型选择失败：…」截断140字，保留 log，随后 dismissMenus。
+- 28 单测 + build；通用失败路径真机未触发（fallback 被前置拦截，host 无有效 catalog）。
+- 追加 MODEL-MENU-FALLBACK.md；v0.82.0（versionCode 83）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 错误 Toast 原文可能较长/英文；无重试按钮/跳模型设置入口；成功选择仍未真机验证。

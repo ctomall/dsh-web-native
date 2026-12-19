@@ -15,3 +15,8 @@
 - fallback 模型只是设置里配置的模型清单，不代表当前可路由/已配置密钥；无 key 时不能选中。
 - 配置有效 API key 后 models/catalog 应会返回真实 groups（未在本 host 验证成功）；此时会走原 session/selectModel 路径。
 - Toast文字是提示，不提供跳转 Models 设置页的快捷入口；模型菜单布局不一定与 web 完全一致。
+
+## v0.82.0：模型选择失败时显示 Toast
+- ChatScreen 模型菜单 `onSelect` 的 `sessionSelectModel` catch 之前只 log + dismissMenus，用户看不到任何反馈；现在加 Toast「模型选择失败：<message 截断140字>」。
+- 真机未触发该通用失败路径（fallback 被 modelsFallback 拦截，无有效 catalog 可成功调用）；仅编译 + 28 单测 + assembleDebug。日志保留原 W 级别 session/selectModel failed。
+- 限制：错误消息可能较长/英文原文；没有重试按钮或跳模型设置快捷入口。
