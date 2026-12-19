@@ -2232,3 +2232,4 @@
 ### 未做 / 限制
 
 - 固定 10s 轮询非推送；无手动刷新/刷新指示；历史 dialog 不自动刷新；其它页/后台不轮。
+- v0.145.0（versionCode 146）已发布：workflow run `50499459638` 成功；latest manifest 指向 0.145.0（code 146，size 11,694,986，sha256 764c1bce…）。
