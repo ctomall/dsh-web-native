@@ -926,3 +926,17 @@
 ### 未做 / 限制
 
 - 只有 3 个开关接真 API；外观/字号/下拉/API Key/模型增删/快捷键等仍未做；未传 expectedRevision、无冲突处理、成功后不重 describe；action-cards 映射为推测。
+
+## 2026-12-19 · 第 52 轮 — 模型 tab 保存 DeepSeek 官方 API 密钥（v0.52.0）
+
+### 本轮完成
+
+- 探明 credentials/describe {refs:["DEEPSEEK_OFFICIAL_API_KEY"]}、credentials/set {ref,value}、credentials/unset；ref 来自 deriveKeyRef(deepseek-official)。
+- DshApiClient：credentialsDescribe→Map<String,DshCredentialInfo>、credentialsSet、credentialsUnset。
+- ModelsSettingsTab(connection)：进入 describe 取 configured；保存调 credentials/set（成功清空字段、configured=true、notice API 密钥已保存，log 只记 ref）；取消清空；失败提示；警告仅 configured=false 且 input 空时显示。
+- 真机：模型 tab log configured=false → 输入 dummy key → 保存 log `credentials/set ok` → UI「API 密钥已保存」→ API describe configured=true/source=file/masked/writable；截图 `chat-v52-apikey.png`；随后 credentials/unset 还原 configured=false。
+- 更新 SETTINGS-ACTIONS.md；23 单测 + build；v0.52.0（versionCode 53）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 仅官方 DeepSeek ref；保存后不刷新 models/catalog/模型列表/ChatScreen.modelCatalog；未用真实 key 验证模型可用；unset 无 UI；API key field 无 show/hide。

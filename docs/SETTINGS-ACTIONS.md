@@ -32,3 +32,15 @@
 - 只映射 3 个视觉开关；其它通用设置（外观/字号/下拉选项/权限默认/繁忙发送行为/快捷键/导入）仍是本地或占位；模型 tab 的 API Key、模型增删、高级设置也未接 credentials API。
 - 未传 expectedRevision，无冲突重试；成功后没有重新 describe；不写用户偏好缓存，每次进设置现拉。
 - `action-cards.enabled` 与「个性化推荐」的对应是推测；参考 host 该值当前为 true，与默认视觉一致。
+
+## v0.52.0：模型 tab 的 DeepSeek 官方 API 密钥保存
+- 协议：`credentials/describe {refs:["DEEPSEEK_OFFICIAL_API_KEY"]}` → `{configured,writable,...}`；`credentials/set {ref,value}`；`credentials/unset {ref}`。凭据引用按 models 源码 `deriveKeyRef(provider) = <PROVIDER>_API_KEY`，官方 provider route `deepseek-official` → `DEEPSEEK_OFFICIAL_API_KEY`。
+- DshApiClient 增 `credentialsDescribe(refs): Map<String,DshCredentialInfo>`、`credentialsSet(ref,value)`、`credentialsUnset(ref)`；日志只记 ref，不记值。
+- SettingsContent 的 ModelsSettingsTab(connection)：
+  - 进入 LaunchedEffect 调 credentials/describe → configured 状态；
+  - ProviderCard 传入 configured/saving/notice/onSave/onCancel；API Key field 是现有 BasicTextField；
+  - 保存：trim 非空 + 未保存中 → credentials/set → 清空字段、configured=true、notice「API 密钥已保存」，日志 `credentials/set ok: DEEPSEEK_OFFICIAL_API_KEY`；失败 `保存 API 密钥失败：…`；取消清空输入/提示。
+  - 缺少密钥警告仅在 configured==false 且输入为空时显示（之前无条件看 input 空）；notice 用 accent 色显示。
+- 真机验证：模型 tab → log `credentials/describe ok ... configured=false`；输入 dummy `sk-dummy-v52-test` → 保存 → log `credentials/set ok`；UI 出现「API 密钥已保存」；随后 credentials/describe 读到 configured=true、source=file、masked=•••、writable=true（未打印或保存真实密钥）；截图 `chat-v52-apikey.png`。随后 credentials/unset 还原 configured=false，恢复参考 host 原状。
+- 23 单测 + build 过。
+- 未做：只支持官方 DeepSeek API 这一条 ref；保存后没有刷新 models/catalog、模型列表界面、ChatScreen.modelCatalog 或提示模型可用性；未用真实有效 key 验证模型可用；credentials/unset 无 UI，只能外部还原；API key 是明文 field（无 show/hide）。

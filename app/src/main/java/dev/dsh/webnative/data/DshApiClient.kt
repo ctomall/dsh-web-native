@@ -379,6 +379,35 @@ class DshApiClient(private val connection: DshConnection) {
             rpc("settings/update", JSONObject().put("ns", ns).put("patch", patch))
         }
 
+    suspend fun credentialsDescribe(refs: List<String>): Map<String, DshCredentialInfo> =
+        withContext(Dispatchers.IO) {
+            val args = JSONObject().put("refs", JSONArray(refs))
+            val value = rpc("credentials/describe", args)
+            val out = mutableMapOf<String, DshCredentialInfo>()
+            val it = value.keys()
+            while (it.hasNext()) {
+                val ref = it.next()
+                val o = value.optJSONObject(ref) ?: continue
+                out[ref] = DshCredentialInfo(
+                    configured = o.optBoolean("configured", false),
+                    writable = o.optBoolean("writable", false),
+                )
+            }
+            out
+        }
+
+    suspend fun credentialsSet(ref: String, value: String) {
+        withContext(Dispatchers.IO) {
+            rpc("credentials/set", JSONObject().put("ref", ref).put("value", value))
+        }
+    }
+
+    suspend fun credentialsUnset(ref: String) {
+        withContext(Dispatchers.IO) {
+            rpc("credentials/unset", JSONObject().put("ref", ref))
+        }
+    }
+
     private fun parseTerminalInfo(t: JSONObject): DshTerminalInfo? {
         val id = t.optString("id", "")
         if (id.isBlank()) return null
@@ -448,4 +477,9 @@ data class DshSettingsNamespace(
     val ns: String,
     val value: JSONObject,
     val revision: Int,
+)
+
+data class DshCredentialInfo(
+    val configured: Boolean,
+    val writable: Boolean,
 )

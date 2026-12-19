@@ -90,6 +90,8 @@ private val REMOTE_SWITCHES = listOf(
     DshSwitchBinding("个性化推荐", "action-cards", "enabled"),
 )
 
+private const val DEEPSEEK_OFFICIAL_KEY_REF = "DEEPSEEK_OFFICIAL_API_KEY"
+
 /**
  * Settings dialog (通用设置, top of the page) measured from the live mobile
  * DOM at 390×844 (`docs/reference/measurements/settings-metrics.json`).
@@ -207,7 +209,7 @@ fun SettingsContent(
                         Spacer(Modifier.height(10.dp))
                         VersionCard()
                     }
-                    1 -> ModelsSettingsTab()
+                    1 -> ModelsSettingsTab(connection)
                     2 -> AgentPresetsTab()
                     3 -> RemoteSettingsTab(connectionUrl)
                     else -> {
@@ -656,21 +658,75 @@ private fun VersionCard() {
 }
 
 @Composable
-private fun ModelsSettingsTab() {
+private fun ModelsSettingsTab(connection: DshConnection?) {
     var apiKey by remember { mutableStateOf("") }
+    var configured by remember { mutableStateOf<Boolean?>(null) }
+    var saving by remember { mutableStateOf(false) }
+    var apiKeyNotice by remember { mutableStateOf<String?>(null) }
+    val credentialScope = rememberCoroutineScope()
+    LaunchedEffect(connection) {
+        val conn = connection ?: return@LaunchedEffect
+        try {
+            val info = DshApiClient(conn).credentialsDescribe(listOf(DEEPSEEK_OFFICIAL_KEY_REF))
+                .get(DEEPSEEK_OFFICIAL_KEY_REF)
+            configured = info?.configured ?: false
+            Log.i("DshSettings", "credentials/describe ok: $DEEPSEEK_OFFICIAL_KEY_REF configured=$configured")
+        } catch (t: Throwable) {
+            apiKeyNotice = "读取 API 密钥状态失败：${t.message ?: "未知错误"}"
+            Log.w("DshSettings", "credentials/describe failed: ${t.message}")
+        }
+    }
     Column(Modifier.fillMaxWidth()) {
         Text("模型", color = DshColors.labelPrimary, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.Medium)
         Spacer(Modifier.height(4.dp))
         Text("填入各提供商的 API 密钥即可使用其模型。", color = DshColors.labelTertiary, fontSize = 14.sp, lineHeight = 22.sp)
         Spacer(Modifier.height(24.dp))
-        ProviderCard(apiKey) { apiKey = it }
+        ProviderCard(
+            apiKey = apiKey,
+            onApiKeyChange = { apiKey = it },
+            configured = configured,
+            saving = saving,
+            notice = apiKeyNotice,
+            onCancel = {
+                apiKey = ""
+                apiKeyNotice = null
+            },
+            onSave = {
+                val value = apiKey.trim()
+                if (value.isNotEmpty() && connection != null && !saving) {
+                    saving = true
+                    apiKeyNotice = null
+                    credentialScope.launch {
+                        try {
+                            DshApiClient(connection).credentialsSet(DEEPSEEK_OFFICIAL_KEY_REF, value)
+                            apiKey = ""
+                            configured = true
+                            apiKeyNotice = "API 密钥已保存"
+                            Log.i("DshSettings", "credentials/set ok: $DEEPSEEK_OFFICIAL_KEY_REF")
+                        } catch (t: Throwable) {
+                            apiKeyNotice = "保存 API 密钥失败：${t.message ?: "未知错误"}"
+                            Log.w("DshSettings", "credentials/set failed: ${t.message}")
+                        }
+                        saving = false
+                    }
+                }
+            },
+        )
         Spacer(Modifier.height(24.dp))
         AddProviderButton()
     }
 }
 
 @Composable
-private fun ProviderCard(apiKey: String, onApiKeyChange: (String) -> Unit) {
+private fun ProviderCard(
+    apiKey: String,
+    onApiKeyChange: (String) -> Unit,
+    configured: Boolean?,
+    saving: Boolean,
+    notice: String?,
+    onCancel: () -> Unit,
+    onSave: () -> Unit,
+) {
     val shape = RoundedCornerShape(20.dp)
     Column(
         modifier = Modifier
@@ -697,13 +753,16 @@ private fun ProviderCard(apiKey: String, onApiKeyChange: (String) -> Unit) {
                 )
             }
             ApiKeyField(apiKey, onApiKeyChange)
-            if (apiKey.isBlank()) {
+            if (configured == false && apiKey.isBlank()) {
                 Text(
                     "未检测到环境变量。请填写 API 密钥，或设置环境变量 DEEPSEEK_API_KEY。",
                     color = Color(0xFFDD8629),
                     fontSize = 12.sp,
                     lineHeight = 18.sp,
                 )
+            }
+            if (notice != null) {
+                Text(notice, color = DshColors.accent, fontSize = 12.sp, lineHeight = 18.sp)
             }
         }
         Spacer(Modifier.height(14.dp))
@@ -723,7 +782,7 @@ private fun ProviderCard(apiKey: String, onApiKeyChange: (String) -> Unit) {
                     .height(36.dp)
                     .clip(RoundedCornerShape(12.dp))
                     .border(1.dp, DshColors.borderL3, RoundedCornerShape(12.dp))
-                    .clickable {},
+                    .clickable(enabled = !saving, onClick = onCancel),
                 contentAlignment = Alignment.Center,
             ) {
                 Text("取消", color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp)
@@ -734,8 +793,8 @@ private fun ProviderCard(apiKey: String, onApiKeyChange: (String) -> Unit) {
                     .width(56.dp)
                     .height(36.dp)
                     .clip(RoundedCornerShape(12.dp))
-                    .background(DshColors.buttonPrimaryFill)
-                    .clickable {},
+                    .background(if (!saving && apiKey.isNotBlank()) DshColors.buttonPrimaryFill else FieldBackground)
+                    .clickable(enabled = !saving && apiKey.isNotBlank(), onClick = onSave),
                 contentAlignment = Alignment.Center,
             ) {
                 Text("保存", color = Color(0xFF0F1115), fontSize = 14.sp, lineHeight = 22.sp)
