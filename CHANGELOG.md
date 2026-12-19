@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.134.0 — 2026-12-19
+
+- 设置→模型：模型列表改为读 settings/describe llm-deepseek.models（log models loaded）；删除模型接 settings/update 整组 models 替换；真机删 deepseek-v4-pro → 只剩 flash → CDP 恢复 → 切 tab 回来两行又见。
+
 ## v0.133.0 — 2026-12-19
 
 - 文件预览支持 SVG：AndroidSVG 1.4 解码静态 SVG → Bitmap → Image 预览；FilePreviewKind.Svg + 单测；真机 200×120 SVG 渲染成功（263 字节 · 200×120）；单测 43。

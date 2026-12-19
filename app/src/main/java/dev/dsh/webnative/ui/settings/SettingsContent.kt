@@ -72,6 +72,7 @@ import dev.dsh.webnative.ui.theme.DshThemePreference
 import dev.dsh.webnative.data.DshApiClient
 import dev.dsh.webnative.data.DshConnection
 import kotlinx.coroutines.launch
+import org.json.JSONArray
 import org.json.JSONObject
 
 private val SettingsBackground: Color get() = DshColors.bgLayer2
@@ -974,6 +975,9 @@ private fun ModelsSettingsTab(connection: DshConnection?) {
     var configured by remember { mutableStateOf<Boolean?>(null) }
     var saving by remember { mutableStateOf(false) }
     var apiKeyNotice by remember { mutableStateOf<String?>(null) }
+    var modelIds by remember { mutableStateOf(listOf("deepseek-flash", "deepseek-v4-pro")) }
+    var modelNotice by remember { mutableStateOf<String?>(null) }
+    var modelBusy by remember { mutableStateOf(false) }
     val credentialScope = rememberCoroutineScope()
     LaunchedEffect(connection) {
         val conn = connection ?: return@LaunchedEffect
@@ -985,6 +989,22 @@ private fun ModelsSettingsTab(connection: DshConnection?) {
         } catch (t: Throwable) {
             apiKeyNotice = "读取 API 密钥状态失败：${t.message ?: "未知错误"}"
             Log.w("DshSettings", "credentials/describe failed: ${t.message}")
+        }
+    }
+    LaunchedEffect(connection) {
+        val conn = connection ?: return@LaunchedEffect
+        try {
+            val ns = DshApiClient(conn).settingsDescribe().firstOrNull { it.ns == "llm-deepseek" }
+            val arr = ns?.value?.optJSONArray("models")
+            if (arr != null) {
+                val ids = (0 until arr.length()).mapNotNull { i ->
+                    arr.optJSONObject(i)?.optString("id")?.takeIf { it.isNotBlank() }
+                }
+                if (ids.isNotEmpty()) modelIds = ids
+                Log.i("DshSettings", "llm-deepseek models loaded: ${ids.joinToString(",")}")
+            }
+        } catch (t: Throwable) {
+            Log.w("DshSettings", "llm-deepseek models load failed: ${t.message}")
         }
     }
     Column(Modifier.fillMaxWidth()) {
@@ -1040,6 +1060,35 @@ private fun ModelsSettingsTab(connection: DshConnection?) {
                     }
                 }
             },
+            models = modelIds,
+            modelBusy = modelBusy,
+            modelNotice = modelNotice,
+            onDeleteModel = { id ->
+                if (!modelBusy && connection != null) {
+                    modelBusy = true
+                    modelNotice = null
+                    credentialScope.launch {
+                        try {
+                            val conn = connection
+                            val ns = DshApiClient(conn).settingsDescribe().firstOrNull { it.ns == "llm-deepseek" }
+                            val modelsArr = ns?.value?.optJSONArray("models") ?: JSONArray()
+                            val filtered = JSONArray()
+                            for (i in 0 until modelsArr.length()) {
+                                val o = modelsArr.optJSONObject(i) ?: continue
+                                if (o.optString("id") != id) filtered.put(o)
+                            }
+                            DshApiClient(conn).settingsUpdate("llm-deepseek", JSONObject().put("models", filtered))
+                            modelIds = modelIds.filter { it != id }
+                            modelNotice = "已删除模型 $id"
+                            Log.i("DshSettings", "settings/update ok: llm-deepseek.models delete $id remaining=${modelIds.joinToString(",")}")
+                        } catch (t: Throwable) {
+                            modelNotice = "删除模型失败：${t.message ?: "未知错误"}"
+                            Log.w("DshSettings", "settings/update failed: llm-deepseek.models delete $id: ${t.message}")
+                        }
+                        modelBusy = false
+                    }
+                }
+            },
         )
         Spacer(Modifier.height(24.dp))
         AddProviderButton()
@@ -1053,6 +1102,10 @@ private fun ProviderCard(
     configured: Boolean?,
     saving: Boolean,
     notice: String?,
+    models: List<String>,
+    modelBusy: Boolean,
+    modelNotice: String?,
+    onDeleteModel: (String) -> Unit,
     onCancel: () -> Unit,
     onRemove: () -> Unit,
     onSave: () -> Unit,
@@ -1111,7 +1164,7 @@ private fun ProviderCard(
             }
         }
         Spacer(Modifier.height(14.dp))
-        ProviderModelsSection()
+        ProviderModelsSection(models, modelBusy, modelNotice, onDeleteModel)
         Spacer(Modifier.height(14.dp))
         AdvancedSection()
         Spacer(Modifier.height(14.dp))
@@ -1181,7 +1234,12 @@ private fun ApiKeyField(value: String, onValueChange: (String) -> Unit) {
 }
 
 @Composable
-private fun ProviderModelsSection() {
+private fun ProviderModelsSection(
+    models: List<String>,
+    busy: Boolean,
+    notice: String?,
+    onDeleteModel: (String) -> Unit,
+) {
     Column(Modifier.fillMaxWidth().padding(top = 12.dp)) {
         Row(
             modifier = Modifier.height(28.dp).clip(RoundedCornerShape(8.dp)).clickable {}.padding(start = 4.dp, end = 2.dp),
@@ -1198,8 +1256,18 @@ private fun ProviderModelsSection() {
         }
         Spacer(Modifier.height(12.dp))
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            ModelEntryRow("deepseek-flash")
-            ModelEntryRow("deepseek-v4-pro")
+            models.forEach { id ->
+                ModelEntryRow(id, enabled = !busy, onDelete = { onDeleteModel(id) })
+            }
+        }
+        if (notice != null) {
+            Spacer(Modifier.height(6.dp))
+            Text(
+                notice,
+                color = if (notice.contains("失败")) DshColors.error else DshColors.labelSecondary,
+                fontSize = 12.sp,
+                lineHeight = 18.sp,
+            )
         }
         Spacer(Modifier.height(16.dp))
         Box(
@@ -1221,7 +1289,7 @@ private fun ProviderModelsSection() {
 }
 
 @Composable
-private fun ModelEntryRow(name: String) {
+private fun ModelEntryRow(name: String, enabled: Boolean = true, onDelete: () -> Unit = {}) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -1246,7 +1314,7 @@ private fun ModelEntryRow(name: String) {
                 modifier = Modifier.size(16.dp).graphicsLayer { rotationZ = -90f },
             )
         }
-        Box(Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable {}, contentAlignment = Alignment.Center) {
+        Box(Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable(enabled = enabled, onClick = onDelete), contentAlignment = Alignment.Center) {
             Icon(
                 Icons.Outlined.DeleteOutline,
                 contentDescription = "删除 $name",

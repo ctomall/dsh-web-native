@@ -2043,3 +2043,19 @@
 ### 未做 / 限制
 
 - 仅静态 SVG（无动画/外部资源）；位图未放大（200×120 原尺寸）；tiff/heic/avif/office/pdf 仍不支持。
+
+## 2026-12-19 · 第 137 轮 — 设置→模型：真实模型列表 + 删除模型（v0.134.0）
+
+### 本轮完成
+
+- ModelsSettingsTab：LaunchedEffect 读 settings/describe llm-deepseek.models → modelIds（fallback 静态），log models loaded；
+  新增 modelIds/modelNotice/modelBusy；ProviderCard/ProviderModelsSection/ModelEntryRow 接 models、busy、notice、onDeleteModel。
+- 删除：settingsDescribe models 过滤 id → settingsUpdate("llm-deepseek",{models:filtered}) → modelIds -= id +
+  「已删除模型 <id>」+ log settings/update ok ... remaining=…。
+- 真机 emulator-5556：备份 models → 模型 tab 两行 loaded → 点删除 deepseek-v4-pro → UI 只剩 flash + 提示 →
+  CDP 观察只剩 flash → 恢复备份 → 切 tab 回来 → 两行又见（log 两个）。43 单测 + assembleDebug。
+- 文档 MODELS-DELETE.md；README v0.134.0/code135；v0.134.0（versionCode 135）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 删除无确认；添加模型/高级设置仍 no-op；未验删默认/删光；未看删除后的模型选择菜单/catalog。
