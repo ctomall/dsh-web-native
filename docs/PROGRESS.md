@@ -1979,3 +1979,19 @@
 ### 未做 / 限制
 
 - 新建/编辑/运行/删除 UI、history 未做；新建按钮仍 no-op；星期数字未本地化；无倒计时/详情；只在进入页面加载一次无 watch。
+
+## 2026-12-19 · 第 133 轮 — 自动化任务详情 dialog：立即运行 / 删除（v0.130.0）
+
+### 本轮完成
+
+- DshApiClient.scheduleRun(id) → schedule/run {request:{id}}；scheduleDelete(id) → schedule/edit {request:{id,action:"delete"}}。
+- AutomationContent：selectedTask/taskNotice/taskBusy/taskScope；AutomationTaskCard 可点击 → Dialog 340dp 显示
+  title+状态/prompt/schedule/id + 「立即运行 / 删除 / 关闭」；run → log schedule/run ok + 已触发运行；
+  delete → log schedule/edit delete ok → 重拉 scheduleList → total=0 → 关 dialog 回空状态。
+- 真机 emulator-5556：CDP 建 Runtime Probe（schedule-83c49bf4…）→ 点卡片 dialog 截图 chat-v122-automation-task-dialog.png →
+  立即运行 ok → 删除 ok → log total=0 + UI 空状态 + CDP list []。
+- 42 单测 + assembleDebug；文档 AUTOMATION-ACTIONS.md；README v0.130.0/code131；v0.130.0（versionCode 131）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 立即运行只确认 API ok，未验证投递/回答；删除无二次确认；无编辑/新建 UI/history；列表无 watch 自动刷新。

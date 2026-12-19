@@ -37,6 +37,7 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -54,6 +55,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
 import dev.dsh.webnative.data.DshApiClient
 import dev.dsh.webnative.data.DshConnection
 import dev.dsh.webnative.data.DshScheduleItem
@@ -61,6 +63,7 @@ import dev.dsh.webnative.ui.chat.ChatUiState
 import dev.dsh.webnative.ui.chat.SidebarOpener
 import dev.dsh.webnative.ui.icons.DshIcons
 import dev.dsh.webnative.ui.theme.DshColors
+import kotlinx.coroutines.launch
 
 @Immutable
 private data class AutomationRecommendation(
@@ -143,6 +146,10 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
             item.prompt.contains(query, ignoreCase = true)
         statusOk && queryOk
     }
+    var selectedTask by remember { mutableStateOf<DshScheduleItem?>(null) }
+    var taskNotice by remember { mutableStateOf<String?>(null) }
+    var taskBusy by remember { mutableStateOf(false) }
+    val taskScope = rememberCoroutineScope()
     Box(Modifier.fillMaxSize().background(DshColors.bgBase)) {
         Column(
             modifier = Modifier
@@ -200,7 +207,12 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
 
             if (shownTasks.isNotEmpty()) {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    shownTasks.forEach { AutomationTaskCard(it) }
+                    shownTasks.forEach { task ->
+                        AutomationTaskCard(task) {
+                            selectedTask = task
+                            taskNotice = null
+                        }
+                    }
                 }
             } else {
                 Column(
@@ -257,6 +269,142 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
             modifier = Modifier.align(Alignment.TopStart).padding(start = 12.dp, top = 11.dp),
             onClick = { onStateChange(state.toggleSidebar()) },
         )
+    }
+    val dialogTask = selectedTask
+    if (dialogTask != null) {
+        Dialog(onDismissRequest = { if (!taskBusy) selectedTask = null }) {
+            Column(
+                modifier = Modifier
+                    .width(340.dp)
+                    .clip(RoundedCornerShape(18.dp))
+                    .background(DshColors.bgLayer1)
+                    .border(1.dp, DshColors.borderL3, RoundedCornerShape(18.dp))
+                    .padding(16.dp),
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        dialogTask.title.ifBlank { "（未命名）" },
+                        color = DshColors.labelPrimary,
+                        fontSize = 16.sp,
+                        lineHeight = 24.sp,
+                        fontWeight = FontWeight.Medium,
+                        modifier = Modifier.weight(1f),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Text(
+                        when (dialogTask.status) {
+                            "active" -> "已开启"
+                            "paused" -> "已暂停"
+                            else -> "已结束"
+                        },
+                        color = DshColors.labelTertiary,
+                        fontSize = 11.sp,
+                        lineHeight = 16.sp,
+                    )
+                }
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    dialogTask.prompt.ifBlank { "（无指令）" },
+                    color = DshColors.labelSecondary,
+                    fontSize = 13.sp,
+                    lineHeight = 20.sp,
+                )
+                Spacer(Modifier.height(8.dp))
+                Text(dialogTask.schedule, color = DshColors.labelSecondary, fontSize = 13.sp, lineHeight = 20.sp)
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    dialogTask.id,
+                    color = DshColors.labelTertiary,
+                    fontSize = 10.sp,
+                    lineHeight = 15.sp,
+                    fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
+                )
+                if (taskNotice != null) {
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        taskNotice.orEmpty(),
+                        color = if (taskNotice?.contains("失败") == true) DshColors.error else DshColors.labelSecondary,
+                        fontSize = 12.sp,
+                        lineHeight = 18.sp,
+                    )
+                }
+                Spacer(Modifier.height(12.dp))
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Box(
+                        modifier = Modifier
+                            .height(32.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .border(1.dp, DshColors.borderL3, RoundedCornerShape(10.dp))
+                            .clickable(enabled = !taskBusy) {
+                                val conn = connection
+                                if (conn != null) {
+                                    taskBusy = true
+                                    taskNotice = null
+                                    taskScope.launch {
+                                        try {
+                                            DshApiClient(conn).scheduleRun(dialogTask.id)
+                                            taskNotice = "已触发运行"
+                                            Log.i("DshAutomation", "schedule/run ok: ${dialogTask.id}")
+                                        } catch (t: Throwable) {
+                                            taskNotice = "运行失败：${t.message ?: "未知错误"}"
+                                            Log.w("DshAutomation", "schedule/run failed: ${t.javaClass.simpleName}: ${t.message}")
+                                        }
+                                        taskBusy = false
+                                    }
+                                }
+                            }
+                            .padding(horizontal = 12.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text("立即运行", color = DshColors.labelPrimary, fontSize = 13.sp, lineHeight = 18.sp)
+                    }
+                    Spacer(Modifier.width(6.dp))
+                    Box(
+                        modifier = Modifier
+                            .height(32.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(DshColors.error)
+                            .clickable(enabled = !taskBusy) {
+                                val conn = connection
+                                if (conn != null) {
+                                    taskBusy = true
+                                    taskNotice = null
+                                    taskScope.launch {
+                                        try {
+                                            DshApiClient(conn).scheduleDelete(dialogTask.id)
+                                            Log.i("DshAutomation", "schedule/edit delete ok: ${dialogTask.id}")
+                                            val refreshed = DshApiClient(conn).scheduleList()
+                                            tasks = refreshed
+                                            Log.i("DshAutomation", "schedule/list ok after delete: total=${refreshed.size}")
+                                            selectedTask = null
+                                        } catch (t: Throwable) {
+                                            taskNotice = "删除失败：${t.message ?: "未知错误"}"
+                                            Log.w("DshAutomation", "schedule/edit delete failed: ${t.javaClass.simpleName}: ${t.message}")
+                                        }
+                                        taskBusy = false
+                                    }
+                                }
+                            }
+                            .padding(horizontal = 12.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text("删除", color = Color.White, fontSize = 13.sp, lineHeight = 18.sp)
+                    }
+                    Spacer(Modifier.weight(1f))
+                    Box(
+                        modifier = Modifier
+                            .height(32.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .clickable(enabled = !taskBusy) { selectedTask = null }
+                            .padding(horizontal = 12.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text("关闭", color = DshColors.labelSecondary, fontSize = 13.sp, lineHeight = 18.sp)
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -332,12 +480,13 @@ private fun AutomationSearchField(query: String, onQueryChange: (String) -> Unit
 }
 
 @Composable
-private fun AutomationTaskCard(item: DshScheduleItem) {
+private fun AutomationTaskCard(item: DshScheduleItem, onClick: () -> Unit = {}) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
             .border(1.dp, DshColors.borderL3, RoundedCornerShape(16.dp))
+            .clickable(onClick = onClick)
             .padding(14.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {

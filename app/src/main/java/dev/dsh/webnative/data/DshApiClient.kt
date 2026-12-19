@@ -598,6 +598,20 @@ class DshApiClient(private val connection: DshConnection) {
         out
     }
 
+    /** `schedule/run` — trigger one task now. */
+    suspend fun scheduleRun(id: String): JSONObject = withContext(Dispatchers.IO) {
+        rpc("schedule/run", JSONObject().put("request", JSONObject().put("id", id)))
+    }
+
+    /** `schedule/edit` delete action. */
+    suspend fun scheduleDelete(id: String): Boolean = withContext(Dispatchers.IO) {
+        val value = rpc(
+            "schedule/edit",
+            JSONObject().put("request", JSONObject().put("id", id).put("action", "delete")),
+        )
+        value.optBoolean("deleted", false)
+    }
+
     /** `schedule/list` — real automation tasks (newest first from Host). */
     suspend fun scheduleList(): List<DshScheduleItem> = withContext(Dispatchers.IO) {
         val value = rpc("schedule/list", JSONObject().put("request", JSONObject()))
