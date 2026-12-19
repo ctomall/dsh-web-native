@@ -1048,7 +1048,7 @@
 - DshApiClient.terminalClose(agentId,id) withContext(IO)（首版漏 IO 导致 NetworkOnMainThreadException，已修）。
 - TerminalPanel 记 terminalId；标签 X → async terminalClose → 成功 log / 失败 warning → onCloseTab 回开始页。
 - 真机：打开 e968 → 点击关闭终端标签 → log `terminal/close ok: e968…` → 回开始；再点新建终端 → ws open terminal=55d446b0…（另一个 running），说明已关闭 id 不再被复用。23 单测 + build。
-- 更新 RIGHT-SIDEBAR-TERMINAL.md；v0.61.0（versionCode 62）bump + CHANGELOG，待发版。
+- 更新 RIGHT-SIDEBAR-TERMINAL.md；v0.61.0（versionCode 62）已发布：workflow run `50434806938` 成功；latest manifest 指向 0.61.0（code 62，size 11,432,550）。
 
 ### 未做 / 限制
 
