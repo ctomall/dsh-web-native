@@ -785,7 +785,7 @@
 - app 加依赖 `com.squareup.okhttp3:okhttp:4.12.0`；新 `data/DshRealtime.kt`（OkHttp WS、Cookie、20s ping、open 帧、只提取 session/follow 的 event → Channel、无重连）。
 - ChatScreen 增加 `LaunchedEffect(connection, ui.selectedSessionId)`：收集事件→按 seq 去重合并 historyRecords→`buildTimelineFromHistory`→更新 timeline；Log `DshRealtime event <type> seq=… rows=…`；离开时 close。
 - 真机验证：启动 log `ws open for session-73391...`；发 `wstest` 后 log 出现 19 条事件：turn/start seq595 → user/message 598 → assistant/attempt 599 → llm/retry …；截图 `chat-v41-ws.png`。HTTP 轮询仍保留兜底。
-- 新文档 `docs/BACKEND-REALTIME.md`；单测 20 条过；v0.41.0（versionCode 42）bump + CHANGELOG，待发版。
+- 新文档 `docs/BACKEND-REALTIME.md`；单测 20 条过；v0.41.0（versionCode 42）已发布：workflow run `50420062891` 成功；latest manifest 指向 0.41.0（code 42，size 11,367,014）。
 
 ### 未做 / 下轮
 
