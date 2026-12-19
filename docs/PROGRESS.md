@@ -1699,7 +1699,7 @@
   LaunchedEffect(connection) 改为常驻 follow + 重连退避（1s→2s→4s→8s→10s 封顶，收帧重置 1s）；baseline 日志加 pinned/archived 数。
 - 真机 emulator-5556：不碰 app，用 CDP 在参考 host 上对 smoke 做 pin → app 日志 pinned:3 + 侧栏自动置顶；unpin→pinned:2 回原位；
   archive→archived:9 smoke 消失 + 已归档（1）出现；unarchive→archived:8 已归档区消失 smoke 回列表。验证后参考 host 回基线。
-- 42 单测 + assembleDebug 通过；新增文档 WORKSPACE-FOLLOW-LIVE.md；README v0.112.0/code113；v0.112.0（versionCode 113）bump + CHANGELOG，待发版。
+- 42 单测 + assembleDebug 通过；新增文档 WORKSPACE-FOLLOW-LIVE.md；README v0.112.0/code113；v0.112.0（versionCode 113）已发布：workflow run `50472658149` 成功；latest manifest 指向 0.112.0（code 113，size 11,514,670，sha256 8038c1f7…）。
 
 ### 未做 / 限制
 

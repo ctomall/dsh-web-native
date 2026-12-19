@@ -11,7 +11,7 @@
 - 右侧边栏：工作区文件浏览/搜索/文本预览分页、图片预览（multipart `workspaceFiles/readBytes` → BitmapFactory，显示宽高/字节）与已知二进制容器的「暂不支持预览」占位、新建终端（terminalCreate/attach、IME 发送、idle snapshot 刷新、terminal/close）、新建标签页回开始。
 - 轨迹：详情 dialog + 复制。
 - 会话管理：侧栏会话行 … 菜单（置顶/取消置顶、重命名、归档/取消归档），置顶排前带 pin 标记，已归档收进可展开的「已归档（N）」区，归档前确认。
-- 发布：每步一版本，GitHub Actions 自动构建签名 APK 与 update.json；当前 v0.112.0 / versionCode 113（v0.111.0 及以前均已发布）。app 内可检查更新、下载、调用系统安装器。
+- 发布：每步一版本，GitHub Actions 自动构建签名 APK 与 update.json；当前 v0.112.0 / versionCode 113（v0.112.0 及以前均已发布）。app 内可检查更新、下载、调用系统安装器。
 - 测试：42 条 JVM 单测；`assembleDebug` 通过；各轮截图/录屏在 docs/reference/，逐轮记录在 docs/PROGRESS.md。v0.92 QA：公开 v0.91 APK 下载 size 11,465,318 与 sha256 均与 update.json 一致（docs/QA-92.md）。
 - **仍未完成**：成功回答/真实 text-delta（host 无 API key）、会话删除/置顶/消息级 fork、设置多数静态动作、workspace 增量 follow、文件图片/二进制预览与 watch、xterm 终端、附件/mention picker、自动化/插件页静态、完整动效/多尺寸/无障碍/UI 自动化。详细诚实清单见 [docs/STATUS-90.md](docs/STATUS-90.md) 与 [docs/PROGRESS.md](docs/PROGRESS.md)。
 ## 参考环境（只在本地用于对照）
