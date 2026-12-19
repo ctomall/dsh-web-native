@@ -2459,3 +2459,21 @@
 ### 未做 / 限制
 
 - 纯正则：带空格路径只高亮到空白前；只 draft，不高亮 timeline；slash 只在非字母数字边界；无 regex 单测/复杂光标组合验证。
+
+## 2026-12-20 · 第 163 轮 — Composer 图片附件：session/prompt inline image（v0.160.0）
+
+### 本轮完成
+
+- DshApiClient：DshInlineImage(mediaType,data,name)；sessionPrompt/commandsExecute 新增 inlineImages → content 追加
+  {type:"image",mediaType,data,name?} / submittedAttachments 同样项。
+- ChatScreen：pendingImages + contentResolver.getType MIME（image/jpg→jpeg；png/jpeg/webp/gif）→ Base64.NO_WRAP →
+  DshInlineImage → log DshUpload image inline staged；其他 MIME 仍 fileUpload；PendingUploadsRow 图片行/×；ChatComposer
+  pendingImages; hasPendingUploads/发送条件含 images；onSend 传 images 并 log images=N；成功后清空（失败保留）。
+- 真机 emulator-5556：push PNG 26437B → 选图 → log image inline staged png 26437 → 空文本发送（V4-Pro）→ 错误
+  MODEL_DOES_NOT_SUPPORT_IMAGES（pending 保留）→ 切 DeepSeek-V4.1-Flash → 再发送 → session/prompt ok images=1 →
+  模型回复询问要对图片做什么；截图 chat-v140-image-attachment.png。
+- 43 单测 + assembleDebug；文档 IMAGE-ATTACHMENT.md；README v0.160.0/code161；v0.160.0（versionCode 161）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 只 4 种 MIME；无预览/压缩；20MB 上限；会话模型切到 Flash 未恢复；commands/execute + image、多图/混合顺序未真测。

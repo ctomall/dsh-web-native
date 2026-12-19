@@ -105,6 +105,7 @@ import dev.dsh.webnative.data.DshFileReference
 import dev.dsh.webnative.data.DshSessionMention
 import dev.dsh.webnative.data.DshSlashCommand
 import dev.dsh.webnative.data.DshUploadReceipt
+import dev.dsh.webnative.data.DshInlineImage
 import dev.dsh.webnative.data.DshModelOption
 import dev.dsh.webnative.data.DshRealtimeClient
 import dev.dsh.webnative.data.DshProjectionSummary
@@ -178,6 +179,7 @@ fun ChatScreen(
     var addWorkspaceError by remember { mutableStateOf<String?>(null) }
     var goalActionPending by remember { mutableStateOf(false) }
     var pendingUploads by remember { mutableStateOf(emptyList<DshUploadReceipt>()) }
+    var pendingImages by remember { mutableStateOf(emptyList<DshInlineImage>()) }
     var uploadBusy by remember { mutableStateOf(false) }
     var uploadNotice by remember { mutableStateOf<String?>(null) }
     var attachMenuOpen by remember { mutableStateOf(false) }
@@ -207,10 +209,19 @@ fun ChatScreen(
                             )?.use { c -> if (c.moveToFirst()) c.getString(0) else null }
                         }.getOrNull() ?: uri.lastPathSegment?.substringAfterLast('/') ?: "attachment"
                         val base64 = Base64.encodeToString(bytes, Base64.NO_WRAP)
-                        val receipt = DshApiClient(conn).fileUploadBase64(sid, base64, name)
-                        pendingUploads = pendingUploads + receipt
-                        uploadNotice = null
-                        Log.i("DshUpload", "fileUploads/upload ok receipt=${receipt.receiptId} name=${receipt.name} bytes=${receipt.bytes} attachment=${receipt.attachmentId}")
+                        val mime = (context.contentResolver.getType(uri) ?: "").lowercase()
+                            .let { if (it == "image/jpg") "image/jpeg" else it }
+                        val inlineImageTypes = setOf("image/png", "image/jpeg", "image/webp", "image/gif")
+                        if (mime in inlineImageTypes) {
+                            pendingImages = pendingImages + DshInlineImage(mediaType = mime, data = base64, name = name)
+                            uploadNotice = null
+                            Log.i("DshUpload", "image inline staged name=$name mediaType=$mime bytes=${bytes.size}")
+                        } else {
+                            val receipt = DshApiClient(conn).fileUploadBase64(sid, base64, name)
+                            pendingUploads = pendingUploads + receipt
+                            uploadNotice = null
+                            Log.i("DshUpload", "fileUploads/upload ok receipt=${receipt.receiptId} name=${receipt.name} bytes=${receipt.bytes} attachment=${receipt.attachmentId}")
+                        }
                     } catch (t: Throwable) {
                         uploadNotice = "上传失败：${(t.message ?: "未知错误").take(140)}"
                         Log.w("DshUpload", "fileUploads/upload failed: ${t.javaClass.simpleName}: ${t.message}")
@@ -222,6 +233,7 @@ fun ChatScreen(
     }
     LaunchedEffect(ui.selectedSessionId) {
         pendingUploads = emptyList()
+        pendingImages = emptyList()
         uploadNotice = null
         uploadBusy = false
     }
@@ -1079,10 +1091,12 @@ fun ChatScreen(
                         slashCommands = slashMatches,
                         onSlashPick = { pickSlashCommand(it) },
                         pendingUploads = pendingUploads,
+                        pendingImages = pendingImages,
                         uploadBusy = uploadBusy,
                         uploadNotice = uploadNotice,
                         onRemoveUpload = { id -> pendingUploads = pendingUploads.filterNot { it.receiptId == id } },
-                        hasPendingUploads = pendingUploads.isNotEmpty(),
+                        onRemoveImage = { index -> pendingImages = pendingImages.filterIndexed { i, _ -> i != index } },
+                        hasPendingUploads = pendingUploads.isNotEmpty() || pendingImages.isNotEmpty(),
                     onPermissionClick = { ui = ui.togglePermissionMenu() },
                     onModelClick = { ui = ui.toggleModelMenu() },
                     onGoalEdit = { objective, maxRounds ->
@@ -1200,15 +1214,16 @@ fun ChatScreen(
                                         }
                                     }
                                 }
-                            } else if ((text.isNotEmpty() || pendingUploads.isNotEmpty()) && conn != null && sid != null) {
+                            } else if ((text.isNotEmpty() || pendingUploads.isNotEmpty() || pendingImages.isNotEmpty()) && conn != null && sid != null) {
                                 ui = ui.withDraft("")
                                 sendingSessionId = sid
                                 composerScope.launch {
                                     try {
                                         val receipts = pendingUploads.map { it.receiptId }
+                                        val images = pendingImages.toList()
                                         val commandLine = text.trim()
                                         if (commandLine.startsWith("/")) {
-                                            val outcome = DshApiClient(conn).commandsExecute(sid, commandLine, receipts)
+                                            val outcome = DshApiClient(conn).commandsExecute(sid, commandLine, receipts, images)
                                             if (outcome != null) {
                                                 Log.i(
                                                     "DshCommands",
@@ -1219,13 +1234,15 @@ fun ChatScreen(
                                                     Toast.makeText(context, outcome.text.take(300), Toast.LENGTH_LONG).show()
                                                 }
                                                 pendingUploads = emptyList()
+                                                pendingImages = emptyList()
                                                 refreshToken += 1
                                                 return@launch
                                             }
                                         }
-                                        DshApiClient(conn).sessionPrompt(sid, text, receipts)
-                                        Log.i("DshBackend", "session/prompt ok: $sid attachments=${receipts.size}")
+                                        DshApiClient(conn).sessionPrompt(sid, text, receipts, images)
+                                        Log.i("DshBackend", "session/prompt ok: $sid attachments=${receipts.size} images=${images.size}")
                                         pendingUploads = emptyList()
+                                        pendingImages = emptyList()
                                         refreshToken += 1
                                         var attempts = 0
                                         var quiet = 0
@@ -2394,9 +2411,11 @@ private fun slashQueryOf(draft: String): String? {
 @Composable
 private fun PendingUploadsRow(
     uploads: List<DshUploadReceipt>,
+    images: List<DshInlineImage>,
     busy: Boolean,
     notice: String?,
     onRemove: (String) -> Unit,
+    onRemoveImage: (Int) -> Unit,
 ) {
     val shape = RoundedCornerShape(14.dp)
     Column(
@@ -2429,6 +2448,34 @@ private fun PendingUploadsRow(
                 Spacer(Modifier.width(6.dp))
                 Box(
                     modifier = Modifier.size(26.dp).clip(RoundedCornerShape(8.dp)).clickable { onRemove(upload.receiptId) },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text("×", color = DshColors.labelSecondary, fontSize = 15.sp, lineHeight = 18.sp)
+                }
+            }
+        }
+        images.forEachIndexed { index, image ->
+            Row(Modifier.fillMaxWidth().heightIn(min = 26.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text("图片", color = DshColors.labelTertiary, fontSize = 11.sp, lineHeight = 16.sp)
+                Spacer(Modifier.width(6.dp))
+                Text(
+                    image.name.ifBlank { "image-${index + 1}" },
+                    color = DshColors.labelPrimary,
+                    fontSize = 12.sp,
+                    lineHeight = 18.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
+                )
+                Text(
+                    "${image.mediaType.removePrefix("image/")} ${image.data.length * 3 / 4} B",
+                    color = DshColors.labelTertiary,
+                    fontSize = 10.sp,
+                    lineHeight = 15.sp,
+                )
+                Spacer(Modifier.width(6.dp))
+                Box(
+                    modifier = Modifier.size(26.dp).clip(RoundedCornerShape(8.dp)).clickable { onRemoveImage(index) },
                     contentAlignment = Alignment.Center,
                 ) {
                     Text("×", color = DshColors.labelSecondary, fontSize = 15.sp, lineHeight = 18.sp)
@@ -2616,14 +2663,16 @@ private fun ChatComposer(
     slashCommands: List<DshSlashCommand> = emptyList(),
     onSlashPick: (String) -> Unit = {},
     pendingUploads: List<DshUploadReceipt> = emptyList(),
+    pendingImages: List<DshInlineImage> = emptyList(),
     uploadBusy: Boolean = false,
     uploadNotice: String? = null,
     onRemoveUpload: (String) -> Unit = {},
+    onRemoveImage: (Int) -> Unit = {},
     hasPendingUploads: Boolean = false,
 ) {
     Column(Modifier.fillMaxWidth()) {
-        if (pendingUploads.isNotEmpty() || uploadBusy || uploadNotice != null) {
-            PendingUploadsRow(pendingUploads, uploadBusy, uploadNotice, onRemoveUpload)
+        if (pendingUploads.isNotEmpty() || pendingImages.isNotEmpty() || uploadBusy || uploadNotice != null) {
+            PendingUploadsRow(pendingUploads, pendingImages, uploadBusy, uploadNotice, onRemoveUpload, onRemoveImage)
         }
         if (slashQueryOf(state.draft) != null && slashCommands.isNotEmpty()) {
             SlashCommandPickerCard(slashCommands, onSlashPick)

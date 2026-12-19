@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.160.0 — 2026-12-20
+
+- Composer 图片附件：DshInlineImage + sessionPrompt/commandsExecute inlineImages → {type:"image",mediaType,data,name}；picker 按 MIME 分流（png/jpeg/webp/gif inline）；pendingImages 行「图片 name png N B ×」；真机 PNG 26437B → V4-Pro 报 MODEL_DOES_NOT_SUPPORT_IMAGES（pending 保留）→ 切 DeepSeek-V4.1-Flash → session/prompt ok images=1 → 模型回复；截图 chat-v140-image-attachment.png。
+
 ## v0.159.0 — 2026-12-20
 
 - Composer draft 高亮：MentionHighlightTransformation（VisualTransformation + SpanStyle accent）正则匹配会话 mention `@[…](dsh-session:…)`、`@path` 文件 mention、`/command`；两个 16sp draft 输入框都应用；真机 @Weftrix 截屏呈蓝色 accent；截图 chat-v139-composer-mention-highlight.png。

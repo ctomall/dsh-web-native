@@ -107,11 +107,17 @@ class DshApiClient(private val connection: DshConnection) {
         sessionId: String,
         text: String,
         attachmentReceiptIds: List<String> = emptyList(),
+        inlineImages: List<DshInlineImage> = emptyList(),
     ): Boolean = withContext(Dispatchers.IO) {
         val content = JSONArray()
         if (text.isNotBlank()) content.put(JSONObject().put("type", "text").put("text", text))
         for (receiptId in attachmentReceiptIds) {
             content.put(JSONObject().put("type", "file").put("receiptId", receiptId))
+        }
+        for (image in inlineImages) {
+            val part = JSONObject().put("type", "image").put("mediaType", image.mediaType).put("data", image.data)
+            if (image.name.isNotBlank()) part.put("name", image.name)
+            content.put(part)
         }
         val request = JSONObject()
             .put("requestId", UUID.randomUUID().toString())
@@ -648,10 +654,16 @@ class DshApiClient(private val connection: DshConnection) {
         agentId: String,
         line: String,
         attachmentReceiptIds: List<String> = emptyList(),
+        inlineImages: List<DshInlineImage> = emptyList(),
     ): DshCommandOutcome? = withContext(Dispatchers.IO) {
         val attachments = JSONArray()
         for (receiptId in attachmentReceiptIds) {
             attachments.put(JSONObject().put("type", "file").put("receiptId", receiptId))
+        }
+        for (image in inlineImages) {
+            val part = JSONObject().put("type", "image").put("mediaType", image.mediaType).put("data", image.data)
+            if (image.name.isNotBlank()) part.put("name", image.name)
+            attachments.put(part)
         }
         val result = rpcResult(
             "commands/execute",
@@ -1061,6 +1073,12 @@ data class DshScheduleHistory(
     val earlierRecordsPruned: Boolean,
     val retentionDays: Int,
     val retentionRecords: Int,
+)
+
+data class DshInlineImage(
+    val mediaType: String,
+    val data: String,
+    val name: String = "",
 )
 
 data class DshCommandOutcome(
