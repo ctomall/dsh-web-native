@@ -284,7 +284,11 @@ class UpdateController(context: Context) {
 
     private fun verifyApk(apk: File, release: UpdateRelease) {
         val pm = appContext.packageManager
-        val flags = PackageManager.GET_SIGNING_CERTIFICATES
+        val flags = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            PackageManager.GET_SIGNING_CERTIFICATES
+        } else {
+            @Suppress("DEPRECATION") PackageManager.GET_SIGNATURES
+        }
         val archive = pm.getPackageArchiveInfo(apk.absolutePath, flags) ?: throw SecurityException("无法读取安装包信息")
         if (archive.packageName != appContext.packageName) throw SecurityException("安装包包名与当前应用不一致")
         val archiveCode = versionCodeOf(archive)

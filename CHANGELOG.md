@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.108.0 — 2026-12-19
+
+- Android lint 首次跑通并修复：androidTest Compose BOM、API27 主题属性 values-v27、GET_SIGNING_CERTIFICATES 版本判断；0 errors/15 warnings；30单测。
+
 ## v0.107.0 — 2026-12-19
 
 - 新增第 110 轮里程碑状态 docs/STATUS-110.md（v0.98–v0.106 新增/未完成）；README 同步 v0.107.0/code108。

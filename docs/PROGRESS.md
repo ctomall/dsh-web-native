@@ -1630,3 +1630,15 @@
 ### 未做 / 限制
 
 - 同 STATUS-110/REQUIREMENTS-95；整体未完成保持 active。
+
+## 2026-12-19 · 第 111 轮 — Android lint 首次通过（v0.108.0）
+
+### 本轮完成
+
+- 修 `lintDebug` 无法运行：androidTest 加 compose BOM platform；修 2 个 NewApi error（API27 主题属性迁到 values-v27）；修 GET_SIGNING_CERTIFICATES API guard warning。
+- `testDebugUnitTest + assembleDebug + lintDebug` 全部成功；lint **0 errors / 15 warnings**；30 单测。
+- 新文档 LINT-FIXES.md；README v0.108.0/code109；v0.108.0（versionCode 109）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 未在 API26/27 模拟器实测；15 warnings 未清（依赖版本/Modifier顺序/无图标/数据提取规则等）。
