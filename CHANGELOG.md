@@ -2,6 +2,11 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.59.0 — 2026-12-19
+
+- Home 首屏发送接真实流程：session/create → openChat 选新会话 → session/prompt → 刷新/轮询；失败恢复 draft。
+- 真机「帮我创建一个 DSH 插件」的 Home draft 发送后创建新会话并收到真实 no-API-key 错误；23 单测。
+
 ## v0.58.0 — 2026-12-19
 
 - 轨迹详情弹层加「复制」→ detail 写入剪贴板，按钮变「已复制」；真机截图。

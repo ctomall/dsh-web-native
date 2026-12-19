@@ -130,6 +130,7 @@ fun ChatScreen(
     var modelCatalog by remember { mutableStateOf(emptyList<DshModelOption>()) }
     var chatView by remember { mutableStateOf(0) }
     var streamingText by remember { mutableStateOf("") }
+    var creatingHomeSession by remember { mutableStateOf(false) }
 
     LaunchedEffect(ui.selectedSessionId) {
         chatView = 0
@@ -313,6 +314,63 @@ fun ChatScreen(
         }
     }
 
+    val sendFromHome: () -> Unit = sendFromHome@{
+        val text = ui.draft.trim()
+        val conn = connection
+        if (text.isEmpty() || creatingHomeSession) return@sendFromHome
+        if (conn == null) {
+            ui = ui.submit(currentTimeLabel())
+            return@sendFromHome
+        }
+        creatingHomeSession = true
+        ui = ui.withDraft("")
+        composerScope.launch {
+            var created = ""
+            try {
+                val api = DshApiClient(conn)
+                val cwd = ui.sessions.firstOrNull { it.sessionId == ui.selectedSessionId }?.cwd
+                    ?: ui.sessions.firstOrNull { !it.cwd.isNullOrBlank() }?.cwd
+                created = api.sessionCreate(cwd)
+                Log.i("DshBackend", "session/create ok: $created")
+                val latest = runCatching { api.listSessions() }.getOrNull()
+                ui = ui.openChat().copy(
+                    sessions = latest ?: ui.sessions,
+                    selectedSessionId = created,
+                    title = "新会话",
+                    goalObjective = null,
+                    projection = null,
+                    timeline = emptyList(),
+                    historyRecords = emptyList(),
+                    historyLoading = true,
+                    historyError = null,
+                    draft = "",
+                )
+                sendingSessionId = created
+                api.sessionPrompt(created, text)
+                Log.i("DshBackend", "session/prompt ok: $created")
+                refreshToken += 1
+                var attempts = 0
+                var quiet = 0
+                while (attempts < 60 && quiet < 2) {
+                    delay(1200)
+                    if (sendingSessionId != created) break
+                    attempts++
+                    refreshToken += 1
+                    val rows = runCatching { api.listSessions() }.getOrNull()
+                    if (rows != null) ui = ui.copy(sessions = rows)
+                    val running = rows?.firstOrNull { it.sessionId == created }?.running == true
+                    quiet = if (running) 0 else quiet + 1
+                }
+            } catch (t: Throwable) {
+                Log.w("DshBackend", "home prompt failed: ${t.javaClass.simpleName}: ${t.message}")
+                if (sendingSessionId == created) sendingSessionId = null
+                ui = ui.withDraft(text)
+            } finally {
+                creatingHomeSession = false
+            }
+        }
+    }
+
     val sidebarTransition = updateTransition(targetState = ui.sidebarOpen, label = "sidebar")
     val sidebarFraction by sidebarTransition.animateFloat(
         transitionSpec = {
@@ -343,7 +401,7 @@ fun ChatScreen(
 
     Box(modifier.fillMaxSize().background(DshColors.bgBase)) {
         when (ui.screen) {
-            AppScreen.Home -> HomeContent(state = ui, onStateChange = { ui = it })
+            AppScreen.Home -> HomeContent(state = ui, onStateChange = { ui = it }, onSendDraft = sendFromHome)
             AppScreen.Automation -> AutomationContent(state = ui, onStateChange = { ui = it })
             AppScreen.Plugins -> PluginsContent(state = ui, onStateChange = { ui = it })
             AppScreen.Settings -> SettingsContent(
@@ -879,7 +937,11 @@ private fun FadeMenuSlot(
  * headline block 44 (32 + 12) → 12 → workspace row 28 → 8 → hero card 116 → 32.
  */
 @Composable
-private fun HomeContent(state: ChatUiState, onStateChange: (ChatUiState) -> Unit) {
+private fun HomeContent(
+    state: ChatUiState,
+    onStateChange: (ChatUiState) -> Unit,
+    onSendDraft: (() -> Unit)? = null,
+) {
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
             Spacer(Modifier.height(40.dp))
@@ -893,7 +955,7 @@ private fun HomeContent(state: ChatUiState, onStateChange: (ChatUiState) -> Unit
                     Spacer(Modifier.height(12.dp))
                     HeroWorkspaceRow(state, onStateChange)
                     Spacer(Modifier.height(8.dp))
-                    HeroComposer(state, onStateChange)
+                    HeroComposer(state, onStateChange, onSendDraft)
                     Spacer(Modifier.height(32.dp))
                 }
             }
@@ -1001,7 +1063,11 @@ private fun HeroSelect(icon: ImageVector, label: String, onClick: () -> Unit = {
 }
 
 @Composable
-private fun HeroComposer(state: ChatUiState, onStateChange: (ChatUiState) -> Unit) {
+private fun HeroComposer(
+    state: ChatUiState,
+    onStateChange: (ChatUiState) -> Unit,
+    onSendDraft: (() -> Unit)? = null,
+) {
     val shape = RoundedCornerShape(28.dp)
     Column(
         modifier = Modifier
@@ -1016,7 +1082,7 @@ private fun HeroComposer(state: ChatUiState, onStateChange: (ChatUiState) -> Uni
         HeroEditor(
             draft = state.draft,
             onDraftChange = { onStateChange(state.withDraft(it)) },
-            onSend = { onStateChange(state.submit(currentTimeLabel())) },
+            onSend = { if (onSendDraft != null) onSendDraft() else onStateChange(state.submit(currentTimeLabel())) },
         )
         Spacer(Modifier.height(12.dp))
         Row(
@@ -1038,7 +1104,9 @@ private fun HeroComposer(state: ChatUiState, onStateChange: (ChatUiState) -> Uni
                 onStateChange(state.toggleModelMenu())
             }
             Spacer(Modifier.width(16.dp))
-            SendButton(enabled = state.canSend) { onStateChange(state.submit(currentTimeLabel())) }
+            SendButton(enabled = state.canSend) {
+                if (onSendDraft != null) onSendDraft() else onStateChange(state.submit(currentTimeLabel()))
+            }
         }
     }
 }
