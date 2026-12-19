@@ -35,3 +35,10 @@
 - 现在 onMessage baseline trySend 后调用 close()（socket.close(1000,"baseline received") + 关闭 channel + shutdown）；onFailure/onClosed 仍走 finish()。
 - 编译后安装真机启动：log baseline ok 8 workspaces，pid 仍在、无崩溃；28 单测 + assembleDebug。
 - 限制：仍未做 follow 增量/重连（现在是一次性 baseline 后断开）。
+
+## v0.99.0：打开 Home 工作区菜单时重新读取真实 baseline
+- 把 ChatScreen 的 baseline 抓取代码提为本地 suspend fun refreshWorkspaces(conn)。
+- 原 LaunchedEffect(connection) 启动时仍抓一次；新增 LaunchedEffect(connection, ui.workspaceMenuOpen)：!workspaceMenuOpen 直接 return，打开菜单时重新抓一次 baseline 并更新 titles/paths（workspace 改名/新增无需重启 app 才看见）。
+- 真机：启动 log baseline ok（15:51:28.644）；右栏→更多工具→创建你的插件→Home 点 erp 打开菜单后 log 15:51:37.867 再次 baseline ok → 菜单可显示刷新列表。
+- 29 单测 + assembleDebug 通过。
+- 限制：仍然是一次性 baseline 后关闭；未持续接收 upsert/replace/remove 增量；菜单打开期间才刷新，其它屏幕不会实时更新。

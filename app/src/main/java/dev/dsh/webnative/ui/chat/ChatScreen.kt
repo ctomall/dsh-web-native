@@ -240,8 +240,7 @@ fun ChatScreen(
     }
 
     // Fetch the real Workspace registry baseline (Home workspace picker).
-    LaunchedEffect(connection) {
-        val conn = connection ?: return@LaunchedEffect
+    suspend fun refreshWorkspaces(conn: DshConnection) {
         val client = DshWorkspaceClient(conn)
         try {
             client.connect()
@@ -270,6 +269,13 @@ fun ChatScreen(
         } finally {
             client.close()
         }
+    }
+    LaunchedEffect(connection) {
+        refreshWorkspaces(connection ?: return@LaunchedEffect)
+    }
+    LaunchedEffect(connection, ui.workspaceMenuOpen) {
+        if (!ui.workspaceMenuOpen) return@LaunchedEffect
+        refreshWorkspaces(connection ?: return@LaunchedEffect)
     }
 
     // Returning from Settings (e.g. after saving an API key) refreshes the

@@ -2,6 +2,11 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.99.0 — 2026-12-19
+
+- Home 打开工作区菜单时重抓 workspace/follow baseline（改名/新增无需重启）；真机两次 baseline log。
+- 29 单测。
+
 ## v0.98.0 — 2026-12-19
 
 - 工作区文件搜索显示 truncated/incomplete 提示（截断/部分目录未搜索）+ 日志；真机 a→512 matches truncated。

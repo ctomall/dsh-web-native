@@ -1520,3 +1520,15 @@
 ### 未做 / 限制
 
 - 只提示不解决 cap512：无分页/加载更多/过滤；incomplete 分支未真机触发。
+
+## 2026-12-19 · 第 102 轮 — 打开 Home 工作区菜单时刷新 baseline（v0.99.0）
+
+### 本轮完成
+
+- ChatScreen baseline 抓取提为 refreshWorkspaces(conn)；新增 LaunchedEffect(connection, ui.workspaceMenuOpen) 打开菜单时重抓 baseline（启动仍抓一次）。
+- 真机：启动 baseline 15:51:28.644；进 Home 点 erp 开菜单后 15:51:37.867 再次 baseline ok。29 单测 + build。
+- 追加 WORKSPACES-REAL.md；README v0.99.0/code100；v0.99.0（versionCode 100）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 仍为一次性 baseline 后关闭；无持续 upsert/replace/remove 增量；仅菜单打开时刷新。
