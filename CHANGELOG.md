@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.159.0 — 2026-12-20
+
+- Composer draft 高亮：MentionHighlightTransformation（VisualTransformation + SpanStyle accent）正则匹配会话 mention `@[…](dsh-session:…)`、`@path` 文件 mention、`/command`；两个 16sp draft 输入框都应用；真机 @Weftrix 截屏呈蓝色 accent；截图 chat-v139-composer-mention-highlight.png。
+
 ## v0.158.0 — 2026-12-20
 
 - Composer 发送 / 指令：DshApiClient.commandsExecute（commands/execute agentId/line/submittedAttachments）；onSend 对以 / 开头的文本先走命令，成功 → Toast result.text + log DshCommands + refresh，不再当普通 prompt；真机 /goal → kind=success cmd-acbded50-2 text=No goal is currently set. + Usage，无 session/prompt。

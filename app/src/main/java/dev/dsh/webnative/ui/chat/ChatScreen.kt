@@ -75,6 +75,9 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.input.OffsetMapping
+import androidx.compose.ui.text.input.TransformedText
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -1942,6 +1945,7 @@ private fun HeroEditor(
             value = draft,
             onValueChange = onDraftChange,
             textStyle = TextStyle(color = DshColors.labelPrimary, fontSize = 16.sp, lineHeight = 24.sp),
+            visualTransformation = MentionHighlightTransformation,
             cursorBrush = SolidColor(DshColors.accent),
             singleLine = false,
             maxLines = 2,
@@ -2998,6 +3002,7 @@ private fun ComposerEditor(
             value = draft,
             onValueChange = onDraftChange,
             textStyle = TextStyle(color = DshColors.labelPrimary, fontSize = 16.sp, lineHeight = 24.sp),
+            visualTransformation = MentionHighlightTransformation,
             cursorBrush = SolidColor(DshColors.accent),
             singleLine = true,
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
@@ -3005,6 +3010,22 @@ private fun ComposerEditor(
             modifier = Modifier.fillMaxWidth(),
         )
     }
+}
+
+private val MentionSessionHighlightRegex = Regex("""@\[[^\]\n]+\]\(dsh-session:[^\s)]+\)""")
+private val MentionFileHighlightRegex = Regex("""@[A-Za-z0-9_./\\:-]+""")
+private val MentionSlashHighlightRegex = Regex("""(?<![A-Za-z0-9])/[A-Za-z][A-Za-z0-9_-]*""")
+
+private val MentionHighlightTransformation = VisualTransformation { text ->
+    val styled = buildAnnotatedString {
+        append(text)
+        for (regex in listOf(MentionSessionHighlightRegex, MentionFileHighlightRegex, MentionSlashHighlightRegex)) {
+            for (match in regex.findAll(text.text)) {
+                addStyle(SpanStyle(color = DshColors.accent), match.range.first, match.range.last + 1)
+            }
+        }
+    }
+    TransformedText(styled, OffsetMapping.Identity)
 }
 
 @Composable

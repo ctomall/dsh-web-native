@@ -2444,3 +2444,18 @@
 
 - 简单 startsWith("/")；unresolved 回退 sessionPrompt 未真测；结果仅 Toast（不持久化/不解析结构化变更）；kind:error 也只 Toast；
   无参数补全/hint；未单独处理 image 附件。
+
+## 2026-12-20 · 第 162 轮 — Composer draft mention / slash 高亮（v0.159.0）
+
+### 本轮完成
+
+- ChatScreen 新 top-level MentionSession/File/Slash 三个 regex + MentionHighlightTransformation（VisualTransformation，
+  buildAnnotatedString + SpanStyle(DshColors.accent) + OffsetMapping.Identity）；ComposerEditor BasicTextField 加
+  visualTransformation（两处 16sp draft 输入框 replace_all）；import OffsetMapping/TransformedText/VisualTransformation。
+- 真机 emulator-5556：plus → 插入 @ 提及 → 点目录 Weftrix → EditText `@Weftrix ` → 截屏 draft 蓝色 accent；
+  截图 chat-v139-composer-mention-highlight.png。
+- 43 单测 + assembleDebug；文档 MENTION-HIGHLIGHT.md；README v0.159.0/code160；v0.159.0（versionCode 160）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 纯正则：带空格路径只高亮到空白前；只 draft，不高亮 timeline；slash 只在非字母数字边界；无 regex 单测/复杂光标组合验证。
