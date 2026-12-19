@@ -30,3 +30,9 @@ CSS 变量：`--ds-transition-duration-slow = .3s`、`--ds-transition-duration =
 - 实测打开权限菜单 200ms 后截图 `chat-v8-permission-menu-fade.png` 与旧布局位置一致（另见 menuOpaque 改动）。
 - reduced-motion：`adb shell settings put global animator_duration_scale 0` → 点击侧栏后 150ms 截图 `chat-v8-reduced-motion-open.png` 侧栏完全打开；恢复为 1 后同样时序仍为关闭态。证明 Compose `MotionDurationScale` 生效，不需要自写开关。
 - 仍未验证：逐帧录屏（之前 screenrecord 的 mp4 无法被本机 ffmpeg 解码）。
+
+## 第 128 轮：录屏解码打通与首轮帧分析
+
+详见 `docs/MOTION-RECORDING.md`：pip 安装 imageio-ffmpeg 0.8.2 后 ffmpeg 可解码 emulator screenrecord mp4；
+360×800 录屏 105 帧，关闭过渡抓到 13 个亮度中间值（128→…→255）；开启动画只抓到 253→126 的跳变（中间帧丢）。
+accept-motion 仍未完成；视频 `docs/reference/android-videos/v0.125-motion-360x800.mp4`、帧 `docs/reference/android-screens/motion-360x800/`。

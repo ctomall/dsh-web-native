@@ -1901,3 +1901,18 @@
 ### 未做 / 限制
 
 - tab 条第4个在1.3屏外（可滚）、统计 dock ellipsis 仍留；未做全页面×多配置逐张对照。
+
+## 2026-12-19 · 第 128 轮 — 动效录屏解码打通 + 首轮帧分析（v0.125.0）
+
+### 本轮完成
+
+- bundled python 3.12 pip 安装 imageio-ffmpeg 0.8.2；ffmpeg 可解码 emulator screenrecord mp4（以前失败）。
+- 360x800 / 1.5Mbps / 8s 录屏：105 帧（约 12.95fps 平均，PTS 不规整）；期间开侧栏→返回→开→返回。
+- 亮度采样 (330,400)：关闭 255→打开 126；关闭过渡 13 帧中间值 128,131,149,164,183,199,212,232,238,246,248,251,255；
+  打开 253→126 只一帧跳变（中间帧丢）。视频 v0.125-motion-360x800.mp4 + 14 张 close 帧。
+- 另试 animator_duration_scale=5 + screencap 循环（~220ms/张）：只抓到 0→.82→1，未能确认按比例放慢。
+- 文档 MOTION-RECORDING.md；MOTION.md 追加指向；README v0.125.0/code126；v0.125.0（versionCode 126）bump + CHANGELOG（docs-only），待发版。
+
+### 未做 / 限制
+
+- accept-motion 仍 pending：未抓到 30fps+ 连续帧/开启动画中间帧，无法逐帧核对 easing 与 300ms；菜单 fade 等未录。
