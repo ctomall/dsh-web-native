@@ -50,3 +50,15 @@
 - `cmd uimode night no` 恢复（Night mode: no）。
 - 至此系统 dark 已走查 8 屏：chat/sidebar/plugins/automation/right-sidebar/files/terminal/settings。
   仍缺：dialogs、键盘、错误态、小屏+1.3 的 dark；仍为目视定性验收，无像素 diff / 录屏。
+
+## 第 185 轮补测（v0.182.0，再 2 屏：dialog / 键盘）
+
+- `cmd uimode night yes` → 重启 → `轨迹`（230,160）→ 点工具调用 (60,685) 打开 dialog →
+  `dark/09-trajectory-detail.png`：深色面板（bgLayer1）、标题 工具调用详情 + 「读取」badge @[488,690][537,724]、
+  复制/关闭、工具: read、Call ID、参数 JSON、结果 全为深色可读。
+- 关闭 dialog（865,707）→ 点 对话（85,160）→ 点 composer（400,2130）弹出键盘 →
+  `dark/10-chat-keyboard.png`：深色聊天 + 深色 Gboard（qwerty、拼音空格、发送键），composer 上移到键盘上方，占位仍正常；
+  scroll 到最后一条消息，输入框未遮挡。
+- `cmd uimode night no` 恢复（Night mode: no）。
+- 累计 dark 10 屏：chat/sidebar/plugins/automation/right-sidebar/files/terminal/settings/trajectory-detail/chat-keyboard。
+  仍缺：错误态、小屏+1.3 的 dark；仍为目视定性验收，无像素 diff / 录屏。

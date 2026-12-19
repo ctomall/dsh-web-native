@@ -2808,3 +2808,16 @@
 ### 未做 / 限制
 
 - 仍缺 dialogs/键盘/错误态/小屏+1.3 的 dark；目视定性验收无像素 diff/录屏。
+
+## 2026-12-20 · 第 185 轮 — 验收：系统深色 dialog 与键盘 2 屏（v0.182.0）
+
+### 本轮完成
+
+- cmd uimode night yes → 重启 → 轨迹 tab → 工具调用 → dark/09-trajectory-detail.png（深色 dialog、读取 badge、read 详情可读）→
+  关 dialog → 对话 tab → 点 composer 400,2130 弹键盘 → dark/10-chat-keyboard.png（深色聊天+深色 Gboard，composer 上移未挡）→ cmd uimode night no。
+- 更新 ACCEPT-DARK-THEME.md（第 185 轮补测，累计 10 屏）；README v0.182.0/code183；v0.182.0（versionCode 183）bump + CHANGELOG，待发版。
+- 无代码改动。
+
+### 未做 / 限制
+
+- 仍缺错误态、小屏+1.3 的 dark；目视定性验收无像素 diff/录屏。

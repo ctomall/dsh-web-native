@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.182.0 — 2026-12-20
+
+- 验收：系统深色再 2 屏 → docs/reference/android-screens/dark/09-trajectory-detail.png（轨迹 工具调用详情 dialog：深色面板、读取 badge、read 详情）、10-chat-keyboard.png（深色聊天 + 深色 Gboard，composer 上移未挡）；night no 恢复；dark 累计 10 屏；更新 ACCEPT-DARK-THEME.md。无代码改动。
+
 ## v0.181.0 — 2026-12-20
 
 - 验收：系统深色主题再 2 屏 → docs/reference/android-screens/dark/07-terminal.png（终端正文/标题/键条深色）、08-settings.png（左栏 更多→设置；通用设置 tabs/语言中文/外观三选/字号 14px 等）。dark 累计 8 屏；ACCEPT-DARK-THEME.md 更新；无代码改动。
