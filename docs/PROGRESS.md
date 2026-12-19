@@ -1582,3 +1582,15 @@
 ### 未做 / 限制
 
 - 仅显示 label；不显示 reasoningEffort；无 key 无成功调用；next/lastUsed 优先next；未做 selectModel 成功验证。
+
+## 2026-12-19 · 第 107 轮 — 模型菜单当前项 checkmark（v0.104.0）
+
+### 本轮完成
+
+- ModelMenu 增 current 参数；ChatScreen 传 ui.selectedModel；当前模型行末画 CheckMark 14dp。
+- 真机：标签 DeepSeek-V4.1-Flash → 点开菜单（两选项），截图 chat-v107-model-menu-check.png；30 单测 + build。
+- 追加 MODEL-PROJECTION.md；README v0.104.0/code105；v0.104.0（versionCode 105）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- checkmark 无 content-desc；fallback 无路由点击仍 toast；有效 catalog 模型切换仍未验。

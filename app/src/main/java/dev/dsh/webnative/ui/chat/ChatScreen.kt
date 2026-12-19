@@ -945,6 +945,7 @@ fun ChatScreen(
         ) {
             ModelMenu(
                 models = ui.availableModels,
+                current = ui.selectedModel,
                 onSelect = { name ->
                     if (modelsFallback) {
                         Log.i("DshBackend", "model select ignored: no routable provider (configure API key first)")
@@ -2077,6 +2078,7 @@ private fun PermissionMenu(
 @Composable
 private fun ModelMenu(
     models: List<String>,
+    current: String? = null,
     onSelect: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -2119,6 +2121,9 @@ private fun ModelMenu(
                         lineHeight = 20.sp,
                         modifier = Modifier.weight(1f),
                     )
+                    if (model == current) {
+                        DshIcon(CheckMark, DshColors.labelPrimary, Modifier.size(14.dp))
+                    }
                 }
             }
         }
