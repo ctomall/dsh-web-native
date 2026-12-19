@@ -1,0 +1,45 @@
+# 右侧边栏「新建终端」v1（v0.47.0）
+
+## 参考页面实测
+
+- 参考手机页：右侧边栏开始 → 新建终端 → 新标签 `>_ cmd.exe`，下面是 cmd 的 Windows banner 与 prompt `C:\Users\...\default-workspace>`。
+- 右侧顶部 tab pill、plus、退出全屏/收起按钮；控制台文字接近 14px 等宽，背景 `#151517`。
+- 参考截图：`.tmp/dsh-web-ref/refs/right-terminal-4.png`（验收用机内参，未提交）。
+
+## 协议（从 asar + Node probe + CDP 得到）
+
+- `terminal/list`：args `{sessionId}`，result.value 直接是数组（不是对象），每项 `{id,title,shell,cwd,cols,rows,state,exitCode,origin,control,...}`。
+- `terminal/create`：args `{agentId:<sessionId>, request:{id:<uuid>,cols:80,rows:24}}`；返回一个 WebTerminalInfo；会真正开一个 user cmd.exe。
+- `terminal/watch` 是 terminal 列表流（未接）。
+- `terminal/attach`：WebSocket `/api/remote.mux`，open 帧
+  `{"type":"open","streamId":"<uuid>","endpoint":"terminal/attach","payload":{"args":{"agentId":"<sid>","id":"<terminalId>"}}}`。
+  服务端 item `value.type`：`snapshot`（sequence+screen+info+writable）、`output`（sequence+data，含 ANSI）、`state`（info）、`ack`。
+- 上行输入：`{"type":"item","streamId":"<attach stream uuid>","value":{"type":"write","sequence":<n>,"data":"echo x\\r","typed":true}}`。
+  - **重要**：上行 write sequence 是**连接内从 1 开始的计数器**，与 Host snapshot/output sequence 无关；若拿 snapshot seq+1 会收到 `gateway/internal: Terminal input sequence has a gap`。
+  - 参考页面 xterm 的 write seq13/14 是因为同一连接前面已经发了 12 次 write；新 attach 直接发 seq=1 即可（Node probe 证实得到 ack seq1、output seq13/14）。
+
+## Android 实现
+
+- `DshApiClient`：`terminalList(sessionId): List<DshTerminalInfo>`（新增 rpcResult 读数组字段）、`terminalCreate(agentId,id,cols=80,rows=24): DshTerminalInfo`；`DshTerminalInfo(id,title,cwd,cols,rows,state)`。
+- 新 `data/DshTerminalClient.kt`：
+  - OkHttp WebSocket attach；转发 snapshot/output/state/ack 到 Channel；`writeText(data)` 发 item write，`nextSequence` 从 1 自增；onFailure/onClosed 关闭 channel。
+  - `terminalPlainText(raw)` 尽力剥 OSC/CSI/字符集转义、CRLF→LF，仅纯文本（没有完整 VT/xterm 模拟）。
+- RightSidebarContent：「新建终端」卡现在 `terminalOpen=true`，不再只是占位。`TerminalPanel`：
+  - 顶部 38 高：110×28 cmd 标签（终端 icon + 标题 + 关闭 X）、plus 占位、退出全屏/收起按钮。
+  - 中间 `verticalScroll` 等宽 13/18.5 文本；空态 `正在准备终端…`；`snapshotFlow { scroll.maxValue }` 自动滚到底。
+  - 底部自绘命令输入行（BasicTextField、placeholder 输入命令…）＋发送按钮；发送清空字段、`writeText(command + "\r")`，log `DshTerminal write seq=…`。
+  - 打开时 `terminalList` 找 running 的复用，没有才 `terminalCreate(UUID)`；离开时关闭 WS attach（不关终端进程）。
+- 真机验证（debug，参考 host）：
+  - `DshTerminal: ws open terminal=e968...`；`snapshot sequence=18 screen=492 chars`；界面显示 Windows banner + cmd prompt。
+  - 在输入框输入 `echo v47android` 点发送：log `write seq=1 chars=16`、`write command chars=15`、`value type=ack sequence=1`、`output sequence=19 chars=41` / `20 chars=164`；主机 terminal snapshot（Node）确认 `v47android` 输出已执行。
+  - 后续多次 `echo dlogcheck`、`echo dataraw` 也收到 ack+output 并执行。
+  - 截图：`docs/reference/android-screens/chat-v47-terminal.png`。
+- 单测仍 **23 条**过，assembleDebug 通过。
+
+## 已知问题 / 未做
+
+- **实时输出显示尚不稳定**：log 显示 output 已进入 `displayText`，但发送后截图/uiautomator 往往只显示刚输入的命令与下一行 prompt，新输出行要点关闭终端重开（新 attach 的 snapshot）才出现；snapshotFlow 自动滚动仍未能让最新行显示（可能 Text 增高后滚动/布局更新问题，需继续诊断）。
+- 纯文本 scrub 不是 xterm：不会响应 DSR（`ESC[6n`）等光标查询，颜色/光标定位/换行宽度、宽字符、回滚缓冲、复制粘贴、Tab/方向键、键盘 IME 的 Enter 发送都没有。
+- 前端 web 的终端 tab 关闭/新标签/多终端/分屏/重命名/尺寸 resize 未做；新建终端按钮实际复用已有 running terminal（不是每次新开）。
+- 未做终端列表流、终端状态实时更新、错误退出/还原提示；`terminal/close` 未接。
+- 参考页面截图未纳入 docs 基准；本页未做像素对照。

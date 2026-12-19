@@ -1,5 +1,6 @@
 package dev.dsh.webnative.ui.panels
 
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -34,6 +35,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -50,10 +52,15 @@ import dev.dsh.webnative.data.DshApiClient
 import dev.dsh.webnative.data.DshConnection
 import dev.dsh.webnative.data.DshWorkspaceEntry
 import dev.dsh.webnative.data.DshWorkspaceSearchResult
+import dev.dsh.webnative.data.DshTerminalClient
+import dev.dsh.webnative.data.DshTerminalInfo
+import dev.dsh.webnative.data.terminalPlainText
 import dev.dsh.webnative.ui.icons.DshIcons
 import dev.dsh.webnative.ui.theme.DshColors
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
+import java.util.UUID
 
 private val RightCardBackground = Color(0xFF232324)
 private val RightCardBorder = Color.White.copy(alpha = 0.16f)
@@ -73,11 +80,21 @@ fun RightSidebarContent(
 ) {
     var moreToolsOpen by remember { mutableStateOf(false) }
     var browserOpen by remember { mutableStateOf(false) }
+    var terminalOpen by remember { mutableStateOf(false) }
     if (browserOpen) {
         WorkspaceFilesPanel(
             state = state,
             connection = connection,
             onCloseTab = { browserOpen = false },
+            onCloseSidebar = { onStateChange(state.openChat()) },
+        )
+        return
+    }
+    if (terminalOpen) {
+        TerminalPanel(
+            state = state,
+            connection = connection,
+            onCloseTab = { terminalOpen = false },
             onCloseSidebar = { onStateChange(state.openChat()) },
         )
         return
@@ -137,7 +154,10 @@ fun RightSidebarContent(
                     tint = DshColors.accent,
                     height = 66.dp,
                     trailingChevron = true,
-                ) { moreToolsOpen = false }
+                ) {
+                    moreToolsOpen = false
+                    terminalOpen = true
+                }
                 Spacer(Modifier.height(15.dp))
                 RightToolCard(
                     title = "更多工具",
@@ -583,6 +603,186 @@ private fun WorkspaceEntryRow(entry: DshWorkspaceEntry, onClick: () -> Unit) {
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
+    }
+}
+
+@Composable
+private fun TerminalPanel(
+    state: ChatUiState,
+    connection: DshConnection?,
+    onCloseTab: () -> Unit,
+    onCloseSidebar: () -> Unit,
+) {
+    val scopeId = state.selectedSessionId
+    var title by remember { mutableStateOf("终端") }
+    var displayText by remember { mutableStateOf("") }
+    var statusText by remember { mutableStateOf("正在准备终端…") }
+    var command by remember { mutableStateOf("") }
+    var terminalClient by remember { mutableStateOf<DshTerminalClient?>(null) }
+    val scroll = rememberScrollState()
+    LaunchedEffect(scopeId, connection) {
+        val conn = connection
+        if (conn == null || scopeId.isNullOrBlank()) {
+            statusText = "未连接 DSH"
+            return@LaunchedEffect
+        }
+        statusText = "正在准备终端…"
+        val info: DshTerminalInfo = try {
+            val existing = DshApiClient(conn).terminalList(scopeId).firstOrNull { it.state == "running" }
+            if (existing != null) existing else DshApiClient(conn).terminalCreate(scopeId, UUID.randomUUID().toString())
+        } catch (t: Throwable) {
+            statusText = "打开终端失败：${t.message}"
+            return@LaunchedEffect
+        }
+        title = info.title.ifBlank { "终端" }
+        val term = DshTerminalClient(conn, scopeId, info.id)
+        terminalClient = term
+        term.connect()
+        val raw = StringBuilder()
+        statusText = "已连接"
+        try {
+            for (value in term.frames) {
+                when (value.optString("type")) {
+                    "snapshot" -> raw.setLength(0).also { raw.append(value.optString("screen")) }
+                    "output" -> raw.append(value.optString("data"))
+                    "state" -> {
+                        val infoObj = value.optJSONObject("info")
+                        val t = infoObj?.optString("title").orEmpty()
+                        if (t.isNotBlank()) title = t
+                    }
+                }
+                displayText = terminalPlainText(raw.toString())
+            }
+        } finally {
+            term.close()
+            terminalClient = null
+        }
+        if (displayText.isEmpty()) statusText = "终端已关闭"
+    }
+    LaunchedEffect(displayText) {
+        if (displayText.isNotEmpty()) {
+            snapshotFlow { scroll.maxValue }.collectLatest { max ->
+                if (max > 0) scroll.animateScrollTo(max)
+            }
+        }
+    }
+    Column(Modifier.fillMaxSize().background(DshColors.bgBase)) {
+        Box(Modifier.fillMaxWidth().height(38.dp)) {
+            Row(
+                modifier = Modifier.align(Alignment.CenterStart).padding(start = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Row(
+                    modifier = Modifier
+                        .width(110.dp)
+                        .height(28.dp)
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(Color(0xFF2C2C2E))
+                        .padding(horizontal = 9.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(DshIcons.terminalOutlineRegular, contentDescription = null, tint = DshColors.labelPrimary, modifier = Modifier.size(14.dp))
+                    Spacer(Modifier.width(5.dp))
+                    Text(
+                        title,
+                        color = DshColors.labelPrimary,
+                        fontSize = 13.sp,
+                        lineHeight = 18.2.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Box(Modifier.size(14.dp).clickable(onClick = onCloseTab), contentAlignment = Alignment.Center) {
+                        Icon(
+                            DshIcons.plusOutlineMedium,
+                            contentDescription = "关闭终端标签",
+                            tint = DshColors.labelSecondary,
+                            modifier = Modifier.size(10.dp).graphicsLayer { rotationZ = 45f },
+                        )
+                    }
+                }
+                Spacer(Modifier.width(4.dp))
+                Box(Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable {}, contentAlignment = Alignment.Center) {
+                    Icon(DshIcons.plusOutlineMedium, contentDescription = "新建标签页", tint = DshColors.labelSecondary, modifier = Modifier.size(16.dp))
+                }
+            }
+            Row(
+                modifier = Modifier.align(Alignment.TopEnd).padding(top = 10.dp, end = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                RightTopButton(Icons.Outlined.CloseFullscreen, "退出全屏") { onCloseSidebar() }
+                Spacer(Modifier.width(4.dp))
+                RightTopButton(DshIcons.panelLeftOutlineRegular, "收起右侧边栏") { onCloseSidebar() }
+            }
+        }
+        Box(Modifier.fillMaxWidth().weight(1f)) {
+            if (displayText.isEmpty()) {
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Text(statusText, color = DshColors.labelTertiary, fontSize = 13.sp, lineHeight = 20.sp)
+                }
+            } else {
+                Column(
+                    modifier = Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = 16.dp, vertical = 12.dp),
+                ) {
+                    Text(
+                        displayText,
+                        color = DshColors.labelPrimary,
+                        fontSize = 13.sp,
+                        lineHeight = 18.5.sp,
+                        fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
+                    )
+                }
+            }
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth().height(50.dp).padding(start = 10.dp, end = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .height(36.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(DshColors.bgLayer1)
+                    .border(1.dp, DshColors.borderL2, RoundedCornerShape(12.dp))
+                    .padding(horizontal = 12.dp),
+                contentAlignment = Alignment.CenterStart,
+            ) {
+                if (command.isEmpty()) {
+                    Text("输入命令…", color = DshColors.labelCaption, fontSize = 13.sp, lineHeight = 19.5.sp)
+                }
+                BasicTextField(
+                    value = command,
+                    onValueChange = { command = it },
+                    singleLine = true,
+                    textStyle = TextStyle(
+                        color = DshColors.labelPrimary,
+                        fontSize = 13.sp,
+                        lineHeight = 19.5.sp,
+                        fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
+                    ),
+                    cursorBrush = SolidColor(DshColors.accent),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+            Spacer(Modifier.width(8.dp))
+            Box(
+                modifier = Modifier
+                    .height(36.dp)
+                    .width(54.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(if (terminalClient != null && command.isNotEmpty()) DshColors.accent else DshColors.bgLayer3)
+                    .clickable(enabled = terminalClient != null && command.isNotEmpty()) {
+                        val toSend = command
+                        command = ""
+                        terminalClient?.writeText(toSend + "\r")
+                        Log.i("DshTerminal", "write command chars=${toSend.length}")
+                    },
+                contentAlignment = Alignment.Center,
+            ) {
+                Text("发送", color = Color.White, fontSize = 13.sp, lineHeight = 18.sp)
+            }
+        }
     }
 }
 

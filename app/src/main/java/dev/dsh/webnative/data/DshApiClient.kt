@@ -129,6 +129,15 @@ class DshApiClient(private val connection: DshConnection) {
     }
 
     private fun rpc(method: String, args: JSONObject): JSONObject {
+        val result = rpcResult(method, args)
+        if (!result.optBoolean("ok", false)) {
+            throw IOException("DSH error: ${result.opt("error")?.toString() ?: result.toString().take(200)}")
+        }
+        return result.optJSONObject("value") ?: JSONObject()
+    }
+
+    /** Same as rpc, but returns the whole `result` object so array-valued results can be read. */
+    private fun rpcResult(method: String, args: JSONObject): JSONObject {
         val endpoint = URL(connection.baseUrl.trimEnd('/') + "/api/" + method)
         val conn = (endpoint.openConnection() as HttpURLConnection).apply {
             requestMethod = "POST"
@@ -158,10 +167,7 @@ class DshApiClient(private val connection: DshConnection) {
             }
             val envelope = JSONObject(text)
             val result = envelope.optJSONObject("result") ?: throw IOException("DSH response missing result")
-            if (!result.optBoolean("ok", false)) {
-                throw IOException("DSH error: ${result.opt("error")?.toString() ?: result.toString().take(200)}")
-            }
-            return result.optJSONObject("value") ?: JSONObject()
+            return result
         } finally {
             conn.disconnect()
         }
@@ -297,6 +303,46 @@ class DshApiClient(private val connection: DshConnection) {
                 incomplete = value.optBoolean("incomplete", false),
             )
         }
+
+    suspend fun terminalList(sessionId: String): List<DshTerminalInfo> =
+        withContext(Dispatchers.IO) {
+            val result = rpcResult("terminal/list", JSONObject().put("sessionId", sessionId))
+            if (!result.optBoolean("ok", false)) {
+                throw IOException("DSH error: ${result.opt("error")?.toString() ?: result.toString().take(200)}")
+            }
+            val arr = result.opt("value") as? JSONArray
+            val out = mutableListOf<DshTerminalInfo>()
+            if (arr != null) {
+                for (i in 0 until arr.length()) {
+                    val t = arr.optJSONObject(i) ?: continue
+                    parseTerminalInfo(t)?.let { out += it }
+                }
+            }
+            out
+        }
+
+    suspend fun terminalCreate(agentId: String, id: String, cols: Int = 80, rows: Int = 24): DshTerminalInfo =
+        withContext(Dispatchers.IO) {
+            val args = JSONObject().put("agentId", agentId).put(
+                "request",
+                JSONObject().put("id", id).put("cols", cols).put("rows", rows),
+            )
+            val value = rpc("terminal/create", args)
+            parseTerminalInfo(value) ?: error("terminal/create 返回缺少 id")
+        }
+
+    private fun parseTerminalInfo(t: JSONObject): DshTerminalInfo? {
+        val id = t.optString("id", "")
+        if (id.isBlank()) return null
+        return DshTerminalInfo(
+            id = id,
+            title = t.optString("title", "终端"),
+            cwd = t.optString("cwd", ""),
+            cols = t.optInt("cols", 80),
+            rows = t.optInt("rows", 24),
+            state = t.optString("state", "running"),
+        )
+    }
 }
 
 data class DshModelOption(
@@ -329,4 +375,13 @@ data class DshWorkspaceSearchResult(
     val matches: List<DshWorkspaceSearchMatch>,
     val truncated: Boolean,
     val incomplete: Boolean,
+)
+
+data class DshTerminalInfo(
+    val id: String,
+    val title: String,
+    val cwd: String,
+    val cols: Int,
+    val rows: Int,
+    val state: String,
 )

@@ -856,3 +856,19 @@
 ### 未做 / 下轮
 
 - 只测一页→二页（250行）；多页连续、加载中、失败、刷新并发、二进制/图片预览未测；其它缺口同 v0.40 审计。
+
+## 2026-12-19 · 第 47 轮 — 右侧边栏「新建终端」v1（v0.47.0）
+
+### 本轮完成
+
+- 参考实测：点击新建终端后 tab `>_ cmd.exe`，Windows banner + prompt；通过 asar/Node 探明 `terminal/list`（数组 value）、`terminal/create {agentId,request:{id,cols,rows}}`、`terminal/attach` WS open；上行 write item `{type:"write",sequence,data,typed:true}`，sequence 是连接内从 1 自增（与 Host sequence 无关；snapshot seq+1 → `Terminal input sequence has a gap`；seq=1 → ack）。
+- DshApiClient：rpcResult + terminalList/terminalCreate + DshTerminalInfo。
+- 新 DshTerminalClient（OkHttp attach WS、snapshot/output/state/ack Channel、writeText sequence 从1、终端纯文本 ANSI scrub）。
+- RightSidebarContent：新建终端卡 `terminalOpen=true` → TerminalPanel：cmd tab/plus/关闭/顶部按钮；等宽13/18.5 滚动文本；底部输入框+发送（write command+"\r"）；打开时复用 running terminal，无则 terminalCreate(UUID)；离开关闭 attach。
+- 真机：`ws open terminal=e968...`；显示 Windows banner/prompt；输入 echo v47android 发送 → log write seq=1 chars=16、ack seq1、output seq19/20；Node snapshot 确认命令执行。多次 echo 验证。截图 `chat-v47-terminal.png`。
+- 新 doc `RIGHT-SIDEBAR-TERMINAL.md`；单测 23 条过；v0.47.0（versionCode 48）bump + CHANGELOG，待发版。
+
+### 未做 / 已知问题
+
+- **实时输出显示不稳**：日志显示 output 入 displayText，但截图往往只有命令+prompt，最新输出需关标签重开（snapshot）才出现；snapshotFlow 自动滚动仍没解决（后续诊断）。
+- 纯文本不是 xterm：DSR/色彩光标/宽字符/键盘事件未处理；无多终端/新标签/关闭/resize/rename；新建终端实际复用已有 running；terminal/watch、close、状态流未接。
