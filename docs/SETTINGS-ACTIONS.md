@@ -66,3 +66,10 @@
 - 字号步进：FontSizeStepper 显示动态 fontSize，上/下箭头 Box 可点 → ±1 within 10..22 → settingsUpdate("ui-theme",{fontSize})；成功/失败同模式。屏幕坐标实测：增高在 y≈1265，降低在 y≈1300（图示 Dp 对齐）。
 - 真机：浅色 → log `settings/update ok: ui-theme.preference=light` 截图 `chat-v55-theme-light.png`；跟随系统 → `...=system`；点字号 + → `ui-theme.fontSize=15` UI 数字 15；再点 - → `fontSize=14` 恢复。23 单测 + build。
 - 重要限制：**仅读写/显示偏好，本 App 颜色和聊天字号仍未实际随 ui-theme 改变**（截图仍深色）；语言下拉/更多字体设置（codeFontSize/terminalFontSize/字体族）仍未接。
+
+## v0.56.0：已配置密钥指示 + 移除按钮
+- ModelsSettingsTab 的 ProviderCard 新增 onRemove：
+  - configured == true 时显示 accent 色「已配置 API 密钥」+ error 色「移除」小按钮（24 高）。
+  - 点击移除 → credentialsUnset("DEEPSEEK_OFFICIAL_API_KEY") → 成功 log `credentials/unset ok: …`、configured=false、notice「已移除保存的 API 密钥」；失败 notice 提示。saving 中禁用。
+- 真机：模型 tab 输入 dummy key → 保存 → log credentials/set ok → UI 同时出现「API 密钥已保存」「已配置 API 密钥」与「移除」（bounds [981,981][1056,1035]）；点移除 → log credentials/unset ok → 警告文案「未检测到环境变量…」重新出现，notice「已移除保存的 API 密钥」；直接 credentials/describe 读到 configured=false。23 单测 + build。
+- 仍未做：其它 provider 的密钥；密钥 show/hide；模型目录实际非空验证。

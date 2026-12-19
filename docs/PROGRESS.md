@@ -978,3 +978,15 @@
 ### 未做 / 限制
 
 - **仅读写/显示偏好，未真正切换 App 主题和聊天字号**；语言、code/terminal 字号、字体族、更多字体设置未接。
+
+## 2026-12-19 · 第 56 轮 — API 密钥已配置指示与移除（v0.56.0）
+
+### 本轮完成
+
+- ProviderCard configured=true 显示 accent「已配置 API 密钥」+ error「移除」按钮；点击 credentialsUnset → 成功 configured=false、notice 已移除保存的 API 密钥、log credentials/unset ok；失败提示。
+- 真机：模型 tab dummy key 保存 → log credentials/set ok → UI 同时见已保存/已配置/移除；点移除 → log credentials/unset ok → 警告「未检测到环境变量…」重现 + notice；credentials/describe configured=false 恢复。23 单测 + build。
+- 更新 SETTINGS-ACTIONS.md；v0.56.0（versionCode 57）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 只支持官方 DeepSeek ref；无 key show/hide；其它 provider 密钥未做；模型目录非空仍未验证。

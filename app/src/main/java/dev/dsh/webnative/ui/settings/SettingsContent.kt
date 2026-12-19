@@ -889,6 +889,24 @@ private fun ModelsSettingsTab(connection: DshConnection?) {
                 apiKey = ""
                 apiKeyNotice = null
             },
+            onRemove = {
+                if (connection != null && !saving) {
+                    saving = true
+                    apiKeyNotice = null
+                    credentialScope.launch {
+                        try {
+                            DshApiClient(connection).credentialsUnset(DEEPSEEK_OFFICIAL_KEY_REF)
+                            configured = false
+                            apiKeyNotice = "已移除保存的 API 密钥"
+                            Log.i("DshSettings", "credentials/unset ok: $DEEPSEEK_OFFICIAL_KEY_REF")
+                        } catch (t: Throwable) {
+                            apiKeyNotice = "移除 API 密钥失败：${t.message ?: "未知错误"}"
+                            Log.w("DshSettings", "credentials/unset failed: ${t.message}")
+                        }
+                        saving = false
+                    }
+                }
+            },
             onSave = {
                 val value = apiKey.trim()
                 if (value.isNotEmpty() && connection != null && !saving) {
@@ -923,6 +941,7 @@ private fun ProviderCard(
     saving: Boolean,
     notice: String?,
     onCancel: () -> Unit,
+    onRemove: () -> Unit,
     onSave: () -> Unit,
 ) {
     val shape = RoundedCornerShape(20.dp)
@@ -961,6 +980,21 @@ private fun ProviderCard(
             }
             if (notice != null) {
                 Text(notice, color = DshColors.accent, fontSize = 12.sp, lineHeight = 18.sp)
+            }
+            if (configured == true) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("已配置 API 密钥", color = DshColors.accent, fontSize = 12.sp, lineHeight = 18.sp, modifier = Modifier.weight(1f))
+                    Box(
+                        modifier = Modifier
+                            .height(24.dp)
+                            .clip(RoundedCornerShape(8.dp))
+                            .clickable(enabled = !saving, onClick = onRemove)
+                            .padding(horizontal = 6.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text("移除", color = DshColors.error, fontSize = 12.sp, lineHeight = 18.sp)
+                    }
+                }
             }
         }
         Spacer(Modifier.height(14.dp))
