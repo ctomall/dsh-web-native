@@ -44,3 +44,9 @@
 - 真机验证：模型 tab → log `credentials/describe ok ... configured=false`；输入 dummy `sk-dummy-v52-test` → 保存 → log `credentials/set ok`；UI 出现「API 密钥已保存」；随后 credentials/describe 读到 configured=true、source=file、masked=•••、writable=true（未打印或保存真实密钥）；截图 `chat-v52-apikey.png`。随后 credentials/unset 还原 configured=false，恢复参考 host 原状。
 - 23 单测 + build 过。
 - 未做：只支持官方 DeepSeek API 这一条 ref；保存后没有刷新 models/catalog、模型列表界面、ChatScreen.modelCatalog 或提示模型可用性；未用真实有效 key 验证模型可用；credentials/unset 无 UI，只能外部还原；API key 是明文 field（无 show/hide）。
+
+## v0.53.0：保存密钥后回聊天自动刷新模型目录
+- ChatScreen 新增 `LaunchedEffect(connection, ui.screen)`：仅 `screen == AppScreen.Chat` 时调用 `DshApiClient.modelsCatalog()` 并更新 `modelCatalog` / `ui.availableModels`；log `models/catalog refresh ok: N models`，失败 log warning。
+- 这样从 Settings 保存 API Key 后按返回回 Chat（无需重连）会重新拉模型目录；启动时也会运行（和旧连接 effect 的模型加载并存，日志可见两条）。
+- 真机验证：启动 log `models/catalog refresh ok: 0 models`；进 Settings 后 back 回 Chat 再出现 `models/catalog refresh ok: 0 models`。当前 host 没有有效 API key / groups 为空，所以仍 0 个模型。
+- 未验证：有效 key 保存后 models/catalog 会返回 groups；ChatScreen 的模型菜单实际切换；模型列表相关 UI 仍空态。23 单测 + build 通过。

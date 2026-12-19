@@ -174,6 +174,20 @@ fun ChatScreen(
         }
     }
 
+    // Returning from Settings (e.g. after saving an API key) refreshes the
+    // model menu catalog without reconnecting.
+    LaunchedEffect(connection, ui.screen) {
+        if (ui.screen != AppScreen.Chat) return@LaunchedEffect
+        val currentConnection = connection ?: return@LaunchedEffect
+        runCatching { DshApiClient(currentConnection).modelsCatalog() }.onSuccess { models ->
+            modelCatalog = models
+            ui = ui.copy(availableModels = models.map { it.displayName }.distinct())
+            Log.i("DshBackend", "models/catalog refresh ok: ${models.size} models")
+        }.onFailure { t ->
+            Log.w("DshBackend", "models/catalog refresh failed: ${t.javaClass.simpleName}: ${t.message}")
+        }
+    }
+
     // Opening the drawer is a natural point to pick up sessions created or
     // renamed by other clients since the last list fetch.
     LaunchedEffect(ui.sidebarOpen) {
