@@ -3123,6 +3123,20 @@
 
 - 只是最终回归证据；8 个 pending 仍未完成，goal 不标 complete。
 
+## 2026-12-20 · 第 208 轮 — 发布产物 QA：下载 v0.204.0 APK 校验哈希/签名/包版本（v0.205.0，docs-only）
+
+### 本轮完成
+
+- 从 latest update.json 的 apkUrl 下载 v0.204.0 APK 到 .tmp/qa-02040.apk：SHA256 66e4a554… / 11,760,522 bytes 与 manifest 完全一致。
+- apksigner verify --print-certs：证书 DN CN=DSH Web Native, OU=Android, O=ctomall, L=Local, ST=Local, C=CN；
+  cert SHA-256 dbcdeaef… / SHA-1 480868de… / MD5 c9ca0336…。
+- aapt2 dump badging：package dev.dsh.webnative versionCode 205 versionName 0.204.0；minSdk26 targetSdk36 compileSdk36。
+- 新增 docs/QA-208.md；README v0.205.0/第208轮 + QA 链接；无代码改动；v0.205.0（versionCode 206）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 未把 release APK 装到 emulator（debug 验收包不同，避免扰动）；只校验资产哈希/签名/包版本；8 pending 仍未动。
+
 ### 未做 / 限制
 
 - docs-only；8 个 pending 未变；goal 保持 active。
