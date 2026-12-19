@@ -620,6 +620,8 @@ private fun TerminalPanel(
     var command by remember { mutableStateOf("") }
     var terminalClient by remember { mutableStateOf<DshTerminalClient?>(null) }
     var attachEpoch by remember { mutableStateOf(0) }
+    var terminalActivity by remember { mutableStateOf(0) }
+    var sendToken by remember { mutableStateOf(0) }
     val terminalActionScope = rememberCoroutineScope()
     val scroll = rememberScrollState()
     LaunchedEffect(scopeId, connection, attachEpoch) {
@@ -654,6 +656,7 @@ private fun TerminalPanel(
                     }
                 }
                 displayText = terminalPlainText(raw.toString())
+                terminalActivity += 1
             }
         } finally {
             term.close()
@@ -780,12 +783,31 @@ private fun TerminalPanel(
                         val wrote = terminalClient?.writeText(toSend + "\r") == true
                         Log.i("DshTerminal", "write command chars=${toSend.length}")
                         if (wrote) {
-                            // Re-fetch a fresh attach snapshot after the command output
-                            // settles; this makes the latest prompt/output visible even
-                            // when the live incremental text scroll is stale.
+                            // Re-fetch a fresh attach snapshot once output goes quiet
+                            // (not a fixed delay); this makes the latest prompt/output
+                            // visible even when live incremental text scrolling is stale.
+                            sendToken += 1
+                            val token = sendToken
                             terminalActionScope.launch {
-                                delay(800)
-                                attachEpoch += 1
+                                var lastActivity = terminalActivity
+                                var quietMs = 0
+                                var elapsed = 0
+                                while (elapsed < 8000 && sendToken == token) {
+                                    delay(150)
+                                    elapsed += 150
+                                    val activity = terminalActivity
+                                    if (activity != lastActivity) {
+                                        lastActivity = activity
+                                        quietMs = 0
+                                    } else {
+                                        quietMs += 150
+                                    }
+                                    if (elapsed >= 300 && quietMs >= 600) break
+                                }
+                                if (sendToken == token) {
+                                    Log.i("DshTerminal", "idle snapshot refresh token=$token after ${elapsed}ms")
+                                    attachEpoch += 1
+                                }
                             }
                         }
                     },

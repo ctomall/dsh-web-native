@@ -1028,3 +1028,15 @@
 ### 未做 / 限制
 
 - host 无 API key，成功回答仍未验；不检查 selectedModel；cwd 仅用现有会话/默认；失败恢复草稿策略。
+
+## 2026-12-19 · 第 60 轮 — 终端按输出空闲刷新快照（v0.60.0）
+
+### 本轮完成
+
+- TerminalPanel 增 terminalActivity/sendToken；每次 attach value +1 活动计数；write 后启动 150ms 轮询 watcher，在 elapsed≥300 且 quiet≥600ms 或 8s 上限时 attachEpoch++（新 attach snapshot 刷新），log idle snapshot refresh token=N after Nms；新发送使旧 watcher 作废。
+- 真机：echo v60idle → write seq1 → ack → log idle snapshot refresh token=1 after 750ms → 第二次 ws open → uiautomator v60idle 两次（回显+输出）尾部 prompt；截图 chat-v60-terminal-idle.png。23 单测 + build。
+- 更新 RIGHT-SIDEBAR-TERMINAL.md；v0.60.0（versionCode 61）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 空闲窗口/8s 仍是启发式不是完成信号；仍 ANSI 纯文本无 DSR/宽字符/多终端/关闭 resize。

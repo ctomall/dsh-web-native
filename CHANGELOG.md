@@ -2,6 +2,11 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.60.0 — 2026-12-19
+
+- 终端发送后改为按输出空闲自动重新 attach 取 snapshot（600ms quiet / 8s max），取代固定 800ms；真机 echo v60idle 双出现并截图。
+- 23 单测。
+
 ## v0.59.0 — 2026-12-19
 
 - Home 首屏发送接真实流程：session/create → openChat 选新会话 → session/prompt → 刷新/轮询；失败恢复 draft。

@@ -49,3 +49,9 @@
 - 修复（工作区快照式）：TerminalPanel 加 attachEpoch；发送按钮 writeText 成功后 delay(800) → attachEpoch++ → LaunchedEffect(scopeId,connection,attachEpoch) 重新创建 attach WS（旧连接 finally close），新 snapshot 重置 raw 并重绘 displayText。
 - 真机验证：发送 `echo v48check` → log `write seq=1 chars=14` → `ack sequence=1` → `output seq39/40` → 800ms 后第二次 `ws open terminal=e968...` → uiautomator 文本含 **v48check 两次**（命令回显 + 输出行），尾部 prompt；截图 `docs/reference/android-screens/chat-v48-terminal.png`。23 单测 + assembleDebug 通过。
 - 限制：固定 800ms 后 reconnect 不是通用完成信号；长耗时命令在 800ms 后才输出时会继续缺失（需要再发送或重开），会短暂多一次 attach；仍是 ANSI 纯文本/无 DSR，不是完整 xterm。
+
+## v0.60.0：按输出空闲刷新终端快照（取代固定 800ms）
+- TerminalPanel 增 terminalActivity（每收到一个 attach value，包括 ack/output/state，+1）与 sendToken。
+- 发送 write 成功后启动 idle watcher：每 150ms 看 terminalActivity 是否变化；一旦 `elapsed>=300ms && quietMs>=600ms` 或最大 8s，就 `attachEpoch++` 重新 attach 取 snapshot（旧连接 finally close）；log `idle snapshot refresh token=N after Nms`。再次发送会递增 sendToken 使旧 watcher 作废。
+- 真机：`echo v60idle` → log write seq1 → ack seq1 → `idle snapshot refresh token=1 after 750ms` → 再 `ws open terminal=e968...` → uiautomator 文本含 v60idle 两次（命令回显 + 输出），尾部 prompt。截图 `chat-v60-terminal-idle.png`。23 单测 + build。
+- 未做/限制：空闲窗口/最大 8s 仍是启发式，不等于命令完成；若长命令静默 600ms 就重连仍会 snapshot（最新输出应包含）；仍纯文本/无 DSR/xterm。
