@@ -2212,7 +2212,7 @@
   log schedule/history ok records=1 ...；把 5 个按钮 padding 12→8dp 修「关闭」被挤成竖排。
 - 真机 emulator-5556：HistProbe 详情 5 按钮 → 点历史 → log records=1 → UI 数据正确 → 截图 chat-v130-automation-history.png /
   chat-v130-automation-detail-history.png → 删除 → total=0 空。
-- 43 单测 + assembleDebug；文档 AUTOMATION-HISTORY.md；README v0.144.0/code145；v0.144.0（versionCode 145）bump + CHANGELOG，待发版。
+- 43 单测 + assembleDebug；文档 AUTOMATION-HISTORY.md；README v0.144.0/code145；v0.144.0（versionCode 145）已发布：workflow run `50498798650` 成功；latest manifest 指向 0.144.0（code 145，size 11,694,986，sha256 00a89f9e…）。
 
 ### 未做 / 限制
 
