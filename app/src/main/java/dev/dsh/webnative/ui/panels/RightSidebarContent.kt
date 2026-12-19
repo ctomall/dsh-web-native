@@ -632,16 +632,17 @@ private fun TerminalPanel(
             return@LaunchedEffect
         }
         statusText = "正在准备终端…"
-        val info: DshTerminalInfo = try {
-            val existing = DshApiClient(conn).terminalList(scopeId).firstOrNull { it.state == "running" }
-            if (existing != null) existing else DshApiClient(conn).terminalCreate(scopeId, UUID.randomUUID().toString())
-        } catch (t: Throwable) {
-            statusText = "打开终端失败：${t.message}"
-            return@LaunchedEffect
+        if (terminalId == null) {
+            val info: DshTerminalInfo = try {
+                DshApiClient(conn).terminalCreate(scopeId, UUID.randomUUID().toString())
+            } catch (t: Throwable) {
+                statusText = "打开终端失败：${t.message}"
+                return@LaunchedEffect
+            }
+            terminalId = info.id
+            title = info.title.ifBlank { "终端" }
         }
-        title = info.title.ifBlank { "终端" }
-        terminalId = info.id
-        val term = DshTerminalClient(conn, scopeId, info.id)
+        val term = DshTerminalClient(conn, scopeId, terminalId!!)
         terminalClient = term
         term.connect()
         val raw = StringBuilder()

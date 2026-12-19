@@ -1053,3 +1053,15 @@
 ### 未做 / 限制
 
 - plus 新标签、多终端切换、terminal/watch、关闭确认/错误 UI 未做；关闭 kill 不可撤销。
+
+## 2026-12-19 · 第 62 轮 — 「新建终端」总是创建新终端（v0.62.0）
+
+### 本轮完成
+
+- TerminalPanel 首次进入（terminalId==null）调用 terminalCreate(UUID) 并 title；后续 idle attachEpoch 只复用当前 terminalId，不再 terminalList 选 running。
+- 真机：55d4 仍 running 时点新建终端 → ws open 新 d16ab70e…（非 55d4），出现 Windows banner；echo v62new → idle refresh 750ms → 再 ws open 同 d16a → v62new 两次。截图 chat-v62-new-terminal.png。23 单测 + build。
+- 更新 RIGHT-SIDEBAR-TERMINAL.md；v0.62.0（versionCode 63）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- plus 新标签、多终端切换未做；旧 running terminal 不自动清理（需手动关闭）；关闭 kill 不可撤销。

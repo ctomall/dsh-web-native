@@ -62,3 +62,8 @@
 - 真机：打开终端 attach e968 → uiautomator 关闭终端标签 bounds [291,36][333,78] → 点 X → log `terminal/close ok: e968…`，界面回「开始」；再点新建终端 → ws open terminal=55d446b0…（另一个 running 终端），说明 e968 已从 list 移除、重新打开没有复用已关闭 id。
 - 23 单测 + build 通过。
 - 未做：plus 新标签、多终端切换、terminal/watch 状态流、关闭确认/错误 UI；关闭是 kill process 不可撤销。
+
+## v0.62.0：“新建终端”卡总是新建（不再复用 running）
+- TerminalPanel 效果改为：terminalId==null 时调 terminalCreate(scopeId,UUID) 并设置 title；后续 attachEpoch（空闲 snapshot refresh）只复用当前 terminalId，不再 terminalList 找第一个 running。
+- 真机：`55d446b0…` 仍在 running 时点新建终端 → ws open 新 terminal `d16ab70e-d0f1-4d84-a119-d4725e4bd83d`（不是 55d4），界面显示 Windows banner；发送 echo v62new → idle snapshot refresh 750ms → 再次 ws open 同一 d16a id → uiautomator v62new 两次（回显+输出）。截图 chat-v62-new-terminal.png。23 单测 + build。
+- 未做：plus 新标签仍占位；多终端切换/关闭其它旧终端需手动 X；新建产生的旧 running terminal 不会自动清理。

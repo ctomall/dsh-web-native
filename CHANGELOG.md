@@ -2,6 +2,11 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.62.0 — 2026-12-19
+
+- 「新建终端」卡总是 terminalCreate 新终端（不再复用已有 running）；idle 重连仍复用当前 terminalId。
+- 真机新 d16ab70e… + echo v62new 两次；23 单测。
+
 ## v0.61.0 — 2026-12-19
 
 - 终端标签关闭调用 terminal/close（IO dispatcher）；真机关闭 e968 后再开不复用该 id。
