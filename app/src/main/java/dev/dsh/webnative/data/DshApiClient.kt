@@ -894,6 +894,7 @@ class DshApiClient(private val connection: DshConnection) {
             cols = t.optInt("cols", 80),
             rows = t.optInt("rows", 24),
             state = t.optString("state", "running"),
+            exitCode = if (t.isNull("exitCode")) null else t.optInt("exitCode"),
         )
     }
 }
@@ -946,6 +947,7 @@ data class DshTerminalInfo(
     val cols: Int,
     val rows: Int,
     val state: String,
+    val exitCode: Int? = null,
 )
 
 data class DshSessionSearchHit(

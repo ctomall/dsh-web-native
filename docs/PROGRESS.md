@@ -2361,3 +2361,19 @@
 ### 未做 / 限制
 
 - 只加 4 个组合（无 Ctrl+A/E/U/W、无通用 Ctrl 修饰）；未核对 shell 内实际行为；terminal watch/退出码筛选仍缺。
+
+## 2026-12-19 · 第 157 轮 — 终端列表：退出码解析 + 运行中/已结束筛选（v0.154.0）
+
+### 本轮完成
+
+- DshTerminalInfo 加 exitCode:Int?=null，parseTerminalInfo 解析 exitCode（null→null）；RightSidebarContent 加 terminalFilter
+  状态 + 计数 chips 全部/运行中/已结束 + 过滤 shownTerminals + 空态文案（没有运行中的终端/没有已结束的终端）+
+  卡片副标题追加 `· 退出码 N`；import Arrangement。
+- 真机 emulator-5556：9a9e50e5 终端 Ctrl+C 后发送 exit → log value type=state → CDP terminal/list state exited exitCode 9009；
+  返回开始页 dump 全部1/运行中0/已结束1；点运行中 → 没有运行中的终端；点已结束 → exited · 9a9e50e5 · 退出码 9009；
+  截图 chat-v137-terminal-exit-filter.png。
+- 43 单测 + assembleDebug；文档 TERMINAL-EXIT-FILTER.md；README v0.154.0/code155；v0.154.0（versionCode 155）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 计数来自当前 list；每筛选只前 3；无 terminal watch/轮询；无清除已结束；宽字符/通用 Ctrl 修饰仍缺。

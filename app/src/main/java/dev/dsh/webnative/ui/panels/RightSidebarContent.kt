@@ -9,6 +9,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -97,6 +98,7 @@ fun RightSidebarContent(
     var terminalAttachId by remember { mutableStateOf<String?>(null) }
     var runningTerminals by remember { mutableStateOf<List<DshTerminalInfo>>(emptyList()) }
     var terminalListError by remember { mutableStateOf<String?>(null) }
+    var terminalFilter by remember { mutableStateOf(0) }
     val startScopeId = state.selectedSessionId
     LaunchedEffect(startScopeId, connection, terminalOpen, browserOpen) {
         if (terminalOpen || browserOpen) return@LaunchedEffect
@@ -199,6 +201,8 @@ fun RightSidebarContent(
                     terminalOpen = true
                 }
                 if (runningTerminals.isNotEmpty()) {
+                    val endedCount = runningTerminals.count { it.state != "running" }
+                    val runningCount = runningTerminals.size - endedCount
                     Spacer(Modifier.height(14.dp))
                     Text(
                         "继续已有终端（${runningTerminals.size}）",
@@ -208,10 +212,50 @@ fun RightSidebarContent(
                         modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
                     )
                     Spacer(Modifier.height(6.dp))
-                    runningTerminals.take(3).forEach { term ->
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
+                    ) {
+                        listOf(0 to "全部 ${runningTerminals.size}", 1 to "运行中 $runningCount", 2 to "已结束 $endedCount").forEach { (index, label) ->
+                            Box(
+                                modifier = Modifier
+                                    .height(26.dp)
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .background(if (terminalFilter == index) DshColors.accent else DshColors.bgLayer3)
+                                    .clickable { terminalFilter = index }
+                                    .padding(horizontal = 8.dp),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Text(
+                                    label,
+                                    color = if (terminalFilter == index) Color.White else DshColors.labelPrimary,
+                                    fontSize = 11.sp,
+                                    lineHeight = 16.sp,
+                                )
+                            }
+                        }
+                    }
+                    Spacer(Modifier.height(6.dp))
+                    val shownTerminals = runningTerminals.filter { term ->
+                        when (terminalFilter) {
+                            1 -> term.state == "running"
+                            2 -> term.state != "running"
+                            else -> true
+                        }
+                    }
+                    if (shownTerminals.isEmpty()) {
+                        Text(
+                            if (terminalFilter == 1) "没有运行中的终端" else "没有已结束的终端",
+                            color = DshColors.labelTertiary,
+                            fontSize = 12.sp,
+                            lineHeight = 18.sp,
+                            modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
+                        )
+                    }
+                    shownTerminals.take(3).forEach { term ->
                         RightToolCard(
                             title = term.title.ifBlank { "终端 ${term.id.take(8)}" },
-                            subtitle = "${term.state} · ${term.id.take(8)}",
+                            subtitle = "${term.state} · ${term.id.take(8)}" + (term.exitCode?.let { " · 退出码 $it" } ?: ""),
                             icon = DshIcons.terminalOutlineRegular,
                             tint = DshColors.accent,
                             height = 56.dp,

@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.154.0 — 2026-12-19
+
+- 终端列表退出码 + 筛选：DshTerminalInfo.exitCode 解析；开始页 全部 / 运行中 / 已结束 计数 chips，过滤显示 + 空态文案；卡片副标题显示「exitCode 9009」；真机退出终端后 全部1 运行中0 已结束1 → 已结束卡显示 exited · 9a9e50e5 · 退出码 9009；截图 chat-v137-terminal-exit-filter.png。
+
 ## v0.153.0 — 2026-12-19
 
 - 终端键条新增 Ctrl+D / Ctrl+Z / Ctrl+L / Ctrl+R（序列 \u0004/\u001a/\u000c/\u0012）；真机 dump 可见 7 个 Ctrl 键，点 Ctrl+L/Ctrl+D → log key … sent seq=1 chars + ack；截图 chat-v136-terminal-ctrl-keys.png。
