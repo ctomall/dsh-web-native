@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.169.0 — 2026-12-20
+
+- 文件预览 XLSX：FilePreviewKind.Xlsx + ZipInputStream 收 sharedStrings + worksheets/sheetN → XmlPullParser 解析 si/t、row/c/v（t=s 查 sharedStrings，inlineStr）→ " | " 拼列、换行分行、每表 200 行、`—— 工作表 sheetN ——`；「Excel 工作簿 · 提取文本（每表前 200 行）」；真机 974B 2-sheet xlsx → log sheets=2 rows=4 chars=85 → UI sheet1 Hello DSH XLSX!/姓名 | 分数/Alice | 42 + sheet2 Second sheet 文本；截图 chat-v149-xlsx-preview.png；44 单测（report.ods 仍 Binary + xlsx 断言）。
+
 ## v0.168.0 — 2026-12-20
 
 - 文件预览 PPTX：FilePreviewKind.Pptx + 读 ppt/slides/slideN.xml → XmlPullParser 抽 a:t/tab/br/p → 「—— 幻灯片 N ——」+ 文本；「PowerPoint 文档 · 提取文本」；真机 748B 2 页 PPTX → log slides=2 chars=85 → UI Hello DSH PPTX!/第一页第二段/第二张幻灯片 Slide 2 text.；截图 chat-v148-pptx-preview.png；44 单测（追加 pptx kind 断言）。

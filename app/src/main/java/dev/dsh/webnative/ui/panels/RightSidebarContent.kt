@@ -847,6 +847,114 @@ private fun WorkspaceFilePreview(
                 Log.w("DshFiles", "pptx preview failed: ${t.javaClass.simpleName}: ${t.message}")
             }
             loading = false
+        } else if (previewKind == FilePreviewKind.Xlsx) {
+            try {
+                val file = DshApiClient(connection).workspaceFilesReadBytes(scopeId, path)
+                var sharedStringsBytes: ByteArray? = null
+                val sheets = mutableMapOf<Int, ByteArray>()
+                ZipInputStream(ByteArrayInputStream(file.data)).use { zip ->
+                    while (true) {
+                        val entry = zip.nextEntry ?: break
+                        val name = entry.name.replace('\\', '/')
+                        if (name == "xl/sharedStrings.xml") {
+                            sharedStringsBytes = zip.readBytes()
+                        } else if (name.startsWith("xl/worksheets/sheet") && name.endsWith(".xml")) {
+                            val number = name.removePrefix("xl/worksheets/sheet").removeSuffix(".xml").toIntOrNull()
+                            if (number != null) sheets[number] = zip.readBytes()
+                        }
+                    }
+                }
+                if (sheets.isEmpty()) throw IllegalStateException("XLSX 缺少工作表")
+                val sharedStrings = mutableListOf<String>()
+                if (sharedStringsBytes != null) {
+                    val parser = Xml.newPullParser()
+                    parser.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, false)
+                    parser.setInput(ByteArrayInputStream(sharedStringsBytes), "UTF-8")
+                    var event = parser.eventType
+                    var current: StringBuilder? = null
+                    while (event != XmlPullParser.END_DOCUMENT) {
+                        val localName = parser.name?.substringAfter(':')
+                        if (event == XmlPullParser.START_TAG && localName == "si") {
+                            current = StringBuilder()
+                        } else if (event == XmlPullParser.START_TAG && localName == "t") {
+                            if (current != null) current.append(parser.nextText())
+                            event = parser.eventType
+                        } else if (event == XmlPullParser.END_TAG && localName == "si") {
+                            sharedStrings.add(current?.toString().orEmpty())
+                            current = null
+                        }
+                        event = parser.next()
+                    }
+                }
+                val extracted = StringBuilder()
+                var totalRows = 0
+                for ((number, data) in sheets.toSortedMap()) {
+                    extracted.append("—— 工作表 sheet$number ——\n")
+                    val parser = Xml.newPullParser()
+                    parser.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, false)
+                    parser.setInput(ByteArrayInputStream(data), "UTF-8")
+                    var event = parser.eventType
+                    var row: StringBuilder? = null
+                    var cellType: String? = null
+                    var cellValue: StringBuilder? = null
+                    var rowCount = 0
+                    while (event != XmlPullParser.END_DOCUMENT) {
+                        val localName = parser.name?.substringAfter(':')
+                        if (event == XmlPullParser.START_TAG) {
+                            when (localName) {
+                                "row" -> row = StringBuilder()
+                                "c" -> {
+                                    cellType = parser.getAttributeValue(null, "t")
+                                    cellValue = StringBuilder()
+                                }
+                                "v" -> {
+                                    if (cellValue != null) cellValue.append(parser.nextText())
+                                    event = parser.eventType
+                                }
+                                "t" -> {
+                                    if (cellValue != null) cellValue.append(parser.nextText())
+                                    event = parser.eventType
+                                }
+                            }
+                        } else if (event == XmlPullParser.END_TAG) {
+                            when (localName) {
+                                "c" -> {
+                                    val raw = cellValue?.toString().orEmpty()
+                                    val display = if (cellType == "s") {
+                                        sharedStrings.getOrNull(raw.toIntOrNull() ?: -1).orEmpty()
+                                    } else {
+                                        raw
+                                    }
+                                    if (display.isNotEmpty()) {
+                                        if (row?.isNotEmpty() == true) row?.append(" | ")
+                                        row?.append(display)
+                                    }
+                                    cellType = null
+                                    cellValue = null
+                                }
+                                "row" -> {
+                                    extracted.append(row?.toString().orEmpty()).append('\n')
+                                    row = null
+                                    rowCount += 1
+                                    totalRows += 1
+                                    if (rowCount >= 200) break
+                                }
+                            }
+                        }
+                        if (rowCount >= 200) break
+                        event = parser.next()
+                    }
+                    extracted.append('\n')
+                }
+                loadedText = extracted.toString().trimEnd('\n')
+                eof = true
+                nextOffset = 1
+                Log.i("DshFiles", "workspaceFiles/xlsx preview ok: $path bytes=${file.data.size} sheets=${sheets.size} rows=$totalRows chars=${loadedText.length}")
+            } catch (t: Throwable) {
+                error = t.message ?: "读取 Excel 工作簿失败"
+                Log.w("DshFiles", "xlsx preview failed: ${t.javaClass.simpleName}: ${t.message}")
+            }
+            loading = false
         } else if (previewKind == FilePreviewKind.Binary) {
             // The reference document preview shows an unsupported state for known
             // binary containers rather than a garbled text page.
@@ -1014,6 +1122,15 @@ private fun WorkspaceFilePreview(
                     Spacer(Modifier.height(8.dp))
                     Text(
                         loadedText.ifEmpty { "(空演示文稿)" },
+                        color = DshColors.labelSecondary,
+                        fontSize = 12.sp,
+                        lineHeight = 18.sp,
+                    )
+                } else if (previewKind == FilePreviewKind.Xlsx) {
+                    Text("Excel 工作簿 · 提取文本（每表前 200 行）", color = DshColors.labelTertiary, fontSize = 11.sp, lineHeight = 16.sp)
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        loadedText.ifEmpty { "(空工作簿)" },
                         color = DshColors.labelSecondary,
                         fontSize = 12.sp,
                         lineHeight = 18.sp,

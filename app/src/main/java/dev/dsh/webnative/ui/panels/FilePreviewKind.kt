@@ -1,6 +1,6 @@
 package dev.dsh.webnative.ui.panels
 
-enum class FilePreviewKind { Image, Svg, Pdf, Docx, Pptx, Binary, Text }
+enum class FilePreviewKind { Image, Svg, Pdf, Docx, Pptx, Xlsx, Binary, Text }
 
 private val IMAGE_EXTENSIONS = setOf("png", "jpg", "jpeg", "gif", "webp", "bmp", "heic", "heif", "avif")
 private val SVG_EXTENSIONS = setOf("svg")
@@ -39,6 +39,7 @@ fun filePreviewKind(path: String): FilePreviewKind {
         ext == "pdf" -> FilePreviewKind.Pdf
         ext == "docx" -> FilePreviewKind.Docx
         ext == "pptx" -> FilePreviewKind.Pptx
+        ext == "xlsx" -> FilePreviewKind.Xlsx
         ext in UNVIEWABLE_BINARY_EXTENSIONS -> FilePreviewKind.Binary
         else -> FilePreviewKind.Text
     }

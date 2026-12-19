@@ -2609,3 +2609,20 @@
 ### 未做 / 限制
 
 - 只抽 a:t 纯文本；无版式/表格/图片/图表/备注/母版；只 ppt/slides/slideN.xml（按 N，不读 rels 顺序）；不支持 .ppt；xlsx 仍 Binary。
+
+## 2026-12-20 · 第 172 轮 — 文件预览 XLSX 工作簿文本提取（v0.169.0）
+
+### 本轮完成
+
+- FilePreviewKind.Xlsx + ext xlsx；WorkspaceFilePreview Xlsx 分支：ZipInputStream 收 sharedStrings.xml + sheets sheetN.xml →
+  sharedStrings si/t 列表；每 sheet row→c→v/t；t=s 查 sharedStrings，否则 raw；非空 cell " | " 拼，row 换行；每表 200 行上限；
+  `—— 工作表 sheetN ——` 前缀、表间空行；log workspaceFiles/xlsx preview ok bytes=974 sheets=2 rows=4 chars=85。
+- 渲染「Excel 工作簿 · 提取文本（每表前 200 行）」+ 文本；单测 report.ods 仍 Binary + 追加 xlsx 断言（仍 44）。
+- 真机 emulator-5556：PowerShell ZipFile 生成 974B 2-sheet xlsx-probe.xlsx（sharedStrings + numeric + inlineStr）→ 搜索 probe →
+  点 y1490 → UI sheet1 Hello DSH XLSX!/姓名 | 分数/Alice | 42、sheet2 Second sheet 文本 → 截图 chat-v149-xlsx-preview.png；
+  删除探针。
+- 44 单测 + assembleDebug；文档 XLSX-PREVIEW.md；README v0.169.0/code170；v0.169.0（versionCode 170）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 只纯文本值（无格式/合并/日期/公式表达式/图表/图片）；仅 sheetN 按 N，不读 workbook.xml 名称/隐藏；每表 200 行；xls/ods/tiff 仍 Binary。
