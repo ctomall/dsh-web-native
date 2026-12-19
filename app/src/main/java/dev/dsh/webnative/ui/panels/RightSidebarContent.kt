@@ -622,6 +622,7 @@ private fun TerminalPanel(
     var attachEpoch by remember { mutableStateOf(0) }
     var terminalActivity by remember { mutableStateOf(0) }
     var sendToken by remember { mutableStateOf(0) }
+    var terminalId by remember { mutableStateOf<String?>(null) }
     val terminalActionScope = rememberCoroutineScope()
     val scroll = rememberScrollState()
     LaunchedEffect(scopeId, connection, attachEpoch) {
@@ -639,6 +640,7 @@ private fun TerminalPanel(
             return@LaunchedEffect
         }
         title = info.title.ifBlank { "终端" }
+        terminalId = info.id
         val term = DshTerminalClient(conn, scopeId, info.id)
         terminalClient = term
         term.connect()
@@ -671,6 +673,23 @@ private fun TerminalPanel(
             }
         }
     }
+    val closeTerminalTab: () -> Unit = closeTab@{
+        val id = terminalId
+        val conn = connection
+        if (id == null || conn == null || scopeId.isNullOrBlank()) {
+            onCloseTab()
+            return@closeTab
+        }
+        terminalActionScope.launch {
+            try {
+                DshApiClient(conn).terminalClose(scopeId, id)
+                Log.i("DshTerminal", "terminal/close ok: $id")
+            } catch (t: Throwable) {
+                Log.w("DshTerminal", "terminal/close failed: ${t.javaClass.simpleName}: ${t.message}")
+            }
+            onCloseTab()
+        }
+    }
     Column(Modifier.fillMaxSize().background(DshColors.bgBase)) {
         Box(Modifier.fillMaxWidth().height(38.dp)) {
             Row(
@@ -697,7 +716,7 @@ private fun TerminalPanel(
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f),
                     )
-                    Box(Modifier.size(14.dp).clickable(onClick = onCloseTab), contentAlignment = Alignment.Center) {
+                    Box(Modifier.size(14.dp).clickable(onClick = closeTerminalTab), contentAlignment = Alignment.Center) {
                         Icon(
                             DshIcons.plusOutlineMedium,
                             contentDescription = "关闭终端标签",

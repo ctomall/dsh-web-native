@@ -55,3 +55,10 @@
 - 发送 write 成功后启动 idle watcher：每 150ms 看 terminalActivity 是否变化；一旦 `elapsed>=300ms && quietMs>=600ms` 或最大 8s，就 `attachEpoch++` 重新 attach 取 snapshot（旧连接 finally close）；log `idle snapshot refresh token=N after Nms`。再次发送会递增 sendToken 使旧 watcher 作废。
 - 真机：`echo v60idle` → log write seq1 → ack seq1 → `idle snapshot refresh token=1 after 750ms` → 再 `ws open terminal=e968...` → uiautomator 文本含 v60idle 两次（命令回显 + 输出），尾部 prompt。截图 `chat-v60-terminal-idle.png`。23 单测 + build。
 - 未做/限制：空闲窗口/最大 8s 仍是启发式，不等于命令完成；若长命令静默 600ms 就重连仍会 snapshot（最新输出应包含）；仍纯文本/无 DSR/xterm。
+
+## v0.61.0：关闭终端标签调用 terminal/close
+- DshApiClient.terminalClose(agentId,id) → POST terminal/close args {agentId,id}（withContext(Dispatchers.IO)）；第一次实现在主线程直接 rpc 导致 `NetworkOnMainThreadException`，已改 IO 后验证成功。
+- TerminalPanel 记录 terminalId；标签 X 改为 closeTerminalTab：有 connection/id 时异步 terminalClose(scopeId,id)，成功 log `terminal/close ok: <id>` / 失败 warning，然后 onCloseTab() 回右侧「开始」页；若无连接则直接关闭标签。
+- 真机：打开终端 attach e968 → uiautomator 关闭终端标签 bounds [291,36][333,78] → 点 X → log `terminal/close ok: e968…`，界面回「开始」；再点新建终端 → ws open terminal=55d446b0…（另一个 running 终端），说明 e968 已从 list 移除、重新打开没有复用已关闭 id。
+- 23 单测 + build 通过。
+- 未做：plus 新标签、多终端切换、terminal/watch 状态流、关闭确认/错误 UI；关闭是 kill process 不可撤销。

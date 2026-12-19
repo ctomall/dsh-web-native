@@ -1040,3 +1040,16 @@
 ### 未做 / 限制
 
 - 空闲窗口/8s 仍是启发式不是完成信号；仍 ANSI 纯文本无 DSR/宽字符/多终端/关闭 resize。
+
+## 2026-12-19 · 第 61 轮 — 终端标签关闭调用 terminal/close（v0.61.0）
+
+### 本轮完成
+
+- DshApiClient.terminalClose(agentId,id) withContext(IO)（首版漏 IO 导致 NetworkOnMainThreadException，已修）。
+- TerminalPanel 记 terminalId；标签 X → async terminalClose → 成功 log / 失败 warning → onCloseTab 回开始页。
+- 真机：打开 e968 → 点击关闭终端标签 → log `terminal/close ok: e968…` → 回开始；再点新建终端 → ws open terminal=55d446b0…（另一个 running），说明已关闭 id 不再被复用。23 单测 + build。
+- 更新 RIGHT-SIDEBAR-TERMINAL.md；v0.61.0（versionCode 62）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- plus 新标签、多终端切换、terminal/watch、关闭确认/错误 UI 未做；关闭 kill 不可撤销。

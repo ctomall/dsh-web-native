@@ -331,6 +331,11 @@ class DshApiClient(private val connection: DshConnection) {
             parseTerminalInfo(value) ?: error("terminal/create 返回缺少 id")
         }
 
+    suspend fun terminalClose(agentId: String, id: String) =
+        withContext(Dispatchers.IO) {
+            rpc("terminal/close", JSONObject().put("agentId", agentId).put("id", id))
+        }
+
     suspend fun sessionSearch(query: String): DshSessionSearchResult =
         withContext(Dispatchers.IO) {
             val args = JSONObject().put("request", JSONObject().put("query", query))
