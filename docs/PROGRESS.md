@@ -2070,7 +2070,7 @@
   modelIds + id、提示「已添加模型 <id>」+ log settings/update ok ... add ... total=3。
 - 真机 emulator-5556：添加模型 → 输入 TESTMODEL1（Gboard 变 TEST MODEL1）→ 添加 ok total=3 → 第三行出现 →
   点该行删除 → remaining=deepseek-flash,deepseek-v4-pro → CDP 断言两个原模型已恢复。
-- 43 单测 + assembleDebug；文档 MODELS-ADD.md；README v0.135.0/code136；v0.135.0（versionCode 136）bump + CHANGELOG，待发版。
+- 43 单测 + assembleDebug；文档 MODELS-ADD.md；README v0.135.0/code136；v0.135.0（versionCode 136）已发布：workflow run `50491773320` 成功；latest manifest 指向 0.135.0（code 136，size 11,662,218，sha256 f0a4d6f9…）。
 
 ### 未做 / 限制
 
