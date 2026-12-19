@@ -1799,7 +1799,7 @@
 - 真机 emulator-5556：erp index0 菜单只有下移 → 点下移 → insertBefore ok before=llama·cesi → 顺序 llama·erp|erp|llama·cesi…；
   erp 现 index1 菜单有上移/下移 → 上移 → before=llama·erp → 回原始顺序。截图 chat-v115-workspace-order-menu.png；
   42 单测 + assembleDebug 通过。
-- 文档 WORKSPACE-ORDER.md；README v0.118.0/code119；v0.118.0（versionCode 119）bump + CHANGELOG，待发版。
+- 文档 WORKSPACE-ORDER.md；README v0.118.0/code119；v0.118.0（versionCode 119）已发布：workflow run `50477244419` 成功；latest manifest 指向 0.118.0（code 119，size 11,531,054，sha256 ad32fcb7…）。
 
 ### 未做 / 限制
 
