@@ -2163,7 +2163,7 @@
   （指令，/name + description，最多 8 行，300dp 内滚动）；全角兼容同时加 @/＠ mention 兼容。
 - 真机 emulator-5556：KEYCODE_SLASH 输入 ／ → log commands query='' total=6 → UI 6 个指令 → 截图 chat-v129-slash-picker.png →
   点 /goal → log command picked: /goal → EditText '/goal ' → 重启清 draft。
-- 43 单测 + assembleDebug；文档 SLASH-COMMANDS.md；README v0.141.0/code142；v0.141.0（versionCode 142）bump + CHANGELOG，待发版。
+- 43 单测 + assembleDebug；文档 SLASH-COMMANDS.md；README v0.141.0/code142；v0.141.0（versionCode 142）已发布：workflow run `50496429246` 成功；latest manifest 指向 0.141.0（code 142，size 11,678,602，sha256 46a56244…）。
 
 ### 未做 / 限制
 
