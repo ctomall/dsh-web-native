@@ -866,7 +866,7 @@
 - 新 DshTerminalClient（OkHttp attach WS、snapshot/output/state/ack Channel、writeText sequence 从1、终端纯文本 ANSI scrub）。
 - RightSidebarContent：新建终端卡 `terminalOpen=true` → TerminalPanel：cmd tab/plus/关闭/顶部按钮；等宽13/18.5 滚动文本；底部输入框+发送（write command+"\r"）；打开时复用 running terminal，无则 terminalCreate(UUID)；离开关闭 attach。
 - 真机：`ws open terminal=e968...`；显示 Windows banner/prompt；输入 echo v47android 发送 → log write seq=1 chars=16、ack seq1、output seq19/20；Node snapshot 确认命令执行。多次 echo 验证。截图 `chat-v47-terminal.png`。
-- 新 doc `RIGHT-SIDEBAR-TERMINAL.md`；单测 23 条过；v0.47.0（versionCode 48）bump + CHANGELOG，待发版。
+- 新 doc `RIGHT-SIDEBAR-TERMINAL.md`；单测 23 条过；v0.47.0（versionCode 48）已发布：workflow run `50425545547` 成功；latest manifest 指向 0.47.0（code 48，size 11,399,782）。
 
 ### 未做 / 已知问题
 
