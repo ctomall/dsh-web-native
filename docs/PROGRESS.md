@@ -1487,7 +1487,7 @@
 
 - ChatUiState.selectSession(changed) 新增 selectedModel=null；同 session 保留。修复切换会话仍显示上一会话所选模型。
 - 新增 ChatUiStateTest 1 条（29 全过）；assembleDebug；真机安装启动 pid 正常。
-- 新文档 SESSION-MODEL-RESET.md；README 状态同步；v0.97.0（versionCode 98）bump + CHANGELOG，待发版。
+- 新文档 SESSION-MODEL-RESET.md；README 状态同步；v0.97.0（versionCode 98）已发布：workflow run `50455872511` 成功；latest manifest 指向 0.97.0（code 98，size 11,465,318）。
 
 ### 未做 / 限制
 
