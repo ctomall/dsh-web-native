@@ -2653,7 +2653,7 @@
 - 单测 report.ods 改 report.pages 仍 Binary + 追加 Odf 断言（44 条）。
 - 真机 emulator-5556：PowerShell 生成 369B odt-probe.odt（h + p + 嵌套 span）→ 搜索 probe → 点 200,490 →
   UI ODT 标题/Hello DSH ODT!/第二段 带 span 的文本。 → 截图 chat-v150-odt-preview.png；删除探针。
-- 44 单测 + assembleDebug；文档 ODF-PREVIEW.md；README v0.171.0/code172；v0.171.0（versionCode 172）bump + CHANGELOG，待发版。
+- 44 单测 + assembleDebug；文档 ODF-PREVIEW.md；README v0.171.0/code172；v0.171.0（versionCode 172）已发布：workflow run `50520154421` 成功；latest manifest 指向 0.171.0（code 172，size 11,744,138，sha256 1ed27b44…）。
 
 ### 未做 / 限制
 
