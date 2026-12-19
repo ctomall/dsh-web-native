@@ -1540,7 +1540,7 @@
 - DshApiClient.workspaceCreate(path)（workspace/create request.path → title）；WorkspaceMenu 的「添加工作区…」改为 onAddWorkspace 回调 → AddWorkspaceDialog（path/busy/error）。
 - 成功 log workspace/create ok → refreshWorkspaces → 选新 title → 关 dialog；失败保留 error；busy 禁点。
 - 真机：Home 菜单滚到底点添加 → 输入 F:/erp → 添加 → log `workspace/create ok: title=erp path=F:/erp` + baseline ok 8 → dialog 关闭 Home erp。幂等 resolve（已存在）。29 单测 + build。
-- 新文档 WORKSPACE-ADD-DIALOG.md；README v0.100.0/code101；v0.100.0（versionCode 101）bump + CHANGELOG，待发版。
+- 新文档 WORKSPACE-ADD-DIALOG.md；README v0.100.0/code101；v0.100.0（versionCode 101）已发布：首次 run 50462639043 因 Maven 429 失败，rerun 成功；latest manifest 0.100.0（code 101，size 11,465,314）。
 
 ### 未做 / 限制
 
