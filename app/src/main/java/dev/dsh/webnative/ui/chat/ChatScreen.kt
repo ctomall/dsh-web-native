@@ -1,4 +1,4 @@
-﻿@file:Suppress("unused")
+@file:Suppress("unused")
 
 package dev.dsh.webnative.ui.chat
 
@@ -94,6 +94,7 @@ import dev.dsh.webnative.data.DshHistoryRecord
 import dev.dsh.webnative.data.DshModelOption
 import dev.dsh.webnative.data.DshRealtimeClient
 import dev.dsh.webnative.data.DshProjectionSummary
+import dev.dsh.webnative.data.DshWorkspaceClient
 import dev.dsh.webnative.data.displayTitle
 import dev.dsh.webnative.data.dshHistoryRecordFromRealtimeEvent
 import dev.dsh.webnative.data.assistantStreamTextChunk
@@ -150,6 +151,8 @@ fun ChatScreen(
     var historyOldestSeq by remember { mutableStateOf<Long?>(null) }
     var loadingEarlier by remember { mutableStateOf(false) }
     var suppressAutoScrollSize by remember { mutableStateOf(-1) }
+    var workspaceTitles by remember { mutableStateOf<List<String>>(emptyList()) }
+    var workspacePaths by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
 
     LaunchedEffect(Unit) {
         val savedMode = context.getSharedPreferences("dsh_ui_prefs", 0)
@@ -219,6 +222,39 @@ fun ChatScreen(
         } catch (t: Throwable) {
             Log.w("DshBackend", "session/list failed: ${t.javaClass.simpleName}: ${t.message}")
             ui = ui.copy(backendStatus = BackendStatus.Failed(t.message ?: "连接 DSH 失败"))
+        }
+    }
+
+    // Fetch the real Workspace registry baseline (Home workspace picker).
+    LaunchedEffect(connection) {
+        val conn = connection ?: return@LaunchedEffect
+        val client = DshWorkspaceClient(conn)
+        try {
+            client.connect()
+            for (baseline in client.baselines) {
+                val items = baseline.optJSONObject("value")?.optJSONArray("items") ?: continue
+                val pairs = buildList {
+                    for (i in 0 until items.length()) {
+                        val item = items.optJSONObject(i) ?: continue
+                        val title = item.optString("title", "").ifBlank { item.optString("path", "") }
+                        val path = item.optString("path", "")
+                        if (title.isNotBlank()) add(title to path)
+                    }
+                }
+                if (pairs.isEmpty()) continue
+                workspaceTitles = pairs.map { it.first }.distinct()
+                workspacePaths = pairs.toMap()
+                if (ui.selectedWorkspace !in workspaceTitles) {
+                    val fallbackTitle = workspaceTitles.firstOrNull { it == "default-workspace" } ?: workspaceTitles.first()
+                    ui = ui.copy(selectedWorkspace = fallbackTitle)
+                }
+                Log.i("DshWorkspace", "workspace/follow baseline ok: ${pairs.size} workspaces titles=${workspaceTitles.joinToString("|")}")
+                break
+            }
+        } catch (t: Throwable) {
+            Log.w("DshWorkspace", "workspace/follow failed: ${t.javaClass.simpleName}: ${t.message}")
+        } finally {
+            client.close()
         }
     }
 
@@ -450,7 +486,8 @@ fun ChatScreen(
             var created = ""
             try {
                 val api = DshApiClient(conn)
-                val cwd = ui.sessions.firstOrNull { it.sessionId == ui.selectedSessionId }?.cwd
+                val cwd = workspacePaths[ui.selectedWorkspace]?.takeIf { it.isNotBlank() }
+                    ?: ui.sessions.firstOrNull { it.sessionId == ui.selectedSessionId }?.cwd
                     ?: ui.sessions.firstOrNull { !it.cwd.isNullOrBlank() }?.cwd
                 val presetId = agentPresetIdFor(ui.selectedMode)
                 created = api.sessionCreate(cwd, agentPreset = presetId)
@@ -532,7 +569,12 @@ fun ChatScreen(
     CompositionLocalProvider(LocalDensity provides Density(baseDensity.density, chatFontScale)) {
     Box(modifier.fillMaxSize().background(DshColors.bgBase)) {
         when (ui.screen) {
-            AppScreen.Home -> HomeContent(state = ui, onStateChange = { ui = it }, onSendDraft = sendFromHome)
+            AppScreen.Home -> HomeContent(
+                state = ui,
+                onStateChange = { ui = it },
+                onSendDraft = sendFromHome,
+                workspaces = workspaceTitles.ifEmpty { HOME_WORKSPACES },
+            )
             AppScreen.Automation -> AutomationContent(state = ui, onStateChange = { ui = it })
             AppScreen.Plugins -> PluginsContent(state = ui, onStateChange = { ui = it })
             AppScreen.Settings -> SettingsContent(
@@ -730,7 +772,8 @@ fun ChatScreen(
                         composerScope.launch {
                             try {
                                 val api = DshApiClient(conn)
-                                val cwd = ui.sessions.firstOrNull { it.sessionId == ui.selectedSessionId }?.cwd
+                                val cwd = workspacePaths[ui.selectedWorkspace]?.takeIf { it.isNotBlank() }
+                                    ?: ui.sessions.firstOrNull { it.sessionId == ui.selectedSessionId }?.cwd
                                     ?: ui.sessions.firstOrNull { !it.cwd.isNullOrBlank() }?.cwd
                                 val created = api.sessionCreate(cwd, agentPreset = agentPresetIdFor(ui.selectedMode))
                                 Log.i("DshBackend", "session/create ok: $created preset=${agentPresetIdFor(ui.selectedMode)}")
@@ -868,6 +911,7 @@ fun ChatScreen(
             WorkspaceMenu(
                 current = ui.selectedWorkspace,
                 onSelect = { ui = ui.selectWorkspace(it) },
+                workspaces = workspaceTitles.ifEmpty { HOME_WORKSPACES },
             )
         }
         FadeMenuSlot(
@@ -1138,6 +1182,7 @@ private fun HomeContent(
     state: ChatUiState,
     onStateChange: (ChatUiState) -> Unit,
     onSendDraft: (() -> Unit)? = null,
+    workspaces: List<String> = HOME_WORKSPACES,
 ) {
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
@@ -1150,7 +1195,7 @@ private fun HomeContent(
                     HeroHeadline()
                     Spacer(Modifier.height(12.dp))
                     Spacer(Modifier.height(12.dp))
-                    HeroWorkspaceRow(state, onStateChange)
+                    HeroWorkspaceRow(state, onStateChange, workspaces)
                     Spacer(Modifier.height(8.dp))
                     HeroComposer(state, onStateChange, onSendDraft)
                     Spacer(Modifier.height(32.dp))
@@ -1222,7 +1267,7 @@ private fun HeroHeadline() {
 }
 
 @Composable
-private fun HeroWorkspaceRow(state: ChatUiState, onStateChange: (ChatUiState) -> Unit) {
+private fun HeroWorkspaceRow(state: ChatUiState, onStateChange: (ChatUiState) -> Unit, workspaces: List<String>) {
     Row(
         modifier = Modifier.fillMaxWidth().height(28.dp).padding(start = 20.dp, end = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -2024,11 +2069,12 @@ private val HOME_MODES = listOf(
 private fun WorkspaceMenu(
     current: String,
     onSelect: (String) -> Unit,
+    workspaces: List<String> = HOME_WORKSPACES,
     modifier: Modifier = Modifier,
 ) {
     var query by remember { mutableStateOf("") }
     val shape = RoundedCornerShape(16.dp)
-    val filtered = HOME_WORKSPACES.filter { it.contains(query, ignoreCase = true) }
+    val filtered = workspaces.filter { it.contains(query, ignoreCase = true) }
     Column(
         modifier = modifier
             .width(238.4.dp)
