@@ -114,6 +114,7 @@ import dev.dsh.webnative.ui.sidebar.SidebarSessionItem
 import dev.dsh.webnative.ui.theme.DshColors
 import dev.dsh.webnative.ui.theme.DshThemePreference
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -247,45 +248,67 @@ fun ChatScreen(
         }
     }
 
-    // Fetch the real Workspace registry baseline (Home workspace picker).
+    fun stringIds(arr: JSONArray?): List<String> {
+        if (arr == null) return emptyList()
+        return buildList {
+            for (i in 0 until arr.length()) {
+                val s = arr.optString(i, "")
+                if (s.isNotBlank()) add(s)
+            }
+        }
+    }
+
+    // Apply one workspace/follow baseline value (items + pin/archive memberships).
+    fun applyWorkspaceBaseline(baselineValue: JSONObject) {
+        val items = baselineValue.optJSONArray("items") ?: return
+        pinnedSessionIds = stringIds(baselineValue.optJSONArray("pinnedSessionIds"))
+        archivedSessionIds = stringIds(baselineValue.optJSONArray("archivedSessionIds"))
+        val pairs = buildList {
+            for (i in 0 until items.length()) {
+                val item = items.optJSONObject(i) ?: continue
+                val title = item.optString("title", "").ifBlank { item.optString("path", "") }
+                val path = item.optString("path", "")
+                if (title.isNotBlank()) add(title to path)
+            }
+        }
+        if (pairs.isEmpty()) return
+        workspaceTitles = pairs.map { it.first }.distinct()
+        workspacePaths = pairs.toMap()
+        if (ui.selectedWorkspace !in workspaceTitles) {
+            val fallbackTitle = workspaceTitles.firstOrNull { it == "default-workspace" } ?: workspaceTitles.first()
+            ui = ui.copy(selectedWorkspace = fallbackTitle)
+        }
+        Log.i(
+            "DshWorkspace",
+            "workspace/follow baseline ok: ${pairs.size} workspaces pinned=${pinnedSessionIds.size} archived=${archivedSessionIds.size} titles=${workspaceTitles.joinToString("|")}",
+        )
+    }
+
+    // Apply one workspace/follow frame. Returns true when the frame changes the
+    // Workspace rows/order (upsert/remove/order) and a fresh baseline is needed.
+    fun applyWorkspaceFrame(frame: JSONObject): Boolean {
+        when (frame.optString("type")) {
+            "baseline" -> applyWorkspaceBaseline(frame.optJSONObject("value") ?: return false)
+            "pinned" -> {
+                pinnedSessionIds = stringIds(frame.optJSONArray("pinnedSessionIds"))
+                Log.i("DshWorkspace", "workspace/follow pinned: ${pinnedSessionIds.size}")
+            }
+            "archived" -> {
+                archivedSessionIds = stringIds(frame.optJSONArray("archivedSessionIds"))
+                Log.i("DshWorkspace", "workspace/follow archived: ${archivedSessionIds.size}")
+            }
+            "upsert", "remove", "order" -> return true
+        }
+        return false
+    }
+
+    // One-shot baseline refresh (used on connection and when opening the workspace menu).
     suspend fun refreshWorkspaces(conn: DshConnection) {
         val client = DshWorkspaceClient(conn)
         try {
             client.connect()
-            for (baseline in client.baselines) {
-                val baselineValue = baseline.optJSONObject("value") ?: continue
-                val items = baselineValue.optJSONArray("items") ?: continue
-                val pinnedArr = baselineValue.optJSONArray("pinnedSessionIds")
-                val archivedArr = baselineValue.optJSONArray("archivedSessionIds")
-                pinnedSessionIds = buildList {
-                    if (pinnedArr != null) for (i in 0 until pinnedArr.length()) {
-                        val s = pinnedArr.optString(i, "")
-                        if (s.isNotBlank()) add(s)
-                    }
-                }
-                archivedSessionIds = buildList {
-                    if (archivedArr != null) for (i in 0 until archivedArr.length()) {
-                        val s = archivedArr.optString(i, "")
-                        if (s.isNotBlank()) add(s)
-                    }
-                }
-                val pairs = buildList {
-                    for (i in 0 until items.length()) {
-                        val item = items.optJSONObject(i) ?: continue
-                        val title = item.optString("title", "").ifBlank { item.optString("path", "") }
-                        val path = item.optString("path", "")
-                        if (title.isNotBlank()) add(title to path)
-                    }
-                }
-                if (pairs.isEmpty()) continue
-                workspaceTitles = pairs.map { it.first }.distinct()
-                workspacePaths = pairs.toMap()
-                if (ui.selectedWorkspace !in workspaceTitles) {
-                    val fallbackTitle = workspaceTitles.firstOrNull { it == "default-workspace" } ?: workspaceTitles.first()
-                    ui = ui.copy(selectedWorkspace = fallbackTitle)
-                }
-                Log.i("DshWorkspace", "workspace/follow baseline ok: ${pairs.size} workspaces titles=${workspaceTitles.joinToString("|")}")
-                break
+            for (frame in client.baselines) {
+                applyWorkspaceFrame(frame)
             }
         } catch (t: Throwable) {
             Log.w("DshWorkspace", "workspace/follow failed: ${t.javaClass.simpleName}: ${t.message}")
@@ -293,8 +316,31 @@ fun ChatScreen(
             client.close()
         }
     }
+    // Persistent workspace/follow: baseline then pinned / archived increments
+    // (and a baseline refresh for workspace row changes). Reconnects with
+    // capped exponential backoff when the socket closes or fails.
     LaunchedEffect(connection) {
-        refreshWorkspaces(connection ?: return@LaunchedEffect)
+        val conn = connection ?: return@LaunchedEffect
+        var retryMs = 1000L
+        while (isActive) {
+            val client = DshWorkspaceClient(conn, closeAfterBaseline = false)
+            try {
+                client.connect()
+                for (frame in client.baselines) {
+                    if (applyWorkspaceFrame(frame)) refreshWorkspaces(conn)
+                    retryMs = 1000L
+                }
+                Log.i("DshWorkspace", "workspace/follow closed; retry in ${retryMs}ms")
+            } catch (t: kotlinx.coroutines.CancellationException) {
+                throw t
+            } catch (t: Throwable) {
+                Log.w("DshWorkspace", "workspace/follow failed: ${t.javaClass.simpleName}: ${t.message}; retry in ${retryMs}ms")
+            } finally {
+                client.close()
+            }
+            delay(retryMs)
+            retryMs = (retryMs * 2).coerceAtMost(10_000L)
+        }
     }
     LaunchedEffect(connection, ui.workspaceMenuOpen) {
         if (!ui.workspaceMenuOpen) return@LaunchedEffect

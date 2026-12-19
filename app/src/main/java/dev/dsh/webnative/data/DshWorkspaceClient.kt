@@ -12,10 +12,15 @@ import java.util.UUID
 import java.util.concurrent.TimeUnit
 
 /**
- * One-shot `workspace/follow` WebSocket reader. It forwards the baseline
+ * `workspace/follow` WebSocket reader. By default it forwards the baseline
  * payload ({items:[{workspaceId,title,path,...}],...}) and then closes.
+ * With [closeAfterBaseline] = false it stays subscribed and forwards every
+ * `value` frame (baseline, pinned, archived, upsert, remove, order) in order.
  */
-class DshWorkspaceClient(private val connection: DshConnection) {
+class DshWorkspaceClient(
+    private val connection: DshConnection,
+    private val closeAfterBaseline: Boolean = true,
+) {
     val baselines = Channel<JSONObject>(Channel.UNLIMITED)
     private val streamId = UUID.randomUUID().toString()
     private val client = OkHttpClient.Builder().pingInterval(20, TimeUnit.SECONDS).build()
@@ -47,12 +52,14 @@ class DshWorkspaceClient(private val connection: DshConnection) {
                     if (frame.optString("streamId") != streamId) return
                     if (frame.optString("type") != "item") return
                     val value = frame.optJSONObject("value") ?: return
-                    if (value.optString("type") == "baseline") {
+                    val type = value.optString("type")
+                    if (type == "baseline") {
                         baselines.trySend(value)
-                        // Close the one-shot follow stream after the baseline so
-                        // the host does not keep a subscriber socket open for
-                        // the lifetime of the app.
-                        close()
+                        // One-shot callers close after the baseline so the host
+                        // does not keep a subscriber socket open for the app.
+                        if (closeAfterBaseline) close()
+                    } else if (!closeAfterBaseline) {
+                        baselines.trySend(value)
                     }
                 } catch (t: Throwable) {
                     Log.w("DshWorkspace", "bad ws frame: ${t.javaClass.simpleName}: ${t.message}")
