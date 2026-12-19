@@ -34,6 +34,8 @@ data class DshProjectionSummary(
     val pressureTokens: Long,
     val contextWindow: Long,
     val permission: String?,
+    val selectedModelProvider: String? = null,
+    val selectedModelId: String? = null,
 ) {
     val tokensPerSecond: Int
         get() = if (decodeMs > 0) (decodeTokens * 1000 / decodeMs).toInt() else 0

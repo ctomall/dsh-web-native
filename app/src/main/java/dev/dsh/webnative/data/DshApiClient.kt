@@ -47,6 +47,8 @@ class DshApiClient(private val connection: DshConnection) {
         val pressure = values.optJSONObject("contextPressure")
         val rawGoal = values.optJSONObject("goal")
         val goal = rawGoal?.optJSONObject("goal") ?: rawGoal
+        val modelSelection = values.optJSONObject("modelSelection")
+        val selectedModel = modelSelection?.optJSONObject("next") ?: modelSelection?.optJSONObject("lastUsed")
         DshProjectionSummary(
             title = (values.opt("title") as? String)?.takeIf { it.isNotBlank() },
             goalObjective = (goal?.opt("objective") as? String)?.takeIf { it.isNotBlank() },
@@ -60,6 +62,8 @@ class DshApiClient(private val connection: DshConnection) {
             pressureTokens = pressure?.optLong("pressureTokens", 0) ?: 0,
             contextWindow = pressure?.optLong("contextWindow", 0) ?: 0,
             permission = (values.optJSONObject("permissions")?.opt("currentValue") as? String),
+            selectedModelProvider = selectedModel?.optString("provider")?.takeIf { it.isNotBlank() },
+            selectedModelId = selectedModel?.optString("model")?.takeIf { it.isNotBlank() },
         )
     }
 

@@ -1569,3 +1569,16 @@
 ### 未做 / 限制
 
 - 未截图对照含围栏代码块样本；未做 codeFontFamily/terminalFontFamily/UI独立控件。
+
+## 2026-12-19 · 第 106 轮 — projections.modelSelection 恢复已选模型显示（v0.103.0）
+
+### 本轮完成
+
+- DshProjectionSummary 尾部新增 selectedModelProvider/selectedModelId（默认 null）；sessionProjections 读 modelSelection.next ?: lastUsed 的 provider/model。
+- ChatScreen projection load 设置 selectedModel=modelCatalog 按 modelId 的 displayName ?: raw id ?: 旧值；fallback 后到也做 id→displayName 再映射。
+- 真机：投影 turns1 steps1 + fallback 2 models 后 uiautomator 模型标签显示 DeepSeek-V4.1-Flash（之前请选择模型）；截图 chat-v106-model-projection.png。30单测+build。
+- 新文档 MODEL-PROJECTION.md；README v0.103.0/code104；v0.103.0（versionCode 104）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 仅显示 label；不显示 reasoningEffort；无 key 无成功调用；next/lastUsed 优先next；未做 selectModel 成功验证。

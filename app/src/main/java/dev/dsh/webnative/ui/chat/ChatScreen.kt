@@ -322,6 +322,11 @@ fun ChatScreen(
                     modelCatalog = fallback
                     modelsFallback = true
                     ui = ui.copy(availableModels = fallback.map { it.displayName }.distinct())
+                    ui.projection?.selectedModelId?.let { id ->
+                        fallback.firstOrNull { it.modelId == id }?.displayName?.let { label ->
+                            ui = ui.copy(selectedModel = label)
+                        }
+                    }
                     Log.i("DshBackend", "models/catalog fallback from settings: ${fallback.size} models")
                 }
             }
@@ -368,6 +373,9 @@ fun ChatScreen(
                 title = projection.title ?: ui.title,
                 goalObjective = projection.goalObjective ?: ui.goalObjective,
                 permission = permissionModeFromWire(projection.permission) ?: ui.permission,
+                selectedModel = projection.selectedModelId?.let { id ->
+                    modelCatalog.firstOrNull { it.modelId == id }?.displayName ?: id
+                } ?: ui.selectedModel,
             )
             val allRecords = mutableListOf<DshHistoryRecord>()
             var page = api.sessionPage(selected)
