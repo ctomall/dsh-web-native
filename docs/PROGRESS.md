@@ -3100,3 +3100,16 @@
 ### 未做 / 限制
 
 - docs-only：没有新功能；8 个 pending 保持；不标 complete。
+
+## 2026-12-20 · 第 206 轮 — README「仍未完成」清单刷新（v0.203.0，docs-only）
+
+### 本轮完成
+
+- README 的「仍未完成」长行重写：按当前实际拆分（settings 4 项 / files TIFF,xls / terminal 宽字符+细节 / plugins 安装移除添加 /
+  tools 独立卡+read_image / 错误态+无障碍+其它页小屏1.3dark），并明确已做项（dark24、UI 冒烟13 PASS、开启5x37帧、badge/pretty/复制）；
+  旧 STATUS-137 标为较旧，最新见 ACCEPTANCE-SUMMARY/HANDOFF。
+- 无代码改动；README v0.203.0/第206轮；v0.203.0（versionCode 204）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only；8 个 pending 未变；goal 保持 active。
