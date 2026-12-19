@@ -73,3 +73,10 @@
   - 点击移除 → credentialsUnset("DEEPSEEK_OFFICIAL_API_KEY") → 成功 log `credentials/unset ok: …`、configured=false、notice「已移除保存的 API 密钥」；失败 notice 提示。saving 中禁用。
 - 真机：模型 tab 输入 dummy key → 保存 → log credentials/set ok → UI 同时出现「API 密钥已保存」「已配置 API 密钥」与「移除」（bounds [981,981][1056,1035]）；点移除 → log credentials/unset ok → 警告文案「未检测到环境变量…」重新出现，notice「已移除保存的 API 密钥」；直接 credentials/describe 读到 configured=false。23 单测 + build。
 - 仍未做：其它 provider 的密钥；密钥 show/hide；模型目录实际非空验证。
+
+## v0.66.0：ui-theme.fontSize 真正作用于 Chat 的字号
+- ChatScreen 新增 chatFontSize state（默认14）。models/catalog refresh 的 LaunchedEffect(connection,ui.screen) 在 Chat 时额外 settingsDescribe，读 ui-theme.value.fontSize（coerce 10..22），log `DshTheme chat font size=N (ui-theme.fontSize)`。
+- 根布局外包 `CompositionLocalProvider(LocalDensity provides Density(density, baseFontScale * (if screen==Chat chatFontSize/14f else 1f)))`：Chat 屏文本（含 header、空态/时间线/Composer）按 14px→Npx 比例缩放；其它屏幕不受影响。
+- 真机：启动 log chat font size=14；设置滑到字号，点涨两次 → log ui-theme.fontSize=15、16 → 返回 Chat → log chat font size=16；uiautomator tab bounds 从 [59,150][140,206] 变 [53,150][146,216]，证明字号实际缩放；截图 chat-v66-font16.png。随后直接 settings/update 把 ui-theme.fontSize 还原14。
+- 26 单测 + build。
+- 限制：appearance 的 light/dark 仍未实际切色（只是存储/选中状态）；fontSize 会缩放 Chat 屏全部文本（含 header/composer），不是严格只缩放会话正文；codeFontSize/terminalFontSize 仍未接。

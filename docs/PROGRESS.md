@@ -1102,3 +1102,16 @@
 ### 未做 / 限制
 
 - 录制末尾设置的 tap 未进入（键盘 Back 先收键盘），视频不含设置/文件预览演示；host 无 key 无成功回答。
+
+## 2026-12-19 · 第 66 轮 — ui-theme.fontSize 真正作用于 Chat 字号（v0.66.0）
+
+### 本轮完成
+
+- ChatScreen 加 chatFontSize；connection/ui.screen effect 在 Chat 时 settingsDescribe 读 ui-theme.fontSize，log DshTheme chat font size。
+- root 外包 CompositionLocalProvider(LocalDensity fontScale = base * fontSize/14 仅 screen==Chat)；Chat 屏文本缩放。
+- 真机：启动字体14 → 设置涨两次 log 15、16 → 返回 Chat log chat font size=16，uiautomator tab bounds 59→53/140→146 变大；截图 chat-v66-font16.png；随后 API 还原 fontSize=14。26 单测 + build。
+- 更新 SETTINGS-ACTIONS.md；v0.66.0（versionCode 67）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- appearance light/dark 仍未实际切色；字号缩放 Chat 全部（含 header/composer）不严格仅正文；codeFontSize/terminalFontSize 未接。

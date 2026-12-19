@@ -45,6 +45,7 @@ import androidx.compose.material.icons.outlined.Send
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -65,6 +66,7 @@ import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
@@ -75,6 +77,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -138,6 +141,7 @@ fun ChatScreen(
     var chatView by remember { mutableStateOf(0) }
     var streamingText by remember { mutableStateOf("") }
     var creatingHomeSession by remember { mutableStateOf(false) }
+    var chatFontSize by remember { mutableStateOf(14) }
 
     LaunchedEffect(ui.selectedSessionId) {
         chatView = 0
@@ -193,6 +197,13 @@ fun ChatScreen(
             Log.i("DshBackend", "models/catalog refresh ok: ${models.size} models")
         }.onFailure { t ->
             Log.w("DshBackend", "models/catalog refresh failed: ${t.javaClass.simpleName}: ${t.message}")
+        }
+        runCatching { DshApiClient(currentConnection).settingsDescribe() }.onSuccess { namespaces ->
+            val size = namespaces.firstOrNull { it.ns == "ui-theme" }?.value?.optInt("fontSize", 14) ?: 14
+            chatFontSize = size.coerceIn(10, 22)
+            Log.i("DshTheme", "chat font size=$chatFontSize (ui-theme.fontSize)")
+        }.onFailure { t ->
+            Log.w("DshTheme", "ui-theme.fontSize read failed: ${t.javaClass.simpleName}: ${t.message}")
         }
     }
 
@@ -406,6 +417,13 @@ fun ChatScreen(
         }
     }
 
+    val baseDensity = LocalDensity.current
+    val chatFontScale = if (ui.screen == AppScreen.Chat) {
+        baseDensity.fontScale * (chatFontSize / 14f)
+    } else {
+        baseDensity.fontScale
+    }
+    CompositionLocalProvider(LocalDensity provides Density(baseDensity.density, chatFontScale)) {
     Box(modifier.fillMaxSize().background(DshColors.bgBase)) {
         when (ui.screen) {
             AppScreen.Home -> HomeContent(state = ui, onStateChange = { ui = it }, onSendDraft = sendFromHome)
@@ -748,6 +766,7 @@ fun ChatScreen(
                 },
             )
         }
+    }
     }
 
     LaunchedEffect(ui.selectedSessionId, ui.timeline.size, scrollState.maxValue) {
