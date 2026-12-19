@@ -1404,7 +1404,7 @@
 ### 本轮完成
 
 - 新增 docs/STATUS-90.md：汇总 v0.81–v0.89 新增与仍未完成项；README 链接。
-- 复跑 28 单测 + assembleDebug 通过；无功能代码变更；v0.90.0（versionCode 91）bump + CHANGELOG，待发版。
+- 复跑 28 单测 + assembleDebug 通过；无功能代码变更；v0.90.0（versionCode 91）已发布：workflow run `50452126179` 成功；latest manifest 指向 0.90.0（code 91，size 11,465,318）。
 
 ### 未做 / 限制
 
