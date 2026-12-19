@@ -2454,7 +2454,7 @@
   visualTransformation（两处 16sp draft 输入框 replace_all）；import OffsetMapping/TransformedText/VisualTransformation。
 - 真机 emulator-5556：plus → 插入 @ 提及 → 点目录 Weftrix → EditText `@Weftrix ` → 截屏 draft 蓝色 accent；
   截图 chat-v139-composer-mention-highlight.png。
-- 43 单测 + assembleDebug；文档 MENTION-HIGHLIGHT.md；README v0.159.0/code160；v0.159.0（versionCode 160）bump + CHANGELOG，待发版。
+- 43 单测 + assembleDebug；文档 MENTION-HIGHLIGHT.md；README v0.159.0/code160；v0.159.0（versionCode 160）已发布：workflow run `50510831152` 成功；latest manifest 指向 0.159.0（code 160，size 11,711,370，sha256 9697201d…）。
 
 ### 未做 / 限制
 
