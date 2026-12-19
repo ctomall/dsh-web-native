@@ -399,6 +399,76 @@ class DshApiClient(private val connection: DshConnection) {
         )
     }
 
+    /**
+     * `workspaceFiles/readBytes` — raw file bytes. The Host replies with a
+     * multipart body: a `bytes-0` form part holds the bytes and a `metadata`
+     * part holds the ordinary server-response envelope.
+     */
+    suspend fun workspaceFilesReadBytes(
+        scopeId: String,
+        path: String,
+        maxBytes: Int? = null,
+    ): DshWorkspaceFileBytes = withContext(Dispatchers.IO) {
+        val options = JSONObject()
+        if (maxBytes != null) options.put("range", JSONObject().put("length", maxBytes))
+        val args = JSONObject()
+            .put("workspaceFileScopeId", scopeId)
+            .put("path", path)
+            .put("options", options)
+        val endpoint = URL(connection.baseUrl.trimEnd('/') + "/api/workspaceFiles/readBytes")
+        val conn = (endpoint.openConnection() as HttpURLConnection).apply {
+            requestMethod = "POST"
+            connectTimeout = 8_000
+            readTimeout = 30_000
+            doOutput = true
+            setRequestProperty("Content-Type", "application/json")
+            setRequestProperty("Accept", "application/json, multipart/form-data")
+            setRequestProperty("Cookie", connection.cookie)
+        }
+        try {
+            val request = JSONObject()
+                .put("type", "client-request")
+                .put("rpcId", UUID.randomUUID().toString())
+                .put("method", "workspaceFiles/readBytes")
+                .put("payload", JSONObject().put("args", args))
+            conn.outputStream.use { it.write(request.toString().toByteArray(Charsets.UTF_8)) }
+            val code = conn.responseCode
+            val stream = if (code in 200..299) conn.inputStream else conn.errorStream
+            val raw = stream?.use { it.readBytes() } ?: ByteArray(0)
+            if (code !in 200..299) {
+                throw IOException("HTTP $code: ${String(raw, Charsets.UTF_8).take(200)}")
+            }
+            val contentType = conn.contentType ?: ""
+            val envelopeText: String
+            var bytes: ByteArray? = null
+            if (contentType.startsWith("multipart/")) {
+                val parsed = parseReadBytesMultipart(contentType, raw)
+                    ?: throw IOException("workspaceFiles/readBytes: 无法解析 multipart 响应")
+                envelopeText = parsed.metadataJson
+                    ?: throw IOException("workspaceFiles/readBytes: 缺少 metadata")
+                bytes = parsed.bytes
+            } else {
+                envelopeText = String(raw, Charsets.UTF_8)
+            }
+            val envelope = JSONObject(envelopeText)
+            val result = envelope.optJSONObject("result")
+                ?: throw IOException("DSH response missing result")
+            if (!result.optBoolean("ok", false)) {
+                throw IOException("DSH error: ${result.opt("error") ?: result.toString().take(200)}")
+            }
+            val value = result.optJSONObject("value") ?: JSONObject()
+            DshWorkspaceFileBytes(
+                data = bytes ?: ByteArray(0),
+                eof = value.optBoolean("eof", true),
+                offset = value.optInt("offset", 0),
+                absolutePath = value.optString("absolutePath").takeIf { it.isNotBlank() },
+                totalBytes = if (value.has("bytes")) value.optLong("bytes") else null,
+            )
+        } finally {
+            conn.disconnect()
+        }
+    }
+
     suspend fun workspaceFilesSearch(scopeId: String, query: String): DshWorkspaceSearchResult =
         withContext(Dispatchers.IO) {
             val request = JSONObject()
@@ -567,6 +637,15 @@ data class DshWorkspaceFileText(
     val eof: Boolean,
     val offset: Int,
     val bytes: Long?,
+)
+
+/** Raw bytes read through the multipart `workspaceFiles/readBytes` Remote. */
+data class DshWorkspaceFileBytes(
+    val data: ByteArray,
+    val eof: Boolean,
+    val offset: Int,
+    val absolutePath: String?,
+    val totalBytes: Long?,
 )
 
 data class DshWorkspaceSearchMatch(

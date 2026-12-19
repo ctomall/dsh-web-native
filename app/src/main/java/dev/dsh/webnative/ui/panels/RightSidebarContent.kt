@@ -1,6 +1,8 @@
 package dev.dsh.webnative.ui.panels
 
+import android.graphics.BitmapFactory
 import android.util.Log
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -42,9 +44,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.input.ImeAction
@@ -482,6 +487,7 @@ private fun WorkspaceFilePreview(
     path: String,
     onBack: () -> Unit,
 ) {
+    val previewKind = filePreviewKind(path)
     var loadedText by remember(path) { mutableStateOf("") }
     var eof by remember(path) { mutableStateOf(true) }
     var nextOffset by remember(path) { mutableStateOf(1) }
@@ -489,11 +495,33 @@ private fun WorkspaceFilePreview(
     var error by remember(path) { mutableStateOf<String?>(null) }
     var moreLoading by remember(path) { mutableStateOf(false) }
     var moreError by remember(path) { mutableStateOf<String?>(null) }
+    var imageBitmap by remember(path) { mutableStateOf<ImageBitmap?>(null) }
+    var imageMeta by remember(path) { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
     LaunchedEffect(scopeId, path) {
         if (connection == null || scopeId.isNullOrBlank()) {
             loading = false
             error = "未连接 DSH"
+        } else if (previewKind == FilePreviewKind.Image) {
+            try {
+                val file = DshApiClient(connection).workspaceFilesReadBytes(scopeId, path)
+                val bitmap = BitmapFactory.decodeByteArray(file.data, 0, file.data.size)
+                if (bitmap == null) {
+                    error = "无法解码图片"
+                } else {
+                    imageBitmap = bitmap.asImageBitmap()
+                    imageMeta = "${file.totalBytes ?: file.data.size.toLong()} 字节 · ${bitmap.width}×${bitmap.height}"
+                }
+                Log.i("DshFiles", "workspaceFiles/readBytes ok: $path bytes=${file.data.size}")
+            } catch (t: Throwable) {
+                error = t.message ?: "读取图片失败"
+                Log.w("DshFiles", "workspaceFiles/readBytes failed: ${t.javaClass.simpleName}: ${t.message}")
+            }
+            loading = false
+        } else if (previewKind == FilePreviewKind.Binary) {
+            // The reference document preview shows an unsupported state for known
+            // binary containers rather than a garbled text page.
+            loading = false
         } else {
             try {
                 val page = DshApiClient(connection).workspaceFilesRead(scopeId, path, limit = FILE_PREVIEW_PAGE_LINES)
@@ -538,52 +566,79 @@ private fun WorkspaceFilePreview(
             else -> Column(
                 modifier = Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp),
             ) {
-                Text(
-                    loadedText.ifEmpty { "(空文件)" },
-                    color = DshColors.labelSecondary,
-                    fontSize = 12.sp,
-                    lineHeight = 18.sp,
-                    fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
-                )
-                if (!eof) {
-                    Spacer(Modifier.height(12.dp))
-                    Box(
-                        modifier = Modifier
-                            .height(32.dp)
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(DshColors.bgLayer3)
-                            .clickable(enabled = !moreLoading) {
-                                moreLoading = true
-                                moreError = null
-                                scope.launch {
-                                    try {
-                                        val page = if (connection != null && scopeId != null) {
-                                            DshApiClient(connection).workspaceFilesRead(scopeId, path, offset = nextOffset, limit = FILE_PREVIEW_PAGE_LINES)
-                                        } else {
-                                            throw IllegalStateException("未连接 DSH")
-                                        }
-                                        loadedText = if (loadedText.isEmpty()) page.text else loadedText + "\n" + page.text
-                                        eof = page.eof
-                                        nextOffset = page.offset + page.lines
-                                    } catch (t: Throwable) {
-                                        moreError = t.message ?: "加载更多失败"
-                                    }
-                                    moreLoading = false
-                                }
-                            }
-                            .padding(horizontal = 12.dp),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text(
-                            if (moreLoading) "加载中…" else "加载更多",
-                            color = DshColors.accent,
-                            fontSize = 12.sp,
-                            lineHeight = 18.sp,
+                if (previewKind == FilePreviewKind.Image) {
+                    if (imageBitmap != null) {
+                        Image(
+                            bitmap = imageBitmap!!,
+                            contentDescription = "图片预览：${path.substringAfterLast('/')}",
+                            contentScale = ContentScale.Fit,
+                            modifier = Modifier.fillMaxWidth(),
                         )
+                        Spacer(Modifier.height(8.dp))
+                        Text(
+                            imageMeta ?: "",
+                            color = DshColors.labelTertiary,
+                            fontSize = 11.sp,
+                            lineHeight = 16.sp,
+                        )
+                    } else {
+                        Text("无法解码图片", color = DshColors.labelTertiary, fontSize = 13.sp, lineHeight = 20.sp)
                     }
-                    if (moreError != null) {
-                        Spacer(Modifier.height(4.dp))
-                        Text("加载更多失败：$moreError", color = DshColors.error, fontSize = 12.sp, lineHeight = 18.sp)
+                } else if (previewKind == FilePreviewKind.Binary) {
+                    Text(
+                        "该文件为二进制格式，暂不支持预览。",
+                        color = DshColors.labelTertiary,
+                        fontSize = 13.sp,
+                        lineHeight = 20.sp,
+                    )
+                } else {
+                    Text(
+                        loadedText.ifEmpty { "(空文件)" },
+                        color = DshColors.labelSecondary,
+                        fontSize = 12.sp,
+                        lineHeight = 18.sp,
+                        fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
+                    )
+                    if (!eof) {
+                        Spacer(Modifier.height(12.dp))
+                        Box(
+                            modifier = Modifier
+                                .height(32.dp)
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(DshColors.bgLayer3)
+                                .clickable(enabled = !moreLoading) {
+                                    moreLoading = true
+                                    moreError = null
+                                    scope.launch {
+                                        try {
+                                            val page = if (connection != null && scopeId != null) {
+                                                DshApiClient(connection).workspaceFilesRead(scopeId, path, offset = nextOffset, limit = FILE_PREVIEW_PAGE_LINES)
+                                            } else {
+                                                throw IllegalStateException("未连接 DSH")
+                                            }
+                                            loadedText = if (loadedText.isEmpty()) page.text else loadedText + "\n" + page.text
+                                            eof = page.eof
+                                            nextOffset = page.offset + page.lines
+                                        } catch (t: Throwable) {
+                                            moreError = t.message ?: "加载更多失败"
+                                        }
+                                        moreLoading = false
+                                    }
+                                }
+                                .padding(horizontal = 12.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(
+                                if (moreLoading) "加载中…" else "加载更多",
+                                color = DshColors.accent,
+                                fontSize = 12.sp,
+                                lineHeight = 18.sp,
+                            )
+                        }
+                        if (moreError != null) {
+                            Spacer(Modifier.height(4.dp))
+                            Text("加载更多失败：$moreError", color = DshColors.error, fontSize = 12.sp, lineHeight = 18.sp)
+                        }
                     }
                 }
             }

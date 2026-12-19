@@ -1675,3 +1675,17 @@
 ### 未做 / 限制
 
 - 未订阅 workspace/follow 增量；无「归档所有会话」及完整视图筛选；无撤销 Toast；running 会话的「停止并归档」分支未真机执行；归档当前选中会话仍停留聊天页。
+
+## 2026-12-19 · 第 114 轮 — 文件字节预览：图片预览 + 二进制占位（v0.111.0）
+
+### 本轮完成
+
+- 发现 `workspaceFiles/readBytes` 回 multipart（bytes-0 原始字节 + metadata 的 server-response envelope）；新增 `DshMultipart.parseReadBytesMultipart` 纯函数与 `DshApiClient.workspaceFilesReadBytes(scopeId, path, maxBytes?)`，返回 `DshWorkspaceFileBytes`。
+- 新增 `filePreviewKind(path)`：png/jpg/jpeg/gif/webp/bmp → Image；参考 unviewable.ts 的二进制容器列表 → Binary；其余 Text。
+- WorkspaceFilePreview：Image 走 readBytes → BitmapFactory → Image 全宽 Fit + 「字节数 · 宽×高」；Binary 显示「该文件为二进制格式，暂不支持预览。」；文本分页原样。
+- 真机 emulator-5556：临时 preview-test.png（244496 字节 1080×2400）→ `DshFiles: workspaceFiles/readBytes ok … bytes=244496`，UI 「图片预览：preview-test.png」「244496 字节 · 1080×2400」，截图 chat-v110-image-preview.png；临时 zip → 二进制占位，截图 chat-v110-binary-preview.png；验证后已删临时文件。
+- 42 单测（+6：DshMultipartTest×3、FilePreviewKindTest×3）+ assembleDebug 通过；新增文档 FILE-BYTES-PREVIEW.md；README v0.111.0/code112；v0.111.0（versionCode 112）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 只支持 BitmapFactory 可解码位图（不含 svg/tiff/heic/avif）；无 watch 自动刷新/多标签/文档渲染；readBytes 只整文件读（≤32MiB）。

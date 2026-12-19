@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.111.0 — 2026-12-19
+
+- 文件预览：接入 multipart `workspaceFiles/readBytes`；图片（png/jpg/jpeg/gif/webp/bmp）用 BitmapFactory 原生渲染 + 宽高/字节信息；参考 unviewable 列表的二进制容器显示「暂不支持预览」占位；42 单测。
+
 ## v0.110.0 — 2026-12-19
 
 - 会话管理 v1：侧栏会话行 … 菜单（置顶/取消置顶、重命名、归档/取消归档）；置顶排前 + pin 标记；已归档会话移出列表并进入可展开「已归档（N）」区；归档确认（运行中停止并归档）；workspace/pinSession 等 4 个 RPC 接入，baseline 解析 pinnedSessionIds/archivedSessionIds；36 单测；真机走查 pin→archive→unarchive→unpin。

@@ -1,0 +1,30 @@
+package dev.dsh.webnative.ui.panels
+
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+class FilePreviewKindTest {
+    @Test
+    fun imageSuffixesUseTheImagePreview() {
+        assertEquals(FilePreviewKind.Image, filePreviewKind("docs/shot.png"))
+        assertEquals(FilePreviewKind.Image, filePreviewKind("a.b.JPG"))
+        assertEquals(FilePreviewKind.Image, filePreviewKind("C:\\tmp\\x.webp"))
+        assertEquals(FilePreviewKind.Image, filePreviewKind("anim.gif"))
+    }
+
+    @Test
+    fun knownBinaryContainersGetTheUnsupportedState() {
+        assertEquals(FilePreviewKind.Binary, filePreviewKind("build/app.apk.zip"))
+        assertEquals(FilePreviewKind.Binary, filePreviewKind("music.mp3"))
+        assertEquals(FilePreviewKind.Binary, filePreviewKind("report.docx"))
+        assertEquals(FilePreviewKind.Binary, filePreviewKind("clips/a.mp4"))
+    }
+
+    @Test
+    fun textAndUnknownSuffixesKeepTheTextPager() {
+        assertEquals(FilePreviewKind.Text, filePreviewKind("README.md"))
+        assertEquals(FilePreviewKind.Text, filePreviewKind("src/Main.kt"))
+        assertEquals(FilePreviewKind.Text, filePreviewKind("Makefile"))
+        assertEquals(FilePreviewKind.Text, filePreviewKind("notes.unknown"))
+    }
+}
