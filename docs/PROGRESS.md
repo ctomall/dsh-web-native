@@ -885,3 +885,16 @@
 ### 未做 / 限制
 
 - 固定 800ms 后 reconnect 不是命令完成信号：长命令 800ms 后才输出仍会被漏；短暂多一次 attach。xterm/DSR/宽字符/多终端等同 v0.47 文档。
+
+## 2026-12-19 · 第 49 轮 — 侧栏会话搜索接 session/search（v0.49.0）
+
+### 本轮完成
+
+- 从 session-controller schema 得到 `session/search {request:{query}}` → `items[{sessionId,snippet}],hasMore`；新增 DshApiClient.sessionSearch + DshSessionSearchHit/Result。
+- SidebarDrawer 接收 connection；LaunchedEffect(searchOpen,query,connection) 250ms debounce → search；hits 合并本地标题过滤（不丢原本地过滤）。SessionRow 支持 optional snippet（命中行 46 高，title14/20 + snippet11/16）。
+- 真机：搜索 `wstest` → Host 返回 `gateway/internal: session search failed: ... session-query index with openAt "never"` → 侧栏提示「内容搜索不可用，仅按标题筛选」；搜 `dsh` 隐藏键盘后仍显示未标题匹配 `用安卓原生复刻 dsh 手机端`，截图 `chat-v49-sidebar-search.png`。23 单测 + build 过。
+- 新文档 `SESSION-SEARCH.md`；v0.49.0（versionCode 50）bump + CHANGELOG，待发版。
+
+### 未做 / 未验证
+
+- 该 Host 禁用了内容索引，snippet 渲染未真实验证；hasMore 未翻页；wstest 无本地命中时空白无空态；搜索 loading/error 非列表内状态。

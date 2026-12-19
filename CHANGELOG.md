@@ -2,6 +2,11 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.49.0 — 2026-12-19
+
+- 侧栏会话搜索接 `session/search`：250ms debounce、内容命中 snippet 行、本地标题过滤保留、索引不可用提示。
+- 隔离 host 索引 openAt "never" 不可用；dsh 标题过滤真机验证；23 单测。
+
 ## v0.48.0 — 2026-12-19
 
 - 终端发送命令后 800ms 重新 attach 取 snapshot，修复最新输出不可见；真机 echo v48check 出现回显+输出两条并截图。

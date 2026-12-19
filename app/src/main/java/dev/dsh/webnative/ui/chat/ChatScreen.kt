@@ -543,6 +543,7 @@ fun ChatScreen(
                 onMoreClick = { ui = ui.openAccountMenu() },
                 onAutomationClick = { ui = ui.openAutomation() },
                 onPluginsClick = { ui = ui.openPlugins() },
+                connection = connection,
             )
         }
 

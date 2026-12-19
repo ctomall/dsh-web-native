@@ -331,6 +331,21 @@ class DshApiClient(private val connection: DshConnection) {
             parseTerminalInfo(value) ?: error("terminal/create 返回缺少 id")
         }
 
+    suspend fun sessionSearch(query: String): DshSessionSearchResult =
+        withContext(Dispatchers.IO) {
+            val args = JSONObject().put("request", JSONObject().put("query", query))
+            val value = rpc("session/search", args)
+            val arr = value.optJSONArray("items") ?: JSONArray()
+            val out = mutableListOf<DshSessionSearchHit>()
+            for (i in 0 until arr.length()) {
+                val o = arr.optJSONObject(i) ?: continue
+                val sid = o.optString("sessionId", "")
+                if (sid.isBlank()) continue
+                out += DshSessionSearchHit(sid, o.optString("snippet", ""))
+            }
+            DshSessionSearchResult(out, value.optBoolean("hasMore", false))
+        }
+
     private fun parseTerminalInfo(t: JSONObject): DshTerminalInfo? {
         val id = t.optString("id", "")
         if (id.isBlank()) return null
@@ -384,4 +399,14 @@ data class DshTerminalInfo(
     val cols: Int,
     val rows: Int,
     val state: String,
+)
+
+data class DshSessionSearchHit(
+    val sessionId: String,
+    val snippet: String,
+)
+
+data class DshSessionSearchResult(
+    val hits: List<DshSessionSearchHit>,
+    val hasMore: Boolean,
 )

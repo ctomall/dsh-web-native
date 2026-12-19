@@ -22,6 +22,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -40,6 +41,10 @@ import androidx.compose.ui.unit.sp
 import dev.dsh.webnative.ui.icons.DshBrand
 import dev.dsh.webnative.ui.icons.DshIcons
 import dev.dsh.webnative.ui.theme.DshColors
+import dev.dsh.webnative.data.DshApiClient
+import dev.dsh.webnative.data.DshConnection
+import dev.dsh.webnative.data.DshSessionSearchHit
+import kotlinx.coroutines.delay
 
 private val SidebarBackground = Color(0xFF1B1B1C)
 private val NewSessionFill = Color(0xFF43454A)
@@ -81,12 +86,46 @@ fun SidebarDrawer(
     onMoreClick: () -> Unit = {},
     onAutomationClick: () -> Unit = {},
     onPluginsClick: () -> Unit = {},
+    connection: DshConnection? = null,
 ) {
     val swallowInteraction = remember { MutableInteractionSource() }
     val sessionRows = sessions ?: SIDEBAR_SESSIONS
     var searchOpen by remember { mutableStateOf(false) }
     var query by remember { mutableStateOf("") }
-    val shownSessions = if (query.isBlank()) sessionRows else sessionRows.filter { it.title.contains(query, ignoreCase = true) }
+    var searchHits by remember { mutableStateOf<List<DshSessionSearchHit>>(emptyList()) }
+    var searchLoading by remember { mutableStateOf(false) }
+    var searchError by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(searchOpen, query, connection) {
+        val q = query.trim()
+        if (!searchOpen || q.isEmpty()) {
+            searchHits = emptyList()
+            searchLoading = false
+            searchError = null
+            return@LaunchedEffect
+        }
+        delay(250)
+        if (connection == null) {
+            searchHits = emptyList()
+            searchError = "未连接"
+            searchLoading = false
+            return@LaunchedEffect
+        }
+        searchLoading = true
+        searchError = null
+        try {
+            searchHits = DshApiClient(connection).sessionSearch(q).hits
+        } catch (t: Throwable) {
+            searchHits = emptyList()
+            searchError = t.message ?: "搜索失败"
+        }
+        searchLoading = false
+    }
+    val hitBySession = searchHits.associateBy { it.sessionId }
+    val shownSessions = if (query.isBlank()) sessionRows else {
+        val local = sessionRows.filter { it.title.contains(query, ignoreCase = true) }
+        val content = sessionRows.filter { hitBySession.containsKey(it.id) }
+        (local + content).distinctBy { it.id }
+    }
     val activeSessionId = selectedSessionId ?: if (sessions == null) sessionRows.firstOrNull()?.id else null
     Column(
         modifier = modifier
@@ -113,11 +152,21 @@ fun SidebarDrawer(
             },
             onQueryChange = { query = it },
         )
+        if (searchOpen && query.isNotBlank() && (searchLoading || searchError != null)) {
+            Text(
+                text = if (searchLoading) "正在搜索会话内容…" else "内容搜索不可用，仅按标题筛选",
+                color = DshColors.labelTertiary,
+                fontSize = 11.sp,
+                lineHeight = 16.sp,
+                modifier = Modifier.padding(start = 10.dp, end = 10.dp, top = 2.dp, bottom = 2.dp),
+            )
+        }
         WorkspaceAndSessions(
             modifier = Modifier.weight(1f).fillMaxWidth(),
             sessions = shownSessions,
             selectedSessionId = activeSessionId,
             onSessionClick = onSessionClick,
+            snippets = hitBySession.mapValues { it.value.snippet },
         )
         BottomMoreRow(onClick = onMoreClick)
         Spacer(Modifier.height(4.dp))
@@ -330,6 +379,7 @@ private fun WorkspaceAndSessions(
     sessions: List<SidebarSessionItem>,
     selectedSessionId: String?,
     onSessionClick: (String) -> Unit = {},
+    snippets: Map<String, String> = emptyMap(),
 ) {
     Column(modifier.verticalScroll(rememberScrollState())) {
         SIDEBAR_WORKSPACES.forEachIndexed { index, name ->
@@ -338,7 +388,12 @@ private fun WorkspaceAndSessions(
         }
         sessions.forEach { item ->
             Spacer(Modifier.height(2.dp))
-            SessionRow(item.title, selected = item.id == selectedSessionId, onClick = { onSessionClick(item.id) })
+            SessionRow(
+                item.title,
+                selected = item.id == selectedSessionId,
+                snippet = snippets[item.id],
+                onClick = { onSessionClick(item.id) },
+            )
         }
         Spacer(Modifier.height(16.dp))
     }
@@ -395,24 +450,52 @@ private fun RowIcon(icon: ImageVector, description: String) {
 }
 
 @Composable
-private fun SessionRow(title: String, selected: Boolean, onClick: () -> Unit = {}) {
+private fun SessionRow(
+    title: String,
+    selected: Boolean,
+    snippet: String? = null,
+    onClick: () -> Unit = {},
+) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(32.dp)
+            .height(if (snippet == null) 32.dp else 46.dp)
             .clip(RoundedCornerShape(12.dp))
             .background(if (selected) Color.White.copy(alpha = 0.08f) else Color.Transparent)
             .clickable(onClick = onClick),
     ) {
-        Text(
-            text = title,
-            color = DshColors.labelPrimary,
-            fontSize = 14.sp,
-            lineHeight = 20.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.align(Alignment.CenterStart).padding(start = 34.dp, end = 36.dp),
-        )
+        if (snippet == null) {
+            Text(
+                text = title,
+                color = DshColors.labelPrimary,
+                fontSize = 14.sp,
+                lineHeight = 20.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.align(Alignment.CenterStart).padding(start = 34.dp, end = 36.dp),
+            )
+        } else {
+            Column(
+                modifier = Modifier.align(Alignment.CenterStart).padding(start = 34.dp, end = 36.dp),
+            ) {
+                Text(
+                    text = title,
+                    color = DshColors.labelPrimary,
+                    fontSize = 14.sp,
+                    lineHeight = 20.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                    text = snippet,
+                    color = DshColors.labelTertiary,
+                    fontSize = 11.sp,
+                    lineHeight = 16.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
         Box(
             modifier = Modifier.align(Alignment.CenterEnd).padding(end = 7.dp).size(24.dp),
             contentAlignment = Alignment.Center,
