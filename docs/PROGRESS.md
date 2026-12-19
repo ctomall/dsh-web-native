@@ -2641,3 +2641,21 @@
 ### 未做 / 限制
 
 - 仅 chat/sidebar/plugins 3 屏；未看 settings/automation/右栏/dialog/键盘/错误态/小屏+1.3 的 dark；定性截图非像素 diff；无录屏。
+
+## 2026-12-20 · 第 174 轮 — 文件预览 OpenDocument（ODT/ODS/ODP）文本提取（v0.171.0）
+
+### 本轮完成
+
+- FilePreviewKind.Odf + ODF_EXTENSIONS={odt,ods,odp}；WorkspaceFilePreview Odf 分支：readBytes → zip content.xml →
+  XmlPullParser：p/h 用 depth，TEXT 事件 append(parser.text)，END p/h 加 \n（支持嵌套 text:span）；
+  log workspaceFiles/odf preview ok bytes=369 chars=37；渲染「OpenDocument · 提取文本（段落）」+ 文本。
+- 试了 parser.nextText() 遇 text:span 抛 END_TAG expected，改 depth 通过。
+- 单测 report.ods 改 report.pages 仍 Binary + 追加 Odf 断言（44 条）。
+- 真机 emulator-5556：PowerShell 生成 369B odt-probe.odt（h + p + 嵌套 span）→ 搜索 probe → 点 200,490 →
+  UI ODT 标题/Hello DSH ODT!/第二段 带 span 的文本。 → 截图 chat-v150-odt-preview.png；删除探针。
+- 44 单测 + assembleDebug；文档 ODF-PREVIEW.md；README v0.171.0/code172；v0.171.0（versionCode 172）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 只 content.xml 段落文本（无样式/表格结构/图片/图表/页眉页脚）；ODS 单元格各自成行；只 odt/ods/odp；
+  空白原始；未测真实导出/加密/损坏；TEXT 可能含排版空白。

@@ -955,6 +955,49 @@ private fun WorkspaceFilePreview(
                 Log.w("DshFiles", "xlsx preview failed: ${t.javaClass.simpleName}: ${t.message}")
             }
             loading = false
+        } else if (previewKind == FilePreviewKind.Odf) {
+            try {
+                val file = DshApiClient(connection).workspaceFilesReadBytes(scopeId, path)
+                val content = ZipInputStream(ByteArrayInputStream(file.data)).use { zip ->
+                    var found: ByteArray? = null
+                    while (true) {
+                        val entry = zip.nextEntry ?: break
+                        if (entry.name.replace('\\', '/') == "content.xml") {
+                            found = zip.readBytes()
+                            break
+                        }
+                    }
+                    found
+                } ?: throw IllegalStateException("ODF 缺少 content.xml")
+                val parser = Xml.newPullParser()
+                parser.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, false)
+                parser.setInput(ByteArrayInputStream(content), "UTF-8")
+                val extracted = StringBuilder()
+                var event = parser.eventType
+                var paragraphDepth = 0
+                while (event != XmlPullParser.END_DOCUMENT) {
+                    val localName = parser.name?.substringAfter(':')
+                    if (event == XmlPullParser.START_TAG) {
+                        if (localName == "p" || localName == "h") paragraphDepth += 1
+                    } else if (event == XmlPullParser.TEXT) {
+                        if (paragraphDepth > 0) extracted.append(parser.text ?: "")
+                    } else if (event == XmlPullParser.END_TAG) {
+                        if (localName == "p" || localName == "h") {
+                            paragraphDepth = (paragraphDepth - 1).coerceAtLeast(0)
+                            extracted.append('\n')
+                        }
+                    }
+                    event = parser.next()
+                }
+                loadedText = extracted.toString().trimEnd('\n')
+                eof = true
+                nextOffset = 1
+                Log.i("DshFiles", "workspaceFiles/odf preview ok: $path bytes=${file.data.size} chars=${loadedText.length}")
+            } catch (t: Throwable) {
+                error = t.message ?: "读取 OpenDocument 失败"
+                Log.w("DshFiles", "odf preview failed: ${t.javaClass.simpleName}: ${t.message}")
+            }
+            loading = false
         } else if (previewKind == FilePreviewKind.Binary) {
             // The reference document preview shows an unsupported state for known
             // binary containers rather than a garbled text page.
@@ -1131,6 +1174,15 @@ private fun WorkspaceFilePreview(
                     Spacer(Modifier.height(8.dp))
                     Text(
                         loadedText.ifEmpty { "(空工作簿)" },
+                        color = DshColors.labelSecondary,
+                        fontSize = 12.sp,
+                        lineHeight = 18.sp,
+                    )
+                } else if (previewKind == FilePreviewKind.Odf) {
+                    Text("OpenDocument · 提取文本（段落）", color = DshColors.labelTertiary, fontSize = 11.sp, lineHeight = 16.sp)
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        loadedText.ifEmpty { "(空文档)" },
                         color = DshColors.labelSecondary,
                         fontSize = 12.sp,
                         lineHeight = 18.sp,

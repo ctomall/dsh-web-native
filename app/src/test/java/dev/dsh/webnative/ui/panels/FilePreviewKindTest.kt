@@ -25,7 +25,7 @@ class FilePreviewKindTest {
     fun knownBinaryContainersGetTheUnsupportedState() {
         assertEquals(FilePreviewKind.Binary, filePreviewKind("build/app.apk.zip"))
         assertEquals(FilePreviewKind.Binary, filePreviewKind("music.mp3"))
-        assertEquals(FilePreviewKind.Binary, filePreviewKind("report.ods"))
+        assertEquals(FilePreviewKind.Binary, filePreviewKind("report.pages"))
         assertEquals(FilePreviewKind.Binary, filePreviewKind("clips/a.mp4"))
     }
 
@@ -39,6 +39,9 @@ class FilePreviewKindTest {
         assertEquals(FilePreviewKind.Pptx, filePreviewKind("A.PPTX"))
         assertEquals(FilePreviewKind.Xlsx, filePreviewKind("book.xlsx"))
         assertEquals(FilePreviewKind.Xlsx, filePreviewKind("A.XLSX"))
+        assertEquals(FilePreviewKind.Odf, filePreviewKind("letter.odt"))
+        assertEquals(FilePreviewKind.Odf, filePreviewKind("sheet.ods"))
+        assertEquals(FilePreviewKind.Odf, filePreviewKind("slides.odp"))
     }
 
     @Test
