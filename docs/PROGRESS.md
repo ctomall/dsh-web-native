@@ -1815,7 +1815,7 @@
   ChatScreen follow 循环 "ws-open" → log ws open -> reload history & projections → refreshToken++（触发 projections+page reload）。
 - 修复后演练：加 REJECT → ws EOF / reconnect attempts → 断线期间 CDP 发 Reply OK3 → 删规则 → 18:47:20 ws open → reload →
   session/page ok records=40 mapped=9 → UI 出现 Reply OK3 / 已完成 / OK3；workspace baseline 恢复。
-- 文档 RECONNECT-DRILL.md；README v0.119.0/code120；42 单测；v0.119.0（versionCode 120）bump + CHANGELOG，待发版。
+- 文档 RECONNECT-DRILL.md；README v0.119.0/code120；42 单测；v0.119.0（versionCode 120）已发布：workflow run `50478232226` 成功；latest manifest 指向 0.119.0（code 120，size 11,531,054，sha256 e8b2fe75…）。
 
 ### 未做 / 限制
 
