@@ -49,7 +49,10 @@ class DshWorkspaceClient(private val connection: DshConnection) {
                     val value = frame.optJSONObject("value") ?: return
                     if (value.optString("type") == "baseline") {
                         baselines.trySend(value)
-                        finish()
+                        // Close the one-shot follow stream after the baseline so
+                        // the host does not keep a subscriber socket open for
+                        // the lifetime of the app.
+                        close()
                     }
                 } catch (t: Throwable) {
                     Log.w("DshWorkspace", "bad ws frame: ${t.javaClass.simpleName}: ${t.message}")

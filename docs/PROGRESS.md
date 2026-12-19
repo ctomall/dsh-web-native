@@ -1386,3 +1386,15 @@
 ### 未做 / 限制
 
 - 是本复刻仓库 Issues 非 DSH 官方反馈；Chrome 首次启动向导挡住，未验证 issue 页加载。
+
+## 2026-12-19 · 第 89 轮 — workspace/follow baseline 后真正关闭 WebSocket（v0.89.0）
+
+### 本轮完成
+
+- 修 DshWorkspaceClient：baseline 后从 finish() 改为 close()，真正 socket.close + channel.close + shutdown，避免 host 订阅泄漏。
+- 真机启动 log baseline ok 8 workspaces，进程仍在无崩溃；28 单测 + build。
+- 追加 WORKSPACES-REAL.md；v0.89.0（versionCode 90）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 仍未做 workspace/follow 增量/重连（一次性 baseline 后断开）。

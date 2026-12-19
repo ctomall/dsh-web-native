@@ -2,6 +2,11 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.89.0 — 2026-12-19
+
+- 修 workspace/follow baseline 后 WebSocket 未真正关闭的泄漏（finish → close）；真机 baseline 回归通过。
+- 28 单测。
+
 ## v0.88.0 — 2026-12-19
 
 - Chat 更多菜单「反馈」打开复刻仓库 GitHub Issues（Intent；log/Toast）；真机确认 Chrome 收到。

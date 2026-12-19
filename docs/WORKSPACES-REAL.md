@@ -29,3 +29,9 @@
 - 真机：首次启动保存 selected_workspace=default-workspace；Home 选 erp → prefs=erp；force-stop/start 后 prefs 仍 erp，再进 Home uiautomator 显示「erp | 标准模式」。
 - 28 单测 + assembleDebug 通过。
 - 限制：仅本地 title，不跨设备；baseline 更换 title/删除 workspace 时回退 default；「添加工作区」仍占位、follow 增量仍未接。
+
+## v0.89.0：workspace/follow 首 baseline 后真正关闭 WebSocket
+- DshWorkspaceClient.onMessage 收 baseline 后之前调 finish()，但 finish() 只关闭 channel/shutdown，不调用 socket.close；ChatScreen 的 finally client.close() 又因 finished==true 直接 return → WebSocket 实际未关闭，host 会保留订阅 socket。
+- 现在 onMessage baseline trySend 后调用 close()（socket.close(1000,"baseline received") + 关闭 channel + shutdown）；onFailure/onClosed 仍走 finish()。
+- 编译后安装真机启动：log baseline ok 8 workspaces，pid 仍在、无崩溃；28 单测 + assembleDebug。
+- 限制：仍未做 follow 增量/重连（现在是一次性 baseline 后断开）。
