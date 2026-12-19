@@ -1185,6 +1185,14 @@ fun ChatScreen(
                     Log.i("DshWorkspace", "workspace/delete ok: $id")
                     refreshWorkspaces(conn)
                 },
+                onMoveWorkspace = { name, beforeName ->
+                    val conn = connection ?: throw IllegalStateException("未连接 DSH")
+                    val id = workspaceIds[name] ?: throw IllegalStateException("找不到工作区：$name")
+                    val beforeId = beforeName?.let { workspaceIds[it] ?: throw IllegalStateException("找不到工作区：$it") }
+                    val ids = DshApiClient(conn).workspaceInsertBefore(id, beforeId)
+                    Log.i("DshWorkspace", "workspace/insertBefore ok: $name before=$beforeName order=${ids.size}")
+                    refreshWorkspaces(conn)
+                },
             )
         }
 

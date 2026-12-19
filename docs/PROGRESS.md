@@ -1788,3 +1788,19 @@
 ### 未做 / 限制
 
 - 非默认工作区行无 new-chat 图标（按参考测量只有默认行有）；未做排序/order 帧和同名冲突错误验证。
+
+## 2026-12-19 · 第 121 轮 — 工作区排序：上移/下移（insertBefore，v0.118.0）
+
+### 本轮完成
+
+- DshApiClient.workspaceInsertBefore(workspaceId, beforeWorkspaceId?) → workspace/insertBefore，返回 workspaceIds；
+- SidebarDrawer onMoveWorkspace 回调 + 工作区菜单按位置插入「上移」/「下移」（下移 before=workspaces[index+2]，最后→null）；workspaceMoveError 菜单内显示；
+- ChatScreen onMoveWorkspace: title→id，insertBefore，log，refreshWorkspaces（order 帧也会触发 baseline）。
+- 真机 emulator-5556：erp index0 菜单只有下移 → 点下移 → insertBefore ok before=llama·cesi → 顺序 llama·erp|erp|llama·cesi…；
+  erp 现 index1 菜单有上移/下移 → 上移 → before=llama·erp → 回原始顺序。截图 chat-v115-workspace-order-menu.png；
+  42 单测 + assembleDebug 通过。
+- 文档 WORKSPACE-ORDER.md；README v0.118.0/code119；v0.118.0（versionCode 119）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 只做菜单逐项上移/下移，无拖拽；before=null 路径未真机验证；同名冲突错误未验证。

@@ -125,6 +125,7 @@ fun SidebarDrawer(
     onRenameWorkspace: suspend (String, String) -> String = { _, title -> title },
     onDeleteWorkspace: suspend (String) -> Unit = {},
     onWorkspaceNewChat: (String) -> Unit = {},
+    onMoveWorkspace: suspend (String, String?) -> Unit = { _, _ -> },
 ) {
     val swallowInteraction = remember { MutableInteractionSource() }
     val sessionRows = sessions ?: SIDEBAR_SESSIONS
@@ -148,6 +149,7 @@ fun SidebarDrawer(
     var workspaceRenameError by remember { mutableStateOf<String?>(null) }
     var workspaceDeleteTarget by remember { mutableStateOf<String?>(null) }
     var workspaceDeleteError by remember { mutableStateOf<String?>(null) }
+    var workspaceMoveError by remember { mutableStateOf<String?>(null) }
     var workspaceBusy by remember { mutableStateOf(false) }
     val renameScope = rememberCoroutineScope()
     LaunchedEffect(searchOpen, query, connection) {
@@ -231,7 +233,7 @@ fun SidebarDrawer(
             onOpenMenu = { item -> menuTarget = item },
             workspaces = workspaceRows,
             defaultWorkspace = defaultWorkspace,
-            onWorkspaceMenu = { name -> workspaceMenuTarget = name },
+            onWorkspaceMenu = { name -> workspaceMenuTarget = name; workspaceMoveError = null },
             onWorkspaceNewChat = onWorkspaceNewChat,
         )
         BottomMoreRow(onClick = onMoreClick)
@@ -435,6 +437,40 @@ fun SidebarDrawer(
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
                 )
+                val wsIndex = workspaceRows.indexOf(wsMenu)
+                if (wsIndex > 0) {
+                    SessionMenuRow("上移") {
+                        workspaceMenuTarget = null
+                        renameScope.launch {
+                            try {
+                                onMoveWorkspace(wsMenu, workspaceRows[wsIndex - 1])
+                            } catch (t: Throwable) {
+                                workspaceMoveError = t.message ?: "上移失败"
+                            }
+                        }
+                    }
+                }
+                if (wsIndex >= 0 && wsIndex < workspaceRows.lastIndex) {
+                    SessionMenuRow("下移") {
+                        workspaceMenuTarget = null
+                        renameScope.launch {
+                            try {
+                                onMoveWorkspace(wsMenu, workspaceRows.getOrNull(wsIndex + 2))
+                            } catch (t: Throwable) {
+                                workspaceMoveError = t.message ?: "下移失败"
+                            }
+                        }
+                    }
+                }
+                if (workspaceMoveError != null) {
+                    Text(
+                        "移动失败：$workspaceMoveError",
+                        color = DshColors.error,
+                        fontSize = 11.sp,
+                        lineHeight = 16.sp,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                    )
+                }
                 SessionMenuRow("重命名工作区") {
                     workspaceMenuTarget = null
                     workspaceRenameTarget = wsMenu

@@ -317,6 +317,19 @@ class DshApiClient(private val connection: DshConnection) {
         value.optJSONObject("workspace")?.optString("title", "")?.ifBlank { title } ?: title
     }
 
+    /**
+     * Move a Workspace within the durable registry order. A null
+     * [beforeWorkspaceId] appends it at the end (Host `insertBefore` semantics);
+     * returns the complete resulting workspaceIds order.
+     */
+    suspend fun workspaceInsertBefore(workspaceId: String, beforeWorkspaceId: String?): List<String> =
+        withContext(Dispatchers.IO) {
+            val request = JSONObject().put("workspaceId", workspaceId)
+            if (beforeWorkspaceId != null) request.put("beforeWorkspaceId", beforeWorkspaceId)
+            val value = rpc("workspace/insertBefore", JSONObject().put("request", request))
+            stringArray(value, "workspaceIds")
+        }
+
     /** Remove a Workspace from the registry (its folder and sessions stay). */
     suspend fun workspaceDelete(workspaceId: String): Boolean = withContext(Dispatchers.IO) {
         val value = rpc(
