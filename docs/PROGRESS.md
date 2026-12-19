@@ -1210,7 +1210,7 @@
 
 - dsh_ui_prefs 新 key selected_mode；modeRestored 门控：启动读 saved → ui.copy(selectedMode=saved) → 再允许写回，避免默认标准模式覆盖。
 - 真机：Home 选极简模式 → prefs selected_mode=极简模式；重启再次进 Home uiautomator 显示极简模式；随后手动切回标准模式确认 prefs 为 标准模式。26 单测 + build。
-- 追加 HOME-SEND.md；v0.74.0（versionCode 75）bump + CHANGELOG，待发版。
+- 追加 HOME-SEND.md；v0.74.0（versionCode 75）已发布：workflow run `50443037236` 成功；latest manifest 指向 0.74.0（code 75，size 11,448,934）。
 
 ### 未做 / 限制
 
