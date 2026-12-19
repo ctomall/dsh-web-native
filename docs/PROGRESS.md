@@ -1178,3 +1178,16 @@
 ### 未做 / 限制
 
 - sessions 列表不立刻追加（下次开侧栏刷新）；无确认/loading/防连点，发送中 fork 未取消 sending；只支持最新完整轮边界，无 atSeq/标题分支标记。
+
+## 2026-12-19 · 第 72 轮 — fork 后立即刷新列表与清理旧流状态（v0.72.0）
+
+### 本轮完成
+
+- fork 成功追加 listSessions → ui.selectSession(newId).copy(sessions=latest)（失败不影响导航，fail-soft）；log fork list refresh ok N。
+- 清 sendingSessionId（若等于源）与 streamingText；分支行换 DshIcons.branchOutlineRegular。
+- 真机：f32ae7b8 → 再次 fork 2c6bc2d8…；紧接着 log list refresh ok 16 sessions。26 单测 + build。
+- 追加 SESSION-FORK.md；v0.72.0（versionCode 73）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 仍无确认/loading/防连点/自定义 atSeq；fork 仍复制源标题，无分支 UI 标记。

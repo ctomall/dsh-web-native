@@ -770,10 +770,18 @@ fun ChatScreen(
                     }
                     composerScope.launch {
                         try {
-                            val newId = DshApiClient(conn).sessionFork(sourceId)
+                            val api = DshApiClient(conn)
+                            val newId = api.sessionFork(sourceId)
                             Log.i("DshBackend", "session/fork ok: $sourceId -> $newId")
+                            val latest = runCatching { api.listSessions() }.getOrNull()
+                            if (latest != null) {
+                                Log.i("DshBackend", "session/fork list refresh ok: ${latest.size} sessions")
+                            }
+                            if (sendingSessionId == sourceId) sendingSessionId = null
+                            streamingText = ""
                             Toast.makeText(context, "已创建分支会话", Toast.LENGTH_SHORT).show()
-                            ui = ui.selectSession(newId)
+                            val selected = ui.selectSession(newId)
+                            ui = if (latest != null) selected.copy(sessions = latest) else selected
                         } catch (t: Throwable) {
                             Log.w("DshBackend", "session/fork failed: ${t.javaClass.simpleName}: ${t.message}")
                             Toast.makeText(context, "创建分支会话失败：${t.message}", Toast.LENGTH_SHORT).show()
@@ -2117,7 +2125,7 @@ private fun ChatMoreMenu(state: ChatUiState, onDismiss: () -> Unit, onForkSessio
             clipboard.setText(AnnotatedString(sessionId))
             onDismiss()
         }
-        MoreMenuRow("创建分支会话", DshIcons.copyOutlineRegular) {
+        MoreMenuRow("创建分支会话", DshIcons.branchOutlineRegular) {
             onDismiss()
             onForkSession()
         }

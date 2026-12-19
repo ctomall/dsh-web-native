@@ -31,3 +31,10 @@
 - 无确认 dialog / 进行中 loading 状态 / 防连续点击；fork 时如正在发送未强制取消旧 sendingSessionId（v1 未处理）。
 - 只支持最新完整轮边界；不支持自定义 atSeq、side origin、选择指定消息 fork。
 - fork 后 title 来自 projections（host 复制的源标题），不是新名称；UI 没有显式「分支」标记。
+
+## v0.72.0：fork 之后立即刷新 session 列表 + 清理旧流状态 + 分支图标
+- 成功 `sessionFork` 后追加 `api.listSessions()`；成功 log `session/fork list refresh ok: N sessions`；把最新列表写回 `ui.selectSession(newId).copy(sessions=latest)`，不再等下次打开侧栏。取列表失败不影响已成功的 fork 导航（fail-soft）。
+- fork 成功时若 `sendingSessionId == sourceId` 清空 sending 并 `streamingText=""`，避免旧会话流状态带到分支。
+- 「创建分支会话」行图标从复制图标换成 `DshIcons.branchOutlineRegular`（现有 branch 图标）。
+- 真机：重启后当前分支 f32ae7b8 → 再次 fork → `session/fork ok: … -> session-2c6bc2d8-9652-46a8-9340-e842e1f787db`，紧接着 `session/fork list refresh ok: 16 sessions`；26 单测 + build 通过。
+- 未变限制：仍无确认/loading/防连点/自定义 atSeq；fork 继续复制源标题，无「分支」UI标记。
