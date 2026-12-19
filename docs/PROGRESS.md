@@ -3071,7 +3071,7 @@
   已完成14秒、分支、已读取 upload-probe.txt 全文如下（折两行）、hello attachment 代码块；composer 占位截断、底部统计截断；
   无重叠但末尾大量省略。tap46,48 → dark/24-sidebar-small-1.3.png：商标放大/新会话/插件/自动化任务等可读无重叠。
 - 恢复 font1.0、wm reset→1080x2400、density reset→420、night no、重启；读回 1.0/1080x2400/420/Night mode:no。
-- ACCEPT-DARK-THEME.md 更新（小屏 1.3+dark chat/sidebar）；无代码改动；README v0.200.0/code201；v0.200.0（versionCode 201）bump + CHANGELOG，待发版。
+- ACCEPT-DARK-THEME.md 更新（小屏 1.3+dark chat/sidebar）；无代码改动；README v0.200.0/code201；v0.200.0（versionCode 201）已发布：workflow run `50541085785` 成功；latest manifest 指向 0.200.0（code 201，size 11,760,522，sha256 1979e323…）。
 
 ### 未做 / 限制
 
