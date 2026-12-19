@@ -1735,7 +1735,7 @@
 - 真机 emulator-5556（V4-Pro，58fb session）：CDP 发 prompt 让模型用 pwsh echo hi；logcat tool/call seq43→job→tool/result seq46→stream→turn/end；
   UI 出现「执行了命令等 1 项 ›」；点开 dialog 显示 pwsh / 参数 {"command":"echo hi","description":"Echo hi"} / 结果 hi；
   点展开变收起；截图 chat-v112-tool-details.png。42 单测 + assembleDebug 通过。
-- 文档 TOOL-DETAILS.md；README v0.114.0/code115；v0.114.0（versionCode 115）bump + CHANGELOG，待发版。
+- 文档 TOOL-DETAILS.md；README v0.114.0/code115；v0.114.0（versionCode 115）已发布：workflow run `50474191924` 成功；latest manifest 指向 0.114.0（code 115，size 11,514,670，sha256 de381eaf…）。
 
 ### 未做 / 限制
 
