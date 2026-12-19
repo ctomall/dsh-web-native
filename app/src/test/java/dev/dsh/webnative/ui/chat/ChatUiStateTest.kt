@@ -165,4 +165,12 @@ class ChatUiStateTest {
         assertEquals("新的一条消息", appended.text)
         assertEquals("21:31", appended.time)
     }
+
+    @Test
+    fun switchingSessionResetsSelectedModelButKeepingSameSessionPreservesIt() {
+        val state = ChatUiState(selectedSessionId = "a").selectModel("demo-model")
+        assertEquals("demo-model", state.selectedModel)
+        assertEquals("demo-model", state.selectSession("a").selectedModel)
+        assertEquals(null, state.selectSession("b").selectedModel)
+    }
 }

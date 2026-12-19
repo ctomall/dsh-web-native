@@ -170,6 +170,7 @@ data class ChatUiState(
             historyRecords = if (changed) emptyList() else historyRecords,
             historyLoading = if (changed) true else historyLoading,
             historyError = if (changed) null else historyError,
+            selectedModel = if (changed) null else selectedModel,
         )
     }
 

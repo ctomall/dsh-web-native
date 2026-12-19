@@ -1480,3 +1480,15 @@
 ### 未做 / 限制
 
 - 同 REQUIREMENTS-95 的未达成项；目标仍 active。
+
+## 2026-12-19 · 第 97 轮 — 切换会话清 selectedModel 显示（v0.97.0）
+
+### 本轮完成
+
+- ChatUiState.selectSession(changed) 新增 selectedModel=null；同 session 保留。修复切换会话仍显示上一会话所选模型。
+- 新增 ChatUiStateTest 1 条（29 全过）；assembleDebug；真机安装启动 pid 正常。
+- 新文档 SESSION-MODEL-RESET.md；README 状态同步；v0.97.0（versionCode 98）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 未从 host 读回新会话已选模型（投影无该字段，且 host 无路由）；只清旧显示。
