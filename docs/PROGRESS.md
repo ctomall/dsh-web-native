@@ -1911,7 +1911,7 @@
 - 亮度采样 (330,400)：关闭 255→打开 126；关闭过渡 13 帧中间值 128,131,149,164,183,199,212,232,238,246,248,251,255；
   打开 253→126 只一帧跳变（中间帧丢）。视频 v0.125-motion-360x800.mp4 + 14 张 close 帧。
 - 另试 animator_duration_scale=5 + screencap 循环（~220ms/张）：只抓到 0→.82→1，未能确认按比例放慢。
-- 文档 MOTION-RECORDING.md；MOTION.md 追加指向；README v0.125.0/code126；v0.125.0（versionCode 126）bump + CHANGELOG（docs-only），待发版。
+- 文档 MOTION-RECORDING.md；MOTION.md 追加指向；README v0.125.0/code126；v0.125.0（versionCode 126）已发布：workflow run `50483571498` 成功；latest manifest 指向 0.125.0（code 126，size 11,547,438，sha256 1895abc7…）。
 
 ### 未做 / 限制
 
