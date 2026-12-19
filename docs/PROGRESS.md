@@ -813,7 +813,7 @@
 - 新 assistantStreamTextChunk：text-delta → text；text-chunks → texts[] 拼接；reasoning/finish 返回空。
 - ChatScreen WS 循环：start 清空 streamingText；chunk 追加文本并 log `stream text len=N`；assistant/message 或 turn/end 清空；streamingText 非空时 TimelineContent 末尾追加临时 `ChatTimelineItem.Assistant("ws-streaming", ...)`，final assistant/message 到达由正式时间线替换。
 - 新增 DshRealtimeTest 3 条（纯字符串重载避开 android.jar JSONObject stub）；总单测 **23 条**全过。真机抓到 stream start/end attempt=27/28/29（host 无 API key 故全是错误 finish，无 text-delta）；没有实证逐 token 文本。
-- 更新 BACKEND-REALTIME.md；v0.43.0（versionCode 44）bump + CHANGELOG，待发版。
+- 更新 BACKEND-REALTIME.md；v0.43.0（versionCode 44）已发布：workflow run `50421745039` 成功；latest manifest 指向 0.43.0（code 44，size 11,383,398）。
 
 ### 未做 / 下轮
 
