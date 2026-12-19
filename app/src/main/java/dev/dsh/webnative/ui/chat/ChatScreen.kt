@@ -2101,7 +2101,10 @@ private fun ChatMoreMenu(state: ChatUiState, onDismiss: () -> Unit, onForkSessio
             .padding(4.dp),
     ) {
         MoreMenuRow("复制会话为 Markdown", DshIcons.copyOutlineRegular) {
-            clipboard.setText(AnnotatedString(sessionMarkdown(state)))
+            val markdown = sessionMarkdown(state)
+            clipboard.setText(AnnotatedString(markdown))
+            Log.i("DshClipboard", "copied session markdown chars=${markdown.length}")
+            Toast.makeText(exportContext, "已复制会话 Markdown", Toast.LENGTH_SHORT).show()
             onDismiss()
         }
         MoreMenuRow("下载 Session 日志", Icons.Outlined.Download) {
@@ -2149,6 +2152,8 @@ private fun ChatMoreMenu(state: ChatUiState, onDismiss: () -> Unit, onForkSessio
         MoreMenuRow("复制 Session ID", DshIcons.copyOutlineRegular) {
             val sessionId = state.selectedSessionId ?: "session-${state.title.hashCode().toUInt()}"
             clipboard.setText(AnnotatedString(sessionId))
+            Log.i("DshClipboard", "copied session id len=${sessionId.length}")
+            Toast.makeText(exportContext, "已复制 Session ID", Toast.LENGTH_SHORT).show()
             onDismiss()
         }
         MoreMenuRow("创建分支会话", DshIcons.branchOutlineRegular) {

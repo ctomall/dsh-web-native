@@ -1215,3 +1215,15 @@
 ### 未做 / 限制
 
 - 只本地 label（仍仅映射5个已知 id）；不跨设备；草稿和其它 Home 状态未持久化。
+
+## 2026-12-19 · 第 75 轮 — Chat 更多菜单复制反馈（v0.75.0）
+
+### 本轮完成
+
+- 「复制会话为 Markdown」→ clipboard setText + log chars + Toast「已复制会话 Markdown」；「复制 Session ID」→ log len + Toast。
+- 真机：更多操作点 Markdown → DshClipboard chars=251；再开菜单点 Session ID → len=44；截图 chat-v75-copy-toast.png。26 单测 + build。
+- 新文档 CHAT-COPY-FEEDBACK.md；v0.75.0（versionCode 76）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 仅 Toast/log；未读回系统剪贴板逐字验证；无复制失败处理。
