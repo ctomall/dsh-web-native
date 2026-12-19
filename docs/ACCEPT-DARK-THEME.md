@@ -86,3 +86,13 @@
 - 恢复：`wm size reset` → 1080x2400，`wm density reset` → 420，`cmd uimode night no`；重启 app 后读回 `Night mode: no`。
 - 只补了 chat/sidebar 的小屏+dark；plugins/settings/automation/right-sidebar/files/terminal/dialog/keyboard 的小屏+dark 仍未测；
   小屏 1.3+dark 仍未测。
+
+## 第 199 轮补测（v0.196.0）：小屏 + dark 再 1 屏 plugins
+
+- 再次 wm 720x1280 + density 320 + night yes → 重启 → tap (46,48) 开侧栏 → tap 插件 (110,275) → 等 1.5s →
+  `dark/15-plugins-small-360x640.png`（720×1280）：插件标题/副标题「安装、启用和配置插件」、刷新/添加/选择添加方式按钮
+  （desc 分别 @[469,166]、[567,168]、[632,168]）、搜索框占位「搜索插件 / 插件包」、「本机插件 239 项 · 已启用 208 · 未启用 31」、
+  「插件包 29 项 · 已启用 2 · 已安装 0」、多行 bundle 卡（@deepseek-ai/dsh-base 已启用、dsh-web-app、dsh-acp-app 未启用、
+  experimental…未启用·可选、dsh-headless 未启用、底部 dsh-sdk-app 部分可见）及开关、描述 ellipsis 均深色可读。
+- 恢复：wm size reset→1080x2400、wm density reset→420、night no、重启 app；输出确认 1080x2400/420/Night mode: no。
+- 仍只有 chat/sidebar/plugins 的小屏+dark；settings/automation/right-sidebar/files/terminal/dialog/keyboard 小屏 dark 与小屏 1.3+dark 未测。
