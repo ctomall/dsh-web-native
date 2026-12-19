@@ -1637,8 +1637,13 @@
 
 - 修 `lintDebug` 无法运行：androidTest 加 compose BOM platform；修 2 个 NewApi error（API27 主题属性迁到 values-v27）；修 GET_SIGNING_CERTIFICATES API guard warning。
 - `testDebugUnitTest + assembleDebug + lintDebug` 全部成功；lint **0 errors / 15 warnings**；30 单测。
-- 新文档 LINT-FIXES.md；README v0.108.0/code109；v0.108.0（versionCode 109）bump + CHANGELOG，待发版。
+- 新文档 LINT-FIXES.md；README v0.108.0/code109；v0.108.0（versionCode 109）已发布：workflow run `50468197397` 成功；latest manifest 指向 0.108.0（code 109，size 11,481,902）。
 
 ### 未做 / 限制
 
 - 未在 API26/27 模拟器实测；15 warnings 未清（依赖版本/Modifier顺序/无图标/数据提取规则等）。
+
+### 接手记录（第 111 轮收尾）
+
+- 原会话 goal 已暂停（rev9，activation=disarmed）并取消在途 turn，agent 回到 idle；本会话接手同一目标、同一仓库与发布线，新 timeline `tree-23fda552dba66d60`。
+- v0.108.0 发布已由接手会话核对：run `50468197397` 成功，update.json versionName=0.108.0 / versionCode=109 / sizeBytes=11481902 / sha256=a70b4c13…。

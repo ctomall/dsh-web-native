@@ -1,4 +1,4 @@
-﻿# DSH Web Native（Android）
+# DSH Web Native（Android）
 
 用 Kotlin + Jetpack Compose 原生复刻 DSH 网页手机版（基准版本 0.3.0-rc.4）的全部页面、视觉与交互动效。
 不是 WebView 套壳；不改动 `dsh-mobile-src`（Whaleness）与 DSH 安装目录。
@@ -10,7 +10,7 @@
 - 设置：settings/describe 回填通用开关/下拉、ui-theme 真实浅/深主题与 fontSize 缩放、API key credentials 保存/移除；模型菜单在 catalog 为空时用 llm-deepseek 设置模型 fallback（无路由时提示配置 API key）。
 - 右侧边栏：工作区文件浏览/搜索/文本预览分页、新建终端（terminalCreate/attach、IME 发送、idle snapshot 刷新、terminal/close）、新建标签页回开始。
 - 轨迹：详情 dialog + 复制。
-- 发布：每步一版本，GitHub Actions 自动构建签名 APK 与 update.json；当前 v0.108.0 / versionCode 109（v0.107.0 及以前均已发布）。app 内可检查更新、下载、调用系统安装器。
+- 发布：每步一版本，GitHub Actions 自动构建签名 APK 与 update.json；当前 v0.108.0 / versionCode 109（v0.108.0 及以前均已发布）。app 内可检查更新、下载、调用系统安装器。
 - 测试：30 条 JVM 单测；`assembleDebug` 通过；各轮截图/录屏在 docs/reference/，逐轮记录在 docs/PROGRESS.md。v0.92 QA：公开 v0.91 APK 下载 size 11,465,318 与 sha256 均与 update.json 一致（docs/QA-92.md）。
 - **仍未完成**：成功回答/真实 text-delta（host 无 API key）、会话删除/置顶/消息级 fork、设置多数静态动作、workspace 增量 follow、文件图片/二进制预览与 watch、xterm 终端、附件/mention picker、自动化/插件页静态、完整动效/多尺寸/无障碍/UI 自动化。详细诚实清单见 [docs/STATUS-90.md](docs/STATUS-90.md) 与 [docs/PROGRESS.md](docs/PROGRESS.md)。
 ## 参考环境（只在本地用于对照）
