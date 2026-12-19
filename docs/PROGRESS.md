@@ -1148,7 +1148,7 @@
 
 - host 置 light → 重开 app → 截图浅色左侧栏（浅灰底/深字/浅灰选中/浅蓝新会话/scrim）与浅色右侧边栏开始页（白卡灰边、图标清晰）；设置+Chat 沿用 v0.68 截图。
 - 走查结果：这几屏未见阻断性残留或跑版；settings/update preference=system 后重启回深色。26 单测 + build；无功能代码变更。
-- 追加 THEME.md；v0.69.0（versionCode 70）bump + CHANGELOG，待发版。
+- 追加 THEME.md；v0.69.0（versionCode 70）已发布：workflow run `50440236802` 成功；latest manifest 指向 0.69.0（code 70，size 11,448,934）。
 
 ### 未做 / 限制
 
