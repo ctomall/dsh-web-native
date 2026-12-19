@@ -1198,7 +1198,7 @@
 
 - SharedPreferences dsh_ui_prefs 的 last_session_id 在 selectedSessionId 变化时保存；session/list 首次加载选择顺序改为 existing ui selection → saved（仍存在）→ title 匹配 → 非空标题 → 第一个；log restoredLast。
 - 真机：侧栏选 smoke（6322cb72…），prefs 写入该 id；force-stop/start 后 log restoredLast=true，投影 turns1 steps1，标题 smoke（非默认标题）。26 单测 + build。
-- 新文档 SESSION-RESTORE.md；v0.73.0（versionCode 74）bump + CHANGELOG，待发版。
+- 新文档 SESSION-RESTORE.md；v0.73.0（versionCode 74）已发布：workflow run `50442500338` 成功；latest manifest 指向 0.73.0（code 74，size 11,448,934）。
 
 ### 未做 / 限制
 
