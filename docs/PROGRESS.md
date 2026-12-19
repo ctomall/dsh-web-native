@@ -3170,7 +3170,7 @@
 ### 本轮完成
 
 - ACCEPTANCE-SUMMARY 最近发布行 → v0.207.0/code208（run 50545066174，sha d084cdc6…）；补 204-210 docs-only 收口/无功能代码说明。
-- README v0.208.0/第211轮；无代码改动；v0.208.0（versionCode 209）bump + CHANGELOG，待发版。
+- README v0.208.0/第211轮；无代码改动；v0.208.0（versionCode 209）已发布：workflow run `50545745909` 成功；latest manifest 指向 0.208.0（code 209，size 11,760,522，sha256 53c758c5…）。
 
 ### 未做 / 限制
 
