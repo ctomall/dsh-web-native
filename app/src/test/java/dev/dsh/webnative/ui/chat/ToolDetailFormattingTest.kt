@@ -35,4 +35,17 @@ class ToolDetailFormattingTest {
         assertEquals("not json", prettyToolArguments("not json"))
         assertEquals("", prettyToolArguments(""))
     }
+
+    @Test
+    fun toolDetailsAsTextJoinsPrettyArgumentsAndResults() {
+        val details = listOf(
+            ToolCallDetail("c1", "glob", "{\"pattern\":\"*.kt\"}", "Main.kt"),
+            ToolCallDetail("c2", "read", "not json", null, isError = true),
+        )
+        val text = toolDetailsAsText(details)
+        assertEquals(
+            "glob\n参数：\n{\n  \"pattern\": \"*.kt\"\n}\n结果：\nMain.kt\n\nread（失败）\n参数：\nnot json",
+            text,
+        )
+    }
 }

@@ -2961,3 +2961,18 @@
 ### 未做 / 限制
 
 - 只加一条轨迹详情断言；仍含静态文本 contains；不覆盖对话摘要 ToolDetailsDialog、文件预览内容、输入/键盘、错误态、无障碍；未接 CI。
+
+## 2026-12-20 · 第 196 轮 — ToolDetailsDialog 加「复制」全部详情（v0.193.0）
+
+### 本轮完成
+
+- ChatScreen 新 internal toolDetailsAsText(details)（name/失败/参数 pretty/结果或错误输出）；ToolDetailsDialog 用 LocalClipboardManager
+  加复制/已复制 Text（accent→labelTertiary）；新单测（第3个）→ 47 条单测通过。
+- 真机安装重启 → 摘要 y1528 → 点 (500,1560) 打开 dialog → dump 复制 CLICK @[706,601][809,722]、关闭 @[809..935] → 点 (755,660) →
+  dump 已复制 CLICK @[682,601][809,722]；截图 chat-v159-tool-details-copy-all.png；重启留 chat。
+- 文档 TOOL-COPY-ALL.md；README v0.193.0/code194（测试数 47）；v0.193.0（versionCode 194）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 未回读剪贴板实际文本（只 UI 状态 + helper 单测）；纯文本拼接非结构化 JSON；已复制无 Toast/超时；
+  轨迹 dialog 的复制仍是原 entry.detail 未统一；未测系统粘贴。

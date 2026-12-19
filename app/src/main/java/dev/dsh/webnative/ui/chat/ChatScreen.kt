@@ -2263,6 +2263,8 @@ private fun ProcessSummaryRow(
 
 @Composable
 private fun ToolDetailsDialog(details: List<ToolCallDetail>, onDismiss: () -> Unit) {
+    val clipboard = LocalClipboardManager.current
+    var copied by remember(details) { mutableStateOf(false) }
     Dialog(onDismissRequest = onDismiss) {
         Column(
             modifier = Modifier
@@ -2278,6 +2280,18 @@ private fun ToolDetailsDialog(details: List<ToolCallDetail>, onDismiss: () -> Un
                 Spacer(Modifier.width(6.dp))
                 Text("${details.size} 项", color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 18.sp)
                 Spacer(Modifier.weight(1f))
+                Text(
+                    if (copied) "已复制" else "复制",
+                    color = if (copied) DshColors.labelTertiary else DshColors.accent,
+                    fontSize = 13.sp,
+                    lineHeight = 20.sp,
+                    modifier = Modifier
+                        .clickable {
+                            clipboard.setText(AnnotatedString(toolDetailsAsText(details)))
+                            copied = true
+                        }
+                        .padding(horizontal = 6.dp, vertical = 4.dp),
+                )
                 Text(
                     "关闭",
                     color = DshColors.accent,
@@ -2343,6 +2357,20 @@ internal fun prettyToolArguments(raw: String): String {
     if (depth != 0 || inString || escaped) return raw
     return out.toString()
 }
+
+internal fun toolDetailsAsText(details: List<ToolCallDetail>): String =
+    details.joinToString("\n\n") { detail ->
+        buildString {
+            appendLine(detail.name.ifBlank { "工具" } + if (detail.isError) "（失败）" else "")
+            appendLine("参数：")
+            appendLine(prettyToolArguments(detail.arguments).ifBlank { "(空)" })
+            val result = detail.resultText
+            if (result != null) {
+                appendLine(if (detail.isError) "错误输出：" else "结果：")
+                append(result.ifEmpty { "(空)" })
+            }
+        }.trimEnd()
+    }
 
 internal fun looksLikeDiff(text: String): Boolean =
     text.lineSequence().any { it.startsWith("@@") } ||
