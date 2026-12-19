@@ -2926,7 +2926,7 @@
 - tools/ui-smoke.mjs 追加：files（重启→右栏→工作区文件500,930→ 文件 / __pycache__ / 搜索文件）与
   terminal（重启→右栏→running e432167d 卡500,1660→ 终端 / Microsoft Windows / Ctrl+C / 关闭终端标签）。
 - 本轮运行 9 个 PASS（chat/left-sidebar/right-sidebar-start/plugins/more-menu/settings/automation/files/terminal）→ UI-SMOKE PASSED exit0。
-- 更新 UI-SMOKE.md（8 入口、步骤、输出、坐标依赖）；README v0.190.0/code191；v0.190.0（versionCode 191）bump + CHANGELOG，待发版。
+- 更新 UI-SMOKE.md（8 入口、步骤、输出、坐标依赖）；README v0.190.0/code191；v0.190.0（versionCode 191）已发布：workflow run `50534399377` 成功；latest manifest 指向 0.190.0（code 191，size 11,760,522，sha256 41986843…）。
 
 ### 未做 / 限制
 
