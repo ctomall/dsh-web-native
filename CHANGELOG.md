@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.141.0 — 2026-12-19
+
+- Composer `/` 指令选择器：输入 /（或全角 ／）→ commands/list {agentId} → 6 条指令卡片（/compact /export /feedback /goal /permission /plan）→ 点击插入 "/name "；真机 KEYCODE_SLASH → total=6 → 选 /goal → draft '/goal '；@/＠ 全角兼容。
+
 ## v0.140.0 — 2026-12-19
 
 - 「会话删除」缺口复核：app.asar 的 sessionController 20 个方法无 delete/remove，全量 delete 端点无会话删除，CDP /api/session/delete → 404；新增 SESSION-DELETE-TRIAGE.md，README 移除该缺口（归档即可用会话动作）。docs-only。

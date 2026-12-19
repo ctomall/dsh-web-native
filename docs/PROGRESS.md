@@ -2151,3 +2151,20 @@
 ### 未做 / 限制
 
 - 若未来 Host 提供 session 删除 remote，再评估；其它缺口不变，goal 保持 active。
+
+## 2026-12-19 · 第 144 轮 — Composer `/` 指令选择器（v0.141.0）
+
+### 本轮完成
+
+- CDP 探明 commands/list {agentId} → 6 条（compact/export/feedback/goal/permission/plan，含 description/input.hint）。
+- DshApiClient：DshSlashCommand + commandsList(agentId)。
+- ChatScreen：slashQueryOf（/ 或全角 ／，开头/空白后，尾部无空白）+ LaunchedEffect 120ms 拉取 → slashMatches 过滤 →
+  pickSlashCommand 替换为 "/name " + log DshSlash；ChatComposer 新 slashCommands/onSlashPick → SlashCommandPickerCard
+  （指令，/name + description，最多 8 行，300dp 内滚动）；全角兼容同时加 @/＠ mention 兼容。
+- 真机 emulator-5556：KEYCODE_SLASH 输入 ／ → log commands query='' total=6 → UI 6 个指令 → 截图 chat-v129-slash-picker.png →
+  点 /goal → log command picked: /goal → EditText '/goal ' → 重启清 draft。
+- 43 单测 + assembleDebug；文档 SLASH-COMMANDS.md；README v0.141.0/code142；v0.141.0（versionCode 142）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 只插入 /name，未调用 commands/execute（发送后执行未验证）；未显示 input.hint；无 no-match 提示；过滤未真机验证。

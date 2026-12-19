@@ -594,6 +594,29 @@ class DshApiClient(private val connection: DshConnection) {
             out
         }
 
+    /** `commands/list` — slash commands available to the current session/agent. */
+    suspend fun commandsList(agentId: String): List<DshSlashCommand> = withContext(Dispatchers.IO) {
+        val result = rpcResult("commands/list", JSONObject().put("agentId", agentId))
+        if (!result.optBoolean("ok", false)) {
+            throw IOException("DSH error: ${result.opt("error")?.toString() ?: result.toString().take(200)}")
+        }
+        val arr = result.opt("value") as? JSONArray
+        val out = mutableListOf<DshSlashCommand>()
+        if (arr != null) {
+            for (i in 0 until arr.length()) {
+                val o = arr.optJSONObject(i) ?: continue
+                val name = o.optString("name", "")
+                if (name.isBlank()) continue
+                out += DshSlashCommand(
+                    name = name,
+                    description = o.optString("description", ""),
+                    hint = o.optJSONObject("input")?.optString("hint", "").orEmpty(),
+                )
+            }
+        }
+        out
+    }
+
     suspend fun terminalCreate(agentId: String, id: String, cols: Int = 80, rows: Int = 24): DshTerminalInfo =
         withContext(Dispatchers.IO) {
             val args = JSONObject().put("agentId", agentId).put(
@@ -920,6 +943,12 @@ data class DshSessionMention(
     val label: String,
     val displayTitle: String,
     val mention: String,
+)
+
+data class DshSlashCommand(
+    val name: String,
+    val description: String,
+    val hint: String,
 )
 
 data class DshDeviceInfo(

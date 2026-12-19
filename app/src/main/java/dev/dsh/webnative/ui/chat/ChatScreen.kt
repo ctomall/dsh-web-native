@@ -97,6 +97,7 @@ import dev.dsh.webnative.data.DshConnectionStore
 import dev.dsh.webnative.data.DshHistoryRecord
 import dev.dsh.webnative.data.DshFileReference
 import dev.dsh.webnative.data.DshSessionMention
+import dev.dsh.webnative.data.DshSlashCommand
 import dev.dsh.webnative.data.DshModelOption
 import dev.dsh.webnative.data.DshRealtimeClient
 import dev.dsh.webnative.data.DshProjectionSummary
@@ -198,9 +199,45 @@ fun ChatScreen(
             Log.w("DshMention", "mention query failed: ${t.javaClass.simpleName}: ${t.message}")
         }
     }
+    var slashCommandList by remember { mutableStateOf(emptyList<DshSlashCommand>()) }
+    val slashQuery = remember(ui.draft) { slashQueryOf(ui.draft) }
+    LaunchedEffect(slashQuery, ui.selectedSessionId, connection) {
+        val q = slashQuery
+        val sid = ui.selectedSessionId
+        val conn = connection
+        if (q == null || sid.isNullOrBlank() || conn == null) {
+            slashCommandList = emptyList()
+            return@LaunchedEffect
+        }
+        delay(120)
+        try {
+            val all = DshApiClient(conn).commandsList(sid)
+            slashCommandList = all
+            Log.i("DshSlash", "commands query='$q' total=${all.size}")
+        } catch (t: Throwable) {
+            slashCommandList = emptyList()
+            Log.w("DshSlash", "commands/list failed: ${t.javaClass.simpleName}: ${t.message}")
+        }
+    }
+    val slashMatches = remember(slashQuery, slashCommandList) {
+        val q = slashQuery
+        if (q == null) emptyList()
+        else slashCommandList.filter {
+            it.name.contains(q, ignoreCase = true) || it.description.contains(q, ignoreCase = true)
+        }
+    }
+    fun pickSlashCommand(name: String) {
+        val draft = ui.draft
+        val at = draft.indexOfLast { it == '/' || it == '／' }
+        if (at >= 0) {
+            ui = ui.withDraft(draft.substring(0, at) + "/" + name + " ")
+            slashCommandList = emptyList()
+            Log.i("DshSlash", "command picked: /$name")
+        }
+    }
     fun pickMention(text: String) {
         val draft = ui.draft
-        val at = draft.lastIndexOf('@')
+        val at = draft.indexOfLast { it == '@' || it == '＠' }
         if (at >= 0) {
             ui = ui.withDraft(draft.substring(0, at) + text + " ")
             mentionFiles = emptyList()
@@ -984,6 +1021,8 @@ fun ChatScreen(
                         mentionSessions = mentionSessions,
                         mentionError = mentionError,
                         onMentionPick = { pickMention(it) },
+                        slashCommands = slashMatches,
+                        onSlashPick = { pickSlashCommand(it) },
                     onPermissionClick = { ui = ui.togglePermissionMenu() },
                     onModelClick = { ui = ui.toggleModelMenu() },
                     onGoalEdit = { objective, maxRounds ->
@@ -2216,12 +2255,71 @@ private fun TurnErrorBlock(
 }
 
 private fun mentionQueryOf(draft: String): String? {
-    val at = draft.lastIndexOf('@')
+    val at = draft.indexOfLast { it == '@' || it == '＠' }
     if (at < 0) return null
     if (at > 0 && !draft[at - 1].isWhitespace()) return null
     val tail = draft.substring(at + 1)
     if (tail.any { it.isWhitespace() }) return null
     return tail
+}
+
+private fun slashQueryOf(draft: String): String? {
+    val at = draft.indexOfLast { it == '/' || it == '／' }
+    if (at < 0) return null
+    if (at > 0 && !draft[at - 1].isWhitespace()) return null
+    val tail = draft.substring(at + 1)
+    if (tail.any { it.isWhitespace() }) return null
+    return tail
+}
+
+@Composable
+private fun SlashCommandPickerCard(commands: List<DshSlashCommand>, onPick: (String) -> Unit) {
+    val shape = RoundedCornerShape(18.dp)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp)
+            .padding(bottom = 6.dp)
+            .clip(shape)
+            .background(DshColors.bgLayer1)
+            .border(1.dp, DshColors.borderL3, shape)
+            .heightIn(max = 300.dp),
+    ) {
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(vertical = 4.dp)) {
+            Text(
+                "指令",
+                color = DshColors.labelTertiary,
+                fontSize = 11.sp,
+                lineHeight = 16.sp,
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
+            )
+            commands.take(8).forEach { command ->
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { onPick(command.name) }
+                        .padding(horizontal = 12.dp, vertical = 8.dp),
+                ) {
+                    Text(
+                        "/" + command.name,
+                        color = DshColors.labelPrimary,
+                        fontSize = 13.sp,
+                        lineHeight = 18.sp,
+                    )
+                    if (command.description.isNotBlank()) {
+                        Text(
+                            command.description,
+                            color = DshColors.labelTertiary,
+                            fontSize = 11.sp,
+                            lineHeight = 16.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                }
+            }
+        }
+    }
 }
 
 @Composable
@@ -2346,8 +2444,13 @@ private fun ChatComposer(
     mentionSessions: List<DshSessionMention> = emptyList(),
     mentionError: String? = null,
     onMentionPick: (String) -> Unit = {},
+    slashCommands: List<DshSlashCommand> = emptyList(),
+    onSlashPick: (String) -> Unit = {},
 ) {
     Column(Modifier.fillMaxWidth()) {
+        if (slashQueryOf(state.draft) != null && slashCommands.isNotEmpty()) {
+            SlashCommandPickerCard(slashCommands, onSlashPick)
+        }
         if (mentionFiles.isNotEmpty() || mentionSessions.isNotEmpty() || mentionError != null) {
             MentionPickerCard(mentionFiles, mentionSessions, mentionError, onMentionPick)
         }
