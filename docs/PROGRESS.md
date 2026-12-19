@@ -2372,7 +2372,7 @@
 - 真机 emulator-5556：9a9e50e5 终端 Ctrl+C 后发送 exit → log value type=state → CDP terminal/list state exited exitCode 9009；
   返回开始页 dump 全部1/运行中0/已结束1；点运行中 → 没有运行中的终端；点已结束 → exited · 9a9e50e5 · 退出码 9009；
   截图 chat-v137-terminal-exit-filter.png。
-- 43 单测 + assembleDebug；文档 TERMINAL-EXIT-FILTER.md；README v0.154.0/code155；v0.154.0（versionCode 155）bump + CHANGELOG，待发版。
+- 43 单测 + assembleDebug；文档 TERMINAL-EXIT-FILTER.md；README v0.154.0/code155；v0.154.0（versionCode 155）已发布：workflow run `50506931645` 成功；latest manifest 指向 0.154.0（code 155，size 11,711,370，sha256 ef7f1386…）。
 
 ### 未做 / 限制
 
