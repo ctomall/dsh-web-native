@@ -2309,7 +2309,7 @@
 - 真机 emulator-5556：CDP 建 MoreProbe + schedule/run（records=1）→ 撤销后设备：详情→历史（records=1）→
   dump「加载更早的交付记录 [188,1293][479,1341]」→ 点 → log more ok added=0 total=1 → dump「没有更早的记录了」→
   截图 chat-v134-automation-history-more.png → Back → CDP 删 MoreProbe。
-- 43 单测 + assembleDebug；文档 AUTOMATION-HISTORY-MORE.md；README v0.150.0/code151；v0.150.0（versionCode 151）bump + CHANGELOG，待发版。
+- 43 单测 + assembleDebug；文档 AUTOMATION-HISTORY-MORE.md；README v0.150.0/code151；v0.150.0（versionCode 151）已发布：workflow run `50503380894` 成功；latest manifest 指向 0.150.0（code 151，size 11,694,986，sha256 2df68ce0…）。
 
 ### 未做 / 限制
 
