@@ -2199,3 +2199,21 @@
 ### 未做 / 限制
 
 - accept-screens 未关闭：错误态/键盘弹出布局、dark theme 组合、无障碍/UI 自动化未做。
+
+## 2026-12-19 · 第 147 轮 — 自动化：交付历史 Dialog（schedule/history，v0.144.0）
+
+### 本轮完成
+
+- 探明 schedule/history schema：request{id,limit(1..100),before?} → {records:[{scheduledAt,deliveredAt,messageId,targetSessionId,prompt}],
+  earlierRecordsUnavailable, earlierRecordsPruned, retention{days,records}}；CDP 建 HistProbe → schedule/run → 1 秒后 records=1。
+- DshApiClient：DshScheduleHistoryRecord/DshScheduleHistory + scheduleHistory(id,limit=20,before)。
+- AutomationContent：详情加「历史」按钮（行变 立即运行/历史/编辑/删除/关闭）；点历史→Dialog「交付历史」
+  （加载中/暂无/错误；记录卡 deliveredAt、prompt、→ targetSessionId、消息 messageId；note 保留 30 天 / 200 条）；
+  log schedule/history ok records=1 ...；把 5 个按钮 padding 12→8dp 修「关闭」被挤成竖排。
+- 真机 emulator-5556：HistProbe 详情 5 按钮 → 点历史 → log records=1 → UI 数据正确 → 截图 chat-v130-automation-history.png /
+  chat-v130-automation-detail-history.png → 删除 → total=0 空。
+- 43 单测 + assembleDebug；文档 AUTOMATION-HISTORY.md；README v0.144.0/code145；v0.144.0（versionCode 145）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 只取第一页 20 条，before 游标未做加载更多；未测 pruned/unavailable；ISO 时间原样显示；点击记录不跳会话；无自动刷新。

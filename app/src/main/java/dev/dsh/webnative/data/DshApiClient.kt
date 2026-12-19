@@ -755,6 +755,34 @@ class DshApiClient(private val connection: DshConnection) {
         out
     }
 
+    /** `schedule/history` — newest-first saved deliveries for a task (limit 1..100, optional `before` cursor). */
+    suspend fun scheduleHistory(id: String, limit: Int = 20, before: String? = null): DshScheduleHistory =
+        withContext(Dispatchers.IO) {
+            val request = JSONObject().put("id", id).put("limit", limit.coerceIn(1, 100))
+            if (!before.isNullOrBlank()) request.put("before", before)
+            val value = rpc("schedule/history", JSONObject().put("request", request))
+            val arr = value.optJSONArray("records") ?: JSONArray()
+            val out = mutableListOf<DshScheduleHistoryRecord>()
+            for (i in 0 until arr.length()) {
+                val o = arr.optJSONObject(i) ?: continue
+                out += DshScheduleHistoryRecord(
+                    scheduledAt = o.optString("scheduledAt", ""),
+                    deliveredAt = o.optString("deliveredAt", ""),
+                    messageId = o.optString("messageId", ""),
+                    targetSessionId = o.optString("targetSessionId", ""),
+                    prompt = o.optString("prompt", ""),
+                )
+            }
+            val retention = value.optJSONObject("retention")
+            DshScheduleHistory(
+                records = out,
+                earlierRecordsUnavailable = value.optBoolean("earlierRecordsUnavailable", false),
+                earlierRecordsPruned = value.optBoolean("earlierRecordsPruned", false),
+                retentionDays = retention?.optInt("days", 0) ?: 0,
+                retentionRecords = retention?.optInt("records", 0) ?: 0,
+            )
+        }
+
     /** `deviceHub/list` — devices visible on the Host plus the current device id. */
     suspend fun deviceHubList(): DshDeviceList = withContext(Dispatchers.IO) {
         val value = rpc("deviceHub/list", JSONObject())
@@ -943,6 +971,22 @@ data class DshSessionMention(
     val label: String,
     val displayTitle: String,
     val mention: String,
+)
+
+data class DshScheduleHistoryRecord(
+    val scheduledAt: String,
+    val deliveredAt: String,
+    val messageId: String,
+    val targetSessionId: String,
+    val prompt: String,
+)
+
+data class DshScheduleHistory(
+    val records: List<DshScheduleHistoryRecord>,
+    val earlierRecordsUnavailable: Boolean,
+    val earlierRecordsPruned: Boolean,
+    val retentionDays: Int,
+    val retentionRecords: Int,
 )
 
 data class DshSlashCommand(

@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.144.0 — 2026-12-19
+
+- 自动化任务交付历史：详情 dialog 加「历史」→ schedule/history {request:{id,limit}} → 「交付历史」Dialog（deliveredAt/prompt/targetSessionId/messageId、保留 30 天 / 200 条）；真机 HistProbe records=1 → 显示 → 删除回空；详情 5 按钮 padding 12→8 修「关闭」换行裁切。
+
 ## v0.143.0 — 2026-12-19
 
 - 360×640dp + font_scale 1.3 组合验收补齐 5 张：设置→模型 / Agent预设 / 远程连接、右侧边栏文件 / 终端（small-font130/06–10）；观察记录（API key 占位单行截短、终端 → 键需横滚）；恢复默认配置并记录 docs-only。

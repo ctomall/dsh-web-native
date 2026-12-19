@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -59,6 +60,7 @@ import androidx.compose.ui.window.Dialog
 import dev.dsh.webnative.data.DshApiClient
 import dev.dsh.webnative.data.DshConnection
 import dev.dsh.webnative.data.DshScheduleItem
+import dev.dsh.webnative.data.DshScheduleHistoryRecord
 import dev.dsh.webnative.ui.chat.ChatUiState
 import dev.dsh.webnative.ui.chat.SidebarOpener
 import dev.dsh.webnative.ui.icons.DshIcons
@@ -149,6 +151,12 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
     var selectedTask by remember { mutableStateOf<DshScheduleItem?>(null) }
     var taskNotice by remember { mutableStateOf<String?>(null) }
     var taskBusy by remember { mutableStateOf(false) }
+    var historyTaskId by remember { mutableStateOf<String?>(null) }
+    var historyTaskTitle by remember { mutableStateOf("") }
+    var historyRecords by remember { mutableStateOf<List<DshScheduleHistoryRecord>>(emptyList()) }
+    var historyError by remember { mutableStateOf<String?>(null) }
+    var historyLoading by remember { mutableStateOf(false) }
+    var historyNote by remember { mutableStateOf<String?>(null) }
     val taskScope = rememberCoroutineScope()
     var createOpen by remember { mutableStateOf(false) }
     var createTitle by remember { mutableStateOf("") }
@@ -365,10 +373,59 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                                     }
                                 }
                             }
-                            .padding(horizontal = 12.dp),
+                            .padding(horizontal = 8.dp),
                         contentAlignment = Alignment.Center,
                     ) {
                         Text("立即运行", color = DshColors.labelPrimary, fontSize = 13.sp, lineHeight = 18.sp)
+                    }
+                    Spacer(Modifier.width(6.dp))
+                    Box(
+                        modifier = Modifier
+                            .height(32.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .border(1.dp, DshColors.borderL3, RoundedCornerShape(10.dp))
+                            .clickable(enabled = !taskBusy) {
+                                historyTaskId = dialogTask.id
+                                historyTaskTitle = dialogTask.title
+                                historyRecords = emptyList()
+                                historyError = null
+                                historyNote = null
+                                historyLoading = true
+                                selectedTask = null
+                                val conn = connection
+                                if (conn != null) {
+                                    taskScope.launch {
+                                        try {
+                                            val history = DshApiClient(conn).scheduleHistory(dialogTask.id, 20)
+                                            historyRecords = history.records
+                                            val notes = buildList {
+                                                if (history.earlierRecordsUnavailable) add("更早记录不可用")
+                                                if (history.earlierRecordsPruned) add("更早记录已被清理")
+                                                if (history.retentionDays > 0 || history.retentionRecords > 0) {
+                                                    add("保留 ${history.retentionDays} 天 / ${history.retentionRecords} 条")
+                                                }
+                                            }
+                                            historyNote = notes.joinToString(" · ").ifBlank { null }
+                                            Log.i(
+                                                "DshAutomation",
+                                                "schedule/history ok: ${dialogTask.id} records=${history.records.size} " +
+                                                    "pruned=${history.earlierRecordsPruned} unavailable=${history.earlierRecordsUnavailable} " +
+                                                    "retention=${history.retentionDays}d/${history.retentionRecords}",
+                                            )
+                                        } catch (t: Throwable) {
+                                            historyError = "读取历史失败：${t.message ?: "未知错误"}"
+                                            Log.w("DshAutomation", "schedule/history failed: ${t.javaClass.simpleName}: ${t.message}")
+                                        }
+                                        historyLoading = false
+                                    }
+                                } else {
+                                    historyLoading = false
+                                }
+                            }
+                            .padding(horizontal = 8.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text("历史", color = DshColors.labelPrimary, fontSize = 13.sp, lineHeight = 18.sp)
                     }
                     Spacer(Modifier.width(6.dp))
                     Box(
@@ -383,7 +440,7 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                                 editNotice = null
                                 selectedTask = null
                             }
-                            .padding(horizontal = 12.dp),
+                            .padding(horizontal = 8.dp),
                         contentAlignment = Alignment.Center,
                     ) {
                         Text("编辑", color = DshColors.labelPrimary, fontSize = 13.sp, lineHeight = 18.sp)
@@ -415,7 +472,7 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                                     }
                                 }
                             }
-                            .padding(horizontal = 12.dp),
+                            .padding(horizontal = 8.dp),
                         contentAlignment = Alignment.Center,
                     ) {
                         Text("删除", color = Color.White, fontSize = 13.sp, lineHeight = 18.sp)
@@ -426,7 +483,105 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                             .height(32.dp)
                             .clip(RoundedCornerShape(10.dp))
                             .clickable(enabled = !taskBusy) { selectedTask = null }
-                            .padding(horizontal = 12.dp),
+                            .padding(horizontal = 8.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text("关闭", color = DshColors.labelSecondary, fontSize = 13.sp, lineHeight = 18.sp)
+                    }
+                }
+            }
+        }
+    }
+    val historyId = historyTaskId
+    if (historyId != null) {
+        Dialog(onDismissRequest = { historyTaskId = null }) {
+            Column(
+                modifier = Modifier
+                    .width(340.dp)
+                    .clip(RoundedCornerShape(18.dp))
+                    .background(DshColors.bgLayer1)
+                    .border(1.dp, DshColors.borderL3, RoundedCornerShape(18.dp))
+                    .padding(16.dp),
+            ) {
+                Text("交付历史", color = DshColors.labelPrimary, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.Medium)
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    historyTaskTitle.ifBlank { historyId },
+                    color = DshColors.labelSecondary,
+                    fontSize = 13.sp,
+                    lineHeight = 20.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Spacer(Modifier.height(6.dp))
+                if (historyLoading) {
+                    Text("加载中…", color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 18.sp)
+                } else if (historyError != null) {
+                    Text(historyError.orEmpty(), color = DshColors.error, fontSize = 12.sp, lineHeight = 18.sp)
+                } else if (historyRecords.isEmpty()) {
+                    Text("暂无交付记录", color = DshColors.labelTertiary, fontSize = 13.sp, lineHeight = 20.sp)
+                } else {
+                    Column(
+                        modifier = Modifier.fillMaxWidth().heightIn(max = 360.dp).verticalScroll(rememberScrollState()),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        historyRecords.forEach { rec ->
+                            Column(
+                                Modifier
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(10.dp))
+                                    .background(DshColors.bgLayer2)
+                                    .padding(10.dp),
+                            ) {
+                                Text(
+                                    rec.deliveredAt.ifBlank { rec.scheduledAt }.ifBlank { "—" },
+                                    color = DshColors.labelPrimary,
+                                    fontSize = 12.sp,
+                                    lineHeight = 18.sp,
+                                )
+                                if (rec.prompt.isNotBlank()) {
+                                    Spacer(Modifier.height(2.dp))
+                                    Text(
+                                        rec.prompt,
+                                        color = DshColors.labelSecondary,
+                                        fontSize = 12.sp,
+                                        lineHeight = 18.sp,
+                                        maxLines = 2,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                }
+                                Spacer(Modifier.height(2.dp))
+                                Text(
+                                    "→ ${rec.targetSessionId.ifBlank { "—" }}",
+                                    color = DshColors.labelTertiary,
+                                    fontSize = 10.sp,
+                                    lineHeight = 15.sp,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                                if (rec.messageId.isNotBlank()) {
+                                    Text(
+                                        "消息 ${rec.messageId}",
+                                        color = DshColors.labelTertiary,
+                                        fontSize = 10.sp,
+                                        lineHeight = 15.sp,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+                if (historyNote != null && !historyLoading) {
+                    Spacer(Modifier.height(4.dp))
+                    Text(historyNote.orEmpty(), color = DshColors.labelTertiary, fontSize = 11.sp, lineHeight = 16.sp)
+                }
+                Spacer(Modifier.height(12.dp))
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Spacer(Modifier.weight(1f))
+                    Box(
+                        modifier = Modifier.height(32.dp).clip(RoundedCornerShape(10.dp)).clickable { historyTaskId = null }.padding(horizontal = 12.dp),
                         contentAlignment = Alignment.Center,
                     ) {
                         Text("关闭", color = DshColors.labelSecondary, fontSize = 13.sp, lineHeight = 18.sp)
