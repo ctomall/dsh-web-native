@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.155.0 — 2026-12-19
+
+- 右侧开始页接入 terminal/watch 流：新 DshTerminalWatchClient（/api/remote.mux endpoint terminal/watch payload {sessionId}），item 帧 → 重拉 terminal/list；真机不碰 UI，CDP terminal/create → refresh count=2 全部2/运行中1/已结束1 两张卡；terminal/close → refresh count=1。
+
 ## v0.154.0 — 2026-12-19
 
 - 终端列表退出码 + 筛选：DshTerminalInfo.exitCode 解析；开始页 全部 / 运行中 / 已结束 计数 chips，过滤显示 + 空态文案；卡片副标题显示「exitCode 9009」；真机退出终端后 全部1 运行中0 已结束1 → 已结束卡显示 exited · 9a9e50e5 · 退出码 9009；截图 chat-v137-terminal-exit-filter.png。

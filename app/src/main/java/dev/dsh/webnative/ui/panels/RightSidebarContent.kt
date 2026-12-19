@@ -66,6 +66,7 @@ import dev.dsh.webnative.data.DshWorkspaceEntry
 import dev.dsh.webnative.data.DshWorkspaceSearchResult
 import dev.dsh.webnative.data.DshTerminalClient
 import dev.dsh.webnative.data.DshTerminalInfo
+import dev.dsh.webnative.data.DshTerminalWatchClient
 import dev.dsh.webnative.data.DshWorkspaceChangesClient
 import dev.dsh.webnative.data.terminalPlainText
 import dev.dsh.webnative.ui.icons.DshIcons
@@ -117,6 +118,33 @@ fun RightSidebarContent(
         } catch (t: Throwable) {
             terminalListError = t.message
             Log.w("DshTerminal", "terminal/list failed: ${t.javaClass.simpleName}: ${t.message}")
+        }
+    }
+    // terminal/watch: the Host pushes the whole terminal set on create/remove/state change.
+    LaunchedEffect(startScopeId, connection, terminalOpen, browserOpen) {
+        if (terminalOpen || browserOpen) return@LaunchedEffect
+        if (connection == null || startScopeId.isNullOrBlank()) return@LaunchedEffect
+        val watcher = DshTerminalWatchClient(connection, startScopeId)
+        try {
+            watcher.connect()
+            Log.i("DshTerminalWatch", "watch open session=$startScopeId")
+            for (ignored in watcher.events) {
+                try {
+                    val list = DshApiClient(connection).terminalList(startScopeId)
+                    runningTerminals = list
+                    terminalListError = null
+                    Log.i(
+                        "DshTerminalWatch",
+                        "terminal/watch refresh: count=${list.size} " +
+                            list.joinToString(",") { "${it.id.take(8)}:${it.state}:${it.exitCode}" },
+                    )
+                } catch (t: Throwable) {
+                    terminalListError = t.message
+                    Log.w("DshTerminalWatch", "terminal/list after watch failed: ${t.message}")
+                }
+            }
+        } finally {
+            watcher.close()
         }
     }
     if (browserOpen) {

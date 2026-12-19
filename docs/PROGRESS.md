@@ -2377,3 +2377,20 @@
 ### 未做 / 限制
 
 - 计数来自当前 list；每筛选只前 3；无 terminal watch/轮询；无清除已结束；宽字符/通用 Ctrl 修饰仍缺。
+
+## 2026-12-19 · 第 158 轮 — 右侧开始页：terminal/watch 实时刷新（v0.155.0）
+
+### 本轮完成
+
+- 新 data/DshTerminalWatch.kt：DshTerminalWatchClient(connection,sessionId) → OkHttp ws /api/remote.mux → terminal/watch stream，
+  item 帧 → events.trySend(Unit)；close/finish。
+- RightSidebarContent 第二 LaunchedEffect：开始页可见时 connect + log watch open → for events → terminalList 重拉 →
+  runningTerminals 更新 + log terminal/watch refresh count/state/exitCode；finally close；离开开始页取消。
+- 真机 emulator-5556：开始页 → watch open、count=1 9a9e50e5:exited:9009 → CDP terminal/create 433ee53d（不碰 UI）→
+  refresh count=2 9a9e50e5:exited:9009,433ee53d:running:null → UI 全部2/运行中1/已结束1、两张 cmd 卡 →
+  CDP terminal/close → refresh count=1 → UI 全部1/运行中0/已结束1。
+- 43 单测 + assembleDebug；文档 TERMINAL-WATCH.md；README v0.155.0/code156；v0.155.0（versionCode 156）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 只开始页订阅；离开右栏/进入终端文件即关；每帧整表重拉 terminal/list（首帧重复一次）；无 toast；无清除已结束；宽字符/Ctrl 修饰仍缺。
