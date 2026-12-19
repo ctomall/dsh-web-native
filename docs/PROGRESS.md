@@ -1263,3 +1263,15 @@
 ### 未做 / 限制
 
 - 实际不是多标签栈；只回 start；当前文件路径/终端 tab 未保留；old terminal 需 X close 才 kill。
+
+## 2026-12-19 · 第 79 轮 — Composer ＋ 插入 @ v1（v0.79.0）
+
+### 本轮完成
+
+- Home HeroComposer plus → state.withDraft(draft+"@")；Chat Composer 新增 onAttachClick 并贯穿 InputBar/ComposerCard，ChatScreen 传 draft+"@"。
+- 真机：Chat 底部「添加文件或调用指令」[96,2346][144,2394] → tap → EditText text=`@`；force-stop 清草稿。28 单测 + build。
+- 新文档 COMPOSER-ATTACH-BUTTON.md；v0.79.0（versionCode 80）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 仅插入@提示，无 mention 自动完成/文件选择/附件 picker/候选菜单/附件 chip；Home 仅编译未单独真机点击。

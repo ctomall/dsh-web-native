@@ -559,6 +559,7 @@ fun ChatScreen(
                         state = ui,
                         isSending = isSending,
                         onDraftChange = { ui = ui.withDraft(it) },
+                        onAttachClick = { ui = ui.withDraft(ui.draft + "@") },
                         onPermissionClick = { ui = ui.togglePermissionMenu() },
                         onModelClick = { ui = ui.toggleModelMenu() },
                         onSend = {
@@ -1190,7 +1191,9 @@ private fun HeroComposer(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
-                modifier = Modifier.size(32.dp).clip(CircleShape).background(DshColors.bgLayer3).clickable {},
+                modifier = Modifier.size(32.dp).clip(CircleShape).background(DshColors.bgLayer3).clickable {
+                    onStateChange(state.withDraft(state.draft + "@"))
+                },
                 contentAlignment = Alignment.Center,
             ) {
                 DshIcon(DshIcons.plusOutlineMedium, DshColors.labelPrimary, Modifier.size(16.dp), "添加文件或调用指令")
@@ -1524,6 +1527,7 @@ private fun ChatComposer(
     state: ChatUiState,
     isSending: Boolean = false,
     onDraftChange: (String) -> Unit,
+    onAttachClick: () -> Unit,
     onPermissionClick: () -> Unit,
     onModelClick: () -> Unit,
     onSend: () -> Unit,
@@ -1537,6 +1541,7 @@ private fun ChatComposer(
             state = state,
             isSending = isSending,
             onDraftChange = onDraftChange,
+            onAttachClick = onAttachClick,
             onPermissionClick = onPermissionClick,
             onModelClick = onModelClick,
             onSend = onSend,
@@ -1599,6 +1604,7 @@ private fun InputBar(
     state: ChatUiState,
     isSending: Boolean = false,
     onDraftChange: (String) -> Unit,
+    onAttachClick: () -> Unit,
     onPermissionClick: () -> Unit,
     onModelClick: () -> Unit,
     onSend: () -> Unit,
@@ -1608,6 +1614,7 @@ private fun InputBar(
             state = state,
             isSending = isSending,
             onDraftChange = onDraftChange,
+            onAttachClick = onAttachClick,
             onPermissionClick = onPermissionClick,
             onModelClick = onModelClick,
             onSend = onSend,
@@ -1624,6 +1631,7 @@ private fun ComposerCard(
     state: ChatUiState,
     isSending: Boolean = false,
     onDraftChange: (String) -> Unit,
+    onAttachClick: () -> Unit,
     onPermissionClick: () -> Unit,
     onModelClick: () -> Unit,
     onSend: () -> Unit,
@@ -1646,7 +1654,7 @@ private fun ComposerCard(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
-                modifier = Modifier.size(32.dp).clip(CircleShape).background(DshColors.bgLayer3).clickable {},
+                modifier = Modifier.size(32.dp).clip(CircleShape).background(DshColors.bgLayer3).clickable(onClick = onAttachClick),
                 contentAlignment = Alignment.Center,
             ) {
                 DshIcon(DshIcons.plusOutlineMedium, DshColors.labelPrimary, Modifier.size(16.dp), "添加文件或调用指令")

@@ -2,6 +2,11 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.79.0 — 2026-12-19
+
+- Composer 左下 + 按钮不再占位：Home/Chat 点击向 draft 末尾插入 `@`；真机 EditText 显示 @。
+- 28 单测。
+
 ## v0.78.0 — 2026-12-19
 
 - 右栏文件/终端顶部「新建标签页」+ 按钮接通：回到右侧开始页；真机两处验证。
