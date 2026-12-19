@@ -1381,7 +1381,7 @@
 
 - 反馈行从 onDismiss 改为 ACTION_VIEW 打开 https://github.com/ctomall/dsh-web-native/issues；成功 log / 失败 Toast；仍 onDismiss。
 - 真机：菜单反馈 bounds [702,712][1104,772] → 点击 → log opened feedback page；topResumed Chrome FirstRunActivity；返回回 app。
-- 28 单测 + build；新文档 FEEDBACK-ACTION.md；v0.88.0（versionCode 89）bump + CHANGELOG，待发版。
+- 28 单测 + build；新文档 FEEDBACK-ACTION.md；v0.88.0（versionCode 89）已发布：workflow run `50451228654` 成功；latest manifest 指向 0.88.0（code 89，size 11,465,318）。
 
 ### 未做 / 限制
 
