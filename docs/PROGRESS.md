@@ -2389,7 +2389,7 @@
 - 真机 emulator-5556：开始页 → watch open、count=1 9a9e50e5:exited:9009 → CDP terminal/create 433ee53d（不碰 UI）→
   refresh count=2 9a9e50e5:exited:9009,433ee53d:running:null → UI 全部2/运行中1/已结束1、两张 cmd 卡 →
   CDP terminal/close → refresh count=1 → UI 全部1/运行中0/已结束1。
-- 43 单测 + assembleDebug；文档 TERMINAL-WATCH.md；README v0.155.0/code156；v0.155.0（versionCode 156）bump + CHANGELOG，待发版。
+- 43 单测 + assembleDebug；文档 TERMINAL-WATCH.md；README v0.155.0/code156；v0.155.0（versionCode 156）已发布：workflow run `50507683533` 成功；latest manifest 指向 0.155.0（code 156，size 11,711,370，sha256 fc47b459…）。
 
 ### 未做 / 限制
 
