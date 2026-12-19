@@ -1110,7 +1110,7 @@
 - ChatScreen 加 chatFontSize；connection/ui.screen effect 在 Chat 时 settingsDescribe 读 ui-theme.fontSize，log DshTheme chat font size。
 - root 外包 CompositionLocalProvider(LocalDensity fontScale = base * fontSize/14 仅 screen==Chat)；Chat 屏文本缩放。
 - 真机：启动字体14 → 设置涨两次 log 15、16 → 返回 Chat log chat font size=16，uiautomator tab bounds 59→53/140→146 变大；截图 chat-v66-font16.png；随后 API 还原 fontSize=14。26 单测 + build。
-- 更新 SETTINGS-ACTIONS.md；v0.66.0（versionCode 67）bump + CHANGELOG，待发版。
+- 更新 SETTINGS-ACTIONS.md；v0.66.0（versionCode 67）已发布：workflow run `50438077110` 成功；latest manifest 指向 0.66.0（code 67，size 11,448,934）。
 
 ### 未做 / 限制
 
