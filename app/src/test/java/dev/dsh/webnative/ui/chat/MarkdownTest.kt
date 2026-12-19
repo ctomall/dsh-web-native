@@ -1,5 +1,6 @@
 package dev.dsh.webnative.ui.chat
 
+import androidx.compose.ui.unit.sp
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -31,5 +32,12 @@ class MarkdownTest {
         assertEquals("C:/tmp/c.jpg", (blocks[4] as MarkdownBlock.Image).url)
         assertEquals("kotlin", (blocks[5] as MarkdownBlock.Code).language)
         assertEquals("val x = 1", (blocks[5] as MarkdownBlock.Code).text)
+    }
+
+    @Test
+    fun inlineCodeUsesProvidedFontSize() {
+        val code = inlineMarkdown("run `x = 1` now", codeFontSize = 18)
+        assertEquals(1, code.spanStyles.count { it.item.fontSize == 18.sp })
+        assertEquals(1, inlineMarkdown("run `x = 1` now").spanStyles.count { it.item.fontSize == 13.sp })
     }
 }

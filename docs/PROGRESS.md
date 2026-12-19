@@ -1557,3 +1557,15 @@
 ### 未做 / 限制
 
 - App 通用设置 UI 无独立 terminalFontSize 控件，仅 host 设置生效；codeFontSize/fontFamily 未做；终端仍非 xterm。
+
+## 2026-12-19 · 第 105 轮 — Markdown 代码应用 ui-theme.codeFontSize（v0.102.0）
+
+### 本轮完成
+
+- DshThemePreference.codeFontSize；ChatScreen 读 ui-theme.codeFontSize 并 log；MarkdownContent 以 delta(cfs-11) 调 inline (13+delta)/code block (12+delta)；inlineMarkdown 新增参数默认13。
+- 新增 MarkdownTest 1 条（18.sp/13.sp span），总单测29→30 全过；真机 log code=16→还原11 成功；assembleDebug。
+- 新文档 CODE-FONTSIZE.md；README v0.102.0/code103、30单测；v0.102.0（versionCode 103）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 未截图对照含围栏代码块样本；未做 codeFontFamily/terminalFontFamily/UI独立控件。

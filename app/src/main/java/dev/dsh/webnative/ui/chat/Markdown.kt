@@ -33,6 +33,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.dsh.webnative.ui.theme.DshColors
+import dev.dsh.webnative.ui.theme.DshThemePreference
 
 @Immutable
 sealed interface MarkdownBlock {
@@ -117,7 +118,7 @@ fun parseMarkdownBlocks(source: String): List<MarkdownBlock> {
 private val IMAGE_LINE = Regex("""!\[([^\]]*)\]\(([^)\n]+)\)""")
 private val INLINE_TOKEN = Regex("""\*\*(.+?)\*\*|`([^`\n]+)`|\[([^\]\n]+)\]\(([^)\n]+)\)""")
 
-fun inlineMarkdown(text: String): AnnotatedString = buildAnnotatedString {
+fun inlineMarkdown(text: String, codeFontSize: Int = 13): AnnotatedString = buildAnnotatedString {
     var cursor = 0
     for (match in INLINE_TOKEN.findAll(text)) {
         if (match.range.first > cursor) append(text.substring(cursor, match.range.first))
@@ -126,12 +127,12 @@ fun inlineMarkdown(text: String): AnnotatedString = buildAnnotatedString {
         val linkLabel = match.groups[3]
         when {
             bold != null -> withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) {
-                append(inlineMarkdown(bold.value))
+                append(inlineMarkdown(bold.value, codeFontSize))
             }
             code != null -> withStyle(
                 SpanStyle(
                     fontFamily = FontFamily.Monospace,
-                    fontSize = 13.sp,
+                    fontSize = codeFontSize.sp,
                     background = DshColors.bgLayer3,
                 ),
             ) { append(code.value) }
@@ -155,6 +156,9 @@ fun inlineMarkdown(text: String): AnnotatedString = buildAnnotatedString {
 @Composable
 fun MarkdownContent(text: String, modifier: Modifier = Modifier) {
     val blocks = remember(text) { parseMarkdownBlocks(text) }
+    val codeDelta = (DshThemePreference.codeFontSize.coerceIn(8, 24) - 11).coerceAtLeast(-3)
+    val inlineCodeSize = 13 + codeDelta
+    val blockCodeSize = 12 + codeDelta
     Column(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(5.dp),
@@ -162,7 +166,7 @@ fun MarkdownContent(text: String, modifier: Modifier = Modifier) {
         blocks.forEach { block ->
             when (block) {
                 is MarkdownBlock.Heading -> Text(
-                    text = inlineMarkdown(block.text),
+                    text = inlineMarkdown(block.text, inlineCodeSize),
                     color = DshColors.labelPrimary,
                     fontSize = when (block.level) { 1 -> 19.sp; 2 -> 17.sp; else -> 16.sp },
                     lineHeight = 24.sp,
@@ -170,7 +174,7 @@ fun MarkdownContent(text: String, modifier: Modifier = Modifier) {
                     modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
                 )
                 is MarkdownBlock.Paragraph -> Text(
-                    text = inlineMarkdown(block.text),
+                    text = inlineMarkdown(block.text, inlineCodeSize),
                     color = DshColors.labelPrimary,
                     fontSize = 14.sp,
                     lineHeight = 24.sp,
@@ -185,7 +189,7 @@ fun MarkdownContent(text: String, modifier: Modifier = Modifier) {
                         modifier = Modifier.width(14.dp),
                     )
                     Text(
-                        text = inlineMarkdown(block.text),
+                        text = inlineMarkdown(block.text, inlineCodeSize),
                         color = DshColors.labelPrimary,
                         fontSize = 14.sp,
                         lineHeight = 24.sp,
@@ -217,8 +221,8 @@ fun MarkdownContent(text: String, modifier: Modifier = Modifier) {
                 is MarkdownBlock.Code -> Text(
                     text = block.text,
                     color = DshColors.labelSecondary,
-                    fontSize = 12.sp,
-                    lineHeight = 18.sp,
+                    fontSize = blockCodeSize.sp,
+                    lineHeight = (blockCodeSize + 6).sp,
                     fontFamily = FontFamily.Monospace,
                     style = TextStyle(),
                     modifier = Modifier
@@ -230,7 +234,7 @@ fun MarkdownContent(text: String, modifier: Modifier = Modifier) {
                 is MarkdownBlock.Quote -> Row(Modifier.fillMaxWidth()) {
                     Text("│", color = DshColors.borderL3, fontSize = 14.sp, lineHeight = 24.sp, modifier = Modifier.width(12.dp))
                     Text(
-                        inlineMarkdown(block.text),
+                        inlineMarkdown(block.text, inlineCodeSize),
                         color = DshColors.labelTertiary,
                         fontSize = 14.sp,
                         lineHeight = 24.sp,

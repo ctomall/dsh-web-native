@@ -13,6 +13,7 @@ import androidx.compose.ui.graphics.Color
 object DshThemePreference {
     var preference: String by mutableStateOf("system")
     var terminalFontSize: Int by mutableStateOf(13)
+    var codeFontSize: Int by mutableStateOf(11)
 }
 
 /**

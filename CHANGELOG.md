@@ -2,6 +2,11 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.102.0 — 2026-12-19
+
+- Markdown 内联/围栏代码跟随 ui-theme.codeFontSize（delta 相对默认11）；新增 MarkdownTest，总30单测；真机 log16→11。
+- 新文档 CODE-FONTSIZE.md。
+
 ## v0.101.0 — 2026-12-19
 
 - 终端应用 ui-theme.terminalFontSize：13→16 真机 log/截图，随后还原13；输出与输入字号/行高跟随。
