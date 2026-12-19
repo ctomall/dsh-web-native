@@ -2075,3 +2075,20 @@
 ### 未做 / 限制
 
 - 只 id+name；无字符校验（空格 id 被接受）/无 contextWindow 等；未检查模型菜单/catalog 是否立刻出现；添加删除无确认。
+
+## 2026-12-19 · 第 139 轮 — 设置→远程连接：设备管理接真实 deviceHub/list（v0.136.0）
+
+### 本轮完成
+
+- 新 DshDeviceInfo/DshDeviceList + DshApiClient.deviceHubList() → deviceHub/list；RemoteSettingsTab(connectionUrl, connection)
+  LaunchedEffect 拉 devices/currentDeviceId/devicesError，log deviceHub/list ok devices=2 current=null states=live,preparing。
+- RemoteDevicesSection 改真实：DeviceRow（标签「Android 上的 Chrome」/「Android · phone」、状态徽标 在线/准备中、
+  id==current 才 当前设备、最近登录格式化）；空/错误；去掉假数据。
+- 真机 emulator-5556：设置左滑 tab → 远程连接 → log + UI dump Android 上的 Chrome/在线/Android · phone/准备中/最近登录；
+  截图 chat-v126-remote-devices.png；43 单测 + assembleDebug。
+- 文档 REMOTE-DEVICES.md；README v0.136.0/code137；v0.136.0（versionCode 137）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- app 请求 currentDeviceId=null → 当前设备徽标没显示；无 requestLogout；无轮询/pollIntervalMs；标签未用 model；
+  远程连接其它卡片仍静态。

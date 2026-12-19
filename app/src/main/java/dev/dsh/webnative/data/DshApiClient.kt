@@ -682,6 +682,37 @@ class DshApiClient(private val connection: DshConnection) {
         out
     }
 
+    /** `deviceHub/list` — devices visible on the Host plus the current device id. */
+    suspend fun deviceHubList(): DshDeviceList = withContext(Dispatchers.IO) {
+        val value = rpc("deviceHub/list", JSONObject())
+        val arr = value.optJSONArray("devices") ?: JSONArray()
+        val out = mutableListOf<DshDeviceInfo>()
+        for (i in 0 until arr.length()) {
+            val o = arr.optJSONObject(i) ?: continue
+            val id = o.optString("id", "")
+            if (id.isBlank()) continue
+            val states = o.optJSONArray("states")
+            val statuses = mutableListOf<String>()
+            if (states != null) {
+                for (j in 0 until states.length()) {
+                    val st = states.optJSONObject(j)?.optString("status") ?: continue
+                    if (st.isNotBlank()) statuses += st
+                }
+            }
+            out += DshDeviceInfo(
+                id = id,
+                kind = o.optString("kind", ""),
+                model = o.optString("model", ""),
+                platform = o.optString("platform", ""),
+                platformVersion = o.optString("platformVersion", ""),
+                browserName = o.optJSONObject("browser")?.optString("name").orEmpty(),
+                statuses = statuses,
+                lastLoginAt = o.optLong("lastLoginAt", 0L),
+            )
+        }
+        DshDeviceList(value.optString("currentDeviceId", ""), out)
+    }
+
     suspend fun settingsDescribe(): List<DshSettingsNamespace> =
         withContext(Dispatchers.IO) {
             val value = rpc("settings/describe", JSONObject())
@@ -827,6 +858,22 @@ data class DshScheduleItem(
     val status: String,
     val kind: String,
     val schedule: String,
+)
+
+data class DshDeviceInfo(
+    val id: String,
+    val kind: String,
+    val model: String,
+    val platform: String,
+    val platformVersion: String,
+    val browserName: String,
+    val statuses: List<String>,
+    val lastLoginAt: Long,
+)
+
+data class DshDeviceList(
+    val currentDeviceId: String,
+    val devices: List<DshDeviceInfo>,
 )
 
 data class DshCredentialInfo(

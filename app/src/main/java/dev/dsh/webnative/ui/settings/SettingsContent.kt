@@ -71,6 +71,7 @@ import dev.dsh.webnative.ui.theme.DshColors
 import dev.dsh.webnative.ui.theme.DshThemePreference
 import dev.dsh.webnative.data.DshApiClient
 import dev.dsh.webnative.data.DshConnection
+import dev.dsh.webnative.data.DshDeviceInfo
 import kotlinx.coroutines.launch
 import org.json.JSONArray
 import org.json.JSONObject
@@ -394,7 +395,7 @@ fun SettingsContent(
                     }
                     1 -> ModelsSettingsTab(connection)
                     2 -> AgentPresetsTab(connection)
-                    3 -> RemoteSettingsTab(connectionUrl)
+                    3 -> RemoteSettingsTab(connectionUrl, connection)
                     else -> {
                         Spacer(Modifier.height(16.dp))
                         Text(
@@ -1486,7 +1487,27 @@ private fun AddProviderButton() {
 }
 
 @Composable
-private fun RemoteSettingsTab(connectionUrl: String) {
+private fun RemoteSettingsTab(connectionUrl: String, connection: DshConnection?) {
+    var devices by remember { mutableStateOf<List<DshDeviceInfo>>(emptyList()) }
+    var currentDeviceId by remember { mutableStateOf("") }
+    var devicesError by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(connection) {
+        val conn = connection ?: return@LaunchedEffect
+        try {
+            val list = DshApiClient(conn).deviceHubList()
+            devices = list.devices
+            currentDeviceId = list.currentDeviceId
+            devicesError = null
+            Log.i(
+                "DshSettings",
+                "deviceHub/list ok: devices=${list.devices.size} current=$currentDeviceId " +
+                    "states=${list.devices.joinToString(",") { it.statuses.joinToString("/") }}",
+            )
+        } catch (t: Throwable) {
+            devicesError = t.message ?: "读取设备失败"
+            Log.w("DshSettings", "deviceHub/list failed: ${t.javaClass.simpleName}: ${t.message}")
+        }
+    }
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(28.dp)) {
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text("远程连接", color = DshColors.labelPrimary, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.Medium)
@@ -1494,7 +1515,7 @@ private fun RemoteSettingsTab(connectionUrl: String) {
             RemoteAddressCard(connectionUrl)
             RemotePairingCard()
         }
-        RemoteDevicesSection()
+        RemoteDevicesSection(devices, currentDeviceId, devicesError)
     }
 }
 
@@ -1616,39 +1637,86 @@ private fun RemotePairingCard() {
 }
 
 @Composable
-private fun RemoteDevicesSection() {
+private fun RemoteDevicesSection(devices: List<DshDeviceInfo>, currentDeviceId: String, error: String?) {
     Column(Modifier.fillMaxWidth()) {
         Text("设备管理", color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp, fontWeight = FontWeight.Medium)
         Spacer(Modifier.height(12.dp))
-        val shape = RoundedCornerShape(20.dp)
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(shape)
-                .border(1.dp, SettingsBorder, shape)
-                .padding(16.dp),
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    Icons.Outlined.Language,
-                    contentDescription = null,
-                    tint = DshColors.labelSecondary,
-                    modifier = Modifier.size(18.dp),
-                )
-                Spacer(Modifier.width(8.dp))
-                Text("Windows 上的 Chrome", color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp, fontWeight = FontWeight.Medium)
-                Spacer(Modifier.width(8.dp))
-                RemoteBadge("在线", Color(0xFF233C2C), Color(0xFF92E0B0))
+        if (error != null) {
+            Text("读取设备失败：$error", color = DshColors.error, fontSize = 12.sp, lineHeight = 18.sp)
+        } else if (devices.isEmpty()) {
+            Text("暂无设备", color = DshColors.labelTertiary, fontSize = 13.sp, lineHeight = 20.sp)
+        } else {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                devices.forEach { device ->
+                    DeviceRow(device, device.id == currentDeviceId)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun DeviceRow(device: DshDeviceInfo, isCurrent: Boolean) {
+    val shape = RoundedCornerShape(20.dp)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .border(1.dp, SettingsBorder, shape)
+            .padding(16.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(
+                Icons.Outlined.Language,
+                contentDescription = null,
+                tint = DshColors.labelSecondary,
+                modifier = Modifier.size(18.dp),
+            )
+            Spacer(Modifier.width(8.dp))
+            Text(
+                deviceDisplayLabel(device),
+                color = DshColors.labelPrimary,
+                fontSize = 14.sp,
+                lineHeight = 22.sp,
+                fontWeight = FontWeight.Medium,
+                modifier = Modifier.weight(1f),
+            )
+            val status = device.statuses.firstOrNull().orEmpty()
+            when (status) {
+                "live" -> RemoteBadge("在线", Color(0xFF233C2C), Color(0xFF92E0B0))
+                "preparing" -> RemoteBadge("准备中", Color(0xFF3A3321), Color(0xFFF0C36A))
+                else -> if (status.isNotBlank()) RemoteBadge(status, DshColors.bgLayer3, DshColors.labelSecondary)
+            }
+            if (isCurrent) {
                 Spacer(Modifier.width(8.dp))
                 RemoteBadge("当前设备", Color(0xFF34415B), Color(0xFFA0C2FE))
             }
-            Spacer(Modifier.height(4.dp))
-            Row(Modifier.padding(start = 26.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text("最近登录", color = DshColors.labelSecondary, fontSize = 12.sp, lineHeight = 18.sp)
-                Spacer(Modifier.width(6.dp))
-                Text("2026/12/18 21:08", color = DshColors.labelSecondary, fontSize = 12.sp, lineHeight = 18.sp)
-            }
         }
+        Spacer(Modifier.height(4.dp))
+        Row(Modifier.padding(start = 26.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text("最近登录", color = DshColors.labelSecondary, fontSize = 12.sp, lineHeight = 18.sp)
+            Spacer(Modifier.width(6.dp))
+            Text(formatDeviceTime(device.lastLoginAt), color = DshColors.labelSecondary, fontSize = 12.sp, lineHeight = 18.sp)
+        }
+    }
+}
+
+private fun deviceDisplayLabel(device: DshDeviceInfo): String {
+    val platform = device.platform.replaceFirstChar { it.uppercase() }
+    return when {
+        device.browserName.isNotBlank() && platform.isNotBlank() -> "$platform 上的 ${device.browserName}"
+        device.browserName.isNotBlank() -> device.browserName
+        platform.isNotBlank() -> "$platform · ${device.kind.ifBlank { "设备" }}"
+        else -> device.kind.ifBlank { "设备" }
+    }
+}
+
+private fun formatDeviceTime(millis: Long): String {
+    if (millis <= 0L) return "—"
+    return try {
+        java.text.SimpleDateFormat("yyyy/M/d HH:mm", java.util.Locale.getDefault()).format(java.util.Date(millis))
+    } catch (t: Throwable) {
+        "—"
     }
 }
 
