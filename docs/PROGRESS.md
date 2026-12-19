@@ -1332,7 +1332,7 @@
 
 - 恢复 cap20 后正常启动随机回归：log `session/page ok: … pages=2 records=666 mapped=20`、restoredLast=true，顶部无加载更早按钮（正常）。
 - ChatScreen MetaRow 消息复制按钮加 LocalContext + setText 后 log copied message chars=12 + Toast「已复制消息」；真机首个复制按钮 bounds [987,363][1035,411] 点击验证；截图 chat-v84-message-copy.png。
-- 28 单测 + build；追加 CHAT-COPY-FEEDBACK.md；v0.84.0（versionCode 85）bump + CHANGELOG，待发版。
+- 28 单测 + build；追加 CHAT-COPY-FEEDBACK.md；v0.84.0（versionCode 85）已发布：workflow run `50448961424` 成功；latest manifest 指向 0.84.0（code 85，size 11,448,934）。
 
 ### 未做 / 限制
 
