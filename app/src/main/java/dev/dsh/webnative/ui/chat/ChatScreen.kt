@@ -84,6 +84,8 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import android.os.Environment
+import android.content.Intent
+import android.net.Uri
 import android.widget.Toast
 import dev.dsh.webnative.data.BackendStatus
 import dev.dsh.webnative.data.DshApiClient
@@ -2335,7 +2337,18 @@ private fun ChatMoreMenu(state: ChatUiState, onDismiss: () -> Unit, onForkSessio
         MoreMenuSeparator()
         MoreMenuRow("在应用中打开", Icons.Outlined.OpenInNew, trailingChevron = true) { onDismiss() }
         MoreMenuSeparator()
-        MoreMenuRow("反馈", Icons.Outlined.Send) { onDismiss() }
+        MoreMenuRow("反馈", Icons.Outlined.Send) {
+            try {
+                val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/ctomall/dsh-web-native/issues"))
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                exportContext.startActivity(intent)
+                Log.i("DshFeedback", "opened feedback page")
+            } catch (t: Throwable) {
+                Log.w("DshFeedback", "open feedback failed: ${t.javaClass.simpleName}: ${t.message}")
+                Toast.makeText(exportContext, "无法打开反馈页面", Toast.LENGTH_SHORT).show()
+            }
+            onDismiss()
+        }
     }
 }
 

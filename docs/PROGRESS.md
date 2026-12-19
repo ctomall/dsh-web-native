@@ -1374,3 +1374,15 @@
 ### 未做 / 限制
 
 - 仅本地 title；workspace 删除/改名时回退 default；添加工作区/增量 follow 仍未做。
+
+## 2026-12-19 · 第 88 轮 — Chat 更多菜单「反馈」打开 GitHub Issues（v0.88.0）
+
+### 本轮完成
+
+- 反馈行从 onDismiss 改为 ACTION_VIEW 打开 https://github.com/ctomall/dsh-web-native/issues；成功 log / 失败 Toast；仍 onDismiss。
+- 真机：菜单反馈 bounds [702,712][1104,772] → 点击 → log opened feedback page；topResumed Chrome FirstRunActivity；返回回 app。
+- 28 单测 + build；新文档 FEEDBACK-ACTION.md；v0.88.0（versionCode 89）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 是本复刻仓库 Issues 非 DSH 官方反馈；Chrome 首次启动向导挡住，未验证 issue 页加载。

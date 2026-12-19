@@ -156,6 +156,7 @@ python .\tools\compare_screens.py `
 - `docs/MODEL-MENU-FALLBACK.md`：模型菜单设置 fallback（v0.81.0）
 - `docs/LOAD-EARLIER.md`：Chat 手动加载更早消息（v0.83.0）
 - `docs/WORKSPACES-REAL.md`：Home 工作区选择器接真实 baseline（v0.86.0）
+- `docs/FEEDBACK-ACTION.md`：Chat 更多菜单反馈动作（v0.88.0）
 - `docs/RELEASE.md`：一步一版本发布与在线升级
 - `docs/MOTION.md`：线上过渡规则与安卓落实记录
 - `docs/PROGRESS.md`：逐轮进度与下一步
