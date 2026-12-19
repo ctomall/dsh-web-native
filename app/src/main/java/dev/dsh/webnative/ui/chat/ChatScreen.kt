@@ -610,6 +610,13 @@ fun ChatScreen(
                 for (value in realtime.events) {
                 reconnectAttempt = 0
                 when (value.optString("type")) {
+                    "ws-open" -> {
+                        // The follow stream does not replay events missed during
+                        // an outage: re-fetch page + projections after every
+                        // (re)connect to re-sync state.
+                        Log.i("DshRealtime", "ws open -> reload history & projections: $sid")
+                        refreshToken += 1
+                    }
                     "assistant-stream" -> {
                         val frame = value.optJSONObject("frame") ?: continue
                         when (frame.optString("type")) {

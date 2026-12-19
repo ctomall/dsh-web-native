@@ -1804,3 +1804,19 @@
 ### 未做 / 限制
 
 - 只做菜单逐项上移/下移，无拖拽；before=null 路径未真机验证；同名冲突错误未验证。
+
+## 2026-12-19 · 第 122 轮 — WS 断网重连真实演练 + 重连后重新同步（v0.119.0）
+
+### 本轮完成
+
+- 用 rooted emulator 的 iptables 对 127.0.0.1:53999 REJECT 模拟断网（adb reverse --remove 不可靠）。
+- 观察：realtime reconnect 2s/4s/8s/16s；workspace follow retry 1s/2s/4s/8s/10s；HTTP ConnectException；恢复后 ws open。
+- 发现并修：重连成功后不重新拉 page/projections → 断线期间漏事件。DshRealtimeClient.onOpen 往 events Channel 发 {type:"ws-open"}；
+  ChatScreen follow 循环 "ws-open" → log ws open -> reload history & projections → refreshToken++（触发 projections+page reload）。
+- 修复后演练：加 REJECT → ws EOF / reconnect attempts → 断线期间 CDP 发 Reply OK3 → 删规则 → 18:47:20 ws open → reload →
+  session/page ok records=40 mapped=9 → UI 出现 Reply OK3 / 已完成 / OK3；workspace baseline 恢复。
+- 文档 RECONNECT-DRILL.md；README v0.119.0/code120；42 单测；v0.119.0（versionCode 120）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 只 iptables 伪造断网，无弱网/真实网络切换；未显示离线提示；reload 用 HTTP 全量（最多20页）非 seq 增量；emulator 仍为 adb root，规则已删、reverse 存在。

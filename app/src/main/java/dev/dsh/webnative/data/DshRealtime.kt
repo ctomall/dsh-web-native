@@ -61,6 +61,10 @@ class DshRealtimeClient(
                     .put("endpoint", "session/follow")
                     .put("payload", JSONObject().put("args", args))
                 webSocket.send(open.toString())
+                // Signal the consumer so it can re-sync history after every
+                // (re)connect: the follow stream does not replay events missed
+                // while the socket was down.
+                events.trySend(JSONObject().put("type", "ws-open"))
             }
 
             override fun onMessage(webSocket: WebSocket, text: String) {
