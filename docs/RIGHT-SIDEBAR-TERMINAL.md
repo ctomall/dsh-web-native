@@ -43,3 +43,9 @@
 - 前端 web 的终端 tab 关闭/新标签/多终端/分屏/重命名/尺寸 resize 未做；新建终端按钮实际复用已有 running terminal（不是每次新开）。
 - 未做终端列表流、终端状态实时更新、错误退出/还原提示；`terminal/close` 未接。
 - 参考页面截图未纳入 docs 基准；本页未做像素对照。
+
+## v0.48.0：发送后用新 attach 快照刷新终端显示
+- v0.47 的实时 output 追加在状态日志中已看到文本，但截图/布局仍停在不含新输出行的旧底部（snapshotFlow 自动滚动未解决）；重开标签拿到新 attach snapshot 时能看到正确输出。
+- 修复（工作区快照式）：TerminalPanel 加 attachEpoch；发送按钮 writeText 成功后 delay(800) → attachEpoch++ → LaunchedEffect(scopeId,connection,attachEpoch) 重新创建 attach WS（旧连接 finally close），新 snapshot 重置 raw 并重绘 displayText。
+- 真机验证：发送 `echo v48check` → log `write seq=1 chars=14` → `ack sequence=1` → `output seq39/40` → 800ms 后第二次 `ws open terminal=e968...` → uiautomator 文本含 **v48check 两次**（命令回显 + 输出行），尾部 prompt；截图 `docs/reference/android-screens/chat-v48-terminal.png`。23 单测 + assembleDebug 通过。
+- 限制：固定 800ms 后 reconnect 不是通用完成信号；长耗时命令在 800ms 后才输出时会继续缺失（需要再发送或重开），会短暂多一次 attach；仍是 ANSI 纯文本/无 DSR，不是完整 xterm。

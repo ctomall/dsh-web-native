@@ -872,3 +872,16 @@
 
 - **实时输出显示不稳**：日志显示 output 入 displayText，但截图往往只有命令+prompt，最新输出需关标签重开（snapshot）才出现；snapshotFlow 自动滚动仍没解决（后续诊断）。
 - 纯文本不是 xterm：DSR/色彩光标/宽字符/键盘事件未处理；无多终端/新标签/关闭/resize/rename；新建终端实际复用已有 running；terminal/watch、close、状态流未接。
+
+## 2026-12-19 · 第 48 轮 — 修复终端发送后最新输出不可见（v0.48.0）
+
+### 本轮完成
+
+- 复核：snapshotFlow 自动滚动后，发送 v47final 的输出仍未出现在截图；但重开标签的新 attach snapshot 含输出。确认是实时追加后的滚动/布局更新问题。
+- 采用“快照式刷新”修复：TerminalPanel 增 attachEpoch；发送按钮 writeText 成功后 `delay(800); attachEpoch += 1`，LaunchedEffect(scopeId,connection,attachEpoch) 重建 attach WS（旧连接 finally close），新 snapshot 重置 raw 并重绘。
+- 真机：发送 echo v48check → log write seq=1、ack=1、output39/40 → 800ms 后第二次 ws open → uiautomator v48check 出现 **2 次**（回显+输出）尾部 prompt；截图 `chat-v48-terminal.png`。23 单测 + assembleDebug 通过。
+- 更新 RIGHT-SIDEBAR-TERMINAL.md；v0.48.0（versionCode 49）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 固定 800ms 后 reconnect 不是命令完成信号：长命令 800ms 后才输出仍会被漏；短暂多一次 attach。xterm/DSR/宽字符/多终端等同 v0.47 文档。

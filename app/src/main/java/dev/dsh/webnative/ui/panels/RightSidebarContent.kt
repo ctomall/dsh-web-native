@@ -619,8 +619,10 @@ private fun TerminalPanel(
     var statusText by remember { mutableStateOf("正在准备终端…") }
     var command by remember { mutableStateOf("") }
     var terminalClient by remember { mutableStateOf<DshTerminalClient?>(null) }
+    var attachEpoch by remember { mutableStateOf(0) }
+    val terminalActionScope = rememberCoroutineScope()
     val scroll = rememberScrollState()
-    LaunchedEffect(scopeId, connection) {
+    LaunchedEffect(scopeId, connection, attachEpoch) {
         val conn = connection
         if (conn == null || scopeId.isNullOrBlank()) {
             statusText = "未连接 DSH"
@@ -775,8 +777,17 @@ private fun TerminalPanel(
                     .clickable(enabled = terminalClient != null && command.isNotEmpty()) {
                         val toSend = command
                         command = ""
-                        terminalClient?.writeText(toSend + "\r")
+                        val wrote = terminalClient?.writeText(toSend + "\r") == true
                         Log.i("DshTerminal", "write command chars=${toSend.length}")
+                        if (wrote) {
+                            // Re-fetch a fresh attach snapshot after the command output
+                            // settles; this makes the latest prompt/output visible even
+                            // when the live incremental text scroll is stale.
+                            terminalActionScope.launch {
+                                delay(800)
+                                attachEpoch += 1
+                            }
+                        }
                     },
                 contentAlignment = Alignment.Center,
             ) {

@@ -2,6 +2,11 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.48.0 — 2026-12-19
+
+- 终端发送命令后 800ms 重新 attach 取 snapshot，修复最新输出不可见；真机 echo v48check 出现回显+输出两条并截图。
+- 固定延迟非完成信号；23 单测。
+
 ## v0.47.0 — 2026-12-19
 
 - 右侧边栏「新建终端」v1：真实 terminal/list/create + WebSocket terminal/attach；cmd 视图、ANSI 纯文本、输入框发送 write。
