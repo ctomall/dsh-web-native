@@ -1463,7 +1463,7 @@
 
 - 新增 docs/REQUIREMENTS-95.md：对原目标各项（独立工程/聊天先行/逐屏/1:1/动效/全量功能/截图录屏/一步一版本/GitHub 在线升级/不虚报完成）逐条列状态与证据，结论部分达成整体未完成。
 - README 版本同步 v0.95.0/code96 + 链接 REQUIREMENTS-95。
-- 28 单测 + build（上轮已验，随后仅文档）；无功能代码改动；v0.95.0（versionCode 96）bump + CHANGELOG，待发版。
+- 28 单测 + build（上轮已验，随后仅文档）；无功能代码改动；v0.95.0（versionCode 96）已发布：workflow run `50454856519` 成功；latest manifest 指向 0.95.0（code 96，size 11,465,318）。
 
 ### 未做 / 限制
 
