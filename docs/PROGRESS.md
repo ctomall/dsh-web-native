@@ -2999,7 +2999,7 @@
   chat 深色、用户气泡、2 项摘要、已完成14秒、hello attachment 代码块、composer 占位截断、底部 10 轮 12 步/221.2K tok 正常。
 - tap (46,48) 小屏缩放 opener → dark/14-sidebar-small-360x640.png：deepseek/HARNESS、新会话、插件/自动化任务等深色可读。
 - 恢复 wm size reset→1080x2400、wm density reset→420、night no；重启读回 Night mode: no。更新 ACCEPT-DARK-THEME.md。
-- 无代码改动；README v0.195.0/code196；v0.195.0（versionCode 196）bump + CHANGELOG，待发版。
+- 无代码改动；README v0.195.0/code196；v0.195.0（versionCode 196）已发布：workflow run `50538007771` 成功；latest manifest 指向 0.195.0（code 196，size 11,760,522，sha256 a2694b99…）。
 
 ### 未做 / 限制
 
