@@ -1325,3 +1325,15 @@
 ### 未做 / 限制
 
 - 按钮只在 >20 页大会话出现；加载旧页后不保持滚动位置；loading 只有文字；无「全部加载完成」提示。
+
+## 2026-12-19 · 第 84 轮 — 消息复制 Toast/log + v0.83 恢复回归（v0.84.0）
+
+### 本轮完成
+
+- 恢复 cap20 后正常启动随机回归：log `session/page ok: … pages=2 records=666 mapped=20`、restoredLast=true，顶部无加载更早按钮（正常）。
+- ChatScreen MetaRow 消息复制按钮加 LocalContext + setText 后 log copied message chars=12 + Toast「已复制消息」；真机首个复制按钮 bounds [987,363][1035,411] 点击验证；截图 chat-v84-message-copy.png。
+- 28 单测 + build；追加 CHAT-COPY-FEEDBACK.md；v0.84.0（versionCode 85）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 未读回系统剪贴板逐字验证；只覆盖 MetaRow/user 气泡的复制入口；无复制失败处理。

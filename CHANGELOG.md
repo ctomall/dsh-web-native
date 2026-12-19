@@ -2,6 +2,11 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.84.0 — 2026-12-19
+
+- Chat 用户消息复制按钮增加 Toast「已复制消息」+ log copied message chars；真机 12 chars。
+- 恢复 cap20 后 666 records/2 pages 回归通过；28 单测。
+
 ## v0.83.0 — 2026-12-19
 
 - Chat 手动「加载更早的消息」：20 页 cap 后 hasMore 保留，顶部按钮按 beforeSeq 拉更早页并合并 666 records。

@@ -1,4 +1,4 @@
-﻿@file:Suppress("unused")
+@file:Suppress("unused")
 
 package dev.dsh.webnative.ui.chat
 
@@ -1521,6 +1521,7 @@ private fun UserBubble(text: String, modifier: Modifier = Modifier) {
 @Composable
 private fun MetaRow(time: String, copyText: String, modifier: Modifier = Modifier) {
     val clipboard = LocalClipboardManager.current
+    val context = LocalContext.current
     Row(
         modifier = modifier.fillMaxWidth().height(28.dp),
         horizontalArrangement = Arrangement.End,
@@ -1537,7 +1538,11 @@ private fun MetaRow(time: String, copyText: String, modifier: Modifier = Modifie
             modifier = Modifier
                 .size(28.dp)
                 .clip(RoundedCornerShape(8.dp))
-                .clickable { clipboard.setText(AnnotatedString(copyText)) },
+                .clickable {
+                    clipboard.setText(AnnotatedString(copyText))
+                    Log.i("DshClipboard", "copied message chars=${copyText.length}")
+                    Toast.makeText(context, "已复制消息", Toast.LENGTH_SHORT).show()
+                },
             contentAlignment = Alignment.Center,
         ) {
             DshIcon(DshIcons.copyOutlineRegular, DshColors.labelTertiary, Modifier.size(16.dp), "复制")
