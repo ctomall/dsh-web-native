@@ -3057,7 +3057,7 @@
 - keyevent4 关 dialog → tap 300,1060 → 键盘弹出（EditText 1015→465）→ dark/22-chat-keyboard-small-360x640.png
   （深色聊天+小屏 Gboard，composer 上移）。
 - 恢复 wm reset→1080x2400、density reset→420、night no、重启确认。ACCEPT-DARK-THEME 更新（小屏 dark 10 屏）。
-- 无代码改动；README v0.199.0/code200；v0.199.0（versionCode 200）bump + CHANGELOG，待发版。
+- 无代码改动；README v0.199.0/code200；v0.199.0（versionCode 200）已发布：workflow run `50540432270` 成功；latest manifest 指向 0.199.0（code 200，size 11,760,522，sha256 0cab8d4c…）。
 
 ### 未做 / 限制
 
