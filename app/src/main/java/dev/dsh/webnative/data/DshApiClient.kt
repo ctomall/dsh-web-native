@@ -271,6 +271,32 @@ class DshApiClient(private val connection: DshConnection) {
             bytes = if (value.has("bytes")) value.optLong("bytes") else null,
         )
     }
+
+    suspend fun workspaceFilesSearch(scopeId: String, query: String): DshWorkspaceSearchResult =
+        withContext(Dispatchers.IO) {
+            val request = JSONObject()
+                .put("query", query)
+                .put("excludedPaths", JSONArray())
+                .put("includeHidden", false)
+                .put("respectGitignore", true)
+            val args = JSONObject()
+                .put("workspaceFileScopeId", scopeId)
+                .put("request", request)
+            val value = rpc("workspaceFiles/search", args)
+            val arr = value.optJSONArray("matches") ?: JSONArray()
+            val out = mutableListOf<DshWorkspaceSearchMatch>()
+            for (i in 0 until arr.length()) {
+                val m = arr.optJSONObject(i) ?: continue
+                val path = m.optString("path", "")
+                if (path.isBlank()) continue
+                out += DshWorkspaceSearchMatch(path, m.optString("type", "file"))
+            }
+            DshWorkspaceSearchResult(
+                matches = out,
+                truncated = value.optBoolean("truncated", false),
+                incomplete = value.optBoolean("incomplete", false),
+            )
+        }
 }
 
 data class DshModelOption(
@@ -292,4 +318,15 @@ data class DshWorkspaceFileText(
     val eof: Boolean,
     val offset: Int,
     val bytes: Long?,
+)
+
+data class DshWorkspaceSearchMatch(
+    val path: String,
+    val type: String,
+)
+
+data class DshWorkspaceSearchResult(
+    val matches: List<DshWorkspaceSearchMatch>,
+    val truncated: Boolean,
+    val incomplete: Boolean,
 )

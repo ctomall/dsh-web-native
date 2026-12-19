@@ -2,6 +2,11 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.45.0 — 2026-12-19
+
+- 工作区文件搜索：调用真实 `workspaceFiles/search`，搜索 icon 打开输入行、250ms debounce、结果点击进目录或文件预览。
+- 真机搜 dsh-web-android 并进入目录验证；23 单测过。
+
 ## v0.44.0 — 2026-12-19
 
 - WebSocket 断线自动重连：channel 结束后清 transient 文本、HTTP 重拉补历史、2 秒后重新 session/follow。

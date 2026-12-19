@@ -46,3 +46,12 @@
 - 当 `eof=false` 时文本末尾显示 32 高 bgLayer3 radius12 的「加载更多」按钮（加载中显示「加载中…」）；点击用 `workspaceFilesRead(..., offset=nextOffset, limit=200)` 取下一页，追加一个换行后拼接；更新 eof 与 nextOffset = offset+lines；错误用 DshColors.error 12/18 显示在按钮下。
 - 分页 API 证据：临时 20000 行文件 `_v39_loadmore_test.txt`，`workspaceFiles/read` 不传 limit 时首屏 lines=5000、eof=false（分页模型真实存在）；测试文件已删除，工作区恢复。
 - 不足：本轮 UI 自动滚动验证未跑到「加载更多」按钮（大段文本导致多次滑屏仍在文件上部），所以 UI 分页点击路径未截图验证；仅编译/测试与 API 证据。预览顶部 chrome 仍与网页不完全一致。
+
+## v0.45.0：工作区文件搜索（workspaceFiles/search）
+- 探明 API：`workspaceFiles/search` args `{workspaceFileScopeId, request:{query, excludedPaths:[], includeHidden:false, respectGitignore:true}}`；返回 `value.matches=[{path,type}]` 加 `truncated`、`incomplete`。`query` 不带 `/` 匹配 entry name，带 `/` 匹配工作区相对路径（schema 说明）。
+- `DshApiClient.workspaceFilesSearch(scopeId, query)` + `DshWorkspaceSearchMatch(path,type)` + `DshWorkspaceSearchResult(matches,truncated,incomplete)`。
+- WorkspaceFilesPanel 搜索态：顶部搜索 icon（`搜索文件`/`关闭文件搜索`）toggle → 38 高搜索输入行（14 icon + 13/19.5 BasicTextField + 清空 X 20×20，占位「搜索工作区文件…」+ 1px divider）。
+  - `LaunchedEffect(scopeId,searchOpen,searchQuery,refreshKey)` 250ms debounce；只查非空 query；loading/error/无匹配都有提示。
+  - 结果用 LazyColumn 29.5 高行展示完整路径；点目录 `path=match.path` 并关闭搜索，点 file → previewPath 进入文本预览；点路径文本回上级（沿用旧逻辑）。
+- 真机：搜索 `dsh-web-android` 得到 directory；点结果进入 `…\default-workspace\dsh-web-android` 列出 `.git .github .gitignore .gradle .kotlin app build.gradle.kts CHANGELOG.md`；截图 `chat-v45-files-search.png`。
+- 未做：网页搜索的完整视觉未对照；`truncated/incomplete` 未显示；固定 excludedPaths=[] / includeHidden=false / respectGitignore=true，无可调选项；不搜索文件内容（按 entry/path 名匹配为 API 行为）。

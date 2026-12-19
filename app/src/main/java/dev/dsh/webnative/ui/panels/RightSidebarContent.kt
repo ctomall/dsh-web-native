@@ -17,6 +17,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CloseFullscreen
@@ -37,8 +38,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -46,9 +49,11 @@ import dev.dsh.webnative.ui.chat.ChatUiState
 import dev.dsh.webnative.data.DshApiClient
 import dev.dsh.webnative.data.DshConnection
 import dev.dsh.webnative.data.DshWorkspaceEntry
+import dev.dsh.webnative.data.DshWorkspaceSearchResult
 import dev.dsh.webnative.ui.icons.DshIcons
 import dev.dsh.webnative.ui.theme.DshColors
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.delay
 
 private val RightCardBackground = Color(0xFF232324)
 private val RightCardBorder = Color.White.copy(alpha = 0.16f)
@@ -204,6 +209,11 @@ private fun WorkspaceFilesPanel(
     var loading by remember { mutableStateOf(true) }
     var error by remember { mutableStateOf<String?>(null) }
     var previewPath by remember { mutableStateOf<String?>(null) }
+    var searchOpen by remember { mutableStateOf(false) }
+    var searchQuery by remember { mutableStateOf("") }
+    var searchResult by remember { mutableStateOf<DshWorkspaceSearchResult?>(null) }
+    var searchLoading by remember { mutableStateOf(false) }
+    var searchError by remember { mutableStateOf<String?>(null) }
     val scopeId = state.selectedSessionId
     if (previewPath != null) {
         WorkspaceFilePreview(
@@ -233,6 +243,30 @@ private fun WorkspaceFilesPanel(
             error = t.message ?: "读取文件失败"
         }
         loading = false
+    }
+    LaunchedEffect(scopeId, searchOpen, searchQuery, refreshKey) {
+        val query = searchQuery.trim()
+        if (!searchOpen || query.isEmpty()) {
+            searchResult = null
+            searchError = null
+            searchLoading = false
+            return@LaunchedEffect
+        }
+        if (connection == null || scopeId.isNullOrBlank()) {
+            searchError = "未连接 DSH"
+            searchLoading = false
+            return@LaunchedEffect
+        }
+        delay(250)
+        searchLoading = true
+        searchError = null
+        try {
+            searchResult = DshApiClient(connection).workspaceFilesSearch(scopeId, query)
+        } catch (t: Throwable) {
+            searchResult = null
+            searchError = t.message ?: "搜索失败"
+        }
+        searchLoading = false
     }
     val cwd = state.sessions.firstOrNull { it.sessionId == scopeId }?.cwd.orEmpty()
     val fullPath = when {
@@ -302,9 +336,72 @@ private fun WorkspaceFilesPanel(
                     },
             )
             WorkspaceFileIcon(Icons.Outlined.Refresh, "刷新") { refreshKey++ }
-            WorkspaceFileIcon(DshIcons.searchOutlineRegular, "搜索文件") {}
+            WorkspaceFileIcon(
+                DshIcons.searchOutlineRegular,
+                if (searchOpen) "关闭文件搜索" else "搜索文件",
+            ) {
+                searchOpen = !searchOpen
+                if (!searchOpen) searchQuery = ""
+            }
+        }
+        if (searchOpen) {
+            Row(
+                modifier = Modifier.fillMaxWidth().height(38.dp).padding(horizontal = 16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(DshIcons.searchOutlineRegular, contentDescription = null, tint = DshColors.labelSecondary, modifier = Modifier.size(14.dp))
+                Spacer(Modifier.width(8.dp))
+                Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+                    if (searchQuery.isEmpty()) {
+                        Text("搜索工作区文件…", color = DshColors.labelCaption, fontSize = 13.sp, lineHeight = 19.5.sp)
+                    }
+                    BasicTextField(
+                        value = searchQuery,
+                        onValueChange = { searchQuery = it },
+                        singleLine = true,
+                        textStyle = TextStyle(color = DshColors.labelPrimary, fontSize = 13.sp, lineHeight = 19.5.sp),
+                        cursorBrush = SolidColor(DshColors.accent),
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+                if (searchQuery.isNotEmpty()) {
+                    Box(
+                        modifier = Modifier.size(20.dp).clickable { searchQuery = "" },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            DshIcons.plusOutlineMedium,
+                            contentDescription = "清空文件搜索",
+                            tint = DshColors.labelSecondary,
+                            modifier = Modifier.size(10.dp).graphicsLayer { rotationZ = 45f },
+                        )
+                    }
+                }
+            }
+            Box(Modifier.fillMaxWidth().height(1.dp).background(DshColors.borderL3))
         }
         when {
+            searchOpen && searchQuery.isNotBlank() && searchLoading -> Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
+                Text("正在搜索文件…", color = DshColors.labelTertiary, fontSize = 13.sp, lineHeight = 20.sp)
+            }
+            searchOpen && searchQuery.isNotBlank() && searchError != null -> Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
+                Text("搜索失败：$searchError", color = DshColors.labelTertiary, fontSize = 13.sp, lineHeight = 20.sp)
+            }
+            searchOpen && searchQuery.isNotBlank() && searchResult == null -> Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
+                Text("正在搜索文件…", color = DshColors.labelTertiary, fontSize = 13.sp, lineHeight = 20.sp)
+            }
+            searchOpen && searchQuery.isNotBlank() && searchResult != null && searchResult!!.matches.isEmpty() -> Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
+                Text("没有匹配的文件", color = DshColors.labelTertiary, fontSize = 13.sp, lineHeight = 20.sp)
+            }
+            searchOpen && searchQuery.isNotBlank() && searchResult != null -> LazyColumn(Modifier.fillMaxWidth().weight(1f).padding(horizontal = 8.dp)) {
+                items(searchResult!!.matches, key = { it.path }) { match ->
+                    WorkspaceEntryRow(DshWorkspaceEntry(match.path, match.type, null)) {
+                        searchOpen = false
+                        searchQuery = ""
+                        if (match.type == "directory") path = match.path else previewPath = match.path
+                    }
+                }
+            }
             loading -> Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
                 Text("正在加载文件…", color = DshColors.labelTertiary, fontSize = 13.sp, lineHeight = 20.sp)
             }
