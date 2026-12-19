@@ -137,10 +137,11 @@ fun PluginsContent(
     var bundles by remember { mutableStateOf<List<DshPluginBundle>?>(null) }
     var bundlesError by remember { mutableStateOf<String?>(null) }
     var bundlesLimit by remember { mutableStateOf(8) }
+    var refreshKey by remember { mutableStateOf(0) }
     var pluginActionBusy by remember { mutableStateOf(emptySet<String>()) }
     var pluginActionMessage by remember { mutableStateOf<String?>(null) }
     val pluginScope = rememberCoroutineScope()
-    LaunchedEffect(connection) {
+    LaunchedEffect(connection, refreshKey) {
         val conn = connection
         if (conn == null) {
             inventoryError = "未连接 DSH"
@@ -164,7 +165,7 @@ fun PluginsContent(
             inventoryLoading = false
         }
     }
-    LaunchedEffect(connection) {
+    LaunchedEffect(connection, refreshKey) {
         val conn = connection ?: return@LaunchedEffect
         try {
             val list = DshApiClient(conn).pluginListBundles()
@@ -244,7 +245,11 @@ fun PluginsContent(
                 .padding(bottom = 48.dp),
         ) {
             Spacer(Modifier.height(48.dp))
-            PluginsHeader()
+            PluginsHeader(onRefresh = {
+                refreshKey += 1
+                pluginActionMessage = null
+                Log.i("DshPlugins", "refresh requested key=$refreshKey")
+            })
             Spacer(Modifier.height(32.dp))
             Column(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
@@ -347,7 +352,7 @@ fun PluginsContent(
 }
 
 @Composable
-private fun PluginsHeader() {
+private fun PluginsHeader(onRefresh: () -> Unit = {}) {
     Box(Modifier.fillMaxWidth().padding(horizontal = 20.dp).height(80.dp)) {
         Column(Modifier.align(Alignment.TopStart).padding(top = 28.dp)) {
             Text("插件", color = DshColors.labelPrimary, fontSize = 20.sp, lineHeight = 28.sp, fontWeight = FontWeight.Medium)
@@ -374,7 +379,7 @@ private fun PluginsHeader() {
                     .size(32.dp)
                     .clip(RoundedCornerShape(12.dp))
                     .border(1.dp, DshColors.borderL3, RoundedCornerShape(12.dp))
-                    .clickable {},
+                    .clickable(onClick = onRefresh),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(Icons.Outlined.Refresh, contentDescription = "刷新", tint = DshColors.labelPrimary, modifier = Modifier.size(18.dp))

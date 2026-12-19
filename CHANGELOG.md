@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.172.0 — 2026-12-20
+
+- 插件页刷新按钮：refreshKey state 让两个 LaunchedEffect(connection, refreshKey) 重跑；PluginsHeader(onRefresh) 的刷新图标 clickable 接到 onRefresh → log refresh requested key=1 → 再拉 pluginInventory/list（239/208）+ listBundles（29/2/0）；真机点 774,242 后日志/UI 验证；截图 chat-v151-plugins-refresh.png。
+
 ## v0.171.0 — 2026-12-20
 
 - 文件预览 OpenDocument：FilePreviewKind.Odf + ODF_EXTENSIONS odt/ods/odp + ZipInputStream 读 content.xml → XmlPullParser（p/h depth + TEXT 事件，支持嵌套 text:span）→「OpenDocument · 提取文本（段落）」；真机 369B ODT → log bytes=369 chars=37 → UI ODT 标题/Hello DSH ODT!/第二段 带 span 的文本。；截图 chat-v150-odt-preview.png；44 单测（report.pages 仍 Binary + Odf 断言）。

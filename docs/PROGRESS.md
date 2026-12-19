@@ -2659,3 +2659,19 @@
 
 - 只 content.xml 段落文本（无样式/表格结构/图片/图表/页眉页脚）；ODS 单元格各自成行；只 odt/ods/odp；
   空白原始；未测真实导出/加密/损坏；TEXT 可能含排版空白。
+
+## 2026-12-20 · 第 175 轮 — 插件页刷新按钮真实重新拉取（v0.172.0）
+
+### 本轮完成
+
+- PluginsContent 新 refreshKey；两个 LaunchedEffect(connection) → (connection, refreshKey)；PluginsHeader(onRefresh) 参数，
+  刷新图标 clickable {} → clickable(onClick=onRefresh)；onRefresh refreshKey++ + pluginActionMessage=null + log
+  DshPlugins refresh requested key=1。
+- 真机 emulator-5556：插件页初始 inventory/bundles logs → dump 刷新 @[751,219][798,266] → 点 774,242 →
+  refresh requested key=1 → pluginInventory/list ok 239 enabled=208 → listBundles count=29 enabled=2 installed=0 →
+  UI 239/208/31 + 29/2/0 仍在；截图 chat-v151-plugins-refresh.png。
+- 44 单测 + assembleDebug；文档 PLUGIN-REFRESH.md；README v0.172.0/code173；v0.172.0（versionCode 173）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 刷新无专门 spinner；不重置 Show more 的 limit；无防抖/并发保护；添加/安装/移除/搜索仍有缺。
