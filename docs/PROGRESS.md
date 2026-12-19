@@ -1393,7 +1393,7 @@
 
 - 修 DshWorkspaceClient：baseline 后从 finish() 改为 close()，真正 socket.close + channel.close + shutdown，避免 host 订阅泄漏。
 - 真机启动 log baseline ok 8 workspaces，进程仍在无崩溃；28 单测 + build。
-- 追加 WORKSPACES-REAL.md；v0.89.0（versionCode 90）bump + CHANGELOG，待发版。
+- 追加 WORKSPACES-REAL.md；v0.89.0（versionCode 90）已发布：workflow run `50451627351` 成功；latest manifest 指向 0.89.0（code 90，size 11,465,318）。
 
 ### 未做 / 限制
 
