@@ -1090,3 +1090,15 @@
 ### 未做 / 限制
 
 - 仅 app-specific Download，无公共 Downloads/分享；自定义 JSON 非同官方格式；只导出已加载 historyRecords（最多20页可能不全）；无压缩/附件。
+
+## 2026-12-19 · 第 65 轮 — v0.65 真机录屏冒烟（v0.65.0）
+
+### 本轮完成
+
+- 录制 `v0.65-smoke.mp4`（45s，3,196,331 bytes）+ 尾帧 `chat-v65-smoke-final.png`。
+- 录制流程：Chat 历史滑动 → 轨迹 tab → 点 pwsh 行开详情 → 关闭回对话 → 右栏工作区文件列表 → 返回 → 新建终端 → 输入 echo v65smoke IME Enter → 输出两次/空闲刷新750ms。
+- 新文档 SMOKE-v0.65.md（明确不覆盖设置/全部页面）。26 单测 + build；无功能代码变更；v0.65.0（versionCode 66）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 录制末尾设置的 tap 未进入（键盘 Back 先收键盘），视频不含设置/文件预览演示；host 无 key 无成功回答。

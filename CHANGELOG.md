@@ -2,6 +2,11 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.65.0 — 2026-12-19
+
+- 真机 45 秒录屏冒烟：聊天→轨迹详情→工作区文件列表→新建终端 echo v65smoke；无代码变更。
+- v0.65-smoke.mp4、chat-v65-smoke-final.png、SMOKE-v0.65.md；26 单测。
+
 ## v0.64.0 — 2026-12-19
 
 - Chat 更多菜单「下载 Session 日志」改真实 JSON 导出到 app Download 目录 + Toast；真机解析验证 records=666。
