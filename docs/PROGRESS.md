@@ -2394,3 +2394,21 @@
 ### 未做 / 限制
 
 - 只开始页订阅；离开右栏/进入终端文件即关；每帧整表重拉 terminal/list（首帧重复一次）；无 toast；无清除已结束；宽字符/Ctrl 修饰仍缺。
+
+## 2026-12-20 · 第 159 轮 — Composer 附件上传：fileUploads/upload → session/prompt file receipt（v0.156.0）
+
+### 本轮完成
+
+- DshApiClient：sessionPrompt 增加 attachmentReceiptIds（content = text + {type:"file",receiptId}）；新 DshUploadReceipt +
+  fileUploadBase64(agentId, base64, name) → fileUploads/upload。
+- ChatScreen：pendingUploads/uploadBusy/uploadNotice + rememberLauncherForActivityResult(GetContent)；「+」改开文件选择器；
+  读字节 → Base64.NO_WRAP → fileUploadBase64 → PendingUploadsRow（附件 name bytes ×）+ 移除；发送允许仅附件，
+  hasPendingUploads 贯穿 ChatComposer→InputBar→ComposerCard 解锁发送；sessionPrompt(…receipts) → log attachments=1 → 清 pending。
+- 真机 emulator-5556：push upload-probe.txt 21B → plus → 系统 picker → 下载 → 点文件 → log fileUploads/upload ok receipt=e4c6a1e5-…
+  bytes=21 → UI 附件 upload-probe.txt → 空文本点发送 → log session/prompt ok attachments=1 → 模型回复「收到文件 upload-probe.txt」；
+  截图 chat-v138-attachment-upload.png。
+- 43 单测 + assembleDebug；文档 ATTACHMENT-UPLOAD.md；README v0.156.0/code157；v0.156.0（versionCode 157）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- plus 直接拉文件选择器（无 + 菜单）；@ 只能手输；单文件/次；无进度%；20MB 客户端上限；pending 仅本地状态；无预览/过期验证。

@@ -103,16 +103,42 @@ class DshApiClient(private val connection: DshConnection) {
     }
 
     /** Admit a real user prompt to a session (`session/prompt`, queue mode). */
-    suspend fun sessionPrompt(sessionId: String, text: String): Boolean = withContext(Dispatchers.IO) {
+    suspend fun sessionPrompt(
+        sessionId: String,
+        text: String,
+        attachmentReceiptIds: List<String> = emptyList(),
+    ): Boolean = withContext(Dispatchers.IO) {
+        val content = JSONArray()
+        if (text.isNotBlank()) content.put(JSONObject().put("type", "text").put("text", text))
+        for (receiptId in attachmentReceiptIds) {
+            content.put(JSONObject().put("type", "file").put("receiptId", receiptId))
+        }
         val request = JSONObject()
             .put("requestId", UUID.randomUUID().toString())
             .put("sessionId", sessionId)
             .put("mode", "queue")
-            .put("content", JSONArray().put(JSONObject().put("type", "text").put("text", text)))
+            .put("content", content)
             .put("clientTimeZone", java.util.TimeZone.getDefault().id)
         val value = rpc("session/prompt", JSONObject().put("request", request))
         value.optBoolean("accepted", false)
     }
+
+    /** `fileUploads/upload` — stage canonical base64 bytes (`request.data` + optional `request.name`). */
+    suspend fun fileUploadBase64(agentId: String, base64: String, name: String): DshUploadReceipt =
+        withContext(Dispatchers.IO) {
+            val request = JSONObject().put("data", base64).put("name", name)
+            val value = rpc(
+                "fileUploads/upload",
+                JSONObject().put("agentId", agentId).put("request", request),
+            )
+            val file = value.optJSONObject("file")
+            DshUploadReceipt(
+                receiptId = value.optString("receiptId", ""),
+                name = file?.optString("name").orEmpty().ifBlank { name },
+                bytes = file?.optLong("bytes", 0L) ?: 0L,
+                attachmentId = file?.optString("attachmentId").orEmpty(),
+            )
+        }
 
     /**
      * Creates (or reuses) an ordinary blank Session. A cwd is used when no
@@ -1007,6 +1033,13 @@ data class DshScheduleHistory(
     val earlierRecordsPruned: Boolean,
     val retentionDays: Int,
     val retentionRecords: Int,
+)
+
+data class DshUploadReceipt(
+    val receiptId: String,
+    val name: String,
+    val bytes: Long,
+    val attachmentId: String,
 )
 
 data class DshSlashCommand(

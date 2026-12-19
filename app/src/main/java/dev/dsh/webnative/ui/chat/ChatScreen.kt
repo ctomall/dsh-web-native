@@ -4,6 +4,9 @@ package dev.dsh.webnative.ui.chat
 
 import android.util.Log
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import android.util.Base64
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -98,6 +101,7 @@ import dev.dsh.webnative.data.DshHistoryRecord
 import dev.dsh.webnative.data.DshFileReference
 import dev.dsh.webnative.data.DshSessionMention
 import dev.dsh.webnative.data.DshSlashCommand
+import dev.dsh.webnative.data.DshUploadReceipt
 import dev.dsh.webnative.data.DshModelOption
 import dev.dsh.webnative.data.DshRealtimeClient
 import dev.dsh.webnative.data.DshProjectionSummary
@@ -170,6 +174,53 @@ fun ChatScreen(
     var addWorkspaceBusy by remember { mutableStateOf(false) }
     var addWorkspaceError by remember { mutableStateOf<String?>(null) }
     var goalActionPending by remember { mutableStateOf(false) }
+    var pendingUploads by remember { mutableStateOf(emptyList<DshUploadReceipt>()) }
+    var uploadBusy by remember { mutableStateOf(false) }
+    var uploadNotice by remember { mutableStateOf<String?>(null) }
+    val uploadFilePicker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+        val conn = connection
+        val sid = ui.selectedSessionId
+        if (uri != null) {
+            if (conn == null || sid.isNullOrBlank()) {
+                uploadNotice = "当前会话不可上传附件"
+            } else {
+                uploadBusy = true
+                uploadNotice = null
+                composerScope.launch {
+                    try {
+                        val bytes = withContext(Dispatchers.IO) {
+                            context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
+                                ?: throw IllegalStateException("无法读取所选文件")
+                        }
+                        if (bytes.size > 20_000_000) throw IllegalStateException("文件太大（上限 20MB）")
+                        val name = runCatching {
+                            context.contentResolver.query(
+                                uri,
+                                arrayOf(android.provider.OpenableColumns.DISPLAY_NAME),
+                                null,
+                                null,
+                                null,
+                            )?.use { c -> if (c.moveToFirst()) c.getString(0) else null }
+                        }.getOrNull() ?: uri.lastPathSegment?.substringAfterLast('/') ?: "attachment"
+                        val base64 = Base64.encodeToString(bytes, Base64.NO_WRAP)
+                        val receipt = DshApiClient(conn).fileUploadBase64(sid, base64, name)
+                        pendingUploads = pendingUploads + receipt
+                        uploadNotice = null
+                        Log.i("DshUpload", "fileUploads/upload ok receipt=${receipt.receiptId} name=${receipt.name} bytes=${receipt.bytes} attachment=${receipt.attachmentId}")
+                    } catch (t: Throwable) {
+                        uploadNotice = "上传失败：${(t.message ?: "未知错误").take(140)}"
+                        Log.w("DshUpload", "fileUploads/upload failed: ${t.javaClass.simpleName}: ${t.message}")
+                    }
+                    uploadBusy = false
+                }
+            }
+        }
+    }
+    LaunchedEffect(ui.selectedSessionId) {
+        pendingUploads = emptyList()
+        uploadNotice = null
+        uploadBusy = false
+    }
     var mentionFiles by remember { mutableStateOf(emptyList<DshFileReference>()) }
     var mentionSessions by remember { mutableStateOf(emptyList<DshSessionMention>()) }
     var mentionError by remember { mutableStateOf<String?>(null) }
@@ -1016,13 +1067,18 @@ fun ChatScreen(
                         isSending = isSending,
                         goalPending = goalActionPending,
                         onDraftChange = { ui = ui.withDraft(it) },
-                        onAttachClick = { ui = ui.withDraft(ui.draft + "@") },
+                        onAttachClick = { if (!uploadBusy) uploadFilePicker.launch("*/*") },
                         mentionFiles = mentionFiles,
                         mentionSessions = mentionSessions,
                         mentionError = mentionError,
                         onMentionPick = { pickMention(it) },
                         slashCommands = slashMatches,
                         onSlashPick = { pickSlashCommand(it) },
+                        pendingUploads = pendingUploads,
+                        uploadBusy = uploadBusy,
+                        uploadNotice = uploadNotice,
+                        onRemoveUpload = { id -> pendingUploads = pendingUploads.filterNot { it.receiptId == id } },
+                        hasPendingUploads = pendingUploads.isNotEmpty(),
                     onPermissionClick = { ui = ui.togglePermissionMenu() },
                     onModelClick = { ui = ui.toggleModelMenu() },
                     onGoalEdit = { objective, maxRounds ->
@@ -1140,13 +1196,15 @@ fun ChatScreen(
                                         }
                                     }
                                 }
-                            } else if (text.isNotEmpty() && conn != null && sid != null) {
+                            } else if ((text.isNotEmpty() || pendingUploads.isNotEmpty()) && conn != null && sid != null) {
                                 ui = ui.withDraft("")
                                 sendingSessionId = sid
                                 composerScope.launch {
                                     try {
-                                        DshApiClient(conn).sessionPrompt(sid, text)
-                                        Log.i("DshBackend", "session/prompt ok: $sid")
+                                        val receipts = pendingUploads.map { it.receiptId }
+                                        DshApiClient(conn).sessionPrompt(sid, text, receipts)
+                                        Log.i("DshBackend", "session/prompt ok: $sid attachments=${receipts.size}")
+                                        pendingUploads = emptyList()
                                         refreshToken += 1
                                         var attempts = 0
                                         var quiet = 0
@@ -2273,6 +2331,56 @@ private fun slashQueryOf(draft: String): String? {
 }
 
 @Composable
+private fun PendingUploadsRow(
+    uploads: List<DshUploadReceipt>,
+    busy: Boolean,
+    notice: String?,
+    onRemove: (String) -> Unit,
+) {
+    val shape = RoundedCornerShape(14.dp)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp)
+            .padding(bottom = 4.dp)
+            .clip(shape)
+            .background(DshColors.bgLayer1)
+            .border(1.dp, DshColors.borderL3, shape)
+            .padding(horizontal = 10.dp, vertical = 6.dp),
+    ) {
+        if (busy) {
+            Text("正在上传附件…", color = DshColors.labelSecondary, fontSize = 12.sp, lineHeight = 18.sp)
+        }
+        uploads.forEach { upload ->
+            Row(Modifier.fillMaxWidth().heightIn(min = 26.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text("附件", color = DshColors.labelTertiary, fontSize = 11.sp, lineHeight = 16.sp)
+                Spacer(Modifier.width(6.dp))
+                Text(
+                    upload.name,
+                    color = DshColors.labelPrimary,
+                    fontSize = 12.sp,
+                    lineHeight = 18.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
+                )
+                Text("${upload.bytes} B", color = DshColors.labelTertiary, fontSize = 10.sp, lineHeight = 15.sp)
+                Spacer(Modifier.width(6.dp))
+                Box(
+                    modifier = Modifier.size(26.dp).clip(RoundedCornerShape(8.dp)).clickable { onRemove(upload.receiptId) },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text("×", color = DshColors.labelSecondary, fontSize = 15.sp, lineHeight = 18.sp)
+                }
+            }
+        }
+        if (notice != null) {
+            Text(notice, color = DshColors.error, fontSize = 11.sp, lineHeight = 16.sp)
+        }
+    }
+}
+
+@Composable
 private fun SlashCommandPickerCard(commands: List<DshSlashCommand>, onPick: (String) -> Unit) {
     val shape = RoundedCornerShape(18.dp)
     Column(
@@ -2446,8 +2554,16 @@ private fun ChatComposer(
     onMentionPick: (String) -> Unit = {},
     slashCommands: List<DshSlashCommand> = emptyList(),
     onSlashPick: (String) -> Unit = {},
+    pendingUploads: List<DshUploadReceipt> = emptyList(),
+    uploadBusy: Boolean = false,
+    uploadNotice: String? = null,
+    onRemoveUpload: (String) -> Unit = {},
+    hasPendingUploads: Boolean = false,
 ) {
     Column(Modifier.fillMaxWidth()) {
+        if (pendingUploads.isNotEmpty() || uploadBusy || uploadNotice != null) {
+            PendingUploadsRow(pendingUploads, uploadBusy, uploadNotice, onRemoveUpload)
+        }
         if (slashQueryOf(state.draft) != null && slashCommands.isNotEmpty()) {
             SlashCommandPickerCard(slashCommands, onSlashPick)
         }
@@ -2477,6 +2593,7 @@ private fun ChatComposer(
             onPermissionClick = onPermissionClick,
             onModelClick = onModelClick,
             onSend = onSend,
+            hasPendingUploads = hasPendingUploads,
         )
     }
 }
@@ -2736,6 +2853,7 @@ private fun InputBar(
     onPermissionClick: () -> Unit,
     onModelClick: () -> Unit,
     onSend: () -> Unit,
+    hasPendingUploads: Boolean = false,
 ) {
     Column(Modifier.fillMaxWidth().padding(bottom = 4.dp)) {
         ComposerCard(
@@ -2746,6 +2864,7 @@ private fun InputBar(
             onPermissionClick = onPermissionClick,
             onModelClick = onModelClick,
             onSend = onSend,
+            hasPendingUploads = hasPendingUploads,
         )
         StatsDock(
             projection = state.projection,
@@ -2763,6 +2882,7 @@ private fun ComposerCard(
     onPermissionClick: () -> Unit,
     onModelClick: () -> Unit,
     onSend: () -> Unit,
+    hasPendingUploads: Boolean = false,
 ) {
     val shape = RoundedCornerShape(28.dp)
     Column(
@@ -2792,7 +2912,7 @@ private fun ComposerCard(
             Spacer(Modifier.weight(1f))
             ModelTrigger(state.selectedModel, state.modelMenuOpen, onModelClick)
             Spacer(Modifier.width(16.dp))
-            SendButton(enabled = state.canSend || isSending, isSending = isSending, onClick = onSend)
+            SendButton(enabled = state.canSend || isSending || hasPendingUploads, isSending = isSending, onClick = onSend)
         }
     }
 }
