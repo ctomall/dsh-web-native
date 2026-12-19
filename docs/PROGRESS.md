@@ -2119,3 +2119,21 @@
 ### 未做 / 限制
 
 - 状态快照不是完成声明；整体目标未达成，goal 保持 active。
+
+## 2026-12-19 · 第 142 轮 — Composer @ 提及选择器（v0.139.0）
+
+### 本轮完成
+
+- 研究 Host API：fileReferences/list {agentId,query} → [{path,kind}]（最多 20）；sessionReferenceResolver/candidates →
+  [{sessionId,label,displayTitle,mention}]（mention 为 @[label](dsh-session:base64…)）；CDP 验证 query 过滤。
+- DshApiClient：DshFileReference/DshSessionMention + fileReferencesList/sessionMentionCandidates。
+- ChatScreen：mentionFiles/Sessions/Error + mentionQueryOf(draft)（最后一个 @ 前缀空白、尾部无空白）+ LaunchedEffect 180ms 防抖
+  并行拉取 → log DshMention mention query='' files=20 sessions=21 → pickMention 用选中值替换 @query + 空格。
+- ChatComposer/MentionPickerCard：文件与目录/会话 各最多 8 条、圆角卡片 300dp 内滚动、点击选择；红字错误；+ 仍插 @。
+- 真机 emulator-5556：+ → picker files=20 sessions=21 截图 chat-v128-mention-picker.png；点 Weftrix → draft @Weftrix ；
+  滚动会话段 → 点会话 → draft @[用安卓原生复刻 dsh 手机端](dsh-session:…) 截图 chat-v128-mention-session.png；重启清 draft。
+- 43 单测 + assembleDebug；文档 MENTION-PICKER.md；README v0.139.0/code140；v0.139.0（versionCode 140）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 未做附件上传 / `/` 命令选择器；mention 为纯文本串无高亮；每段最多 8 条；真机过滤词输入未验证（Gboard 组合输入）；+ 无菜单。

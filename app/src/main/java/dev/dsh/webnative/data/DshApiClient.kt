@@ -544,6 +544,56 @@ class DshApiClient(private val connection: DshConnection) {
             out
         }
 
+    /** `fileReferences/list` — path candidates for the `@` mention picker (query is the text after `@`). */
+    suspend fun fileReferencesList(agentId: String, query: String): List<DshFileReference> =
+        withContext(Dispatchers.IO) {
+            val result = rpcResult(
+                "fileReferences/list",
+                JSONObject().put("agentId", agentId).put("query", query),
+            )
+            if (!result.optBoolean("ok", false)) {
+                throw IOException("DSH error: ${result.opt("error")?.toString() ?: result.toString().take(200)}")
+            }
+            val arr = result.opt("value") as? JSONArray
+            val out = mutableListOf<DshFileReference>()
+            if (arr != null) {
+                for (i in 0 until arr.length()) {
+                    val o = arr.optJSONObject(i) ?: continue
+                    val path = o.optString("path", "")
+                    if (path.isNotBlank()) out += DshFileReference(path, o.optString("kind", "file"))
+                }
+            }
+            out
+        }
+
+    /** `sessionReferenceResolver/candidates` — `@[...](dsh-session:…)` mentions for the picker. */
+    suspend fun sessionMentionCandidates(agentId: String, query: String): List<DshSessionMention> =
+        withContext(Dispatchers.IO) {
+            val result = rpcResult(
+                "sessionReferenceResolver/candidates",
+                JSONObject().put("agentId", agentId).put("query", query),
+            )
+            if (!result.optBoolean("ok", false)) {
+                throw IOException("DSH error: ${result.opt("error")?.toString() ?: result.toString().take(200)}")
+            }
+            val arr = result.opt("value") as? JSONArray
+            val out = mutableListOf<DshSessionMention>()
+            if (arr != null) {
+                for (i in 0 until arr.length()) {
+                    val o = arr.optJSONObject(i) ?: continue
+                    val mention = o.optString("mention", "")
+                    if (mention.isBlank()) continue
+                    out += DshSessionMention(
+                        sessionId = o.optString("sessionId", ""),
+                        label = o.optString("label", ""),
+                        displayTitle = o.optString("displayTitle", ""),
+                        mention = mention,
+                    )
+                }
+            }
+            out
+        }
+
     suspend fun terminalCreate(agentId: String, id: String, cols: Int = 80, rows: Int = 24): DshTerminalInfo =
         withContext(Dispatchers.IO) {
             val args = JSONObject().put("agentId", agentId).put(
@@ -858,6 +908,18 @@ data class DshScheduleItem(
     val status: String,
     val kind: String,
     val schedule: String,
+)
+
+data class DshFileReference(
+    val path: String,
+    val kind: String,
+)
+
+data class DshSessionMention(
+    val sessionId: String,
+    val label: String,
+    val displayTitle: String,
+    val mention: String,
 )
 
 data class DshDeviceInfo(

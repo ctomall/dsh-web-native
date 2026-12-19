@@ -95,6 +95,8 @@ import dev.dsh.webnative.data.DshAuthClient
 import dev.dsh.webnative.data.DshConnection
 import dev.dsh.webnative.data.DshConnectionStore
 import dev.dsh.webnative.data.DshHistoryRecord
+import dev.dsh.webnative.data.DshFileReference
+import dev.dsh.webnative.data.DshSessionMention
 import dev.dsh.webnative.data.DshModelOption
 import dev.dsh.webnative.data.DshRealtimeClient
 import dev.dsh.webnative.data.DshProjectionSummary
@@ -167,6 +169,46 @@ fun ChatScreen(
     var addWorkspaceBusy by remember { mutableStateOf(false) }
     var addWorkspaceError by remember { mutableStateOf<String?>(null) }
     var goalActionPending by remember { mutableStateOf(false) }
+    var mentionFiles by remember { mutableStateOf(emptyList<DshFileReference>()) }
+    var mentionSessions by remember { mutableStateOf(emptyList<DshSessionMention>()) }
+    var mentionError by remember { mutableStateOf<String?>(null) }
+    val mentionQuery = remember(ui.draft) { mentionQueryOf(ui.draft) }
+    LaunchedEffect(mentionQuery, ui.selectedSessionId, connection) {
+        val q = mentionQuery
+        val sid = ui.selectedSessionId
+        val conn = connection
+        if (q == null || sid.isNullOrBlank() || conn == null) {
+            mentionFiles = emptyList()
+            mentionSessions = emptyList()
+            mentionError = null
+            return@LaunchedEffect
+        }
+        delay(180)
+        try {
+            val files = DshApiClient(conn).fileReferencesList(sid, q)
+            val sessions = DshApiClient(conn).sessionMentionCandidates(sid, q)
+            mentionFiles = files
+            mentionSessions = sessions
+            mentionError = null
+            Log.i("DshMention", "mention query='$q' files=${files.size} sessions=${sessions.size}")
+        } catch (t: Throwable) {
+            mentionFiles = emptyList()
+            mentionSessions = emptyList()
+            mentionError = t.message
+            Log.w("DshMention", "mention query failed: ${t.javaClass.simpleName}: ${t.message}")
+        }
+    }
+    fun pickMention(text: String) {
+        val draft = ui.draft
+        val at = draft.lastIndexOf('@')
+        if (at >= 0) {
+            ui = ui.withDraft(draft.substring(0, at) + text + " ")
+            mentionFiles = emptyList()
+            mentionSessions = emptyList()
+            mentionError = null
+            Log.i("DshMention", "mention picked: ${text.take(80)}")
+        }
+    }
 
     // Fork the selected session (null atSeq = latest completed turn; a turn's
     // ProcessDone carries the turn/end seq for an exact-boundary branch).
@@ -938,6 +980,10 @@ fun ChatScreen(
                         goalPending = goalActionPending,
                         onDraftChange = { ui = ui.withDraft(it) },
                         onAttachClick = { ui = ui.withDraft(ui.draft + "@") },
+                        mentionFiles = mentionFiles,
+                        mentionSessions = mentionSessions,
+                        mentionError = mentionError,
+                        onMentionPick = { pickMention(it) },
                     onPermissionClick = { ui = ui.togglePermissionMenu() },
                     onModelClick = { ui = ui.toggleModelMenu() },
                     onGoalEdit = { objective, maxRounds ->
@@ -2169,6 +2215,119 @@ private fun TurnErrorBlock(
     }
 }
 
+private fun mentionQueryOf(draft: String): String? {
+    val at = draft.lastIndexOf('@')
+    if (at < 0) return null
+    if (at > 0 && !draft[at - 1].isWhitespace()) return null
+    val tail = draft.substring(at + 1)
+    if (tail.any { it.isWhitespace() }) return null
+    return tail
+}
+
+@Composable
+private fun MentionPickerCard(
+    files: List<DshFileReference>,
+    sessions: List<DshSessionMention>,
+    error: String?,
+    onPick: (String) -> Unit,
+) {
+    val shape = RoundedCornerShape(18.dp)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp)
+            .padding(bottom = 6.dp)
+            .clip(shape)
+            .background(DshColors.bgLayer1)
+            .border(1.dp, DshColors.borderL3, shape)
+            .heightIn(max = 300.dp),
+    ) {
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(vertical = 4.dp)) {
+            if (files.isNotEmpty()) {
+                Text(
+                    "文件与目录",
+                    color = DshColors.labelTertiary,
+                    fontSize = 11.sp,
+                    lineHeight = 16.sp,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
+                )
+                files.take(8).forEach { file ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { onPick("@" + file.path) }
+                            .padding(horizontal = 12.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            if (file.kind == "directory") "目录" else "文件",
+                            color = DshColors.labelTertiary,
+                            fontSize = 11.sp,
+                            lineHeight = 16.sp,
+                            modifier = Modifier.width(36.dp),
+                        )
+                        Spacer(Modifier.width(8.dp))
+                        Text(
+                            file.path,
+                            color = DshColors.labelPrimary,
+                            fontSize = 13.sp,
+                            lineHeight = 18.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                }
+            }
+            if (sessions.isNotEmpty()) {
+                Text(
+                    "会话",
+                    color = DshColors.labelTertiary,
+                    fontSize = 11.sp,
+                    lineHeight = 16.sp,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
+                )
+                sessions.take(8).forEach { session ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { onPick(session.mention) }
+                            .padding(horizontal = 12.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            "会话",
+                            color = DshColors.labelTertiary,
+                            fontSize = 11.sp,
+                            lineHeight = 16.sp,
+                            modifier = Modifier.width(36.dp),
+                        )
+                        Spacer(Modifier.width(8.dp))
+                        Text(
+                            session.displayTitle.ifBlank { session.label },
+                            color = DshColors.labelPrimary,
+                            fontSize = 13.sp,
+                            lineHeight = 18.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                }
+            }
+            if (error != null) {
+                Text(
+                    "提及搜索失败：$error",
+                    color = DshColors.error,
+                    fontSize = 12.sp,
+                    lineHeight = 18.sp,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                )
+            }
+        }
+    }
+}
+
 @Composable
 private fun ChatComposer(
     state: ChatUiState,
@@ -2183,8 +2342,15 @@ private fun ChatComposer(
     onGoalClear: () -> Unit = {},
     onGoalResume: () -> Unit = {},
     onGoalPause: () -> Unit = {},
+    mentionFiles: List<DshFileReference> = emptyList(),
+    mentionSessions: List<DshSessionMention> = emptyList(),
+    mentionError: String? = null,
+    onMentionPick: (String) -> Unit = {},
 ) {
     Column(Modifier.fillMaxWidth()) {
+        if (mentionFiles.isNotEmpty() || mentionSessions.isNotEmpty() || mentionError != null) {
+            MentionPickerCard(mentionFiles, mentionSessions, mentionError, onMentionPick)
+        }
         if ((state.goalObjective != null || state.sessions.isEmpty()) && state.goalPhase != "complete") {
             GoalBar(
                 objective = state.goalObjective,
