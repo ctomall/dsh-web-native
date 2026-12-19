@@ -3152,3 +3152,15 @@
 ### 未做 / 限制
 
 - docs-only；8 个 pending 未变；goal 保持 active。
+
+## 2026-12-20 · 第 210 轮 — 交接快照再同步到 v0.206.0（v0.207.0，docs-only）
+
+### 本轮完成
+
+- doc 头部/仓库发布现状更新为 v0.206.0 / code 207（run 50544631002，sha edf594b1…）、前序 v0.204 APK QA 通过、
+  204-210 docs-only 收口说明；其余内容沿用 204 轮全量刷新（47 单测、dark24、UI smoke13 PASS、5x 开启37帧、小屏坐标）。
+- README v0.207.0/第210轮；无代码改动；v0.207.0（versionCode 208）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 同步；8 个 pending 仍未完成；goal 保持 active。
