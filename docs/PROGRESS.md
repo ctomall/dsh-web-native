@@ -2168,3 +2168,19 @@
 ### 未做 / 限制
 
 - 只插入 /name，未调用 commands/execute（发送后执行未验证）；未显示 input.hint；无 no-match 提示；过滤未真机验证。
+
+## 2026-12-19 · 第 145 轮 — 360×640dp + font_scale 1.3 组合验收第三轮（v0.142.0，docs-only）
+
+### 本轮完成
+
+- 配置 wm size 720x1280 + density 320 + font_scale 1.3 → 360×640dp + 1.3 字号，重启 App 后抽 5 页截图：
+  docs/reference/android-screens/small-font130/ 01-chat / 02-sidebar / 03-settings / 04-automation / 05-plugins。
+- 结果：无崩溃；聊天完成行/模型名/复制/分支完整；侧栏 8 工作区与账号菜单可达；设置 打开配置文件/中文/外观三卡竖排完整；
+  自动化 4 tab 一行+空状态+推荐；插件内置 4 项描述完整。仍留：设置 tab 条第 3 个 Agent预设 右半被裁（可横向滚）；
+  chat 占位/统计 dock ellipsis（既有）；模型/预设/远程 tab 与右栏文件终端未在组合配置逐张看。
+- 更新 docs/ACCEPT-SIZE-FONT.md 第三轮记录；已恢复 wm size reset / density reset / font_scale 1.0 并重启。
+- docs-only；43 单测沿用；v0.142.0（versionCode 143）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- accept-screens 仍不关闭：全页面×多配置未逐张对照，无障碍/UI 自动化未做。

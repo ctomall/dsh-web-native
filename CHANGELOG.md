@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.142.0 — 2026-12-19
+
+- 多尺寸/大字号验收第三轮：360×640dp + font_scale 1.3 组合抽 5 页（chat/sidebar/settings 通用/automation/plugins）→ 无崩溃，纪录 5 张截图 small-font130/；已恢复默认 1080×2400@420dpi + font_scale 1.0。docs-only。
+
 ## v0.141.0 — 2026-12-19
 
 - Composer `/` 指令选择器：输入 /（或全角 ／）→ commands/list {agentId} → 6 条指令卡片（/compact /export /feedback /goal /permission /plan）→ 点击插入 "/name "；真机 KEYCODE_SLASH → total=6 → 选 /goal → draft '/goal '；@/＠ 全角兼容。
