@@ -1670,7 +1670,7 @@
 - ChatScreen：`pinnedSessionIds` / `archivedSessionIds` 状态，refreshWorkspaces 解析 workspace/follow baseline 的这两个数组；置顶/取消置顶/归档/取消归档回调成功用返回值替换数组，失败 Toast + log。
 - SidebarDrawer：行尾 … 从直接重命名改为会话菜单（置顶会话/取消置顶、重命名、归档会话/取消归档）；置顶行显示 pin 图标并排最前（pinnedSessionIds 顺序）；已归档会话移出普通列表，底部「已归档（N）」可展开；归档先确认（运行中「停止并归档」）；新增纯函数 orderSidebarSessions / archivedSidebarSessions。
 - 真机 emulator-5556 / smoke 会话：pinSession ok pinned=3（smoke 到顶 + 已置顶）→ archiveSession ok archived=9（smoke 消失、已归档（1）出现、菜单只有重命名/取消归档）→ unarchiveSession ok archived=8（恢复）→ unpinSession ok pinned=2（回基线顺序）；重命名 dialog 可从菜单打开；截图 chat-v109-session-menu.png。
-- 36 单测（+3 SidebarSessionOrderTest）+ assembleDebug 通过；新增文档 SESSION-MANAGE.md；README v0.110.0/code111；v0.110.0（versionCode 111）bump + CHANGELOG，待发版。
+- 36 单测（+3 SidebarSessionOrderTest）+ assembleDebug 通过；新增文档 SESSION-MANAGE.md；README v0.110.0/code111；v0.110.0（versionCode 111）已发布：workflow run `50470608843` 成功；latest manifest 指向 0.110.0（code 111，size 11,498,282，sha256 1e10da9b…）。
 
 ### 未做 / 限制
 
