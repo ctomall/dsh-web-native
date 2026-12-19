@@ -1832,7 +1832,7 @@
 - 实测 agentPresets/select 对已开始会话返回 agent-preset/locked（This session has already started），故只改 new-task default。
 - 真机 emulator-5556：tab 打开 → 5 卡 + 标准模式徽标；点聊天模式 → selectedDefault=chat → 徽标移动（截图 chat-v116-agent-preset-default.png）；
   点回标准模式 → selectedDefault=standard → 徽标归位；CDP list 确认 isDefault。42 单测 + assembleDebug。
-- 文档 AGENT-PRESET-DEFAULT.md；README v0.120.0/code121；v0.120.0（versionCode 121）bump + CHANGELOG，待发版。
+- 文档 AGENT-PRESET-DEFAULT.md；README v0.120.0/code121；v0.120.0（versionCode 121）已发布：workflow run `50479042333` 成功；latest manifest 指向 0.120.0（code 121，size 11,531,054，sha256 6a8be331…）。
 
 ### 未做 / 限制
 
