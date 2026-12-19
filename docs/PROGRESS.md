@@ -2560,3 +2560,19 @@
 ### 未做 / 限制
 
 - 只测 2 个 .py；图像/SVG/二进制未逐一；tab 状态只当前组合（不持久化、无上限）；切 tab 重读重 watch；切 session 不清 fileTabs。
+
+## 2026-12-20 · 第 169 轮 — 文件预览 PDF 渲染（v0.166.0）
+
+### 本轮完成
+
+- FilePreviewKind 加 Pdf；filePreviewKind ext=="pdf" → Pdf；RightSidebarContent imports PdfRenderer/ParcelFileDescriptor/LocalContext/File。
+- WorkspaceFilePreview：previewContext + pdfPages state；加载分支 readBytes → 写 cacheDir/dsh-pdf-<hash>.pdf → PdfRenderer →
+  pageCount → 前 min(10) 页 1.5× 白底 ARGB Bitmap → asImageBitmap；imageMeta "PDF N 页 · 显示前 M 页 · bytes 字节"；
+  log workspaceFiles/readBytes pdf ok bytes=589 pages=1 rendered=1；渲染分支逐页 Image(contentDescription "PDF 第 N 页") + meta。
+- 真机 emulator-5556：Node 生成 1 页 589B PDF "Hello DSH PDF!" 到 host 工作区；右栏工作区文件 → 搜索 probe → 点结果 →
+  日志/UI/截屏确认文字渲染；截图 chat-v146-pdf-preview.png；测试后删除 pdf-probe.pdf。
+- 43 单测 + assembleDebug；文档 PDF-PREVIEW.md；README v0.166.0/code167；v0.166.0（versionCode 167）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 只支持 PDF；office docx/xlsx/pptx 仍为二进制不支持；PDF 只前 10 页、1.5x 固定、无缩放/翻页/文字选择；未测多页/损坏/加密。

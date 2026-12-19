@@ -2,6 +2,8 @@ package dev.dsh.webnative.ui.panels
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.pdf.PdfRenderer
+import android.os.ParcelFileDescriptor
 import android.graphics.Canvas
 import android.util.Log
 import androidx.compose.foundation.Image
@@ -54,6 +56,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.input.ImeAction
@@ -75,6 +78,7 @@ import dev.dsh.webnative.ui.theme.DshThemePreference
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
+import java.io.File
 import java.util.UUID
 
 private val RightCardBackground: Color get() = DshColors.bgLayer1
@@ -688,8 +692,10 @@ private fun WorkspaceFilePreview(
     var moreError by remember(path) { mutableStateOf<String?>(null) }
     var imageBitmap by remember(path) { mutableStateOf<ImageBitmap?>(null) }
     var imageMeta by remember(path) { mutableStateOf<String?>(null) }
+    var pdfPages by remember(path) { mutableStateOf<List<ImageBitmap>>(emptyList()) }
     var watchReload by remember(path) { mutableStateOf(0) }
     val scope = rememberCoroutineScope()
+    val previewContext = LocalContext.current
     LaunchedEffect(scopeId, path, watchReload) {
         if (connection == null || scopeId.isNullOrBlank()) {
             loading = false
@@ -712,6 +718,38 @@ private fun WorkspaceFilePreview(
             } catch (t: Throwable) {
                 error = t.message ?: "读取图片失败"
                 Log.w("DshFiles", "workspaceFiles/readBytes failed: ${t.javaClass.simpleName}: ${t.message}")
+            }
+            loading = false
+        } else if (previewKind == FilePreviewKind.Pdf) {
+            try {
+                val file = DshApiClient(connection).workspaceFilesReadBytes(scopeId, path)
+                if (file.data.isEmpty()) throw IllegalStateException("空 PDF")
+                val tempFile = File(previewContext.cacheDir, "dsh-pdf-${path.hashCode()}.pdf")
+                tempFile.writeBytes(file.data)
+                val pages = mutableListOf<ImageBitmap>()
+                var pageCount = 0
+                ParcelFileDescriptor.open(tempFile, ParcelFileDescriptor.MODE_READ_ONLY).use { pfd ->
+                    PdfRenderer(pfd).use { renderer ->
+                        pageCount = renderer.pageCount
+                        val limit = minOf(pageCount, 10)
+                        for (index in 0 until limit) {
+                            renderer.openPage(index).use { page ->
+                                val width = (page.width * 1.5f).toInt().coerceAtLeast(1)
+                                val height = (page.height * 1.5f).toInt().coerceAtLeast(1)
+                                val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+                                bitmap.eraseColor(android.graphics.Color.WHITE)
+                                page.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+                                pages += bitmap.asImageBitmap()
+                            }
+                        }
+                    }
+                }
+                pdfPages = pages
+                imageMeta = "PDF $pageCount 页 · 显示前 ${pages.size} 页 · ${file.totalBytes ?: file.data.size.toLong()} 字节"
+                Log.i("DshFiles", "workspaceFiles/readBytes pdf ok: $path bytes=${file.data.size} pages=$pageCount rendered=${pages.size}")
+            } catch (t: Throwable) {
+                error = t.message ?: "读取 PDF 失败"
+                Log.w("DshFiles", "pdf preview failed: ${t.javaClass.simpleName}: ${t.message}")
             }
             loading = false
         } else if (previewKind == FilePreviewKind.Binary) {
@@ -844,6 +882,28 @@ private fun WorkspaceFilePreview(
                         )
                     } else {
                         Text("无法解码图片", color = DshColors.labelTertiary, fontSize = 13.sp, lineHeight = 20.sp)
+                    }
+                } else if (previewKind == FilePreviewKind.Pdf) {
+                    if (pdfPages.isNotEmpty()) {
+                        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                            pdfPages.forEachIndexed { index, page ->
+                                Image(
+                                    bitmap = page,
+                                    contentDescription = "PDF 第 ${index + 1} 页",
+                                    contentScale = ContentScale.FillWidth,
+                                    modifier = Modifier.fillMaxWidth(),
+                                )
+                            }
+                        }
+                        Spacer(Modifier.height(8.dp))
+                        Text(
+                            imageMeta ?: "",
+                            color = DshColors.labelTertiary,
+                            fontSize = 11.sp,
+                            lineHeight = 16.sp,
+                        )
+                    } else {
+                        Text("无法渲染 PDF", color = DshColors.labelTertiary, fontSize = 13.sp, lineHeight = 20.sp)
                     }
                 } else if (previewKind == FilePreviewKind.Binary) {
                     Text(

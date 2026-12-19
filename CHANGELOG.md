@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.166.0 — 2026-12-20
+
+- 文件预览 PDF：FilePreviewKind.Pdf + PdfRenderer 前 10 页渲染（readBytes → cache 临时文件 → 1.5× 白底 ImageBitmap，逐页 Image + "PDF N 页 · 显示前 M 页 · bytes 字节"）；真机 589B 一页 PDF「Hello DSH PDF!」→ log pages=1 rendered=1 → DESC PDF 第 1 页 → 截图可见正文；截图 chat-v146-pdf-preview.png。
+
 ## v0.165.0 — 2026-12-20
 
 - 文件多标签：WorkspaceFilesPanel fileTabs + openFileTab；WorkspaceFilePreview 头部加 34dp 横向 tab 行（basename、active 高亮、× 关闭）；关闭 active 自动切最后剩余或回列表；真机 _fix_oglocale.py → 返回 → _inspect2.py → 两 tab 同屏 → 切第一 tab（标题回 fix）→ 关第一 tab 自动留 inspect → 关最后回列表；截图 chat-v145-file-tabs.png。
