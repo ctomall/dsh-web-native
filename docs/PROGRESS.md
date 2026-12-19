@@ -776,3 +776,18 @@
 - WebSocket 流式、真实成功回答验证（参考 host 无 API Key）、工具详细卡/加载更早；
 - 设置页各项真实动作与持久化、主题/字号；右侧边栏新建终端/更多工具落点/文件图片预览/加载更多 UI 验证；
 - 视觉 1:1 与动效、多尺寸/无障碍/性能/UI 自动化测试。
+
+## 2026-12-19 · 第 41 轮 — WebSocket 实时事件接入 v1（v0.41.0）
+
+### 本轮完成
+
+- 用 CDP monkeypatch WebSocket 抓参考手机页帧：`ws://127.0.0.1:53999/api/remote.mux`，`session/follow` open 帧带 address/activate/assistantStream/maxMessages/turnWindow；服务端 item value.type snapshot/event/projection/assistant-stream。
+- app 加依赖 `com.squareup.okhttp3:okhttp:4.12.0`；新 `data/DshRealtime.kt`（OkHttp WS、Cookie、20s ping、open 帧、只提取 session/follow 的 event → Channel、无重连）。
+- ChatScreen 增加 `LaunchedEffect(connection, ui.selectedSessionId)`：收集事件→按 seq 去重合并 historyRecords→`buildTimelineFromHistory`→更新 timeline；Log `DshRealtime event <type> seq=… rows=…`；离开时 close。
+- 真机验证：启动 log `ws open for session-73391...`；发 `wstest` 后 log 出现 19 条事件：turn/start seq595 → user/message 598 → assistant/attempt 599 → llm/retry …；截图 `chat-v41-ws.png`。HTTP 轮询仍保留兜底。
+- 新文档 `docs/BACKEND-REALTIME.md`；单测 20 条过；v0.41.0（versionCode 42）bump + CHANGELOG，待发版。
+
+### 未做 / 下轮
+
+- 只接持久化 event；assistant-stream chunk 没消费（无逐 token 渲染）；snapshot 未替代 HTTP；无重连/补偿；$events/sessionStatus/projection 实时未接；轮询仍在。
+- 成功回答仍因 host 无 API key 无法验证；其它 UI/设置缺口同 v0.40 审计。

@@ -87,8 +87,10 @@ import dev.dsh.webnative.data.DshConnection
 import dev.dsh.webnative.data.DshConnectionStore
 import dev.dsh.webnative.data.DshHistoryRecord
 import dev.dsh.webnative.data.DshModelOption
+import dev.dsh.webnative.data.DshRealtimeClient
 import dev.dsh.webnative.data.DshProjectionSummary
 import dev.dsh.webnative.data.displayTitle
+import dev.dsh.webnative.data.dshHistoryRecordFromRealtimeEvent
 import dev.dsh.webnative.ui.automation.AutomationContent
 import dev.dsh.webnative.ui.icons.DshIcons
 import dev.dsh.webnative.ui.icons.DshBrand
@@ -225,6 +227,27 @@ fun ChatScreen(
         } catch (t: Throwable) {
             Log.w("DshBackend", "selected session load failed: ${t.javaClass.simpleName}: ${t.message}")
             ui = ui.copy(historyLoading = false, historyError = t.message ?: "加载会话失败")
+        }
+    }
+
+    // Realtime follow stream for the selected Session. Persisted events are
+    // merged into the same history list used by the HTTP page loader.
+    LaunchedEffect(connection, ui.selectedSessionId) {
+        val conn = connection ?: return@LaunchedEffect
+        val sid = ui.selectedSessionId ?: return@LaunchedEffect
+        val realtime = DshRealtimeClient(conn, sid)
+        realtime.connect()
+        try {
+            for (event in realtime.events) {
+                val record = dshHistoryRecordFromRealtimeEvent(event)
+                if (record.seq <= 0L || ui.selectedSessionId != sid) continue
+                if (ui.historyRecords.any { it.seq == record.seq }) continue
+                val merged = (ui.historyRecords + record).sortedBy { it.seq }
+                ui = ui.copy(historyRecords = merged, timeline = buildTimelineFromHistory(merged))
+                Log.i("DshRealtime", "event ${record.type} seq=${record.seq} rows=${merged.size}")
+            }
+        } finally {
+            realtime.close()
         }
     }
 
