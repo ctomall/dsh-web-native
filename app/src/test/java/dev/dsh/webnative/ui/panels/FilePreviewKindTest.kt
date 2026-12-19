@@ -13,6 +13,12 @@ class FilePreviewKindTest {
     }
 
     @Test
+    fun svgUsesTheSvgPreview() {
+        assertEquals(FilePreviewKind.Svg, filePreviewKind("assets/logo.svg"))
+        assertEquals(FilePreviewKind.Svg, filePreviewKind("A.SVG"))
+    }
+
+    @Test
     fun knownBinaryContainersGetTheUnsupportedState() {
         assertEquals(FilePreviewKind.Binary, filePreviewKind("build/app.apk.zip"))
         assertEquals(FilePreviewKind.Binary, filePreviewKind("music.mp3"))

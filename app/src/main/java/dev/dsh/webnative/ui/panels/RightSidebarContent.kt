@@ -1,6 +1,8 @@
 package dev.dsh.webnative.ui.panels
 
+import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Canvas
 import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -560,6 +562,27 @@ private fun WorkspaceFilesPanel(
     }
 }
 
+private fun decodeSvgBitmap(bytes: ByteArray): Bitmap? {
+    return try {
+        val text = String(bytes, Charsets.UTF_8)
+        val svg = com.caverock.androidsvg.SVG.getFromString(text)
+        val dw = svg.documentWidth
+        val dh = svg.documentHeight
+        val w = if (dw > 0f && dw.isFinite()) dw.toInt().coerceIn(1, 2048) else 512
+        val h = if (dh > 0f && dh.isFinite()) dh.toInt().coerceIn(1, 2048) else (w * 3 / 4).coerceAtLeast(1)
+        val bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bitmap)
+        svg.setDocumentWidth(w.toFloat())
+        svg.setDocumentHeight(h.toFloat())
+        svg.renderToCanvas(canvas)
+        Log.i("DshFiles", "svg decoded: ${w}x$h")
+        bitmap
+    } catch (t: Throwable) {
+        Log.w("DshFiles", "svg decode failed: ${t.javaClass.simpleName}: ${t.message}")
+        null
+    }
+}
+
 @Composable
 private fun WorkspaceFilePreview(
     scopeId: String?,
@@ -583,12 +606,16 @@ private fun WorkspaceFilePreview(
         if (connection == null || scopeId.isNullOrBlank()) {
             loading = false
             error = "未连接 DSH"
-        } else if (previewKind == FilePreviewKind.Image) {
+        } else if (previewKind == FilePreviewKind.Image || previewKind == FilePreviewKind.Svg) {
             try {
                 val file = DshApiClient(connection).workspaceFilesReadBytes(scopeId, path)
-                val bitmap = BitmapFactory.decodeByteArray(file.data, 0, file.data.size)
+                val bitmap = if (previewKind == FilePreviewKind.Svg) {
+                    decodeSvgBitmap(file.data)
+                } else {
+                    BitmapFactory.decodeByteArray(file.data, 0, file.data.size)
+                }
                 if (bitmap == null) {
-                    error = "无法解码图片"
+                    error = if (previewKind == FilePreviewKind.Svg) "无法解析 SVG" else "无法解码图片"
                 } else {
                     imageBitmap = bitmap.asImageBitmap()
                     imageMeta = "${file.totalBytes ?: file.data.size.toLong()} 字节 · ${bitmap.width}×${bitmap.height}"
@@ -673,7 +700,7 @@ private fun WorkspaceFilePreview(
             else -> Column(
                 modifier = Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp),
             ) {
-                if (previewKind == FilePreviewKind.Image) {
+                if (previewKind == FilePreviewKind.Image || previewKind == FilePreviewKind.Svg) {
                     if (imageBitmap != null) {
                         Image(
                             bitmap = imageBitmap!!,

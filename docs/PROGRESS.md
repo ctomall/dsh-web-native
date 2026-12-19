@@ -2027,3 +2027,19 @@
 ### 未做 / 限制
 
 - 仅改标题/prompt，不能改 timing/target；无长度校验/修改记录；编辑入口只在详情 dialog。
+
+## 2026-12-19 · 第 136 轮 — 文件预览支持 SVG（v0.133.0）
+
+### 本轮完成
+
+- 加依赖 com.caverock:androidsvg-aar:1.4；FilePreviewKind 增 Svg（SVG_EXTENSIONS=svg）；FilePreviewKindTest 增 svgUsesTheSvgPreview。
+- RightSidebarContent：读取/渲染分支纳入 Svg（readBytes → decodeSvgBitmap → Bitmap → Image + meta）；
+  decodeSvgBitmap: SVG.getFromString → documentWidth/Height → Canvas.renderToCanvas；log svg decoded。
+- 真机 emulator-5556：建 __svgtest.svg（200×120/263B）→ 打开文件列表点它 → log svg decoded 200x120 + readBytes ok 263；
+  UI「图片预览：__svgtest.svg」「263 字节 · 200×120」；截图 chat-v125-svg-preview.png；删除测试文件。
+- 单测 42→43（新增 svg）；assembleDebug；文档 SVG-PREVIEW.md；README v0.133.0/code134；
+  v0.133.0（versionCode 134）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 仅静态 SVG（无动画/外部资源）；位图未放大（200×120 原尺寸）；tiff/heic/avif/office/pdf 仍不支持。
