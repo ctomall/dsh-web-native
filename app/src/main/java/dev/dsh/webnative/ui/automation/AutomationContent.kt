@@ -156,6 +156,11 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
     var createEvery by remember { mutableStateOf(0) }
     var createNotice by remember { mutableStateOf<String?>(null) }
     var createBusy by remember { mutableStateOf(false) }
+    var editTask by remember { mutableStateOf<DshScheduleItem?>(null) }
+    var editTitle by remember { mutableStateOf("") }
+    var editPrompt by remember { mutableStateOf("") }
+    var editNotice by remember { mutableStateOf<String?>(null) }
+    var editBusy by remember { mutableStateOf(false) }
     Box(Modifier.fillMaxSize().background(DshColors.bgBase)) {
         Column(
             modifier = Modifier
@@ -370,6 +375,24 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                         modifier = Modifier
                             .height(32.dp)
                             .clip(RoundedCornerShape(10.dp))
+                            .border(1.dp, DshColors.borderL3, RoundedCornerShape(10.dp))
+                            .clickable(enabled = !taskBusy) {
+                                editTask = dialogTask
+                                editTitle = dialogTask.title
+                                editPrompt = dialogTask.prompt
+                                editNotice = null
+                                selectedTask = null
+                            }
+                            .padding(horizontal = 12.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text("编辑", color = DshColors.labelPrimary, fontSize = 13.sp, lineHeight = 18.sp)
+                    }
+                    Spacer(Modifier.width(6.dp))
+                    Box(
+                        modifier = Modifier
+                            .height(32.dp)
+                            .clip(RoundedCornerShape(10.dp))
                             .background(DshColors.error)
                             .clickable(enabled = !taskBusy) {
                                 val conn = connection
@@ -536,6 +559,100 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                         contentAlignment = Alignment.Center,
                     ) {
                         Text("创建", color = Color.White, fontSize = 13.sp, lineHeight = 18.sp)
+                    }
+                }
+            }
+        }
+    }
+    val editingTask = editTask
+    if (editingTask != null) {
+        Dialog(onDismissRequest = { if (!editBusy) editTask = null }) {
+            Column(
+                modifier = Modifier
+                    .width(340.dp)
+                    .clip(RoundedCornerShape(18.dp))
+                    .background(DshColors.bgLayer1)
+                    .border(1.dp, DshColors.borderL3, RoundedCornerShape(18.dp))
+                    .padding(16.dp),
+            ) {
+                Text("编辑自动化任务", color = DshColors.labelPrimary, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.Medium)
+                Spacer(Modifier.height(10.dp))
+                Text("标题", color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 18.sp)
+                Spacer(Modifier.height(4.dp))
+                Box(
+                    modifier = Modifier.fillMaxWidth().height(36.dp).clip(RoundedCornerShape(12.dp)).background(DshColors.bgLayer2).padding(horizontal = 10.dp),
+                    contentAlignment = Alignment.CenterStart,
+                ) {
+                    BasicTextField(
+                        value = editTitle,
+                        onValueChange = { editTitle = it },
+                        singleLine = true,
+                        textStyle = TextStyle(color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 20.sp),
+                        cursorBrush = SolidColor(DshColors.accent),
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+                Spacer(Modifier.height(8.dp))
+                Text("指令", color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 18.sp)
+                Spacer(Modifier.height(4.dp))
+                Box(
+                    modifier = Modifier.fillMaxWidth().height(72.dp).clip(RoundedCornerShape(12.dp)).background(DshColors.bgLayer2).padding(10.dp),
+                    contentAlignment = Alignment.TopStart,
+                ) {
+                    BasicTextField(
+                        value = editPrompt,
+                        onValueChange = { editPrompt = it },
+                        textStyle = TextStyle(color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 20.sp),
+                        cursorBrush = SolidColor(DshColors.accent),
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+                Spacer(Modifier.height(4.dp))
+                Text("频率不变（此 dialog 只改标题与指令）", color = DshColors.labelTertiary, fontSize = 11.sp, lineHeight = 16.sp)
+                if (editNotice != null) {
+                    Spacer(Modifier.height(6.dp))
+                    Text(editNotice.orEmpty(), color = DshColors.error, fontSize = 11.sp, lineHeight = 16.sp)
+                }
+                Spacer(Modifier.height(12.dp))
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Spacer(Modifier.weight(1f))
+                    Box(
+                        modifier = Modifier.height(32.dp).clip(RoundedCornerShape(10.dp)).clickable(enabled = !editBusy) { editTask = null }.padding(horizontal = 12.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text("取消", color = DshColors.labelSecondary, fontSize = 13.sp, lineHeight = 18.sp)
+                    }
+                    Spacer(Modifier.width(4.dp))
+                    Box(
+                        modifier = Modifier
+                            .height(32.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(if (!editBusy && editTitle.isNotBlank() && editPrompt.isNotBlank()) DshColors.accent else DshColors.bgLayer3)
+                            .clickable(enabled = !editBusy && editTitle.isNotBlank() && editPrompt.isNotBlank()) {
+                                val conn = connection
+                                if (conn != null) {
+                                    editBusy = true
+                                    editNotice = null
+                                    taskScope.launch {
+                                        try {
+                                            DshApiClient(conn).scheduleUpdate(editingTask.id, editTitle.trim(), editPrompt.trim())
+                                            Log.i("DshAutomation", "schedule/edit update ok: ${editingTask.id}")
+                                            val refreshed = DshApiClient(conn).scheduleList()
+                                            tasks = refreshed
+                                            Log.i("DshAutomation", "schedule/list ok after edit: total=${refreshed.size}")
+                                            editTask = null
+                                        } catch (t: Throwable) {
+                                            editNotice = "保存失败：${t.message ?: "未知错误"}"
+                                            Log.w("DshAutomation", "schedule/edit update failed: ${t.javaClass.simpleName}: ${t.message}")
+                                        }
+                                        editBusy = false
+                                    }
+                                }
+                            }
+                            .padding(horizontal = 12.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text("保存", color = Color.White, fontSize = 13.sp, lineHeight = 18.sp)
                     }
                 }
             }

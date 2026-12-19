@@ -609,6 +609,19 @@ class DshApiClient(private val connection: DshConnection) {
             value.optString("id")
         }
 
+    /** `schedule/edit` update action for title/prompt (timing unchanged). */
+    suspend fun scheduleUpdate(id: String, title: String, prompt: String): JSONObject =
+        withContext(Dispatchers.IO) {
+            val patch = JSONObject().put("title", title).put("prompt", prompt)
+            rpc(
+                "schedule/edit",
+                JSONObject().put(
+                    "request",
+                    JSONObject().put("id", id).put("action", "update").put("patch", patch),
+                ),
+            )
+        }
+
     /** `schedule/run` — trigger one task now. */
     suspend fun scheduleRun(id: String): JSONObject = withContext(Dispatchers.IO) {
         rpc("schedule/run", JSONObject().put("request", JSONObject().put("id", id)))

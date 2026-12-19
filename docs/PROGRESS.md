@@ -2012,3 +2012,18 @@
 ### 未做 / 限制
 
 - 仅 3 个预设频率；无 cron/rrule/at/after、时区选择、target 选择（默认 Host 新建会话）；无编辑已有任务；标题长度未客户端校验。
+
+## 2026-12-19 · 第 135 轮 — 自动化任务：编辑已有任务（v0.132.0）
+
+### 本轮完成
+
+- DshApiClient.scheduleUpdate(id,title,prompt) → schedule/edit {id,action:"update",patch:{title,prompt}}（timing 不变）。
+- AutomationContent 新增 editTask/editTitle/editPrompt/editNotice/editBusy；详情按钮行 立即运行/编辑/删除/关闭；
+  编辑 → 预填 dialog（标题/指令；提示频率不变）→ 保存 → log schedule/edit update ok → 重拉 list → 卡片 NEW123。
+- 真机 emulator-5556：CDP 建 OLD123/12345 → 详情点编辑 → 改标题 NEW123 → 保存 → log update ok + list total1 + UI NEW123；
+  截图 chat-v124-automation-detail-edit.png；删除 → total0 空；42 单测 + assembleDebug。
+- 文档 AUTOMATION-EDIT.md；README v0.132.0/code133；v0.132.0（versionCode 133）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 仅改标题/prompt，不能改 timing/target；无长度校验/修改记录；编辑入口只在详情 dialog。

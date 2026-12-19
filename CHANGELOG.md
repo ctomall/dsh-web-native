@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.132.0 — 2026-12-19
+
+- 自动化任务编辑：详情 dialog 加「编辑」→ 预填标题/prompt 的编辑 dialog → schedule/edit update → 重拉列表；真机 OLD123→NEW123 → 卡片更新 → 删除回空。
+
 ## v0.131.0 — 2026-12-19
 
 - 自动化新建任务 dialog 接 schedule/create：标题/多行 prompt/频率三选一（每小时、每天 09:00、每周一 09:00，Asia/Shanghai）；创建成功重拉列表；真机 TEST123/12345 → 每 1 小时卡片 → 删除回空。
