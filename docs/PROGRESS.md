@@ -1417,7 +1417,7 @@
 - README「当前状态」还是 v0.4 阶段旧文案（说聊天 v1/6单测/真实数据未接等）→ 重写为 v0.91.0 当前状态：
   - 摘要已完成功能、设置/主题/工作区/终端/轨迹、发布与版本、28单测；
   - 明确未完成清单并链接 docs/STATUS-90.md、PROGRESS.md；参考环境章节未动。
-- README 链接新文档，无功能代码变更；28 单测 + build 已过；v0.91.0（versionCode 92）bump + CHANGELOG，待发版。
+- README 链接新文档，无功能代码变更；28 单测 + build 已过；v0.91.0（versionCode 92）已发布：首次 run 因 Maven 429 失败，rerun 后成功；latest manifest 指向 0.91.0（code 92，size 11,465,318）。
 
 ### 未做 / 限制
 
