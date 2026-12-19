@@ -2691,3 +2691,16 @@
 ### 未做 / 限制
 
 - 仅 lowercase contains；无高亮/历史/防抖/清除按钮；无启用状态筛选；空态未截图；query 变更重置 Show more limit；只测 session。
+
+## 2026-12-20 · 第 177 轮 — 终端键条再补 Ctrl+A/E/U/W（v0.174.0）
+
+### 本轮完成
+
+- RightSidebarContent 键条在 Ctrl+C 后加 Ctrl+A(\u0001)、Ctrl+E(\u0005)、Ctrl+U(\u0015)、Ctrl+W(\u0017)。
+- 真机 emulator-5556：右栏点 新建终端 → 新终端 e432167d；dump 键条 Esc/Tab/Ctrl+C/Ctrl+A/Ctrl+E/Ctrl+U/Ctrl+W；
+  依次点 507/670/831/998,2232 → log key Ctrl+A/E/U/W sent seq=1 chars；截图 chat-v153-terminal-more-ctrl-keys.png。
+- 44 单测 + assembleDebug；文档 TERMINAL-CTRL-KEYS-MORE.md；README v0.174.0/code175；v0.174.0（versionCode 175）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 仍无通用 Ctrl 修饰模式、无 Ctrl+K/N 等；只验证发送日志未核对 cmd 实际编辑行为；新终端 e432167d 留在 running。

@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.174.0 — 2026-12-20
+
+- 终端键条再补 Ctrl+A/E/U/W（\u0001/\u0005/\u0015/\u0017）；真机新建终端 e432167d → dump Esc/Tab/Ctrl+C/Ctrl+A/Ctrl+E/Ctrl+U/Ctrl+W → 点 (507/670/831/998,2232) → log key Ctrl+A/E/U/W sent seq=1 chars；截图 chat-v153-terminal-more-ctrl-keys.png。
+
 ## v0.173.0 — 2026-12-20
 
 - 插件页搜索/过滤：pluginQuery + 38dp BasicTextField（占位 搜索插件 / 插件包）；title/description/moduleName/entryId 小写包含过滤 enabled/disabled，bundles 按 name/description；summary 加「匹配 N 项」；query 变重置 limit；真机输入 session → 匹配 21 项 / 插件包 5 项（dsh-headless、sdk-minimal、session-titles、session-search 等）；截图 chat-v152-plugins-search.png。
