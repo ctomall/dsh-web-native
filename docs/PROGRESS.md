@@ -2407,7 +2407,7 @@
 - 真机 emulator-5556：push upload-probe.txt 21B → plus → 系统 picker → 下载 → 点文件 → log fileUploads/upload ok receipt=e4c6a1e5-…
   bytes=21 → UI 附件 upload-probe.txt → 空文本点发送 → log session/prompt ok attachments=1 → 模型回复「收到文件 upload-probe.txt」；
   截图 chat-v138-attachment-upload.png。
-- 43 单测 + assembleDebug；文档 ATTACHMENT-UPLOAD.md；README v0.156.0/code157；v0.156.0（versionCode 157）bump + CHANGELOG，待发版。
+- 43 单测 + assembleDebug；文档 ATTACHMENT-UPLOAD.md；README v0.156.0/code157；v0.156.0（versionCode 157）已发布：workflow run `50508647594` 成功；latest manifest 指向 0.156.0（code 157，size 11,711,370，sha256 17098889…）。
 
 ### 未做 / 限制
 
