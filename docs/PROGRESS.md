@@ -1625,7 +1625,7 @@
 ### 本轮完成
 
 - 新增 docs/STATUS-110.md：汇总 v0.98–v0.106 新增（file search提示/workspace baseline+添加/terminal+code fontSize/model projection+checkmark/GoalBar actions/clear修复）与未完成清单；README 链接。
-- 30 单测 + build（本轮仅文档）；v0.107.0（versionCode 108）bump + CHANGELOG，待发版。
+- 30 单测 + build（本轮仅文档）；v0.107.0（versionCode 108）已发布：workflow run `50467362284` 成功；latest manifest 指向 0.107.0（code 108，size 11,481,702）。
 
 ### 未做 / 限制
 
