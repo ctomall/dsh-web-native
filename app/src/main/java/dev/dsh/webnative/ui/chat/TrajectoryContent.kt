@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -20,6 +21,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Build
 import androidx.compose.material3.Icon
@@ -39,6 +42,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
 import dev.dsh.webnative.data.DshHistoryRecord
 import dev.dsh.webnative.ui.icons.DshIcons
 import dev.dsh.webnative.ui.theme.DshColors
@@ -51,6 +55,7 @@ data class TrajectoryEntry(
     val id: String,
     val kind: TrajectoryKind,
     val text: String,
+    val detail: String = text,
 )
 
 private val WHITESPACE = Regex("\\s+")
@@ -92,7 +97,7 @@ fun buildTrajectoryEntries(records: List<DshHistoryRecord>): List<TrajectoryEntr
                     if (part.optString("type") != "reasoning") continue
                     val text = compactText(part.optString("text", ""))
                     if (text.isNotEmpty()) {
-                        entries += TrajectoryEntry("r-${record.seq}-$i", TrajectoryKind.Reasoning, text)
+                        entries += TrajectoryEntry("r-${record.seq}-$i", TrajectoryKind.Reasoning, text, text)
                     }
                 }
             }
@@ -103,7 +108,21 @@ fun buildTrajectoryEntries(records: List<DshHistoryRecord>): List<TrajectoryEntr
                 var text = if (arguments.isBlank()) name else "$name $arguments"
                 val result = results[callId]
                 if (!result.isNullOrBlank()) text += " → ${result.take(160)}"
-                entries += TrajectoryEntry("t-${record.seq}", TrajectoryKind.Tool, text)
+                val rawArguments = record.data.optString("arguments", "")
+                val prettyArguments = runCatching { org.json.JSONObject(rawArguments).toString(2) }
+                    .getOrDefault(rawArguments)
+                    .ifBlank { "(无)" }
+                val detail = buildString {
+                    appendLine("工具：$name")
+                    if (callId.isNotBlank()) appendLine("Call ID：$callId")
+                    appendLine()
+                    appendLine("参数：")
+                    appendLine(prettyArguments)
+                    appendLine()
+                    append("结果：")
+                    if (result.isNullOrBlank()) append("(暂无结果)") else append("\n").append(result)
+                }
+                entries += TrajectoryEntry("t-${record.seq}", TrajectoryKind.Tool, text, detail)
             }
         }
     }
@@ -119,6 +138,7 @@ fun buildTrajectoryEntries(records: List<DshHistoryRecord>): List<TrajectoryEntr
 fun TrajectoryContent(state: ChatUiState, modifier: Modifier = Modifier) {
     var query by remember { mutableStateOf("") }
     var toolsOnly by remember { mutableStateOf(false) }
+    var detailEntry by remember(state.selectedSessionId) { mutableStateOf<TrajectoryEntry?>(null) }
     var entries by remember(state.selectedSessionId) { mutableStateOf<List<TrajectoryEntry>?>(null) }
     LaunchedEffect(state.historyRecords, state.selectedSessionId) {
         val started = SystemClock.elapsedRealtime()
@@ -210,9 +230,15 @@ fun TrajectoryContent(state: ChatUiState, modifier: Modifier = Modifier) {
             }
         } else {
             LazyColumn(Modifier.fillMaxWidth().weight(1f)) {
-                items(shown, key = { it.id }) { entry -> TrajectoryRow(entry) }
+                items(shown, key = { it.id }) { entry ->
+                    TrajectoryRow(entry) { detailEntry = entry }
+                }
             }
         }
+    }
+    val detail = detailEntry
+    if (detail != null) {
+        TrajectoryDetailDialog(detail) { detailEntry = null }
     }
 }
 
@@ -231,9 +257,13 @@ private fun TrajectoryFilterLabel(label: String) {
 }
 
 @Composable
-private fun TrajectoryRow(entry: TrajectoryEntry) {
+private fun TrajectoryRow(entry: TrajectoryEntry, onClick: () -> Unit = {}) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 5.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(10.dp))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 5.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         when (entry.kind) {
@@ -260,5 +290,57 @@ private fun TrajectoryRow(entry: TrajectoryEntry) {
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )
+    }
+}
+
+@Composable
+private fun TrajectoryDetailDialog(entry: TrajectoryEntry, onDismiss: () -> Unit) {
+    val isTool = entry.kind == TrajectoryKind.Tool
+    val scroll = rememberScrollState()
+    Dialog(onDismissRequest = onDismiss) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(max = 560.dp)
+                .clip(RoundedCornerShape(18.dp))
+                .background(DshColors.bgLayer1)
+                .border(0.5.dp, DshColors.borderL3, RoundedCornerShape(18.dp))
+                .padding(16.dp),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    if (isTool) Icons.Outlined.Build else DshIcons.sparkleRegular,
+                    contentDescription = null,
+                    tint = if (isTool) Color(0xFFE6A23C) else DshColors.accent,
+                    modifier = Modifier.size(16.dp),
+                )
+                Spacer(Modifier.width(6.dp))
+                Text(
+                    if (isTool) "工具调用详情" else "推理详情",
+                    color = DshColors.labelPrimary,
+                    fontSize = 15.sp,
+                    lineHeight = 22.sp,
+                )
+                Spacer(Modifier.weight(1f))
+                Box(
+                    modifier = Modifier
+                        .height(28.dp)
+                        .clip(RoundedCornerShape(8.dp))
+                        .clickable(onClick = onDismiss)
+                        .padding(horizontal = 8.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text("关闭", color = DshColors.labelSecondary, fontSize = 12.sp, lineHeight = 18.sp)
+                }
+            }
+            Spacer(Modifier.height(10.dp))
+            Text(
+                entry.detail,
+                color = DshColors.labelSecondary,
+                fontSize = if (isTool) 12.sp else 13.sp,
+                lineHeight = if (isTool) 18.sp else 20.sp,
+                modifier = Modifier.verticalScroll(scroll),
+            )
+        }
     }
 }

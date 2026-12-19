@@ -141,6 +141,7 @@ python .\tools\compare_screens.py `
 - `docs/SESSION-SEARCH.md`：侧栏会话搜索（标题 + session/search 内容命中）v1（v0.49.0）
 - `docs/SESSION-RENAME.md`：会话重命名 v1（v0.50.0）
 - `docs/SETTINGS-ACTIONS.md`：通用设置真实读写 v1（v0.51.0）
+- `docs/TRAJECTORY-DETAIL.md`：轨迹行详情弹层 v1（v0.57.0）
 - `docs/RELEASE.md`：一步一版本发布与在线升级
 - `docs/MOTION.md`：线上过渡规则与安卓落实记录
 - `docs/PROGRESS.md`：逐轮进度与下一步

@@ -990,3 +990,16 @@
 ### 未做 / 限制
 
 - 只支持官方 DeepSeek ref；无 key show/hide；其它 provider 密钥未做；模型目录非空仍未验证。
+
+## 2026-12-19 · 第 57 轮 — 轨迹行详情弹层 v1（v0.57.0）
+
+### 本轮完成
+
+- TrajectoryEntry 加 detail 字段：reasoning detail=全文；tool detail=工具名/Call ID/pretty arguments/完整 result（摘要仍只160字）。
+- TrajectoryRow 整行 clickable → TrajectoryDetailDialog（Dialog，max 560dp，bgLayer1，radius18，关闭按钮，verticalScroll；工具与推理标题/icon/字号区分）。
+- 真机：轨迹 tab → 点 pwsh 行 → dialog 含「工具调用详情」「工具：pwsh」「Call ID：call_01_…」「参数：」等；截图 `chat-v57-trajectory-detail.png`；点关闭 dialog 消失。23 单测 + build。
+- 新文档 TRAJECTORY-DETAIL.md；v0.57.0（versionCode 58）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 详情 dialog 是自定义，未对照网页视觉；无复制按钮；reasoning 详情未单独真机验证；图表/筛选 dropdown 仍未做。
