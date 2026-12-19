@@ -2830,7 +2830,7 @@
   `已搜索代码，已读取文件等 @[142,708][898,771]` + `2 项 ›`；点 (500,740) 打开 ToolDetailsDialog：
   `工具调用详情` + `2 项`；glob 卡 badge 搜索 @[290,797][339,831]、read 卡 badge 读取 @[290,1239][339,1273]；
   参数/结果/展开均存在 → 截图 chat-v157-tool-details-dialog-types.png。补验 TOOL-DETAIL-TYPES.md。
-- 无代码改动；README v0.183.0/code184；v0.183.0（versionCode 184）bump + CHANGELOG，待发版。
+- 无代码改动；README v0.183.0/code184；v0.183.0（versionCode 184）已发布：workflow run `50529371271` 成功；latest manifest 指向 0.183.0（code 184，size 11,760,522，sha256 58c55014…）。
 
 ### 未做 / 限制
 
