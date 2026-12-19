@@ -1995,3 +1995,20 @@
 ### 未做 / 限制
 
 - 立即运行只确认 API ok，未验证投递/回答；删除无二次确认；无编辑/新建 UI/history；列表无 watch 自动刷新。
+
+## 2026-12-19 · 第 134 轮 — 自动化「新建任务」dialog 接通 schedule/create（v0.131.0）
+
+### 本轮完成
+
+- DshApiClient.scheduleCreate(title,prompt,timing) → schedule/create {request:{title,prompt,timing}} 返回 id。
+- AutomationContent：createOpen/createTitle/createPrompt/createEvery/createNotice/createBusy；NewAutomationActions(onNew)
+  接新建/chevron；空状态「新建自动化任务」也开 dialog。Dialog：标题、多行 prompt、频率三选一（每小时 every3600 /
+  每天09:00 daily Asia/Shanghai / 每周一09:00 weekly [1]）、取消/创建（非空可点）。
+- 创建 → log schedule/create ok + schedule/list ok after create total=1；失败红字。
+- 真机 emulator-5556：空状态点新建 → dialog（截图 chat-v123-automation-create-dialog.png）→ 输 TEST123/12345 → 创建 →
+  log id schedule-d06c0f66… + total1 → UI 卡片 TEST123 / 12345 / 每1小时 → 详情节删除 → total0 空；CDP list []。
+- 42 单测 + assembleDebug；文档 AUTOMATION-CREATE.md；README v0.131.0/code132；v0.131.0（versionCode 132）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 仅 3 个预设频率；无 cron/rrule/at/after、时区选择、target 选择（默认 Host 新建会话）；无编辑已有任务；标题长度未客户端校验。

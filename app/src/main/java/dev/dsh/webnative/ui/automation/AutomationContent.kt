@@ -150,6 +150,12 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
     var taskNotice by remember { mutableStateOf<String?>(null) }
     var taskBusy by remember { mutableStateOf(false) }
     val taskScope = rememberCoroutineScope()
+    var createOpen by remember { mutableStateOf(false) }
+    var createTitle by remember { mutableStateOf("") }
+    var createPrompt by remember { mutableStateOf("") }
+    var createEvery by remember { mutableStateOf(0) }
+    var createNotice by remember { mutableStateOf<String?>(null) }
+    var createBusy by remember { mutableStateOf(false) }
     Box(Modifier.fillMaxSize().background(DshColors.bgBase)) {
         Column(
             modifier = Modifier
@@ -172,7 +178,7 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                     fontWeight = FontWeight.Medium,
                     modifier = Modifier.weight(1f),
                 )
-                NewAutomationActions()
+                NewAutomationActions(onNew = { createOpen = true; createNotice = null })
             }
             Spacer(Modifier.height(24.dp))
             Row(
@@ -238,7 +244,7 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                             .height(36.dp)
                             .clip(RoundedCornerShape(12.dp))
                             .border(1.dp, DshColors.borderL3, RoundedCornerShape(12.dp))
-                            .clickable {}
+                            .clickable { createOpen = true; createNotice = null }
                             .padding(horizontal = 14.dp),
                         contentAlignment = Alignment.Center,
                     ) {
@@ -406,16 +412,145 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
             }
         }
     }
+    if (createOpen) {
+        Dialog(onDismissRequest = { if (!createBusy) createOpen = false }) {
+            Column(
+                modifier = Modifier
+                    .width(340.dp)
+                    .clip(RoundedCornerShape(18.dp))
+                    .background(DshColors.bgLayer1)
+                    .border(1.dp, DshColors.borderL3, RoundedCornerShape(18.dp))
+                    .padding(16.dp),
+            ) {
+                Text("新建自动化任务", color = DshColors.labelPrimary, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.Medium)
+                Spacer(Modifier.height(10.dp))
+                Text("标题", color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 18.sp)
+                Spacer(Modifier.height(4.dp))
+                Box(
+                    modifier = Modifier.fillMaxWidth().height(36.dp).clip(RoundedCornerShape(12.dp)).background(DshColors.bgLayer2).padding(horizontal = 10.dp),
+                    contentAlignment = Alignment.CenterStart,
+                ) {
+                    BasicTextField(
+                        value = createTitle,
+                        onValueChange = { createTitle = it },
+                        singleLine = true,
+                        textStyle = TextStyle(color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 20.sp),
+                        cursorBrush = SolidColor(DshColors.accent),
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+                Spacer(Modifier.height(8.dp))
+                Text("指令（发送给会话的 prompt）", color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 18.sp)
+                Spacer(Modifier.height(4.dp))
+                Box(
+                    modifier = Modifier.fillMaxWidth().height(72.dp).clip(RoundedCornerShape(12.dp)).background(DshColors.bgLayer2).padding(10.dp),
+                    contentAlignment = Alignment.TopStart,
+                ) {
+                    BasicTextField(
+                        value = createPrompt,
+                        onValueChange = { createPrompt = it },
+                        textStyle = TextStyle(color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 20.sp),
+                        cursorBrush = SolidColor(DshColors.accent),
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+                Spacer(Modifier.height(8.dp))
+                Text("频率", color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 18.sp)
+                Spacer(Modifier.height(4.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    listOf("每小时", "每天 09:00", "每周一 09:00").forEachIndexed { index, label ->
+                        Box(
+                            modifier = Modifier
+                                .height(30.dp)
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(if (createEvery == index) DshColors.accent else DshColors.bgLayer2)
+                                .clickable(enabled = !createBusy) { createEvery = index }
+                                .padding(horizontal = 10.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(
+                                label,
+                                color = if (createEvery == index) Color.White else DshColors.labelPrimary,
+                                fontSize = 12.sp,
+                                lineHeight = 18.sp,
+                            )
+                        }
+                    }
+                }
+                if (createNotice != null) {
+                    Spacer(Modifier.height(6.dp))
+                    Text(createNotice.orEmpty(), color = DshColors.error, fontSize = 11.sp, lineHeight = 16.sp)
+                }
+                Spacer(Modifier.height(12.dp))
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Spacer(Modifier.weight(1f))
+                    Box(
+                        modifier = Modifier.height(32.dp).clip(RoundedCornerShape(10.dp)).clickable(enabled = !createBusy) { createOpen = false }.padding(horizontal = 12.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text("取消", color = DshColors.labelSecondary, fontSize = 13.sp, lineHeight = 18.sp)
+                    }
+                    Spacer(Modifier.width(4.dp))
+                    Box(
+                        modifier = Modifier
+                            .height(32.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(if (!createBusy && createTitle.isNotBlank() && createPrompt.isNotBlank()) DshColors.accent else DshColors.bgLayer3)
+                            .clickable(enabled = !createBusy && createTitle.isNotBlank() && createPrompt.isNotBlank()) {
+                                val conn = connection
+                                if (conn != null) {
+                                    createBusy = true
+                                    createNotice = null
+                                    taskScope.launch {
+                                        try {
+                                            val timing = when (createEvery) {
+                                                1 -> org.json.JSONObject().put("kind", "daily").put(
+                                                    "daily",
+                                                    org.json.JSONObject().put("time", "09:00:00").put("time_zone", "Asia/Shanghai"),
+                                                )
+                                                2 -> org.json.JSONObject().put("kind", "weekly").put(
+                                                    "weekly",
+                                                    org.json.JSONObject().put("time", "09:00:00").put("time_zone", "Asia/Shanghai")
+                                                        .put("weekdays", org.json.JSONArray().put(1)),
+                                                )
+                                                else -> org.json.JSONObject().put("kind", "every").put("every_seconds", 3600)
+                                            }
+                                            val id = DshApiClient(conn).scheduleCreate(createTitle.trim(), createPrompt.trim(), timing)
+                                            Log.i("DshAutomation", "schedule/create ok: $id")
+                                            createOpen = false
+                                            createTitle = ""
+                                            createPrompt = ""
+                                            createEvery = 0
+                                            val refreshed = DshApiClient(conn).scheduleList()
+                                            tasks = refreshed
+                                            Log.i("DshAutomation", "schedule/list ok after create: total=${refreshed.size}")
+                                        } catch (t: Throwable) {
+                                            createNotice = "创建失败：${t.message ?: "未知错误"}"
+                                            Log.w("DshAutomation", "schedule/create failed: ${t.javaClass.simpleName}: ${t.message}")
+                                        }
+                                        createBusy = false
+                                    }
+                                }
+                            }
+                            .padding(horizontal = 12.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text("创建", color = Color.White, fontSize = 13.sp, lineHeight = 18.sp)
+                    }
+                }
+            }
+        }
+    }
 }
 
 @Composable
-private fun NewAutomationActions() {
+private fun NewAutomationActions(onNew: () -> Unit = {}) {
     Row(
         modifier = Modifier.height(32.dp).clip(RoundedCornerShape(12.dp)).background(DshColors.buttonPrimaryFill),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Row(
-            modifier = Modifier.height(32.dp).clickable {}.padding(horizontal = 12.dp),
+            modifier = Modifier.height(32.dp).clickable(onClick = onNew).padding(horizontal = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
@@ -427,7 +562,7 @@ private fun NewAutomationActions() {
             Spacer(Modifier.width(4.dp))
             Text("新建", color = DshColors.buttonPrimaryText, fontSize = 13.sp, lineHeight = 20.sp)
         }
-        Box(modifier = Modifier.size(32.dp).clickable {}, contentAlignment = Alignment.Center) {
+        Box(modifier = Modifier.size(32.dp).clickable(onClick = onNew), contentAlignment = Alignment.Center) {
             Icon(
                 DshIcons.chevronDownOutlineRegular,
                 contentDescription = "选择创建方式",
