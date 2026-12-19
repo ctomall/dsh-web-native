@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.204.0 — 2026-12-20
+
+- 最终回归（docs-only）：重跑 tools/ui-smoke.mjs → 13 PASS / UI-SMOKE PASSED exit0；读回 font_scale 1.0、1080x2400、420、Night mode: no；47 单测 + build/lint 通过。无代码改动。
+
 ## v0.203.0 — 2026-12-20
 
 - docs：重写 README「仍未完成」长行，按当前实际列剩余 gaps（settings/files/terminal/plugins/tools/错误态+无障碍+其它页小屏1.3dark），并标注已做 dark24、UI 冒烟13 PASS、5x 开启37帧、badge/pretty/复制；旧 STATUS-137 标较旧、指向 ACCEPTANCE-SUMMARY/HANDOFF。无代码改动。

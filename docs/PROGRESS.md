@@ -3110,6 +3110,19 @@
   旧 STATUS-137 标为较旧，最新见 ACCEPTANCE-SUMMARY/HANDOFF。
 - 无代码改动；README v0.203.0/第206轮；v0.203.0（versionCode 204）已发布：workflow run `50542770731` 成功；latest manifest 指向 0.203.0（code 204，size 11,760,522，sha256 bd297d19…）。
 
+## 2026-12-20 · 第 207 轮 — 最终回归：UI 冒烟 13 PASS + 模拟器状态确认（v0.204.0，docs-only）
+
+### 本轮完成
+
+- 重跑 `node tools\ui-smoke.mjs` → 13 个 PASS → UI-SMOKE PASSED，exit 0。
+- 读回 emulator：font_scale 1.0 / Physical size 1080x2400 / Physical density 420 / Night mode: no。
+- 47 条单测 + assembleDebug + lintDebug 在 bump 前重跑通过；无代码改动；README v0.204.0/第207轮；
+  v0.204.0（versionCode 205）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 只是最终回归证据；8 个 pending 仍未完成，goal 不标 complete。
+
 ### 未做 / 限制
 
 - docs-only；8 个 pending 未变；goal 保持 active。
