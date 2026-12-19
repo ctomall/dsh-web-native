@@ -2815,7 +2815,7 @@
 
 - cmd uimode night yes → 重启 → 轨迹 tab → 工具调用 → dark/09-trajectory-detail.png（深色 dialog、读取 badge、read 详情可读）→
   关 dialog → 对话 tab → 点 composer 400,2130 弹键盘 → dark/10-chat-keyboard.png（深色聊天+深色 Gboard，composer 上移未挡）→ cmd uimode night no。
-- 更新 ACCEPT-DARK-THEME.md（第 185 轮补测，累计 10 屏）；README v0.182.0/code183；v0.182.0（versionCode 183）bump + CHANGELOG，待发版。
+- 更新 ACCEPT-DARK-THEME.md（第 185 轮补测，累计 10 屏）；README v0.182.0/code183；v0.182.0（versionCode 183）已发布：workflow run `50528518494` 成功；latest manifest 指向 0.182.0（code 183，size 11,760,522，sha256 1b5d2669…）。
 - 无代码改动。
 
 ### 未做 / 限制
