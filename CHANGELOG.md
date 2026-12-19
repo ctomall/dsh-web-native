@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.178.0 — 2026-12-20
+
+- 验收：系统深色主题再 3 屏（第 181 轮）→ docs/reference/android-screens/dark/04-automation.png、05-right-sidebar.png、06-files.png：自动化、右栏开始页（全部2/运行中1/已结束1、exited/running 两张卡）、文件列表在 dark 下正常；cmd uimode night no 恢复。更新 ACCEPT-DARK-THEME.md。无代码改动。
+
 ## v0.177.0 — 2026-12-20
 
 - 终端 Ctrl 修饰键 5 秒自动取消：TerminalPanel LaunchedEffect(ctrlArmed) → armed 时 delay(5000) 后 disarm + log `ctrl modifier timeout armed=false`；真机点 Ctrl armed=true → 约 5.04s 后 timeout armed=false → label 回 Ctrl；文档 TERMINAL-CTRL-MODIFIER-TIMEOUT.md。

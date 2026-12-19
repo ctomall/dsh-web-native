@@ -2750,3 +2750,16 @@
 ### 未做 / 限制
 
 - 固定 5s 无倒计时 UI/Toast；只测静置超时；未测 5s 内输入/手动取消的 effect 取消边界；未做失焦取消。
+
+## 2026-12-20 · 第 181 轮 — 验收：系统深色主题再 3 屏（v0.178.0）
+
+### 本轮完成
+
+- cmd uimode night yes → 重启 → 侧栏 自动化任务 → dark/04-automation.png；
+  重启 → 右栏 → dark/05-right-sidebar.png（工作区文件/新建终端/继续已有终端2/全部2 运行中1 已结束1/两卡）；
+  点工作区文件 → dark/06-files.png；cmd uimode night no 恢复。无代码改动。
+- 更新 ACCEPT-DARK-THEME.md（第 181 轮补测）；README v0.178.0/code179；v0.178.0（versionCode 179）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 仍缺 settings/terminal正文+dialogs/键盘/错误态/小屏+1.3 的 dark；目视验收，无像素 diff/录屏。

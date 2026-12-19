@@ -29,3 +29,12 @@
   360×640+1.3 组合下的 dark 未逐一走查。
 - 是截图目视 + dump 的定性验收，不做像素/diff 数值比较；没有录屏。
 - 系统 night 切换时 host 的 ui-theme.preference 仍是 system；没测 settings 里「深色」preference 与 system dark 的组合。
+
+## 第 181 轮补测（v0.178.0，再 3 屏）
+
+- `cmd uimode night yes` → 重启 → 侧栏点 自动化任务（200,450）→ `dark/04-automation.png`：自动化标题/新建/已开启/已暂停/已结束/全部 tabs 深色正常。
+- 重启 → 右栏（1011,66）→ `dark/05-right-sidebar.png`：开始页 工作区文件/新建终端/继续已有终端（2）/
+  `全部 2 / 运行中 1 / 已结束 1` chips / exited 9a9e50e5 退出码 9009 + running e432167d 两张卡/更多工具；深色。
+- 点 工作区文件（500,930）→ `dark/06-files.png`：深色文件列表正常显示。
+- `cmd uimode night no` 恢复（Night mode: no）。
+- 仍缺：settings、terminal 深色正文/键条、dialogs、键盘、错误态、小屏+1.3 的 dark；仍是目视验收，无像素 diff/录屏。
