@@ -2730,7 +2730,7 @@
 - 真机 emulator-5556：attach e432167d → Ctrl @[52,2208][106,2256] → 点 79,2232 armed=true → 点输入框 input text probe + space →
   log ctrl modifier key Ctrl+P sent seq=1 chars（EditText 仍空、label 回 Ctrl）→ 再点 Ctrl（键盘弹出 y1412）armed=true、label Ctrl•、
   截图 chat-v155-terminal-ctrl-modifier.png → 再点 armed=false。
-- 44 单测 + assembleDebug；文档 TERMINAL-CTRL-MODIFIER.md；README v0.176.0/code177；v0.176.0（versionCode 177）bump + CHANGELOG，待发版。
+- 44 单测 + assembleDebug；文档 TERMINAL-CTRL-MODIFIER.md；README v0.176.0/code177；v0.176.0（versionCode 177）已发布：workflow run `50523884423` 成功；latest manifest 指向 0.176.0（code 177，size 11,760,522，sha256 b9288b0e…）。
 
 ### 未做 / 限制
 
