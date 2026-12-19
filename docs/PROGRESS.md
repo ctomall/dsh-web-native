@@ -2621,7 +2621,7 @@
 - 真机 emulator-5556：PowerShell ZipFile 生成 974B 2-sheet xlsx-probe.xlsx（sharedStrings + numeric + inlineStr）→ 搜索 probe →
   点 y1490 → UI sheet1 Hello DSH XLSX!/姓名 | 分数/Alice | 42、sheet2 Second sheet 文本 → 截图 chat-v149-xlsx-preview.png；
   删除探针。
-- 44 单测 + assembleDebug；文档 XLSX-PREVIEW.md；README v0.169.0/code170；v0.169.0（versionCode 170）bump + CHANGELOG，待发版。
+- 44 单测 + assembleDebug；文档 XLSX-PREVIEW.md；README v0.169.0/code170；v0.169.0（versionCode 170）已发布：workflow run `50518603378` 成功；latest manifest 指向 0.169.0（code 170，size 11,744,138，sha256 a06fe59d…）。
 
 ### 未做 / 限制
 
