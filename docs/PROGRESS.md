@@ -1552,7 +1552,7 @@
 
 - DshThemePreference.terminalFontSize + ChatScreen 读 ui-theme.terminalFontSize（coerce 8..24，log 修复插值）；TerminalPanel 输出/输入引用该值（输出 lineHeight×1.423、输入×1.5）。
 - 真机：settings/update terminalFontSize=16 → 重启 log terminal=16 → 新终端显示 F:\erp> banner，截图 chat-v104-terminal-font16.png；随后 API 还原13 并重启 log terminal=13。
-- 29 单测 + build；新文档 TERMINAL-FONTSIZE.md；README v0.101.0/code102；v0.101.0（versionCode 102）bump + CHANGELOG，待发版。
+- 29 单测 + build；新文档 TERMINAL-FONTSIZE.md；README v0.101.0/code102；v0.101.0（versionCode 102）已发布：workflow run `50463772281` 成功；latest manifest 指向 0.101.0（code 102，size 11,465,318）。
 
 ### 未做 / 限制
 
