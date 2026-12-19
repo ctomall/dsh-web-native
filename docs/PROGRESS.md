@@ -2904,3 +2904,17 @@
 ### 未做 / 限制
 
 - 只 3 屏静态文本 contains；不覆盖视觉像素/颜色/动效/更多页/键盘/错误态/无障碍；未接 CI；只运行过 1 次 PASS。
+
+## 2026-12-20 · 第 192 轮 — UI 冒烟脚本扩到 6 屏（v0.189.0）
+
+### 本轮完成
+
+- tools/ui-smoke.mjs 追加 3 步：plugins（左栏→插件150,360→本机插件/插件包/已启用）、
+  more-menu→settings（左栏→更多145,2332→设置110,2000→设置/通用设置/模型/Agent 预设/语言）、
+  automation（左栏→200,450→自动化任务/新建/已开启/已暂停）；共 7 个断言标签（含 more-menu）。
+- 本轮运行：7 个 PASS → UI-SMOKE PASSED exit0（chat、left-sidebar、right-sidebar-start、plugins、more-menu、settings、automation）。
+- 更新 UI-SMOKE.md（6 入口/输出/限制）；README v0.189.0/code190；v0.189.0（versionCode 190）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 仍只静态文本 contains；不覆盖视觉/颜色/动效、terminal/dialog/file list/键盘/错误态/无障碍；未接 CI；未做失败注入。

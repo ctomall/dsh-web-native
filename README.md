@@ -3,7 +3,7 @@
 用 Kotlin + Jetpack Compose 原生复刻 DSH 网页手机版（基准版本 0.3.0-rc.4）的全部页面、视觉与交互动效。
 不是 WebView 套壳；不改动 `dsh-mobile-src`（Whaleness）与 DSH 安装目录。
 
-## 当前状态（v0.188.0，第 191 轮）
+## 当前状态（v0.189.0，第 192 轮）
 
 - 独立 Kotlin + Jetpack Compose 原生工程（AGP 8.7.3 / Kotlin 2.0.21 / Compose BOM 2024.12.01 / compileSdk 36 / minSdk 26），不是 WebView；不改 DSH 安装目录或 dsh-mobile-src。
 - 已实现：Chat 真实时间线（session/list→projections→page 分页、手动加载更早）、Markdown、错误块、工具调用详情卡（过程摘要「N 项 ›」→ dialog 看参数/结果/失败，可展开收起）、GoalBar/StatsDock（phase+activation 标签、暂停/恢复、编辑含 maxGoalRounds、清除、防连点）、Composer（发送/Stop/草稿/复制、@ 提及选择器：fileReferences/list + sessionReferenceResolver/candidates、/ 指令选择器 commands/list、附件上传 fileUploads/upload → session/prompt file receipt（图片走 inline image）、commands/execute 发送 / 指令、draft mention/slash 高亮）、权限与模型菜单、更多菜单（Markdown/Session ID 复制、Session 日志导出、fork 分支会话（含完成行「分支」atSeq 精确裁切）、反馈）、session/follow WS 实时事件 + 退避重连、Home 新会话发送、模式→agentPreset、真实工作区 baseline + workspace/follow 持续增量（置顶/归档外部变更实时）与 cwd 选择、本地会话/模式/工作区恢复。
@@ -12,7 +12,7 @@
 - 轨迹：详情 dialog + 复制。
 - 会话管理：侧栏会话行 … 菜单（置顶/取消置顶、重命名、归档/取消归档），置顶排前带 pin 标记，已归档收进可展开的「已归档（N）」区，归档前确认。
 - 工作区：侧栏改用真实 workspace/follow baseline 列表；每行 … 菜单可「重命名工作区 / 删除工作区」（确认框参考文案）；默认工作区行的「在…中新建会话」图标用该工作区 path 作为 cwd 新建会话；菜单还可上移/下移（insertBefore）。
-- 发布：每步一版本，GitHub Actions 自动构建签名 APK 与 update.json；当前 v0.188.0 / versionCode 189（v0.188.0 及以前均已发布）。app 内可检查更新、下载、调用系统安装器。
+- 发布：每步一版本，GitHub Actions 自动构建签名 APK 与 update.json；当前 v0.189.0 / versionCode 190（v0.188.0 及以前均已发布）。app 内可检查更新、下载、调用系统安装器。
 - 测试：46 条 JVM 单测；`assembleDebug` 通过；各轮截图/录屏在 docs/reference/，逐轮记录在 docs/PROGRESS.md。v0.92 QA：公开 v0.91 APK 下载 size 11,465,318 与 sha256 均与 update.json 一致（docs/QA-92.md）。
 - 真实模型链路已验证（隔离参考 host 设置 DEEPSEEK_API_KEY）：models/catalog 2 模型、成功回答、7 段 text-delta 流、切到 DeepSeek-V4-Pro 后回复 OK；见 [docs/REAL-MODEL-VERIFICATION.md](docs/REAL-MODEL-VERIFICATION.md)。
 - **仍未完成**：设置快捷键编辑 / 导入 DeepSeek 会话 / 添加模型提供商 / 高级设置 / 语言切换；文件 TIFF、office xls 等（PDF+DOCX+PPTX+XLSX+ODT/ODS/ODP 文本预览、多标签已做）；终端宽字符/光标覆盖（固定 Ctrl 按钮 + 粘滞 Ctrl A–Z 已做，terminal watch 已做）；插件页清单+开关+包清单+包开关+刷新+搜索已接（无安装/移除）；完整动效逐帧、无障碍、UI 自动化与全页面多尺寸对照。详细诚实清单见 [docs/STATUS-137.md](docs/STATUS-137.md)、[docs/SESSION-DELETE-TRIAGE.md](docs/SESSION-DELETE-TRIAGE.md)（Host 无 session 删除 remote，此缺口 retire）与 [docs/PROGRESS.md](docs/PROGRESS.md)。
@@ -201,7 +201,7 @@ python .\tools\compare_screens.py `
 - `docs/ACCEPT-DARK-THEME.md`：系统深色主题 12 屏走查（3 + 3 + 2 + 2 + 1.3字号 2：v0.170.0 / v0.178.0 / v0.181.0 / v0.182.0 / v0.186.0）
 - `docs/ACCEPT-ERROR-PROBE.md`：错误态验收尝试（airplane/wifi 未切断 emulator→host，v0.185.0）
 - `docs/HANDOFF-2026-12-20.md`：交接快照：环境/发布流程/验收配方/剩余 8 个 pending（v0.187.0）
-- `docs/UI-SMOKE.md`：adb/uiautomator UI 冒烟自动化脚本 tools/ui-smoke.mjs（v0.188.0）
+- `docs/UI-SMOKE.md`：adb/uiautomator UI 冒烟自动化脚本 tools/ui-smoke.mjs：6 屏 7 PASS（v0.189.0）
 - `docs/TOOL-DETAIL-TYPES.md`：工具调用详情 类型标签 + diff 行高亮（v0.179.0）
 - `docs/TOOL-ARG-PRETTY.md`：ToolDetailsDialog 参数 JSON 多行缩进（v0.184.0）
 - `docs/TOOL-TRAJECTORY-TYPE.md`：轨迹 tab 工具详情 类型 badge + diff 高亮（v0.180.0）

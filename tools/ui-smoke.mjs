@@ -54,6 +54,33 @@ async function main() {
   tap(1011, 66);
   await sleep(1200);
   check('right-sidebar-start', dump(), ['text="工作区文件"', 'text="新建终端"', 'text="更多工具"']);
+  // 4) plugins page (search list summary)
+  restart();
+  await sleep(4000);
+  tap(69, 66);
+  await sleep(650);
+  tap(150, 360);
+  await sleep(1500);
+  check('plugins', dump(), ['本机插件', '插件包', '已启用']);
+  // 5) settings via left sidebar 更多 menu
+  restart();
+  await sleep(4000);
+  tap(69, 66);
+  await sleep(650);
+  tap(145, 2332);
+  await sleep(500);
+  check('more-menu', dump(), ['text="设置"']);
+  tap(110, 2000);
+  await sleep(900);
+  check('settings', dump(), ['text="设置"', 'text="通用设置"', 'text="模型"', 'text="Agent 预设"', 'text="语言"']);
+  // 6) automation page
+  restart();
+  await sleep(4000);
+  tap(69, 66);
+  await sleep(650);
+  tap(200, 450);
+  await sleep(1000);
+  check('automation', dump(), ['text="自动化任务"', 'text="新建"', 'text="已开启"', 'text="已暂停"']);
   // leave app on fresh chat
   restart();
   await sleep(3000);

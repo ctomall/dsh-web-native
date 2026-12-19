@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.189.0 — 2026-12-20
+
+- UI 冒烟脚本扩到 6 屏：tools/ui-smoke.mjs 追加 plugins（本机插件/插件包/已启用）、more-menu→settings（设置/通用设置/模型/Agent 预设/语言）、automation（自动化任务/新建/已开启/已暂停）；7 个 PASS → UI-SMOKE PASSED；docs/UI-SMOKE.md 更新。
+
 ## v0.188.0 — 2026-12-20
 
 - 新增 tools/ui-smoke.mjs UI 冒烟自动化：Node + adb + uiautomator dump 断言 chat（对话/轨迹/OK）、左栏（插件/自动化任务/新会话/工作区）、右栏开始页（工作区文件/新建终端/更多工具）；运行 PASS ×3 → UI-SMOKE PASSED exit 0；docs/UI-SMOKE.md。
