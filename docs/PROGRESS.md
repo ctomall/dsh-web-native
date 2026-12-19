@@ -1440,7 +1440,7 @@
 ### 本轮完成
 
 - README 当前状态版本抬头 v0.91→v0.93、versionCode 92→94、发布措辞改 v0.92.0 及以前均已发布；测试 bullet 加 v0.92 QA（公开 APK size/sha 与 update.json 一致）。
-- 无功能代码改动；28 单测 + build 此前已过；v0.93.0（versionCode 94）bump + CHANGELOG，待发版。
+- 无功能代码改动；28 单测 + build 此前已过；v0.93.0（versionCode 94）已发布：workflow run `50454013761` 成功；latest manifest 指向 0.93.0（code 94，size 11,465,318）。
 
 ### 未做 / 限制
 
