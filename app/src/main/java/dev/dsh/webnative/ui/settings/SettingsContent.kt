@@ -32,6 +32,8 @@ import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.WbSunny
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -84,6 +86,16 @@ private val SETTINGS_TABS = listOf(
 
 private data class DshSwitchBinding(val label: String, val ns: String, val field: String)
 
+private data class DshOptionChoice(val value: String, val label: String)
+
+private data class DshOptionBinding(
+    val title: String,
+    val ns: String,
+    val field: String,
+    val defaultValue: String,
+    val choices: List<DshOptionChoice>,
+)
+
 private val REMOTE_SWITCHES = listOf(
     DshSwitchBinding("在使用官方模型 API 时上传 Session Log", "session-log-deepseek", "enabled"),
     DshSwitchBinding("启用新版文件预览", "ui-sidebar-documentpreview", "newFilePreview"),
@@ -91,6 +103,45 @@ private val REMOTE_SWITCHES = listOf(
 )
 
 private const val DEEPSEEK_OFFICIAL_KEY_REF = "DEEPSEEK_OFFICIAL_API_KEY"
+
+private val REMOTE_OPTIONS = listOf(
+    DshOptionBinding(
+        "工作步骤展示", "ui-chat", "transcriptView", "detailed",
+        listOf(
+            DshOptionChoice("compact", "紧凑"),
+            DshOptionChoice("standard", "标准"),
+            DshOptionChoice("detailed", "详细"),
+            DshOptionChoice("verbose", "最详细"),
+            DshOptionChoice("normal", "正常"),
+            DshOptionChoice("expanded", "展开"),
+        ),
+    ),
+    DshOptionBinding(
+        "工作步骤收起时机", "ui-chat", "collapseTiming", "completion",
+        listOf(DshOptionChoice("completion", "回答结束后"), DshOptionChoice("next-input", "下一次输入时")),
+    ),
+    DshOptionBinding(
+        "收起后显示的回复", "ui-chat", "foldedReplies", "all",
+        listOf(DshOptionChoice("all", "全部回复"), DshOptionChoice("final", "仅最终回复")),
+    ),
+    DshOptionBinding(
+        "性能与用量", "ui-chat", "performanceUsage", "detailed",
+        listOf(DshOptionChoice("compact", "简洁"), DshOptionChoice("detailed", "详细")),
+    ),
+    DshOptionBinding(
+        "繁忙时的发送行为", "ui-conversation", "busyEnter", "queue",
+        listOf(DshOptionChoice("queue", "排队发送"), DshOptionChoice("steer", "插队发送")),
+    ),
+)
+
+private fun optionLabelFor(title: String, values: Map<String, String>): String {
+    val binding = REMOTE_OPTIONS.firstOrNull { it.title == title } ?: return ""
+    val value = values[title] ?: binding.defaultValue
+    return binding.choices.firstOrNull { it.value == value }?.label ?: value
+}
+
+private fun optionsFor(title: String): List<DshOptionChoice> =
+    REMOTE_OPTIONS.firstOrNull { it.title == title }?.choices.orEmpty()
 
 /**
  * Settings dialog (通用设置, top of the page) measured from the live mobile
@@ -109,7 +160,32 @@ fun SettingsContent(
         mutableStateOf(setOf("个性化推荐", "显示代码工作视图", "在使用官方模型 API 时上传 Session Log"))
     }
     var remoteNotice by remember { mutableStateOf<String?>(null) }
+    var optionValues by remember {
+        mutableStateOf(REMOTE_OPTIONS.associate { it.title to it.defaultValue })
+    }
     val settingsScope = rememberCoroutineScope()
+    fun changeOption(title: String, value: String) {
+        val binding = REMOTE_OPTIONS.firstOrNull { it.title == title } ?: return
+        val old = optionValues[title] ?: binding.defaultValue
+        if (old == value) return
+        if (connection == null) {
+            optionValues = optionValues + (title to value)
+            return
+        }
+        val conn = connection
+        optionValues = optionValues + (title to value)
+        settingsScope.launch {
+            try {
+                DshApiClient(conn).settingsUpdate(binding.ns, JSONObject().put(binding.field, value))
+                remoteNotice = null
+                Log.i("DshSettings", "settings/update ok: ${binding.ns}.${binding.field}=$value")
+            } catch (t: Throwable) {
+                optionValues = optionValues + (title to old)
+                remoteNotice = "设置保存失败：${t.message ?: "未知错误"}"
+                Log.w("DshSettings", "settings/update failed: ${binding.ns}: ${t.message}")
+            }
+        }
+    }
     fun toggleSwitch(key: String) {
         val wasOn = key in switches
         val binding = REMOTE_SWITCHES.firstOrNull { it.label == key }
@@ -145,6 +221,13 @@ fun SettingsContent(
                 next = if (view.value.optBoolean(binding.field)) next + binding.label else next - binding.label
             }
             switches = next
+            var nextOptions = optionValues
+            for (binding in REMOTE_OPTIONS) {
+                val value = namespaces.firstOrNull { it.ns == binding.ns }?.value?.optString(binding.field)
+                    ?: continue
+                if (binding.choices.any { it.value == value }) nextOptions = nextOptions + (binding.title to value)
+            }
+            optionValues = nextOptions
             remoteNotice = null
             Log.i("DshSettings", "settings/describe ok: namespaces=${namespaces.size}")
         } catch (t: Throwable) {
@@ -195,11 +278,11 @@ fun SettingsContent(
                         Spacer(Modifier.height(28.dp))
                         SettingsSectionTitle("会话偏好")
                         Spacer(Modifier.height(10.dp))
-                        PreferencesCard(switches, ::toggleSwitch)
+                        PreferencesCard(switches, ::toggleSwitch, optionValues, ::changeOption)
                         Spacer(Modifier.height(28.dp))
                         SettingsSectionTitle("交互与快捷键")
                         Spacer(Modifier.height(10.dp))
-                        InteractionSettingsCard()
+                        InteractionSettingsCard(optionValues, ::changeOption)
                         Spacer(Modifier.height(28.dp))
                         SettingsSectionTitle("数据管理")
                         Spacer(Modifier.height(10.dp))
@@ -370,14 +453,14 @@ private fun SettingsDivider() {
 }
 
 @Composable
-private fun SettingsDropdown(label: String, width: Dp) {
+private fun SettingsDropdown(label: String, width: Dp, onClick: () -> Unit = {}) {
     Row(
         modifier = Modifier
             .width(width)
             .height(36.dp)
             .clip(RoundedCornerShape(12.dp))
             .background(FieldBackground)
-            .clickable {}
+            .clickable(onClick = onClick)
             .padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -446,7 +529,12 @@ private fun FontSizeStepper() {
 }
 
 @Composable
-private fun PreferencesCard(switches: Set<String>, onToggle: (String) -> Unit) {
+private fun PreferencesCard(
+    switches: Set<String>,
+    onToggle: (String) -> Unit,
+    optionValues: Map<String, String>,
+    onOptionChange: (String, String) -> Unit,
+) {
     val shape = RoundedCornerShape(20.dp)
     Column(
         modifier = Modifier
@@ -464,22 +552,28 @@ private fun PreferencesCard(switches: Set<String>, onToggle: (String) -> Unit) {
         PreferenceRow(
             "工作步骤展示",
             "选择希望看到多少工具调用细节",
-            "详细",
+            optionLabelFor("工作步骤展示", optionValues),
             82.dp,
+            optionsFor("工作步骤展示"),
+            { onOptionChange("工作步骤展示", it) },
         )
         SettingsDivider()
         PreferenceRow(
             "工作步骤收起时机",
             "选择何时自动收起工作步骤",
-            "回答结束后",
+            optionLabelFor("工作步骤收起时机", optionValues),
             124.dp,
+            optionsFor("工作步骤收起时机"),
+            { onOptionChange("工作步骤收起时机", it) },
         )
         SettingsDivider()
         PreferenceRow(
             "收起后显示的回复",
             "工作步骤收起后，保留哪些助手回复",
-            "全部回复",
+            optionLabelFor("收起后显示的回复", optionValues),
             110.dp,
+            optionsFor("收起后显示的回复"),
+            { onOptionChange("收起后显示的回复", it) },
         )
         SettingsDivider()
         SwitchPreferenceRow(
@@ -499,8 +593,10 @@ private fun PreferencesCard(switches: Set<String>, onToggle: (String) -> Unit) {
         PreferenceRow(
             "性能与用量",
             "选择性能与用量信息展示的详细程度",
-            "详细",
+            optionLabelFor("性能与用量", optionValues),
             82.dp,
+            optionsFor("性能与用量"),
+            { onOptionChange("性能与用量", it) },
         )
         SettingsDivider()
         SwitchPreferenceRow(
@@ -513,7 +609,14 @@ private fun PreferencesCard(switches: Set<String>, onToggle: (String) -> Unit) {
 }
 
 @Composable
-private fun PreferenceRow(title: String, description: String, value: String, valueWidth: Dp) {
+private fun PreferenceRow(
+    title: String,
+    description: String,
+    value: String,
+    valueWidth: Dp,
+    options: List<DshOptionChoice>? = null,
+    onOptionSelect: ((String) -> Unit)? = null,
+) {
     Row(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -523,7 +626,29 @@ private fun PreferenceRow(title: String, description: String, value: String, val
             Spacer(Modifier.height(2.dp))
             Text(description, color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 18.sp)
         }
-        SettingsDropdown(value, valueWidth)
+        if (options != null && onOptionSelect != null) {
+            var expanded by remember { mutableStateOf(false) }
+            Box {
+                SettingsDropdown(value, valueWidth, onClick = { expanded = true })
+                DropdownMenu(
+                    expanded = expanded,
+                    onDismissRequest = { expanded = false },
+                    containerColor = DshColors.menuOpaque,
+                ) {
+                    options.forEach { choice ->
+                        DropdownMenuItem(
+                            text = { Text(choice.label, color = DshColors.labelPrimary, fontSize = 13.sp) },
+                            onClick = {
+                                expanded = false
+                                onOptionSelect(choice.value)
+                            },
+                        )
+                    }
+                }
+            }
+        } else {
+            SettingsDropdown(value, valueWidth)
+        }
     }
 }
 
@@ -567,7 +692,10 @@ private fun SettingsSwitch(checked: Boolean, onClick: () -> Unit) {
 }
 
 @Composable
-private fun InteractionSettingsCard() {
+private fun InteractionSettingsCard(
+    optionValues: Map<String, String>,
+    onOptionChange: (String, String) -> Unit,
+) {
     val shape = RoundedCornerShape(20.dp)
     Column(
         modifier = Modifier
@@ -578,8 +706,10 @@ private fun InteractionSettingsCard() {
         PreferenceRow(
             "繁忙时的发送行为",
             "智能体运行时 Enter 键和发送按钮的行为；Cmd/Ctrl+Enter 使用另一行为",
-            "排队发送",
+            optionLabelFor("繁忙时的发送行为", optionValues),
             110.dp,
+            optionsFor("繁忙时的发送行为"),
+            { onOptionChange("繁忙时的发送行为", it) },
         )
         SettingsDivider()
         ActionPreferenceRow(

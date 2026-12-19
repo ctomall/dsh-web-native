@@ -952,3 +952,17 @@
 ### 未做 / 未验证
 
 - 有效 key 保存后 models/catalog groups 非空、模型菜单切换未验证；模型目录相关 UI 仍空态；两条模型加载并存（无害重复一次）。
+
+## 2026-12-19 · 第 54 轮 — 通用设置下拉选项接 settings/update（v0.54.0）
+
+### 本轮完成
+
+- 解析 settings-describe schema 的枚举：ui-chat transcriptView/collapseTiming/foldedReplies/performanceUsage、ui-conversation busyEnter。
+- 新增 REMOTE_OPTIONS；SettingsContent optionValues 从 describe 回填；PreferenceRow 支持 options/onOptionSelect，SettingsDropdown 可点击开 Material3 DropdownMenu；changeOption optimistic→settingsUpdate→成功 log/失败回滚+remoteNotice。
+- 映射 5 个下拉：工作步骤展示、工作步骤收起时机、收起后显示的回复、性能与用量、繁忙时的发送行为；中文选项标签除当前默认外为语义命名未对照网页。
+- 真机：性能与用量 详细→打开菜单→简洁 → log `settings/update ok: ui-chat.performanceUsage=compact` UI 变简洁；再选详细 → log detailed 恢复；截图 `chat-v54-settings-options.png`。23 单测 + build。
+- 更新 SETTINGS-ACTIONS.md；v0.54.0（versionCode 55）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 会话默认权限仍静态；这些选项只写入 DSH settings，本 App 的聊天 UI 行为未据其改变（仅读回显示）；无异常/超时真实测试。

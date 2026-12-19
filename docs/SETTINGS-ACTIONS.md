@@ -50,3 +50,11 @@
 - 这样从 Settings 保存 API Key 后按返回回 Chat（无需重连）会重新拉模型目录；启动时也会运行（和旧连接 effect 的模型加载并存，日志可见两条）。
 - 真机验证：启动 log `models/catalog refresh ok: 0 models`；进 Settings 后 back 回 Chat 再出现 `models/catalog refresh ok: 0 models`。当前 host 没有有效 API key / groups 为空，所以仍 0 个模型。
 - 未验证：有效 key 保存后 models/catalog 会返回 groups；ChatScreen 的模型菜单实际切换；模型列表相关 UI 仍空态。23 单测 + build 通过。
+
+## v0.54.0：通用设置下拉选项接 settings/update
+- 从 settings/describe schema 解析枚举：ui-chat transcriptView {compact,standard,detailed,verbose,normal,expanded}、collapseTiming {completion,next-input}、foldedReplies {all,final}、performanceUsage {compact,detailed}；ui-conversation busyEnter {queue,steer}。
+- REMOTE_OPTIONS 映射（label/value）：工作步骤展示→ui-chat.transcriptView（默认 detailed/详细），工作步骤收起时机→collapseTiming（completion/回答结束后），收起后显示的回复→foldedReplies（all/全部回复），性能与用量→performanceUsage（detailed/详细），繁忙时的发送行为→ui-conversation.busyEnter（queue/排队发送）。
+- SettingsContent：optionValues state 从 settings/describe 回填；PreferenceRow 加 options/onOptionSelect，SettingsDropdown 可点击 → Material3 DropdownMenu（menuOpaque 背景；choices 文本可点）；changeOption optimistic 更新→settingsUpdate→成功 log；失败回滚 + remoteNotice；未映射的“会话默认权限”仍本地静态。
+- 真机：打开通用设置滚动到性能与用量（当前 详细）→ 点下拉 → 菜单出现 简洁/详细 → 点 简洁 → log `settings/update ok: ui-chat.performanceUsage=compact`，UI 变 简洁；再选 详细 → log `...=detailed`，UI 恢复 详细。截图 `chat-v54-settings-options.png`（菜单打开）。
+- 23 单测 + build 过。中文选项标签除当前默认外为按语义命名，未逐一对照网页。
+- 未做：会话默认权限/permission 默认、外观/字号、模型增删；transcriptView/foldedReplies 等设置对本 App 的聊天 UI 行为尚未实际生效（目前只读写 DSH settings）；option 缺失默认按本 App 的 detailed/completion/all。
