@@ -175,6 +175,9 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
     var historyError by remember { mutableStateOf<String?>(null) }
     var historyLoading by remember { mutableStateOf(false) }
     var historyNote by remember { mutableStateOf<String?>(null) }
+    var historyMoreBusy by remember { mutableStateOf(false) }
+    var historyAtEnd by remember { mutableStateOf(false) }
+    var historyMoreError by remember { mutableStateOf<String?>(null) }
     val taskScope = rememberCoroutineScope()
     var createOpen by remember { mutableStateOf(false) }
     var createTitle by remember { mutableStateOf("") }
@@ -412,6 +415,9 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                                 historyError = null
                                 historyNote = null
                                 historyLoading = true
+                                historyMoreBusy = false
+                                historyAtEnd = false
+                                historyMoreError = null
                                 selectedTask = null
                                 val conn = connection
                                 if (conn != null) {
@@ -419,6 +425,7 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                                         try {
                                             val history = DshApiClient(conn).scheduleHistory(dialogTask.id, 20)
                                             historyRecords = history.records
+                                            historyAtEnd = history.records.isEmpty()
                                             val notes = buildList {
                                                 if (history.earlierRecordsUnavailable) add("更早记录不可用")
                                                 if (history.earlierRecordsPruned) add("更早记录已被清理")
@@ -591,6 +598,54 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                                     )
                                 }
                             }
+                        }
+                    }
+                }
+                if (!historyLoading && historyError == null && historyRecords.isNotEmpty()) {
+                    Spacer(Modifier.height(6.dp))
+                    if (historyMoreBusy) {
+                        Text("加载更多…", color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 18.sp)
+                    } else if (historyMoreError != null) {
+                        Text(historyMoreError.orEmpty(), color = DshColors.error, fontSize = 11.sp, lineHeight = 16.sp)
+                    } else if (historyAtEnd) {
+                        Text("没有更早的记录了", color = DshColors.labelTertiary, fontSize = 11.sp, lineHeight = 16.sp)
+                    } else {
+                        Box(
+                            modifier = Modifier
+                                .height(30.dp)
+                                .clip(RoundedCornerShape(10.dp))
+                                .border(1.dp, DshColors.borderL3, RoundedCornerShape(10.dp))
+                                .clickable {
+                                    val conn = connection
+                                    val last = historyRecords.lastOrNull()?.messageId
+                                    if (conn != null && !last.isNullOrBlank() && !historyMoreBusy) {
+                                        historyMoreBusy = true
+                                        historyMoreError = null
+                                        taskScope.launch {
+                                            try {
+                                                val more = DshApiClient(conn).scheduleHistory(historyId, 20, before = last)
+                                                if (more.records.isEmpty()) {
+                                                    historyAtEnd = true
+                                                } else {
+                                                    historyRecords = historyRecords + more.records
+                                                    historyAtEnd = more.records.size < 20
+                                                }
+                                                Log.i(
+                                                    "DshAutomation",
+                                                    "schedule/history more ok: $historyId added=${more.records.size} total=${historyRecords.size}",
+                                                )
+                                            } catch (t: Throwable) {
+                                                historyMoreError = "加载失败：${t.message ?: "未知错误"}"
+                                                Log.w("DshAutomation", "schedule/history more failed: ${t.javaClass.simpleName}: ${t.message}")
+                                            }
+                                            historyMoreBusy = false
+                                        }
+                                    }
+                                }
+                                .padding(horizontal = 10.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text("加载更早的交付记录", color = DshColors.labelPrimary, fontSize = 12.sp, lineHeight = 18.sp)
                         }
                     }
                 }

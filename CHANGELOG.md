@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.150.0 — 2026-12-19
+
+- 自动化交付历史「加载更早的交付记录」：schedule/history before=最旧 messageId → 追加更早记录/显示「没有更早的记录了」；真机 MoreProbe records=1 → 点加载更多 → log added=0 total=1 → 结束文案；截图 chat-v134-automation-history-more.png。
+
 ## v0.149.0 — 2026-12-19
 
 - 全功能清单逐项走查 ACCEPT-FEATURE-152：8 组逐项对账（工程发布/Chat/会话工作区/设置/右栏文件终端/自动化/插件轨迹/动效多尺寸），标 ✅🟡⬜🚫 并引用专项文档；结论如实列出剩余缺口。docs-only。

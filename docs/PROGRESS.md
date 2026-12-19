@@ -2298,3 +2298,19 @@
 ### 未做 / 限制
 
 - 本表是对账不是完成声明；整体目标未达成，goal 保持 active。
+
+## 2026-12-19 · 第 153 轮 — 自动化交付历史：加载更多（before 游标，v0.150.0）
+
+### 本轮完成
+
+- AutomationContent：新增 historyMoreBusy/historyAtEnd/historyMoreError（点历史时重置）；初次 history 成功后 atEnd=records.isEmpty()；
+  记录列表下添加「加载更早的交付记录」按钮 → scheduleHistory(historyId,20,before=last.messageId) → 追加 records，
+  atEnd=空或<20；log schedule/history more ok added=N total=M；失败红字「加载失败：…」。
+- 真机 emulator-5556：CDP 建 MoreProbe + schedule/run（records=1）→ 撤销后设备：详情→历史（records=1）→
+  dump「加载更早的交付记录 [188,1293][479,1341]」→ 点 → log more ok added=0 total=1 → dump「没有更早的记录了」→
+  截图 chat-v134-automation-history-more.png → Back → CDP 删 MoreProbe。
+- 43 单测 + assembleDebug；文档 AUTOMATION-HISTORY-MORE.md；README v0.150.0/code151；v0.150.0（versionCode 151）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 只测 added=0 路径（未造 >20 条真多页追加）；无去重/滚动位置；每页固定 20 只有按钮加载。
