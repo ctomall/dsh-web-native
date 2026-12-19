@@ -2438,7 +2438,7 @@
   outcome null → fallthrough sessionPrompt。
 - 真机 emulator-5556：plus → 插入 / 指令 → /goal → draft "/goal " → 发送 → log DshCommands ok /goal kind=success
   commandId=cmd-acbded50-2 text=No goal is currently set. + Usage 行 → 无 session/prompt、timeline 无新用户气泡、session/page 刷新。
-- 43 单测 + assembleDebug；文档 COMMANDS-EXECUTE.md；README v0.158.0/code159；v0.158.0（versionCode 159）bump + CHANGELOG，待发版。
+- 43 单测 + assembleDebug；文档 COMMANDS-EXECUTE.md；README v0.158.0/code159；v0.158.0（versionCode 159）已发布：workflow run `50510113537` 成功；latest manifest 指向 0.158.0（code 159，size 11,711,370，sha256 37c1c556…）。
 
 ### 未做 / 限制
 
