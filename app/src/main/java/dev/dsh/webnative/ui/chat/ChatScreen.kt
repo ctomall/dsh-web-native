@@ -758,7 +758,29 @@ fun ChatScreen(
             visible = ui.moreMenuOpen,
             modifier = Modifier.align(Alignment.TopEnd).padding(end = 12.dp, top = 43.dp),
         ) {
-            ChatMoreMenu(state = ui, onDismiss = { ui = ui.dismissMenus() })
+            ChatMoreMenu(
+                state = ui,
+                onDismiss = { ui = ui.dismissMenus() },
+                onForkSession = fork@{
+                    val sourceId = ui.selectedSessionId
+                    val conn = connection
+                    if (sourceId.isNullOrBlank() || conn == null) {
+                        Toast.makeText(context, "当前会话不可创建分支", Toast.LENGTH_SHORT).show()
+                        return@fork
+                    }
+                    composerScope.launch {
+                        try {
+                            val newId = DshApiClient(conn).sessionFork(sourceId)
+                            Log.i("DshBackend", "session/fork ok: $sourceId -> $newId")
+                            Toast.makeText(context, "已创建分支会话", Toast.LENGTH_SHORT).show()
+                            ui = ui.selectSession(newId)
+                        } catch (t: Throwable) {
+                            Log.w("DshBackend", "session/fork failed: ${t.javaClass.simpleName}: ${t.message}")
+                            Toast.makeText(context, "创建分支会话失败：${t.message}", Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                },
+            )
         }
         if (ui.connectionDialogOpen) {
             ConnectionDialog(
@@ -2030,7 +2052,7 @@ private fun sessionMarkdown(state: ChatUiState): String = buildString {
 
 /** Header "更多操作" menu: 173.9×191 at (204.1,43), 5 rows + two separators. */
 @Composable
-private fun ChatMoreMenu(state: ChatUiState, onDismiss: () -> Unit) {
+private fun ChatMoreMenu(state: ChatUiState, onDismiss: () -> Unit, onForkSession: () -> Unit) {
     val clipboard = LocalClipboardManager.current
     val exportContext = LocalContext.current
     val exportScope = rememberCoroutineScope()
@@ -2038,7 +2060,7 @@ private fun ChatMoreMenu(state: ChatUiState, onDismiss: () -> Unit) {
     Column(
         modifier = Modifier
             .width(173.9.dp)
-            .height(191.dp)
+            .height(225.dp)
             .clip(shape)
             .background(DshColors.menuOpaque)
             .border(0.5.dp, DshColors.borderL3, shape)
@@ -2094,6 +2116,10 @@ private fun ChatMoreMenu(state: ChatUiState, onDismiss: () -> Unit) {
             val sessionId = state.selectedSessionId ?: "session-${state.title.hashCode().toUInt()}"
             clipboard.setText(AnnotatedString(sessionId))
             onDismiss()
+        }
+        MoreMenuRow("创建分支会话", DshIcons.copyOutlineRegular) {
+            onDismiss()
+            onForkSession()
         }
         MoreMenuSeparator()
         MoreMenuRow("在应用中打开", Icons.Outlined.OpenInNew, trailingChevron = true) { onDismiss() }

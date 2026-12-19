@@ -119,6 +119,13 @@ class DshApiClient(private val connection: DshConnection) {
         sessionId
     }
 
+    /** Fork the latest completed-turn prefix of a session into a new session. */
+    suspend fun sessionFork(sessionId: String): String = withContext(Dispatchers.IO) {
+        val request = JSONObject().put("sessionId", sessionId)
+        val value = rpc("session/fork", JSONObject().put("request", request))
+        value.optString("sessionId", "").ifBlank { error("session/fork returned no sessionId") }
+    }
+
     /** Ask the Host to cancel the Session's active Agent turn. */
     suspend fun sessionCancel(sessionId: String): Boolean = withContext(Dispatchers.IO) {
         val value = rpc(

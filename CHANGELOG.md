@@ -2,6 +2,11 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.71.0 — 2026-12-19
+
+- Chat 更多菜单「创建分支会话」→ session/fork；真机 fork 73391→f32ae7b8 并加载 667 records/turns8。
+- 菜单 191→225dp；26 单测。
+
 ## v0.70.0 — 2026-12-19
 
 - 浅色主题走查：轨迹详情/插件/自动化/文件浏览器/终端五屏截图，未见阻断性问题；无代码变更。

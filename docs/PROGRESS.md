@@ -1165,3 +1165,16 @@
 ### 未做 / 限制
 
 - 未逐屏检查浅色文件文本预览/搜索、terminal 长内容、其余设置 tab、菜单/dialog；静态深色图标等残余风险仍在。
+
+## 2026-12-19 · 第 71 轮 — Chat 更多菜单创建分支会话（v0.71.0）
+
+### 本轮完成
+
+- DshApiClient.sessionFork → session/fork {request:{sessionId}} → 新 sessionId。
+- ChatMoreMenu 加「创建分支会话」行（高度191→225dp），ChatScreen 传 onForkSession：关闭菜单 → Toast/失败；成功 log、Toast、ui.selectSession(newId) 触发历史/WS 重新加载。
+- 真机：73391 → fork 到 f32ae7b8…；projection turns8 steps70；page records667（源666 + fork边界）；成功切换并重载。截图 chat-v71-fork-menu.png；26单测 + build。
+- 新文档 SESSION-FORK.md；v0.71.0（versionCode 72）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- sessions 列表不立刻追加（下次开侧栏刷新）；无确认/loading/防连点，发送中 fork 未取消 sending；只支持最新完整轮边界，无 atSeq/标题分支标记。
