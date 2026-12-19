@@ -1783,7 +1783,7 @@
 - 侧栏顶部新会话 → createNewChat(null)；新增 onWorkspaceNewChat 透传；默认工作区行 new-chat RowIcon 接 onClick（RowIcon 之前写死 clickable{}）。
 - 真机 emulator-5556：点 default-workspace 行新会话图标 → session/create ok session-8dfdadd0… workspace=default-workspace cwd=…\default-workspace；
   turns0 steps0 records3 mapped0；顶部新会话回归 → session-57eb4fe0… 正常。
-- 文档 WORKSPACE-NEWCHAT.md；README v0.117.0/code118；42 单测；v0.117.0（versionCode 118）bump + CHANGELOG，待发版。
+- 文档 WORKSPACE-NEWCHAT.md；README v0.117.0/code118；42 单测；v0.117.0（versionCode 118）已发布：workflow run `50476548228` 成功；latest manifest 指向 0.117.0（code 118，size 11,531,054，sha256 3fba11b0…）。
 
 ### 未做 / 限制
 
