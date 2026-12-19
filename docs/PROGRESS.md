@@ -2686,7 +2686,7 @@
 - 真机 emulator-5556：进入插件页 EditText bounds [85,407][995,533]；输入 session + space 提交后 text=session；
   dump 本机插件 239/208/31 + 匹配 21 项、插件包 5 项；可见 dsh-headless/sdk-minimal/session-titles/session-search；
   截图 chat-v152-plugins-search.png。
-- 44 单测 + assembleDebug；文档 PLUGIN-SEARCH.md；README v0.173.0/code174；v0.173.0（versionCode 174）bump + CHANGELOG，待发版。
+- 44 单测 + assembleDebug；文档 PLUGIN-SEARCH.md；README v0.173.0/code174；v0.173.0（versionCode 174）已发布：workflow run `50521540720` 成功；latest manifest 指向 0.173.0（code 174，size 11,744,138，sha256 a6f8176e…）。
 
 ### 未做 / 限制
 
