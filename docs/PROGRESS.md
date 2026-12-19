@@ -2179,7 +2179,7 @@
   自动化 4 tab 一行+空状态+推荐；插件内置 4 项描述完整。仍留：设置 tab 条第 3 个 Agent预设 右半被裁（可横向滚）；
   chat 占位/统计 dock ellipsis（既有）；模型/预设/远程 tab 与右栏文件终端未在组合配置逐张看。
 - 更新 docs/ACCEPT-SIZE-FONT.md 第三轮记录；已恢复 wm size reset / density reset / font_scale 1.0 并重启。
-- docs-only；43 单测沿用；v0.142.0（versionCode 143）bump + CHANGELOG，待发版。
+- docs-only；43 单测沿用；v0.142.0（versionCode 143）已发布：workflow run `50497144607` 成功；latest manifest 指向 0.142.0（code 143，size 11,678,602，sha256 8393b3e1…）。
 
 ### 未做 / 限制
 
