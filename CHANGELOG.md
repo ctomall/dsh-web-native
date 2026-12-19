@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.153.0 — 2026-12-19
+
+- 终端键条新增 Ctrl+D / Ctrl+Z / Ctrl+L / Ctrl+R（序列 \u0004/\u001a/\u000c/\u0012）；真机 dump 可见 7 个 Ctrl 键，点 Ctrl+L/Ctrl+D → log key … sent seq=1 chars + ack；截图 chat-v136-terminal-ctrl-keys.png。
+
 ## v0.152.0 — 2026-12-19
 
 - 自动化新建更多频率：之后（after_seconds）/ 定点（at ISO 含时区）/ RRULE（DTSTART+RRULE）；第二行 chips + 各自输入框与默认值；真机创建 AF TEST（after 600）、ATTESTED（at → 15:27:01Z）、RR TEST（rrule 两行、09:00Z）三卡同屏；CDP 全删回空。

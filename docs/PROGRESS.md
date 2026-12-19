@@ -2348,3 +2348,16 @@
 ### 未做 / 限制
 
 - after 只填秒；at 只填 ISO 字符串（无日期选择器）；rrule 原样传 Host 无客户端校验；三者不使用时区 chip；未验证实际触发。
+
+## 2026-12-19 · 第 156 轮 — 终端键条：更多 Ctrl 组合（v0.153.0）
+
+### 本轮完成
+
+- RightSidebarContent 键条在 Ctrl+C 后追加 Ctrl+D(\u0004)、Ctrl+Z(\u001a)、Ctrl+L(\u000c)、Ctrl+R(\u0012)；沿用 TerminalKeyButton/writeText 与横滚行。
+- 真机 emulator-5556：右栏开始页点已有终端卡 attach → dump 7 个 Ctrl/键条项；点 Ctrl+L → log key Ctrl+L sent seq=1 chars；
+  点 Ctrl+D → log key Ctrl+D sent seq=1 chars + ack sequence=2；截图 chat-v136-terminal-ctrl-keys.png。
+- 43 单测 + assembleDebug；文档 TERMINAL-CTRL-KEYS.md；README v0.153.0/code154；v0.153.0（versionCode 154）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 只加 4 个组合（无 Ctrl+A/E/U/W、无通用 Ctrl 修饰）；未核对 shell 内实际行为；terminal watch/退出码筛选仍缺。
