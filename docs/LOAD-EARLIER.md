@@ -20,3 +20,13 @@
 - 只在存在 hasMore（超大 session >20页）时按钮才会出现；普通 session 看不到。旧消息插入后滚动位置不保持（简单重建 timeline）。
 - 并发/切会话已有 sid 校验；但失败会写全局 historyError，重试需重新切会话或 load 流程。
 - 没有加载更早的 spinner 动画，只有文字；没有“已全部加载”提示。
+
+## v0.85.0：加载更早后不再自动跳到底部
+- 之前 auto-scroll effect `LaunchedEffect(ui.selectedSessionId, ui.timeline.size, scrollState.maxValue)` 会在 earlier 合并后 timeline.size 变化时直接 scrollTo(maxValue)，把用户从顶部拉回底部，旧消息看不到。
+- 新增 suppressAutoScrollSize（remember state，初始 -1）：
+  - loadEarlier 合并构建 earlierTimeline 后设置 suppressAutoScrollSize = earlierTimeline.size；
+  - auto-scroll effect 若 `ui.timeline.size == suppressAutoScrollSize` 则直接 return；所以本次 size 变化及随后的 maxValue 变化不再跳底。
+  - 下一次 timeline.size 改变（新消息等）尺寸不同，自动滚底恢复；切 session 的 history load 开头重置 suppressAutoScrollSize=-1。
+- 真机（临时 cap1）验证：73391 首屏一页 → 滚到顶 → 点「加载更早的消息」→ log records=261 total=666 hasMore=false；uiautomator 首屏文本变成最早「你好 / 已完成，用时1秒 / 你好！有什么我可以帮你的吗？」；没有 refreshcheck → 证明不再跳到底部。
+- 验证后恢复 cap20 rebuild/install；28 单测 + assembleDebug。
+- 限制：不锚定原视口内容（保持原 offset，新增旧消息出现在上方），不是严格 position preservation；加载期间无动画。

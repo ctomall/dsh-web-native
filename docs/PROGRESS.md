@@ -1337,3 +1337,15 @@
 ### 未做 / 限制
 
 - 未读回系统剪贴板逐字验证；只覆盖 MetaRow/user 气泡的复制入口；无复制失败处理。
+
+## 2026-12-19 · 第 85 轮 — 加载更早后保持视口不跳底（v0.85.0）
+
+### 本轮完成
+
+- 增 suppressAutoScrollSize：loadEarlier 得到 earlierTimeline.size 后设置；auto-scroll effect 遇到同 size 跳过；下一次 timeline.size 变化恢复滚底；history load 开头重置 -1。
+- 临时 cap1 真机：点击加载更早 log records261 total666 hasMore=false；首屏变成最早「你好…」没有 refreshcheck，证明不自动跳底。恢复 cap20 重 build/install。
+- 追加 LOAD-EARLIER.md；28 单测 + build；v0.85.0（versionCode 86）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 不严格保持原视口内容（保持原 offset；新增旧消息出现在上方）；无加载动画。

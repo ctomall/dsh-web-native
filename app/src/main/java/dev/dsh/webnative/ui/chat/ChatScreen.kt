@@ -1,4 +1,4 @@
-@file:Suppress("unused")
+﻿@file:Suppress("unused")
 
 package dev.dsh.webnative.ui.chat
 
@@ -149,6 +149,7 @@ fun ChatScreen(
     var historyHasMore by remember { mutableStateOf(false) }
     var historyOldestSeq by remember { mutableStateOf<Long?>(null) }
     var loadingEarlier by remember { mutableStateOf(false) }
+    var suppressAutoScrollSize by remember { mutableStateOf(-1) }
 
     LaunchedEffect(Unit) {
         val savedMode = context.getSharedPreferences("dsh_ui_prefs", 0)
@@ -290,6 +291,7 @@ fun ChatScreen(
         historyHasMore = false
         historyOldestSeq = null
         loadingEarlier = false
+        suppressAutoScrollSize = -1
         try {
             val projection = api.sessionProjections(selected)
             Log.i(
@@ -344,9 +346,11 @@ fun ChatScreen(
                 val merged = (page.records + ui.historyRecords).distinctBy { it.seq }.sortedBy { it.seq }
                 historyHasMore = page.hasMore
                 historyOldestSeq = page.records.firstOrNull()?.seq ?: before
+                val earlierTimeline = buildTimelineFromHistory(merged)
+                suppressAutoScrollSize = earlierTimeline.size
                 ui = ui.copy(
                     historyRecords = merged,
-                    timeline = buildTimelineFromHistory(merged),
+                    timeline = earlierTimeline,
                     historyError = null,
                 )
                 Log.i(
@@ -928,6 +932,7 @@ fun ChatScreen(
     }
 
     LaunchedEffect(ui.selectedSessionId, ui.timeline.size, scrollState.maxValue) {
+        if (ui.timeline.size == suppressAutoScrollSize) return@LaunchedEffect
         if (scrollState.maxValue > 0) scrollState.scrollTo(scrollState.maxValue)
     }
 }
