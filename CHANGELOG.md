@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.185.0 — 2026-12-20
+
+- 错误态验收尝试（未触发）：airplane-mode enable / svc wifi disable 均未切断 emulator→host 10.0.2.2；重启后仍显示 OK 对话与完整历史，无错误提示。已恢复 airplane disable/wifi enable 并确认 app 连接正常（10 轮 12 步 221.2K tok）。记录 ACCEPT-ERROR-PROBE.md；错误态缺口保持 pending；无代码改动。
+
 ## v0.184.0 — 2026-12-20
 
 - ToolDetailsDialog 参数 JSON 多行缩进：internal prettyToolArguments 纯 Kotlin 扫描器（字符串/转义/括号深度；非法回退 raw）；ToolCallDetailCard 参数 Text 改用 pretty；新增 pretty 测试 → 46 单测；真机从 已搜索代码，已读取文件等 / 2 项 打开 dialog：glob {"pattern":"**/upload-probe.txt"} 三行，read file_path 缩进；截图 chat-v158-tool-details-pretty-args.png。

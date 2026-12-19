@@ -2849,3 +2849,17 @@
 ### 未做 / 限制
 
 - 扫描器非完整 JSON 解析器；空对象嵌套/深度过大回退原串未测；仅参数 Text 改 pretty；未验证展开后完整参数；无着色/折叠。
+
+## 2026-12-20 · 第 188 轮 — 错误态验收尝试：airplane/wifi 离线未触发（v0.185.0）
+
+### 本轮完成
+
+- 尝试 cmd connectivity airplane-mode enable → 重启 → dump 仍显示 OK 对话/完整历史，无错误提示；
+  svc wifi disable → 等 3s 仍显示同一对话，logcat 仅 GMS SERVICE_DISABLED，无 Dsh 连接错误。
+- 判断 emulator→host 10.0.2.2:53999 走虚拟以太网，airplane/wifi 开关无法切断。恢复 wifi enable、airplane disable →
+  force-stop/restart → OK 对话、10 轮12步、221.2K tok 缓存命中81%。未得到错误态截图。文档 ACCEPT-ERROR-PROBE.md。
+- 无代码改动；README v0.185.0/code186；v0.185.0（versionCode 186）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- accept-screens 错误态仍 pending；未停 host / 未改 host 地址/端口/虚拟以太网；不能推断真实断线时 UI 行为。
