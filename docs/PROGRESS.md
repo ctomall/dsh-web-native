@@ -1946,3 +1946,18 @@
 ### 未做 / 限制
 
 - 只读 settings/describe 文档，不是宿主机实际配置文件/编辑器；不可编辑/搜索/复制；不含 credentials。
+
+## 2026-12-19 · 第 131 轮 — 终端 xterm 风格键条（v0.128.0）
+
+### 本轮完成
+
+- TerminalPanel 输入区上方：horizontalScroll 键条 Esc \u001b / Tab \t / Ctrl+C \u0003 / ← \u001b[D / ↑ \u001b[A / ↓ \u001b[B / → \u001b[C；
+  TerminalKeyButton（28dp，启用条件 terminalClient!=null）；点击 writeText(seq) + log key … sent seq=N chars。
+- 真机 emulator-5556：新建终端 9a9e50e5… → 键条7键出现；输入 echo 12345 发送 → write command chars=10 → ack/output →
+  idle snapshot → snapshot 229 chars；点 ↑ → write seq=1 chars=3 → output；UI prompt 回显 echo 12345；
+  点 Ctrl+C → ack/output → prompt 重置。截图 chat-v120-terminal-keybar.png；42 单测 + assembleDebug。
+- 文档 TERMINAL-KEYS.md；README v0.128.0/code129；v0.128.0（versionCode 129）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 单次点击无重复；无 Ctrl 其它组合/Shift+Tab/Alt；无 Enter 按钮；宽字符/光标覆盖仍未做；terminal/watch 未做。

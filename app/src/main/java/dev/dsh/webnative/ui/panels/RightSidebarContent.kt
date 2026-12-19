@@ -6,6 +6,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -982,6 +983,28 @@ private fun TerminalPanel(
                 }
             }
         }
+        // xterm-style control keys for the software keyboard (Esc/Tab/Ctrl+C/arrows).
+        Row(
+            modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            listOf(
+                "Esc" to "\u001b",
+                "Tab" to "\t",
+                "Ctrl+C" to "\u0003",
+                "←" to "\u001b[D",
+                "↑" to "\u001b[A",
+                "↓" to "\u001b[B",
+                "→" to "\u001b[C",
+            ).forEach { (label, seq) ->
+                TerminalKeyButton(label, enabled = terminalClient != null) {
+                    if (terminalClient?.writeText(seq) == true) {
+                        Log.i("DshTerminal", "key $label sent seq=${seq.length} chars")
+                    }
+                }
+                Spacer(Modifier.width(6.dp))
+            }
+        }
         Row(
             modifier = Modifier.fillMaxWidth().height(50.dp).padding(start = 10.dp, end = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -1028,6 +1051,27 @@ private fun TerminalPanel(
                 Text("发送", color = Color.White, fontSize = 13.sp, lineHeight = 18.sp)
             }
         }
+    }
+}
+
+@Composable
+private fun TerminalKeyButton(label: String, enabled: Boolean, onClick: () -> Unit) {
+    Box(
+        modifier = Modifier
+            .height(28.dp)
+            .clip(RoundedCornerShape(8.dp))
+            .background(DshColors.bgLayer2)
+            .clickable(enabled = enabled, onClick = onClick)
+            .padding(horizontal = 10.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            label,
+            color = if (enabled) DshColors.labelPrimary else DshColors.labelTertiary,
+            fontSize = 12.sp,
+            lineHeight = 18.sp,
+            maxLines = 1,
+        )
     }
 }
 

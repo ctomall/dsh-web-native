@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.128.0 — 2026-12-19
+
+- 终端 xterm 风格键条：Esc/Tab/Ctrl+C/←↑↓→ 按钮（writeText 转义序列）；真机 ↑ 回显上条命令 echo 12345、Ctrl+C 重置提示符；日志 key … sent seq=N chars。
+
 ## v0.127.0 — 2026-12-19
 
 - 设置「打开配置文件」接上真实数据：Dialog 展示 settings/describe 的 ns/revision/value 只读等宽 JSON（33 namespaces / 6591 chars），可滚动、可关闭、读取中/错误态；真机 log + 截图 + 上滑验证。
