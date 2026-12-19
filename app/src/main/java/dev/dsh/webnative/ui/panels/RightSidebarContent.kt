@@ -62,6 +62,7 @@ import dev.dsh.webnative.data.DshWorkspaceEntry
 import dev.dsh.webnative.data.DshWorkspaceSearchResult
 import dev.dsh.webnative.data.DshTerminalClient
 import dev.dsh.webnative.data.DshTerminalInfo
+import dev.dsh.webnative.data.DshWorkspaceChangesClient
 import dev.dsh.webnative.data.terminalPlainText
 import dev.dsh.webnative.ui.icons.DshIcons
 import dev.dsh.webnative.ui.theme.DshColors
@@ -275,6 +276,33 @@ private fun WorkspaceFilesPanel(
             error = t.message ?: "读取文件失败"
         }
         loading = false
+    }
+    // workspaceFiles/changes: a directory watch fires when a direct child is
+    // added/removed/changed; bump refreshKey to re-run the listing effect.
+    LaunchedEffect(scopeId, path, connection) {
+        val conn = connection ?: return@LaunchedEffect
+        val scope = scopeId?.takeIf { it.isNotBlank() } ?: return@LaunchedEffect
+        val target = path.ifBlank { "." }
+        val watcher = DshWorkspaceChangesClient(conn, scope, target)
+        try {
+            watcher.connect()
+            Log.i("DshFilesWatch", "watch open: $target")
+            for (value in watcher.events) {
+                when (value.optString("kind")) {
+                    "ready" -> Log.i("DshFilesWatch", "watch ready: $target")
+                    "change" -> {
+                        Log.i("DshFilesWatch", "change -> refresh list: $target")
+                        refreshKey += 1
+                    }
+                }
+            }
+        } catch (t: kotlinx.coroutines.CancellationException) {
+            throw t
+        } catch (t: Throwable) {
+            Log.w("DshFilesWatch", "watch failed: ${t.javaClass.simpleName}: ${t.message}")
+        } finally {
+            watcher.close()
+        }
     }
     LaunchedEffect(scopeId, searchOpen, searchQuery, refreshKey) {
         val query = searchQuery.trim()
@@ -497,8 +525,9 @@ private fun WorkspaceFilePreview(
     var moreError by remember(path) { mutableStateOf<String?>(null) }
     var imageBitmap by remember(path) { mutableStateOf<ImageBitmap?>(null) }
     var imageMeta by remember(path) { mutableStateOf<String?>(null) }
+    var watchReload by remember(path) { mutableStateOf(0) }
     val scope = rememberCoroutineScope()
-    LaunchedEffect(scopeId, path) {
+    LaunchedEffect(scopeId, path, watchReload) {
         if (connection == null || scopeId.isNullOrBlank()) {
             loading = false
             error = "未连接 DSH"
@@ -532,6 +561,32 @@ private fun WorkspaceFilePreview(
                 error = t.message ?: "读取文件失败"
             }
             loading = false
+        }
+    }
+    // workspaceFiles/changes for this file: reload the preview when the Host
+    // reports a new version (bump watchReload, which re-keys the read effect).
+    LaunchedEffect(scopeId, path, connection) {
+        val conn = connection ?: return@LaunchedEffect
+        val scope = scopeId?.takeIf { it.isNotBlank() } ?: return@LaunchedEffect
+        val watcher = DshWorkspaceChangesClient(conn, scope, path)
+        try {
+            watcher.connect()
+            Log.i("DshFilesWatch", "watch open file: $path")
+            for (value in watcher.events) {
+                when (value.optString("kind")) {
+                    "ready" -> Log.i("DshFilesWatch", "watch ready file: $path")
+                    "change" -> {
+                        Log.i("DshFilesWatch", "change -> reload preview: $path")
+                        watchReload += 1
+                    }
+                }
+            }
+        } catch (t: kotlinx.coroutines.CancellationException) {
+            throw t
+        } catch (t: Throwable) {
+            Log.w("DshFilesWatch", "watch failed: ${t.javaClass.simpleName}: ${t.message}")
+        } finally {
+            watcher.close()
         }
     }
     Column(Modifier.fillMaxSize().background(DshColors.bgBase)) {

@@ -1837,3 +1837,21 @@
 ### 未做 / 限制
 
 - 只改新任务默认；未接 select；title/description 仍本地文案；创建自定义预设等按钮仍占位。
+
+## 2026-12-19 · 第 124 轮 — 文件/目录 watch 自动刷新（v0.121.0）
+
+### 本轮完成
+
+- 新增 DshWorkspaceChangesClient（workspaceFiles/changes over /api/remote.mux，scopeId+path，events Channel）；CDP 实测帧
+  {kind:"ready"} / {kind:"change",change:{absolutePath,version}}。
+- RightSidebarContent：WorkspaceFilesPanel 增目录 watch LaunchedEffect → change → refreshKey++ → 重拉列表/搜索；
+  WorkspaceFilePreview 增 watchReload，读取 effect key 含它 → 文件 change → 重读文本或 readBytes 图片；
+  log watch open/ready/change/reload preview；CancellationException 重抛避免切换时 warning。
+- 真机 emulator-5556：打开工作区文件 → watch open/ready: .；PC 创建 watchprobe.txt → change -> refresh list；
+  列表打开时创建 __watchprobe_b.txt → UI 自动出现（dump）；点开预览 v1 → PC 改 v2 → change -> reload preview → UI v2；
+  清理 probe 文件；42 单测 + assembleDebug。
+- 文档 FILES-WATCH.md；README v0.121.0/code122；v0.121.0（versionCode 122）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- absent/类型变化重订阅未演练；watch 失败仅 log，无 UI 提示/无轮询回退；每目录一条 WS 未复用。

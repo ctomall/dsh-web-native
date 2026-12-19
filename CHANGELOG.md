@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.121.0 — 2026-12-19
+
+- 文件/目录 watch 自动刷新：新增 DshWorkspaceChangesClient（workspaceFiles/changes）；目录变更 → refreshKey++ 重拉列表/搜索；文件预览变更 → watchReload 重读文本/图片；真机创建文件列表自动出现、改文件预览 v1→v2 自动更新。
+
 ## v0.120.0 — 2026-12-19
 
 - Agent 预设「新任务默认」接真实数据：agentPresets/list 读 roster + isDefault 徽标；点卡片写 settings/update agent-preset-registry.selectedDefault 并重新确认；真机聊天模式↔标准模式切换徽标跟随并还原。
