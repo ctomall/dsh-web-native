@@ -156,6 +156,10 @@ fun ChatScreen(
     var suppressAutoScrollSize by remember { mutableStateOf(-1) }
     var workspaceTitles by remember { mutableStateOf<List<String>>(emptyList()) }
     var workspacePaths by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
+    var addWorkspaceDialogOpen by remember { mutableStateOf(false) }
+    var addWorkspacePath by remember { mutableStateOf("") }
+    var addWorkspaceBusy by remember { mutableStateOf(false) }
+    var addWorkspaceError by remember { mutableStateOf<String?>(null) }
 
     LaunchedEffect(Unit) {
         val savedMode = context.getSharedPreferences("dsh_ui_prefs", 0)
@@ -589,12 +593,54 @@ fun ChatScreen(
     CompositionLocalProvider(LocalDensity provides Density(baseDensity.density, chatFontScale)) {
     Box(modifier.fillMaxSize().background(DshColors.bgBase)) {
         when (ui.screen) {
-            AppScreen.Home -> HomeContent(
-                state = ui,
-                onStateChange = { ui = it },
-                onSendDraft = sendFromHome,
-                workspaces = workspaceTitles.ifEmpty { HOME_WORKSPACES },
-            )
+            AppScreen.Home -> {
+                HomeContent(
+                    state = ui,
+                    onStateChange = { ui = it },
+                    onSendDraft = sendFromHome,
+                    workspaces = workspaceTitles.ifEmpty { HOME_WORKSPACES },
+                )
+                if (addWorkspaceDialogOpen) {
+                    AddWorkspaceDialog(
+                        path = addWorkspacePath,
+                        onPathChange = { addWorkspacePath = it; addWorkspaceError = null },
+                        busy = addWorkspaceBusy,
+                        error = addWorkspaceError,
+                        onDismiss = {
+                            if (!addWorkspaceBusy) {
+                                addWorkspaceDialogOpen = false
+                                addWorkspaceError = null
+                            }
+                        },
+                        onConfirm = confirm@{
+                            val conn = connection
+                            if (conn == null) {
+                                addWorkspaceError = "未连接 DSH"
+                                return@confirm
+                            }
+                            val directory = addWorkspacePath.trim()
+                            if (directory.isEmpty() || addWorkspaceBusy) return@confirm
+                            addWorkspaceBusy = true
+                            addWorkspaceError = null
+                            composerScope.launch {
+                                try {
+                                    val title = DshApiClient(conn).workspaceCreate(directory)
+                                    Log.i("DshWorkspace", "workspace/create ok: title=$title path=$directory")
+                                    refreshWorkspaces(conn)
+                                    if (title.isNotBlank()) ui = ui.copy(selectedWorkspace = title)
+                                    addWorkspaceDialogOpen = false
+                                    addWorkspacePath = ""
+                                } catch (t: Throwable) {
+                                    Log.w("DshWorkspace", "workspace/create failed: ${t.javaClass.simpleName}: ${t.message}")
+                                    addWorkspaceError = t.message ?: "添加工作区失败"
+                                } finally {
+                                    addWorkspaceBusy = false
+                                }
+                            }
+                        },
+                    )
+                }
+            }
             AppScreen.Automation -> AutomationContent(state = ui, onStateChange = { ui = it })
             AppScreen.Plugins -> PluginsContent(state = ui, onStateChange = { ui = it })
             AppScreen.Settings -> SettingsContent(
@@ -932,6 +978,12 @@ fun ChatScreen(
                 current = ui.selectedWorkspace,
                 onSelect = { ui = ui.selectWorkspace(it) },
                 workspaces = workspaceTitles.ifEmpty { HOME_WORKSPACES },
+                onAddWorkspace = {
+                    ui = ui.dismissMenus()
+                    addWorkspacePath = ""
+                    addWorkspaceError = null
+                    addWorkspaceDialogOpen = true
+                },
             )
         }
         FadeMenuSlot(
@@ -2090,6 +2142,7 @@ private fun WorkspaceMenu(
     current: String,
     onSelect: (String) -> Unit,
     workspaces: List<String> = HOME_WORKSPACES,
+    onAddWorkspace: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     var query by remember { mutableStateOf("") }
@@ -2167,13 +2220,91 @@ private fun WorkspaceMenu(
                     .fillMaxWidth()
                     .height(34.dp)
                     .clip(RoundedCornerShape(12.dp))
-                    .clickable {}
+                    .clickable(onClick = onAddWorkspace)
                     .padding(horizontal = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 DshIcon(DshIcons.plusOutlineRegular, DshColors.labelPrimary, Modifier.size(16.dp))
                 Spacer(Modifier.width(6.dp))
                 Text("添加工作区…", color = DshColors.labelPrimary, fontSize = 13.sp, lineHeight = 20.sp)
+            }
+        }
+    }
+}
+
+@Composable
+private fun AddWorkspaceDialog(
+    path: String,
+    onPathChange: (String) -> Unit,
+    busy: Boolean,
+    error: String?,
+    onDismiss: () -> Unit,
+    onConfirm: () -> Unit,
+) {
+    Dialog(onDismissRequest = onDismiss) {
+        Column(
+            modifier = Modifier
+                .width(330.dp)
+                .clip(RoundedCornerShape(18.dp))
+                .background(DshColors.bgLayer1)
+                .border(1.dp, DshColors.borderL3, RoundedCornerShape(18.dp))
+                .padding(18.dp),
+        ) {
+            Text("添加工作区", color = DshColors.labelPrimary, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.Medium)
+            Spacer(Modifier.height(8.dp))
+            Text("输入宿主机器上已有目录的绝对路径", color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 18.sp)
+            Spacer(Modifier.height(10.dp))
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(40.dp)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(DshColors.bgLayer3)
+                    .border(1.dp, DshColors.borderL2, RoundedCornerShape(10.dp))
+                    .padding(horizontal = 10.dp),
+                contentAlignment = Alignment.CenterStart,
+            ) {
+                if (path.isEmpty()) {
+                    Text("例如 F:\\project", color = DshColors.labelCaption, fontSize = 13.sp, lineHeight = 20.sp)
+                }
+                BasicTextField(
+                    value = path,
+                    onValueChange = onPathChange,
+                    enabled = !busy,
+                    singleLine = true,
+                    textStyle = TextStyle(color = DshColors.labelPrimary, fontSize = 13.sp, lineHeight = 20.sp),
+                    cursorBrush = SolidColor(DshColors.accent),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+            if (error != null) {
+                Spacer(Modifier.height(8.dp))
+                Text(error, color = DshColors.error, fontSize = 12.sp, lineHeight = 18.sp)
+            }
+            Spacer(Modifier.height(14.dp))
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    modifier = Modifier
+                        .height(36.dp)
+                        .clip(RoundedCornerShape(10.dp))
+                        .clickable(enabled = !busy, onClick = onDismiss)
+                        .padding(horizontal = 12.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text("取消", color = DshColors.labelSecondary, fontSize = 13.sp, lineHeight = 20.sp)
+                }
+                Spacer(Modifier.width(8.dp))
+                Box(
+                    modifier = Modifier
+                        .height(36.dp)
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(if (busy || path.isBlank()) DshColors.bgLayer3 else DshColors.buttonPrimaryFill)
+                        .clickable(enabled = !busy && path.isNotBlank(), onClick = onConfirm)
+                        .padding(horizontal = 16.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(if (busy) "添加中…" else "添加", color = DshColors.buttonPrimaryText, fontSize = 13.sp, lineHeight = 20.sp)
+                }
             }
         }
     }

@@ -1532,3 +1532,16 @@
 ### 未做 / 限制
 
 - 仍为一次性 baseline 后关闭；无持续 upsert/replace/remove 增量；仅菜单打开时刷新。
+
+## 2026-12-19 · 第 103 轮 — Home「添加工作区…」对话框 v1（v0.100.0）
+
+### 本轮完成
+
+- DshApiClient.workspaceCreate(path)（workspace/create request.path → title）；WorkspaceMenu 的「添加工作区…」改为 onAddWorkspace 回调 → AddWorkspaceDialog（path/busy/error）。
+- 成功 log workspace/create ok → refreshWorkspaces → 选新 title → 关 dialog；失败保留 error；busy 禁点。
+- 真机：Home 菜单滚到底点添加 → 输入 F:/erp → 添加 → log `workspace/create ok: title=erp path=F:/erp` + baseline ok 8 → dialog 关闭 Home erp。幂等 resolve（已存在）。29 单测 + build。
+- 新文档 WORKSPACE-ADD-DIALOG.md；README v0.100.0/code101；v0.100.0（versionCode 101）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 只手输宿主绝对路径；无目录选择器/路径浏览/校验/重名校验 UI；F:/erp 已存在只验证幂等；失败路径未真机。

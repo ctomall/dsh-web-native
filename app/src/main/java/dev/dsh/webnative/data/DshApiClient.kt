@@ -238,6 +238,16 @@ class DshApiClient(private val connection: DshConnection) {
         Unit
     }
 
+    /** Register an existing host directory as a Workspace (idempotent by path). */
+    suspend fun workspaceCreate(path: String): String = withContext(Dispatchers.IO) {
+        val value = rpc(
+            "workspace/create",
+            JSONObject().put("request", JSONObject().put("path", path)),
+        )
+        val workspace = value.optJSONObject("workspace")
+        workspace?.optString("title", "")?.ifBlank { workspace.optString("path", "") }.orEmpty()
+    }
+
     /**
      * List direct workspace children. The gateway's workspaceFiles scope id is
      * resolved from the Session id on this Host (`workspaceFileScopeId`).
