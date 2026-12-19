@@ -2054,7 +2054,7 @@
   「已删除模型 <id>」+ log settings/update ok ... remaining=…。
 - 真机 emulator-5556：备份 models → 模型 tab 两行 loaded → 点删除 deepseek-v4-pro → UI 只剩 flash + 提示 →
   CDP 观察只剩 flash → 恢复备份 → 切 tab 回来 → 两行又见（log 两个）。43 单测 + assembleDebug。
-- 文档 MODELS-DELETE.md；README v0.134.0/code135；v0.134.0（versionCode 135）bump + CHANGELOG，待发版。
+- 文档 MODELS-DELETE.md；README v0.134.0/code135；v0.134.0（versionCode 135）已发布：workflow run `50491029720` 成功；latest manifest 指向 0.134.0（code 135，size 11,662,218，sha256 d5a0530d…）。
 
 ### 未做 / 限制
 
