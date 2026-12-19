@@ -2745,7 +2745,7 @@
   `DshTerminal: ctrl modifier timeout armed=false`；手动 disarm/发送会取消该 effect。
 - 真机 emulator-5556：attach e432167d → 点 Ctrl 79,2232 → log armed=true（02:35:18.628）→ 等 6s →
   log ctrl modifier timeout armed=false（02:35:23.671）→ dump label 回 Ctrl @[52,2208][106,2256]。
-- 44 单测 + assembleDebug；文档 TERMINAL-CTRL-MODIFIER-TIMEOUT.md；README v0.177.0/code178；v0.177.0（versionCode 178）bump + CHANGELOG，待发版。
+- 44 单测 + assembleDebug；文档 TERMINAL-CTRL-MODIFIER-TIMEOUT.md；README v0.177.0/code178；v0.177.0（versionCode 178）已发布：首次 workflow 因 Maven Central 429（Too Many Requests）失败，rerun 成功；latest manifest 指向 0.177.0（code 178，size 11,760,522，sha256 8e73f1f4…）。
 
 ### 未做 / 限制
 
