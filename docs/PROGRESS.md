@@ -2779,3 +2779,18 @@
 
 - 类型判定只是工具名 contains；只做 badge + diff 结果文本高亮，非每类型独立卡；参数仍原 JSON；image 结果不渲染；
   当前对话摘要打开 ToolDetailsDialog 的正常路径未验证。
+
+## 2026-12-20 · 第 183 轮 — 轨迹 tab 工具详情：类型 badge 与 diff 高亮（v0.180.0）
+
+### 本轮完成
+
+- TrajectoryDetailDialog 标题后加类型 badge（isTool → toolTypeLabel(entry.text.substringBefore(' '))）；
+  正文 if (isTool && looksLikeDiff(entry.detail)) diffHighlighted(entry.detail) else AnnotatedString(entry.detail)；
+  复用 182 轮 helper。
+- 真机 emulator-5556：点 轨迹 tab（230,160）→ 工具调用 desc y667 → 点 60,685 → dump 工具调用详情 + 「读取」badge
+  @[488,690][537,724] → 截图 chat-v156-tool-detail-type-badge.png。
+- 45 单测 + assembleDebug；文档 TOOL-TRAJECTORY-TYPE.md；README v0.180.0/code181；v0.180.0（versionCode 181）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 只真机看 read→读取 badge；其它类别仅单测；diff 高亮仅 helper 单测无真实 diff 工具视觉；仍是统一详情框非独立卡。

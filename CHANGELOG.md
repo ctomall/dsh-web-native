@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.180.0 — 2026-12-20
+
+- 轨迹 tab 工具详情（TrajectoryDetailDialog）加类型 badge + diff 高亮：标题后 toolTypeLabel(entry.text.substringBefore(' ')) → 读取 badge；正文 diff-like 时 diffHighlighted；真机 轨迹 → 工具调用 y667 → dialog 出现「读取 @[488,690][537,724]」+ 原 工具: read/Call ID/参数/结果；截图 chat-v156-tool-detail-type-badge.png；45 单测。
+
 ## v0.179.0 — 2026-12-20
 
 - 工具调用详情类型化：toolTypeLabel 给工具名加 编辑/终端/图片/搜索/读取 badge；looksLikeDiff + diffHighlighted 对 diff 结果行高亮（@@ accent、+ 绿、- error）；新 ToolDetailFormattingTest（标签/判定/3 span）→ 45 单测。注：真机未成功打开该 dialog（轨迹 tab 的是另一个详情框），本轮 UI 无截图验证。

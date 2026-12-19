@@ -325,6 +325,18 @@ private fun TrajectoryDetailDialog(entry: TrajectoryEntry, onDismiss: () -> Unit
                     fontSize = 15.sp,
                     lineHeight = 22.sp,
                 )
+                val detailTypeLabel = if (isTool) toolTypeLabel(entry.text.substringBefore(' ')) else null
+                if (detailTypeLabel != null) {
+                    Spacer(Modifier.width(5.dp))
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(5.dp))
+                            .background(DshColors.bgLayer3)
+                            .padding(horizontal = 5.dp, vertical = 1.dp),
+                    ) {
+                        Text(detailTypeLabel, color = DshColors.labelSecondary, fontSize = 9.sp, lineHeight = 12.sp)
+                    }
+                }
                 Spacer(Modifier.weight(1f))
                 Box(
                     modifier = Modifier
@@ -357,7 +369,7 @@ private fun TrajectoryDetailDialog(entry: TrajectoryEntry, onDismiss: () -> Unit
             }
             Spacer(Modifier.height(10.dp))
             Text(
-                entry.detail,
+                if (isTool && looksLikeDiff(entry.detail)) diffHighlighted(entry.detail) else AnnotatedString(entry.detail),
                 color = DshColors.labelSecondary,
                 fontSize = if (isTool) 12.sp else 13.sp,
                 lineHeight = if (isTool) 18.sp else 20.sp,
