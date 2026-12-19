@@ -2932,3 +2932,19 @@
 
 - 仍静态文本 contains；不覆盖视觉/颜色/动效/dialog详情/键盘/错误态/无障碍；未接 CI/失败注入；
   files 依赖 __pycache__，terminal 依赖 e432167d 卡与 Microsoft Windows 文本。
+
+## 2026-12-20 · 第 194 轮 — 动效：5x animator scale 录屏抓到开启动画 37 中间帧（v0.191.0）
+
+### 本轮完成
+
+- animator_duration_scale 5 → 重启 → screenrecord 360x800 1.5M 6s，睡1.2s tap(69,66) → 视频
+  docs/reference/android-videos/v0.191-motion-open5x-360x800.mp4（450,110 bytes）→ 恢复 scale1 并重启。
+- imageio 读 146 帧；ffmpeg showinfo 144 PTS；亮度采样 (330,400)：49–85 帧共有 11 个不同亮度（253→170→159→146→143→139→137→132→130→128→126），
+  PTS 49=2.7506s → 85=3.7044s（5x 放慢下约 0.954s）；保存 9 张代表帧 docs/reference/android-screens/motion-open5x/open-*.png
+  （open-060 目视半开侧栏 + 变暗 scrim）。
+- 文档 MOTION-OPEN5X.md；README 加链接；v0.191.0（versionCode 192）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 5x 放慢不能推断正常 300ms/easing；只侧栏开启一条；菜单 fade/tab/dialog/关闭（旧13帧）/滚动未录；帧数/PTS 差2；
+  单点亮度无逐像素diff；accept-motion 仍 pending。

@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.191.0 — 2026-12-20
+
+- 动效：5x animator_duration_scale 录屏抓到开启动画中间帧（v0.191-motion-open5x-360x800.mp4，360×800 450,110 bytes）→ 49–85 帧 11 个亮度值 253→170→…→126（PTS 49=2.7506 → 85=3.7044，约0.954s）→ 证明侧栏滑入+scrim渐现；保存 9 张 motion-open5x/open-*.png；docs/MOTION-OPEN5X.md；已恢复 animator scale 1。5x 放慢不能推断正常 300ms/easing。
+
 ## v0.190.0 — 2026-12-20
 
 - UI 冒烟脚本扩到 8 入口 9 PASS：追加 files（文件/__pycache__/搜索文件）与 terminal（终端/Microsoft Windows/Ctrl+C/关闭终端标签）；本轮 UI-SMOKE PASSED exit0；UI-SMOKE.md 更新。
