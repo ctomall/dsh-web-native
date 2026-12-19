@@ -1750,7 +1750,7 @@
   TimelineContent 传 onForkAt；ChatScreen 抽出局部 forkCurrentSession(atSeq)，more-menu fork 复用（null）。
 - 真机 emulator-5556（58fb，真实会话）：3 个完成行出现「分支」；点最新轮 → atSeq=52 → session-7b395650（records54 mapped11）；
   在新会话点更早一轮 → atSeq=21 → session-bd4f1312（records23 mapped3，UI 只剩 1 轮 1 步）证明精确裁切。
-- 截图 chat-v113-fork-at-turn.png；文档 FORK-AT-SEQ.md；README v0.115.0/code116；42 单测；v0.115.0（versionCode 116）bump + CHANGELOG，待发版。
+- 截图 chat-v113-fork-at-turn.png；文档 FORK-AT-SEQ.md；README v0.115.0/code116；42 单测；v0.115.0（versionCode 116）已发布：workflow run `50474938703` 成功；latest manifest 指向 0.115.0（code 116，size 11,514,670，sha256 9129269a…）。
 
 ### 未做 / 限制
 
