@@ -1656,7 +1656,7 @@
 - 参考 goal locale 对齐：active+armed=进行中的目标、active+disarmed=待继续的目标、paused=已暂停的目标、blocked=受阻的目标；complete 隐藏条；新增 pause 图标与 `goalsPause`（`goals/pause`）；active+armed 显示暂停，否则恢复；pending/activation 未知时禁用切换。
 - 防连点：`goalActionPending` 包住 edit/clear/resume/pause 四动作并禁用图标；编辑 dialog 加「最大轮次」数字输入（留空保持上限，正整数校验），`goalsEdit(…, maxGoalRounds)`。
 - 真机（隔离 emulator-5556 / AVD pocket，参考 host 副本会话 2c6b…）：disarmed→「待继续的目标」；resume rev1 → armed→「进行中的目标」+暂停键；pause rev2 → paused→「已暂停的目标」；编辑 40→45 → `goals/edit ok rev=3 max=45`，goals/get rounds=1/45；截图 chat-v108-goal-paused.png。
-- 33 单测（+3）+ assembleDebug 通过；文档 GOAL-ACTIONS.md 追加、LINT-FIXES 不动；README v0.109.0/code110；v0.109.0（versionCode 110）bump + CHANGELOG，待发版。
+- 33 单测（+3）+ assembleDebug 通过；文档 GOAL-ACTIONS.md 追加、LINT-FIXES 不动；README v0.109.0/code110；v0.109.0（versionCode 110）已发布：workflow run `50469542828` 成功；latest manifest 指向 0.109.0（code 110，size 11,481,902，sha256 fe0dd603…）。
 
 ### 未做 / 限制
 
