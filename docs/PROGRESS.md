@@ -2022,7 +2022,7 @@
   编辑 → 预填 dialog（标题/指令；提示频率不变）→ 保存 → log schedule/edit update ok → 重拉 list → 卡片 NEW123。
 - 真机 emulator-5556：CDP 建 OLD123/12345 → 详情点编辑 → 改标题 NEW123 → 保存 → log update ok + list total1 + UI NEW123；
   截图 chat-v124-automation-detail-edit.png；删除 → total0 空；42 单测 + assembleDebug。
-- 文档 AUTOMATION-EDIT.md；README v0.132.0/code133；v0.132.0（versionCode 133）bump + CHANGELOG，待发版。
+- 文档 AUTOMATION-EDIT.md；README v0.132.0/code133；v0.132.0（versionCode 133）已发布：workflow run `50489360250` 成功；latest manifest 指向 0.132.0（code 133，size 11,580,206，sha256 c5d94958…）。
 
 ### 未做 / 限制
 
