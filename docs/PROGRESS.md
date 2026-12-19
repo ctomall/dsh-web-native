@@ -2587,7 +2587,7 @@
 - FilePreviewKindTest 更新：report.xlsx 仍 Binary；新增 pdfAndDocxHaveDedicatedPreviewKinds → 44 条单测全部通过。
 - 真机 emulator-5556：PowerShell ZipFile 生成 390B docx-probe.docx → 工作区搜索 docx → 点结果 → log preview ok →
   UI 三段 Hello DSH DOCX!/第二段：Word 文本提取测试。/Third line → 截图 chat-v147-docx-preview.png；删除探针。
-- 44 单测 + assembleDebug；文档 DOCX-PREVIEW.md；README v0.167.0/code168；v0.167.0（versionCode 168）bump + CHANGELOG，待发版。
+- 44 单测 + assembleDebug；文档 DOCX-PREVIEW.md；README v0.167.0/code168；v0.167.0（versionCode 168）已发布：workflow run `50517202099` 成功；latest manifest 指向 0.167.0（code 168，size 11,744,138，sha256 309b0976…）。
 
 ### 未做 / 限制
 
