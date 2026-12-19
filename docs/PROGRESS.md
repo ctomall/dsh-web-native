@@ -1123,7 +1123,7 @@
 - agentPresetIdFor：标准/聊天/PTC/极简/创造 → standard/chat/ptc/minimal/cordis。
 - sendFromHome 与侧栏 newChat 的 sessionCreate 传 agentPreset=当前 selectedMode；日志记录 preset 及 listSessions 后 persisted agentPreset。
 - 真机：Home 选「聊天模式」→发送 → log create ok preset=chat → persisted=chat；prompt accepted 后 no API key 错误。26 单测 + build。
-- 更新 HOME-SEND.md；v0.67.0（versionCode 68）bump + CHANGELOG，待发版。
+- 更新 HOME-SEND.md；v0.67.0（versionCode 68）已发布：首次 run 50438697003 因 Maven Central 429 依赖请求限流失败，rerun 后成功；latest manifest 指向 0.67.0（code 68，size 11,448,934）。
 
 ### 未做 / 限制
 
