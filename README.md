@@ -154,6 +154,7 @@ python .\tools\compare_screens.py `
 - `docs/COMPOSER-ATTACH-BUTTON.md`：Composer ＋ 插入 @ v1（v0.79.0）
 - `docs/STATUS-80.md`：v0.80 里程碑状态与剩余缺口
 - `docs/MODEL-MENU-FALLBACK.md`：模型菜单设置 fallback（v0.81.0）
+- `docs/LOAD-EARLIER.md`：Chat 手动加载更早消息（v0.83.0）
 - `docs/RELEASE.md`：一步一版本发布与在线升级
 - `docs/MOTION.md`：线上过渡规则与安卓落实记录
 - `docs/PROGRESS.md`：逐轮进度与下一步

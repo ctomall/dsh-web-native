@@ -1,4 +1,4 @@
-@file:Suppress("unused")
+﻿@file:Suppress("unused")
 
 package dev.dsh.webnative.ui.chat
 
@@ -146,6 +146,9 @@ fun ChatScreen(
     var creatingHomeSession by remember { mutableStateOf(false) }
     var chatFontSize by remember { mutableStateOf(14) }
     var modeRestored by remember { mutableStateOf(false) }
+    var historyHasMore by remember { mutableStateOf(false) }
+    var historyOldestSeq by remember { mutableStateOf<Long?>(null) }
+    var loadingEarlier by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         val savedMode = context.getSharedPreferences("dsh_ui_prefs", 0)
@@ -284,6 +287,9 @@ fun ChatScreen(
         val selected = ui.selectedSessionId ?: return@LaunchedEffect
         val api = DshApiClient(currentConnection)
         ui = ui.copy(historyLoading = true, historyError = null)
+        historyHasMore = false
+        historyOldestSeq = null
+        loadingEarlier = false
         try {
             val projection = api.sessionProjections(selected)
             Log.i(
@@ -312,6 +318,8 @@ fun ChatScreen(
             }
             allRecords.sortBy { it.seq }
             val mapped = buildTimelineFromHistory(allRecords)
+            historyHasMore = page.hasMore
+            historyOldestSeq = page.records.firstOrNull()?.seq
             Log.i(
                 "DshBackend",
                 "session/page ok: session=$selected pages=$pages records=${allRecords.size} mapped=${mapped.size}",
@@ -320,6 +328,37 @@ fun ChatScreen(
         } catch (t: Throwable) {
             Log.w("DshBackend", "selected session load failed: ${t.javaClass.simpleName}: ${t.message}")
             ui = ui.copy(historyLoading = false, historyError = t.message ?: "加载会话失败")
+        }
+    }
+
+    val loadEarlier: () -> Unit = loadEarlier@{
+        val conn = connection
+        val sid = ui.selectedSessionId
+        val before = historyOldestSeq
+        if (conn == null || sid == null || before == null || loadingEarlier) return@loadEarlier
+        loadingEarlier = true
+        composerScope.launch {
+            try {
+                val page = DshApiClient(conn).sessionPage(sid, beforeSeq = before)
+                if (sid != ui.selectedSessionId) return@launch
+                val merged = (page.records + ui.historyRecords).distinctBy { it.seq }.sortedBy { it.seq }
+                historyHasMore = page.hasMore
+                historyOldestSeq = page.records.firstOrNull()?.seq ?: before
+                ui = ui.copy(
+                    historyRecords = merged,
+                    timeline = buildTimelineFromHistory(merged),
+                    historyError = null,
+                )
+                Log.i(
+                    "DshBackend",
+                    "session/page earlier ok: session=$sid records=${page.records.size} total=${merged.size} hasMore=${page.hasMore}",
+                )
+            } catch (t: Throwable) {
+                Log.w("DshBackend", "session/page earlier failed: ${t.javaClass.simpleName}: ${t.message}")
+                ui = ui.copy(historyError = t.message ?: "加载更早消息失败")
+            } finally {
+                loadingEarlier = false
+            }
         }
     }
 
@@ -524,6 +563,20 @@ fun ChatScreen(
                         .padding(horizontal = 32.dp),
                 ) {
                     Spacer(Modifier.height(16.dp))
+                    if (historyHasMore) {
+                        Box(Modifier.fillMaxWidth().padding(vertical = 4.dp), contentAlignment = Alignment.Center) {
+                            Text(
+                                if (loadingEarlier) "正在加载更早的消息…" else "加载更早的消息",
+                                color = DshColors.accent,
+                                fontSize = 13.sp,
+                                lineHeight = 20.sp,
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .clickable(enabled = !loadingEarlier, onClick = loadEarlier)
+                                    .padding(horizontal = 8.dp, vertical = 6.dp),
+                            )
+                        }
+                    }
                     if (ui.timeline.isEmpty() && ui.historyLoading) {
                         Box(Modifier.fillMaxWidth().padding(top = 64.dp), contentAlignment = Alignment.Center) {
                             Text(

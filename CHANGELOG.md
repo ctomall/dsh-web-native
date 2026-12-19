@@ -2,6 +2,11 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.83.0 — 2026-12-19
+
+- Chat 手动「加载更早的消息」：20 页 cap 后 hasMore 保留，顶部按钮按 beforeSeq 拉更早页并合并 666 records。
+- 以临时 cap1 真机验证按钮/加载/消失；恢复 cap20；28 单测。
+
 ## v0.82.0 — 2026-12-19
 
 - 模型选择 sessionSelectModel 失败时显示 Toast（之前仅 log+dismiss）；28 单测。

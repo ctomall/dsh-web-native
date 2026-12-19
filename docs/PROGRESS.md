@@ -1313,3 +1313,15 @@
 ### 未做 / 限制
 
 - 错误 Toast 原文可能较长/英文；无重试按钮/跳模型设置入口；成功选择仍未真机验证。
+
+## 2026-12-19 · 第 83 轮 — Chat 手动加载更早消息（v0.83.0）
+
+### 本轮完成
+
+- 增历史分页本地状态 historyHasMore/historyOldestSeq/loadingEarlier；初始 cap 后保留 hasMore；顶部显示「加载更早的消息」，点击按 beforeSeq 取更早页合并去重排序更新 timeline。
+- 临时把初始 cap 改 1 来真机触发：73391 首屏 records405 hasMore=true；顶部按钮 [409,264][740,408]；点击 → earlier log records261 total666 hasMore=false，按钮消失；截图 chat-v83-load-earlier.png。验证后恢复 cap20 重 build/install。
+- 28 单测 + build；新文档 LOAD-EARLIER.md；v0.83.0（versionCode 84）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 按钮只在 >20 页大会话出现；加载旧页后不保持滚动位置；loading 只有文字；无「全部加载完成」提示。
