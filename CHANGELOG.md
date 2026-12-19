@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.183.0 — 2026-12-20
+
+- 验收补验：从 对话 摘要真正打开 ToolDetailsDialog（测试 session 发 read 请求 → 已搜索代码，已读取文件等 / 2 项 → 点开）：glob 卡「搜索」badge、read 卡「读取」badge、参数/结果/展开均可见；截图 chat-v157-tool-details-dialog-types.png。补上 182 轮未验证的 UI 路径；无代码改动。
+
 ## v0.182.0 — 2026-12-20
 
 - 验收：系统深色再 2 屏 → docs/reference/android-screens/dark/09-trajectory-detail.png（轨迹 工具调用详情 dialog：深色面板、读取 badge、read 详情）、10-chat-keyboard.png（深色聊天 + 深色 Gboard，composer 上移未挡）；night no 恢复；dark 累计 10 屏；更新 ACCEPT-DARK-THEME.md。无代码改动。

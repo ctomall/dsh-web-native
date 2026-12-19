@@ -2821,3 +2821,17 @@
 ### 未做 / 限制
 
 - 仍缺错误态、小屏+1.3 的 dark；目视定性验收无像素 diff/录屏。
+
+## 2026-12-20 · 第 186 轮 — 验收：从 对话 摘要真正打开 ToolDetailsDialog（v0.183.0）
+
+### 本轮完成
+
+- 在测试 session composer 发送 read 请求 → 助手调用 glob + read → dump 出现
+  `已搜索代码，已读取文件等 @[142,708][898,771]` + `2 项 ›`；点 (500,740) 打开 ToolDetailsDialog：
+  `工具调用详情` + `2 项`；glob 卡 badge 搜索 @[290,797][339,831]、read 卡 badge 读取 @[290,1239][339,1273]；
+  参数/结果/展开均存在 → 截图 chat-v157-tool-details-dialog-types.png。补验 TOOL-DETAIL-TYPES.md。
+- 无代码改动；README v0.183.0/code184；v0.183.0（versionCode 184）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 未点「展开」验证完整结果；两条结果非 diff（diff 高亮仍只 helper 单测）；当前测试 session 多 1 轮。

@@ -33,3 +33,14 @@
 - diff 高亮只在结果文本、且 `!isError`、且 looksLikeDiff 时启用；不处理 args 中的 diff；颜色固定（绿色 #2E9E5B）；
 - 不是每种类型一个独立卡，只是同类 Card 上加 badge + diff 文本样式；image 结果二进制仍不显示；
 - ToolDetailsDialog 从当前 对话 摘要打开的正常路径本轮未真机验证。
+
+## 第 186 轮补验（v0.183.0）：真的从 对话 摘要打开了 ToolDetailsDialog
+
+- 在测试 session 的 composer 发消息（Gboard 输入 → dump 最终文本 `read upload－probe。`），助手回复并产生
+  `已搜索代码，已读取文件等 @[142,708][898,771]` + `2 项 › @[898,716][978,764]`。
+- 点该行 (500,740) → dialog 打开：dump `工具调用详情 @[157,674][417,737]`、`2 项 @[433,682][493,730]`；
+  第一张卡 `glob` 旁 badge **搜索** @[290,797][339,831]；第二张卡 `read` 旁 badge **读取** @[290,1239][339,1273]；
+  两张卡有 参数（glob `{"pattern": "**/upload-probe.txt"}`，read file_path）与 结果文本、展开 CLICK。
+- 截图 `chat-v157-tool-details-dialog-types.png`。→ 182 轮加的 Card badge 在真实摘要路径可见，之前的未验证项已补上。
+- 未验证：点击「展开」后的完整结果 / diff 行高亮（本轮两条结果都非 diff）；只看到搜索/读取两个 badge。
+- 该消息让当前测试 session 增加 1 轮（10 轮 12 步，221.2K tok 缓存 58% 左右），未删除/回滚。
