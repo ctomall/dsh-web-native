@@ -177,6 +177,7 @@ fun ChatScreen(
     var pendingUploads by remember { mutableStateOf(emptyList<DshUploadReceipt>()) }
     var uploadBusy by remember { mutableStateOf(false) }
     var uploadNotice by remember { mutableStateOf<String?>(null) }
+    var attachMenuOpen by remember { mutableStateOf(false) }
     val uploadFilePicker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
         val conn = connection
         val sid = ui.selectedSessionId
@@ -1067,7 +1068,7 @@ fun ChatScreen(
                         isSending = isSending,
                         goalPending = goalActionPending,
                         onDraftChange = { ui = ui.withDraft(it) },
-                        onAttachClick = { if (!uploadBusy) uploadFilePicker.launch("*/*") },
+                        onAttachClick = { attachMenuOpen = true },
                         mentionFiles = mentionFiles,
                         mentionSessions = mentionSessions,
                         mentionError = mentionError,
@@ -1477,6 +1478,45 @@ fun ChatScreen(
                     ui = ui.copy(connectionDialogOpen = false)
                 },
             )
+        }
+        if (attachMenuOpen) {
+            Dialog(onDismissRequest = { attachMenuOpen = false }) {
+                Column(
+                    modifier = Modifier
+                        .width(300.dp)
+                        .clip(RoundedCornerShape(18.dp))
+                        .background(DshColors.bgLayer1)
+                        .border(1.dp, DshColors.borderL3, RoundedCornerShape(18.dp))
+                        .padding(12.dp),
+                ) {
+                    Text(
+                        "添加附件或指令",
+                        color = DshColors.labelPrimary,
+                        fontSize = 15.sp,
+                        lineHeight = 22.sp,
+                        fontWeight = FontWeight.Medium,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                    )
+                    listOf("添加附件（选择文件）", "插入 @ 提及", "插入 / 指令").forEach { label ->
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(12.dp))
+                                .clickable {
+                                    attachMenuOpen = false
+                                    when (label) {
+                                        "添加附件（选择文件）" -> if (!uploadBusy) uploadFilePicker.launch("*/*")
+                                        "插入 @ 提及" -> ui = ui.withDraft(ui.draft + "@")
+                                        else -> ui = ui.withDraft(ui.draft + "/")
+                                    }
+                                }
+                                .padding(horizontal = 8.dp, vertical = 12.dp),
+                        ) {
+                            Text(label, color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 20.sp)
+                        }
+                    }
+                }
+            }
         }
     }
     }

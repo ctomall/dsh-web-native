@@ -2412,3 +2412,17 @@
 ### 未做 / 限制
 
 - plus 直接拉文件选择器（无 + 菜单）；@ 只能手输；单文件/次；无进度%；20MB 客户端上限；pending 仅本地状态；无预览/过期验证。
+
+## 2026-12-20 · 第 160 轮 — Composer「+」菜单：附件 / @ 提及 / `/` 指令（v0.157.0）
+
+### 本轮完成
+
+- ChatScreen 新增 attachMenuOpen；onAttachClick 改为打开 Dialog「添加附件或指令」三项：
+  添加附件（选择文件）→ uploadFilePicker.launch("*/*")；插入 @ 提及 → draft+"@"；插入 / 指令 → draft+"/"。
+- 真机 emulator-5556：plus → dump 标题+3 项；点 插入 @ 提及 → DshMention files=20 sessions=21 + EditText @ + 文件与目录；
+  重启 plus → 插入 / 指令 → DshSlash total=6 + 指令/compact；重启 plus → 添加附件 → DocumentsUI 打开（图片分类）；Back。
+- 43 单测 + assembleDebug；文档 ATTACH-MENU.md；README v0.157.0/code158；v0.157.0（versionCode 158）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 菜单是自定义 3 项 Dialog（居中，不贴按钮）；无更多条目/键盘导航；附件限制沿用上轮。
