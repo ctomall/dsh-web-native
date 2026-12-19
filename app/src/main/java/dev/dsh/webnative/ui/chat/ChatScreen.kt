@@ -143,6 +143,21 @@ fun ChatScreen(
     var streamingText by remember { mutableStateOf("") }
     var creatingHomeSession by remember { mutableStateOf(false) }
     var chatFontSize by remember { mutableStateOf(14) }
+    var modeRestored by remember { mutableStateOf(false) }
+
+    LaunchedEffect(Unit) {
+        val savedMode = context.getSharedPreferences("dsh_ui_prefs", 0)
+            .getString("selected_mode", null)
+        if (!savedMode.isNullOrBlank()) ui = ui.copy(selectedMode = savedMode)
+        modeRestored = true
+    }
+    LaunchedEffect(ui.selectedMode, modeRestored) {
+        if (modeRestored) {
+            context.getSharedPreferences("dsh_ui_prefs", 0).edit()
+                .putString("selected_mode", ui.selectedMode)
+                .apply()
+        }
+    }
 
     LaunchedEffect(ui.selectedSessionId) {
         chatView = 0

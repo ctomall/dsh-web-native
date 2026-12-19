@@ -1203,3 +1203,15 @@
 ### 未做 / 限制
 
 - 只恢复 sessionId；不记滚动位置/草稿/右栏 tab；无效 id 回退 title fallback；无清理；本地 prefs 非 host 持久化。
+
+## 2026-12-19 · 第 74 轮 — Home 模式选择本地持久化（v0.74.0）
+
+### 本轮完成
+
+- dsh_ui_prefs 新 key selected_mode；modeRestored 门控：启动读 saved → ui.copy(selectedMode=saved) → 再允许写回，避免默认标准模式覆盖。
+- 真机：Home 选极简模式 → prefs selected_mode=极简模式；重启再次进 Home uiautomator 显示极简模式；随后手动切回标准模式确认 prefs 为 标准模式。26 单测 + build。
+- 追加 HOME-SEND.md；v0.74.0（versionCode 75）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 只本地 label（仍仅映射5个已知 id）；不跨设备；草稿和其它 Home 状态未持久化。

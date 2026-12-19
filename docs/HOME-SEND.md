@@ -40,3 +40,11 @@ Home 的 HeroComposer 直接调 `ChatUiState.submit`：只在本地 timeline 追
 - 真机：右栏→更多工具→创建你的插件→Home 标准模式改为「聊天模式」→点发送 → log `session/create ok: session-98bae0ff… preset=chat`；紧接着 `session/create preset persisted=chat`；prompt accepted 后真实 no API key 错误。证明模式选择进入真实 session 创建。
 - 26 单测 + build 通过。
 - 限制：Home 的「标准模式/聊天模式/…」只映射到这 5 个已知 id（未知 label fallback standard）；其他 mode 菜单项/自定义 preset 未支持；已选 mode 只保存在内存，不持久化。
+
+## v0.74.0：Home 所选模式本地持久化（selectedMode restore）
+- SharedPreferences dsh_ui_prefs 新 key selected_mode。ChatScreen 增加 modeRestored 门控：
+  - LaunchedEffect(Unit) 读 selected_mode → 非空则 ui.copy(selectedMode=saved) → modeRestored=true；
+  - LaunchedEffect(ui.selectedMode, modeRestored)：仅 restored 后写回，避免启动瞬间用默认 标准模式 覆盖。
+- 真机：右栏→更多工具→创建你的插件→Home，选「极简模式」；prefs 出现 `selected_mode=极简模式`；force-stop/start→同样进 Home→uiautomator 显示「极简模式」。随后手动切回「标准模式」并确认 prefs 还原。
+- 26 单测 + build。
+- 限制：仅本地模式 label（仍只映射5个已知 id）；不跨设备；不持久化 Home 草稿。
