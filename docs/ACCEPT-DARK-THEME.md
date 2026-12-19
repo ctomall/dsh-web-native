@@ -132,3 +132,16 @@
 - 恢复 wm size reset→1080x2400、wm density reset→420、night no、重启；输出确认 1080x2400/420/Night mode: no。
 - 小屏 dark 已 10 屏（chat/sidebar/plugins/automation/settings/right-sidebar/files/terminal/tool-details-dialog/chat-keyboard）；
   小屏 1.3+dark 仍未测。
+
+## 第 203 轮补测（v0.200.0）：小屏 360×640dp + 1.3 字号 + dark 组合 2 屏
+
+- `wm size 720x1280` + `wm density 320` + `settings put system font_scale 1.3` + `cmd uimode night yes` → 重启 →
+  `dark/23-chat-small-1.3.png`：最严组合。用户气泡 `read upload－probe。`、`已搜索代码，已读取文件… 2 项 ›`
+  （标题 ellipsis 截断但保留 2 项 ›）、`已完成，用时 14秒`、分支、`已读取 upload-probe.txt，全文如下：`（折两行）、
+  hello attachment 代码块；composer 占位 `发消息或创建任务，/ 调用指令，…` 被截断；底部 `10 轮 12…` / `221.2K tok…` 被截断；
+  无重叠/越界，但尾部信息大量省略。
+- tap (46,48) → `dark/24-sidebar-small-1.3.png`：深色侧栏 1.3 字号：deepseek @[90,48][298,96]、HARNESS @[316,59][419,85]、
+  收起侧边栏 desc、新会话 @[245,140][360,200]、插件 @[84,246][161,296]、自动化任务 @[84,314][276,364]、pin desc 可读；
+  文字放大后更宽，仍无重叠。
+- 恢复：font_scale 1.0 + wm size reset→1080x2400 + wm density reset→420 + night no + 重启；读回 1.0 / 1080x2400 / 420 / Night mode: no。
+- 小屏+1.3+dark 的 chat/sidebar 已补（极端组合 2 屏）；其它页的 1.3+dark 小屏组合仍未测。

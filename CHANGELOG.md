@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.200.0 — 2026-12-20
+
+- 验收：360×640dp + 1.3 字号 + dark 极端组合 2 屏：23-chat-small-1.3.png（摘要/底部统计/composer 占位 ellipsis 截断但无重叠）、24-sidebar-small-1.3.png（放大商标/新会话/插件/自动化任务可读）；恢复 font1.0/wm/density/night 并确认；ACCEPT-DARK-THEME.md 更新。无代码改动。
+
 ## v0.199.0 — 2026-12-20
 
 - 验收：360×640dp 小屏 + dark 再 2 屏：21-tool-details-small-360x640.png（dialog：工具调用详情/复制/关闭/搜索/读取 badge）、22-chat-keyboard-small-360x640.png（composer 点开深色 Gboard，EditText 上移）；恢复 wm/density/night；ACCEPT-DARK-THEME.md 更新（小屏 dark 10 屏）。无代码改动。
