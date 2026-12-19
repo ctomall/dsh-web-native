@@ -1,19 +1,18 @@
-# DSH Web Native（Android）
+﻿# DSH Web Native（Android）
 
 用 Kotlin + Jetpack Compose 原生复刻 DSH 网页手机版（基准版本 0.3.0-rc.4）的全部页面、视觉与交互动效。
 不是 WebView 套壳；不改动 `dsh-mobile-src`（Whaleness）与 DSH 安装目录。
 
-## 当前状态
+## 当前状态（v0.91.0，第 91 轮）
 
-- 独立工程已建立并构建通过（AGP 8.7.3 / Kotlin 2.0.21 / Compose BOM 2024.12.01 / compileSdk 36 / minSdk 26）。
-- 已安装到 `emulator-5554`（设为 1170×2532 / 480dpi = 390×844dp）并逐屏截图对照。
-- **聊天会话页 v1 已落地**：深色真实 token、顶部栏 + 标签、消息区（用户气泡 / 停止行 / 过程摘要 / 错误块 / 目标条）、输入区（卡片、权限、模型、发送、统计 dock）；图标由线上 SVG sprite 转成 Compose `ImageVector`。
-- 对照结果：390×844 下与 `07-chat-dark.png` 平均绝对差 12.47 / 9.6% 像素 >24。整体几何与颜色对齐，仍存在字体度量、个别行 1–4dp 的纵向偏差。
-- **交互 v2 已接**：`ChatUiState` 状态模型 + 可编辑输入框（ImeAction.Send）、发送按钮启用态；权限菜单（3 项，选项切换、对勾）；模型菜单（暂无可用模型，触发按钮蓝描边）；复制按钮写剪贴板；无模型提交→打开模型菜单。6 条单测通过。
-- 轨迹页、动效、Markdown/工具卡、真实 DSH 数据接入仍未完成。
-- 本轮产物：`docs/CHAT-INVENTORY.md`、`docs/reference/android-screens/chat-v2*.png`、`docs/reference/screens/08..11-*.png`、`docs/reference/compare/chat-v1-*.png`。
-- **发布与在线升级**：公共仓库 <https://github.com/ctomall/dsh-web-native>；v0.4.0 / v0.4.1 已通过 GitHub Actions 发布，应用内「发现新版本 → 一键升级 → 系统安装器」实测走通。发版/升级说明见 `docs/RELEASE.md`、CHANGELOG.md。
-
+- 独立 Kotlin + Jetpack Compose 原生工程（AGP 8.7.3 / Kotlin 2.0.21 / Compose BOM 2024.12.01 / compileSdk 36 / minSdk 26），不是 WebView；不改 DSH 安装目录或 dsh-mobile-src。
+- 已实现：Chat 真实时间线（session/list→projections→page 分页、手动加载更早）、Markdown、错误块、GoalBar/StatsDock、Composer（发送/Stop/草稿/复制）、权限与模型菜单、更多菜单（Markdown/Session ID 复制、Session 日志导出、fork 分支会话、反馈）、session/follow WS 实时事件 + 退避重连、Home 新会话发送、模式→agentPreset、真实工作区 baseline 与 cwd 选择、本地会话/模式/工作区恢复。
+- 设置：settings/describe 回填通用开关/下拉、ui-theme 真实浅/深主题与 fontSize 缩放、API key credentials 保存/移除；模型菜单在 catalog 为空时用 llm-deepseek 设置模型 fallback（无路由时提示配置 API key）。
+- 右侧边栏：工作区文件浏览/搜索/文本预览分页、新建终端（terminalCreate/attach、IME 发送、idle snapshot 刷新、terminal/close）、新建标签页回开始。
+- 轨迹：详情 dialog + 复制。
+- 发布：每步一版本，GitHub Actions 自动构建签名 APK 与 update.json；当前 v0.91.0 / versionCode 92（v0.90.0 及以前均已发布）。app 内可检查更新、下载、调用系统安装器。
+- 测试：28 条 JVM 单测；`assembleDebug` 通过；各轮截图/录屏在 docs/reference/，逐轮记录在 docs/PROGRESS.md。
+- **仍未完成**：成功回答/真实 text-delta（host 无 API key）、会话删除/置顶/消息级 fork、设置多数静态动作、workspace 增量 follow、文件图片/二进制预览与 watch、xterm 终端、附件/mention picker、自动化/插件页静态、完整动效/多尺寸/无障碍/UI 自动化。详细诚实清单见 [docs/STATUS-90.md](docs/STATUS-90.md) 与 [docs/PROGRESS.md](docs/PROGRESS.md)。
 ## 参考环境（只在本地用于对照）
 
 DSH Web GUI 需要启动 token。为了避免干扰用户正在使用的 Desktop host，参考截图使用**隔离的 DSH_HOME** 起了一个参考 `dsh web`：
