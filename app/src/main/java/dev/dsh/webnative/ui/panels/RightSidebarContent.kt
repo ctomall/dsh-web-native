@@ -287,7 +287,12 @@ private fun WorkspaceFilesPanel(
         searchLoading = true
         searchError = null
         try {
-            searchResult = DshApiClient(connection).workspaceFilesSearch(scopeId, query)
+            val result = DshApiClient(connection).workspaceFilesSearch(scopeId, query)
+            searchResult = result
+            Log.i(
+                "DshWorkspace",
+                "file search ok matches=${result.matches.size} truncated=${result.truncated} incomplete=${result.incomplete}",
+            )
         } catch (t: Throwable) {
             searchResult = null
             searchError = t.message ?: "搜索失败"
@@ -420,6 +425,18 @@ private fun WorkspaceFilesPanel(
                 Text("没有匹配的文件", color = DshColors.labelTertiary, fontSize = 13.sp, lineHeight = 20.sp)
             }
             searchOpen && searchQuery.isNotBlank() && searchResult != null -> LazyColumn(Modifier.fillMaxWidth().weight(1f).padding(horizontal = 8.dp)) {
+                val result = searchResult!!
+                if (result.truncated || result.incomplete) {
+                    item {
+                        Text(
+                            if (result.truncated) "结果已截断，请缩小搜索范围" else "部分目录未能搜索，结果可能不完整",
+                            color = DshColors.labelTertiary,
+                            fontSize = 12.sp,
+                            lineHeight = 18.sp,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
+                        )
+                    }
+                }
                 items(searchResult!!.matches, key = { it.path }) { match ->
                     WorkspaceEntryRow(DshWorkspaceEntry(match.path, match.type, null)) {
                         searchOpen = false

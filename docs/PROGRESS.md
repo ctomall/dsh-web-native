@@ -1508,3 +1508,15 @@
 ## 2026-12-19 · 第 99 轮 — 最终状态快照
 
 - 新增 docs/STATUS-99.md：当前最新 v0.97.0/code98、29 单测、已实现摘要、未完成清单、证据入口；README 链接。无功能代码变动、无新版本。
+
+## 2026-12-19 · 第 101 轮 — 工作区文件搜索 truncated/incomplete 提示（v0.98.0）
+
+### 本轮完成
+
+- 文件搜索 result 增加日志 matches/truncated/incomplete；结果列表顶部在 truncated 或 incomplete 时显示小字提示（截断 / 部分目录未搜索）。
+- 真机：搜索 a → log matches=512 truncated=true incomplete=false → uiautomator 文本「结果已截断，请缩小搜索范围」；截图 chat-v101-files-truncated.png。
+- 29 单测 + build；新文档 FILE-SEARCH-TRUNCATION.md；README 同步 v0.98.0/code99；v0.98.0（versionCode 99）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 只提示不解决 cap512：无分页/加载更多/过滤；incomplete 分支未真机触发。
