@@ -2523,7 +2523,7 @@
   RealPluginBundleRow（包字块、name、desc、状态 已启用/未启用 · 已安装 · 可选）+ 显示更多插件包 +20；纯只读。
 - 真机 emulator-5556：sidebar 插件 → log listBundles + inventory → UI dump 插件包 summary、base/web-app/inspector 条目、
   `显示更多插件包（还有 21 项）` → 点 274,2037 → 滚动见第 9 项 voice-input 等（已展开）；截图 chat-v143-plugin-bundles.png。
-- 43 单测 + assembleDebug；文档 PLUGIN-BUNDLES.md；README v0.163.0/code164；v0.163.0（versionCode 164）bump + CHANGELOG，待发版。
+- 43 单测 + assembleDebug；文档 PLUGIN-BUNDLES.md；README v0.163.0/code164；v0.163.0（versionCode 164）已发布：workflow run `50513934681` 成功；latest manifest 指向 0.163.0（code 164，size 11,744,138，sha256 96174cad…）。
 
 ### 未做 / 限制
 
