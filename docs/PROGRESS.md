@@ -2421,7 +2421,7 @@
   添加附件（选择文件）→ uploadFilePicker.launch("*/*")；插入 @ 提及 → draft+"@"；插入 / 指令 → draft+"/"。
 - 真机 emulator-5556：plus → dump 标题+3 项；点 插入 @ 提及 → DshMention files=20 sessions=21 + EditText @ + 文件与目录；
   重启 plus → 插入 / 指令 → DshSlash total=6 + 指令/compact；重启 plus → 添加附件 → DocumentsUI 打开（图片分类）；Back。
-- 43 单测 + assembleDebug；文档 ATTACH-MENU.md；README v0.157.0/code158；v0.157.0（versionCode 158）bump + CHANGELOG，待发版。
+- 43 单测 + assembleDebug；文档 ATTACH-MENU.md；README v0.157.0/code158；v0.157.0（versionCode 158）已发布：workflow run `50509384541` 成功；latest manifest 指向 0.157.0（code 158，size 11,711,370，sha256 5a7b6bd7…）。
 
 ### 未做 / 限制
 
