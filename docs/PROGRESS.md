@@ -3046,3 +3046,19 @@
 ### 未做 / 限制
 
 - 小屏 dark 已 chat/sidebar/plugins/automation/settings/right-sidebar/files/terminal；dialog/keyboard 小屏 dark 与小屏 1.3+dark 未测。
+
+## 2026-12-20 · 第 202 轮 — 验收：小屏 + dark 再 2 屏 tool-details dialog / keyboard（v0.199.0）
+
+### 本轮完成
+
+- wm720x1280+density320+night yes → 重启 → 摘要 @[108,616] / 2项 @[581,622] → tap 350,640 → 等700ms →
+  dark/21-tool-details-small-360x640.png：工具调用详情 @[68,208]、复制 @[487,184][565,276]、关闭 @[565,184][661,280]、
+  搜索 @[168,301]、读取 @[168,701]。
+- keyevent4 关 dialog → tap 300,1060 → 键盘弹出（EditText 1015→465）→ dark/22-chat-keyboard-small-360x640.png
+  （深色聊天+小屏 Gboard，composer 上移）。
+- 恢复 wm reset→1080x2400、density reset→420、night no、重启确认。ACCEPT-DARK-THEME 更新（小屏 dark 10 屏）。
+- 无代码改动；README v0.199.0/code200；v0.199.0（versionCode 200）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 只剩小屏 1.3+dark 未测；小屏 dark 已覆盖 chat/sidebar/plugins/automation/settings/right-sidebar/files/terminal/dialog/keyboard。

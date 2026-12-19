@@ -121,3 +121,14 @@
 - 恢复 wm size reset→1080x2400、wm density reset→420、night no、重启；输出确认 1080x2400/420/Night mode: no。
 - 小屏 dark 已 8 屏（chat/sidebar/plugins/automation/settings/right-sidebar/files/terminal）；
   dialog/keyboard 小屏 dark 与小屏 1.3+dark 仍未测。
+
+## 第 202 轮补测（v0.199.0）：小屏 + dark 再 2 屏 tool-details dialog / keyboard
+
+- wm 720x1280 + density 320 + night yes → 重启 → dump `已搜索代码，已读取文件等 @[108,616][581,664]` / `2 项 › @[581,622][642,658]`；
+  tap (350,640) 打开 dialog → `dark/21-tool-details-small-360x640.png`：dump `工具调用详情 @[68,208][266,256]`、
+  `复制 CLICK @[487,184][565,276]`、`关闭 CLICK @[565,184][661,280]`、`搜索 @[168,301][206,327]`、`读取 @[168,701][206,727]`。
+- keyevent 4 关 dialog → tap composer (300,1060) → 键盘弹出（EditText 从 [60,1015][658,1111] 上移到 [60,465][658,561]）→
+  `dark/22-chat-keyboard-small-360x640.png`：深色聊天 + 小屏 Gboard 键盘，composer 上移未遮挡。
+- 恢复 wm size reset→1080x2400、wm density reset→420、night no、重启；输出确认 1080x2400/420/Night mode: no。
+- 小屏 dark 已 10 屏（chat/sidebar/plugins/automation/settings/right-sidebar/files/terminal/tool-details-dialog/chat-keyboard）；
+  小屏 1.3+dark 仍未测。
