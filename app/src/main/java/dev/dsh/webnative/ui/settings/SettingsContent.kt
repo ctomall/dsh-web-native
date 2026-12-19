@@ -978,6 +978,11 @@ private fun ModelsSettingsTab(connection: DshConnection?) {
     var modelIds by remember { mutableStateOf(listOf("deepseek-flash", "deepseek-v4-pro")) }
     var modelNotice by remember { mutableStateOf<String?>(null) }
     var modelBusy by remember { mutableStateOf(false) }
+    var addModelOpen by remember { mutableStateOf(false) }
+    var addModelId by remember { mutableStateOf("") }
+    var addModelName by remember { mutableStateOf("") }
+    var addModelNotice by remember { mutableStateOf<String?>(null) }
+    var addModelBusy by remember { mutableStateOf(false) }
     val credentialScope = rememberCoroutineScope()
     LaunchedEffect(connection) {
         val conn = connection ?: return@LaunchedEffect
@@ -1089,9 +1094,117 @@ private fun ModelsSettingsTab(connection: DshConnection?) {
                     }
                 }
             },
+            onAddModel = { addModelOpen = true; addModelNotice = null },
         )
         Spacer(Modifier.height(24.dp))
         AddProviderButton()
+    }
+    if (addModelOpen) {
+        Dialog(onDismissRequest = { if (!addModelBusy) addModelOpen = false }) {
+            Column(
+                modifier = Modifier
+                    .width(340.dp)
+                    .clip(RoundedCornerShape(18.dp))
+                    .background(DshColors.bgLayer1)
+                    .border(1.dp, DshColors.borderL3, RoundedCornerShape(18.dp))
+                    .padding(16.dp),
+            ) {
+                Text("添加模型", color = DshColors.labelPrimary, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.Medium)
+                Spacer(Modifier.height(10.dp))
+                Text("模型 ID（必填）", color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 18.sp)
+                Spacer(Modifier.height(4.dp))
+                Box(
+                    modifier = Modifier.fillMaxWidth().height(36.dp).clip(RoundedCornerShape(12.dp)).background(DshColors.bgLayer2).padding(horizontal = 10.dp),
+                    contentAlignment = Alignment.CenterStart,
+                ) {
+                    BasicTextField(
+                        value = addModelId,
+                        onValueChange = { addModelId = it },
+                        singleLine = true,
+                        textStyle = TextStyle(color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 20.sp),
+                        cursorBrush = SolidColor(DshColors.accent),
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+                Spacer(Modifier.height(8.dp))
+                Text("显示名称（可空，默认同 ID）", color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 18.sp)
+                Spacer(Modifier.height(4.dp))
+                Box(
+                    modifier = Modifier.fillMaxWidth().height(36.dp).clip(RoundedCornerShape(12.dp)).background(DshColors.bgLayer2).padding(horizontal = 10.dp),
+                    contentAlignment = Alignment.CenterStart,
+                ) {
+                    BasicTextField(
+                        value = addModelName,
+                        onValueChange = { addModelName = it },
+                        singleLine = true,
+                        textStyle = TextStyle(color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 20.sp),
+                        cursorBrush = SolidColor(DshColors.accent),
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+                if (addModelNotice != null) {
+                    Spacer(Modifier.height(6.dp))
+                    Text(addModelNotice.orEmpty(), color = DshColors.error, fontSize = 11.sp, lineHeight = 16.sp)
+                }
+                Spacer(Modifier.height(12.dp))
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Spacer(Modifier.weight(1f))
+                    Box(
+                        modifier = Modifier.height(32.dp).clip(RoundedCornerShape(10.dp)).clickable(enabled = !addModelBusy) { addModelOpen = false }.padding(horizontal = 12.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text("取消", color = DshColors.labelSecondary, fontSize = 13.sp, lineHeight = 18.sp)
+                    }
+                    Spacer(Modifier.width(4.dp))
+                    Box(
+                        modifier = Modifier
+                            .height(32.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(if (!addModelBusy && addModelId.isNotBlank()) DshColors.accent else DshColors.bgLayer3)
+                            .clickable(enabled = !addModelBusy && addModelId.isNotBlank()) {
+                                val conn = connection
+                                if (conn != null) {
+                                    addModelBusy = true
+                                    addModelNotice = null
+                                    credentialScope.launch {
+                                        try {
+                                            val ns = DshApiClient(conn).settingsDescribe().firstOrNull { it.ns == "llm-deepseek" }
+                                            val arr = ns?.value?.optJSONArray("models") ?: JSONArray()
+                                            val id = addModelId.trim()
+                                            for (i in 0 until arr.length()) {
+                                                if (arr.optJSONObject(i)?.optString("id") == id) {
+                                                    throw IllegalStateException("模型 ID 已存在")
+                                                }
+                                            }
+                                            val next = JSONArray()
+                                            for (i in 0 until arr.length()) arr.optJSONObject(i)?.let { next.put(it) }
+                                            val entry = JSONObject().put("id", id)
+                                            val name = addModelName.trim()
+                                            if (name.isNotEmpty()) entry.put("name", name)
+                                            next.put(entry)
+                                            DshApiClient(conn).settingsUpdate("llm-deepseek", JSONObject().put("models", next))
+                                            modelIds = modelIds + id
+                                            addModelOpen = false
+                                            addModelId = ""
+                                            addModelName = ""
+                                            modelNotice = "已添加模型 $id"
+                                            Log.i("DshSettings", "settings/update ok: llm-deepseek.models add $id total=${modelIds.size}")
+                                        } catch (t: Throwable) {
+                                            addModelNotice = "添加失败：${t.message ?: "未知错误"}"
+                                            Log.w("DshSettings", "settings/update failed: llm-deepseek.models add: ${t.message}")
+                                        }
+                                        addModelBusy = false
+                                    }
+                                }
+                            }
+                            .padding(horizontal = 12.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text("添加", color = Color.White, fontSize = 13.sp, lineHeight = 18.sp)
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -1106,6 +1219,7 @@ private fun ProviderCard(
     modelBusy: Boolean,
     modelNotice: String?,
     onDeleteModel: (String) -> Unit,
+    onAddModel: () -> Unit,
     onCancel: () -> Unit,
     onRemove: () -> Unit,
     onSave: () -> Unit,
@@ -1164,7 +1278,7 @@ private fun ProviderCard(
             }
         }
         Spacer(Modifier.height(14.dp))
-        ProviderModelsSection(models, modelBusy, modelNotice, onDeleteModel)
+        ProviderModelsSection(models, modelBusy, modelNotice, onDeleteModel, onAddModel)
         Spacer(Modifier.height(14.dp))
         AdvancedSection()
         Spacer(Modifier.height(14.dp))
@@ -1239,6 +1353,7 @@ private fun ProviderModelsSection(
     busy: Boolean,
     notice: String?,
     onDeleteModel: (String) -> Unit,
+    onAddModel: () -> Unit,
 ) {
     Column(Modifier.fillMaxWidth().padding(top = 12.dp)) {
         Row(
@@ -1276,7 +1391,7 @@ private fun ProviderModelsSection(
                 .height(32.dp)
                 .clip(RoundedCornerShape(12.dp))
                 .border(1.dp, DshColors.borderL3, RoundedCornerShape(12.dp))
-                .clickable {},
+                .clickable(onClick = onAddModel),
             contentAlignment = Alignment.Center,
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {

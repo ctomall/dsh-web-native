@@ -2059,3 +2059,19 @@
 ### 未做 / 限制
 
 - 删除无确认；添加模型/高级设置仍 no-op；未验删默认/删光；未看删除后的模型选择菜单/catalog。
+
+## 2026-12-19 · 第 138 轮 — 设置→模型：添加模型 dialog（v0.135.0）
+
+### 本轮完成
+
+- ModelsSettingsTab 新增 addModelOpen/addModelId/addModelName/addModelNotice/addModelBusy；ProviderCard/ProviderModelsSection 接 onAddModel，
+  「添加模型」按钮 clickable 接上；Dialog（模型 ID 必填、显示名称可空、取消/添加）。
+- 添加：settingsDescribe models 数组 → 重名抛错 → 追加 {"id","name"?} → settingsUpdate llm-deepseek.models →
+  modelIds + id、提示「已添加模型 <id>」+ log settings/update ok ... add ... total=3。
+- 真机 emulator-5556：添加模型 → 输入 TESTMODEL1（Gboard 变 TEST MODEL1）→ 添加 ok total=3 → 第三行出现 →
+  点该行删除 → remaining=deepseek-flash,deepseek-v4-pro → CDP 断言两个原模型已恢复。
+- 43 单测 + assembleDebug；文档 MODELS-ADD.md；README v0.135.0/code136；v0.135.0（versionCode 136）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 只 id+name；无字符校验（空格 id 被接受）/无 contextWindow 等；未检查模型菜单/catalog 是否立刻出现；添加删除无确认。
