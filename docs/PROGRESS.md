@@ -1296,7 +1296,7 @@
 - 修复 DshApiClient.sessionSelectModel 缺 withContext(IO)：真机选择曾抛 NetworkOnMainThreadException；改 IO 后请求被 host session/model-unavailable 拒绝。
 - 加 modelsFallback 保护：点击 fallback 模型仅 Toast「请先配置 API 密钥后再选择模型」+ log，不发 selectModel；原有效 catalog 路径不变。
 - 真机：启动 log fallback 2 models；菜单显示两模型；点击 Flash blocked log，仍「请选择模型」。截图 chat-v81-model-available-hint.png；28 单测 + build。
-- 新文档 MODEL-MENU-FALLBACK.md；v0.81.0（versionCode 82）bump + CHANGELOG，待发版。
+- 新文档 MODEL-MENU-FALLBACK.md；v0.81.0（versionCode 82）已发布：workflow run `50447269147` 成功；latest manifest 指向 0.81.0（code 82，size 11,448,934）。
 
 ### 未做 / 限制
 
