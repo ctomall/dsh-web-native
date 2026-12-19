@@ -14,3 +14,8 @@
   「工具调用详情」「关闭」「工具：pwsh」「Call ID：call_01_…」「参数：」「{ \"description\": ... }」；截图 `docs/reference/android-screens/chat-v57-trajectory-detail.png`。
 - 点「关闭」后 dialog 消失（uiautomator 不再含「工具调用详情」）。23 单测 + assembleDebug 通过。
 - 未做：没有网页轨迹详情视觉对照（自定义 dialog）；没有复制参数/结果、复制 tool call id 按钮；reasoning detail 未单独验证；长 JSON 的代码高亮/折叠、完整 tool error 结构未做；轨迹图表/筛选 dropdown 仍未做。
+
+## v0.58.0：详情弹层「复制」+「已复制」
+- TrajectoryDetailDialog 使用 LocalClipboardManager；标题行 closes 按钮左侧新增 28 高「复制」按钮：点击 clipboard.setText(AnnotatedString(entry.detail))，标签立即变 accent 色「已复制」（remember(entry.id)）。
+- 真机：轨迹 tab → pwsh 行 → dialog 显示 复制 ([795,489][870,543]) 与 关闭 → 点 复制 → uiautomator 出现「已复制」；截图 `chat-v58-trajectory-copy.png`。23 单测 + build 通过。
+- 未做：未读回系统剪贴板逐字比对；无单独复制 Call ID/仅参数按钮；其它轨迹详情限制同 v0.57。

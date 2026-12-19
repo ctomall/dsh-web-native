@@ -38,6 +38,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -297,6 +299,8 @@ private fun TrajectoryRow(entry: TrajectoryEntry, onClick: () -> Unit = {}) {
 private fun TrajectoryDetailDialog(entry: TrajectoryEntry, onDismiss: () -> Unit) {
     val isTool = entry.kind == TrajectoryKind.Tool
     val scroll = rememberScrollState()
+    val clipboard = LocalClipboardManager.current
+    var copied by remember(entry.id) { mutableStateOf(false) }
     Dialog(onDismissRequest = onDismiss) {
         Column(
             modifier = Modifier
@@ -322,6 +326,24 @@ private fun TrajectoryDetailDialog(entry: TrajectoryEntry, onDismiss: () -> Unit
                     lineHeight = 22.sp,
                 )
                 Spacer(Modifier.weight(1f))
+                Box(
+                    modifier = Modifier
+                        .height(28.dp)
+                        .clip(RoundedCornerShape(8.dp))
+                        .clickable {
+                            clipboard.setText(AnnotatedString(entry.detail))
+                            copied = true
+                        }
+                        .padding(horizontal = 8.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        if (copied) "已复制" else "复制",
+                        color = if (copied) DshColors.accent else DshColors.labelSecondary,
+                        fontSize = 12.sp,
+                        lineHeight = 18.sp,
+                    )
+                }
                 Box(
                     modifier = Modifier
                         .height(28.dp)

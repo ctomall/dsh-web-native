@@ -1003,3 +1003,15 @@
 ### 未做 / 限制
 
 - 详情 dialog 是自定义，未对照网页视觉；无复制按钮；reasoning 详情未单独真机验证；图表/筛选 dropdown 仍未做。
+
+## 2026-12-19 · 第 58 轮 — 轨迹详情复制（v0.58.0）
+
+### 本轮完成
+
+- TrajectoryDetailDialog 标题行加「复制」按钮（LocalClipboardManager + AnnotatedString(entry.detail)）；点击变 accent「已复制」。
+- 真机轨迹 tab → pwsh 行 → dialog 显示复制 bounds [795,489][870,543] → 点后 uiautomator「已复制」；截图 chat-v58-trajectory-copy.png。23 单测 + build。
+- 更新 TRAJECTORY-DETAIL.md；v0.58.0（versionCode 59）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 未读回系统剪贴板逐字比对；无单独复制 Call ID/参数按钮；轨迹图表/筛选项仍未做。
