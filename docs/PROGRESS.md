@@ -1246,7 +1246,7 @@
 
 - HomeContent 右上「打开右侧边栏」从 clickable{} 改为 `onStateChange(state.openRightSidebar())`，与 ChatHeader 入口一致。
 - 真机：Home 右上节点 [1068,51][1116,99] 点击 → 右侧边栏开始页（工作区文件/新建终端/更多工具）文本出现。28 单测 + build。
-- 新文档 HOME-RIGHT-SIDEBAR.md；v0.77.0（versionCode 78）bump + CHANGELOG，待发版。
+- 新文档 HOME-RIGHT-SIDEBAR.md；v0.77.0（versionCode 78）已发布：workflow run `50444734338` 成功；latest manifest 指向 0.77.0（code 78，size 11,448,934）。
 
 ### 未做 / 限制
 
