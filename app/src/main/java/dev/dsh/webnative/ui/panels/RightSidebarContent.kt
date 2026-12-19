@@ -1311,6 +1311,15 @@ private fun TerminalPanel(
     val terminalFontSize = DshThemePreference.terminalFontSize.coerceIn(8, 24)
     val terminalActionScope = rememberCoroutineScope()
     val scroll = rememberScrollState()
+    LaunchedEffect(ctrlArmed) {
+        if (ctrlArmed) {
+            delay(5000)
+            if (ctrlArmed) {
+                ctrlArmed = false
+                Log.i("DshTerminal", "ctrl modifier timeout armed=false")
+            }
+        }
+    }
     LaunchedEffect(scopeId, connection, attachEpoch) {
         val conn = connection
         if (conn == null || scopeId.isNullOrBlank()) {

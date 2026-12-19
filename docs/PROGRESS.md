@@ -2736,3 +2736,17 @@
 
 - 只 A–Z 控制码；armed 丢弃整个新增文本（Gboard 整词只取首字母；中文非 ASCII fallback 进文本）；无超时/失焦取消；
   只验证 Ctrl+P seq=1 日志，未核对 shell 效果；e432167d 仍 running。
+
+## 2026-12-20 · 第 180 轮 — 终端 Ctrl 修饰键 5 秒自动取消（v0.177.0）
+
+### 本轮完成
+
+- TerminalPanel 新 LaunchedEffect(ctrlArmed)：armed 时 delay(5000) → 若仍 armed 则 ctrlArmed=false + log
+  `DshTerminal: ctrl modifier timeout armed=false`；手动 disarm/发送会取消该 effect。
+- 真机 emulator-5556：attach e432167d → 点 Ctrl 79,2232 → log armed=true（02:35:18.628）→ 等 6s →
+  log ctrl modifier timeout armed=false（02:35:23.671）→ dump label 回 Ctrl @[52,2208][106,2256]。
+- 44 单测 + assembleDebug；文档 TERMINAL-CTRL-MODIFIER-TIMEOUT.md；README v0.177.0/code178；v0.177.0（versionCode 178）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 固定 5s 无倒计时 UI/Toast；只测静置超时；未测 5s 内输入/手动取消的 effect 取消边界；未做失焦取消。

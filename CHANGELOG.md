@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.177.0 — 2026-12-20
+
+- 终端 Ctrl 修饰键 5 秒自动取消：TerminalPanel LaunchedEffect(ctrlArmed) → armed 时 delay(5000) 后 disarm + log `ctrl modifier timeout armed=false`；真机点 Ctrl armed=true → 约 5.04s 后 timeout armed=false → label 回 Ctrl；文档 TERMINAL-CTRL-MODIFIER-TIMEOUT.md。
+
 ## v0.176.0 — 2026-12-20
 
 - 终端 Ctrl 粘滞修饰：TerminalPanel ctrlArmed + 键条最前 Ctrl/Ctrl• 按钮（log armed）；输入框 onValueChange 在 armed 时取新增文本首字母 A–Z → control code 1–26 → writeText，记 `ctrl modifier key Ctrl+X sent seq=1 chars`，并清 armed/丢弃新增文本；真机 attach e432167d → 点 Ctrl → input text probe+space → log Ctrl+P，label 回 Ctrl；再点 Ctrl（键盘弹出 y1412）→ Ctrl• 截图 chat-v155-terminal-ctrl-modifier.png → disarm false。
