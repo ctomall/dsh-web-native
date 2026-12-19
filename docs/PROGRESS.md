@@ -1222,7 +1222,7 @@
 
 - 「复制会话为 Markdown」→ clipboard setText + log chars + Toast「已复制会话 Markdown」；「复制 Session ID」→ log len + Toast。
 - 真机：更多操作点 Markdown → DshClipboard chars=251；再开菜单点 Session ID → len=44；截图 chat-v75-copy-toast.png。26 单测 + build。
-- 新文档 CHAT-COPY-FEEDBACK.md；v0.75.0（versionCode 76）bump + CHANGELOG，待发版。
+- 新文档 CHAT-COPY-FEEDBACK.md；v0.75.0（versionCode 76）已发布：workflow run `50443518274` 成功；latest manifest 指向 0.75.0（code 76，size 11,448,934）。
 
 ### 未做 / 限制
 
