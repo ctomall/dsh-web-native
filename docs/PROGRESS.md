@@ -2279,7 +2279,7 @@
   log schedule/create ok schedule-5ed63af8-… target=default tz=UTC + list total=1 → CDP list kind cron expression 0 9 * * * timeZone UTC
   scheduledAt 2026-12-20T09:00:00.000Z → 摘要修后卡片 `cron 0 9 * * * (UTC)` → 截图 chat-v133-automation-cron.png → 删 → total=0。
 - 另 CDP 创建 weekly probe 验证 list 顶层 time/timeZone/weekdays 字段并清理。
-- 43 单测 + assembleDebug；文档 AUTOMATION-CRON.md；README v0.148.0/code149；v0.148.0（versionCode 149）bump + CHANGELOG，待发版。
+- 43 单测 + assembleDebug；文档 AUTOMATION-CRON.md；README v0.148.0/code149；v0.148.0（versionCode 149）已发布：workflow run `50502070335` 成功；latest manifest 指向 0.148.0（code 149，size 11,694,986，sha256 9f865cb5…）。
 
 ### 未做 / 限制
 
