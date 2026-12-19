@@ -2324,7 +2324,7 @@
 - 真机 emulator-5556：CDP 再建 MoreProbe（schedule-7c8393c7-…）+ run → records=1 → 设备历史显示 `2026/12/19 23:18:33`
   （原 15:18:33Z + 8）→ 点记录 → log history open target session: session-57eb… → UI 切到 Chat「OK」→ 随后 models/catalog refresh ok
   → CDP 删 MoreProbe。
-- 43 单测 + assembleDebug；文档 AUTOMATION-HISTORY-JUMP.md；README v0.151.0/code152；v0.151.0（versionCode 152）bump + CHANGELOG，待发版。
+- 43 单测 + assembleDebug；文档 AUTOMATION-HISTORY-JUMP.md；README v0.151.0/code152；v0.151.0（versionCode 152）已发布：workflow run `50504186410` 成功；latest manifest 指向 0.151.0（code 152，size 11,694,986，sha256 1bc619a0…）。
 
 ### 未做 / 限制
 
