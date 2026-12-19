@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.175.0 — 2026-12-20
+
+- 终端键条再补 Ctrl+B/F/H/J/K/N/P/Y（\u0002/\u0006/\u0008/\u000a/\u000b/\u000e/\u0010/\u0019）；真机 attach running e432167d → 横滑键条 → dump Ctrl+F/H/J/K/N/P/Y → 点 (64/226/550/713,2232) → log key Ctrl+F/H/K/N sent seq=1 chars；截图 chat-v154-terminal-more-ctrl-keys-2.png。
+
 ## v0.174.0 — 2026-12-20
 
 - 终端键条再补 Ctrl+A/E/U/W（\u0001/\u0005/\u0015/\u0017）；真机新建终端 e432167d → dump Esc/Tab/Ctrl+C/Ctrl+A/Ctrl+E/Ctrl+U/Ctrl+W → 点 (507/670/831/998,2232) → log key Ctrl+A/E/U/W sent seq=1 chars；截图 chat-v153-terminal-more-ctrl-keys.png。

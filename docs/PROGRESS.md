@@ -2704,3 +2704,17 @@
 ### 未做 / 限制
 
 - 仍无通用 Ctrl 修饰模式、无 Ctrl+K/N 等；只验证发送日志未核对 cmd 实际编辑行为；新终端 e432167d 留在 running。
+
+## 2026-12-20 · 第 178 轮 — 终端键条再补 Ctrl+B/F/H/J/K/N/P/Y（v0.175.0）
+
+### 本轮完成
+
+- RightSidebarContent 键条在 Ctrl+W 后加 Ctrl+B(\u0002)/F(\u0006)/H(\u0008)/J(\u000a)/K(\u000b)/N(\u000e)/P(\u0010)/Y(\u0019)。
+- 真机 emulator-5556：右栏 start 见 exited 9a9e + running e432167d → 点 500,1660 attach；键行 swipe 1000→200,2232 →
+  dump Ctrl+F/H/J/K/N/P/Y；点 64/226/550/713,2232 → log key Ctrl+F/H/K/N sent seq=1 chars；
+  截图 chat-v154-terminal-more-ctrl-keys-2.png。
+- 44 单测 + assembleDebug；文档 TERMINAL-CTRL-KEYS-MORE2.md；README v0.175.0/code176；v0.175.0（versionCode 176）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 仍无通用 Ctrl 修饰模式与其余组合（O/Q/S/T/V/X/Z 等）；只点验 F/H/K/N 日志；未核对 cmd 实际编辑行为；e432167d 留 running。
