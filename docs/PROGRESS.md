@@ -1023,7 +1023,7 @@
 - 修 Home HeroComposer 只本地 submit 的问题：ChatScreen 新增 sendFromHome lambda，HomeContent/HeroComposer 可选 onSendDraft。
 - 流程：create session(cwd)→log→list→openChat 选新会话/清 timeline/historyRecords→sendingSessionId=created→sessionPrompt(text)→refreshToken++→同款 quiet 轮询；失败恢复 draft，创建期间防重。
 - 真机：右栏→更多工具→创建你的插件→Home draft「帮我创建一个 DSH 插件」→点发送 → log session/create ok (778fe...) + session/prompt ok → 进入 Chat 新会话，标题同 prompt，User 气泡，真实错误 no API key，stats 1轮1步；截图 chat-v59-home-send.png。23 单测 + build。
-- 新文档 HOME-SEND.md；v0.59.0（versionCode 60）bump + CHANGELOG，待发版。
+- 新文档 HOME-SEND.md；v0.59.0（versionCode 60）已发布：workflow run `50433780371` 成功；latest manifest 指向 0.59.0（code 60，size 11,432,550）。
 
 ### 未做 / 限制
 
