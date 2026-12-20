@@ -1,4 +1,22 @@
-# 最终复验（第 136/140 轮，2026-12-20）
+# 最终复验（第 153/160 轮，2026-12-20，v0.262.0）
+
+最新已发布 **v0.262.0 / versionCode 263**（workflow `50632809868`，sha256 `eb2f5aa6…`，size 11,854,002）。
+
+- 安装最新 debug APK 到 emulator-5556 并确认 `versionName=0.262.0-debug / versionCode=263`；系统配置 font_scale 1.0、
+  1080x2400、density 420、Night mode: no。
+- `node tools\ui-smoke.mjs` → **16 个 PASS 行 / UI-SMOKE PASSED exit0**：原 14 个功能段 + 新增 `chat-no-sample-stop`、
+  `chat-model-selected` 启动负向断言（不含 SampleChat 停止/占位答案/假目标/假统计/请选择模型）；`waitForDump` 等 chat OK 与
+  plugins 插件包。dark 截图体系仍为 35 屏 + 3 张 startup 图（system splash/light 动画/dark 动画）。
+- `git describe --tags --abbrev=0` → v0.262.0；工作树 clean（验收后再次确认）。
+- 最近 bump 质量门：**51 单测**（原 48 + 启动态 3 条）、assembleDebug、lintDebug 通过。
+- v0.260.0 真机启动修复：ChatUiState.startup + adoptSessionList 清 SampleChat；加载失败真实错误+重试；
+  GoalBar/StatsDock 无假兜底；默认模型 `DeepSeek-V4.1-Flash`；DSH 启动动画约2.35s + 图标/系统 splash；离线59999测试无假数据。
+- **目标仍未全部达成**：8 个 timeline pending 保持（settings/files/terminal/motion/tools/accept-screens/accept-motion/plugins）；
+  详见 `docs/ACCEPTANCE-SUMMARY.md`。goal active（153/160），不标 complete。
+
+---
+
+## 历史记录：第 136/140 轮（2026-12-20，v0.244.0）
 
 在最新已发布文档状态重跑 UI 冒烟并确认设备/仓库状态（收口前复验）。
 
