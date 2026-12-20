@@ -3839,3 +3839,17 @@
 ### 未做 / 限制
 
 - docs-only 修正；8 pending 未完成；goal active（146/160）。
+
+## 2026-12-20 · 第 147/160 轮（第 259 轮）— 插件安装对话框新增「保存精确版本」saveExact 选项（v0.256.0）
+
+### 本轮完成
+
+- DshApiClient.pluginInstallBundle 新 saveExact=false 参数，options {enabled, saveExact}；
+  PluginsContent addExact 状态（打开重置 false）、PluginInstallDialog 第二勾选行「保存精确版本：是/否」。
+- 真机 light/1.0：dump 安装后启用：是@[230,1276][477,1315] + 保存精确版本：否@[230,1351][513,1404]；
+  tap300,1377 → dump 保存精确版本：是；截图 plugin-install-dialog-1080.png 覆盖双选项；重启回 chat（默认应回否）。
+- 文档 PLUGIN-INSTALL-DIALOG.md 追加；README v0.256.0/第259轮；v0.256.0（versionCode 257）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 只验证 UI 切换/options 传参；未在成功安装中验证 saveExact 持久化（dshprobe已删），未复测小屏+1.3对话框第二选项；48单测/lint/build。

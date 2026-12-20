@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.256.0 — 2026-12-20
+
+- 插件安装对话框加「保存精确版本：是/否」saveExact 选项：pluginInstallBundle(spec, enabled, saveExact=false) options 同时传 enabled/saveExact；真机 toggle 否→是，plugin-install-dialog-1080.png 更新；docs/PLUGIN-INSTALL-DIALOG.md 追加。未验 saveExact 真实持久化和极端字号第二选项。
+
 ## v0.255.0 — 2026-12-20
 
 - docs：README「仍未完成」插件项修正为真实验证状态：v0.252.0 本地 dshprobe install/remove 已成功，仍缺 requestId 进度/取消、registry/approvedBuilds/saveExact UI、本地文件选择器、readOnlyReason。无代码改动。

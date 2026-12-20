@@ -64,11 +64,22 @@ gap-plugins 的「添加插件 / installBundle」缺失；此前插件 header �
 - 截图 `docs/reference/android-screens/plugin-install-dialog-1080.png` 更新为带启用选项的新对话框。
 - 限制：只验证选项的 UI 切换；无成功安装返回（host 缺 pnpm）；未对 `enabled=false` 的失败返回/stage 做额外真机确认。
 
-## 未做 / 限制（诚实）
+## saveExact：保存精确版本（第 147/160 轮，v0.256.0）
+
+- `DshApiClient.pluginInstallBundle(spec, enabled=true, saveExact=false)`：options 同时 put `enabled` 与 `saveExact`。
+- `PluginsContent` 新 `addExact` 状态（每次打开 false）；`PluginInstallDialog` 新第二行「保存精确版本：是/否」（点击切换，busy 禁用）；
+  调 API 传 addExact。
+- 真机（light/font1.0/1080x2400）：dialog dump `安装后启用：是 @[230,1276][477,1315]`、
+  **`保存精确版本：否 @[230,1351][513,1404]`**、取消/安装；tap (300,1377) → dump **`保存精确版本：是`**；截图
+  `docs/reference/android-screens/plugin-install-dialog-1080.png` 覆盖为双选项版；重启后默认应回否。
+- 限制：只验证 UI 切换与 options 传参代码；未在真实安装中读取 saveExact 的持久化效果（v0.252 的 dshprobe 已成功删除清理），
+  未复测小屏+1.3+dark 加第二选项后的布局。
+
+## 未做 / 限制（v0.230 初始记录；部分已被后续 v0.252/0.256 验证覆盖）
 
 - **没有实际调用成功的 installBundle**（会修改参考 host 的 profile / 安装依赖；不拿真实 host 冒险）。
   因此真实返回值结构、耗时（现有 rpc readTimeout 15s）、安装中进度/cancel（需要 requestId + install-log/waitForInstall）、
   失败场景 UI 文案只按一般 Throwable 处理，未真机确认。
-- 没有 removeBundle 按钮/API；没有「添加插件方式」菜单（按 + 或 ▾ 都开同一对话框）；
-  没有本地文件选择器（只接受手输路径/npm spec）；没有 readOnlyReason；没有 approvedBuilds/registry/saveExact 选项。
+- 没有 removeBundle 按钮/API（v0.238 已加，v0.252 已真机验证）；没有「添加插件方式」菜单（按 + 或 ▾ 都开同一对话框）；
+  没有本地文件选择器（只接受手输路径/npm spec）；没有 readOnlyReason；没有 approvedBuilds/registry；saveExact 在 v0.256 已加选项。
 - 测试未新增单测；旧 48 条通过。

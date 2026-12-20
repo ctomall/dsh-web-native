@@ -149,6 +149,7 @@ fun PluginsContent(
     var addOpen by remember { mutableStateOf(false) }
     var addSpec by remember { mutableStateOf("") }
     var addEnabled by remember { mutableStateOf(true) }
+    var addExact by remember { mutableStateOf(false) }
     var addBusy by remember { mutableStateOf(false) }
     var addMessage by remember { mutableStateOf<String?>(null) }
     var removeTarget by remember { mutableStateOf<DshPluginBundle?>(null) }
@@ -272,7 +273,7 @@ fun PluginsContent(
         addMessage = null
         pluginScope.launch {
             try {
-                val result = DshApiClient(conn).pluginInstallBundle(spec, addEnabled)
+                val result = DshApiClient(conn).pluginInstallBundle(spec, addEnabled, addExact)
                 Log.i("DshPlugins", "installBundle returned spec=$spec value=${result.toString().take(1200)}")
                 val application = result.optString("application", "")
                 val stage = result.optString("stage", "install")
@@ -343,6 +344,7 @@ fun PluginsContent(
             }, onAdd = {
                 addSpec = ""
                 addEnabled = true
+                addExact = false
                 addMessage = null
                 addOpen = true
             })
@@ -498,6 +500,8 @@ fun PluginsContent(
             onSpecChange = { addSpec = it },
             enabled = addEnabled,
             onEnabledChange = { addEnabled = it },
+            saveExact = addExact,
+            onSaveExactChange = { addExact = it },
             busy = addBusy,
             message = addMessage,
             onDismiss = { if (!addBusy) addOpen = false },
@@ -551,6 +555,8 @@ private fun PluginInstallDialog(
     onSpecChange: (String) -> Unit,
     enabled: Boolean,
     onEnabledChange: (Boolean) -> Unit,
+    saveExact: Boolean,
+    onSaveExactChange: (Boolean) -> Unit,
     busy: Boolean,
     message: String?,
     onDismiss: () -> Unit,
@@ -624,6 +630,33 @@ private fun PluginInstallDialog(
                 Spacer(Modifier.width(8.dp))
                 Text(
                     "安装后启用：" + if (enabled) "是" else "否",
+                    color = DshColors.labelPrimary,
+                    fontSize = 13.sp,
+                    lineHeight = 20.sp,
+                )
+            }
+            Row(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(8.dp))
+                    .clickable(enabled = !busy) { onSaveExactChange(!saveExact) }
+                    .padding(vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(18.dp)
+                        .clip(RoundedCornerShape(5.dp))
+                        .background(if (saveExact) DshColors.buttonPrimaryFill else DshColors.bgLayer3)
+                        .border(1.dp, DshColors.borderL3, RoundedCornerShape(5.dp)),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    if (saveExact) {
+                        Text("✓", color = DshColors.buttonPrimaryText, fontSize = 12.sp, lineHeight = 14.sp)
+                    }
+                }
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    "保存精确版本：" + if (saveExact) "是" else "否",
                     color = DshColors.labelPrimary,
                     fontSize = 13.sp,
                     lineHeight = 20.sp,
