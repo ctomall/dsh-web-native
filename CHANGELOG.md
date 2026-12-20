@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.217.0 — 2026-12-20
+
+- 回归：settings tabs widthIn 修复后重跑 tools/ui-smoke.mjs → 13 PASS / UI-SMOKE PASSED exit0；无代码改动。
+
 ## v0.216.0 — 2026-12-20
 
 - 修复小屏+1.3 settings tabs 裁切：SettingsTabStrip tab Box `.width(tab.width)` → `.widthIn(min = tab.width)`（Row 已 horizontalScroll）；真机小屏1.3dark 横滑后 Agent 预设 @[272,130][462,190] 宽190dp 完整 + 远程连接；截图 dark/26-settings-small-1.3-tabs-scrolled.png，覆盖重截 dark/25；docs/SETTINGS-TABS-WIDTH.md。

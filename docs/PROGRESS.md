@@ -3284,3 +3284,16 @@
 ### 未做 / 限制
 
 - 只验证小屏+1.3；初始视口仍不自动滚到选中 tab；更大字号/长语言更未测；其它页极端组合仍缺。
+
+## 2026-12-20 · 第 108/120 轮（第 220 轮）— settings tabs 宽度修复后 UI 冒烟回归 13 PASS（v0.217.0，docs-only）
+
+### 本轮完成
+
+- 重跑 `node tools\ui-smoke.mjs` → 13 个 PASS → UI-SMOKE PASSED exit0（chat/left/right/plugins/more/settings/automation/files/terminal/
+  trajectory-tool-detail/chat-process-summary/tool-details-dialog/tool-details-copied）。
+- 确认 v0.216.0 的 widthIn 改动未破坏正常字号设置页/其它入口的文本断言；app 由脚本最后重启留 chat。
+- 无代码改动；README v0.217.0/第220轮；v0.217.0（versionCode 218）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 仅 1 次 PASS；未新增断言；其它 pending 未动；goal 保持 active。
