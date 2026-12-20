@@ -4256,3 +4256,13 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未完成；goal active（178/180）。
+## 2026-12-21 · 第 179/180 轮（第 292 轮）— 独立下载校验公开 v0.288.0 APK（v0.289.0，docs-only）
+
+### 本轮完成
+
+- 下载 v0.288.0 APK 11,854,002B → SHA256 b3c12cff… 与 update.json 一致；aapt2 code289/0.288.0/target36/DSH Web Native/MainActivity；apksigner 有效、cert SHA dbcdeaef…。
+- 新增 docs/QA-288.md；README 文档列表加入口；README v0.289.0/第292轮；无代码改动；v0.289.0（versionCode 290）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 未在emulator重装签名APK；8 pending；goal active（179/180）。
