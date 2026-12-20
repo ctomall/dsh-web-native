@@ -3568,3 +3568,18 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未完成；goal active（127/140）。
+
+## 2026-12-20 · 第 128/140 轮（第 240 轮）— 插件安装对话框：安装后启用选项（v0.237.0）
+
+### 本轮完成
+
+- DshApiClient.pluginInstallBundle(spec, enabled=true) 把 options 变为 {"enabled": enabled}；
+  PluginsContent addEnabled 状态（每次打开 true）、PluginInstallDialog 勾选行「安装后启用：是/否」（点击切换，busy 禁用），
+  API 调用传入。
+- 真机：安装 restart → 侧栏69,66→插件150,360→+900,242 → dump 安装插件包@[162,906][379,969]、
+  安装后启用：是 @[230,1314][477,1367]；tap300,1340→**否** → 再 tap→**是**；截图 plugin-install-dialog-1080.png 覆盖更新；重启回 chat。
+- 文档 PLUGIN-INSTALL-DIALOG.md 追加选项节；README v0.237.0/第240轮；v0.237.0（versionCode 238）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 仅验证选项 UI 切换；无成功安装；未对 enabled=false 的失败返回做日志确认；48单测/lint/build。

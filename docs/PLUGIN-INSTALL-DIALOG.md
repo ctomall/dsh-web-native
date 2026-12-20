@@ -53,6 +53,17 @@ gap-plugins 的「添加插件 / installBundle」缺失；此前插件 header �
   `docs/reference/android-screens/plugin-install-error-1080.png`。重启回 chat。
 - 这确认了 API 调用与错误路径真实可达；**仍未证明成功安装**（host 缺 pnpm）；removeBundle 仍缺。
 
+## 选项：安装后启用（第 128/140 轮，v0.237.0）
+
+- `DshApiClient.pluginInstallBundle(spec, enabled: Boolean = true)` 的 `options` 从 `{}` 改为 `{"enabled": enabled}`。
+- `PluginsContent` 新增 `addEnabled` 状态（每次打开对话框重置 true）；`PluginInstallDialog` 新增「安装后启用：是/否」勾选行
+  （点击切换，busy 时禁用）；调 API 时传入 addEnabled；重新打开对话框恢复默认「是」。
+- 真机验证（emulator-5556，light/font1.0/1080x2400）：安装重启 → 侧栏69,66 → 插件150,360 → +900,242 → dialog dump：
+  安装插件包 @[162,906][379,969]、**安装后启用：是 @[230,1314][477,1367]**、取消/安装；
+  tap 勾选行 (300,1340) → dump **安装后启用：否** → 再 tap → 恢复 **是**。
+- 截图 `docs/reference/android-screens/plugin-install-dialog-1080.png` 更新为带启用选项的新对话框。
+- 限制：只验证选项的 UI 切换；无成功安装返回（host 缺 pnpm）；未对 `enabled=false` 的失败返回/stage 做额外真机确认。
+
 ## 未做 / 限制（诚实）
 
 - **没有实际调用成功的 installBundle**（会修改参考 host 的 profile / 安装依赖；不拿真实 host 冒险）。

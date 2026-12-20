@@ -148,6 +148,7 @@ fun PluginsContent(
     var pluginActionMessage by remember { mutableStateOf<String?>(null) }
     var addOpen by remember { mutableStateOf(false) }
     var addSpec by remember { mutableStateOf("") }
+    var addEnabled by remember { mutableStateOf(true) }
     var addBusy by remember { mutableStateOf(false) }
     var addMessage by remember { mutableStateOf<String?>(null) }
     val pluginScope = rememberCoroutineScope()
@@ -268,7 +269,7 @@ fun PluginsContent(
         addMessage = null
         pluginScope.launch {
             try {
-                val result = DshApiClient(conn).pluginInstallBundle(spec)
+                val result = DshApiClient(conn).pluginInstallBundle(spec, addEnabled)
                 Log.i("DshPlugins", "installBundle returned spec=$spec value=${result.toString().take(400)}")
                 val application = result.optString("application", "")
                 val stage = result.optString("stage", "install")
@@ -305,6 +306,7 @@ fun PluginsContent(
                 Log.i("DshPlugins", "refresh requested key=$refreshKey")
             }, onAdd = {
                 addSpec = ""
+                addEnabled = true
                 addMessage = null
                 addOpen = true
             })
@@ -450,6 +452,8 @@ fun PluginsContent(
         PluginInstallDialog(
             spec = addSpec,
             onSpecChange = { addSpec = it },
+            enabled = addEnabled,
+            onEnabledChange = { addEnabled = it },
             busy = addBusy,
             message = addMessage,
             onDismiss = { if (!addBusy) addOpen = false },
@@ -462,6 +466,8 @@ fun PluginsContent(
 private fun PluginInstallDialog(
     spec: String,
     onSpecChange: (String) -> Unit,
+    enabled: Boolean,
+    onEnabledChange: (Boolean) -> Unit,
     busy: Boolean,
     message: String?,
     onDismiss: () -> Unit,
@@ -513,6 +519,34 @@ private fun PluginInstallDialog(
                 Text(message, color = DshColors.accent, fontSize = 12.sp, lineHeight = 18.sp)
             }
             Spacer(Modifier.height(12.dp))
+            Row(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(8.dp))
+                    .clickable(enabled = !busy) { onEnabledChange(!enabled) }
+                    .padding(vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(18.dp)
+                        .clip(RoundedCornerShape(5.dp))
+                        .background(if (enabled) DshColors.buttonPrimaryFill else DshColors.bgLayer3)
+                        .border(1.dp, DshColors.borderL3, RoundedCornerShape(5.dp)),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    if (enabled) {
+                        Text("✓", color = DshColors.buttonPrimaryText, fontSize = 12.sp, lineHeight = 14.sp)
+                    }
+                }
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    "安装后启用：" + if (enabled) "是" else "否",
+                    color = DshColors.labelPrimary,
+                    fontSize = 13.sp,
+                    lineHeight = 20.sp,
+                )
+            }
+            Spacer(Modifier.height(4.dp))
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                 Box(Modifier.clip(RoundedCornerShape(10.dp)).clickable(enabled = !busy, onClick = onDismiss).padding(10.dp)) {
                     Text(if (busy) "安装中…" else "取消", color = DshColors.labelSecondary, fontSize = 13.sp, lineHeight = 20.sp)

@@ -772,10 +772,10 @@ class DshApiClient(private val connection: DshConnection) {
         }
 
     /** `pluginManager/installBundle` — install one package spec into the current profile (pnpm). */
-    suspend fun pluginInstallBundle(spec: String): JSONObject = withContext(Dispatchers.IO) {
+    suspend fun pluginInstallBundle(spec: String, enabled: Boolean = true): JSONObject = withContext(Dispatchers.IO) {
         rpc(
             "pluginManager/installBundle",
-            JSONObject().put("spec", spec).put("options", JSONObject()),
+            JSONObject().put("spec", spec).put("options", JSONObject().put("enabled", enabled)),
         )
     }
 
