@@ -4347,3 +4347,13 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未完成；goal active（187/200）。
+## 2026-12-21 · 复启后第 188/200 轮（第 301 轮）— v0.294 debug 最终 UI 冒烟回归（v0.298.0，docs-only）
+
+### 本轮完成
+
+- 在已安装 v0.294.0-debug（含 readOnly原因文案/TIFF压缩/ODS等代码）重跑 node tools/ui-smoke.mjs → **16 PASS行 / UI-SMOKE PASSED exit0**；61单测/lint/build 保持。
+- README v0.298.0/第301轮；无代码改动；v0.298.0（versionCode 299）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 回归记录；8 pending 未完成；goal active（188/200）。
