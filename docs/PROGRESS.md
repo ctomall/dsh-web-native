@@ -3694,3 +3694,16 @@
 ### 未做 / 限制
 
 - docs-only 复验；8 pending 未完成；距 140 上限 4 轮。
+
+## 2026-12-20 · 第 137/140 轮（第 249 轮）— 验收总览/交接同步 v0.245.0（v0.246.0，docs-only）
+
+### 本轮完成
+
+- ACCEPTANCE-SUMMARY 头部→第249轮；最近发布→v0.245.0/code246（run 50601850235，sha cba0a0e2…，size 11,776,906），
+  记 FINAL-VERIFICATION 刷新/UI 冒烟 14 PASS/emulator 恢复/git v0.244.0 clean。
+- HANDOFF 头部→第249轮/v0.246.0；截至第248轮 v0.245.0/code246；README v0.246.0/第249轮 + HANDOFF 刷新文字；
+  无代码改动；v0.246.0（versionCode 247）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 同步；8 pending 未完成；goal active（137/140）。

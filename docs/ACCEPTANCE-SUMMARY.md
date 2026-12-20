@@ -1,4 +1,4 @@
-# 验收总览（第 247 轮，v0.244.0 起）
+# 验收总览（第 249 轮，v0.246.0 起）
 
 ## 结论
 
@@ -9,7 +9,8 @@
 
 - 48 条 JVM 单测（含 ToolDetailFormattingTest 3 条 + TerminalCtrlKeyTest 1 条）、`:app:assembleDebug`、`:app:lintDebug` 通过。
 - 每轮一版本：SemVer minor +1，versionCode +1；GitHub Actions 自动签名 APK + update.json；app 内检查更新/下载/安装。
-- 最近发布：v0.243.0 / code 244（run `50600347984`，sha256 `723cb224…`，size 11,776,906）；上一版 v0.242.0 / code 243。
+- 最近发布：v0.245.0 / code 246（run `50601850235`，sha256 `cba0a0e2…`，size 11,776,906）；上一版 v0.244.0 / code 245。
+  v0.245.0 刷新 FINAL-VERIFICATION：最终重跑 UI 冒烟 14 PASS（含 read-image-preview），emulator font1.0/1080x2400/420/night no，git v0.244.0 clean。
   复启：120 轮上限已解除 → maxGoalRounds 140；v0.230.0 加 installBundle API + 安装对话框（空校验/取消真机），
   v0.231.0 真实调用无效 spec 得到 host application=failed（缺 pnpm）后修正误当成功、dialog 显示 `安装失败（install / failed / exit 1）`；
   v0.233 对话框小屏1.3dark；v0.234 read_image schema；v0.235 实现 read_image 图片预览（session/attachment base64 → BitmapFactory
