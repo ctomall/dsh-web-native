@@ -3862,7 +3862,7 @@
   dump 安装插件包@[72,345][279,406]、安装后启用：是@[124,704][371,752]、保存精确版本：否@[124,773][406,826]、
   取消@[414,862][485,915]、安装@[549,862][620,915]；截图 dark/35 覆盖（140127 bytes）目视完整无裁切。
 - 恢复 font1.0/wm1080x2400/density420/night no + 重启确认。ACCEPT-DARK-THEME 追加；README v0.257.0/第260轮；
-  无 app/代码改动；v0.257.0（versionCode 258）bump + CHANGELOG，待发版。
+  无 app/代码改动；v0.257.0（versionCode 258）已发布：workflow run `50626426571` 成功；latest manifest 0.257.0（code 258，size 11,776,906，sha256 7fce3e3b…）。
 
 ### 未做 / 限制
 
