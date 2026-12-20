@@ -4261,7 +4261,7 @@
 ### 本轮完成
 
 - 下载 v0.288.0 APK 11,854,002B → SHA256 b3c12cff… 与 update.json 一致；aapt2 code289/0.288.0/target36/DSH Web Native/MainActivity；apksigner 有效、cert SHA dbcdeaef…。
-- 新增 docs/QA-288.md；README 文档列表加入口；README v0.289.0/第292轮；无代码改动；v0.289.0（versionCode 290）bump + CHANGELOG，待发版。
+- 新增 docs/QA-288.md；README 文档列表加入口；README v0.289.0/第292轮；无代码改动；v0.289.0（versionCode 290）已发布：workflow run `50660396540` 成功；latest manifest 0.289.0（code 290，size 11854006，sha256 285f4cc7…）。
 
 ### 未做 / 限制
 
