@@ -65,7 +65,7 @@
 4. `gap-motion` / `accept-motion`：菜单 fade、tab、dialog、滚动等其它动效；正常时长/easing 未比对（5x 只是定性）。
 5. `gap-tools`：每类型独立卡；终端/搜索专用视图；diff 高亮仅 helper 单测、复制未回读剪贴板。read_image 图像预览 v0.235.0 已做（单图会话真机）。
 6. `accept-screens`：错误态未触发；其它页小屏 1.3+dark、无障碍、UI 自动化只覆盖文本 contains（不覆盖像素/动效）。
-7. `gap-plugins`：v0.230 installBundle API + 对话框；v0.231 失败判定；v0.237 启用选项；v0.238 removeBundle 确认框；v0.250 pnpm 探查+60s timeout；**v0.252.0 本地 dshprobe bundle（含 dsh.bundle.patch）真机成功安装（applied/changed true/installed1）→移除确认→removeBundle applied→installed0**。v0.256.0 加 saveExact「保存精确版本」选项（UI切换真机，未验安装持久化）。v0.271.0 解析 pluginInventory entry 的 readOnlyReason 并显示「只读/锁」禁用开关（参考 host readOnly=0，未真机触发只读项）。仍缺：requestId 进度/取消、registry/approvedBuilds UI、本地文件选择器；只读原因文案/受限条目实测；请求取消/下载大包未验。
+7. `gap-plugins`：v0.230 installBundle API + 对话框；v0.231 失败判定；v0.237 启用选项；v0.238 removeBundle 确认框；v0.250 pnpm 探查+60s timeout；**v0.252.0 本地 dshprobe bundle（含 dsh.bundle.patch）真机成功安装（applied/changed true/installed1）→移除确认→removeBundle applied→installed0**。v0.256.0 加 saveExact「保存精确版本」选项（UI切换真机，未验安装持久化）。v0.271.0 解析 pluginInventory entry 的 readOnlyReason 并显示「只读/锁」禁用开关（参考 host readOnly=0，未真机触发只读项）。v0.272.0 加 Registry 可选输入（空则省略，UI/极端布局验证；未用非空值实装）。仍缺：requestId 进度/取消、approvedBuilds UI、本地文件选择器；只读原因文案/受限条目实测；请求取消/下载大包未验。
 
 ## 交付建议（下一接手）
 

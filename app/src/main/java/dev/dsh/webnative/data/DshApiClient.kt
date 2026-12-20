@@ -777,13 +777,13 @@ class DshApiClient(private val connection: DshConnection) {
         spec: String,
         enabled: Boolean = true,
         saveExact: Boolean = false,
+        registry: String? = null,
     ): JSONObject = withContext(Dispatchers.IO) {
+        val options = JSONObject().put("enabled", enabled).put("saveExact", saveExact)
+        if (!registry.isNullOrBlank()) options.put("registry", registry.trim())
         rpc(
             "pluginManager/installBundle",
-            JSONObject().put("spec", spec).put(
-                "options",
-                JSONObject().put("enabled", enabled).put("saveExact", saveExact),
-            ),
+            JSONObject().put("spec", spec).put("options", options),
             readTimeoutMs = 60_000,
         )
     }

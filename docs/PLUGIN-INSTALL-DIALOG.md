@@ -81,5 +81,21 @@ gap-plugins 的「添加插件 / installBundle」缺失；此前插件 header �
   因此真实返回值结构、耗时（现有 rpc readTimeout 15s）、安装中进度/cancel（需要 requestId + install-log/waitForInstall）、
   失败场景 UI 文案只按一般 Throwable 处理，未真机确认。
 - 没有 removeBundle 按钮/API（v0.238 已加，v0.252 已真机验证）；没有「添加插件方式」菜单（按 + 或 ▾ 都开同一对话框）；
-  没有本地文件选择器（只接受手输路径/npm spec）；没有 readOnlyReason；没有 approvedBuilds/registry；saveExact 在 v0.256 已加选项。
+  没有本地文件选择器（只接受手输路径/npm spec）；readOnlyReason 已在 v0.271 解析；saveExact 在 v0.256 已加选项；
+  registry 在 v0.272 已加可选输入；仍缺 approvedBuilds 选项。
 - 测试未新增单测；旧 48 条通过。
+
+## Registry 可选输入（第 162/180 轮，v0.272.0）
+
+- `DshApiClient.pluginInstallBundle(spec, enabled=true, saveExact=false, registry: String?=null)`：非空 registry.trim() 才写入
+  `options.registry`（空则保持省略，让 host 使用配置源）。
+- `PluginsContent` 新增 `addRegistry` 状态（打开重置空），`PluginInstallDialog` `verticalScroll(rememberScrollState())` +
+  下方可选输入框 `Registry（可选，默认用配置源）`；调用时 `addRegistry.ifBlank { null }`。
+- 真机（light/font1.0/1080x2400）：安装对话框 dump：安装后启用：是@[230,1221][477,1260]、保存精确版本：否@[230,1296][513,1349]、
+  取消@[655,1508][726,1561]、安装@[810,1508][881,1561]；第二个 EditText @[188,1361][892,1487]（包名框 @[194,1063][886,1189]）。
+  截图 plugin-install-dialog-1080.png 更新（含 Registry 占位文案）；verticalScroll 使极端小屏可滚动。
+- 极端 wm720x1280+density320+font1.3+night yes：对话框目视含两 checkbox+Registry+取消/安装完整，无裁切；覆盖 dark/35 截图
+  （143217 bytes）。注：该次 uiautomator 自身 UiAutomation 连接超时（app 未崩溃），改以 screencap 目视确认；随后恢复
+  light/font1.0 并确认 OK 会话/DeepSeek-V4.1-Flash。
+- 限制：未在真实安装中用非空 registry 验证 host 实际从该源解析（只验证 options 传参代码与 UI/布局）；未测滚动手势本身；
+  approvedBuilds 仍未提供。

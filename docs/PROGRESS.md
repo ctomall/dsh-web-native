@@ -1,4 +1,4 @@
-# 进度记录
+﻿# 进度记录
 
 ## 2026-12-18 · 第 1 轮
 
@@ -4065,3 +4065,19 @@
 
 - 只读 UI 未真机触发（host readOnly=0），只显示只读/锁不显示原因文案；仍缺 requestId 进度/取消、registry/approvedBuilds UI、
   文件选择器；51单测未变；goal active（161/180）。
+
+## 2026-12-20 · 第 162/180 轮（第 275 轮）— 插件安装可选 Registry 输入 + trajectory 等待加固（v0.272.0）
+
+### 本轮完成
+
+- DshApiClient.pluginInstallBundle 新 registry:String?=null，仅非空写 options.registry；PluginsContent addRegistry、安装对话框
+  verticalScroll + 可选输入框 Registry（可选，默认用配置源），每次打开重置空。
+- 真机 light：对话框新增第二个 EditText @[188,1361][892,1487]；占位文案目视/截图 plugin-install-dialog-1080.png 更新；
+  取消@[655,1508][726,1561]/安装@[810,1508][881,1561]；极端 wm720x1280+density320+font1.3+night yes 截图 dark/35 完整无裁切
+  （screencap目视；该次 uiautomator UiAutomation 连接超时但app未崩），恢复light/font1.0后 OK+DeepSeek-V4.1-Flash。
+- ui-smoke 一轮 trajectory-tool-detail 偶发 miss→step9 加 waitForDump(OK8s) + 等待工具调用详情6s；重跑 UI-SMOKE PASSED exit0
+  （16 PASS行）。文档 PLUGIN-INSTALL-DIALOG/UI-SMOKE；README v0.272.0/第275轮；v0.272.0（versionCode 273）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 未用非空 registry 实装验证 host 实际源解析；未测滚动手势本身；approvedBuilds 仍未做；goal active（162/180）。

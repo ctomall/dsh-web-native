@@ -109,3 +109,11 @@ exit=0
   偶发缺页面导致一次 FAIL，手动等一会儿能正常显示，属启动后加载抖动）。
 - 重跑 node tools/ui-smoke.mjs → 输出 **16 个 PASS 行**（14 个原有功能段 + 2 条新增启动负向断言），
   `UI-SMOKE PASSED` / exit0；`node --check` 通过。本轮未改 app，51 单测保持。
+
+## 第 275 轮（v0.272.0）trajectory 等待加固
+
+- 一轮验证中 `trajectory-tool-detail` 偶发 missing（前一步 chat 正常），重跑即 16 PASS；为避免 app 刚启动完成时过早点击：
+  step9 在 restart+sleep5500 后再 `waitForDump('text="OK"',8000)`，trajectory tab 点击后 sleep 800→1000，
+  tool dialog 用 `waitForDump('工具调用详情',6000)` 代替固定 sleep700。
+- 重跑 `node --check` + `node tools\ui-smoke.mjs` → `UI-SMOKE PASSED` / exit0，trajectory/摘要/图片预览均通过。
+- 同轮 app：安装对话框新增可选 Registry 输入（v0.272.0），见 `PLUGIN-INSTALL-DIALOG.md`；正常与极端布局修复/截图已记录。

@@ -150,6 +150,7 @@ fun PluginsContent(
     var addSpec by remember { mutableStateOf("") }
     var addEnabled by remember { mutableStateOf(true) }
     var addExact by remember { mutableStateOf(false) }
+    var addRegistry by remember { mutableStateOf("") }
     var addBusy by remember { mutableStateOf(false) }
     var addMessage by remember { mutableStateOf<String?>(null) }
     var removeTarget by remember { mutableStateOf<DshPluginBundle?>(null) }
@@ -274,7 +275,7 @@ fun PluginsContent(
         addMessage = null
         pluginScope.launch {
             try {
-                val result = DshApiClient(conn).pluginInstallBundle(spec, addEnabled, addExact)
+                val result = DshApiClient(conn).pluginInstallBundle(spec, addEnabled, addExact, addRegistry.ifBlank { null })
                 Log.i("DshPlugins", "installBundle returned spec=$spec value=${result.toString().take(1200)}")
                 val application = result.optString("application", "")
                 val stage = result.optString("stage", "install")
@@ -346,6 +347,7 @@ fun PluginsContent(
                 addSpec = ""
                 addEnabled = true
                 addExact = false
+                addRegistry = ""
                 addMessage = null
                 addOpen = true
             })
@@ -503,6 +505,8 @@ fun PluginsContent(
             onEnabledChange = { addEnabled = it },
             saveExact = addExact,
             onSaveExactChange = { addExact = it },
+            registry = addRegistry,
+            onRegistryChange = { addRegistry = it },
             busy = addBusy,
             message = addMessage,
             onDismiss = { if (!addBusy) addOpen = false },
@@ -558,6 +562,8 @@ private fun PluginInstallDialog(
     onEnabledChange: (Boolean) -> Unit,
     saveExact: Boolean,
     onSaveExactChange: (Boolean) -> Unit,
+    registry: String,
+    onRegistryChange: (String) -> Unit,
     busy: Boolean,
     message: String?,
     onDismiss: () -> Unit,
@@ -570,6 +576,7 @@ private fun PluginInstallDialog(
                 .clip(RoundedCornerShape(16.dp))
                 .background(DshColors.bgLayer2)
                 .border(1.dp, DshColors.borderL3, RoundedCornerShape(16.dp))
+                .verticalScroll(rememberScrollState())
                 .padding(16.dp),
         ) {
             Text("安装插件包", color = DshColors.labelPrimary, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.Medium)
@@ -661,6 +668,30 @@ private fun PluginInstallDialog(
                     color = DshColors.labelPrimary,
                     fontSize = 13.sp,
                     lineHeight = 20.sp,
+                )
+            }
+            Spacer(Modifier.height(6.dp))
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 36.dp)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(DshColors.bgLayer1)
+                    .border(1.dp, DshColors.borderL3, RoundedCornerShape(10.dp))
+                    .padding(horizontal = 10.dp, vertical = 8.dp),
+                contentAlignment = Alignment.CenterStart,
+            ) {
+                if (registry.isEmpty()) {
+                    Text("Registry（可选，默认用配置源）", color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 16.sp)
+                }
+                BasicTextField(
+                    value = registry,
+                    onValueChange = onRegistryChange,
+                    singleLine = true,
+                    enabled = !busy,
+                    textStyle = TextStyle(color = DshColors.labelPrimary, fontSize = 12.sp, lineHeight = 16.sp),
+                    cursorBrush = SolidColor(DshColors.accent),
+                    modifier = Modifier.fillMaxWidth(),
                 )
             }
             Spacer(Modifier.height(4.dp))

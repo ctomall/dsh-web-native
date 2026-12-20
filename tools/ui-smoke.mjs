@@ -148,11 +148,12 @@ async function main() {
   // 9) trajectory tab → tool call detail dialog (read badge)
   restart();
   await sleep(5500);
+  await waitForDump('text="OK"', 8000);
   tap(230, 160);
-  await sleep(800);
+  await sleep(1000);
   tap(60, 685);
-  await sleep(700);
-  check('trajectory-tool-detail', dump(), ['工具调用详情', '读取', '复制', '关闭']);
+  const trajectoryDialog = await waitForDump('工具调用详情', 6000);
+  check('trajectory-tool-detail', trajectoryDialog, ['工具调用详情', '读取', '复制', '关闭']);
   // 10) chat process summary → ToolDetailsDialog → 复制/已复制
   restart();
   await sleep(5500);
