@@ -3990,7 +3990,7 @@
   aapt2：package dev.dsh.webnative, versionCode266, versionName0.265.0, targetSdk36, label DSH Web Native, MainActivity launchable；
   apksigner 有效，cert DN CN=DSH Web Native, O=ctomall…，cert SHA256 dbcdeaef…。
 - 新增 docs/QA-265.md；README 文档列表加入口；README v0.266.0/第269轮；无代码改动；
-  v0.266.0（versionCode 267）bump + CHANGELOG，待发版。
+  v0.266.0（versionCode 267）已发布：workflow run `50636464537` 成功；latest manifest 0.266.0（code 267，size 11,854,002，sha256 a6be596a…）。
 
 ### 未做 / 限制
 
