@@ -189,3 +189,15 @@
   **`全部 @[597,264][662,324]`（宽65完整）**；初始截图 dark/28 覆盖后目视完整；
   swipe (620,292)→(300,292) 后 `全部 @[565,264][642,324]` 仍全可见，截图 `dark/29-automation-small-1.3-tabs-scrolled.png`。
 - 恢复 font1.0 + wm reset→1080x2400 + density reset→420 + night no + 重启确认。详见 AUTOMATION-FILTER-SCROLL.md。
+
+## 第 223 轮补测（v0.220.0）：小屏 + 1.3 + dark 再 1 屏 right-sidebar（无新问题）
+
+- 同样 wm720x1280 + density320 + font1.3 + night yes → 重启 → 右栏 opener (668,50) → 等1.2s →
+  `dark/30-right-sidebar-small-1.3.png`。
+- dump：开始 @[62,14][133,63]、退出全屏/收起右栏 desc、工作区文件 @[156,678][348,732]、浏览…@[156,738]、
+  新建终端 @[156,842][309,896]、在会话工作区运行命令 @[156,902]、继续已有终端（2）@[56,986][664,1033]、
+  全部2 @[72,1050]、运行中1 @[200,1050]、已结束1 @[358,1050] 等。
+- 目视：大字号下 header/cards/chips 完整可读、无裁切/重叠；底部 cmd.exe 第二张卡被屏幕边缘截属滚动内容（可滚）。
+- 恢复 font1.0 + wm reset→1080x2400 + density reset→420 + night no + 重启确认。
+- dark 目录现有 **30** 个 PNG；小屏+1.3+dark 覆盖 chat/sidebar/settings/plugins/automation/right-sidebar。
+  其它页（files/terminal/dialog/keyboard）的极端组合仍未测；错误态、无障碍仍 pending。

@@ -3329,3 +3329,17 @@
 ### 未做 / 限制
 
 - 仅 automation 首屏极端组合；详情/创建对话框等未测；无新增测试；其它 pending 未动。
+
+## 2026-12-20 · 第 111/120 轮（第 223 轮）— 验收：小屏+1.3+dark right-sidebar（v0.220.0，无新问题）
+
+### 本轮完成
+
+- wm720x1280+density320+font1.3+night yes → 重启 → 右栏 opener668,50 → dark/30-right-sidebar-small-1.3.png。
+- 目视/ dump：开始/工作区文件/新建终端/继续已有终端2/全部2 运行中1 已结束1 chips/卡片完整，大字号无裁切或重叠；
+  底部第二张 cmd.exe 卡被屏幕边缘截但可滚。恢复 font1.0/wm/density/night 确认。
+- ACCEPT-DARK-THEME.md 记录（dark 30 PNG；小屏+1.3dark 现 chat/sidebar/settings/plugins/automation/right-sidebar）；无代码改动。
+- README dark 屏数 25→30；README v0.220.0/第223轮；v0.220.0（versionCode 221）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 仅 right-sidebar 极端组合；files/terminal/dialog/keyboard 小屏1.3dark 未测；错误态/无障碍 pending。

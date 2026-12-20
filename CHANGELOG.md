@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.220.0 — 2026-12-20
+
+- 验收：小屏360×640dp + 1.3字号 + dark 再 1 屏 right-sidebar：30-right-sidebar-small-1.3.png（开始/工作区文件/新建终端/继续已有终端2/chips/卡片完整可读）；恢复 font1.0/wm/density/night 确认；dark 30 PNG；ACCEPT-DARK-THEME.md 更新。无代码改动。
+
 ## v0.219.0 — 2026-12-20
 
 - 修复小屏+1.3 automation 筛选条「全部」裁切：AutomationContent 筛选 Row 加 fillMaxWidth().horizontalScroll(rememberScrollState()).heightIn(min=28.dp)，chip height→heightIn；真机初始全部 @[597,264][662,324] 宽65完整，覆盖 dark/28，另截 dark/29 横滚后；docs/AUTOMATION-FILTER-SCROLL.md。
