@@ -123,10 +123,20 @@ private val TERMINAL_CSI = Regex("\u001B\\[[0-9;?]*[ -/]*[@-~]")
 private val TERMINAL_CHARSET = Regex("\u001B[()][A-Za-z0-9]")
 
 /** Best-effort plain text for the terminal view (no full VT emulation yet). */
-fun terminalPlainText(raw: String): String =
-    raw.replace(TERMINAL_OSC, "")
+fun terminalPlainText(raw: String): String {
+    val cleaned = raw.replace(TERMINAL_OSC, "")
         .replace(TERMINAL_CSI, "")
         .replace(TERMINAL_CHARSET, "")
         .replace("\r\n", "\n")
         .replace('\r', '\n')
         .replace("\u0007", "")
+    val out = StringBuilder(cleaned.length)
+    for (ch in cleaned) {
+        if (ch == '\b') {
+            if (out.isNotEmpty() && out[out.length - 1] != '\n') out.setLength(out.length - 1)
+        } else {
+            out.append(ch)
+        }
+    }
+    return out.toString()
+}

@@ -1,4 +1,4 @@
-# 验收总览（第 277 轮 / v0.275.0 起）
+﻿# 验收总览（第 277 轮 / v0.275.0 起）
 
 ## 结论
 
@@ -60,7 +60,7 @@
 1. `gap-settings`：快捷键编辑 / 导入 DeepSeek 会话 / 添加模型提供商 / 语言切换。host `shortcuts` 仅 stopSequenceMs、
    `locale` keys 空、`llm-pi-ai.providers` schema 复杂。
 2. `gap-files`：xls；office 无格式/图片/表格结构、ODS 单元格各自成行。v0.276 加基础 TIFF（未压缩/8bit/chunky/RGB或灰度）解析+2单测；第167轮真机预览160×96 tiffprobe.tif成功（截图tiff-preview-1080.png）；压缩/CMYK/多页不支持。
-3. `gap-terminal`：v0.273 新增 Home/End/PgUp/PgDn/Ins/Del/Shift+Tab、Ctrl+方向、F1–F12、Ctrl+Space keybar（xterm 序列单测+真机 Home 发送 seq3）；仍缺宽字符/光标覆盖（输出去 ANSI 纯文本）和完整 shell 实际效果核对
+3. `gap-terminal`：v0.273 新增 Home/End/PgUp/PgDn/Ins/Del/Shift+Tab、Ctrl+方向、F1–F12、Ctrl+Space keybar（xterm 序列单测+真机 Home 发送 seq3）；v0.278 加 \b 退格删除（57单测）；仍缺宽字符/光标覆盖（输出去 ANSI 纯文本）和完整 shell 实际效果核对
    （Ctrl 粘滞+5s超时+失焦取消已做）。
 4. `gap-motion` / `accept-motion`：菜单 fade、tab、dialog、滚动等其它动效；正常时长/easing 未比对（5x 只是定性）。
 5. `gap-tools`：每类型独立卡；终端/搜索专用视图；diff 高亮仅 helper 单测、复制未回读剪贴板。read_image 图像预览 v0.235.0 已做（单图会话真机）。

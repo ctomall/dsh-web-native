@@ -23,3 +23,9 @@
 
 - 仍未实现宽字符/光标覆盖与完整 VT 屏幕模型；终端显示仍是去 ANSI 纯文本。未逐键验证 F5–F12/Ctrl方向在 shell 的具体效果；
   Home 只确认写入 seq=3（未验证 cmd 行编辑的可见效果）。
+
+## 第 168/180 轮补充（v0.278.0）：退格控制符
+
+- `terminalPlainText` 改为字符级输出：`\b` 删除前一个可见字符（不跨行、空行不动），其余 ESC/OSC/CSI/CR 清洗保持原逻辑。
+- `DshTerminalTextTest` 新增 backspace 断言（OX\bK→OK、A\n\bB→A\nB、A\b\b→空）→ 总 **57 单测**；
+  仍无完整 VT 屏幕/宽字符/光标覆盖；未真机观察退格显示。

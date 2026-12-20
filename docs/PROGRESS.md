@@ -4142,3 +4142,13 @@
 ### 未做 / 限制
 
 - 仍仅未压缩8-bit baseline；压缩/CMYK/浮点/tiled/planar/多页未做；未跑ui-smoke/未重测其他文件类型；goal active（167/180）。
+## 2026-12-21 · 第 168/180 轮（第 281 轮）— 终端纯文本处理退格控制符（v0.278.0）
+
+### 本轮完成
+
+- terminalPlainText 对 \b 做前一个可见字符删除（不跨行/空行），其余 ANSI 清洗不变；DshTerminalTextTest 加1测试 → **57单测**；
+- docs/TERMINAL-KEYBAR 补退格说明；ACCEPTANCE gap-terminal 更新；README v0.278.0/第281轮；v0.278.0（versionCode 279）bump+CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 仅单测+编译，未真机观察退格；宽字符/光标覆盖/完整VT模型仍未做；goal active（168/180）。

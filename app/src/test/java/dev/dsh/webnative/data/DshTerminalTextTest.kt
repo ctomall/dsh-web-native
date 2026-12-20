@@ -21,4 +21,11 @@ class DshTerminalTextTest {
         val raw = "C:\\workspace>\u001B[6n\u0007"
         assertEquals("C:\\workspace>", terminalPlainText(raw))
     }
+
+    @Test
+    fun backspaceRemovesPreviousVisibleCharacterWithoutCrossingLine() {
+        assertEquals("OK", terminalPlainText("OX\bK"))
+        assertEquals("A\nB", terminalPlainText("A\n\bB"))
+        assertEquals("", terminalPlainText("A\b\b"))
+    }
 }

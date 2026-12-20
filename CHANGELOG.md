@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.278.0 — 2026-12-21
+
+- 终端 terminalPlainText 处理退格 \b（删前一可见字符，不跨行/空行）；DshTerminalTextTest加1→57单测；仍无宽字符/光标覆盖/VT模型；未真机验证退格。
+
 ## v0.277.0 — 2026-12-21
 
 - 证据：生成160×96未压缩TIFF放host workspace，真机右侧文件搜索打开→图片预览desc+46220字节·160×96+截图tiff-preview-1080.png成功；已删probe重启。无app代码改动。
