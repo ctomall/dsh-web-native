@@ -4352,7 +4352,7 @@
 ### 本轮完成
 
 - 在已安装 v0.294.0-debug（含 readOnly原因文案/TIFF压缩/ODS等代码）重跑 node tools/ui-smoke.mjs → **16 PASS行 / UI-SMOKE PASSED exit0**；61单测/lint/build 保持。
-- README v0.298.0/第301轮；无代码改动；v0.298.0（versionCode 299）bump + CHANGELOG，待发版。
+- README v0.298.0/第301轮；无代码改动；v0.298.0（versionCode 299）已发布：workflow run `50693978314` 成功；latest manifest 0.298.0（code 299，size 11854006，sha256 0eedb745…）。
 
 ### 未做 / 限制
 
