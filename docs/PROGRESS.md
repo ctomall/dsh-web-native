@@ -3747,3 +3747,21 @@
 
 - docs-only 收口；8 个 timeline pending 保持（settings/files/terminal/motion/tools/accept-screens/accept-motion/plugins）；
   需人工或新会话接手；成功安装需参考 host 有 pnpm；removeBundle 未实测。
+
+## 2026-12-20 · 第 141/160 轮（第 253 轮）— 参考 host 注入 pnpm；真实 installBundle 探查；increase timeout 60s（v0.250.0）
+
+### 本轮完成
+
+- 找到 pnpm 11.25.0（codex runtime fallback）并重起隔离 host 53999 加 PATH；app OK 会话恢复。
+- 真机 installBundle 探查：pluginprobe→Gboard 空格/无./ 报 spec not supported；lodash 首次 pnpm 13s 但 app 15s timeout，
+  重试 exit0 但 host error.code=not-bundle；@deepseek-ai/dsh-headless enabled=false 报 incompatible dsh0.3.0-rc.4；
+  left-pad（新构建）7s exit0但 not-bundle，application=failed。
+- 代码：DshApiClient rpc/rpcResult 可选 readTimeoutMs=15000，pluginInstallBundle/pluginRemoveBundle 用 60000；
+  PluginsContent install/remove 日志 take1200 以看到 error.code。
+- 清理：删除 profile orphan node_modules（lodash/left-pad 临时产物）与 F盘 probe 目录；profile package.json/bundles 未改；重启 app OK。
+- 文档 PLUGIN-INSTALL-PROBE.md；README v0.250.0/第253轮 + 链接；v0.250.0（versionCode 251）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 仍无成功安装证据（not-bundle / incompatible）；没有兼容版本 bundle；removeBundle 仍未实测；60s 未再遇冷超时验证。
+  参考 host 现在以带 pnpm PATH 的 wrapper 在 53999 运行。48单测/lint/build 待验证。

@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.250.0 — 2026-12-20
+
+- 参考 host 重起为 PATH 含 pnpm 11.25.0；真实 installBundle 探查：lodash/left-pad exit0 但 host error.code=not-bundle，官方 dsh-headless 与 dsh 0.3.0-rc.4 不兼容；首装 cold pnpm 13s 超过旧 15s→ app SocketTimeoutException。DshApiClient rpc 可传 readTimeoutMs（install/remove 用 60s），日志 take1200 看 error.code；仍无成功安装。清理 profile node_modules/probe dirs。docs/PLUGIN-INSTALL-PROBE.md。
+
 ## v0.249.0 — 2026-12-20
 
 - docs：新增 CLOSEOUT-140.md（第140上限收口：目标仍未全部达成、不标 complete；复启后 installBundle/启用选项/失败判定/removeBundle、read_image 预览、UI冒烟14 PASS；8 pending 保留）；ACCEPTANCE/README 链接。无代码改动。

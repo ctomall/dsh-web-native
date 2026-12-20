@@ -200,8 +200,8 @@ class DshApiClient(private val connection: DshConnection) {
             Base64.decode(encoded, Base64.DEFAULT)
         }
 
-    private fun rpc(method: String, args: JSONObject): JSONObject {
-        val result = rpcResult(method, args)
+    private fun rpc(method: String, args: JSONObject, readTimeoutMs: Int = 15_000): JSONObject {
+        val result = rpcResult(method, args, readTimeoutMs)
         if (!result.optBoolean("ok", false)) {
             throw IOException("DSH error: ${result.opt("error")?.toString() ?: result.toString().take(200)}")
         }
@@ -209,12 +209,12 @@ class DshApiClient(private val connection: DshConnection) {
     }
 
     /** Same as rpc, but returns the whole `result` object so array-valued results can be read. */
-    private fun rpcResult(method: String, args: JSONObject): JSONObject {
+    private fun rpcResult(method: String, args: JSONObject, readTimeoutMs: Int = 15_000): JSONObject {
         val endpoint = URL(connection.baseUrl.trimEnd('/') + "/api/" + method)
         val conn = (endpoint.openConnection() as HttpURLConnection).apply {
             requestMethod = "POST"
             connectTimeout = 8_000
-            readTimeout = 15_000
+            readTimeout = readTimeoutMs
             doOutput = true
             setRequestProperty("Content-Type", "application/json")
             setRequestProperty("Accept", "application/json")
@@ -776,12 +776,13 @@ class DshApiClient(private val connection: DshConnection) {
         rpc(
             "pluginManager/installBundle",
             JSONObject().put("spec", spec).put("options", JSONObject().put("enabled", enabled)),
+            readTimeoutMs = 60_000,
         )
     }
 
     /** `pluginManager/removeBundle` — unload/remove a profile-owned bundle dependency. */
     suspend fun pluginRemoveBundle(name: String): JSONObject = withContext(Dispatchers.IO) {
-        rpc("pluginManager/removeBundle", JSONObject().put("name", name))
+        rpc("pluginManager/removeBundle", JSONObject().put("name", name), readTimeoutMs = 60_000)
     }
 
     /** `pluginManager/listBundles` — bundles/patch layers available for the current profile. */

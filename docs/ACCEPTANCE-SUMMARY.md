@@ -58,7 +58,7 @@
 4. `gap-motion` / `accept-motion`：菜单 fade、tab、dialog、滚动等其它动效；正常时长/easing 未比对（5x 只是定性）。
 5. `gap-tools`：每类型独立卡；终端/搜索专用视图；diff 高亮仅 helper 单测、复制未回读剪贴板。read_image 图像预览 v0.235.0 已做（单图会话真机）。
 6. `accept-screens`：错误态未触发；其它页小屏 1.3+dark、无障碍、UI 自动化只覆盖文本 contains（不覆盖像素/动效）。
-7. `gap-plugins`：v0.230.0 installBundle API + PluginInstallDialog（空校验/取消）；v0.231.0 无效 spec 真实失败路径（host 缺 pnpm、显示安装失败）。仍缺：成功安装证据、removeBundle、requestId 进度/取消、选项、文件选择器、readOnlyReason。
+7. `gap-plugins`：v0.230.0 installBundle API + PluginInstallDialog；v0.231.0 无效 spec 失败路径；v0.237 启用选项；v0.238 removeBundle API+确认框（未实测）；v0.250 host 注入 pnpm 11.25.0 后真实 installBundle：lodash/left-pad exit0 但 `error.code=not-bundle`，官方 dsh-headless 与 dsh0.3.0-rc.4 不兼容，首装冷 pnpm 13s 超 15s 已把 install/remove readTimeout 改 60s。仍缺：成功安装证据（需兼容 bundle）、removeBundle 实测、requestId 进度/取消、registry/approvedBuilds/文件选择器、readOnlyReason。
 
 ## 交付建议（下一接手）
 

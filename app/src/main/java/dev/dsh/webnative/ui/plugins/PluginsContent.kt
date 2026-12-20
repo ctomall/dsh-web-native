@@ -273,7 +273,7 @@ fun PluginsContent(
         pluginScope.launch {
             try {
                 val result = DshApiClient(conn).pluginInstallBundle(spec, addEnabled)
-                Log.i("DshPlugins", "installBundle returned spec=$spec value=${result.toString().take(400)}")
+                Log.i("DshPlugins", "installBundle returned spec=$spec value=${result.toString().take(1200)}")
                 val application = result.optString("application", "")
                 val stage = result.optString("stage", "install")
                 val exitCode = result.optJSONObject("packageResult")?.optInt("exitCode", 0) ?: 0
@@ -307,7 +307,7 @@ fun PluginsContent(
         pluginScope.launch {
             try {
                 val result = DshApiClient(conn).pluginRemoveBundle(bundle.name)
-                Log.i("DshPlugins", "removeBundle returned name=${bundle.name} value=${result.toString().take(400)}")
+                Log.i("DshPlugins", "removeBundle returned name=${bundle.name} value=${result.toString().take(1200)}")
                 val application = result.optString("application", "")
                 val stage = result.optString("stage", "remove")
                 val exitCode = result.optJSONObject("packageResult")?.optInt("exitCode", 0) ?: 0
