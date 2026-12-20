@@ -3425,3 +3425,16 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未动；goal 保持 active。
+
+## 2026-12-20 · 第 118/120 轮（第 230 轮）— 最终复验：UI 冒烟 13 PASS / git / emulator 状态（v0.227.0，docs-only）
+
+### 本轮完成
+
+- node tools/ui-smoke.mjs → 13 PASS/UI-SMOKE PASSED exit0；读回 font_scale1.0 / 1080x2400 / 420 / Night mode no；
+  git status clean；git describe → v0.226.0；48 单测在最近 bump 通过。
+- 新增 docs/FINAL-VERIFICATION.md；README v0.227.0/第230轮 + 链接；无代码改动；v0.227.0（versionCode 228）bump + CHANGELOG，待发版。
+- 目标仍未达成：8 pending 保持，goal active。
+
+### 未做 / 限制
+
+- docs-only 复验；未新增功能；尚余 2 个自动轮后到 120 上限。
