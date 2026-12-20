@@ -3517,7 +3517,7 @@
 - dump：安装插件包 @[72,418][279,479]、说明 @[72,495][648,636]、取消 @[414,789][485,842]、安装 @[549,789][620,842]；
   目视 placeholder/标题/说明/按钮完整无裁切。
 - 恢复 font1.0/wm/density/night 确认。ACCEPT-DARK-THEME 更新 dark35 PNG。无代码改动；README v0.233.0/第236轮 + 屏数；
-  v0.233.0（versionCode 234）bump + CHANGELOG，待发版。
+  v0.233.0（versionCode 234）已发布：workflow run `50592167557` 成功；latest manifest 指向 0.233.0（code 234，size 11,760,522，sha256 22265c57…）。
 
 ### 未做 / 限制
 
