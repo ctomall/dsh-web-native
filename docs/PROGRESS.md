@@ -3371,3 +3371,19 @@
 ### 未做 / 限制
 
 - 小屏1.3dark 只剩 dialog/keyboard 未测；错误态/无障碍 pending；键条需横滑查看右边按键。
+
+## 2026-12-20 · 第 114/120 轮（第 226 轮）— 小屏+1.3+dark dialog/keyboard，发现并修 composer 发送键被挤出（v0.223.0）
+
+### 本轮完成
+
+- wm720x1280+density320+font1.3+night yes → 重启 → 摘要 [108,491]/2项 → tap350,525 → dark/33-tool-details-small-1.3.png：
+  工具调用详情@[68,112]/复制[462,95]/关闭[557,95]/搜索@[189,220]/读取@[189,721] 完整无裁切。
+- keyevent4 → tap composer 300,1060 → 键盘弹出；旧 dark/34 + dump 发现发送按钮被挤出（无发送消息节点）。
+  修 ChatScreen ComposerCard 底 Row：Spacer(weight1f)+ModelTrigger → Box(weight1f, CenterEnd){ModelTrigger}。重装验证后 dump：
+  添加文件[64,606][96,638]、访问模式[128,606][160,638]、DeepSeek-V4.1-Flash[244,596][554,649]、发送消息[610,606][642,638]；
+  覆盖 dark/34。恢复正常状态；普通字号 UI 冒烟重跑 13 PASS。
+- 文档 COMPOSER-SEND-BUTTON-EXTREME.md + ACCEPT-DARK-THEME 26轮；README v0.223.0/code224；v0.223.0（versionCode 224）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 只验证 small+1.3dark 的 keyboard；更极端字号/更短屏未测；无新增单测；其它 pending 未动。

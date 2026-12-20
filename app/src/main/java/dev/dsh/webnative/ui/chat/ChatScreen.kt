@@ -3138,8 +3138,9 @@ private fun ComposerCard(
             }
             Spacer(Modifier.width(8.dp))
             PermissionTrigger(state.permission, state.permissionMenuOpen, onPermissionClick)
-            Spacer(Modifier.weight(1f))
-            ModelTrigger(state.selectedModel, state.modelMenuOpen, onModelClick)
+            Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
+                ModelTrigger(state.selectedModel, state.modelMenuOpen, onModelClick)
+            }
             Spacer(Modifier.width(16.dp))
             SendButton(enabled = state.canSend || isSending || hasPendingUploads, isSending = isSending, onClick = onSend)
         }

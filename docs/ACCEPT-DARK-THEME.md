@@ -224,3 +224,19 @@
 - 目视无文字重叠/裁切异常；恢复 font1.0 + wm reset→1080x2400 + density reset→420 + night no + 重启确认。
 - dark PNG 现 **32**；小屏+1.3+dark 覆盖 chat/sidebar/settings/plugins/automation/right-sidebar/files/terminal。
   dialog/keyboard 的极端组合仍未测（dialog 可用轨迹/摘要路径复测，keyboard 以真实 Gboard 为准）。
+
+## 第 226 轮补测 + 修复（v0.223.0）：小屏+1.3+dark dialog / keyboard，发现并修发送按钮被挤出
+
+- wm720x1280 + density320 + font1.3 + night yes → 重启 → dump 摘要 `已搜索代码，已读取文件等 @[108,491][562,556]` /
+  `2 项 › @[562,500][642,547]` → tap (350,525) → `dark/33-tool-details-small-1.3.png`：
+  `工具调用详情 @[68,112][316,173]`、`复制 CLICK @[462,95][557,191]`、`关闭 CLICK @[557,95][653,191]`、
+  `搜索 @[189,220][238,254]`、`读取 @[189,721][238,755]`；dialog 完整显示，无裁切。
+- keyevent 4 关 dialog → tap composer (300,1060) → 键盘弹出，EditText 上移到 [60,470][658,566]。
+  **旧截图（dark/34）发现发送按钮消失**：当时 dump 无 `发送消息` 节点。→ 属极端字号 composer 布局 bug。
+- 修 `ChatScreen.kt` ComposerCard 底 Row：`Spacer(weight(1f)) + ModelTrigger` → `Box(weight(1f), CenterEnd){ ModelTrigger }`，
+  让模型标签在剩余宽内 ellipsis，尾部 32dp 发送按钮不再被挤出（docs/COMPOSER-SEND-BUTTON-EXTREME.md）。
+- 修复后 dump：`添加文件或调用指令 @[64,606][96,638]`、`访问模式…@[128,606][160,638]`、
+  `DeepSeek-V4.1-Flash @[244,596][554,649]`、**`发送消息 @[610,606][642,638]`**；覆盖 dark/34 截图后目视右侧蓝色发送键回归。
+- 恢复 font1.0 + wm reset→1080x2400 + density reset→420 + night no + 重启确认。
+- dark PNG 现 **34**；小屏+1.3+dark 覆盖 chat/sidebar/settings/plugins/automation/right-sidebar/files/terminal/dialog/keyboard
+  （整张矩阵完成）。错误态/无障碍仍 pending。
