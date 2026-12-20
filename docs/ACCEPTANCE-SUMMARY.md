@@ -1,4 +1,4 @@
-# 验收总览（第 257 轮，v0.254.0 起）
+# 验收总览（第 262 轮，v0.259.0 起）
 
 ## 结论
 
@@ -9,9 +9,10 @@
 
 - 48 条 JVM 单测（含 ToolDetailFormattingTest 3 条 + TerminalCtrlKeyTest 1 条）、`:app:assembleDebug`、`:app:lintDebug` 通过。
 - 每轮一版本：SemVer minor +1，versionCode +1；GitHub Actions 自动签名 APK + update.json；app 内检查更新/下载/安装。
-- 最近发布：v0.253.0 / code 254（run `50623623203`，sha256 `187513b2…`，size 11,776,906）；上一版 v0.252.0 / code 253。
+- 最近发布：v0.258.0 / code 259（run `50627410344`，sha256 `61750649…`，size 11,776,906）；上一版 v0.257.0 / code 258。
   v0.250 host 注入 pnpm；v0.252 本地 dshprobe bundle 真机 install applied/installed1→remove applied/installed0；
-  v0.253 UI 冒烟适配 host 重启后的终端/cwd → 14 PASS。
+  v0.253 UI 冒烟适配 host 重启后的终端/cwd → 14 PASS；v0.256 安装对话框加 saveExact「保存精确版本」；
+  v0.257 双选项极端组合小屏1.3dark 截图；v0.258 saveExact 后 UI 冒烟 14 PASS 回归。
   v0.245.0 刷新 FINAL-VERIFICATION：最终重跑 UI 冒烟 14 PASS（含 read-image-preview），emulator font1.0/1080x2400/420/night no，git v0.244.0 clean。
   复启：120 轮上限已解除 → maxGoalRounds 140；v0.230.0 加 installBundle API + 安装对话框（空校验/取消真机），
   v0.231.0 真实调用无效 spec 得到 host application=failed（缺 pnpm）后修正误当成功、dialog 显示 `安装失败（install / failed / exit 1）`；

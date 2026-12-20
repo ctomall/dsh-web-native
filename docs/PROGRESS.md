@@ -3879,3 +3879,16 @@
 ### 未做 / 限制
 
 - docs-only 回归；8 pending 未完成；goal active（149/160）。
+
+## 2026-12-20 · 第 150/160 轮（第 262 轮）— 验收总览/交接同步 v0.258.0（v0.259.0，docs-only）
+
+### 本轮完成
+
+- ACCEPTANCE-SUMMARY 头部→第262轮；最近发布→v0.258.0/code259（run 50627410344，sha 61750649…，size 11,776,906）；
+  补 v0.256 saveExact UI / v0.257 双选项小屏1.3dark / v0.258 UI冒烟14 PASS。
+- HANDOFF 头部→第262轮/v0.259.0；状态→v0.258.0/code259；README v0.259.0/第262轮；无代码改动；
+  v0.259.0（versionCode 260）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 同步；8 pending 未完成；goal active（150/160）。
