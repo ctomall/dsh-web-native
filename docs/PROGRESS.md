@@ -4059,7 +4059,7 @@
 - 新构建安装后 logcat：pluginInventory/list ok: entries239 enabled208 managementAvailable=true **readOnly=0**；普通行回归正常
   （本机插件239/已启用208/未启用31、插件包29/已启用2/已安装0）。
 - docs/PLUGIN-READONLY.md；ACCEPTANCE gap-plugins 更新；README v0.271.0/第274轮；ui-smoke 重跑 16 PASS行 exit0；
-  v0.271.0（versionCode 272）bump + CHANGELOG，待发版。
+  v0.271.0（versionCode 272）已发布：workflow run `50642951412` 成功；latest manifest 0.271.0（code 272，size 11,854,002，sha256 e2c1ee47…）。
 
 ### 未做 / 限制
 
