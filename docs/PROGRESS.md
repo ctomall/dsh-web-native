@@ -3634,7 +3634,7 @@
 - ACCEPTANCE-SUMMARY 头部→第244轮；最近发布→v0.240.0/code241（run 50597567686，sha 7f673ae7…，size 11,776,906）；
   补 v0.237 启用选项 / v0.238 removeBundle 未实测 / v0.239 QA-240 / v0.240 极端对话框复测。
 - HANDOFF 头部→第244轮/v0.241.0；发布现状→v0.240.0/code241；README v0.241.0/第244轮 + HANDOFF 刷新文字；
-  无代码改动；v0.241.0（versionCode 242）bump + CHANGELOG，待发版。
+  无代码改动；v0.241.0（versionCode 242）已发布：workflow run `50598156698` 成功；latest manifest 0.241.0（code 242，size 11,776,906，sha256 518a3467…）。
 
 ### 未做 / 限制
 
