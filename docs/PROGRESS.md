@@ -3727,7 +3727,7 @@
 
 - ACCEPTANCE-SUMMARY 头部→第251轮；最近发布→v0.247.0/code248（run 50603105991，sha e86c3523…，size 11,776,906）。
 - HANDOFF 头部→第251轮/v0.248.0；截至第250轮 v0.247.0/code248；STATUS-140 最新已发布→v0.247.0、goal 到此139/140；
-  README v0.248.0/第251轮；无代码改动；v0.248.0（versionCode 249）bump + CHANGELOG，待发版。
+  README v0.248.0/第251轮；无代码改动；v0.248.0（versionCode 249）已发布：workflow run `50603584521` 成功；latest manifest 0.248.0（code 249，size 11,776,906，sha256 ccdedb7d…）。
 
 ### 未做 / 限制
 
