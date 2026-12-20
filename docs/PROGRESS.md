@@ -4312,7 +4312,7 @@
 ### 本轮完成
 
 - TiffDecoder 支持压缩8/32946(InflaterInputStream)与32773(PackBits)；tag317 predictor2水平差分按行还原；仍8bit chunky灰度/RGB。
-- 新 TiffCompressionTest 2条（PackBits RGB、Deflate+predictor2）→ **61单测**；TIFF-PREVIEW/ACCEPTANCE 更新；README v0.294.0/第297轮；v0.294.0（versionCode 295）bump + CHANGELOG，待发版。
+- 新 TiffCompressionTest 2条（PackBits RGB、Deflate+predictor2）→ **61单测**；TIFF-PREVIEW/ACCEPTANCE 更新；README v0.294.0/第297轮；v0.294.0（versionCode 295）已发布：workflow run `50691390474` 成功；latest manifest 0.294.0（code 295，size 11854006，sha256 ed177436…）。
 
 ### 未做 / 限制
 
