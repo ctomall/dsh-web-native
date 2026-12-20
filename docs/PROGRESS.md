@@ -4337,3 +4337,13 @@
 ### 未做 / 限制
 
 - 未在emulator重装签名APK；8 pending；goal active（186/200）。
+## 2026-12-21 · 复启后第 187/200 轮（第 300 轮）— 收口/交接/验收同步到最新 v0.296.0（v0.297.0，docs-only）
+
+### 本轮完成
+
+- CLOSEOUT/STATUS/HANDOFF/ACCEPTANCE 更新到第187轮、最新 v0.296.0/code297/run50692496586/sha0d2f4479/size11854006/pub2026-12-20T23:09:45Z；goal187/200 max200。
+- README v0.297.0/第300轮；无代码改动；v0.297.0（versionCode 298）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 同步；8 pending 未完成；goal active（187/200）。
