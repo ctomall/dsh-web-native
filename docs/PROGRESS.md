@@ -3297,3 +3297,18 @@
 ### 未做 / 限制
 
 - 仅 1 次 PASS；未新增断言；其它 pending 未动；goal 保持 active。
+
+## 2026-12-20 · 第 109/120 轮（第 221 轮）— 修复小屏+1.3 plugins header 副标题裁切（v0.218.0）
+
+### 本轮完成
+
+- 218/219之后补测 plugins 极端组合发现副标题「安装、启用和配置插件」被裁切：PluginsHeader Box 固定 height(80.dp)。
+- 改 PluginsContent：import heightIn；Box height(80.dp) → heightIn(min=80.dp)（1.0 字号仍80dp）。
+- 真机：安装 → 小屏1.3dark → 插件(120,270) → dump 副标题 @[40,229][373,256] 高27 → 修复后 @[40,229][373,282] 高53；
+  本机插件 y452→478；截图 dark/27-plugins-small-1.3.png 覆盖后目视副标题完整；恢复 1.0/wm/density/night 确认。
+- 文档 PLUGINS-HEADER-HEIGHT.md + ACCEPT-DARK-THEME 第221轮；README v0.218.0/code219；v0.218.0（versionCode 219）bump +
+  CHANGELOG，待发版；48 单测 build/lint。
+
+### 未做 / 限制
+
+- 只验证小屏1.3dark plugins；未逐一排查其它页固定高度 header；无新增测试；其它 pending 未动。

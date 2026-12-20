@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -401,7 +402,7 @@ fun PluginsContent(
 
 @Composable
 private fun PluginsHeader(onRefresh: () -> Unit = {}) {
-    Box(Modifier.fillMaxWidth().padding(horizontal = 20.dp).height(80.dp)) {
+    Box(Modifier.fillMaxWidth().padding(horizontal = 20.dp).heightIn(min = 80.dp)) {
         Column(Modifier.align(Alignment.TopStart).padding(top = 28.dp)) {
             Text("插件", color = DshColors.labelPrimary, fontSize = 20.sp, lineHeight = 28.sp, fontWeight = FontWeight.Medium)
             Spacer(Modifier.height(4.dp))

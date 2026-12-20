@@ -169,3 +169,13 @@
   截图 `dark/26-settings-small-1.3-tabs-scrolled.png` 目视完整「Agent 预设」+ 远程连接，无裁切。
 - 初始截图 `dark/25-settings-small-1.3.png` 已用修复后构建覆盖（初始 viewport 仍只露部分 tab，是横滚正常行为）。
 - 恢复 font1.0 + wm reset→1080x2400 + density reset→420 + night no + 重启并确认。仍只有部分页极端组合 tested。
+
+## 第 221 轮修复（v0.218.0）：小屏+1.3 下 plugins header 副标题裁切
+
+- 218/219之后补测 plugins 极端组合发现：`安装、启用和配置插件` 副标题被裁切（旧 `dark/27` 只露上半），
+  根因是 `PluginsHeader` Box 固定 `height(80.dp)`，1.3 字号的 lineHeight 超 52dp 可用高度。
+- 改 `PluginsContent.kt`：import heightIn；`Box(...height(80.dp))` → **`heightIn(min = 80.dp)`**（1.0 字号时内容恰好 80dp，不改变）。
+- 真机：wm720x1280+density320+font1.3+night yes → 插件 (120,270)：dump 旧副标题 @[40,229][373,256] 高27（裁切）→
+  修复后 `@[40,229][373,282]` 高53 完整；`本机插件…` 从 y452 下移到 y478；截图 `dark/27-plugins-small-1.3.png` 覆盖，
+  目视副标题完整、搜索/计数/列表/开关正常。
+- 恢复 font1.0 + wm reset→1080x2400 + density reset→420 + night no + 重启确认。详见 PLUGINS-HEADER-HEIGHT.md。
