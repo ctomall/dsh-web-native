@@ -3848,7 +3848,7 @@
   PluginsContent addExact 状态（打开重置 false）、PluginInstallDialog 第二勾选行「保存精确版本：是/否」。
 - 真机 light/1.0：dump 安装后启用：是@[230,1276][477,1315] + 保存精确版本：否@[230,1351][513,1404]；
   tap300,1377 → dump 保存精确版本：是；截图 plugin-install-dialog-1080.png 覆盖双选项；重启回 chat（默认应回否）。
-- 文档 PLUGIN-INSTALL-DIALOG.md 追加；README v0.256.0/第259轮；v0.256.0（versionCode 257）bump + CHANGELOG，待发版。
+- 文档 PLUGIN-INSTALL-DIALOG.md 追加；README v0.256.0/第259轮；v0.256.0（versionCode 257）已发布：workflow run `50625645510` 成功；latest manifest 0.256.0（code 257，size 11,776,906，sha256 50047882…）。
 
 ### 未做 / 限制
 
