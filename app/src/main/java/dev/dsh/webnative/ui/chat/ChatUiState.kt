@@ -166,6 +166,19 @@ data class ChatUiState(
     val goalMaxRounds: Int = 0,
     val goalRoundsStarted: Int = 0,
 ) {
+    companion object {
+        /**
+         * Real launch state: never show the frozen screenshot fixture while the
+         * host is still loading. Only the startup overlay should be visible.
+         */
+        fun startup(): ChatUiState = ChatUiState(
+            title = "",
+            timeline = emptyList(),
+            backendStatus = BackendStatus.Loading,
+            historyLoading = true,
+        )
+    }
+
     val canSend: Boolean get() = draft.isNotBlank()
 
     fun withDraft(value: String): ChatUiState = copy(draft = value)
@@ -197,6 +210,36 @@ data class ChatUiState(
             goalActivation = if (changed) null else goalActivation,
             goalMaxRounds = if (changed) 0 else goalMaxRounds,
             goalRoundsStarted = if (changed) 0 else goalRoundsStarted,
+        )
+    }
+
+    /**
+     * Adopt a session list fetched by the host. When the selection changes,
+     * drop any old (or SampleChat) timeline, projection, model and goal before
+     * the selected session's real history is loaded.
+     */
+    fun adoptSessionList(fetched: List<DshSessionSummary>, selectedId: String?): ChatUiState {
+        val chosen = fetched.firstOrNull { it.sessionId == selectedId }
+        val changed = selectedId != selectedSessionId
+        val reset = changed || selectedId == null
+        return copy(
+            sessions = fetched,
+            selectedSessionId = selectedId,
+            backendStatus = BackendStatus.Ready(fetched.size),
+            title = chosen?.title?.takeIf { it.isNotBlank() } ?: if (reset) "" else title,
+            goalObjective = chosen?.goalObjective ?: if (reset) null else goalObjective,
+            timeline = if (reset) emptyList() else timeline,
+            historyRecords = if (reset) emptyList() else historyRecords,
+            historyLoading = if (reset) selectedId != null else historyLoading,
+            historyError = if (reset) null else historyError,
+            projection = if (reset) null else projection,
+            selectedModel = if (reset) null else selectedModel,
+            goalId = if (reset) null else goalId,
+            goalRevision = if (reset) 0 else goalRevision,
+            goalPhase = if (reset) null else goalPhase,
+            goalActivation = if (reset) null else goalActivation,
+            goalMaxRounds = if (reset) 0 else goalMaxRounds,
+            goalRoundsStarted = if (reset) 0 else goalRoundsStarted,
         )
     }
 

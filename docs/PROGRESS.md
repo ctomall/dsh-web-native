@@ -3892,3 +3892,24 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未完成；goal active（150/160）。
+
+## 2026-12-20 · 用户反馈修复（第 263 轮）— 启动不再显示 SampleChat 假停止态 + 启动动画/图标（v0.260.0）
+
+### 本轮完成
+
+- 根因：ChatScreen 默认 initialState=ChatUiState() 是 SampleChat（Stopped/Error + 假 goal）；session/list 成功只 copy 标题/ID
+  不清旧 timeline；GoalBar/StatsDock 用 SampleChat 兜底 → 标题真实但内容假停止。
+- ChatUiState.startup() 空 timeline/title + Loading + historyLoading；ChatScreen 默认/DshWebNativeApp 显式用它；
+  adoptSessionList(fetched,selected) 在选中变化/未选中时清 timeline/history/projection/model/goals，相同选中刷新保留；
+  session/list 失败 historyLoading=false+historyError+“点此重试”（新增 sessionListToken，重试同时 refreshToken+sessionListToken）。
+- GoalBar 仅在 goalObjective != null；StatsDock 仅 projection != null 且去掉硬编码 2轮64步/7.6M/17%；catalog 加载后无模型时默认第一个模型
+  （真机显示 DeepSeek-V4.1-Flash 而非请选择模型）。
+- 新 StartupAnimation.kt：DSH 渐变标+脉动光环+DeepSeek Harness/正在恢复工作区+进度条+fade，约2.35s；全局 overlay semantics
+  DSH 启动动画。新增 launcher adaptive/legacy icon（DSH 渐变）+ Manifest icon/roundIcon + values-v31 splash 背景/图标。
+- 验证：51 单测（+3）、assembleDebug、lintDebug；真机轮询帧（系统 splash 改成 DSH 圆标→light/dark 动画帧→真实 OK 会话含模型/统计，
+  无假停止）；坏连接 59999 测试显示加载失败+重试试，无假内容，备份恢复连接；ui-smoke waits4000→5500 后 **14 PASS**。
+- docs/STARTUP-FIX.md + 3 张 startup 截图；README v0.260.0/第263轮；v0.260.0（versionCode 261）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 未点击失败态重试恢复在线；未测 release 系统 splash 外观/小屏动画；8 pending 未变。

@@ -1,4 +1,4 @@
-// UI smoke automation: adb + uiautomator dump assertions for the fixed emulator.
+﻿// UI smoke automation: adb + uiautomator dump assertions for the fixed emulator.
 // Usage: node tools/ui-smoke.mjs [emulator-5556]
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
@@ -51,7 +51,7 @@ async function main() {
   console.log(`device=${serial} adb=${adb}`);
   // 1) chat after cold restart
   restart();
-  await sleep(4000);
+  await sleep(5500);
   check('chat', dump(), ['text="对话"', 'text="轨迹"', 'text="OK"']);
   // 2) left sidebar
   tap(69, 66);
@@ -59,13 +59,13 @@ async function main() {
   check('left-sidebar', dump(), ['text="插件"', 'text="自动化任务"', 'text="新会话"', 'text="工作区"']);
   // 3) right sidebar from fresh chat
   restart();
-  await sleep(4000);
+  await sleep(5500);
   tap(1011, 66);
   await sleep(1200);
   check('right-sidebar-start', dump(), ['text="工作区文件"', 'text="新建终端"', 'text="更多工具"']);
   // 4) plugins page (search list summary)
   restart();
-  await sleep(4000);
+  await sleep(5500);
   tap(69, 66);
   await sleep(650);
   tap(150, 360);
@@ -73,7 +73,7 @@ async function main() {
   check('plugins', dump(), ['本机插件', '插件包', '已启用']);
   // 5) settings via left sidebar 更多 menu
   restart();
-  await sleep(4000);
+  await sleep(5500);
   tap(69, 66);
   await sleep(650);
   tap(145, 2332);
@@ -84,7 +84,7 @@ async function main() {
   check('settings', dump(), ['text="设置"', 'text="通用设置"', 'text="模型"', 'text="Agent 预设"', 'text="语言"']);
   // 6) automation page
   restart();
-  await sleep(4000);
+  await sleep(5500);
   tap(69, 66);
   await sleep(650);
   tap(200, 450);
@@ -92,7 +92,7 @@ async function main() {
   check('automation', dump(), ['text="自动化任务"', 'text="新建"', 'text="已开启"', 'text="已暂停"']);
   // 7) workspace files list (right sidebar → 工作区文件)
   restart();
-  await sleep(4000);
+  await sleep(5500);
   tap(1011, 66);
   await sleep(1200);
   tap(500, 930);
@@ -100,7 +100,7 @@ async function main() {
   check('files', dump(), ['text="文件"', 'text="__pycache__"', '搜索文件']);
   // 8) running terminal attach (right sidebar → running e432167d card)
   restart();
-  await sleep(4000);
+  await sleep(5500);
   tap(1011, 66);
   await sleep(1200);
   const terminalSidebar = dump();
@@ -117,7 +117,7 @@ async function main() {
   check('terminal', dump(), ['Microsoft Windows', 'Ctrl+C', '关闭终端标签']);
   // 9) trajectory tab → tool call detail dialog (read badge)
   restart();
-  await sleep(4000);
+  await sleep(5500);
   tap(230, 160);
   await sleep(800);
   tap(60, 685);
@@ -125,7 +125,7 @@ async function main() {
   check('trajectory-tool-detail', dump(), ['工具调用详情', '读取', '复制', '关闭']);
   // 10) chat process summary → ToolDetailsDialog → 复制/已复制
   restart();
-  await sleep(4000);
+  await sleep(5500);
   const chatXml = dump();
   check('chat-process-summary', chatXml, ['已搜索代码', '2 项 ›']);
   // Conversation grew after the read_image test; find the latest 2-item summary
@@ -143,7 +143,7 @@ async function main() {
   check('tool-details-copied', dump(), ['已复制']);
   // 11) read_image tool result → image attachment preview
   restart();
-  await sleep(4000);
+  await sleep(5500);
   const readImageChat = dump();
   const readImagePoint = boundsOfText(readImageChat, '4 项 ›');
   if (readImagePoint) {

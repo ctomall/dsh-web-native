@@ -151,7 +151,7 @@ import java.util.Locale
 @Composable
 fun ChatScreen(
     modifier: Modifier = Modifier,
-    initialState: ChatUiState = ChatUiState(),
+    initialState: ChatUiState = ChatUiState.startup(),
 ) {
     val scrollState = rememberScrollState()
     var ui by remember { mutableStateOf(initialState) }
@@ -159,6 +159,7 @@ fun ChatScreen(
     val context = LocalContext.current
     var connection by remember { mutableStateOf(DshConnectionStore.load(context)) }
     var refreshToken by remember { mutableStateOf(0) }
+    var sessionListToken by remember { mutableStateOf(0) }
     var sendingSessionId by remember { mutableStateOf<String?>(null) }
     val isSending = sendingSessionId != null && sendingSessionId == ui.selectedSessionId
     val composerScope = rememberCoroutineScope()
@@ -432,10 +433,13 @@ fun ChatScreen(
         }
     }
 
-    LaunchedEffect(connection) {
+    LaunchedEffect(connection, sessionListToken) {
         val currentConnection = connection
         if (currentConnection == null) {
-            ui = ui.copy(backendStatus = BackendStatus.NotConfigured)
+            ui = ui.copy(
+                backendStatus = BackendStatus.NotConfigured,
+                historyLoading = false,
+            )
             return@LaunchedEffect
         }
         ui = ui.copy(backendStatus = BackendStatus.Loading)
@@ -454,19 +458,16 @@ fun ChatScreen(
                 ?: fetched.firstOrNull { !it.title.isNullOrBlank() }?.sessionId
                 ?: fetched.firstOrNull()?.sessionId
             Log.i("DshBackend", "session/list selected=$selected restoredLast=${savedId != null && selected == savedId}")
-            val selectedSummary = fetched.firstOrNull { it.sessionId == selected }
-            ui = ui.copy(
-                sessions = fetched,
-                selectedSessionId = selected,
-                backendStatus = BackendStatus.Ready(fetched.size),
-                title = selectedSummary?.title ?: ui.title,
-                goalObjective = selectedSummary?.goalObjective ?: ui.goalObjective,
-            )
+            ui = ui.adoptSessionList(fetched, selected)
         runCatching { DshApiClient(currentConnection).modelsCatalog() }.onSuccess { models ->
             if (models.isNotEmpty()) {
                 modelCatalog = models
                 modelsFallback = false
-                ui = ui.copy(availableModels = models.map { it.displayName }.distinct())
+                val labels = models.map { it.displayName }.distinct()
+                ui = ui.copy(
+                    availableModels = labels,
+                    selectedModel = ui.selectedModel ?: labels.firstOrNull(),
+                )
             }
             Log.i("DshBackend", "models/catalog ok: ${models.size} models")
             }.onFailure { t ->
@@ -474,7 +475,11 @@ fun ChatScreen(
             }
         } catch (t: Throwable) {
             Log.w("DshBackend", "session/list failed: ${t.javaClass.simpleName}: ${t.message}")
-            ui = ui.copy(backendStatus = BackendStatus.Failed(t.message ?: "连接 DSH 失败"))
+            ui = ui.copy(
+                backendStatus = BackendStatus.Failed(t.message ?: "连接 DSH 失败"),
+                historyLoading = false,
+                historyError = t.message ?: "连接 DSH 失败",
+            )
         }
     }
 
@@ -588,7 +593,11 @@ fun ChatScreen(
             if (models.isNotEmpty()) {
                 modelCatalog = models
                 modelsFallback = false
-                ui = ui.copy(availableModels = models.map { it.displayName }.distinct())
+                val labels = models.map { it.displayName }.distinct()
+                ui = ui.copy(
+                    availableModels = labels,
+                    selectedModel = ui.selectedModel ?: labels.firstOrNull(),
+                )
             }
             Log.i("DshBackend", "models/catalog refresh ok: ${models.size} models")
         }.onFailure { t ->
@@ -618,7 +627,11 @@ fun ChatScreen(
                 if (fallback.isNotEmpty()) {
                     modelCatalog = fallback
                     modelsFallback = true
-                    ui = ui.copy(availableModels = fallback.map { it.displayName }.distinct())
+                    val labels = fallback.map { it.displayName }.distinct()
+                    ui = ui.copy(
+                        availableModels = labels,
+                        selectedModel = ui.selectedModel ?: labels.firstOrNull(),
+                    )
                     ui.projection?.selectedModelId?.let { id ->
                         fallback.firstOrNull { it.modelId == id }?.displayName?.let { label ->
                             ui = ui.copy(selectedModel = label)
@@ -682,7 +695,7 @@ fun ChatScreen(
                 permission = permissionModeFromWire(projection.permission) ?: ui.permission,
                 selectedModel = projection.selectedModelId?.let { id ->
                     modelCatalog.firstOrNull { it.modelId == id }?.displayName ?: id
-                } ?: ui.selectedModel,
+                } ?: ui.selectedModel ?: modelCatalog.firstOrNull()?.displayName,
                 goalId = projection.goalId,
                 goalRevision = projection.goalRevision,
                 goalPhase = projection.goalPhase,
@@ -1056,6 +1069,7 @@ fun ChatScreen(
                                     .clickable {
                                         ui = ui.copy(historyLoading = true, historyError = null)
                                         refreshToken += 1
+                                        sessionListToken += 1
                                     }
                                     .padding(horizontal = 8.dp, vertical = 4.dp),
                             )
@@ -2880,7 +2894,7 @@ private fun ChatComposer(
         if (mentionFiles.isNotEmpty() || mentionSessions.isNotEmpty() || mentionError != null) {
             MentionPickerCard(mentionFiles, mentionSessions, mentionError, onMentionPick)
         }
-        if ((state.goalObjective != null || state.sessions.isEmpty()) && state.goalPhase != "complete") {
+        if (state.goalObjective != null && state.goalPhase != "complete") {
             GoalBar(
                 objective = state.goalObjective,
                 phase = state.goalPhase,
@@ -3176,10 +3190,12 @@ private fun InputBar(
             onSend = onSend,
             hasPendingUploads = hasPendingUploads,
         )
-        StatsDock(
-            projection = state.projection,
-            modifier = Modifier.fillMaxWidth().height(26.dp).padding(top = 4.dp).padding(horizontal = 16.dp),
-        )
+        if (state.projection != null) {
+            StatsDock(
+                projection = state.projection,
+                modifier = Modifier.fillMaxWidth().height(26.dp).padding(top = 4.dp).padding(horizontal = 16.dp),
+            )
+        }
     }
 }
 
@@ -3959,11 +3975,10 @@ private val CheckMark: ImageVector by lazy {
 
 @Composable
 private fun StatsDock(projection: DshProjectionSummary? = null, modifier: Modifier = Modifier) {
-    val cycles = projection?.let { "${it.turns} 轮 ${it.steps} 步 · ${it.tokensPerSecond} tok/s" }
-        ?: "2 轮 64 步 · 289 tok/s"
-    val tokens = projection?.let { "${compactTokens(it.totalTokens)} tok · 缓存命中 ${it.cacheHitPercent}%" }
-        ?: "7.6M tok · 缓存命中 98%"
-    val contextPercent = projection?.contextPercent ?: 17
+    if (projection == null) return
+    val cycles = "${projection.turns} 轮 ${projection.steps} 步 · ${projection.tokensPerSecond} tok/s"
+    val tokens = "${compactTokens(projection.totalTokens)} tok · 缓存命中 ${projection.cacheHitPercent}%"
+    val contextPercent = projection.contextPercent
     ShrinkRow(
         gap = 12.dp,
         fixedCount = 1,

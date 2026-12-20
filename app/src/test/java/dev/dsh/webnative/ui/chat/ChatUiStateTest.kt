@@ -1,6 +1,7 @@
 package dev.dsh.webnative.ui.chat
 
 import dev.dsh.webnative.data.DshSessionSummary
+import dev.dsh.webnative.data.BackendStatus
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -202,5 +203,45 @@ class ChatUiStateTest {
         val base = ChatUiState(selectedSessionId = "a", goalActivation = "armed")
         assertEquals("armed", base.selectSession("a").goalActivation)
         assertEquals(null, base.selectSession("b").goalActivation)
+    }
+
+    @Test
+    fun startupStateHasNoFakeStoppedConversationOrGoal() {
+        val startup = ChatUiState.startup()
+        assertTrue(startup.timeline.isEmpty())
+        assertTrue(startup.sessions.isEmpty())
+        assertEquals("", startup.title)
+        assertEquals(null, startup.goalObjective)
+        assertEquals(BackendStatus.Loading, startup.backendStatus)
+        assertTrue(startup.historyLoading)
+    }
+
+    @Test
+    fun adoptingFirstSessionDropsSampleChatTimelineAndError() {
+        fun summary(id: String, title: String) = DshSessionSummary(
+            sessionId = id, title = title, cwd = null, updatedAt = 0, running = false,
+            blank = false, agentPreset = null, goalObjective = null,
+        )
+        val oldSample = ChatUiState()
+        assertTrue(oldSample.timeline.any { it is ChatTimelineItem.Error })
+        val adopted = oldSample.adoptSessionList(listOf(summary("s1", "真实会话")), "s1")
+        assertEquals("s1", adopted.selectedSessionId)
+        assertEquals("真实会话", adopted.title)
+        assertTrue(adopted.timeline.isEmpty())
+        assertTrue(adopted.historyRecords.isEmpty())
+        assertTrue(adopted.historyLoading)
+        assertEquals(null, adopted.historyError)
+        assertEquals(null, adopted.selectedModel)
+        assertEquals(BackendStatus.Ready(1), adopted.backendStatus)
+    }
+
+    @Test
+    fun adoptingEmptySessionListDoesNotLeavePendingLoadingOrGoal() {
+        val adopted = ChatUiState().adoptSessionList(emptyList(), null)
+        assertEquals(null, adopted.selectedSessionId)
+        assertEquals("", adopted.title)
+        assertTrue(adopted.timeline.isEmpty())
+        assertEquals(null, adopted.goalObjective)
+        assertFalse(adopted.historyLoading)
     }
 }
