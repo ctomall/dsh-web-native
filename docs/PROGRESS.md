@@ -4201,7 +4201,7 @@
 ### 本轮完成
 
 - STATUS-180/CLOSEOUT-180 更新到第173轮、最新 v0.282.0/code283/run50656056766/sha63a81e77；goal roundsStarted173/max180；
-  CLOSEOUT v0.282 条目、update缓存02820；README v0.283.0/第286轮；无代码改动；v0.283.0（versionCode 284）bump + CHANGELOG，待发版。
+  CLOSEOUT v0.282 条目、update缓存02820；README v0.283.0/第286轮；无代码改动；v0.283.0（versionCode 284）已发布：workflow run `50656615300` 成功；latest manifest 0.283.0（code 284，size 11854006，sha256 4cf8099d…）。
 
 ### 未做 / 限制
 
