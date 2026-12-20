@@ -1,4 +1,4 @@
-# 验收总览（第 229 轮，v0.226.0 起）
+# 验收总览（第 235 轮，v0.232.0 起）
 
 ## 结论
 
@@ -9,7 +9,10 @@
 
 - 48 条 JVM 单测（含 ToolDetailFormattingTest 3 条 + TerminalCtrlKeyTest 1 条）、`:app:assembleDebug`、`:app:lintDebug` 通过。
 - 每轮一版本：SemVer minor +1，versionCode +1；GitHub Actions 自动签名 APK + update.json；app 内检查更新/下载/安装。
-- 最近发布：v0.225.0 / code 226（run `50578754961`，sha256 `3f02825a…`）；上一版 v0.224.0 / code 225；再前 v0.218-0.223 为小屏+1.3 布局修复/验收。
+- 最近发布：v0.231.0 / code 232（run `50590695661`，sha256 `5f29557f…`）；上一版 v0.230.0 / code 231。
+  复启：120 轮上限已解除 → maxGoalRounds 140；v0.230.0 加 installBundle API + 安装对话框（空校验/取消真机），
+  v0.231.0 真实调用无效 spec 得到 host application=failed（缺 pnpm）后修正误当成功、dialog 显示 `安装失败（install / failed / exit 1）`；
+  仍无成功安装证据。v0.218-0.223 为小屏+1.3 布局修复/验收。
   v0.224.0 APK 独立校验通过（QA-228：SHA256 d5504637… / 11,760,522 bytes、证书 CN=DSH Web Native、aapt2 225/0.224.0）。
   发布产物独立校验（v0.204.0 APK）：SHA256 66e4a554… / 11,760,522 bytes 与 manifest 一致、apksigner 证书 CN=DSH Web Native、aapt2 包版本 205/0.204.0 — 见 `docs/QA-208.md`。
   注：第 204-209/211/212/215/217 为 docs-only；第 210 轮 Ctrl 失焦取消；v0.216-0.223 含小屏+1.3 settings tabs 宽、plugins header 高、automation filter 横滚、composer 发送键保留等修复。
@@ -50,7 +53,7 @@
 4. `gap-motion` / `accept-motion`：菜单 fade、tab、dialog、滚动等其它动效；正常时长/easing 未比对（5x 只是定性）。
 5. `gap-tools`：每类型独立卡；read_image 图像结果；终端/搜索专用视图；diff 高亮仅 helper 单测、复制未回读剪贴板。
 6. `accept-screens`：错误态未触发；其它页小屏 1.3+dark、无障碍、UI 自动化只覆盖文本 contains（不覆盖像素/动效）。
-7. `gap-plugins`：installBundle、removeBundle、添加插件、readOnlyReason。
+7. `gap-plugins`：v0.230.0 installBundle API + PluginInstallDialog（空校验/取消）；v0.231.0 无效 spec 真实失败路径（host 缺 pnpm、显示安装失败）。仍缺：成功安装证据、removeBundle、requestId 进度/取消、选项、文件选择器、readOnlyReason。
 
 ## 交付建议（下一接手）
 

@@ -3494,3 +3494,16 @@
 ### 未做 / 限制
 
 - 修复错误成功判定；removeBundle/成功安装/进度取消仍缺；48 单测/lint/build。
+
+## 2026-12-20 · 第 123/140 轮（第 235 轮）— 验收总览/交接同步插件安装进展（v0.232.0，docs-only）
+
+### 本轮完成
+
+- ACCEPTANCE-SUMMARY 头部→第235轮；最近发布→v0.231.0/code232（run 50590695661，sha 5f29557f…）；记复启 max140 与
+  v0.230/0.231 installBundle 对话框/失败判定进展；gap-plugins 仍缺成功安装/removeBundle 等。
+- HANDOFF 头部→第235轮/v0.232.0；发布现状→v0.231.0/code232；记录插件安装进展。
+- README v0.232.0/第235轮 + HANDOFF 链接文本；无代码改动；v0.232.0（versionCode 233）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 同步；8 pending 未完成；goal active（123/140）。
