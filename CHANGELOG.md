@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.261.0 — 2026-12-20
+
+- docs：ACCEPTANCE/HANDOFF/README 同步 v0.260.0/code261（run 50630511702, sha95aba0c1…, size11,854,002）：启动假停止修复、51 单测、启动动画/图标/系统 splash、UI冒烟14 PASS。无代码改动。
+
 ## v0.260.0 — 2026-12-20
 
 - 修复启动假停止：生产初值改 ChatUiState.startup()（空 timeline/标题/目标，Loading），session/list 成功用 adoptSessionList 清旧 SampleChat；失败显示加载失败+重试；GoalBar/StatsDock 不再渲染设计稿假目标/假统计；catalog 加载后自动选首个模型（真机 DeepSeek-V4.1-Flash）。新增 DSH 启动动画（渐变标/光环/标题/进度条/fade，约2.35s）+ adaptive/legacy launcher icon + Android12 splash theme。51单测、lint/build；真机正常/离线验证 + UI smoke 14 PASS（等待5500ms）。docs/STARTUP-FIX.md。

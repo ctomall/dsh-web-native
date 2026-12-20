@@ -3913,3 +3913,16 @@
 ### 未做 / 限制
 
 - 未点击失败态重试恢复在线；未测 release 系统 splash 外观/小屏动画；8 pending 未变。
+
+## 2026-12-20 · 第 151/160 轮（第 264 轮）— 启动修复后验收/交接同步 v0.260.0（v0.261.0，docs-only）
+
+### 本轮完成
+
+- ACCEPTANCE 头部→第264轮；最近发布→v0.260.0/code261（run 50630511702，sha95aba0c1…，size11,854,002）；
+  记 ChatUiState.startup/adoptSessionList/错误重试/默认模型/启动动画+launcher/splash/51单测/UI冒烟14。
+- HANDOFF 头部→第264轮/v0.261.0；状态→v0.260.0/code261；README v0.261.0/第264轮；无代码改动；
+  v0.261.0（versionCode 262）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 同步；8 pending 未完成；goal active（151/160）。
