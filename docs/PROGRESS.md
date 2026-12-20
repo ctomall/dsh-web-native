@@ -4382,7 +4382,7 @@
 ### 本轮完成
 
 - 新增 docs/STATUS-200.md：最新 v0.300/code301/run50695123837/sha fb0c2e3c；61单测；安装0.294debug/code295、ui-smoke16 PASS；180→191新增 ODS/readOnly原因/TIFF压缩真机；QA-295；8 pending/goal active191/200 max200；环境流程。
-- README 加 STATUS-200 入口；README v0.301.0/第304轮；无代码改动；v0.301.0（versionCode 302）bump + CHANGELOG，待发版。
+- README 加 STATUS-200 入口；README v0.301.0/第304轮；无代码改动；v0.301.0（versionCode 302）已发布：workflow run `50695716587` 成功；latest manifest 0.301.0（code 302，size 11854002，sha256 d87649e4…）。
 
 ### 未做 / 限制
 
