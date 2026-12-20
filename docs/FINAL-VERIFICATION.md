@@ -1,7 +1,7 @@
-# 最终复验（第 153/160 轮执行，收口至第160轮；2026-12-20，验证时 v0.262.0）
+﻿# 最终复验（第 153/160 轮执行，收口至第160轮；2026-12-20，验证时 v0.262.0）
 
 验证时已发布 **v0.262.0 / versionCode 263**（workflow `50632809868`，sha256 `eb2f5aa6…`，size 11,854,002）。
-收口时最新为 **v0.269.0 / versionCode 270**（workflow `50638743375`，sha256 `29cc002c…`，size 11,854,006，docs-only；
+后续最新 **v0.278.0 / versionCode 279**（workflow `50653314875`，sha256 `220e705f…`，size 11,854,006；安装后 ui-smoke 16 PASS行；57单测；
 第159轮在线重试实测后再 ui-smoke 16 PASS行；app 代码仍与验证时相同）。
 
 - 安装最新 debug APK 到 emulator-5556 并确认 `versionName=0.262.0-debug / versionCode=263`；系统配置 font_scale 1.0、

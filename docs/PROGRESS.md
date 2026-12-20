@@ -4152,3 +4152,14 @@
 ### 未做 / 限制
 
 - 仅单测+编译，未真机观察退格；宽字符/光标覆盖/完整VT模型仍未做；goal active（168/180）。
+## 2026-12-21 · 第 169/180 轮（第 282 轮）— 安装 v0.278 后 UI 冒烟回归 + 最新状态同步（v0.279.0，docs-only）
+
+### 本轮完成
+
+- 安装 v0.278.0-debug/code279 到 emulator-5556，重跑 node tools/ui-smoke.mjs → **UI-SMOKE PASSED exit0（16 PASS行）**；57单测/lint/build通过。
+- CLOSEOUT-160/STATUS-160/HANDOFF/ACCEPTANCE/FINAL-VERIFICATION 同步到最新 v0.278.0/code279/run50653314875/sha220e705f；补 v0.271 readOnly、v0.272 Registry、v0.273 keybar、v0.274 approvedBuilds、v0.276/0.277 TIFF真机、v0.278退格；54→57单测。
+- README v0.279.0/第282轮；无代码改动；v0.279.0（versionCode 280）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 同步+回归；8 pending 未完成；goal active（169/180）。

@@ -9,11 +9,11 @@
 
 - 48 条 JVM 单测（含 ToolDetailFormattingTest 3 条 + TerminalCtrlKeyTest 1 条）、`:app:assembleDebug`、`:app:lintDebug` 通过。
 - 每轮一版本：SemVer minor +1，versionCode +1；GitHub Actions 自动签名 APK + update.json；app 内检查更新/下载/安装。
-- 最近发布：v0.274.0 / code 275（run `50650374167`，sha256 `b7fe81b4…`，size 11,854,006）；上一版 v0.273.0 / code 274。
+- 最近发布：v0.278.0 / code 279（run `50653314875`，sha256 `220e705f…`，size 11,854,006）；上一版 v0.277.0 / code 278。
   v0.260.0 修复启动显示 SampleChat 假停止/假目标/假统计：ChatUiState.startup、adoptSessionList、错误重试、默认模型 + DSH 启动动画/图标；
   **51 单测**；UI 冒烟 16 PASS 行（14 原有功能段 + 2 条启动负向断言）；FINAL-VERIFICATION 第153轮刷新；
   v0.266.0 QA-265 独立下载校验公开 v0.265.0 APK：size/SHA256/aapt2/apksigner 自洽（QA-265.md）。
-  v0.269.0 实测停 host→错误态→重启 host→点重试约2s恢复真实 OK 会话，随后 ui-smoke 16 PASS行；goal roundsStarted160/160。
+  v0.269 重试实测恢复；v0.271 readOnly；v0.272 Registry；v0.273 终端键；v0.274 approvedBuilds；v0.276/0.277 TIFF 真机预览；v0.278 终端退格；57单测，安装v0.278后ui-smoke16 PASS行。
   v0.250 host 注入 pnpm；v0.252 本地 dshprobe bundle 真机 install applied/installed1→remove applied/installed0；
   v0.253 UI 冒烟适配 host 重启后的终端/cwd → 14 PASS；v0.256 安装对话框加 saveExact「保存精确版本」；
   v0.257 双选项极端组合小屏1.3dark 截图；v0.258 saveExact 后 UI 冒烟 14 PASS 回归。
