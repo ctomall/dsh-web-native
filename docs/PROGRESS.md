@@ -4332,7 +4332,7 @@
 ### 本轮完成
 
 - 下载 v0.295.0 APK size11,854,006 → SHA256 6540a936… 与 manifest 一致；aapt2 code296/0.295.0/target36/DSH Web Native/MainActivity；apksigner 有效、cert SHA dbcdeaef…。
-- 新增 docs/QA-295.md；README 文档列表加入口；README v0.296.0/第299轮；无代码改动；v0.296.0（versionCode 297）bump + CHANGELOG，待发版。
+- 新增 docs/QA-295.md；README 文档列表加入口；README v0.296.0/第299轮；无代码改动；v0.296.0（versionCode 297）已发布：workflow run `50692496586` 成功；latest manifest 0.296.0（code 297，size 11854006，sha256 0d2f4479…）。
 
 ### 未做 / 限制
 
