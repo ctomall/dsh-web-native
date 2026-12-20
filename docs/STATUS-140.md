@@ -5,11 +5,11 @@
 ## 当前状态
 
 - 仓库：`C:\Users\sdkmgj\Documents\deepseek-harness\default-workspace\dsh-web-android`（main），工作树 clean。
-- 最新已发布：**v0.246.0 / versionCode 247**（docs-only；tag `v0.246.0`；run `50602519819` 成功；
-  latest manifest 0.246.0 / code 247 / size 11,776,906 / sha256 `9d719825…` / 2026-12-20T08:38:03Z）。
+- 最新已发布：**v0.247.0 / versionCode 248**（docs-only；tag `v0.247.0`；run `50603105991` 成功；
+  latest manifest 0.247.0 / code 248 / size 11,776,906 / sha256 `e86c3523…` / 2026-12-20T08:43:45Z）。
 - 最近带 app 功能代码的发布：v0.237.0 安装后启用选项、v0.238.0 removeBundle API+确认框（未真机验证）。
 - 最近带工具/验收代码的发布：v0.242.0 UI 冒烟 bounds 点击加固、v0.243.0 UI 冒烟第 14 项 read-image-preview。
-- goal：`goal-6616c633-f33d-46c6-9282-cd02a78449bc`，active（120 上限已解除 → 140；到此 138/140）。
+- goal：`goal-6616c633-f33d-46c6-9282-cd02a78449bc`，active（120 上限已解除 → 140；到此 139/140）。
   **objective 未达成，不标 complete。**
 
 ## 质量门（最近验证）

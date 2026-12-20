@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.248.0 — 2026-12-20
+
+- docs：ACCEPTANCE-SUMMARY/HANDOFF/STATUS-140 同步 v0.247.0/code248（run 50603105991, sha e86c3523…, size 11,776,906）。无代码改动。
+
 ## v0.247.0 — 2026-12-20
 
 - docs：新增 STATUS-140.md 最短接手快照（最新 v0.246.0/code247、质量门 48单测/14 PASS/dark35/QA-240、复启新功能、8 pending、host 缺 pnpm 与 OK 会话 read_image fixture 注意点）。无代码改动。

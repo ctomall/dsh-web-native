@@ -3720,3 +3720,15 @@
 ### 未做 / 限制
 
 - docs-only；8 pending 未完成；goal active（138/140，剩2轮自动轮）。
+
+## 2026-12-20 · 第 139/140 轮（第 251 轮）— 验收总览/交接同步 v0.247.0（v0.248.0，docs-only）
+
+### 本轮完成
+
+- ACCEPTANCE-SUMMARY 头部→第251轮；最近发布→v0.247.0/code248（run 50603105991，sha e86c3523…，size 11,776,906）。
+- HANDOFF 头部→第251轮/v0.248.0；截至第250轮 v0.247.0/code248；STATUS-140 最新已发布→v0.247.0、goal 到此139/140；
+  README v0.248.0/第251轮；无代码改动；v0.248.0（versionCode 249）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 同步；8 pending 未完成；goal active（139/140）；下一轮为最后一轮自动轮。
