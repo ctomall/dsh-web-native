@@ -87,3 +87,15 @@ exit=0
 - 重跑 `node tools\ui-smoke.mjs` → **14 PASS / UI-SMOKE PASSED exit0**（13 旧 + 1 read-image-preview）。
 - 第 11 段依赖当前 OK 测试会话已有一轮 read_image（`4 项 ›` 摘要）；若换会话/清历史需重新触发或跳过该段。图片加载等待为固定
   3s；未断言像素内容，只断言 dump 中的 `工具图片`（Image contentDescription）、`read_image` 和 `结果` 文本。
+
+## 第 256 轮加固（v0.253.0）：参考 host 重启后终端 fixture 丢失 + cwd
+
+- 第 143 轮为插件实验重启过隔离 host 53999：先前 running e432 终端不再存在，旧冒烟步骤 8 的固定 tap(500,1660) 失败
+  （`FAIL terminal missing text="终端", Microsoft Windows, Ctrl+C, 关闭终端标签`）。
+- `tools/ui-smoke.mjs` 步骤 8 改为：右栏 dump 找 `cmd.exe` 的 bounds 中心 → tap 已有终端；若没有，则找 `新建终端` 中心 → tap
+  （app 会创建并 attach 新 cmd.exe 终端）→ 等待；断言改为 `['Microsoft Windows','Ctrl+C','关闭终端标签']`（新终端 tab 文本是
+  `cmd.exe` 而非旧的 `终端`，故不再断言「终端」）。
+- 重启后再次冒烟又发现 `FAIL files missing "__pycache__"`：因为我们的 host wrapper 用会话 cwd `F:\dsh-app` 启动，workspaceFiles
+  变成 F 盘而不是默认 `default-workspace`。修正 `refhost-start-with-pnpm.ps1` 加 `Set-Location default-workspace` 并重起。
+- 最终重跑 `node tools\ui-smoke.mjs` → **14 PASS / UI-SMOKE PASSED exit0**（files 回到 __pycache__，terminal 用新创建的 cmd.exe）。
+- 注意：此后参考 host 53999 由 wrapper 任务运行（pnpm PATH + cwd default-workspace）；终端 e432 不再存在，改由新 cmd.exe 终端顶替。

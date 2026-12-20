@@ -103,9 +103,18 @@ async function main() {
   await sleep(4000);
   tap(1011, 66);
   await sleep(1200);
-  tap(500, 1660);
-  await sleep(1400);
-  check('terminal', dump(), ['text="终端"', 'Microsoft Windows', 'Ctrl+C', '关闭终端标签']);
+  const terminalSidebar = dump();
+  const terminalCard = boundsOfText(terminalSidebar, 'cmd.exe');
+  if (terminalCard) {
+    tap(terminalCard[0], terminalCard[1]);
+    await sleep(1400);
+  } else {
+    // Reference host was restarted during plugin probes; create a terminal if none exists.
+    const newTerminal = boundsOfText(terminalSidebar, '新建终端');
+    if (newTerminal) tap(newTerminal[0], newTerminal[1]);
+    await sleep(2500);
+  }
+  check('terminal', dump(), ['Microsoft Windows', 'Ctrl+C', '关闭终端标签']);
   // 9) trajectory tab → tool call detail dialog (read badge)
   restart();
   await sleep(4000);

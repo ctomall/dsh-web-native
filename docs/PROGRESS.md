@@ -3799,3 +3799,17 @@
 
 - 真机验证本地 bundle 安装+移除成功；仍缺 requestId 进度/取消、registry/approvedBuilds/saveExact UI、文件选择器、readOnlyReason；
   未验证 npm 包下载成功（本地 link包），60s timeout本轮未触发。48单测/lint/build。
+
+## 2026-12-20 · 第 144/160 轮（第 256 轮）— UI 冒烟适配 host 重启后的终端/cwd（v0.253.0）
+
+### 本轮完成
+
+- 复跑 ui-smoke：host 重启后旧 running e432 消失 → step8 terminal 固定 tap 失败；改 step8：右栏 dump 找 cmd.exe bounds 中心 tap，
+  没找到则找 `新建终端` 中心 tap 创建新终端（2.5s等待），断言改 `Microsoft Windows`/`Ctrl+C`/`关闭终端标签`（新 tab 叫 cmd.exe）。
+- 再跑 files missing __pycache__ → 因 wrapper cwd=F:\dsh-app；修正 wrapper `Set-Location default-workspace` 重起 host（pnpm PATH保留）。
+- 最终重跑 node tools/ui-smoke.mjs → **14 PASS / UI-SMOKE PASSED exit0**；UI-SMOKE.md 追加；README v0.253.0/第256轮；
+  v0.253.0（versionCode 254）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 只修冒烟对 host 重启后无终端/cwd 的适应性；终端仍可新建，e432 已不存在；8 pending 未变；48单测/lint/build。
