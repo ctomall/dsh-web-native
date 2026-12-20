@@ -4392,7 +4392,7 @@
 ### 本轮完成
 
 - CLOSEOUT/STATUS/HANDOFF/ACCEPTANCE 更新到第192轮、最新 v0.301.0/code302/run50695716587/sha d87649e4/size11854002/pub2026-12-20T23:40:30Z；goal192/200 max200。
-- README v0.302.0/第305轮；无代码改动；v0.302.0（versionCode 303）bump + CHANGELOG，待发版。
+- README v0.302.0/第305轮；无代码改动；v0.302.0（versionCode 303）已发布：workflow run `50696202292` 成功；latest manifest 0.302.0（code 303，size 11854002，sha256 91947b27…）。
 
 ### 未做 / 限制
 
