@@ -29,3 +29,10 @@
   Predictor tag317：1 无、2 水平差分（按行/通道累加还原）。仍是 8-bit chunky 灰度/RGB。
 - 新 `TiffCompressionTest` 2 条：PackBits 2×1 RGB 像素；Deflate+predictor2 两像素还原 → **61 单测**。
 - 仅单测/编译验证压缩 TIFF；未在真机放压缩 TIFF 文件；CMYK/JPEG 压缩/LZW/tiled/多页仍不支持。
+
+## 第 185/200 轮：Deflate TIFF 真机验证（v0.295.0）
+
+- Pillow 生成 `tiffdeflate.tif`（160×96 RGB，compression=8，tag317 默认无 predictor，1,112 bytes）放 host default-workspace 根；
+  安装 v0.294 新 debug 后右侧边栏→工作区文件→搜索 tiffdeflate→打开：dump `DESC=图片预览：tiffdeflate.tif`、`1112 字节 · 160×96`；
+  截图 `docs/reference/android-screens/tiff-deflate-preview-1080.png`。测试后删除 probe 并重启 app。
+- PackBits 仍仅单测（未真机）。LZW/JPEG/CMYK/tiled/多页仍不支持。

@@ -4317,3 +4317,13 @@
 ### 未做 / 限制
 
 - 压缩TIFF仅单测/编译，未真机文件；仍缺LZW/JPEG/CMYK/tiled/多页；8 pending；goal active（184/200）。
+## 2026-12-21 · 复启后第 185/200 轮（第 298 轮）— Deflate TIFF 真机预览验证（v0.295.0，docs+evidence）
+
+### 本轮完成
+
+- Pillow生成160×96 RGB tiffdeflate.tif compression8/1112B 放host workspace根；安装v0.294 debug→右侧文件搜索→打开→dump DESC图片预览：tiffdeflate.tif /1112字节·160×96；截图tiff-deflate-preview-1080.png；删probe重启。
+- TIFF-PREVIEW/ACCEPTANCE 更新；README v0.295.0/第298轮；v0.295.0（versionCode 296）bump+CHANGELOG，待发版；61单测/lint/build。
+
+### 未做 / 限制
+
+- PackBits仅单测；LZW/JPEG/CMYK/tiled/多页未支持；未跑ui-smoke；goal active（185/200）。

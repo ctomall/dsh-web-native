@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.295.0 — 2026-12-21
+
+- 证据：真机验证 Deflate TIFF（160×96/1112B compression8）预览成功 + tiff-deflate-preview-1080.png；无app代码改动；PackBits仅单测。
+
 ## v0.294.0 — 2026-12-21
 
 - TIFF 加 Deflate(8/32946)+PackBits(32773) 解压和 Predictor2 水平差分；TiffCompressionTest 2→61单测；未真机压缩TIFF；LZW/JPEG/CMYK/tiled/多页仍不支持。
