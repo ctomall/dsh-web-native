@@ -3808,7 +3808,7 @@
   没找到则找 `新建终端` 中心 tap 创建新终端（2.5s等待），断言改 `Microsoft Windows`/`Ctrl+C`/`关闭终端标签`（新 tab 叫 cmd.exe）。
 - 再跑 files missing __pycache__ → 因 wrapper cwd=F:\dsh-app；修正 wrapper `Set-Location default-workspace` 重起 host（pnpm PATH保留）。
 - 最终重跑 node tools/ui-smoke.mjs → **14 PASS / UI-SMOKE PASSED exit0**；UI-SMOKE.md 追加；README v0.253.0/第256轮；
-  v0.253.0（versionCode 254）bump + CHANGELOG，待发版。
+  v0.253.0（versionCode 254）已发布：workflow run `50623623203` 成功；latest manifest 0.253.0（code 254，size 11,776,906，sha256 187513b2…）。
 
 ### 未做 / 限制
 
