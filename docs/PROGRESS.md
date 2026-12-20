@@ -3312,3 +3312,19 @@
 ### 未做 / 限制
 
 - 只验证小屏1.3dark plugins；未逐一排查其它页固定高度 header；无新增测试；其它 pending 未动。
+
+## 2026-12-20 · 第 110/120 轮（第 222 轮）— 修复小屏+1.3 automation 筛选条「全部」裁切（v0.219.0）
+
+### 本轮完成
+
+- 补测 plugins 后 automation 极端组合发现旧 dark/28 「全部」只露「全」：筛选 Row 无横滚/height 固定。
+- 改 AutomationContent.kt：import horizontalScroll；Row fillMaxWidth().horizontalScroll(rememberScrollState()).heightIn(min=28.dp)；
+  chip .height(28.dp)→.heightIn(min=28.dp)。
+- 真机：安装 → wm720x1280+density320+font1.3+night yes → 自动化(150,339) → dump 初始 全部 @[597,264][662,324]（宽65完整）；
+  覆盖 dark/28；swipe 620→300 y292 后 全部 @[565..642] 仍全可见，截图 dark/29-automation-small-1.3-tabs-scrolled.png。
+  恢复 font1.0/wm/density/night 确认。
+- 文档 AUTOMATION-FILTER-SCROLL.md + ACCEPT-DARK-THEME；README v0.219.0/code220；v0.219.0（versionCode 220）bump + CHANGELOG，待发版；48 单测 build/lint。
+
+### 未做 / 限制
+
+- 仅 automation 首屏极端组合；详情/创建对话框等未测；无新增测试；其它 pending 未动。

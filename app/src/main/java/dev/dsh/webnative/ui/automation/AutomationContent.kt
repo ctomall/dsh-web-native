@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AccountTree
@@ -229,12 +230,12 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
             Row(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.height(28.dp),
+                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).heightIn(min = 28.dp),
             ) {
                 FILTER_TABS.forEachIndexed { index, label ->
                     Box(
                         modifier = Modifier
-                            .height(28.dp)
+                            .heightIn(min = 28.dp)
                             .clip(RoundedCornerShape(8.dp))
                             .background(
                                 if (index == filterIndex) Color.White.copy(alpha = 0.08f) else Color.Transparent,

@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.219.0 — 2026-12-20
+
+- 修复小屏+1.3 automation 筛选条「全部」裁切：AutomationContent 筛选 Row 加 fillMaxWidth().horizontalScroll(rememberScrollState()).heightIn(min=28.dp)，chip height→heightIn；真机初始全部 @[597,264][662,324] 宽65完整，覆盖 dark/28，另截 dark/29 横滚后；docs/AUTOMATION-FILTER-SCROLL.md。
+
 ## v0.218.0 — 2026-12-20
 
 - 修复小屏+1.3 plugins header 副标题裁切：PluginsHeader Box `height(80.dp)` → `heightIn(min = 80.dp)`（import heightIn）；真机旧副标题高27→53 @[40,229][373,282]，本机插件 y452→478，dark/27-plugins-small-1.3.png 覆盖后完整；docs/PLUGINS-HEADER-HEIGHT.md。

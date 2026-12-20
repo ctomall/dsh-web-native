@@ -179,3 +179,13 @@
   修复后 `@[40,229][373,282]` 高53 完整；`本机插件…` 从 y452 下移到 y478；截图 `dark/27-plugins-small-1.3.png` 覆盖，
   目视副标题完整、搜索/计数/列表/开关正常。
 - 恢复 font1.0 + wm reset→1080x2400 + density reset→420 + night no + 重启确认。详见 PLUGINS-HEADER-HEIGHT.md。
+
+## 第 222 轮修复（v0.219.0）：小屏+1.3 下 automation 筛选条「全部」被裁
+
+- 补测 360×640dp+1.3+dark automation：旧 `dark/28` 筛选行「全部」只显示「全」（Row 没有横滚，被约束截断）。
+- 改 `AutomationContent.kt`：import horizontalScroll；筛选 Row modifier
+  `fillMaxWidth().horizontalScroll(rememberScrollState()).heightIn(min=28.dp)`；chip `.height(28.dp)` → `.heightIn(min=28.dp)`。
+- 真机：安装 → 同极端组合 → 自动化：初始 dump `已开启 @[60,264][175,324]`、`已暂停 @[239..354]`、`已结束 @[418..533]`、
+  **`全部 @[597,264][662,324]`（宽65完整）**；初始截图 dark/28 覆盖后目视完整；
+  swipe (620,292)→(300,292) 后 `全部 @[565,264][642,324]` 仍全可见，截图 `dark/29-automation-small-1.3-tabs-scrolled.png`。
+- 恢复 font1.0 + wm reset→1080x2400 + density reset→420 + night no + 重启确认。详见 AUTOMATION-FILTER-SCROLL.md。
