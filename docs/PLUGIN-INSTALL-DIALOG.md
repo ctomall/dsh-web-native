@@ -1,0 +1,50 @@
+# 插件页：installBundle API + 安装插件包对话框（v0.230.0，第 121/140 轮）
+
+## 背景
+
+gap-plugins 的「添加插件 / installBundle」缺失；此前插件 header 的 + 与下拉按钮都是 `clickable {}` no-op。
+本轮补上最小可用的安装入口（API + 对话框 + 空输入校验 + 刷新链路），不声称已验证真实安装成功。
+
+## 改动
+
+- `DshApiClient.kt` 新增：
+  ```kotlin
+  suspend fun pluginInstallBundle(spec: String): JSONObject = withContext(Dispatchers.IO) {
+      rpc(
+          "pluginManager/installBundle",
+          JSONObject().put("spec", spec).put("options", JSONObject()),
+      )
+  }
+  ```
+  复用现有 `/api/<method>` RPC envelope 与 Cookie；`rpc` 校验 `ok`，返回 `value` JSONObject（非 object 则为空对象）。
+  默认 `options={}`（enabled 默认 true，未带 requestId/registry/approvedBuilds）。
+- `PluginsContent.kt`：
+  - 新状态 `addOpen/addSpec/addBusy/addMessage`；`PluginsHeader(onRefresh, onAdd)`；
+    「添加插件」`contentDescription` 的 + 和「选择添加插件方式」下拉两个按钮都 `clickable(onClick = onAdd)`（之前为空操作）。
+  - 点击后打开 `PluginInstallDialog`（Compose `Dialog`）：标题「安装插件包」；说明 npm 包名或本地路径；
+    BasicTextField（占位「包名或本地路径」）；消息行；「取消」「安装」按钮，busy 时禁用。
+  - `installBundle()`：trim 后空 → `addMessage="请输入包名或本地路径"` 不调用 host；无 connection → 提示；
+    否则对 `DshApiClient(conn).pluginInstallBundle(spec)` 发起请求，写 `Log.i("DshPlugins","installBundle returned ...")`；
+    成功关闭 dialog、清输入、`pluginActionMessage="安装完成：<spec>（<value 前120字>）"`、`refreshKey += 1` 重载清单；
+    异常显示「安装失败：<message>」并 `Log.w`。
+- 无新单测（Compose 对话框/网络，纯 UI 绑定）。
+
+## 真机验证（emulator-5556，light/font1.0/1080x2400，debug 包）
+
+1. `:app:testDebugUnitTest`、`:app:assembleDebug` 通过后安装重启。
+2. 开侧栏 (69,66) → 插件 (150,360) → dump：
+   `添加插件 DESC @[879,221][921,263]`、`选择添加插件方式 @[964,221][1006,263]`、插件清单 239。
+3. tap + (900,242) → dump：`安装插件包 @[162,949][379,1012]`；说明文字；
+   `取消 @[655,1372][726,1425]`、`安装 @[810,1372][881,1425]`；EditText bounds `[194,1199][886,1325]`。
+4. 空输入 tap 安装 (845,1398) → 对话框未关闭，出现 `请输入包名或本地路径 @[162,1300][485,1348]`（校验生效，未发 RPC）。
+5. tap 取消 (690,1432) → dialog 关闭、`本机插件 239 项 · 已启用 208 · 未启用 31` 页仍在；重启回 chat。
+6. 截图 `docs/reference/android-screens/plugin-install-dialog-1080.png`（打开态）。
+
+## 未做 / 限制（诚实）
+
+- **没有实际调用成功的 installBundle**（会修改参考 host 的 profile / 安装依赖；不拿真实 host 冒险）。
+  因此真实返回值结构、耗时（现有 rpc readTimeout 15s）、安装中进度/cancel（需要 requestId + install-log/waitForInstall）、
+  失败场景 UI 文案只按一般 Throwable 处理，未真机确认。
+- 没有 removeBundle 按钮/API；没有「添加插件方式」菜单（按 + 或 ▾ 都开同一对话框）；
+  没有本地文件选择器（只接受手输路径/npm spec）；没有 readOnlyReason；没有 approvedBuilds/registry/saveExact 选项。
+- 测试未新增单测；旧 48 条通过。

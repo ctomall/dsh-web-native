@@ -57,6 +57,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
 import dev.dsh.webnative.ui.chat.ChatUiState
 import dev.dsh.webnative.ui.chat.SidebarOpener
 import dev.dsh.webnative.ui.icons.DshIcons
@@ -145,6 +146,10 @@ fun PluginsContent(
     var pluginQuery by remember { mutableStateOf("") }
     var pluginActionBusy by remember { mutableStateOf(emptySet<String>()) }
     var pluginActionMessage by remember { mutableStateOf<String?>(null) }
+    var addOpen by remember { mutableStateOf(false) }
+    var addSpec by remember { mutableStateOf("") }
+    var addBusy by remember { mutableStateOf(false) }
+    var addMessage by remember { mutableStateOf<String?>(null) }
     val pluginScope = rememberCoroutineScope()
     LaunchedEffect(connection, refreshKey) {
         val conn = connection
@@ -247,6 +252,36 @@ fun PluginsContent(
             }
         }
     }
+    fun installBundle() {
+        val spec = addSpec.trim()
+        if (spec.isEmpty()) {
+            addMessage = "请输入包名或本地路径"
+            return
+        }
+        val conn = connection
+        if (conn == null) {
+            addMessage = "未连接 DSH"
+            return
+        }
+        if (addBusy) return
+        addBusy = true
+        addMessage = null
+        pluginScope.launch {
+            try {
+                val result = DshApiClient(conn).pluginInstallBundle(spec)
+                Log.i("DshPlugins", "installBundle returned spec=$spec value=${result.toString().take(400)}")
+                addOpen = false
+                addSpec = ""
+                pluginActionMessage = "安装完成：$spec（${result.toString().take(120)}）"
+                refreshKey += 1
+            } catch (t: Throwable) {
+                addMessage = "安装失败：${t.message ?: "未知错误"}"
+                Log.w("DshPlugins", "installBundle failed: ${t.javaClass.simpleName}: ${t.message}")
+            } finally {
+                addBusy = false
+            }
+        }
+    }
     Box(Modifier.fillMaxSize().background(DshColors.bgBase)) {
         Column(
             modifier = Modifier
@@ -259,6 +294,10 @@ fun PluginsContent(
                 refreshKey += 1
                 pluginActionMessage = null
                 Log.i("DshPlugins", "refresh requested key=$refreshKey")
+            }, onAdd = {
+                addSpec = ""
+                addMessage = null
+                addOpen = true
             })
             Spacer(Modifier.height(32.dp))
             Column(
@@ -398,10 +437,94 @@ fun PluginsContent(
             onClick = { onStateChange(state.toggleSidebar()) },
         )
     }
+    if (addOpen) {
+        PluginInstallDialog(
+            spec = addSpec,
+            onSpecChange = { addSpec = it },
+            busy = addBusy,
+            message = addMessage,
+            onDismiss = { if (!addBusy) addOpen = false },
+            onConfirm = { installBundle() },
+        )
+    }
 }
 
 @Composable
-private fun PluginsHeader(onRefresh: () -> Unit = {}) {
+private fun PluginInstallDialog(
+    spec: String,
+    onSpecChange: (String) -> Unit,
+    busy: Boolean,
+    message: String?,
+    onDismiss: () -> Unit,
+    onConfirm: () -> Unit,
+) {
+    Dialog(onDismissRequest = { if (!busy) onDismiss() }) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(16.dp))
+                .background(DshColors.bgLayer2)
+                .border(1.dp, DshColors.borderL3, RoundedCornerShape(16.dp))
+                .padding(16.dp),
+        ) {
+            Text("安装插件包", color = DshColors.labelPrimary, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.Medium)
+            Spacer(Modifier.height(8.dp))
+            Text(
+                "输入 npm 包名或本地路径（例如 @scope/dsh-plugin）。服务器会用 pnpm 安装到当前 profile。",
+                color = DshColors.labelSecondary,
+                fontSize = 12.sp,
+                lineHeight = 18.sp,
+            )
+            Spacer(Modifier.height(12.dp))
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 40.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(DshColors.bgLayer1)
+                    .border(1.dp, DshColors.borderL3, RoundedCornerShape(12.dp))
+                    .padding(horizontal = 12.dp, vertical = 9.dp),
+                contentAlignment = Alignment.CenterStart,
+            ) {
+                if (spec.isEmpty()) {
+                    Text("包名或本地路径", color = DshColors.labelTertiary, fontSize = 13.sp, lineHeight = 18.sp)
+                }
+                BasicTextField(
+                    value = spec,
+                    onValueChange = onSpecChange,
+                    singleLine = true,
+                    enabled = !busy,
+                    textStyle = TextStyle(color = DshColors.labelPrimary, fontSize = 13.sp, lineHeight = 18.sp),
+                    cursorBrush = SolidColor(DshColors.accent),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+            if (message != null) {
+                Spacer(Modifier.height(8.dp))
+                Text(message, color = DshColors.accent, fontSize = 12.sp, lineHeight = 18.sp)
+            }
+            Spacer(Modifier.height(12.dp))
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                Box(Modifier.clip(RoundedCornerShape(10.dp)).clickable(enabled = !busy, onClick = onDismiss).padding(10.dp)) {
+                    Text(if (busy) "安装中…" else "取消", color = DshColors.labelSecondary, fontSize = 13.sp, lineHeight = 20.sp)
+                }
+                Spacer(Modifier.width(8.dp))
+                Box(
+                    Modifier
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(DshColors.buttonPrimaryFill)
+                        .clickable(enabled = !busy, onClick = onConfirm)
+                        .padding(horizontal = 14.dp, vertical = 10.dp),
+                ) {
+                    Text("安装", color = DshColors.buttonPrimaryText, fontSize = 13.sp, lineHeight = 20.sp, fontWeight = FontWeight.Medium)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PluginsHeader(onRefresh: () -> Unit = {}, onAdd: () -> Unit = {}) {
     Box(Modifier.fillMaxWidth().padding(horizontal = 20.dp).heightIn(min = 80.dp)) {
         Column(Modifier.align(Alignment.TopStart).padding(top = 28.dp)) {
             Text("插件", color = DshColors.labelPrimary, fontSize = 20.sp, lineHeight = 28.sp, fontWeight = FontWeight.Medium)
@@ -438,7 +561,7 @@ private fun PluginsHeader(onRefresh: () -> Unit = {}) {
                 modifier = Modifier.height(32.dp).clip(RoundedCornerShape(12.dp)).background(DshColors.buttonPrimaryFill),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Box(modifier = Modifier.size(32.dp).clickable {}, contentAlignment = Alignment.Center) {
+                Box(modifier = Modifier.size(32.dp).clickable(onClick = onAdd), contentAlignment = Alignment.Center) {
                     Icon(
                         DshIcons.plusOutlineMedium,
                         contentDescription = "添加插件",
@@ -447,7 +570,7 @@ private fun PluginsHeader(onRefresh: () -> Unit = {}) {
                     )
                 }
                 Box(modifier = Modifier.width(0.5.dp).height(32.dp).background(Color.Black.copy(alpha = 0.14f)))
-                Box(modifier = Modifier.size(32.dp).clickable {}, contentAlignment = Alignment.Center) {
+                Box(modifier = Modifier.size(32.dp).clickable(onClick = onAdd), contentAlignment = Alignment.Center) {
                     Icon(
                         DshIcons.chevronDownOutlineRegular,
                         contentDescription = "选择添加插件方式",

@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.230.0 — 2026-12-20
+
+- 插件页：新增 DshApiClient.pluginInstallBundle(spec)（pluginManager/installBundle {spec, options:{}}）；PluginsHeader onAdd 接线 + 下拉按钮，PluginInstallDialog（包名/本地路径输入、取消/安装、busy）；空输入提示、安装动作调用 API 并刷新；真机验证 dialog/空输入校验/取消（未实际安装成功，未改参考 host）；docs/PLUGIN-INSTALL-DIALOG.md。
+
 ## v0.229.0 — 2026-12-20
 
 - docs：新增 CLOSEOUT-120.md：120 轮上限收口快照，目标未全部达成、8 pending 保留；汇总 48 单测/UI冒烟13/dark34 屏/复启后修复与发布证据；ACCEPTANCE-SUMMARY 链接。无代码改动。

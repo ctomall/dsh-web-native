@@ -3463,3 +3463,19 @@
 ### 未做 / 限制
 
 - docs-only；8 个 timeline pending 未完成（settings/files/terminal/motion/tools/accept-screens/accept-motion/plugins）；需人工或新会话接手。
+
+## 2026-12-20 · 第 121/140 轮（第 233 轮）— 插件页 installBundle API + 安装插件包对话框（v0.230.0）
+
+### 本轮完成
+
+- DshApiClient 加 pluginInstallBundle(spec) → rpc pluginManager/installBundle {spec, options:{}}；返回 JSONObject。
+- PluginsContent：PluginsHeader(onAdd)（+ 与下拉不再 no-op）；PluginInstallDialog（输入 npm 包名/本地路径、取消/安装、busy 禁用、消息）；
+  installBundle 校验空输入→「请输入包名或本地路径」；成功后关闭/清输入/pluginActionMessage/refreshKey++ 重载；异常显示安装失败。
+- 真机：安装后侧栏69,66→插件150,360→dump 添加插件@[879,221][921,263]→tap900,242→dialog 标题/说明/取消/安装/EditText[194,1199][886,1325]；
+  空输入 tap 安装 → 提示 @[162,1300][485,1348] 不关闭；取消回插件清单239；截图 plugin-install-dialog-1080.png；重启回 chat。
+- 文档 PLUGIN-INSTALL-DIALOG.md；README v0.230.0/code231 + 链接；v0.230.0（versionCode 231）bump + CHANGELOG，待发版。
+- **未实际调用成功安装**（避免改参考 host profile）；无 removeBundle/requestId 进度/cancel；48 单测 build 通过。
+
+### 未做 / 限制
+
+- 安装成功路径/返回值/15s timeout 未真机确认；gap-plugins 仍 pending（removeBundle/选项/进度等）。
