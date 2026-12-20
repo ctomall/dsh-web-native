@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.277.0 — 2026-12-21
+
+- 证据：生成160×96未压缩TIFF放host workspace，真机右侧文件搜索打开→图片预览desc+46220字节·160×96+截图tiff-preview-1080.png成功；已删probe重启。无app代码改动。
+
 ## v0.276.0 — 2026-12-21
 
 - 文件预览基线 TIFF：FilePreviewKind tif/tiff→Image；TiffDecoder 未压缩 8-bit chunky 灰度/RGB little/big endian strips→ARGB；BitmapFactory失败fallback；TiffDecoderTest → 56单测。未真机TIFF预览；压缩/CMYK等未做。

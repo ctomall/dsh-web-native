@@ -4131,3 +4131,14 @@
 ### 未做 / 限制
 
 - 未放真实 TIFF 到host workspace做真机预览；仅单测+编译。压缩/CMYK/浮点/tiled/planar separate/多页不支持；xls等仍未做；goal active（166/180）。
+## 2026-12-21 · 第 167/180 轮（第 280 轮）— 真机验证基础 TIFF 图片预览（v0.277.0，docs+evidence）
+
+### 本轮完成
+
+- Pillow 生成未压缩RGB 160×96 tiffprobe.tif(46,220B) 放 host default-workspace 根；装 tiff-enabled 新debug build；右侧边栏→工作区文件→搜索 tiffprobe→打开。
+- dump：DESC 图片预览：tiffprobe.tif、TEXT 46220 字节 · 160×96；screencap docs/reference/android-screens/tiff-preview-1080.png 看到橙底蓝框+DSH TIFF字样成功；随后删workspace tiffprobe.tif并重启app。
+- TIFF-PREVIEW/ACCEPTANCE更新（v0.276 真机预览已验证）；README v0.277.0/第280轮；v0.277.0（versionCode 278）bump+CHANGELOG，待发版；本轮未跑完整ui-smoke（56单测/lint/build保持）。
+
+### 未做 / 限制
+
+- 仍仅未压缩8-bit baseline；压缩/CMYK/浮点/tiled/planar/多页未做；未跑ui-smoke/未重测其他文件类型；goal active（167/180）。

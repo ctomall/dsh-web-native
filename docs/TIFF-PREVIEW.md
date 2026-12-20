@@ -14,6 +14,11 @@
 
 ## 验证 / 限制
 
-- 56 单测、assembleDebug 通过；本次**未**做真机 TIFF 文件预览（未在 host workspace 放 TIFF，也未安装新包走 UI），只验解析单测/编译。
+- 56 单测、assembleDebug 通过。
+- **第167轮补真机预览**：Pillow 生成未压缩 RGB 160×96 `tiffprobe.tif`（46,220 bytes，橙/蓝/DSH TIFF 字样）放到 host `default-workspace` 根，
+  安装含 TIFF 解码的新 debug build；右侧边栏→工作区文件→搜索 `tiffprobe`→打开 → dump：
+  `图片预览：tiffprobe.tif`（contentDescription）、`46220 字节 · 160×96`；截图 `tiff-preview-1080.png` 可见橙底蓝框与 DSH TIFF 字样。
+  测试后已从 workspace 删除 `tiffprobe.tif` 并重启 app。
+- 未跑本轮完整 UI 冒烟；新增 TIFF 单测已通过、原有 54 条不变。
 - 不支持 LZW/Deflate/JPEG 压缩、CMYK、浮点、tiled、planar separate、orientation 旋转；不保证多页 TIFF（第一页 IFD 为主）。
 - 不是完整文档排版渲染器；xls 等旧 Office 仍未做。
