@@ -3949,7 +3949,8 @@
 - FINAL-VERIFICATION 刷新到第153/160轮：v0.262.0/code263 run50632809868 sha eb2f5aa6… size11,854,002；记录启动修复、
   51单测、16 PASS行、35 dark+3 startup图；旧第136轮保留为历史记录。
 - ACCEPTANCE 头部→第266轮/v0.263.0；HANDOFF 状态→v0.262.0/code263并更新51单测/16 PASS行/启动修复；README v0.263.0/第266轮；
-  无代码改动；v0.263.0（versionCode 264）bump + CHANGELOG，待发版。
+  无代码改动；v0.263.0（versionCode 264）已发布：workflow run `50633875981`（首次 Maven Central 429 失败，`gh run rerun --failed` 后成功）；
+  latest manifest 0.263.0（code 264，size 11,854,002，sha256 fcd02115…）。
 
 ### 未做 / 限制
 
