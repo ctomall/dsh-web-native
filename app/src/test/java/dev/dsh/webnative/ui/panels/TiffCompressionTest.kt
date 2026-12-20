@@ -1,0 +1,56 @@
+package dev.dsh.webnative.ui.panels
+
+import org.junit.Assert.assertArrayEquals
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Test
+import java.io.ByteArrayOutputStream
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
+import java.util.zip.DeflaterOutputStream
+
+class TiffCompressionTest {
+    private fun tiff(compression: Int, strip: ByteArray, predictor: Int = 1): ByteArray {
+        val entries = if (predictor == 1) 9 else 10
+        val bitsOffset = 8 + 2 + entries * 12 + 4
+        val stripOffset = bitsOffset + 8
+        val b = ByteBuffer.allocate(stripOffset + strip.size + 16).order(ByteOrder.LITTLE_ENDIAN)
+        b.put('I'.code.toByte()); b.put('I'.code.toByte()); b.putShort(42); b.putInt(8)
+        b.position(8); b.putShort(entries.toShort())
+        fun shortEntry(tag: Int, value: Int) {
+            b.putShort(tag.toShort()); b.putShort(3); b.putInt(1); b.putShort(value.toShort()); b.putShort(0)
+        }
+        fun longEntry(tag: Int, value: Int) {
+            b.putShort(tag.toShort()); b.putShort(4); b.putInt(1); b.putInt(value)
+        }
+        shortEntry(256, 2); shortEntry(257, 1)
+        b.putShort(258); b.putShort(3); b.putInt(3); b.putInt(bitsOffset)
+        shortEntry(259, compression); shortEntry(262, 2); longEntry(273, stripOffset)
+        shortEntry(277, 3); shortEntry(278, 1); longEntry(279, strip.size)
+        if (predictor != 1) shortEntry(317, predictor)
+        b.putInt(0)
+        b.position(bitsOffset); b.putShort(8); b.putShort(8); b.putShort(8)
+        b.position(stripOffset); b.put(strip)
+        return b.array()
+    }
+
+    @Test
+    fun decodesPackBitsStrip() {
+        // literal 2 pixels = +5 then six bytes
+        val image = decodeTiffArgb(tiff(32773, byteArrayOf(5, 255.toByte(), 0, 0, 0, 255.toByte(), 0)))
+        assertNotNull(image)
+        assertEquals(2, image!!.width)
+        assertArrayEquals(intArrayOf(0xffff0000.toInt(), 0xff00ff00.toInt()), image.pixels)
+    }
+
+    @Test
+    fun decodesDeflateWithHorizontalPredictor() {
+        val out = ByteArrayOutputStream()
+        DeflaterOutputStream(out).use { it.write(byteArrayOf(10, 20, 30, 10, 20, 30)) }
+        // predictor2: second pixel = first + delta(10,20,30)
+        val image = decodeTiffArgb(tiff(8, out.toByteArray(), predictor = 2))
+        assertNotNull(image)
+        assertEquals(2, image!!.width)
+        assertArrayEquals(intArrayOf(0xff0a141e.toInt(), 0xff14283c.toInt()), image.pixels)
+    }
+}

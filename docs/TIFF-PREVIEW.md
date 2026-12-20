@@ -22,3 +22,10 @@
 - 未跑本轮完整 UI 冒烟；新增 TIFF 单测已通过、原有 54 条不变。
 - 不支持 LZW/Deflate/JPEG 压缩、CMYK、浮点、tiled、planar separate、orientation 旋转；不保证多页 TIFF（第一页 IFD 为主）。
 - 不是完整文档排版渲染器；xls 等旧 Office 仍未做。
+
+## 第 184/200 轮：TIFF 压缩扩展（v0.294.0）
+
+- `TiffDecoder.kt` 新增 compression **8 / 32946 (Deflate/zlib)**（InflaterInputStream）与 **32773 (PackBits)**；
+  Predictor tag317：1 无、2 水平差分（按行/通道累加还原）。仍是 8-bit chunky 灰度/RGB。
+- 新 `TiffCompressionTest` 2 条：PackBits 2×1 RGB 像素；Deflate+predictor2 两像素还原 → **61 单测**。
+- 仅单测/编译验证压缩 TIFF；未在真机放压缩 TIFF 文件；CMYK/JPEG 压缩/LZW/tiled/多页仍不支持。

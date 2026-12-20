@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.294.0 — 2026-12-21
+
+- TIFF 加 Deflate(8/32946)+PackBits(32773) 解压和 Predictor2 水平差分；TiffCompressionTest 2→61单测；未真机压缩TIFF；LZW/JPEG/CMYK/tiled/多页仍不支持。
+
 ## v0.293.0 — 2026-12-21
 
 - 插件只读原因文案：management-required→只读·需管理权限、unaddressable→只读·不可寻址、unknown→只读；PluginReadOnlyLabelTest 2→59单测；host readOnly=0未真机触发。

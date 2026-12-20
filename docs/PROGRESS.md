@@ -4307,3 +4307,13 @@
 ### 未做 / 限制
 
 - host readOnly=0 未触发只读UI；未跑ui-smoke；8 pending；goal active（183/200）。
+## 2026-12-21 · 复启后第 184/200 轮（第 297 轮）— TIFF Deflate/PackBits/Predictor2（v0.294.0）
+
+### 本轮完成
+
+- TiffDecoder 支持压缩8/32946(InflaterInputStream)与32773(PackBits)；tag317 predictor2水平差分按行还原；仍8bit chunky灰度/RGB。
+- 新 TiffCompressionTest 2条（PackBits RGB、Deflate+predictor2）→ **61单测**；TIFF-PREVIEW/ACCEPTANCE 更新；README v0.294.0/第297轮；v0.294.0（versionCode 295）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 压缩TIFF仅单测/编译，未真机文件；仍缺LZW/JPEG/CMYK/tiled/多页；8 pending；goal active（184/200）。

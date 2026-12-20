@@ -2,6 +2,9 @@ package dev.dsh.webnative.ui.panels
 
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
+import java.io.ByteArrayInputStream
+import java.io.ByteArrayOutputStream
+import java.util.zip.InflaterInputStream
 
 /** A decoded, tightly packed ARGB image from a baseline TIFF. */
 data class TiffImage(val width: Int, val height: Int, val pixels: IntArray)
@@ -68,7 +71,9 @@ private fun parseTiff(data: ByteArray): TiffImage {
     val height = tags[257]?.firstOrNull()?.toInt() ?: error("missing height")
     require(width in 1..8192 && height in 1..8192 && width.toLong() * height <= 16_000_000L) { "bad TIFF size" }
     val compression = tags[259]?.firstOrNull()?.toInt() ?: 1
-    require(compression == 1) { "compressed TIFF unsupported" }
+    require(compression in setOf(1, 8, 32946, 32773)) { "unsupported TIFF compression" }
+    val predictor = tags[317]?.firstOrNull()?.toInt() ?: 1
+    require(predictor == 1 || predictor == 2) { "unsupported TIFF predictor" }
     val samples = tags[277]?.firstOrNull()?.toInt() ?: 1
     require(samples in 1..4) { "unsupported sample count" }
     val bits = tags[258]
@@ -90,12 +95,26 @@ private fun parseTiff(data: ByteArray): TiffImage {
         val off = stripOffsets[strip].toInt()
         val len = stripCounts[strip].toInt()
         require(off >= 0 && len >= 0 && off + len <= data.size) { "strip outside TIFF" }
-        val take = minOf(len, total - copied)
-        data.copyInto(raw, copied, off, off + take)
+        val decoded = when (compression) {
+            1 -> data.copyOfRange(off, off + len)
+            8, 32946 -> InflaterInputStream(ByteArrayInputStream(data, off, len)).use { it.readBytes() }
+            else -> unpackPackBits(data, off, len)
+        }
+        val take = minOf(decoded.size, total - copied)
+        decoded.copyInto(raw, copied, 0, take)
         copied += take
         strip++
     }
     require(copied == total) { "TIFF strips incomplete" }
+    if (predictor == 2) {
+        for (row in 0 until height) {
+            val start = row * rowBytes
+            for (i in samples until rowBytes) {
+                raw[start + i] = ((raw[start + i].toInt() and 0xff) +
+                    (raw[start + i - samples].toInt() and 0xff)).toByte()
+            }
+        }
+    }
 
     val pixels = IntArray(width * height)
     for (i in pixels.indices) {
@@ -120,4 +139,24 @@ private fun parseTiff(data: ByteArray): TiffImage {
     return TiffImage(width, height, pixels)
 }
 
-private val INTERESTING_TAGS = setOf(256, 257, 258, 259, 262, 273, 277, 278, 279, 284)
+private fun unpackPackBits(data: ByteArray, offset: Int, length: Int): ByteArray {
+    val out = ByteArrayOutputStream()
+    var i = offset
+    val end = offset + length
+    while (i < end) {
+        val n = data[i++].toInt()
+        if (n >= 0) {
+            val count = n + 1
+            require(i + count <= end) { "truncated PackBits literal" }
+            out.write(data, i, count)
+            i += count
+        } else if (n != -128) {
+            require(i < end) { "truncated PackBits run" }
+            val value = data[i++].toInt() and 0xff
+            repeat(1 - n) { out.write(value) }
+        }
+    }
+    return out.toByteArray()
+}
+
+private val INTERESTING_TAGS = setOf(256, 257, 258, 259, 262, 273, 277, 278, 279, 284, 317)
