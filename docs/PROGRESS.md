@@ -3292,7 +3292,7 @@
 - 重跑 `node tools\ui-smoke.mjs` → 13 个 PASS → UI-SMOKE PASSED exit0（chat/left/right/plugins/more/settings/automation/files/terminal/
   trajectory-tool-detail/chat-process-summary/tool-details-dialog/tool-details-copied）。
 - 确认 v0.216.0 的 widthIn 改动未破坏正常字号设置页/其它入口的文本断言；app 由脚本最后重启留 chat。
-- 无代码改动；README v0.217.0/第220轮；v0.217.0（versionCode 218）bump + CHANGELOG，待发版。
+- 无代码改动；README v0.217.0/第220轮；v0.217.0（versionCode 218）已发布：workflow run `50574027602` 成功；latest manifest 指向 0.217.0（code 218，size 11,760,522，sha256 5a81a3d7…）。
 
 ### 未做 / 限制
 
