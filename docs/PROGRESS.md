@@ -3821,7 +3821,7 @@
 - ACCEPTANCE-SUMMARY 头部→第257轮；最近发布→v0.253.0/code254（run 50623623203，sha 187513b2…，size 11,776,906）；
   补 v0.250 pnpm/ v0.252 成功安装移除 / v0.253 UI冒烟14 PASS。
 - HANDOFF 头部→第257轮/v0.254.0；状态→v0.253.0/code254；更新成功安装已验/剩余高级选项、UI冒烟终端适配。
-- README v0.254.0/第257轮；无代码改动；v0.254.0（versionCode 255）bump + CHANGELOG，待发版。
+- README v0.254.0/第257轮；无代码改动；v0.254.0（versionCode 255）已发布：workflow run `50624231255` 成功；latest manifest 0.254.0（code 255，size 11,776,906，sha256 d3c92fe8…）。
 
 ### 未做 / 限制
 
