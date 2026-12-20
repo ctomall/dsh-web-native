@@ -3639,3 +3639,17 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未完成；goal active（132/140）。
+
+## 2026-12-20 · 第 133/140 轮（第 245 轮）— 加固 UI 冒烟：会话变长后摘要/复制按钮按 bounds 点（v0.242.0）
+
+### 本轮完成
+
+- 复跑 ui-smoke 在 read image home 加了一轮后失败：旧固定 tap(500,1560) 点不到摘要 → FAIL tool-details-dialog / copied（其余 11 PASS）。
+- tools/ui-smoke.mjs 加 boundsOfText(xml,text)（转义后从 text+bounds 计算中心）；第 10 段改为找 `2 项 ›` 中心 tap、
+  dialog 后再找 `复制` 中心 tap，验证 `已复制`；其它步骤固定坐标不变。
+- 重跑 node tools/ui-smoke.mjs → 13 PASS / UI-SMOKE PASSED exit0；UI-SMOKE.md 追加第245轮加固记录。
+- README v0.242.0/第245轮；v0.242.0（versionCode 243）bump + CHANGELOG，待发版；无 app 代码改动，仅 tools+docs。
+
+### 未做 / 限制
+
+- 只加固摘要/复制两处漂移点击；其它固定坐标仍依赖当前 fixture；不覆盖像素/动效/错误态/无障碍；48单测/lint/build。

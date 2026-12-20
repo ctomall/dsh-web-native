@@ -64,3 +64,14 @@ exit=0
   trajectory-tool-detail 依赖 轨迹 tab 的首批 tool/call 行在 (60,685) 且 badge 为「读取」；
   chat-process-summary 依赖重启后滚动底部位置、摘要 `已搜索代码`/`2 项 ›` 在 (500,1560)，tool-details 的 复制按钮依赖坐标 (755,660)；
   换会话/关闭终端/改文案需要更新脚本坐标或标签。
+
+## 第 245 轮加固（v0.242.0）：滚动变长后摘要/复制按钮改按 bounds 点
+
+- 第 133/140 轮：我们在参考会话加了一轮 `read image home`（触发 read_image 的真实图片结果）后，旧 UI 冒烟第 10 段失败：
+  `FAIL tool-details-dialog missing 工具调用详情,关闭`、`FAIL tool-details-copied missing 已复制`。
+  原因：旧坐标 tap(500,1560) 是按之前对话滚动位置选的；对话变长后 1560 落在旧「已完成」行附近，没有打开 dialog。
+- `tools/ui-smoke.mjs` 加 `boundsOfText(xml,text)` helper（转义文本后从 uiautomator node 的 bounds 计算中心点）。
+  第 10 段改为：`chatXml=dump()` → 找 `2 项 ›` 中心并 tap → dump dialog → 找 `复制` 中心并 tap → 验证 `已复制`。
+  其它步骤（设置/文件/终端等固定坐标）本轮未改。
+- 重跑 `node tools\ui-smoke.mjs`（emulator-5556，1080x2400/420/font1.0/light）→ **13 PASS / UI-SMOKE PASSED exit0**。
+- 限制：只解决对话摘要/复制这两处随会话长度漂移的点击；其它固定坐标仍依赖当前 fixture；不覆盖像素/动效/错误态/无障碍。

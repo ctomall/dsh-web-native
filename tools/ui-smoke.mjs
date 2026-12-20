@@ -23,6 +23,15 @@ function dump() {
 function tap(x, y) {
   sh(['shell', 'input', 'tap', String(x), String(y)]);
 }
+function boundsOfText(xml, text) {
+  const escaped = text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const match = xml.match(new RegExp(`text="${escaped}"[^>]*bounds="\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]"`));
+  if (!match) return null;
+  return [
+    Math.round((Number(match[1]) + Number(match[3])) / 2),
+    Math.round((Number(match[2]) + Number(match[4])) / 2),
+  ];
+}
 function restart() {
   sh(['shell', 'am', 'force-stop', pkg]);
   sh(['shell', 'am', 'start', '-W', '-n', activity]);
@@ -108,11 +117,19 @@ async function main() {
   // 10) chat process summary → ToolDetailsDialog → 复制/已复制
   restart();
   await sleep(4000);
-  check('chat-process-summary', dump(), ['已搜索代码', '2 项 ›']);
-  tap(500, 1560);
+  const chatXml = dump();
+  check('chat-process-summary', chatXml, ['已搜索代码', '2 项 ›']);
+  // Conversation grew after the read_image test; find the latest 2-item summary
+  // by bounds instead of assuming a fixed vertical offset.
+  const summaryPoint = boundsOfText(chatXml, '2 项 ›');
+  if (summaryPoint) tap(summaryPoint[0], summaryPoint[1]);
+  else { console.error('FAIL chat-process-summary: no bounds for 2 项 ›'); process.exitCode = 1; }
   await sleep(700);
-  check('tool-details-dialog', dump(), ['工具调用详情', '2 项', '搜索', '读取', '复制', '关闭']);
-  tap(755, 660);
+  const dialogXml = dump();
+  check('tool-details-dialog', dialogXml, ['工具调用详情', '2 项', '搜索', '读取', '复制', '关闭']);
+  const copyPoint = boundsOfText(dialogXml, '复制');
+  if (copyPoint) tap(copyPoint[0], copyPoint[1]);
+  else { console.error('FAIL tool-details-dialog: no bounds for 复制'); process.exitCode = 1; }
   await sleep(300);
   check('tool-details-copied', dump(), ['已复制']);
   // leave app on fresh chat
