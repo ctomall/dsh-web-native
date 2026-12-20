@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.255.0 — 2026-12-20
+
+- docs：README「仍未完成」插件项修正为真实验证状态：v0.252.0 本地 dshprobe install/remove 已成功，仍缺 requestId 进度/取消、registry/approvedBuilds/saveExact UI、本地文件选择器、readOnlyReason。无代码改动。
+
 ## v0.254.0 — 2026-12-20
 
 - docs：ACCEPTANCE-SUMMARY/HANDOFF 同步 v0.253.0/code254（run 50623623203, sha 187513b2…）：pnpm 注入、dshprobe 成功安装移除、UI 冒烟 14 PASS、host 终端/cwd 适配。无代码改动。

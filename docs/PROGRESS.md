@@ -3826,3 +3826,16 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未完成；goal active（145/160）。
+
+## 2026-12-20 · 第 146/160 轮（第 258 轮）— README 仍未完成行修正为插件的真实状态（v0.255.0，docs-only）
+
+### 本轮完成
+
+- README「仍未完成」行更新插件项：此前还写“参考host缺pnpm，成功安装/removeBundle仍缺”，实际 v0.250 已注入 pnpm、
+  v0.252 真机 dshprobe 安装 applied/installed1→移除 applied/installed0 已成功；改为列出真正剩余的高级能力
+  （requestId 进度/取消、registry/approvedBuilds/saveExact UI、本地文件选择器、readOnlyReason）。
+- README v0.255.0/第258轮；无代码改动；v0.255.0（versionCode 256）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 修正；8 pending 未完成；goal active（146/160）。
