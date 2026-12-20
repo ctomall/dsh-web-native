@@ -3598,3 +3598,16 @@
 ### 未做 / 限制
 
 - removeBundle API/成功失败/确认框均未真机实测；移除按钮显示时的像素未验；install 成功仍缺；48单测/lint/build。
+
+## 2026-12-20 · 第 130/140 轮（第 242 轮）— v0.238.0 发布 APK 下载校验（v0.239.0，docs-only）
+
+### 本轮完成
+
+- 下载 latest manifest 的 v0.238.0 APK → .tmp/qa-02380.apk：SHA256 5c5a43ac… / 11,776,906 bytes 与 manifest 一致。
+- apksigner：DN CN=DSH Web Native…；cert SHA256 dbcdeaef… 同 v0.204.0；aapt2：dev.dsh.webnative versionCode 239 versionName 0.238.0，
+  minSdk26 target36 compile36。
+- 文档 QA-240.md；README v0.239.0/第242轮 + QA 链接；无代码改动；v0.239.0（versionCode 240）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 仅下载产物校验（未安装 release APK 到 emulator）；removeBundle 未真机验证；48单测/lint/build。
