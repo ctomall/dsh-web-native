@@ -3489,7 +3489,7 @@
 - 发现首版 UI 误把 application=failed 当成功；修 PluginsContent installBundle 结果判定：failed 或 exitCode!=0 → 留在 dialog，
   addMessage=`安装失败（install / failed / exit 1）` + Log.w。修复后 dump 同文案 @[162,1300][681,1348]，dialog 不关闭。
 - 截图 plugin-install-error-1080.png；重启回 chat。PLUGIN-INSTALL-DIALOG.md 补失败路径；README v0.231.0/code232；
-  v0.231.0（versionCode 232）bump + CHANGELOG，待发版。仍无成功安装证据（host 无 pnpm）。
+  v0.231.0（versionCode 232）已发布：workflow run `50590695661` 首次 Maven 429，gh run rerun --failed 后成功；latest manifest 指向 0.231.0（code 232，size 11,760,522，sha256 5f29557f…）。仍无成功安装证据（host 无 pnpm）。
 
 ### 未做 / 限制
 
