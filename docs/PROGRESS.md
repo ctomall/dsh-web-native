@@ -4008,3 +4008,16 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未完成；goal active（157/160）。
+
+## 2026-12-20 · 第 158/160 轮（第 271 轮）— CLOSEOUT-160/STATUS-160 同步最新 v0.267.0（v0.268.0，docs-only）
+
+### 本轮完成
+
+- CLOSEOUT-160 标题/正文更新至第158轮；最新 v0.267.0/code268/run50637051615/sha8f04c919…/size11854006；
+  复启后进度范围121–157；补 v0.263 FINAL、v0.264 STATUS、v0.265 CLOSEOUT、v0.266 QA-265、v0.267 同步；update缓存02670。
+- STATUS-160 更新至第158轮，最新 v0.267.0/code268；goal revision10 roundsStarted158/max160；复验当时git describe v0.262.0。
+- README v0.268.0/第271轮；无代码改动；v0.268.0（versionCode 269）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 最新状态同步；8 pending 未完成；goal active（158/160），不标 complete。

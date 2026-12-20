@@ -1,4 +1,4 @@
-# 继续接手快照（第 154/160 轮，2026-12-20）
+# 继续接手快照（更新至第 158/160 轮，2026-12-20）
 
 > 接近自动轮上限时的最短接手清单。主进度看 `PROGRESS.md`，发布/环境看 `HANDOFF-2026-12-20.md`，
 > 缺口看 `ACCEPTANCE-SUMMARY.md`，启动用户反馈修复看 `STARTUP-FIX.md`，轮次收口看 `CLOSEOUT-160.md`。
@@ -6,11 +6,11 @@
 ## 当前状态
 
 - 仓库：`C:\Users\sdkmgj\Documents\deepseek-harness\default-workspace\dsh-web-android`（main），工作树 clean。
-- 最新已发布：**v0.263.0 / versionCode 264**（docs-only；tag `v0.263.0`；run `50633875981` 首次 Maven 429、rerun 后成功；
-  latest manifest 0.263.0 / code 264 / size 11,854,002 / sha256 `fcd02115…` / published 2026-12-20T14:01:43Z）。
+- 最新已发布：**v0.267.0 / versionCode 268**（docs-only；tag `v0.267.0`；run `50637051615` 成功；
+  latest manifest 0.267.0 / code 268 / size 11,854,006 / sha256 `8f04c919…` / published 2026-12-20T14:27:42Z）。
 - 最近带 app 代码的发布：**v0.260.0 / code 261**（启动假停止修复 + DSH 启动动画 + 图标/系统 splash + 51 单测）。
 - 最近带工具代码的发布：v0.262.0（UI 冒烟启动负向回归 + waitForDump → 16 PASS 行）。
-- goal：`goal-6616c633-f33d-46c6-9282-cd02a78449bc`，active，revision 10，roundsStarted 154，maxGoalRounds 160，
+- goal：`goal-6616c633-f33d-46c6-9282-cd02a78449bc`，active，revision 10，roundsStarted 158，maxGoalRounds 160，
   activation armed。**objective 未达成，不标 complete。** 当前 goal limit 来自第 141 轮前解除 blocked 时 140→160。
 
 ## 质量门（第 153 轮复验，最新已发布 docs 状态）
@@ -19,7 +19,7 @@
 - 安装最新 debug APK（0.262.0-debug / code 263）重跑 `node tools\ui-smoke.mjs` → **UI-SMOKE PASSED exit0**。
   输出 **16 个 PASS 行** = 14 个原功能段 + `chat-no-sample-stop`（无 SampleChat 停止/占位/假目标/假统计）+
   `chat-model-selected`（无“请选择模型”）。`waitForDump` chat OK 最多8s、plugins 插件包最多10s；启动后 sleep 5500ms。
-- emulator-5556：light / font_scale 1.0 / 1080x2400 / density 420 / Night mode no；`git describe` v0.262.0；树 clean。
+- emulator-5556：light / font_scale 1.0 / 1080x2400 / density 420 / Night mode no；最终复验时 `git describe` v0.262.0；树 clean。
 - UI 冒烟第 10 段按 dump bounds 找 `2 项 ›` 和 `复制`；第 11 段依赖 OK 会话里已有 read_image 的 `4 项 ›` 摘要。
 - dark 35 屏 + `startup-system-splash-1080.png` / `startup-animation-light-1080.png` / `startup-animation-dark-1080.png`。
 - 成功安装/移除证据：`docs/PLUGIN-INSTALL-REMOVE-SUCCESS.md`；read_image 预览：`read-image-preview.png`。
