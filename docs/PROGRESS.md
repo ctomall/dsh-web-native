@@ -3502,7 +3502,7 @@
 - ACCEPTANCE-SUMMARY 头部→第235轮；最近发布→v0.231.0/code232（run 50590695661，sha 5f29557f…）；记复启 max140 与
   v0.230/0.231 installBundle 对话框/失败判定进展；gap-plugins 仍缺成功安装/removeBundle 等。
 - HANDOFF 头部→第235轮/v0.232.0；发布现状→v0.231.0/code232；记录插件安装进展。
-- README v0.232.0/第235轮 + HANDOFF 链接文本；无代码改动；v0.232.0（versionCode 233）bump + CHANGELOG，待发版。
+- README v0.232.0/第235轮 + 仍未完成行更新（dark34、插件安装进展）；无代码改动；v0.232.0（versionCode 233）已发布：workflow run `50591611426` 成功；latest manifest 指向 0.232.0（code 233，size 11,760,522，sha256 fc78342e…）。
 
 ### 未做 / 限制
 
