@@ -1289,6 +1289,38 @@ private fun WorkspaceEntryRow(entry: DshWorkspaceEntry, onClick: () -> Unit) {
     }
 }
 
+/** Maps the next key pressed in sticky Ctrl mode to its ASCII control code. */
+internal fun terminalCtrlCharacter(key: Char): Char? {
+    val upper = key.uppercaseChar()
+    if (upper in 'A'..'Z') return (upper.code - 'A'.code + 1).toChar()
+    return when (key) {
+        ' ', '@' -> '\u0000'
+        '[' -> '\u001b'
+        '\\' -> '\u001c'
+        ']' -> '\u001d'
+        '^' -> '\u001e'
+        '_' -> '\u001f'
+        '?' -> '\u007f'
+        else -> null
+    }
+}
+
+internal fun terminalCtrlKeyName(key: Char): String {
+    val upper = key.uppercaseChar()
+    if (upper in 'A'..'Z') return "Ctrl+$upper"
+    return when (key) {
+        ' ' -> "Ctrl+Space"
+        '@' -> "Ctrl+@"
+        '[' -> "Ctrl+["
+        '\\' -> "Ctrl+\\"
+        ']' -> "Ctrl+]"
+        '^' -> "Ctrl+^"
+        '_' -> "Ctrl+_"
+        '?' -> "Ctrl+?"
+        else -> "Ctrl+$key"
+    }
+}
+
 @Composable
 private fun TerminalPanel(
     state: ChatUiState,
@@ -1555,12 +1587,12 @@ private fun TerminalPanel(
                     value = command,
                     onValueChange = { newValue ->
                         val addition = if (newValue.startsWith(command)) newValue.substring(command.length) else ""
-                        if (ctrlArmed && addition.isNotBlank()) {
-                            val letter = addition.trim()[0].uppercaseChar()
-                            if (letter in 'A'..'Z') {
-                                val control = (letter.code - 'A'.code + 1).toChar().toString()
-                                if (terminalClient?.writeText(control) == true) {
-                                    Log.i("DshTerminal", "ctrl modifier key Ctrl+$letter sent seq=1 chars")
+                        if (ctrlArmed && addition.isNotEmpty()) {
+                            val key = addition.trim().firstOrNull() ?: addition.first()
+                            val control = terminalCtrlCharacter(key)
+                            if (control != null) {
+                                if (terminalClient?.writeText(control.toString()) == true) {
+                                    Log.i("DshTerminal", "ctrl modifier key ${terminalCtrlKeyName(key)} sent seq=1 chars")
                                 }
                                 ctrlArmed = false
                             } else {

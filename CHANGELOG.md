@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.213.0 — 2026-12-20
+
+- 终端 Ctrl 粘滞修饰支持非字母控制键：terminalCtrlCharacter（A–Z + space/@ NUL、[ ESC、\ 28、]29、^30、_31、?127）+ terminalCtrlKeyName；onValueChange 改用 helper 并支持纯空格提交；新 TerminalCtrlKeyTest → 48 单测；真机 Ctrl → input space → log `ctrl modifier key Ctrl+Space sent seq=1 chars`；docs/TERMINAL-CTRL-NONLETTER.md。
+
 ## v0.212.0 — 2026-12-20
 
 - docs：ACCEPTANCE-SUMMARY 同步 v0.211.0/code212、v0.210 Ctrl 失焦取消（真机收起右栏）、v0.211 正常速度 1 中间帧 255→196→126；gap-terminal 未完成项更新；README 版本。无代码改动。

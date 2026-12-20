@@ -27,8 +27,8 @@
   workspaceFiles/changes 自动刷新、搜索、路径导航；仍无 TIFF/xls。
 - **插件**：239 inventory 清单 + setPluginEnabled 开关；29 bundles list + setBundleEnabled 开关；刷新；搜索过滤（session→匹配 21/包 5）。
 - **终端**：terminalCreate/attach/close、start 页 terminal/list 继续已有终端、exitCode 筛选 chips、terminal/watch 刷新；
-  键条 Esc/Tab/Ctrl+C/方向 + 多个固定 Ctrl 组合 + 粘滞 Ctrl（A–Z control code）+ 5s 超时 + 输入框失焦取消
-  （v0.210.0，真机点收起右栏 log lost focus armed=false；点空白/隐藏 IME 不失焦）。
+  键条 Esc/Tab/Ctrl+C/方向 + 多个固定 Ctrl 组合 + 粘滞 Ctrl（A–Z control code；Ctrl+Space 等非字母控制键）+ 5s 超时 + 输入框失焦取消
+  （v0.213.0 Ctrl+Space 真机 log；v0.210.0 真机点收起右栏 log lost focus armed=false；点空白/隐藏 IME 不失焦）。
 - **工具详情**：统一 dialog；两处 dialog 类型 badge（编辑/终端/图片/搜索/读取）+ diff 行高亮 helper；
   ToolDetailsDialog 参数 JSON 多行缩进、复制全部→已复制；真机验证 搜索/读取 badge、pretty 参数、复制。
 - **动效证据**：关闭侧栏渐变 13 中间帧（128 轮）；5x animator_duration_scale 开启侧栏 37 中间帧 / 11 个亮度值

@@ -3228,3 +3228,17 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未完成；goal 保持 active。
+
+## 2026-12-20 · 第 104/120 轮（第 216 轮）— 终端 Ctrl 粘滞修饰支持非字母控制键（v0.213.0）
+
+### 本轮完成
+
+- RightSidebarContent 新 internal terminalCtrlCharacter（A–Z 1–26 + space/@ NUL、[ESC、\28、]29、^30、_31、?127）
+  与 terminalCtrlKeyName；onValueChange 改用 helper，`addition.isNotEmpty()` 且 key=trim.firstOrNull()?:first() 支持纯空格。
+- 新 TerminalCtrlKeyTest → 48 条单测通过；assembleDebug。真机 attach e432 → 点 Ctrl → 点输入框 → input text "%s" →
+  log armed=true → `ctrl modifier key Ctrl+Space sent seq=1 chars`；dump label 回 Ctrl。
+- 文档 TERMINAL-CTRL-NONLETTER.md；README v0.213.0/code214（测试数 48）；v0.213.0（versionCode 214）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 只有 Ctrl+Space 真机验证；其它字符仅 helper 单测；无功能键/方向 Ctrl；仍缺宽字符/光标覆盖。
