@@ -4282,7 +4282,7 @@
 
 - RightSidebarContent ODF分支：.ods 走表格解析，table:table 输出「—— 工作表 N ——」、行内 cells 以「 | 」连接、行换行、paragraph 空格；ODT/ODP 保持段落换行。
 - 真机生成最小 odsprobe.ods（alpha/beta、gamma/delta）放host workspace→文件搜索打开→dump `—— 工作表 1 ——\nalpha | beta\ngamma | delta`；截图 ods-preview-1080.png；已删probe重启。
-- 新增 docs/ODS-PREVIEW.md；ACCEPTANCE gap-files 更新；README v0.291.0/第294轮 + 链接；v0.291.0（versionCode 292）bump + CHANGELOG，待发版。
+- 新增 docs/ODS-PREVIEW.md；ACCEPTANCE gap-files 更新；README v0.291.0/第294轮 + 链接；v0.291.0（versionCode 292）已发布：workflow run `50689478456` 成功；latest manifest 0.291.0（code 292，size 11854002，sha256 01c8d193…）。
 
 ### 未做 / 限制
 
