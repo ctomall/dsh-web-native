@@ -3449,3 +3449,16 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未动；goal active（119/120），下一轮为最后一轮自动轮。
+
+## 2026-12-20 · 第 120/120 轮（第 232 轮）— 自动轮上限收口：目标未全达、8 pending 保留（v0.229.0，docs-only）
+
+### 本轮完成
+
+- 新增 docs/CLOSEOUT-120.md：结论目标未全部达成/不算全量完成；已发布状态、48单测/UI冒烟13/dark34屏、复启后101-120轮
+  实际改动（Ctrl非字母、正常速度动效、settings tabs/plugins header/automation filter/composer 发送键修复）、8 pending 清单、下一步。
+- ACCEPTANCE-SUMMARY 加 CLOSEOUT-120 链接；README v0.229.0/第232轮 + 链接；无代码改动；v0.229.0（versionCode 230）bump + CHANGELOG，待发版。
+- goal 不标 complete；roundsStarted 120 / max120 已用尽，但 objective 仍未达成。
+
+### 未做 / 限制
+
+- docs-only；8 个 timeline pending 未完成（settings/files/terminal/motion/tools/accept-screens/accept-motion/plugins）；需人工或新会话接手。

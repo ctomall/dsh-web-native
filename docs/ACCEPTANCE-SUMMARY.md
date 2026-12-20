@@ -59,3 +59,4 @@
   terminal 宽字符需要真正 terminal emulator（当前仅纯文本）；无障碍需 review semantics/contentDescription。
 - 勿把 goal 标 complete；每条新改动保持：单测/lint → 新 docs → PROGRESS/CHANGELOG/README → bump → tag → workflow watch →
   latest manifest 核对 → release docs commit → timeline → 中文总结。
+- 第 120 轮自动轮上限收口快照见 `docs/CLOSEOUT-120.md`（目标未全达，goal 保持 active）。
