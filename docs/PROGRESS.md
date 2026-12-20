@@ -3323,7 +3323,8 @@
 - 真机：安装 → wm720x1280+density320+font1.3+night yes → 自动化(150,339) → dump 初始 全部 @[597,264][662,324]（宽65完整）；
   覆盖 dark/28；swipe 620→300 y292 后 全部 @[565..642] 仍全可见，截图 dark/29-automation-small-1.3-tabs-scrolled.png。
   恢复 font1.0/wm/density/night 确认。
-- 文档 AUTOMATION-FILTER-SCROLL.md + ACCEPT-DARK-THEME；README v0.219.0/code220；v0.219.0（versionCode 220）bump + CHANGELOG，待发版；48 单测 build/lint。
+- 文档 AUTOMATION-FILTER-SCROLL.md + ACCEPT-DARK-THEME；README v0.219.0/code220；v0.219.0（versionCode 220）已发布：
+  workflow run `50575361345` 成功；latest manifest 指向 0.219.0（code 220，size 11,760,522，sha256 481c5606…）；48 单测 build/lint。
 
 ### 未做 / 限制
 
