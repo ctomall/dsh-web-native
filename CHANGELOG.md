@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.212.0 — 2026-12-20
+
+- docs：ACCEPTANCE-SUMMARY 同步 v0.211.0/code212、v0.210 Ctrl 失焦取消（真机收起右栏）、v0.211 正常速度 1 中间帧 255→196→126；gap-terminal 未完成项更新；README 版本。无代码改动。
+
 ## v0.211.0 — 2026-12-20
 
 - 动效：正常速度（animator scale1）录屏 360×800 捕到侧栏开启 1 个中间帧：亮度 0–23 255 → 24 196 → 25–32 126（33帧/2.52s/12.32fps，v0.210-motion-open-normal-360x800.mp4）；保存 open-023/024/025.png；证正常速度也非瞬切，但仅1中间帧不能量时长/easing；docs/MOTION-OPEN-NORMAL.md。

@@ -1,4 +1,4 @@
-# 验收总览（第 205 轮，v0.202.0 起）
+# 验收总览（第 215 轮，v0.212.0 起）
 
 ## 结论
 
@@ -9,9 +9,9 @@
 
 - 47 条 JVM 单测（含 ToolDetailFormattingTest 3 条）、`:app:assembleDebug`、`:app:lintDebug` 通过。
 - 每轮一版本：SemVer minor +1，versionCode +1；GitHub Actions 自动签名 APK + update.json；app 内检查更新/下载/安装。
-- 最近发布：v0.207.0 / code 208（run `50545066174`，sha256 `d084cdc6…`）；上一版 v0.206.0 / code 207。
+- 最近发布：v0.211.0 / code 212（run `50570501143`，sha256 `afdd13a1…`）；上一版 v0.210.0 / code 211（Ctrl 失焦取消代码）。
   发布产物独立校验（v0.204.0 APK）：SHA256 66e4a554… / 11,760,522 bytes 与 manifest 一致、apksigner 证书 CN=DSH Web Native、aapt2 包版本 205/0.204.0 — 见 `docs/QA-208.md`。
-  注：第 204-210 轮为 docs-only 收口（验收总览、README gaps 摘要、发布 APK QA、交接刷新等），无功能代码改动。
+  注：第 204-209 轮及 211 轮为 docs-only；第 210 轮为终端 Ctrl 失焦取消（gap-terminal 细节），之后 docs/验收继续。
 - 发布 workflow 偶发 Maven Central 429，`gh run rerun <id> --failed` 后成功（180、189 轮）。
 - 47 单测、验收脚本、截图、视频、主进度：`docs/PROGRESS.md`、`docs/UI-SMOKE.md`、
   `docs/reference/android-screens/`、`docs/reference/android-videos/`。
@@ -27,11 +27,13 @@
   workspaceFiles/changes 自动刷新、搜索、路径导航；仍无 TIFF/xls。
 - **插件**：239 inventory 清单 + setPluginEnabled 开关；29 bundles list + setBundleEnabled 开关；刷新；搜索过滤（session→匹配 21/包 5）。
 - **终端**：terminalCreate/attach/close、start 页 terminal/list 继续已有终端、exitCode 筛选 chips、terminal/watch 刷新；
-  键条 Esc/Tab/Ctrl+C/方向 + 多个固定 Ctrl 组合 + 粘滞 Ctrl（A–Z control code）+ 5s 超时。
+  键条 Esc/Tab/Ctrl+C/方向 + 多个固定 Ctrl 组合 + 粘滞 Ctrl（A–Z control code）+ 5s 超时 + 输入框失焦取消
+  （v0.210.0，真机点收起右栏 log lost focus armed=false；点空白/隐藏 IME 不失焦）。
 - **工具详情**：统一 dialog；两处 dialog 类型 badge（编辑/终端/图片/搜索/读取）+ diff 行高亮 helper；
   ToolDetailsDialog 参数 JSON 多行缩进、复制全部→已复制；真机验证 搜索/读取 badge、pretty 参数、复制。
 - **动效证据**：关闭侧栏渐变 13 中间帧（128 轮）；5x animator_duration_scale 开启侧栏 37 中间帧 / 11 个亮度值
-  （PTS 49→85 ≈0.954s；194 轮）。
+  （PTS 49→85 ≈0.954s；194 轮）；正常速度（animator scale 1）重录 33 帧/12.32fps，捕到 1 个中间帧
+  255→196→126（v0.211.0 / MOTION-OPEN-NORMAL.md），但不足以量正常时长/easing。
 - **验收**：系统深色 **24 屏**（10 基础 + 1.3 字号 2 + 小屏 10 + 小屏1.3 极端组合 2）；
   小屏 360×640dp / 1.3 / 小屏1.3 组合 10 页（此前轮）；`tools/ui-smoke.mjs` 13 PASS（8 入口 + 两处 dialog/复制）。
 - **错误态尝试**：airplane-mode / wifi disable 未切断 emulator→host 10.0.2.2，未得到 error UI（188 轮）。
@@ -41,7 +43,8 @@
 1. `gap-settings`：快捷键编辑 / 导入 DeepSeek 会话 / 添加模型提供商 / 语言切换。host `shortcuts` 仅 stopSequenceMs、
    `locale` keys 空、`llm-pi-ai.providers` schema 复杂。
 2. `gap-files`：TIFF、xls；office 无格式/图片/表格结构、ODS 单元格各自成行。
-3. `gap-terminal`：宽字符/光标覆盖（输出去 ANSI 的纯文本）、失焦取消 Ctrl 等细节；未核对 shell 实际效果。
+3. `gap-terminal`：宽字符/光标覆盖（输出去 ANSI 的纯文本）、非字母 Ctrl 等细节；未核对 shell 实际效果
+   （Ctrl 粘滞+5s超时+失焦取消已做）。
 4. `gap-motion` / `accept-motion`：菜单 fade、tab、dialog、滚动等其它动效；正常时长/easing 未比对（5x 只是定性）。
 5. `gap-tools`：每类型独立卡；read_image 图像结果；终端/搜索专用视图；diff 高亮仅 helper 单测、复制未回读剪贴板。
 6. `accept-screens`：错误态未触发；其它页小屏 1.3+dark、无障碍、UI 自动化只覆盖文本 contains（不覆盖像素/动效）。
