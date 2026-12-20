@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.221.0 — 2026-12-20
+
+- 验收：小屏360×640dp + 1.3字号 + dark 再 1 屏 files：31-files-small-1.3.png（文件 tab/关闭/新建/路径 ellipsis/刷新/搜索/列表可读，无新问题）；恢复 font1.0/wm/density/night 确认；dark 31 PNG；ACCEPT-DARK-THEME.md 更新。无代码改动。
+
 ## v0.220.0 — 2026-12-20
 
 - 验收：小屏360×640dp + 1.3字号 + dark 再 1 屏 right-sidebar：30-right-sidebar-small-1.3.png（开始/工作区文件/新建终端/继续已有终端2/chips/卡片完整可读）；恢复 font1.0/wm/density/night 确认；dark 30 PNG；ACCEPT-DARK-THEME.md 更新。无代码改动。

@@ -201,3 +201,15 @@
 - 恢复 font1.0 + wm reset→1080x2400 + density reset→420 + night no + 重启确认。
 - dark 目录现有 **30** 个 PNG；小屏+1.3+dark 覆盖 chat/sidebar/settings/plugins/automation/right-sidebar。
   其它页（files/terminal/dialog/keyboard）的极端组合仍未测；错误态、无障碍仍 pending。
+
+## 第 224 轮补测（v0.221.0）：小屏 + 1.3 + dark 再 1 屏 files（无新问题）
+
+- wm720x1280 + density320 + font1.3 + night yes → 重启 → 右栏 (668,50) → 工作区文件 (300,705) → 等 1.3s →
+  `dark/31-files-small-1.3.png`。
+- dump：文件 @[78,14][107,63]、关闭文件标签 desc、新建标签页 desc、退出全屏/收起右栏 desc、
+  path 行 CLICK @[32,67][576,134]、刷新 @[608,98][632,130]、搜索文件 @[664,98][696,130]。
+- 目视：文件 tab（橙图标 + 文件 close 小×）完整、长 workspace path 显示为 …ocuments\deepseek-harness\defa… 省略（可点路径行），
+  列表从 __pycache__ / _aec-tools / _deploy45 / _fix_oglocale.py 等到下方条目纵向可滚；大字号无重叠。未发现新问题。
+- 恢复 font1.0 + wm reset→1080x2400 + density reset→420 + night no + 重启确认。
+- dark PNG 现 **31**；小屏+1.3+dark 覆盖 chat/sidebar/settings/plugins/automation/right-sidebar/files。
+  terminal/dialog/keyboard 的极端组合仍未测。

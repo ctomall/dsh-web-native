@@ -3343,3 +3343,17 @@
 ### 未做 / 限制
 
 - 仅 right-sidebar 极端组合；files/terminal/dialog/keyboard 小屏1.3dark 未测；错误态/无障碍 pending。
+
+## 2026-12-20 · 第 112/120 轮（第 224 轮）— 验收：小屏+1.3+dark files（v0.221.0，无新问题）
+
+### 本轮完成
+
+- wm720x1280+density320+font1.3+night yes → 重启 → 右栏668,50 → 工作区文件300,705 → 等1.3s →
+  dark/31-files-small-1.3.png。dump 文件@[78,14][107,63]/关闭文件标签 desc/新建标签页 desc/退出全屏/收起右栏/
+  path row/刷新@[608,98]/搜索文件@[664,98]。
+- 目视：文件tab/close×/长 path ellipsis/文件列表可读，未发现新问题；恢复 1.0/wm/density/night 确认。
+  ACCEPT-DARK-THEME 记录；dark 31 PNG。无代码改动；README v0.221.0/第224轮；v0.221.0（versionCode 222）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 仅 files 极端组合；terminal/dialog/keyboard 小屏1.3dark 未测；错误态/无障碍 pending。
