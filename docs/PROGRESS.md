@@ -3306,8 +3306,8 @@
 - 改 PluginsContent：import heightIn；Box height(80.dp) → heightIn(min=80.dp)（1.0 字号仍80dp）。
 - 真机：安装 → 小屏1.3dark → 插件(120,270) → dump 副标题 @[40,229][373,256] 高27 → 修复后 @[40,229][373,282] 高53；
   本机插件 y452→478；截图 dark/27-plugins-small-1.3.png 覆盖后目视副标题完整；恢复 1.0/wm/density/night 确认。
-- 文档 PLUGINS-HEADER-HEIGHT.md + ACCEPT-DARK-THEME 第221轮；README v0.218.0/code219；v0.218.0（versionCode 219）bump +
-  CHANGELOG，待发版；48 单测 build/lint。
+- 文档 PLUGINS-HEADER-HEIGHT.md + ACCEPT-DARK-THEME 第221轮；README v0.218.0/code219；v0.218.0（versionCode 219）已发布：
+  workflow run `50574748326` 成功；latest manifest 指向 0.218.0（code 219，size 11,760,522，sha256 82f58cff…）；48 单测 build/lint。
 
 ### 未做 / 限制
 
