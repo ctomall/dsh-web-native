@@ -3934,7 +3934,7 @@
 - tools/ui-smoke.mjs：新增 checkAbsent；chat 冷启动断言不含 任务已停止/第一版范围/待继续的目标/2轮64步/7.6M tok、不含请选择模型；
   新增 waitForDump：chat 等 text="OK" 最多8s、plugins 等“插件包”最多10s（修一次固定1500ms偶发 FAIL）。
 - 重跑 → 输出 **16 PASS 行（14原有 + 2负向）** UI-SMOKE PASSED exit0；node --check通过；本轮未改app（51单测保持）。
-- UI-SMOKE.md 追加；README v0.262.0/第265轮；v0.262.0（versionCode 263）bump + CHANGELOG，待发版。
+- UI-SMOKE.md 追加；README v0.262.0/第265轮；v0.262.0（versionCode 263）已发布：workflow run `50632809868` 成功；latest manifest 0.262.0（code 263，size 11,854,002，sha256 eb2f5aa6…）。
 
 ### 未做 / 限制
 
