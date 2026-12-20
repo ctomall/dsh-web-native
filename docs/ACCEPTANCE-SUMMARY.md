@@ -43,7 +43,7 @@
   255→196→126（v0.211.0 / MOTION-OPEN-NORMAL.md），但不足以量正常时长/easing。
 - **验收**：系统深色 **34 屏**（`dark/01..34*.png`；含 1.3字号、小屏、小屏+1.3 极端组合 chat/sidebar/settings/plugins/automation/
   right-sidebar/files/terminal/dialog/keyboard，及 settings tabs/plugins header/automation filter 修复验证）；
-  小屏 360×640dp / 1.3 / 小屏1.3 组合 10 页（此前轮）；`tools/ui-smoke.mjs` 13 PASS（8 入口 + 两处 dialog/复制）。
+  小屏 360×640dp / 1.3 / 小屏1.3 组合 10 页（此前轮）；`tools/ui-smoke.mjs` **14 PASS**（8 入口 + 两处 dialog/复制 + read_image 图片预览）。
 - **错误态尝试**：airplane-mode / wifi disable 未切断 emulator→host 10.0.2.2，未得到 error UI（188 轮）。
 
 ## 仍未完成（timeline 8 个 pending）

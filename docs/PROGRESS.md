@@ -3653,3 +3653,18 @@
 ### 未做 / 限制
 
 - 只加固摘要/复制两处漂移点击；其它固定坐标仍依赖当前 fixture；不覆盖像素/动效/错误态/无障碍；48单测/lint/build。
+
+## 2026-12-20 · 第 134/140 轮（第 246 轮）— UI 冒烟新增 read_image 图片预览断言（v0.243.0）
+
+### 本轮完成
+
+- tools/ui-smoke.mjs 第11段：restart→dump 找 `4 项 ›` 中心 tap→等3s加载→dialog swipe两次滚到第4项 read_image→
+  check('read-image-preview', dump(), ['read_image','工具图片','结果'])。
+- 首次失败：dialog 初次只显示前3项，read_image/图片在滚动区下方（missing read_image,工具图片）；加两次滚动后通过。
+- 重跑 node tools/ui-smoke.mjs → **14 PASS / UI-SMOKE PASSED exit0**；UI-SMOKE.md 追加；README 当前状态/ACC-SUMMARY 13→14；
+  README v0.243.0/第246轮；v0.243.0（versionCode 244）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 第11段依赖 OK 会话已有 read_image（4项摘要），换会话需重新触发；只断言 dump 中 `工具图片` contentDescription，不验像素；
+  加载等待固定3s；48单测/lint/build。

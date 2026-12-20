@@ -75,3 +75,15 @@ exit=0
   其它步骤（设置/文件/终端等固定坐标）本轮未改。
 - 重跑 `node tools\ui-smoke.mjs`（emulator-5556，1080x2400/420/font1.0/light）→ **13 PASS / UI-SMOKE PASSED exit0**。
 - 限制：只解决对话摘要/复制这两处随会话长度漂移的点击；其它固定坐标仍依赖当前 fixture；不覆盖像素/动效/错误态/无障碍。
+
+## 第 246 轮扩展（v0.243.0）：新增第 14 项 `read-image-preview`
+
+- 背景：v0.235.0 加了 read_image 图片预览；本轮把「dialog 含真实附件图」也纳入 UI 冒烟回归。
+- `tools/ui-smoke.mjs` 第 11 段：在 `tool-details-copied` 后 `restart()` → 等 4s → dump 找 `4 项 ›` 的 bounds 中心并 tap →
+  等 3s 图片加载 → 在 dialog 内 swipe 两次（500,1450→500,600，再 →500,700）滚到第 4 项 read_image →
+  `check('read-image-preview', dump(), ['read_image','工具图片','结果'])`。
+- 首次加时失败（`missing read_image, 工具图片`）：因为 dialog 初次打开只显示前 3 项，read_image 卡与图片在滚动区下方；
+  加入两次滚动后通过。另首次 bounds 点击没设 scroll 也失败，已修。
+- 重跑 `node tools\ui-smoke.mjs` → **14 PASS / UI-SMOKE PASSED exit0**（13 旧 + 1 read-image-preview）。
+- 第 11 段依赖当前 OK 测试会话已有一轮 read_image（`4 项 ›` 摘要）；若换会话/清历史需重新触发或跳过该段。图片加载等待为固定
+  3s；未断言像素内容，只断言 dump 中的 `工具图片`（Image contentDescription）、`read_image` 和 `结果` 文本。

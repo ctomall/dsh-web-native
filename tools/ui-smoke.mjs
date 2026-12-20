@@ -132,6 +132,24 @@ async function main() {
   else { console.error('FAIL tool-details-dialog: no bounds for 复制'); process.exitCode = 1; }
   await sleep(300);
   check('tool-details-copied', dump(), ['已复制']);
+  // 11) read_image tool result → image attachment preview
+  restart();
+  await sleep(4000);
+  const readImageChat = dump();
+  const readImagePoint = boundsOfText(readImageChat, '4 项 ›');
+  if (readImagePoint) {
+    tap(readImagePoint[0], readImagePoint[1]);
+    await sleep(3000);
+    // The read_image card is the 4th detail; scroll the dialog to bring it in.
+    sh(['shell', 'input', 'swipe', '500', '1450', '500', '600', '400']);
+    await sleep(500);
+    sh(['shell', 'input', 'swipe', '500', '1450', '500', '700', '400']);
+    await sleep(700);
+    check('read-image-preview', dump(), ['read_image', '工具图片', '结果']);
+  } else {
+    console.error('FAIL read-image-preview: no bounds for 4 项 ›');
+    process.exitCode = 1;
+  }
   // leave app on fresh chat
   restart();
   await sleep(3000);

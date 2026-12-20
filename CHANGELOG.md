@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.243.0 — 2026-12-20
+
+- UI 冒烟新增第14项 read-image-preview：restart→`4 项 ›` bounds tap→等3s→dialog 内 swipe 两次→assert read_image/工具图片/结果；重跑 14 PASS / UI-SMOKE PASSED exit0；UI-SMOKE.md / README / ACCEPTANCE-SUMMARY 更新。
+
 ## v0.242.0 — 2026-12-20
 
 - 加固 tools/ui-smoke.mjs：read_image 测试让会话变长后旧固定坐标点不到摘要导致 2 项 FAIL；新增 boundsOfText(xml,text)（转义文本 + bounds 中心），第10段按 dump 找 `2 项 ›` 与 `复制` 中心点击；重跑 13 PASS / UI-SMOKE PASSED exit0；docs/UI-SMOKE.md 记录。
