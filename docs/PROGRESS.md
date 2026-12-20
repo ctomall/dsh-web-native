@@ -1,4 +1,4 @@
-﻿# 进度记录
+# 进度记录
 
 ## 2026-12-18 · 第 1 轮
 
@@ -4076,7 +4076,8 @@
   取消@[655,1508][726,1561]/安装@[810,1508][881,1561]；极端 wm720x1280+density320+font1.3+night yes 截图 dark/35 完整无裁切
   （screencap目视；该次 uiautomator UiAutomation 连接超时但app未崩），恢复light/font1.0后 OK+DeepSeek-V4.1-Flash。
 - ui-smoke 一轮 trajectory-tool-detail 偶发 miss→step9 加 waitForDump(OK8s) + 等待工具调用详情6s；重跑 UI-SMOKE PASSED exit0
-  （16 PASS行）。文档 PLUGIN-INSTALL-DIALOG/UI-SMOKE；README v0.272.0/第275轮；v0.272.0（versionCode 273）bump + CHANGELOG，待发版。
+  （16 PASS行）。文档 PLUGIN-INSTALL-DIALOG/UI-SMOKE；README v0.272.0/第275轮；v0.272.0（versionCode 273）已发布：
+  workflow run `50645377330` 成功；latest manifest 0.272.0（code 273，size 11,854,002，sha256 66bfcd66…）。
 
 ### 未做 / 限制
 
