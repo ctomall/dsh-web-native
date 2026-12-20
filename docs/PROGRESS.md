@@ -3237,7 +3237,7 @@
   与 terminalCtrlKeyName；onValueChange 改用 helper，`addition.isNotEmpty()` 且 key=trim.firstOrNull()?:first() 支持纯空格。
 - 新 TerminalCtrlKeyTest → 48 条单测通过；assembleDebug。真机 attach e432 → 点 Ctrl → 点输入框 → input text "%s" →
   log armed=true → `ctrl modifier key Ctrl+Space sent seq=1 chars`；dump label 回 Ctrl。
-- 文档 TERMINAL-CTRL-NONLETTER.md；README v0.213.0/code214（测试数 48）；v0.213.0（versionCode 214）bump + CHANGELOG，待发版。
+- 文档 TERMINAL-CTRL-NONLETTER.md；README v0.213.0/code214（测试数 48）；v0.213.0（versionCode 214）已发布：workflow run `50571634151` 成功；latest manifest 指向 0.213.0（code 214，size 11,760,522，sha256 e8651c53…）。
 
 ### 未做 / 限制
 
