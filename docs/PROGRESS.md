@@ -3715,7 +3715,7 @@
 - 新增 docs/STATUS-140.md：当前发布 v0.246/code247、48单测/UI冒烟14 PASS/dark35/QA-240、复启121-138重点
   （installBundle enabled/失败判定/removeBundle、read_image 预览、ui-smoke bounds/第14项）、8 pending、host缺pnpm、
   OK会话已有 read_image fixture 的坑、每轮流程。
-- README v0.247.0/第250轮 + STATUS 链接；无代码改动；v0.247.0（versionCode 248）bump + CHANGELOG，待发版。
+- README v0.247.0/第250轮 + STATUS 链接；无代码改动；v0.247.0（versionCode 248）已发布：workflow run `50603105991` 成功；latest manifest 0.247.0（code 248，size 11,776,906，sha256 e86c3523…）。
 
 ### 未做 / 限制
 
