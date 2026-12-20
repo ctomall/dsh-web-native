@@ -3432,7 +3432,7 @@
 
 - node tools/ui-smoke.mjs → 13 PASS/UI-SMOKE PASSED exit0；读回 font_scale1.0 / 1080x2400 / 420 / Night mode no；
   git status clean；git describe → v0.226.0；48 单测在最近 bump 通过。
-- 新增 docs/FINAL-VERIFICATION.md；README v0.227.0/第230轮 + 链接；无代码改动；v0.227.0（versionCode 228）bump + CHANGELOG，待发版。
+- 新增 docs/FINAL-VERIFICATION.md；README v0.227.0/第230轮 + 链接；无代码改动；v0.227.0（versionCode 228）已发布：workflow run `50580024459` 成功；latest manifest 指向 0.227.0（code 228，size 11,760,522，sha256 8637a374…）。
 - 目标仍未达成：8 pending 保持，goal active。
 
 ### 未做 / 限制
