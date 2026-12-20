@@ -3352,7 +3352,7 @@
   dark/31-files-small-1.3.png。dump 文件@[78,14][107,63]/关闭文件标签 desc/新建标签页 desc/退出全屏/收起右栏/
   path row/刷新@[608,98]/搜索文件@[664,98]。
 - 目视：文件tab/close×/长 path ellipsis/文件列表可读，未发现新问题；恢复 1.0/wm/density/night 确认。
-  ACCEPT-DARK-THEME 记录；dark 31 PNG。无代码改动；README v0.221.0/第224轮；v0.221.0（versionCode 222）bump + CHANGELOG，待发版。
+  ACCEPT-DARK-THEME 记录；dark 31 PNG。无代码改动；README v0.221.0/第224轮；v0.221.0（versionCode 222）已发布：workflow run `50576441631` 成功；latest manifest 指向 0.221.0（code 222，size 11,760,522，sha256 0aa1de83…）。
 
 ### 未做 / 限制
 
