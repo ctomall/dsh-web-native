@@ -4211,7 +4211,7 @@
 ### 本轮完成
 
 - 修正并同步 CLOSEOUT-180/STATUS-180/HANDOFF/ACCEPTANCE 至 v0.283.0/code284/run50656615300/sha4cf8099d、size11854006；恢复最近UI冒烟确实安装的 v0.278.0-debug/code279；57单测、16 PASS行、goal174/180。
-- README v0.284.0/第287轮；无代码改动；v0.284.0（versionCode 285）bump + CHANGELOG，待发版。
+- README v0.284.0/第287轮；无代码改动；v0.284.0（versionCode 285）已发布：workflow run `50657354513` 成功；latest manifest 0.284.0（code 285，size 11854006，sha256 08a2e214…）。
 
 ### 未做 / 限制
 
