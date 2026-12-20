@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.273.0 — 2026-12-20
+
+- 终端快捷键栏扩展：Home/End/PgUp/PgDn/Ins/Del/Shift+Tab、Ctrl+方向4键、Ctrl+Space、F1–F12，提取 terminalKeySequences 并新增单测（52单测）；真机滑到新键并点 Home，logcat Home sent seq=3；UI冒烟 PASSED16行。宽字符/光标覆盖仍未做。
+
 ## v0.272.0 — 2026-12-20
 
 - 插件安装对话框加可选 Registry 输入（空则省略 options.registry；verticalScroll）；更新 normal/极端截图。ui-smoke trajectory 步骤加 waitForDump 防偶发 miss，重跑 UI-SMOKE PASSED（16 PASS行）。未用非空 registry 实装验证、未做 approvedBuilds。

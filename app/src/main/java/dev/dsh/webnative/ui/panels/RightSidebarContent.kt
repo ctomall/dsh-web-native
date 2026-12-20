@@ -1321,6 +1321,60 @@ internal fun terminalCtrlKeyName(key: Char): String {
     }
 }
 
+/** xterm-style sequences sent by the horizontal software-keyboard bar. */
+internal val terminalKeySequences: List<Pair<String, String>> = listOf(
+    "Esc" to "\u001b",
+    "Tab" to "\t",
+    "Ctrl+C" to "\u0003",
+    "Ctrl+A" to "\u0001",
+    "Ctrl+E" to "\u0005",
+    "Ctrl+U" to "\u0015",
+    "Ctrl+W" to "\u0017",
+    "Ctrl+B" to "\u0002",
+    "Ctrl+F" to "\u0006",
+    "Ctrl+H" to "\u0008",
+    "Ctrl+J" to "\u000a",
+    "Ctrl+K" to "\u000b",
+    "Ctrl+N" to "\u000e",
+    "Ctrl+P" to "\u0010",
+    "Ctrl+Y" to "\u0019",
+    "Ctrl+D" to "\u0004",
+    "Ctrl+Z" to "\u001a",
+    "Ctrl+L" to "\u000c",
+    "Ctrl+R" to "\u0012",
+    "Ctrl+Space" to "\u0000",
+    "←" to "\u001b[D",
+    "↑" to "\u001b[A",
+    "↓" to "\u001b[B",
+    "→" to "\u001b[C",
+    "Home" to "\u001b[H",
+    "End" to "\u001b[F",
+    "PgUp" to "\u001b[5~",
+    "PgDn" to "\u001b[6~",
+    "Ins" to "\u001b[2~",
+    "Del" to "\u001b[3~",
+    "Shift+Tab" to "\u001b[Z",
+    "Ctrl+←" to "\u001b[1;5D",
+    "Ctrl+↑" to "\u001b[1;5A",
+    "Ctrl+↓" to "\u001b[1;5B",
+    "Ctrl+→" to "\u001b[1;5C",
+    "F1" to "\u001bOP",
+    "F2" to "\u001bOQ",
+    "F3" to "\u001bOR",
+    "F4" to "\u001bOS",
+    "F5" to "\u001b[15~",
+    "F6" to "\u001b[17~",
+    "F7" to "\u001b[18~",
+    "F8" to "\u001b[19~",
+    "F9" to "\u001b[20~",
+    "F10" to "\u001b[21~",
+    "F11" to "\u001b[23~",
+    "F12" to "\u001b[24~",
+)
+
+internal fun terminalKeySequence(label: String): String? =
+    terminalKeySequences.firstOrNull { it.first == label }?.second
+
 @Composable
 private fun TerminalPanel(
     state: ChatUiState,
@@ -1533,31 +1587,7 @@ private fun TerminalPanel(
                 Log.i("DshTerminal", "ctrl modifier armed=$ctrlArmed")
             }
             Spacer(Modifier.width(6.dp))
-            listOf(
-                "Esc" to "\u001b",
-                "Tab" to "\t",
-                "Ctrl+C" to "\u0003",
-                "Ctrl+A" to "\u0001",
-                "Ctrl+E" to "\u0005",
-                "Ctrl+U" to "\u0015",
-                "Ctrl+W" to "\u0017",
-                "Ctrl+B" to "\u0002",
-                "Ctrl+F" to "\u0006",
-                "Ctrl+H" to "\u0008",
-                "Ctrl+J" to "\u000a",
-                "Ctrl+K" to "\u000b",
-                "Ctrl+N" to "\u000e",
-                "Ctrl+P" to "\u0010",
-                "Ctrl+Y" to "\u0019",
-                "Ctrl+D" to "\u0004",
-                "Ctrl+Z" to "\u001a",
-                "Ctrl+L" to "\u000c",
-                "Ctrl+R" to "\u0012",
-                "←" to "\u001b[D",
-                "↑" to "\u001b[A",
-                "↓" to "\u001b[B",
-                "→" to "\u001b[C",
-            ).forEach { (label, seq) ->
+            terminalKeySequences.forEach { (label, seq) ->
                 TerminalKeyButton(label, enabled = terminalClient != null) {
                     if (terminalClient?.writeText(seq) == true) {
                         Log.i("DshTerminal", "key $label sent seq=${seq.length} chars")

@@ -4082,3 +4082,18 @@
 ### 未做 / 限制
 
 - 未用非空 registry 实装验证 host 实际源解析；未测滚动手势本身；approvedBuilds 仍未做；goal active（162/180）。
+
+## 2026-12-20 · 第 163/180 轮（第 276 轮）— 终端快捷键栏导航/编辑/方向 Ctrl/F1–F12（v0.273.0）
+
+### 本轮完成
+
+- RightSidebarContent 提取 terminalKeySequences/terminalKeySequence；保留原 Ctrl/Esc/Tab/箭头，新增 Home/End/PgUp/PgDn/Ins/Del/
+  Shift+Tab、Ctrl+方向4键、Ctrl+Space、F1–F12 xterm序列；新单测 navigationEditingAndFunctionKeysUseXtermSequences → **52单测**。
+- 真机：安装新构建打开已有 cmd.exe 终端，keybar 横滑4次后 dump 见 Home/End/PgUp/PgDn/Ins/Del/Shift+Tab 各 bounds；
+  tap Home(219,2232) → logcat `key Home sent seq=3 chars`。UI冒烟重跑 UI-SMOKE PASSED exit0（16 PASS行）。
+- 新增 docs/TERMINAL-KEYBAR.md；ACCEPTANCE gap-terminal 更新（键位已加，宽字符/光标覆盖仍未做）；
+  README v0.273.0/第276轮 + 链接；v0.273.0（versionCode 274）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 未逐键验证 F5–F12/Ctrl方向在 shell 的实际效果；Home 只确认写入seq；宽字符/光标覆盖/完整VT模型仍未做；goal active（163/180）。
