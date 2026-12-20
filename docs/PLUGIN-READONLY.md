@@ -20,3 +20,8 @@
 
 - 只显示「只读/锁」，未显示原因文案（management-required vs unaddressable）；未实测管理受限条目；
   未改变 host 返回的其它高级字段（approvedBuilds/registry 等）。
+
+## 第 183/200 轮：只读原因文案（v0.293.0）
+
+- `pluginReadOnlyLabel(reason)`：management-required →「只读 · 需管理权限」、unaddressable →「只读 · 不可寻址」、null/未知 →「只读」；
+  `RealPluginRow` 只读标签改用此文案；`PluginReadOnlyLabelTest` 2 测试 → **59 单测**。参考 host readOnly=0，仍未真机触发只读 UI；未跑 UI 冒烟。

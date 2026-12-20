@@ -128,6 +128,12 @@ private val EXPERIMENTAL_PLUGINS = listOf(
 internal fun parseApprovedBuilds(raw: String): List<String> =
     raw.split(',', '\n').map { it.trim() }.filter { it.isNotEmpty() }.distinct()
 
+internal fun pluginReadOnlyLabel(reason: String?): String = when (reason) {
+    "management-required" -> "只读 · 需管理权限"
+    "unaddressable" -> "只读 · 不可寻址"
+    else -> "只读"
+}
+
 /**
  * The DSH mobile plugin page measured at 390×844
  * (`docs/reference/measurements/plugins-metrics.json`).
@@ -996,7 +1002,7 @@ private fun RealPluginRow(
         if (readOnly) {
             Spacer(Modifier.width(4.dp))
             Text(
-                "只读",
+                pluginReadOnlyLabel(info.readOnlyReason),
                 color = DshColors.labelCaption,
                 fontSize = 9.sp,
                 lineHeight = 12.sp,

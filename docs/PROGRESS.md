@@ -4297,3 +4297,13 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未完成；goal active（182/200）。
+## 2026-12-21 · 复启后第 183/200 轮（第 296 轮）— 只读原因文案 + 2单测（v0.293.0）
+
+### 本轮完成
+
+- pluginReadOnlyLabel: management-required→只读·需管理权限、unaddressable→只读·不可寻址、未知→只读；RealPluginRow使用；PluginReadOnlyLabelTest 2 → **59单测**。
+- docs/PLUGIN-READONLY 补；README v0.293.0/第296轮；v0.293.0（versionCode 294）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- host readOnly=0 未触发只读UI；未跑ui-smoke；8 pending；goal active（183/200）。
