@@ -3400,3 +3400,16 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未变；goal 保持 active（115/120）。
+
+## 2026-12-20 · 第 116/120 轮（第 228 轮）— v0.224.0 发布 APK 下载校验（v0.225.0，docs-only）
+
+### 本轮完成
+
+- 从 latest manifest 下载 .tmp/qa-02240.apk：SHA256 d5504637… / 11,760,522 bytes 与 manifest 一致。
+- apksigner：证书 DN CN=DSH Web Native, OU=Android, O=ctomall, L=Local, ST=Local, C=CN；cert SHA256 dbcdeaef… 同 v0.204；
+  aapt2：dev.dsh.webnative versionCode 225 versionName 0.224.0；minSdk26 target36 compile36。
+- docs/QA-228.md；README v0.225.0/第228轮 + QA 链接；无代码改动；v0.225.0（versionCode 226）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 未安装 release APK 到 emulator（只校验下载产物）；8 pending 未动；goal 保持 active。
