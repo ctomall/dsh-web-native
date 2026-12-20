@@ -3676,7 +3676,7 @@
 - ACCEPTANCE-SUMMARY 头部→第247轮；最近发布→v0.243.0/code244（run 50600347984，sha 723cb224…，size 11,776,906）；
   补 v0.242 UI冒烟 bounds 加固、v0.243 第14项 read-image-preview →14 PASS。
 - HANDOFF 头部→第247轮/v0.244.0；发布现状→v0.243.0/code244，记录 14 PASS。README v0.244.0/第247轮 + HANDOFF 刷新文字；
-  无代码改动；v0.244.0（versionCode 245）bump + CHANGELOG，待发版。
+  无代码改动；v0.244.0（versionCode 245）已发布：workflow run `50601078657` 成功；latest manifest 0.244.0（code 245，size 11,776,906，sha256 98d1fc03…）。
 
 ### 未做 / 限制
 
