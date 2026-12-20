@@ -3648,7 +3648,7 @@
 - tools/ui-smoke.mjs 加 boundsOfText(xml,text)（转义后从 text+bounds 计算中心）；第 10 段改为找 `2 项 ›` 中心 tap、
   dialog 后再找 `复制` 中心 tap，验证 `已复制`；其它步骤固定坐标不变。
 - 重跑 node tools/ui-smoke.mjs → 13 PASS / UI-SMOKE PASSED exit0；UI-SMOKE.md 追加第245轮加固记录。
-- README v0.242.0/第245轮；v0.242.0（versionCode 243）bump + CHANGELOG，待发版；无 app 代码改动，仅 tools+docs。
+- README v0.242.0/第245轮；v0.242.0（versionCode 243）已发布：workflow run `50599242000` 成功；latest manifest 0.242.0（code 243，size 11,776,906，sha256 6bd2b460…）；无 app 代码改动，仅 tools+docs。
 
 ### 未做 / 限制
 
