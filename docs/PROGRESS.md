@@ -4412,7 +4412,7 @@
 ### 本轮完成
 
 - CLOSEOUT/STATUS/HANDOFF/ACCEPTANCE/STATUS-200 更新到第194轮、最新 v0.303.0/code304/run50696812827/sha bd361298/size11854006/pub2026-12-20T23:51:34Z；goal194/200 max200。
-- README v0.304.0/第307轮；无代码改动；v0.304.0（versionCode 305）bump + CHANGELOG，待发版。
+- README v0.304.0/第307轮；无代码改动；v0.304.0（versionCode 305）已发布：workflow run `50697346633` 成功；latest manifest 0.304.0（code 305，size 11854006，sha256 a869194f…）。
 
 ### 未做 / 限制
 
