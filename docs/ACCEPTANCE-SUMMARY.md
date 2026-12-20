@@ -1,4 +1,4 @@
-﻿# 验收总览（第 290 轮 / v0.288.0 起）
+﻿# 验收总览（最终，第 292 轮 / v0.290.0 起）
 
 ## 结论
 
@@ -9,7 +9,7 @@
 
 - **57 条 JVM 单测**、`:app:assembleDebug`、`:app:lintDebug` 通过。
 - 每轮一版本：SemVer minor +1，versionCode +1；GitHub Actions 自动签名 APK + update.json；app 内检查更新/下载/安装。
-- 最近发布：v0.287.0 / code 288（run `50659262514`，sha256 `44876a33…`，size 11,854,006）；上一版 v0.286.0 / code 287。
+- 最近发布：v0.289.0 / code 290（run `50660396540`，sha256 `285f4cc7…`，size 11,854,006）；上一版 v0.288.0 / code 289。
   v0.260.0 修复启动显示 SampleChat 假停止/假目标/假统计：ChatUiState.startup、adoptSessionList、错误重试、默认模型 + DSH 启动动画/图标；
   **51 单测**；UI 冒烟 16 PASS 行（14 原有功能段 + 2 条启动负向断言）；FINAL-VERIFICATION 第153轮刷新；
   v0.266.0 QA-265 独立下载校验公开 v0.265.0 APK：size/SHA256/aapt2/apksigner 自洽（QA-265.md）。
