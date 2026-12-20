@@ -3681,3 +3681,16 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未完成；goal active（135/140）。
+
+## 2026-12-20 · 第 136/140 轮（第 248 轮）— 收口前复验刷新 FINAL-VERIFICATION（v0.245.0，docs-only）
+
+### 本轮完成
+
+- 重跑 node tools/ui-smoke.mjs → 14 PASS / UI-SMOKE PASSED exit0（含 read-image-preview）；读回 emulator font1.0/1080x2400/420/night no；
+  git status clean、git describe v0.244.0；48单测/lint/build 最近 bump 通过。
+- 更新 docs/FINAL-VERIFICATION.md 到第136轮：v0.244.0/code245、14 PASS 列表、dark35、复启后 installBundle/read_image 摘要、仍 active 不标 complete。
+- README v0.245.0/第248轮；无代码改动；v0.245.0（versionCode 246）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 复验；8 pending 未完成；距 140 上限 4 轮。
