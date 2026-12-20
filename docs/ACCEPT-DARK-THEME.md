@@ -240,3 +240,14 @@
 - 恢复 font1.0 + wm reset→1080x2400 + density reset→420 + night no + 重启确认。
 - dark PNG 现 **34**；小屏+1.3+dark 覆盖 chat/sidebar/settings/plugins/automation/right-sidebar/files/terminal/dialog/keyboard
   （整张矩阵完成）。错误态/无障碍仍 pending。
+
+## 第 236 轮补测（v0.233.0）：小屏+1.3+dark 的 plugin install 对话框
+
+- 复启新功能（v0.230.0 PluginInstallDialog）补极端组合：wm720x1280 + density320 + font1.3 + night yes → 重启 →
+  侧栏 (46,48) → 插件 (122,270)（首次 tap 失败；重开侧栏 dump 插件 @[84,246][161,296] 后成功）→
+  `添加插件 DESC @[567,168][599,200]` → tap (583,184) → 等 0.7s → `dark/35-plugin-install-dialog-small-1.3.png`。
+- dump：`安装插件包 @[72,418][279,479]`；说明 @[72,495][648,636]（三行）；
+  `取消 @[414,789][485,842]`、`安装 @[549,789][620,842]`。目视输入框 placeholder「包名或本地路径」、标题/说明/按钮完整，
+  无裁切/重叠；背景插件页被 dim。截图是 dialog 可读。
+- 恢复 font1.0 + wm reset→1080x2400 + density reset→420 + night no + 重启确认。
+- dark PNG 现 **35**；极端组合新增 PluginInstallDialog 覆盖；仍无真实成功安装、错误态/无障碍仍 pending。
