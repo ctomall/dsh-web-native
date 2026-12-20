@@ -1,6 +1,8 @@
-# 最终复验（第 153/160 轮，2026-12-20，v0.262.0）
+# 最终复验（第 153/160 轮执行，收口至第160轮；2026-12-20，验证时 v0.262.0）
 
-最新已发布 **v0.262.0 / versionCode 263**（workflow `50632809868`，sha256 `eb2f5aa6…`，size 11,854,002）。
+验证时已发布 **v0.262.0 / versionCode 263**（workflow `50632809868`，sha256 `eb2f5aa6…`，size 11,854,002）。
+收口时最新为 **v0.269.0 / versionCode 270**（workflow `50638743375`，sha256 `29cc002c…`，size 11,854,006，docs-only；
+第159轮在线重试实测后再 ui-smoke 16 PASS行；app 代码仍与验证时相同）。
 
 - 安装最新 debug APK 到 emulator-5556 并确认 `versionName=0.262.0-debug / versionCode=263`；系统配置 font_scale 1.0、
   1080x2400、density 420、Night mode: no。
@@ -12,7 +14,7 @@
 - v0.260.0 真机启动修复：ChatUiState.startup + adoptSessionList 清 SampleChat；加载失败真实错误+重试；
   GoalBar/StatsDock 无假兜底；默认模型 `DeepSeek-V4.1-Flash`；DSH 启动动画约2.35s + 图标/系统 splash；离线59999测试无假数据。
 - **目标仍未全部达成**：8 个 timeline pending 保持（settings/files/terminal/motion/tools/accept-screens/accept-motion/plugins）；
-  详见 `docs/ACCEPTANCE-SUMMARY.md`。goal active（153/160），不标 complete。
+  详见 `docs/ACCEPTANCE-SUMMARY.md`。验证时 goal active（153/160）；收口时 roundsStarted160/160，仍不标 complete。
 
 ---
 

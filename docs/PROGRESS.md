@@ -4035,3 +4035,16 @@
 ### 未做 / 限制
 
 - docs-only 验证记录；极端小屏动画/ release splash 仍未单独复测；8 pending 未完成；goal active（159/160）。
+
+## 2026-12-20 · 第 160/160 轮（第 273 轮）— 最终状态同步/收口（v0.270.0，docs-only）
+
+### 本轮完成
+
+- goal get_goal：active rev10 roundsStarted160/max160；**objective 仍有 8 pending，不标 complete**。
+- CLOSEOUT-160/STATUS-160 更新为最终第160轮、最新 v0.269.0/code270/run50638743375/sha29cc002c…/size11854006；
+  FINAL-VERIFICATION 注明第159轮在线重试实测与收口；ACCEPTANCE/HANDOFF 同步到 v0.269.0，注明 goal 160/160。
+- README v0.270.0/第273轮；无代码改动；v0.270.0（versionCode 271）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 最终收口；8 pending 未完成；达到 maxGoalRounds 160 后需用户解除受阻或人工接手；不标 complete。

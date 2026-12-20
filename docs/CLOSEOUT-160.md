@@ -1,13 +1,13 @@
-# 160 轮收口快照（更新至第 158/160 轮，2026-12-20）
+# 160 轮收口快照（最终，第 160/160 轮，2026-12-20）
 
 ## 结论
 
-**原始 objective 仍有 8 个 timeline pending，未全部达成，goal 不标 complete。** 截至本次更新 goal active（158/160，max 160）。
+**原始 objective 仍有 8 个 timeline pending，未全部达成，goal 不标 complete。** 截至本次更新 goal active（160/160，max 160）。
 自动轮用完后如被置为 blocked round-limit，用户说「解除受阻的目标任务」时先 `get_goal`，
 再用 `update_goal action=edit` 把 `max_goal_rounds` 从 160 提升（上次 140→160），然后 `resume`；不要标 complete。
 
-- 最新已发布：**v0.267.0 / versionCode 268**（docs-only；tag `v0.267.0`；run `50637051615` 成功；
-  latest manifest 0.267.0 / code 268 / size 11,854,006 / sha256 `8f04c919…` / 2026-12-20T14:27:42Z）。
+- 最新已发布：**v0.269.0 / versionCode 270**（docs-only；tag `v0.269.0`；run `50638743375` 成功；
+  latest manifest 0.269.0 / code 270 / size 11,854,006 / sha256 `29cc002c…` / 2026-12-20T14:43:50Z）。
 - 最近 app 代码：**v0.260.0 / code 261**（用户反馈启动假停止修复 + 启动动画 + 图标/splash）；最近 tools：v0.262.0（UI冒烟负向回归）。
 - 最短接手清单：[`STATUS-160.md`](STATUS-160.md)；发布/环境细节：[`HANDOFF-2026-12-20.md`](HANDOFF-2026-12-20.md)；
   缺口：[`ACCEPTANCE-SUMMARY.md`](ACCEPTANCE-SUMMARY.md)；启动修复：[`STARTUP-FIX.md`](STARTUP-FIX.md)。
@@ -33,7 +33,8 @@
   第159轮停 host→错误→重启 host→点重试约2s恢复真实 OK 会话；随后 UI 冒烟再 16 PASS 行。51 单测、assembleDebug、lintDebug 通过。
 - **收口**：v0.263 FINAL-VERIFICATION 刷新第153轮（安装 0.262.0-debug/263 → ui-smoke 16 PASS行 exit0、git clean）；
   v0.264 STATUS-160；v0.265 CLOSEOUT-160；v0.266 QA-265（公开 APK size/SHA256/aapt2/apksigner 校验自洽）；
-  v0.267 验收/交接同步。发布遇到 Maven Central 429 时 `gh run rerun <id> --failed` 已解决（v0.263 首次失败后 rerun 成功）。
+  v0.267 验收/交接同步；v0.269 实测停 host→启动错误态→重启 host→点“点此重试”约2s恢复真实 OK 会话，再 ui-smoke 16 PASS行。
+  发布遇到 Maven Central 429 时 `gh run rerun <id> --failed` 已解决（v0.263 首次失败后 rerun 成功）。
 
 ## 仍未完成（诚实清单）
 
@@ -51,7 +52,7 @@
 
 - 质量门：51 单测、assembleDebug、lintDebug；`node tools\ui-smoke.mjs` → 16 PASS行 / `UI-SMOKE PASSED` exit0
   （emulator-5556，light/font1.0/1080x2400/density420/night no）；`git status` clean。
-- 最新 update.json 缓存：`C:\Users\sdkmgj\Documents\deepseek-harness\default-workspace\.tmp\update-public-02670.json`。
+- 最新 update.json 缓存：`C:\Users\sdkmgj\Documents\deepseek-harness\default-workspace\.tmp\update-public-02690.json`。
 - 参考 host 53999 由带 pnpm PATH + cwd default-workspace 的 wrapper 运行；旧终端 e432 已消失，可创建 cmd.exe 终端。
 - 启动图：`docs/reference/android-screens/startup-system-splash-1080.png`、`startup-animation-light-1080.png`、
   `startup-animation-dark-1080.png`；插件移除确认：`plugin-remove-confirm-1080.png`；read_image：`read-image-preview.png`。
