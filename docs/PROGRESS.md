@@ -4322,7 +4322,7 @@
 ### 本轮完成
 
 - Pillow生成160×96 RGB tiffdeflate.tif compression8/1112B 放host workspace根；安装v0.294 debug→右侧文件搜索→打开→dump DESC图片预览：tiffdeflate.tif /1112字节·160×96；截图tiff-deflate-preview-1080.png；删probe重启。
-- TIFF-PREVIEW/ACCEPTANCE 更新；README v0.295.0/第298轮；v0.295.0（versionCode 296）bump+CHANGELOG，待发版；61单测/lint/build。
+- TIFF-PREVIEW/ACCEPTANCE 更新；README v0.295.0/第298轮；v0.295.0（versionCode 296）已发布：workflow run `50691944905` 成功；latest manifest 0.295.0（code 296，size 11854006，sha256 6540a936…）；61单测/lint/build。
 
 ### 未做 / 限制
 
