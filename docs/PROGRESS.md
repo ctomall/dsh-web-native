@@ -3976,7 +3976,7 @@
 - 新增 docs/CLOSEOUT-160.md：结论未完成/8 pending；最新 v0.264.0/code265；121–155 真进展（read_image/插件 pnpm+60s/dshprobe成功
   install/remove/saveExact/UI冒烟14→16/启动假停止修复+动画+图标+51单测）；8 pending；复验/获取/后续流程。
 - README 加 CLOSEOUT-160 入口；STATUS-160 加收口链接；README v0.265.0/第268轮；无代码改动；
-  v0.265.0（versionCode 266）bump + CHANGELOG，待发版。
+  v0.265.0（versionCode 266）已发布：workflow run `50635726382` 成功；latest manifest 0.265.0（code 266，size 11,854,006，sha256 ae5db51f…）。
 
 ### 未做 / 限制
 
