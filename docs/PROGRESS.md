@@ -3366,7 +3366,7 @@
   dark/32-terminal-small-1.3.png：终端标题/正文折行/Ctrl@[40,1129]/Esc@[146,1129]/输入占位可见；
   右侧若干键条在屏外属横滚（正常字号已验）；无重叠/异常；含 ^@ 残留。
 - 恢复 font1.0/wm/density/night 确认。ACCEPT-DARK-THEME 更新（dark 32 PNG）。无代码改动；README v0.222.0/第225轮；
-  v0.222.0（versionCode 223）bump + CHANGELOG，待发版。
+  v0.222.0（versionCode 223）已发布：workflow run `50576983549` 成功；latest manifest 指向 0.222.0（code 223，size 11,760,522，sha256 185f70a3…）。
 
 ### 未做 / 限制
 
