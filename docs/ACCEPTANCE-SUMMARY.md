@@ -1,4 +1,4 @@
-# 验收总览（第 217 轮，v0.214.0 起）
+# 验收总览（第 227 轮，v0.224.0 起）
 
 ## 结论
 
@@ -9,11 +9,11 @@
 
 - 48 条 JVM 单测（含 ToolDetailFormattingTest 3 条 + TerminalCtrlKeyTest 1 条）、`:app:assembleDebug`、`:app:lintDebug` 通过。
 - 每轮一版本：SemVer minor +1，versionCode +1；GitHub Actions 自动签名 APK + update.json；app 内检查更新/下载/安装。
-- 最近发布：v0.213.0 / code 214（run `50571634151`，sha256 `e8651c53…`）；上一版 v0.212.0 / code 213；再前 v0.211.0 正常速度动效、v0.210.0 Ctrl 失焦。
+- 最近发布：v0.223.0 / code 224（run `50577769484`，sha256 `dfcd2c0a…`）；上一版 v0.222.0 / code 223；再前 v0.218-0.222 为小屏+1.3 布局修复/验收。
   发布产物独立校验（v0.204.0 APK）：SHA256 66e4a554… / 11,760,522 bytes 与 manifest 一致、apksigner 证书 CN=DSH Web Native、aapt2 包版本 205/0.204.0 — 见 `docs/QA-208.md`。
-  注：第 204-209 轮及 211 轮为 docs-only；第 210 轮为终端 Ctrl 失焦取消（gap-terminal 细节），之后 docs/验收继续。
-- 发布 workflow 偶发 Maven Central 429，`gh run rerun <id> --failed` 后成功（180、189 轮）。
-- 47 单测、验收脚本、截图、视频、主进度：`docs/PROGRESS.md`、`docs/UI-SMOKE.md`、
+  注：第 204-209/211/212/215/217 为 docs-only；第 210 轮 Ctrl 失焦取消；v0.216-0.223 含小屏+1.3 settings tabs 宽、plugins header 高、automation filter 横滚、composer 发送键保留等修复。
+- 发布 workflow 偶发 Maven Central 429 / GitHub 502：rerun 或重看后成功（429:180/189；502:216）。
+- 48 单测、验收脚本、截图、视频、主进度：`docs/PROGRESS.md`、`docs/UI-SMOKE.md`、
   `docs/reference/android-screens/`、`docs/reference/android-videos/`。
 
 ## 已有并验证（概览）
@@ -34,7 +34,8 @@
 - **动效证据**：关闭侧栏渐变 13 中间帧（128 轮）；5x animator_duration_scale 开启侧栏 37 中间帧 / 11 个亮度值
   （PTS 49→85 ≈0.954s；194 轮）；正常速度（animator scale 1）重录 33 帧/12.32fps，捕到 1 个中间帧
   255→196→126（v0.211.0 / MOTION-OPEN-NORMAL.md），但不足以量正常时长/easing。
-- **验收**：系统深色 **24 屏**（10 基础 + 1.3 字号 2 + 小屏 10 + 小屏1.3 极端组合 2）；
+- **验收**：系统深色 **34 屏**（`dark/01..34*.png`；含 1.3字号、小屏、小屏+1.3 极端组合 chat/sidebar/settings/plugins/automation/
+  right-sidebar/files/terminal/dialog/keyboard，及 settings tabs/plugins header/automation filter 修复验证）；
   小屏 360×640dp / 1.3 / 小屏1.3 组合 10 页（此前轮）；`tools/ui-smoke.mjs` 13 PASS（8 入口 + 两处 dialog/复制）。
 - **错误态尝试**：airplane-mode / wifi disable 未切断 emulator→host 10.0.2.2，未得到 error UI（188 轮）。
 

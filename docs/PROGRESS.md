@@ -3387,3 +3387,16 @@
 ### 未做 / 限制
 
 - 只验证 small+1.3dark 的 keyboard；更极端字号/更短屏未测；无新增单测；其它 pending 未动。
+
+## 2026-12-20 · 第 115/120 轮（第 227 轮）— 验收总览/交接同步到 v0.223.0（v0.224.0，docs-only）
+
+### 本轮完成
+
+- ACCEPTANCE-SUMMARY 头部→第227轮；最近发布→v0.223.0/code224（run 50577769484, sha dfcd2c0a…）；48 单测（修正残留47）；
+  dark 24→34 屏；补 v0.216-0.223 小屏1.3布局修复说明和 GitHub 502 注记。
+- HANDOFF 头部→v0.224.0；发布现状→v0.223.0/code224；列 v0.216-0.223 布局修复。
+- README v0.224.0/第227轮；无代码改动；v0.224.0（versionCode 225）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 同步；8 pending 未变；goal 保持 active（115/120）。

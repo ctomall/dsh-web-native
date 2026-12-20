@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.224.0 — 2026-12-20
+
+- docs：ACCEPTANCE-SUMMARY/HANDOFF 同步 v0.223.0/code224（run 50577769484, sha dfcd2c0a…）、48 单测、dark 34 屏、v0.216-0.223 小屏1.3 布局修复。无代码改动。
+
 ## v0.223.0 — 2026-12-20
 
 - 修复小屏+1.3 composer 发送按钮被挤出：ChatScreen ComposerCard 底 Row Spacer(weight1f)+ModelTrigger → Box(weight1f, CenterEnd){ModelTrigger}；真机 dump 修复前无发送消息 → 修复后 发送消息 @[610,606][642,638] + 模型 [244,596][554,649]；dark/33 dialog 与 dark/34 keyboard 截图；docs/COMPOSER-SEND-BUTTON-EXTREME.md；普通字号 UI 冒烟 13 PASS。
