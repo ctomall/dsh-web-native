@@ -4137,7 +4137,7 @@
 
 - Pillow 生成未压缩RGB 160×96 tiffprobe.tif(46,220B) 放 host default-workspace 根；装 tiff-enabled 新debug build；右侧边栏→工作区文件→搜索 tiffprobe→打开。
 - dump：DESC 图片预览：tiffprobe.tif、TEXT 46220 字节 · 160×96；screencap docs/reference/android-screens/tiff-preview-1080.png 看到橙底蓝框+DSH TIFF字样成功；随后删workspace tiffprobe.tif并重启app。
-- TIFF-PREVIEW/ACCEPTANCE更新（v0.276 真机预览已验证）；README v0.277.0/第280轮；v0.277.0（versionCode 278）bump+CHANGELOG，待发版；本轮未跑完整ui-smoke（56单测/lint/build保持）。
+- TIFF-PREVIEW/ACCEPTANCE更新（v0.276 真机预览已验证）；README v0.277.0/第280轮；v0.277.0（versionCode 278）已发布：workflow run `50652595883` 成功；latest manifest 0.277.0（code 278，size 11854002，sha256 fa8bfc61…）；本轮未跑完整ui-smoke（56单测/lint/build保持）。
 
 ### 未做 / 限制
 
