@@ -3774,7 +3774,7 @@
   error.code（not-bundle/incompatible-version/unexpected-package/operation-error 等）；成功会有 bundle/version/pendingBuilds。
   文档明确「package declares no bundle → 回滚 profile files and modules 并 not-bundle」→ 解释 lodash/left-pad exit0 仍失败。
 - PLUGIN-INSTALL-PROBE.md 追加 host schema 补充与下一步（确认 bundle 声明字段/兼容 catalog）；README v0.251.0/第254轮 +
-  更新链接文本；无代码改动；v0.251.0（versionCode 252）bump + CHANGELOG，待发版。
+  更新链接文本；无代码改动；v0.251.0（versionCode 252）已发布：workflow run `50621073212` 成功；latest manifest 0.251.0（code 252，size 11,776,906，sha256 6093a45c…）。
 
 ### 未做 / 限制
 
