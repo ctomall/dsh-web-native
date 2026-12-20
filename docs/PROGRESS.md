@@ -3668,3 +3668,16 @@
 
 - 第11段依赖 OK 会话已有 read_image（4项摘要），换会话需重新触发；只断言 dump 中 `工具图片` contentDescription，不验像素；
   加载等待固定3s；48单测/lint/build。
+
+## 2026-12-20 · 第 135/140 轮（第 247 轮）— 验收总览/交接同步 v0.243.0（v0.244.0，docs-only）
+
+### 本轮完成
+
+- ACCEPTANCE-SUMMARY 头部→第247轮；最近发布→v0.243.0/code244（run 50600347984，sha 723cb224…，size 11,776,906）；
+  补 v0.242 UI冒烟 bounds 加固、v0.243 第14项 read-image-preview →14 PASS。
+- HANDOFF 头部→第247轮/v0.244.0；发布现状→v0.243.0/code244，记录 14 PASS。README v0.244.0/第247轮 + HANDOFF 刷新文字；
+  无代码改动；v0.244.0（versionCode 245）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 同步；8 pending 未完成；goal active（135/140）。
