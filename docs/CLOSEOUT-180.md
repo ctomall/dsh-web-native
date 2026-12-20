@@ -1,13 +1,13 @@
-﻿# 180 轮收口快照（第 174/180 轮，2026-12-21）
+﻿# 180 轮收口快照（第 175/180 轮，2026-12-21）
 
 ## 结论
 
 **原始 objective 仍有 8 个 timeline pending，未全部达成，goal 不标 complete。** 复启后 maxGoalRounds=180；
-截至本次更新 goal active（174/180）。用完自动轮后如被置 blocked round-limit，用户说「解除受阻的目标任务」时先 `get_goal`，
+截至本次更新 goal active（175/180）。用完自动轮后如被置 blocked round-limit，用户说「解除受阻的目标任务」时先 `get_goal`，
 再 `update_goal action=edit` 提高 `max_goal_rounds` 后 resume；仍不能标 complete，除非有全量达成证据。
 
-- 最新已发布：**v0.283.0 / versionCode 284**（docs-only；tag `v0.283.0`；run `50656615300` 成功；
-  latest manifest 0.283.0 / code 284 / size 11,854,006 / sha256 `4cf8099d…`）。
+- 最新已发布：**v0.284.0 / versionCode 285**（docs-only；tag `v0.284.0`；run `50657354513` 成功；
+  latest manifest 0.284.0 / code 285 / size 11,854,006 / sha256 `08a2e214…`）。
 - 最近 app 代码：v0.278.0 终端退格、v0.276.0 基础 TIFF、v0.274.0 approvedBuilds、v0.273.0 终端快捷键、v0.272.0 Registry、
   v0.271.0 readOnlyReason、v0.260.0 启动假停止修复+启动动画/图标。
 - 最短接手：[`STATUS-180.md`](STATUS-180.md)；历史 [`CLOSEOUT-160.md`](CLOSEOUT-160.md)；环境/发布 [`HANDOFF-2026-12-20.md`](HANDOFF-2026-12-20.md)；
