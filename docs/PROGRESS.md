@@ -3759,7 +3759,7 @@
 - 代码：DshApiClient rpc/rpcResult 可选 readTimeoutMs=15000，pluginInstallBundle/pluginRemoveBundle 用 60000；
   PluginsContent install/remove 日志 take1200 以看到 error.code。
 - 清理：删除 profile orphan node_modules（lodash/left-pad 临时产物）与 F盘 probe 目录；profile package.json/bundles 未改；重启 app OK。
-- 文档 PLUGIN-INSTALL-PROBE.md；README v0.250.0/第253轮 + 链接；v0.250.0（versionCode 251）bump + CHANGELOG，待发版。
+- 文档 PLUGIN-INSTALL-PROBE.md；README v0.250.0/第253轮 + 链接；v0.250.0（versionCode 251）已发布：workflow run `50620427702` 成功；latest manifest 0.250.0（code 251，size 11,776,906，sha256 0714b6b1…）。
 
 ### 未做 / 限制
 
