@@ -3395,7 +3395,7 @@
 - ACCEPTANCE-SUMMARY 头部→第227轮；最近发布→v0.223.0/code224（run 50577769484, sha dfcd2c0a…）；48 单测（修正残留47）；
   dark 24→34 屏；补 v0.216-0.223 小屏1.3布局修复说明和 GitHub 502 注记。
 - HANDOFF 头部→v0.224.0；发布现状→v0.223.0/code224；列 v0.216-0.223 布局修复。
-- README v0.224.0/第227轮；无代码改动；v0.224.0（versionCode 225）bump + CHANGELOG，待发版。
+- README v0.224.0/第227轮；无代码改动；v0.224.0（versionCode 225）已发布：workflow run `50578223859` 成功；latest manifest 指向 0.224.0（code 225，size 11,760,522，sha256 d5504637…）。
 
 ### 未做 / 限制
 
