@@ -3887,7 +3887,7 @@
 - ACCEPTANCE-SUMMARY 头部→第262轮；最近发布→v0.258.0/code259（run 50627410344，sha 61750649…，size 11,776,906）；
   补 v0.256 saveExact UI / v0.257 双选项小屏1.3dark / v0.258 UI冒烟14 PASS。
 - HANDOFF 头部→第262轮/v0.259.0；状态→v0.258.0/code259；README v0.259.0/第262轮；无代码改动；
-  v0.259.0（versionCode 260）bump + CHANGELOG，待发版。
+  v0.259.0（versionCode 260）已发布：workflow run `50628041256` 成功；latest manifest 0.259.0（code 260，size 11,776,906，sha256 e324c97c…）。
 
 ### 未做 / 限制
 
