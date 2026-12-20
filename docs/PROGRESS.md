@@ -3473,7 +3473,7 @@
   installBundle 校验空输入→「请输入包名或本地路径」；成功后关闭/清输入/pluginActionMessage/refreshKey++ 重载；异常显示安装失败。
 - 真机：安装后侧栏69,66→插件150,360→dump 添加插件@[879,221][921,263]→tap900,242→dialog 标题/说明/取消/安装/EditText[194,1199][886,1325]；
   空输入 tap 安装 → 提示 @[162,1300][485,1348] 不关闭；取消回插件清单239；截图 plugin-install-dialog-1080.png；重启回 chat。
-- 文档 PLUGIN-INSTALL-DIALOG.md；README v0.230.0/code231 + 链接；v0.230.0（versionCode 231）bump + CHANGELOG，待发版。
+- 文档 PLUGIN-INSTALL-DIALOG.md；README v0.230.0/code231 + 链接；v0.230.0（versionCode 231）已发布：workflow run `50589846347` 成功；latest manifest 指向 0.230.0（code 231，size 11,760,522，sha256 328ccea9…）。
 - **未实际调用成功安装**（避免改参考 host profile）；无 removeBundle/requestId 进度/cancel；48 单测 build 通过。
 
 ### 未做 / 限制
