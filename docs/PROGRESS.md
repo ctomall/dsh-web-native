@@ -3201,3 +3201,17 @@
 ### 未做 / 限制
 
 - 仅真正失焦（收起侧栏）触发；点空白/隐藏 IME 不触发；无新增单测，仅真机 log；gap-terminal 仍缺宽字符/光标覆盖等。
+
+## 2026-12-20 · 第 102/120 轮（第 214 轮）— 动效：正常速度开启录屏捕到 1 个中间帧（v0.211.0）
+
+### 本轮完成
+
+- 保持 animator_duration_scale=1；screenrecord 360x800 1.5M 6s，睡1.2s tap69,66 → 视频
+  docs/reference/android-videos/v0.210-motion-open-normal-360x800.mp4（202,713 bytes，33 帧/2.52s/12.32fps）。
+- 亮度 (330,400)：0–23 255 → 24 196 → 25–32 126；保存 open-023/024/025.png（motion-open-normal），
+  open-024 目视侧栏约半滑出+scrim 变暗。证正常速度也非瞬切，但只有1中间帧不能算时长/easing。
+- 文档 MOTION-OPEN-NORMAL.md；README v0.211.0/code212；v0.211.0（versionCode 212）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 正常速度只有 1 个中间帧（12.32fps 丢帧多）；无法量化 300ms/easing；菜单 fade/tab/dialog/滚动未录；accept-motion pending。
