@@ -3420,7 +3420,7 @@
 
 - ACCEPTANCE-SUMMARY 头部→第229轮；最近发布→v0.225.0/code226（run 50578754961，sha 3f02825a…）；
   补 v0.224.0 APK 独立校验（QA-228：sha d5504637…/size/证书/aapt2）。
-- README v0.226.0/第229轮；无代码改动；v0.226.0（versionCode 227）bump + CHANGELOG，待发版。
+- README v0.226.0/第229轮；无代码改动；v0.226.0（versionCode 227）已发布：workflow run `50579242784` 成功；latest manifest 指向 0.226.0（code 227，size 11,760,522，sha256 2bca616f…）。
 
 ### 未做 / 限制
 
