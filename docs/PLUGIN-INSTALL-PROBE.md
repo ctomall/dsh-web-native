@@ -28,7 +28,17 @@
 - 测试后清理：删除 profile 的 orphan `node_modules`（lodash/left-pad 临时安装产物）、删除 F 盘两个临时 probe 目录；
   profile package.json 仍 `dependencies:{}` / bundles base+web-app；重启 app，OK 会话正常。
 
+## host 返回 schema 补充（第 142 轮查 app.asar）
+
+- `installBundle` result schema：`changed:boolean`；`application: failed | applied | cancelled | restart-required(…)`；
+  `stage: remove | install | enable`；`target`；`enabled?`；成功会有 `bundle` / `version` / `pendingBuilds`。
+  错误含 `error.code`（not-bundle、incompatible-version、unexpected-package、operation-error 等）与可选 `unmet`。
+- schema 文档明确：**若 installed package 「declares no bundle」就回滚（profile files and modules undo）并失败 `not-bundle`**；
+  这也解释了为何 lodash/left-pad pnpm exit0 但 host 仍 application=failed：我们的 probe package.json 没声明 bundle。
+- 下一步：查清 bundle 声明字段（可能是 package.json 的 dsh 字段，未确认），或找到与 dsh 0.3.0-rc.4 兼容的官方 bundle；
+  当前 catalog 的 `@deepseek-ai/dsh-headless@0.0.1-rc.1` 不兼容。尚无成功安装证据。
+
 ## 未做
 
 - timeout 60s 的代码未在“再次超过15s的冷安装”上直接复测（left-pad 7s 成功返回）；仅修了已观测的 timeout 原因。
-- `removeBundle` 仍未真实触发（没有 installed/removable bundle）；`not-bundle` 后可尝试的兼容 bundle 仍需 host catalog 调查。
+- `removeBundle` 仍未真实触发（没有 installed/removable bundle）；bundle manifest 字段未知，兼容 catalog 未查到。

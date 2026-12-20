@@ -3765,3 +3765,17 @@
 
 - 仍无成功安装证据（not-bundle / incompatible）；没有兼容版本 bundle；removeBundle 仍未实测；60s 未再遇冷超时验证。
   参考 host 现在以带 pnpm PATH 的 wrapper 在 53999 运行。48单测/lint/build 待验证。
+
+## 2026-12-20 · 第 142/160 轮（第 254 轮）— installBundle 返回 schema / not-bundle 条件调查（v0.251.0，docs-only）
+
+### 本轮完成
+
+- 查 app.asar 的 installBundle result schema：changed；application failed|applied|cancelled|restart-required；stage；target；
+  error.code（not-bundle/incompatible-version/unexpected-package/operation-error 等）；成功会有 bundle/version/pendingBuilds。
+  文档明确「package declares no bundle → 回滚 profile files and modules 并 not-bundle」→ 解释 lodash/left-pad exit0 仍失败。
+- PLUGIN-INSTALL-PROBE.md 追加 host schema 补充与下一步（确认 bundle 声明字段/兼容 catalog）；README v0.251.0/第254轮 +
+  更新链接文本；无代码改动；v0.251.0（versionCode 252）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 仅调查；仍无成功安装/remove实测/兼容 bundle；48单测/lint/build。
