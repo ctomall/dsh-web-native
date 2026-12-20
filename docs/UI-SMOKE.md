@@ -99,3 +99,13 @@ exit=0
   变成 F 盘而不是默认 `default-workspace`。修正 `refhost-start-with-pnpm.ps1` 加 `Set-Location default-workspace` 并重起。
 - 最终重跑 `node tools\ui-smoke.mjs` → **14 PASS / UI-SMOKE PASSED exit0**（files 回到 __pycache__，terminal 用新创建的 cmd.exe）。
 - 注意：此后参考 host 53999 由 wrapper 任务运行（pnpm PATH + cwd default-workspace）；终端 e432 不再存在，改由新 cmd.exe 终端顶替。
+
+## 第 265 轮（v0.262.0）：启动假数据负向回归 + waitForDump
+
+- `tools/ui-smoke.mjs` 新增 `checkAbsent`：冷启动 chat 步骤追加两条负向断言：
+  - `chat-no-sample-stop` 不得包含 `任务已停止` / `第一版范围` / `待继续的目标` / `2 轮 64 步` / `7.6M tok`；
+  - `chat-model-selected` 不得包含 `请选择模型`（真实 catalog 加载后自动选 DeepSeek-V4.1-Flash）。
+- 新增 `waitForDump(needle,timeoutMs)`：chat 启动等 `text="OK"` 最多 8s；plugins 页 tap 后等 `插件包` 最多 10s（此前固定1500ms
+  偶发缺页面导致一次 FAIL，手动等一会儿能正常显示，属启动后加载抖动）。
+- 重跑 node tools/ui-smoke.mjs → 输出 **16 个 PASS 行**（14 个原有功能段 + 2 条新增启动负向断言），
+  `UI-SMOKE PASSED` / exit0；`node --check` 通过。本轮未改 app，51 单测保持。

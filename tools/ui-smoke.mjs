@@ -1,4 +1,4 @@
-﻿// UI smoke automation: adb + uiautomator dump assertions for the fixed emulator.
+// UI smoke automation: adb + uiautomator dump assertions for the fixed emulator.
 // Usage: node tools/ui-smoke.mjs [emulator-5556]
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
@@ -46,13 +46,43 @@ function check(label, xml, needles) {
   console.log(`PASS ${label}: ${needles.map((x) => JSON.stringify(x)).join(', ')}`);
   return true;
 }
+function checkAbsent(label, xml, needles) {
+  const present = needles.filter((needle) => xml.includes(needle));
+  if (present.length) {
+    console.error(`FAIL ${label}: unexpected ${present.map((x) => JSON.stringify(x)).join(', ')}`);
+    process.exitCode = 1;
+    return false;
+  }
+  console.log(`PASS ${label}: absent ${needles.map((x) => JSON.stringify(x)).join(', ')}`);
+  return true;
+}
+async function waitForDump(needle, timeoutMs = 10000) {
+  const deadline = Date.now() + timeoutMs;
+  let xml = dump();
+  while (!xml.includes(needle) && Date.now() < deadline) {
+    await sleep(500);
+    xml = dump();
+  }
+  return xml;
+}
 
 async function main() {
   console.log(`device=${serial} adb=${adb}`);
   // 1) chat after cold restart
   restart();
   await sleep(5500);
-  check('chat', dump(), ['text="对话"', 'text="轨迹"', 'text="OK"']);
+  const launchChatXml = await waitForDump('text="OK"', 8000);
+  check('chat', launchChatXml, ['text="对话"', 'text="轨迹"', 'text="OK"']);
+  // Regression for the user-reported launch bug: never show SampleChat's fake
+  // stopped turn, placeholder answer, pending goal or hardcoded projection.
+  checkAbsent('chat-no-sample-stop', launchChatXml, [
+    '任务已停止',
+    '第一版范围',
+    '待继续的目标',
+    '2 轮 64 步',
+    '7.6M tok',
+  ]);
+  checkAbsent('chat-model-selected', launchChatXml, ['请选择模型']);
   // 2) left sidebar
   tap(69, 66);
   await sleep(650);
@@ -69,8 +99,8 @@ async function main() {
   tap(69, 66);
   await sleep(650);
   tap(150, 360);
-  await sleep(1500);
-  check('plugins', dump(), ['本机插件', '插件包', '已启用']);
+  const pluginsXml = await waitForDump('插件包', 10000);
+  check('plugins', pluginsXml, ['本机插件', '插件包', '已启用']);
   // 5) settings via left sidebar 更多 menu
   restart();
   await sleep(5500);

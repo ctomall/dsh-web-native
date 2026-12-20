@@ -3926,3 +3926,16 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未完成；goal active（151/160）。
+
+## 2026-12-20 · 第 152/160 轮（第 265 轮）— UI 冒烟新增启动假数据负向回归 + waitForDump（v0.262.0）
+
+### 本轮完成
+
+- tools/ui-smoke.mjs：新增 checkAbsent；chat 冷启动断言不含 任务已停止/第一版范围/待继续的目标/2轮64步/7.6M tok、不含请选择模型；
+  新增 waitForDump：chat 等 text="OK" 最多8s、plugins 等“插件包”最多10s（修一次固定1500ms偶发 FAIL）。
+- 重跑 → 输出 **16 PASS 行（14原有 + 2负向）** UI-SMOKE PASSED exit0；node --check通过；本轮未改app（51单测保持）。
+- UI-SMOKE.md 追加；README v0.262.0/第265轮；v0.262.0（versionCode 263）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 新增负向断言只覆盖 OK 会话 fixture；8 pending 未完成；goal active（152/160）。
