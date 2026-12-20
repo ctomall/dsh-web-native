@@ -3908,7 +3908,7 @@
   DSH 启动动画。新增 launcher adaptive/legacy icon（DSH 渐变）+ Manifest icon/roundIcon + values-v31 splash 背景/图标。
 - 验证：51 单测（+3）、assembleDebug、lintDebug；真机轮询帧（系统 splash 改成 DSH 圆标→light/dark 动画帧→真实 OK 会话含模型/统计，
   无假停止）；坏连接 59999 测试显示加载失败+重试试，无假内容，备份恢复连接；ui-smoke waits4000→5500 后 **14 PASS**。
-- docs/STARTUP-FIX.md + 3 张 startup 截图；README v0.260.0/第263轮；v0.260.0（versionCode 261）bump + CHANGELOG，待发版。
+- docs/STARTUP-FIX.md + 3 张 startup 截图；README v0.260.0/第263轮；v0.260.0（versionCode 261）已发布：workflow run `50630511702` 成功；latest manifest 0.260.0（code 261，size 11,854,002，sha256 95aba0c1…）。
 
 ### 未做 / 限制
 
