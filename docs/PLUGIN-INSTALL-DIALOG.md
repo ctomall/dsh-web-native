@@ -40,6 +40,19 @@ gap-plugins 的「添加插件 / installBundle」缺失；此前插件 header �
 5. tap 取消 (690,1432) → dialog 关闭、`本机插件 239 项 · 已启用 208 · 未启用 31` 页仍在；重启回 chat。
 6. 截图 `docs/reference/android-screens/plugin-install-dialog-1080.png`（打开态）。
 
+## 失败路径补验（第 234 轮，v0.231.0）
+
+- 用非存在 spec 实际调用（Gboard 把纯字母拆成 `definitely missing plugin`，仍是无效 spec）：
+  host 同步返回 `{"stage":"install","target":"definitely missing plugin","enabled":true,"changed":false,
+  "application":"failed","packageResult":{"exitCode":1,...}}`——host 报 `pnpm` 不是可执行命令。
+  这是参考 host 的环境限制（PATH 无 pnpm），不是 UI。
+- 发现首版 UI 只判 RPC ok 就把 `application=failed` 当成功关框并写「安装完成」；已改 installBundle 结果处理：
+  `application == "failed" || packageResult.exitCode != 0` → 留在 dialog，显示
+  **`安装失败（install / failed / exit 1） @[162,1300][681,1348]`**，并 Log.w 诊断；成功才关闭/刷新。
+- 修复后安装重启复验：dialog 保持打开、错误文字完整、取消/安装按钮仍可用；截图
+  `docs/reference/android-screens/plugin-install-error-1080.png`。重启回 chat。
+- 这确认了 API 调用与错误路径真实可达；**仍未证明成功安装**（host 缺 pnpm）；removeBundle 仍缺。
+
 ## 未做 / 限制（诚实）
 
 - **没有实际调用成功的 installBundle**（会修改参考 host 的 profile / 安装依赖；不拿真实 host 冒险）。

@@ -270,10 +270,19 @@ fun PluginsContent(
             try {
                 val result = DshApiClient(conn).pluginInstallBundle(spec)
                 Log.i("DshPlugins", "installBundle returned spec=$spec value=${result.toString().take(400)}")
-                addOpen = false
-                addSpec = ""
-                pluginActionMessage = "安装完成：$spec（${result.toString().take(120)}）"
-                refreshKey += 1
+                val application = result.optString("application", "")
+                val stage = result.optString("stage", "install")
+                val exitCode = result.optJSONObject("packageResult")?.optInt("exitCode", 0) ?: 0
+                if (application == "failed" || exitCode != 0) {
+                    addMessage = "安装失败（$stage / ${application.ifBlank { "unknown" }}" +
+                        (if (exitCode != 0) " / exit $exitCode" else "") + "）"
+                    Log.w("DshPlugins", "installBundle did not apply: application=$application stage=$stage exitCode=$exitCode")
+                } else {
+                    addOpen = false
+                    addSpec = ""
+                    pluginActionMessage = "安装完成：$spec（${application.ifBlank { "unknown" }}）"
+                    refreshKey += 1
+                }
             } catch (t: Throwable) {
                 addMessage = "安装失败：${t.message ?: "未知错误"}"
                 Log.w("DshPlugins", "installBundle failed: ${t.javaClass.simpleName}: ${t.message}")

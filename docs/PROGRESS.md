@@ -3479,3 +3479,18 @@
 ### 未做 / 限制
 
 - 安装成功路径/返回值/15s timeout 未真机确认；gap-plugins 仍 pending（removeBundle/选项/进度等）。
+
+## 2026-12-20 · 第 122/140 轮（第 234 轮）— 插件安装失败路径真机验证 + 修正结果判定（v0.231.0）
+
+### 本轮完成
+
+- 在 dialog 输入无效 spec（Gboard 把 definitelymissingplugin 拆成 `definitely missing plugin`）实际调用 installBundle；
+  host 同步返回 application=failed / stage=install / changed=false / packageResult exitCode1（pnpm 非内部命令，参考 host PATH 缺 pnpm）。
+- 发现首版 UI 误把 application=failed 当成功；修 PluginsContent installBundle 结果判定：failed 或 exitCode!=0 → 留在 dialog，
+  addMessage=`安装失败（install / failed / exit 1）` + Log.w。修复后 dump 同文案 @[162,1300][681,1348]，dialog 不关闭。
+- 截图 plugin-install-error-1080.png；重启回 chat。PLUGIN-INSTALL-DIALOG.md 补失败路径；README v0.231.0/code232；
+  v0.231.0（versionCode 232）bump + CHANGELOG，待发版。仍无成功安装证据（host 无 pnpm）。
+
+### 未做 / 限制
+
+- 修复错误成功判定；removeBundle/成功安装/进度取消仍缺；48 单测/lint/build。
