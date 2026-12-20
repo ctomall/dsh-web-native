@@ -4030,7 +4030,7 @@
 - wrapper 重启 host（pnpm PATH+cwd default-workspace）→ tap 531,575 → 约2s dump 回到真实 OK（DeepSeek-V4.1-Flash、11轮16步239tok/s、
   367.0K tok 缓存83%），无 SampleChat 假数据；随后 ui-smoke 再跑 **16 PASS 行 / UI-SMOKE PASSED exit0**（含重新创建终端）。
 - 更新 STARTUP-FIX（在线重试已验/只剩小屏动画未测）、CLOSEOUT-160、STATUS-160；README v0.269.0/第272轮；无代码改动；
-  v0.269.0（versionCode 270）bump + CHANGELOG，待发版。
+  v0.269.0（versionCode 270）已发布：workflow run `50638743375` 成功；latest manifest 0.269.0（code 270，size 11,854,006，sha256 29cc002c…）。
 
 ### 未做 / 限制
 
