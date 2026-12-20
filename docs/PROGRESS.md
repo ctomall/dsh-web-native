@@ -4158,7 +4158,7 @@
 
 - 安装 v0.278.0-debug/code279 到 emulator-5556，重跑 node tools/ui-smoke.mjs → **UI-SMOKE PASSED exit0（16 PASS行）**；57单测/lint/build通过。
 - CLOSEOUT-160/STATUS-160/HANDOFF/ACCEPTANCE/FINAL-VERIFICATION 同步到最新 v0.278.0/code279/run50653314875/sha220e705f；补 v0.271 readOnly、v0.272 Registry、v0.273 keybar、v0.274 approvedBuilds、v0.276/0.277 TIFF真机、v0.278退格；54→57单测。
-- README v0.279.0/第282轮；无代码改动；v0.279.0（versionCode 280）bump + CHANGELOG，待发版。
+- README v0.279.0/第282轮；无代码改动；v0.279.0（versionCode 280）已发布：workflow run `50654235127` 成功；latest manifest 0.279.0（code 280，size 11854006，sha256 f21f4347…）。
 
 ### 未做 / 限制
 
