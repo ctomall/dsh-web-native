@@ -3522,3 +3522,18 @@
 ### 未做 / 限制
 
 - 仅对话框的极端组合；无成功安装/错误态/无障碍；其它 pending 未动。
+
+## 2026-12-20 · 第 125/140 轮（第 237 轮）— read_image 结果 schema 调查（v0.234.0，docs-only）
+
+### 本轮完成
+
+- 解压参考 host 会话 zstd 记录：read_image 的 tool/result message.content 有两个 part：text（<path>/<type>image/<content> 尺寸字节）
+  + `{type:"image", attachment:{attachmentId:"sha256:…", mediaType:"image/png", bytes, width, height, name}}`（不是 base64）。
+- 现 contentText 只拼接 type=text 文本，ToolCallDetail 无 attachment 字段 → read_image 只显示元数据，无图像预览；
+  asar 方法名搜不到按 attachmentId 取 bytes 的明显 RPC；待验证 workspaceFilesReadBytes(sessionId, originalPath) 或 attachment route。
+- 新增 docs/READ_IMAGE-RESEARCH.md（下一步建议）；未改代码（不猜实现）；README v0.234.0/第237轮 + 链接；
+  v0.234.0（versionCode 235）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 仅调查；gap-tools read_image 图像预览仍未实现；48单测/lint/build。
