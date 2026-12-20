@@ -1,4 +1,4 @@
-# 验收总览（第 215 轮，v0.212.0 起）
+# 验收总览（第 217 轮，v0.214.0 起）
 
 ## 结论
 
@@ -7,9 +7,9 @@
 
 ## 当前质量门 / 发布
 
-- 47 条 JVM 单测（含 ToolDetailFormattingTest 3 条）、`:app:assembleDebug`、`:app:lintDebug` 通过。
+- 48 条 JVM 单测（含 ToolDetailFormattingTest 3 条 + TerminalCtrlKeyTest 1 条）、`:app:assembleDebug`、`:app:lintDebug` 通过。
 - 每轮一版本：SemVer minor +1，versionCode +1；GitHub Actions 自动签名 APK + update.json；app 内检查更新/下载/安装。
-- 最近发布：v0.211.0 / code 212（run `50570501143`，sha256 `afdd13a1…`）；上一版 v0.210.0 / code 211（Ctrl 失焦取消代码）。
+- 最近发布：v0.213.0 / code 214（run `50571634151`，sha256 `e8651c53…`）；上一版 v0.212.0 / code 213；再前 v0.211.0 正常速度动效、v0.210.0 Ctrl 失焦。
   发布产物独立校验（v0.204.0 APK）：SHA256 66e4a554… / 11,760,522 bytes 与 manifest 一致、apksigner 证书 CN=DSH Web Native、aapt2 包版本 205/0.204.0 — 见 `docs/QA-208.md`。
   注：第 204-209 轮及 211 轮为 docs-only；第 210 轮为终端 Ctrl 失焦取消（gap-terminal 细节），之后 docs/验收继续。
 - 发布 workflow 偶发 Maven Central 429，`gh run rerun <id> --failed` 后成功（180、189 轮）。

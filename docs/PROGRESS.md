@@ -3242,3 +3242,16 @@
 ### 未做 / 限制
 
 - 只有 Ctrl+Space 真机验证；其它字符仅 helper 单测；无功能键/方向 Ctrl；仍缺宽字符/光标覆盖。
+
+## 2026-12-20 · 第 105/120 轮（第 217 轮）— 交接与验收总览同步到 v0.213.0（v0.214.0，docs-only）
+
+### 本轮完成
+
+- HANDOFF 头部→第217轮/v0.214.0；发布现状→v0.213.0/code214（run 50571634151，sha e8651c53…）；
+  单测 47→48（+TerminalCtrlKeyTest）；终端条目补 Ctrl 失焦+非字母控制键（Ctrl+Space 真机）；gap-terminal 同步。
+- ACCEPTANCE-SUMMARY 头部→第217轮；最近发布→v0.213.0/code214；单测→48。README v0.214.0/第217轮；无代码改动；
+  v0.214.0（versionCode 215）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 同步；8 pending 未完成；goal 保持 active。
