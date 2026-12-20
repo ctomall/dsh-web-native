@@ -4174,3 +4174,14 @@
 ### 未做 / 限制
 
 - 仅发布签名APK独立校验，未在emulator重装签名包；8 pending；goal active（170/180）。
+## 2026-12-21 · 第 171/180 轮（第 284 轮）— 新增 STATUS-180 最短接手快照（v0.281.0，docs-only）
+
+### 本轮完成
+
+- 新增 docs/STATUS-180.md：最新 v0.280.0/code281/run50654904465/sha1797c138；57单测；UI冒烟16 PASS行（最近装0.278后跑）；
+  复启后 161–170 新进展（readOnly/Registry/keybar/approvedBuilds/TIFF真机/退格/QA-279）；8 pending；环境事故（emulator重启+adb reverse）与上限提示。
+- README 加 STATUS-180 入口；README v0.281.0/第284轮；无代码改动；v0.281.0（versionCode 282）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 接手材料；8 pending 未完成；goal active（171/180）。
