@@ -3382,7 +3382,7 @@
   修 ChatScreen ComposerCard 底 Row：Spacer(weight1f)+ModelTrigger → Box(weight1f, CenterEnd){ModelTrigger}。重装验证后 dump：
   添加文件[64,606][96,638]、访问模式[128,606][160,638]、DeepSeek-V4.1-Flash[244,596][554,649]、发送消息[610,606][642,638]；
   覆盖 dark/34。恢复正常状态；普通字号 UI 冒烟重跑 13 PASS。
-- 文档 COMPOSER-SEND-BUTTON-EXTREME.md + ACCEPT-DARK-THEME 26轮；README v0.223.0/code224；v0.223.0（versionCode 224）bump + CHANGELOG，待发版。
+- 文档 COMPOSER-SEND-BUTTON-EXTREME.md + ACCEPT-DARK-THEME 26轮；README v0.223.0/code224；v0.223.0（versionCode 224）已发布：workflow run `50577769484` 成功；latest manifest 指向 0.223.0（code 224，size 11,760,522，sha256 dfcd2c0a…）。
 
 ### 未做 / 限制
 
