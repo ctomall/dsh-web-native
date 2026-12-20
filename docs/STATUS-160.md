@@ -1,4 +1,4 @@
-# 继续接手快照（最终，第 160/160 轮，2026-12-20）
+﻿# 继续接手快照（第 160 轮最终；复启后更新至 v0.274.0，第 165 轮）
 
 > 接近自动轮上限时的最短接手清单。主进度看 `PROGRESS.md`，发布/环境看 `HANDOFF-2026-12-20.md`，
 > 缺口看 `ACCEPTANCE-SUMMARY.md`，启动用户反馈修复看 `STARTUP-FIX.md`，轮次收口看 `CLOSEOUT-160.md`。
@@ -6,16 +6,16 @@
 ## 当前状态
 
 - 仓库：`C:\Users\sdkmgj\Documents\deepseek-harness\default-workspace\dsh-web-android`（main），工作树 clean。
-- 最新已发布：**v0.269.0 / versionCode 270**（docs-only；tag `v0.269.0`；run `50638743375` 成功；
-  latest manifest 0.269.0 / code 270 / size 11,854,006 / sha256 `29cc002c…` / published 2026-12-20T14:43:50Z）。
-- 最近带 app 代码的发布：**v0.260.0 / code 261**（启动假停止修复 + DSH 启动动画 + 图标/系统 splash + 51 单测）。
+- 最新已发布：**v0.274.0 / versionCode 275**（tag `v0.274.0`；run `50650374167` 成功；
+  latest manifest 0.274.0 / code 275 / size 11,854,006 / sha256 `b7fe81b4…` / published 2026-12-20T16:31:43Z）。
+- 最近 app 代码：**v0.274.0**（approvedBuilds）；v0.273 终端快捷键扩展；v0.272 Registry 输入；v0.271 readOnlyReason。
 - 最近带工具代码的发布：v0.262.0（UI 冒烟启动负向回归 + waitForDump → 16 PASS 行）。
-- goal：`goal-6616c633-f33d-46c6-9282-cd02a78449bc`，active，revision 10，roundsStarted 160，maxGoalRounds 160，
+- goal：`goal-6616c633-f33d-46c6-9282-cd02a78449bc`，active，revision 10，roundsStarted 165，maxGoalRounds 180（用户解除限制后 160→180），
   activation armed。**objective 未达成，不标 complete。** 当前 goal limit 来自第 141 轮前解除 blocked 时 140→160。
 
 ## 质量门（第 153 轮复验，最新已发布 docs 状态）
 
-- **51 条 JVM 单测**（原 48 + ChatUiStateTest 启动态 3 条）、`:app:assembleDebug`、`:app:lintDebug` 通过。
+- **54 条 JVM 单测**（v0.260 启动态 3 条 + v0.273 终端键 1 条 + v0.274 approvedBuilds 2 条）、`:app:assembleDebug`、`:app:lintDebug` 通过。
 - 安装最新 debug APK（0.262.0-debug / code 263）重跑 `node tools\ui-smoke.mjs` → **UI-SMOKE PASSED exit0**。
   输出 **16 个 PASS 行** = 14 个原功能段 + `chat-no-sample-stop`（无 SampleChat 停止/占位/假目标/假统计）+
   `chat-model-selected`（无“请选择模型”）。`waitForDump` chat OK 最多8s、plugins 插件包最多10s；启动后 sleep 5500ms。

@@ -4110,3 +4110,13 @@
 ### 未做 / 限制
 
 - 未触发真实 pendingBuilds/approvedBuilds 流程；极端小屏第三字段未复测；requestId 进度/取消/文件选择器仍缺；goal active（164/180）。
+## 2026-12-21 · 第 165/180 轮（第 278 轮）— 复启后 161–164 进展同步到收口/验收/交接（v0.275.0，docs-only）
+
+### 本轮完成
+
+- CLOSEOUT-160/STATUS-160 标注 160 轮最终并更新：最新 v0.274.0/code275/run50650374167/sha b7fe81b4…；复启后 v0.271 readOnly、v0.272 Registry、v0.273 终端键、v0.274 approvedBuilds；54 单测；goal 165/180 max180。
+- ACCEPTANCE/HANDOFF 同步最新 v0.2740；README v0.275.0/第278轮；无代码改动；v0.275.0（versionCode 276）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 同步；8 pending 未完成；goal active（165/180）。
