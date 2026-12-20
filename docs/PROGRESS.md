@@ -3532,7 +3532,7 @@
 - 现 contentText 只拼接 type=text 文本，ToolCallDetail 无 attachment 字段 → read_image 只显示元数据，无图像预览；
   asar 方法名搜不到按 attachmentId 取 bytes 的明显 RPC；待验证 workspaceFilesReadBytes(sessionId, originalPath) 或 attachment route。
 - 新增 docs/READ_IMAGE-RESEARCH.md（下一步建议）；未改代码（不猜实现）；README v0.234.0/第237轮 + 链接；
-  v0.234.0（versionCode 235）bump + CHANGELOG，待发版。
+  v0.234.0（versionCode 235）已发布：workflow run `50592800472` 成功；latest manifest 指向 0.234.0（code 235，size 11,760,522，sha256 39305584…）。
 
 ### 未做 / 限制
 
