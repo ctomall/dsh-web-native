@@ -4003,7 +4003,7 @@
 - ACCEPTANCE 头部→第270轮/v0.267.0；最近发布→v0.266.0/code267（run50636464537，sha a6be596a…，size11854002）；
   加 v0.266 QA-265 独立 APK 校验。
 - HANDOFF 头部→第270轮/v0.267.0；状态→v0.266.0/code267；列 v0.263 FINAL-VERIFICATION、v0.264 STATUS-160、v0.265 CLOSEOUT-160、
-  v0.266 QA-265；README v0.267.0/第270轮；无代码改动；v0.267.0（versionCode 268）bump + CHANGELOG，待发版。
+  v0.266 QA-265；README v0.267.0/第270轮；无代码改动；v0.267.0（versionCode 268）已发布：workflow run `50637051615` 成功；latest manifest 0.267.0（code 268，size 11,854,006，sha256 8f04c919…）。
 
 ### 未做 / 限制
 
