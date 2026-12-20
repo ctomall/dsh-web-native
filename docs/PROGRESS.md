@@ -4185,3 +4185,14 @@
 ### 未做 / 限制
 
 - docs-only 接手材料；8 pending 未完成；goal active（171/180）。
+## 2026-12-21 · 第 172/180 轮（第 285 轮）— 新增 CLOSEOUT-180 收口快照（v0.282.0，docs-only）
+
+### 本轮完成
+
+- 新增 docs/CLOSEOUT-180.md：结论8 pending/不标complete；最新 v0.281.0/code282/run50655464616/sha72ee41f6；57单测；UI冒烟16 PASS行；
+  161–171真进展（readOnly/Registry/keybar/approvedBuilds/TIFF真机/退格/QA279）；未完成清单与环境限制。
+- README 加 CLOSEOUT-180 入口；README v0.282.0/第285轮；无代码改动；v0.282.0（versionCode 283）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 收口；8 pending 未完成；goal active（172/180）。
