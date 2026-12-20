@@ -779,6 +779,11 @@ class DshApiClient(private val connection: DshConnection) {
         )
     }
 
+    /** `pluginManager/removeBundle` — unload/remove a profile-owned bundle dependency. */
+    suspend fun pluginRemoveBundle(name: String): JSONObject = withContext(Dispatchers.IO) {
+        rpc("pluginManager/removeBundle", JSONObject().put("name", name))
+    }
+
     /** `pluginManager/listBundles` — bundles/patch layers available for the current profile. */
     suspend fun pluginListBundles(): List<DshPluginBundle> = withContext(Dispatchers.IO) {
         val result = rpcResult("pluginManager/listBundles", JSONObject())

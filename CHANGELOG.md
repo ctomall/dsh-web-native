@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.238.0 — 2026-12-20
+
+- 插件页 removeBundle API + 移除确认框：pluginRemoveBundle(name)；bundle.removable 时行内「移除」→ Dialog 确认 → removeBundle（失败/成功判定 + reload）；真机确认参考 host 无 removable bundle（无移除匹配），故未真机实测；docs/PLUGIN-REMOVE.md。
+
 ## v0.237.0 — 2026-12-20
 
 - 插件安装对话框加「安装后启用：是/否」选项：pluginInstallBundle(spec, enabled=true) options {enabled}；addEnabled 状态每次打开重置；真机 tap 勾选行 是→否→是，plugin-install-dialog-1080.png 覆盖更新；docs/PLUGIN-INSTALL-DIALOG.md 追加。

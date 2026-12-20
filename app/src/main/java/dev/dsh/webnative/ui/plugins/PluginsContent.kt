@@ -151,6 +151,9 @@ fun PluginsContent(
     var addEnabled by remember { mutableStateOf(true) }
     var addBusy by remember { mutableStateOf(false) }
     var addMessage by remember { mutableStateOf<String?>(null) }
+    var removeTarget by remember { mutableStateOf<DshPluginBundle?>(null) }
+    var removeBusy by remember { mutableStateOf(false) }
+    var removeMessage by remember { mutableStateOf<String?>(null) }
     val pluginScope = rememberCoroutineScope()
     LaunchedEffect(connection, refreshKey) {
         val conn = connection
@@ -292,6 +295,39 @@ fun PluginsContent(
             }
         }
     }
+    fun removeBundle(bundle: DshPluginBundle) {
+        val conn = connection
+        if (conn == null) {
+            removeMessage = "未连接 DSH"
+            return
+        }
+        if (removeBusy) return
+        removeBusy = true
+        removeMessage = null
+        pluginScope.launch {
+            try {
+                val result = DshApiClient(conn).pluginRemoveBundle(bundle.name)
+                Log.i("DshPlugins", "removeBundle returned name=${bundle.name} value=${result.toString().take(400)}")
+                val application = result.optString("application", "")
+                val stage = result.optString("stage", "remove")
+                val exitCode = result.optJSONObject("packageResult")?.optInt("exitCode", 0) ?: 0
+                if (application == "failed" || exitCode != 0) {
+                    removeMessage = "移除失败（$stage / ${application.ifBlank { "unknown" }}" +
+                        (if (exitCode != 0) " / exit $exitCode" else "") + "）"
+                    Log.w("DshPlugins", "removeBundle did not apply: application=$application stage=$stage exitCode=$exitCode")
+                } else {
+                    removeTarget = null
+                    pluginActionMessage = "已移除插件包 ${bundle.name}（${application.ifBlank { "unknown" }}）"
+                    refreshKey += 1
+                }
+            } catch (t: Throwable) {
+                removeMessage = "移除失败：${t.message ?: "未知错误"}"
+                Log.w("DshPlugins", "removeBundle failed: ${t.javaClass.simpleName}: ${t.message}")
+            } finally {
+                removeBusy = false
+            }
+        }
+    }
     Box(Modifier.fillMaxSize().background(DshColors.bgBase)) {
         Column(
             modifier = Modifier
@@ -396,6 +432,14 @@ fun PluginsContent(
                                     bundle,
                                     pending = bundle.name in pluginActionBusy,
                                     onToggle = { toggleBundle(bundle) },
+                                    onRemove = if (bundle.removable) {
+                                        {
+                                            removeMessage = null
+                                            removeTarget = bundle
+                                        }
+                                    } else {
+                                        null
+                                    },
                                 )
                             }
                         }
@@ -459,6 +503,45 @@ fun PluginsContent(
             onDismiss = { if (!addBusy) addOpen = false },
             onConfirm = { installBundle() },
         )
+    }
+    val removing = removeTarget
+    if (removing != null) {
+        Dialog(onDismissRequest = { if (!removeBusy) removeTarget = null }) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(DshColors.bgLayer2)
+                    .border(1.dp, DshColors.borderL3, RoundedCornerShape(16.dp))
+                    .padding(16.dp),
+            ) {
+                Text("移除插件包？", color = DshColors.labelPrimary, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.Medium)
+                Spacer(Modifier.height(8.dp))
+                Text(removing.name, color = DshColors.labelPrimary, fontSize = 13.sp, lineHeight = 20.sp)
+                Spacer(Modifier.height(4.dp))
+                Text("将通过 pnpm 卸载此依赖并刷新当前 profile。", color = DshColors.labelSecondary, fontSize = 12.sp, lineHeight = 18.sp)
+                if (removeMessage != null) {
+                    Spacer(Modifier.height(8.dp))
+                    Text(removeMessage.orEmpty(), color = DshColors.accent, fontSize = 12.sp, lineHeight = 18.sp)
+                }
+                Spacer(Modifier.height(12.dp))
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                    Box(Modifier.clip(RoundedCornerShape(10.dp)).clickable(enabled = !removeBusy) { removeTarget = null }.padding(10.dp)) {
+                        Text(if (removeBusy) "移除中…" else "取消", color = DshColors.labelSecondary, fontSize = 13.sp, lineHeight = 20.sp)
+                    }
+                    Spacer(Modifier.width(8.dp))
+                    Box(
+                        Modifier
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(DshColors.error)
+                            .clickable(enabled = !removeBusy) { removeBundle(removing) }
+                            .padding(horizontal = 14.dp, vertical = 10.dp),
+                    ) {
+                        Text("移除", color = Color.White, fontSize = 13.sp, lineHeight = 20.sp, fontWeight = FontWeight.Medium)
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -631,6 +714,7 @@ private fun RealPluginBundleRow(
     bundle: DshPluginBundle,
     pending: Boolean = false,
     onToggle: (() -> Unit)? = null,
+    onRemove: (() -> Unit)? = null,
 ) {
     Row(
         modifier = Modifier.fillMaxWidth().height(58.dp).padding(vertical = 6.dp),
@@ -675,6 +759,19 @@ private fun RealPluginBundleRow(
             fontSize = 9.sp,
             lineHeight = 12.sp,
         )
+        if (onRemove != null) {
+            Spacer(Modifier.width(4.dp))
+            Text(
+                "移除",
+                color = DshColors.accent,
+                fontSize = 10.sp,
+                lineHeight = 14.sp,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(6.dp))
+                    .clickable(enabled = !pending, onClick = onRemove)
+                    .padding(horizontal = 4.dp, vertical = 2.dp),
+            )
+        }
         Spacer(Modifier.width(8.dp))
         Box(
             modifier = Modifier

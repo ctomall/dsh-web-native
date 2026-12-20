@@ -3583,3 +3583,18 @@
 ### 未做 / 限制
 
 - 仅验证选项 UI 切换；无成功安装；未对 enabled=false 的失败返回做日志确认；48单测/lint/build。
+
+## 2026-12-20 · 第 129/140 轮（第 241 轮）— 插件 removeBundle API + 移除确认框（v0.238.0，未真机验证）
+
+### 本轮完成
+
+- DshApiClient 新增 pluginRemoveBundle(name)。PluginsContent 新 removeTarget/removeBusy/removeMessage、removeBundle(bundle)
+  （结果按 application==failed/exitCode 判失败；成功清 target+pluginActionMessage+refreshKey++ reload）；
+  RealPluginBundleRow(onRemove) 仅 bundle.removable 时显示「移除」；点击出 Dialog「移除插件包？」（包名/取消/移除，确认才 RPC）。
+- 真机：安装重启→侧栏→插件→dump `插件包 29 项 · 已启用 2 · 已安装 0`，无「移除」匹配0；参考 host 没有 removable bundle，
+  UI 确认框/真实 removeBundle 无法触发（未造假 bundle 改 host）。重启回 chat。
+- 文档 PLUGIN-REMOVE.md；README v0.238.0/第241轮 + 链接；v0.238.0（versionCode 239）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- removeBundle API/成功失败/确认框均未真机实测；移除按钮显示时的像素未验；install 成功仍缺；48单测/lint/build。
