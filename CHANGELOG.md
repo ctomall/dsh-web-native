@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.267.0 — 2026-12-20
+
+- docs：ACCEPTANCE/HANDOFF 同步 v0.266.0/code267（run50636464537, sha a6be596a…）并补 QA-265/第153轮复验/STATUS-160/CLOSEOUT-160 索引。无代码改动。
+
 ## v0.266.0 — 2026-12-20
 
 - docs：新增 QA-265 公开 APK 独立下载校验：v0.265.0，size 11,854,006，SHA256 ae5db51f… 与 manifest 一致，aapt2 code266/version0.265.0/targetSdk36/label DSH Web Native，apksigner cert 有效。无代码改动。

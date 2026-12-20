@@ -3995,3 +3995,16 @@
 ### 未做 / 限制
 
 - 未在 emulator 安装该签名 APK（debug 已验同代码的 0.262.0-debug）；8 pending 未完成；goal active（156/160）。
+
+## 2026-12-20 · 第 157/160 轮（第 270 轮）— 同步 QA-265/最新发布到验收与交接（v0.267.0，docs-only）
+
+### 本轮完成
+
+- ACCEPTANCE 头部→第270轮/v0.267.0；最近发布→v0.266.0/code267（run50636464537，sha a6be596a…，size11854002）；
+  加 v0.266 QA-265 独立 APK 校验。
+- HANDOFF 头部→第270轮/v0.267.0；状态→v0.266.0/code267；列 v0.263 FINAL-VERIFICATION、v0.264 STATUS-160、v0.265 CLOSEOUT-160、
+  v0.266 QA-265；README v0.267.0/第270轮；无代码改动；v0.267.0（versionCode 268）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 同步；8 pending 未完成；goal active（157/160）。
