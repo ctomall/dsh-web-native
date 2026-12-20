@@ -3689,7 +3689,7 @@
 - 重跑 node tools/ui-smoke.mjs → 14 PASS / UI-SMOKE PASSED exit0（含 read-image-preview）；读回 emulator font1.0/1080x2400/420/night no；
   git status clean、git describe v0.244.0；48单测/lint/build 最近 bump 通过。
 - 更新 docs/FINAL-VERIFICATION.md 到第136轮：v0.244.0/code245、14 PASS 列表、dark35、复启后 installBundle/read_image 摘要、仍 active 不标 complete。
-- README v0.245.0/第248轮；无代码改动；v0.245.0（versionCode 246）bump + CHANGELOG，待发版。
+- README v0.245.0/第248轮；无代码改动；v0.245.0（versionCode 246）已发布：workflow run `50601850235` 成功；latest manifest 0.245.0（code 246，size 11,776,906，sha256 cba0a0e2…）。
 
 ### 未做 / 限制
 
