@@ -3662,7 +3662,7 @@
   check('read-image-preview', dump(), ['read_image','工具图片','结果'])。
 - 首次失败：dialog 初次只显示前3项，read_image/图片在滚动区下方（missing read_image,工具图片）；加两次滚动后通过。
 - 重跑 node tools/ui-smoke.mjs → **14 PASS / UI-SMOKE PASSED exit0**；UI-SMOKE.md 追加；README 当前状态/ACC-SUMMARY 13→14；
-  README v0.243.0/第246轮；v0.243.0（versionCode 244）bump + CHANGELOG，待发版。
+  README v0.243.0/第246轮；v0.243.0（versionCode 244）已发布：workflow run `50600347984` 成功；latest manifest 0.243.0（code 244，size 11,776,906，sha256 723cb224…）。
 
 ### 未做 / 限制
 
