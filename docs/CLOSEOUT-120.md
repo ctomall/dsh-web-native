@@ -9,7 +9,8 @@
 
 - 倒数第二轮后的已发布版本：**v0.228.0 / versionCode 229**；tag `v0.228.0`；run `50580531949` 成功；
   latest manifest：0.228.0 / code 229 / size 11,760,522 / sha256 `788e220e…`（第 119 轮 docs-only）。
-- 本轮（第 120 轮）：docs-only 收口 `v0.229.0 / versionCode 230`，发布记录见 PROGRESS 末尾 / latest update.json。
+- 本轮（第 120 轮）：docs-only 收口 `v0.229.0 / versionCode 230`，run `50580961740` 成功；
+  latest manifest sha256 `ae54fdf6…`、size 11,760,522（发布记录见 PROGRESS 末尾 / `.tmp/update-public-02290.json`）。
 - 工程：独立 Kotlin + Jetpack Compose 原生 Android 工程 `dsh-web-android`（包 `dev.dsh.webnative`，minSdk 26 / target 36）。
 - 发布链：每轮一个 SemVer minor + versionCode，GitHub Actions 签名 APK + update.json，App 内更新器可检查/下载/安装。
 - 公开 APK 独立校验：v0.204.0（QA-208）与 v0.224.0（QA-228）的 SHA256/size 与 manifest 一致、apksigner 证书 CN=DSH Web Native、aapt2 包版本匹配。
