@@ -1,4 +1,4 @@
-# 验收总览（第 227 轮，v0.224.0 起）
+# 验收总览（第 229 轮，v0.226.0 起）
 
 ## 结论
 
@@ -9,7 +9,8 @@
 
 - 48 条 JVM 单测（含 ToolDetailFormattingTest 3 条 + TerminalCtrlKeyTest 1 条）、`:app:assembleDebug`、`:app:lintDebug` 通过。
 - 每轮一版本：SemVer minor +1，versionCode +1；GitHub Actions 自动签名 APK + update.json；app 内检查更新/下载/安装。
-- 最近发布：v0.223.0 / code 224（run `50577769484`，sha256 `dfcd2c0a…`）；上一版 v0.222.0 / code 223；再前 v0.218-0.222 为小屏+1.3 布局修复/验收。
+- 最近发布：v0.225.0 / code 226（run `50578754961`，sha256 `3f02825a…`）；上一版 v0.224.0 / code 225；再前 v0.218-0.223 为小屏+1.3 布局修复/验收。
+  v0.224.0 APK 独立校验通过（QA-228：SHA256 d5504637… / 11,760,522 bytes、证书 CN=DSH Web Native、aapt2 225/0.224.0）。
   发布产物独立校验（v0.204.0 APK）：SHA256 66e4a554… / 11,760,522 bytes 与 manifest 一致、apksigner 证书 CN=DSH Web Native、aapt2 包版本 205/0.204.0 — 见 `docs/QA-208.md`。
   注：第 204-209/211/212/215/217 为 docs-only；第 210 轮 Ctrl 失焦取消；v0.216-0.223 含小屏+1.3 settings tabs 宽、plugins header 高、automation filter 横滚、composer 发送键保留等修复。
 - 发布 workflow 偶发 Maven Central 429 / GitHub 502：rerun 或重看后成功（429:180/189；502:216）。

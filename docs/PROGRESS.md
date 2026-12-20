@@ -3413,3 +3413,15 @@
 ### 未做 / 限制
 
 - 未安装 release APK 到 emulator（只校验下载产物）；8 pending 未动；goal 保持 active。
+
+## 2026-12-20 · 第 117/120 轮（第 229 轮）— 验收总览同步 v0.225.0 / QA-228（v0.226.0，docs-only）
+
+### 本轮完成
+
+- ACCEPTANCE-SUMMARY 头部→第229轮；最近发布→v0.225.0/code226（run 50578754961，sha 3f02825a…）；
+  补 v0.224.0 APK 独立校验（QA-228：sha d5504637…/size/证书/aapt2）。
+- README v0.226.0/第229轮；无代码改动；v0.226.0（versionCode 227）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 同步；8 pending 未动；goal 保持 active。
