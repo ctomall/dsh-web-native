@@ -4302,7 +4302,7 @@
 ### 本轮完成
 
 - pluginReadOnlyLabel: management-required→只读·需管理权限、unaddressable→只读·不可寻址、未知→只读；RealPluginRow使用；PluginReadOnlyLabelTest 2 → **59单测**。
-- docs/PLUGIN-READONLY 补；README v0.293.0/第296轮；v0.293.0（versionCode 294）bump + CHANGELOG，待发版。
+- docs/PLUGIN-READONLY 补；README v0.293.0/第296轮；v0.293.0（versionCode 294）已发布：workflow run `50690780353` 成功；latest manifest 0.293.0（code 294，size 11854006，sha256 d3a05b5a…）。
 
 ### 未做 / 限制
 
