@@ -1,0 +1,123 @@
+package dev.dsh.webnative.ui.panels
+
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
+
+/** A decoded, tightly packed ARGB image from a baseline TIFF. */
+data class TiffImage(val width: Int, val height: Int, val pixels: IntArray)
+
+/**
+ * Small baseline-TIFF reader for the document preview. Supports little/big
+ * endian classic TIFF, 8-bit 1/3/4 sample RGB or grayscale, chunky packs and
+ * uncompressed strips. Compressed/float/CMYK/planar TIFFs stay unsupported
+ * and return null for the caller's generic decode error.
+ */
+fun decodeTiffArgb(data: ByteArray): TiffImage? = try {
+    parseTiff(data)
+} catch (_: Throwable) {
+    null
+}
+
+private fun parseTiff(data: ByteArray): TiffImage {
+    require(data.size >= 8) { "TIFF header too short" }
+    val order = when {
+        data[0].toInt() == 'I'.code && data[1].toInt() == 'I'.code -> ByteOrder.LITTLE_ENDIAN
+        data[0].toInt() == 'M'.code && data[1].toInt() == 'M'.code -> ByteOrder.BIG_ENDIAN
+        else -> error("not TIFF")
+    }
+    val buf = ByteBuffer.wrap(data).order(order)
+    fun u16(offset: Int): Int = buf.getShort(offset).toInt() and 0xffff
+    fun u32(offset: Int): Long = buf.getInt(offset).toLong() and 0xffffffffL
+    require(u16(2) == 42) { "bad TIFF magic" }
+    val ifd = u32(4)
+    require(ifd in 8..(data.size - 2).toLong()) { "bad IFD offset" }
+    val count = u16(ifd.toInt())
+    require(ifd + 2 + count * 12L <= data.size) { "truncated IFD" }
+
+    val tags = mutableMapOf<Int, LongArray>()
+    for (i in 0 until count) {
+        val entry = ifd.toInt() + 2 + i * 12
+        val tag = u16(entry)
+        if (tag !in INTERESTING_TAGS) continue
+        val type = u16(entry + 2)
+        val n = u32(entry + 4)
+        require(n in 1..1_000_000L) { "bad tag count" }
+        val unit = when (type) {
+            1, 2 -> 1
+            3 -> 2
+            4 -> 4
+            else -> { tags[tag] = longArrayOf(-1); continue }
+        }
+        val bytes = n * unit
+        val base = if (bytes <= 4) entry + 8 else u32(entry + 8).toInt()
+        require(base >= 0 && base + bytes <= data.size) { "tag outside TIFF" }
+        val values = LongArray(n.toInt())
+        for (j in 0 until n.toInt()) {
+            val at = base + j * unit
+            values[j] = when (type) {
+                1 -> data[at].toLong() and 0xffL
+                3 -> u16(at).toLong()
+                4 -> u32(at)
+                else -> 0L
+            }
+        }
+        tags[tag] = values
+    }
+
+    val width = tags[256]?.firstOrNull()?.toInt() ?: error("missing width")
+    val height = tags[257]?.firstOrNull()?.toInt() ?: error("missing height")
+    require(width in 1..8192 && height in 1..8192 && width.toLong() * height <= 16_000_000L) { "bad TIFF size" }
+    val compression = tags[259]?.firstOrNull()?.toInt() ?: 1
+    require(compression == 1) { "compressed TIFF unsupported" }
+    val samples = tags[277]?.firstOrNull()?.toInt() ?: 1
+    require(samples in 1..4) { "unsupported sample count" }
+    val bits = tags[258]
+    require(bits != null && bits.size >= samples && bits.all { it == 8L }) { "only 8-bit TIFF unsupported" }
+    val photometric = tags[262]?.firstOrNull()?.toInt() ?: 1
+    require(photometric == 0 || photometric == 1 || photometric == 2) { "unsupported photometric" }
+    if (photometric == 2) require(samples == 3 || samples == 4) { "RGB needs 3/4 samples" }
+    val planar = tags[284]?.firstOrNull()?.toInt() ?: 1
+    require(planar == 1) { "planar TIFF unsupported" }
+    val stripOffsets = tags[273] ?: error("missing strips")
+    val stripCounts = tags[279] ?: error("missing strip sizes")
+    require(stripOffsets.size == stripCounts.size) { "strip table mismatch" }
+    val rowBytes = width * samples
+    val total = rowBytes * height
+    val raw = ByteArray(total)
+    var copied = 0
+    var strip = 0
+    while (copied < total && strip < stripOffsets.size) {
+        val off = stripOffsets[strip].toInt()
+        val len = stripCounts[strip].toInt()
+        require(off >= 0 && len >= 0 && off + len <= data.size) { "strip outside TIFF" }
+        val take = minOf(len, total - copied)
+        data.copyInto(raw, copied, off, off + take)
+        copied += take
+        strip++
+    }
+    require(copied == total) { "TIFF strips incomplete" }
+
+    val pixels = IntArray(width * height)
+    for (i in pixels.indices) {
+        val o = i * samples
+        val a: Int
+        val r: Int
+        val g: Int
+        val b: Int
+        if (photometric == 2) {
+            r = raw[o].toInt() and 0xff
+            g = raw[o + 1].toInt() and 0xff
+            b = raw[o + 2].toInt() and 0xff
+            a = if (samples == 4) raw[o + 3].toInt() and 0xff else 0xff
+        } else {
+            r = raw[o].toInt() and 0xff
+            g = r
+            b = r
+            a = if (samples == 2) raw[o + 1].toInt() and 0xff else 0xff
+        }
+        pixels[i] = (a shl 24) or (r shl 16) or (g shl 8) or b
+    }
+    return TiffImage(width, height, pixels)
+}
+
+private val INTERESTING_TAGS = setOf(256, 257, 258, 259, 262, 273, 277, 278, 279, 284)

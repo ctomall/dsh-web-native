@@ -4120,3 +4120,14 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未完成；goal active（165/180）。
+## 2026-12-21 · 第 166/180 轮（第 279 轮）— 基础 TIFF 图片预览 + 单测（v0.276.0）
+
+### 本轮完成
+
+- FilePreviewKind: tif/tiff 移入 Image；新 TiffDecoder.kt 纯Kotlin基础TIFF（II/MM、8bit、未压缩、chunky、灰度/RGB 3/4samples，strips→ARGB）；RightSidebarContent 图片 BitmapFactory 失败且 tif/tiff 时用 decodeTiffArgb → Bitmap。
+- TiffDecoderTest 2测试（little-endian 2x1 RGB像素、截断/压缩返回null）+ FilePreviewKindTest tiff→Image → 总 **56单测**；assembleDebug通过。
+- docs/TIFF-PREVIEW.md；ACCEPTANCE gap-files 更新；README v0.276.0/第279轮 + 链接；v0.276.0（versionCode 277）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 未放真实 TIFF 到host workspace做真机预览；仅单测+编译。压缩/CMYK/浮点/tiled/planar separate/多页不支持；xls等仍未做；goal active（166/180）。

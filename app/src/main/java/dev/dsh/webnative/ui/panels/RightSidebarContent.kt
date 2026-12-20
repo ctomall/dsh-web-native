@@ -712,6 +712,11 @@ private fun WorkspaceFilePreview(
                     decodeSvgBitmap(file.data)
                 } else {
                     BitmapFactory.decodeByteArray(file.data, 0, file.data.size)
+                        ?: if (path.substringAfterLast('.').lowercase() in setOf("tif", "tiff")) {
+                            decodeTiffArgb(file.data)?.let { tiff ->
+                                Bitmap.createBitmap(tiff.pixels, tiff.width, tiff.height, Bitmap.Config.ARGB_8888)
+                            }
+                        } else null
                 }
                 if (bitmap == null) {
                     error = if (previewKind == FilePreviewKind.Svg) "无法解析 SVG" else "无法解码图片"

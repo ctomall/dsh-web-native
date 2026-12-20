@@ -13,6 +13,8 @@ class FilePreviewKindTest {
         assertEquals(FilePreviewKind.Image, filePreviewKind("photo.heic"))
         assertEquals(FilePreviewKind.Image, filePreviewKind("photo.HEIF"))
         assertEquals(FilePreviewKind.Image, filePreviewKind("next.avif"))
+        assertEquals(FilePreviewKind.Image, filePreviewKind("scan.tiff"))
+        assertEquals(FilePreviewKind.Image, filePreviewKind("photo.TIF"))
     }
 
     @Test
