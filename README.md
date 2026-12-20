@@ -3,7 +3,7 @@
 用 Kotlin + Jetpack Compose 原生复刻 DSH 网页手机版（基准版本 0.3.0-rc.4）的全部页面、视觉与交互动效。
 不是 WebView 套壳；不改动 `dsh-mobile-src`（Whaleness）与 DSH 安装目录。
 
-## 当前状态（v0.214.0，第 217 轮）
+## 当前状态（v0.215.0，第 218 轮）
 
 - 独立 Kotlin + Jetpack Compose 原生工程（AGP 8.7.3 / Kotlin 2.0.21 / Compose BOM 2024.12.01 / compileSdk 36 / minSdk 26），不是 WebView；不改 DSH 安装目录或 dsh-mobile-src。
 - 已实现：Chat 真实时间线（session/list→projections→page 分页、手动加载更早）、Markdown、错误块、工具调用详情卡（过程摘要「N 项 ›」→ dialog 看参数/结果/失败，可展开收起）、GoalBar/StatsDock（phase+activation 标签、暂停/恢复、编辑含 maxGoalRounds、清除、防连点）、Composer（发送/Stop/草稿/复制、@ 提及选择器：fileReferences/list + sessionReferenceResolver/candidates、/ 指令选择器 commands/list、附件上传 fileUploads/upload → session/prompt file receipt（图片走 inline image）、commands/execute 发送 / 指令、draft mention/slash 高亮）、权限与模型菜单、更多菜单（Markdown/Session ID 复制、Session 日志导出、fork 分支会话（含完成行「分支」atSeq 精确裁切）、反馈）、session/follow WS 实时事件 + 退避重连、Home 新会话发送、模式→agentPreset、真实工作区 baseline + workspace/follow 持续增量（置顶/归档外部变更实时）与 cwd 选择、本地会话/模式/工作区恢复。
@@ -12,7 +12,7 @@
 - 轨迹：详情 dialog + 复制。
 - 会话管理：侧栏会话行 … 菜单（置顶/取消置顶、重命名、归档/取消归档），置顶排前带 pin 标记，已归档收进可展开的「已归档（N）」区，归档前确认。
 - 工作区：侧栏改用真实 workspace/follow baseline 列表；每行 … 菜单可「重命名工作区 / 删除工作区」（确认框参考文案）；默认工作区行的「在…中新建会话」图标用该工作区 path 作为 cwd 新建会话；菜单还可上移/下移（insertBefore）。
-- 发布：每步一版本，GitHub Actions 自动构建签名 APK 与 update.json；当前 v0.214.0 / versionCode 215（v0.214.0 及以前均已发布）。app 内可检查更新、下载、调用系统安装器。
+- 发布：每步一版本，GitHub Actions 自动构建签名 APK 与 update.json；当前 v0.215.0 / versionCode 216（v0.214.0 及以前均已发布）。app 内可检查更新、下载、调用系统安装器。
 - 测试：48 条 JVM 单测；`assembleDebug` 通过；各轮截图/录屏在 docs/reference/，逐轮记录在 docs/PROGRESS.md。v0.92 QA：公开 v0.91 APK 下载 size 11,465,318 与 sha256 均与 update.json 一致（docs/QA-92.md）。
 - 真实模型链路已验证（隔离参考 host 设置 DEEPSEEK_API_KEY）：models/catalog 2 模型、成功回答、7 段 text-delta 流、切到 DeepSeek-V4-Pro 后回复 OK；见 [docs/REAL-MODEL-VERIFICATION.md](docs/REAL-MODEL-VERIFICATION.md)。
 - **仍未完成**：设置快捷键编辑 / 导入 DeepSeek 会话 / 添加模型提供商 / 语言切换；文件 TIFF、xls 等（PDF/DOCX/PPTX/XLSX/ODF 文本与多标签已做）；终端宽字符/光标覆盖（固定 Ctrl + 粘滞 A–Z + 5s 超时 + 失焦取消、exitCode 筛选、terminal/watch 已做）；插件安装/移除/添加（清单/开关/包开关/刷新/搜索已做）；工具每类型独立卡、read_image 图像结果（badge、diff helper、pretty 参数、复制已做）；错误态/无障碍/其它页小屏 1.3+dark（dark 24 屏、UI 冒烟 13 PASS、开启 5x 37 帧已做）。最新诚实清单见 [docs/ACCEPTANCE-SUMMARY.md](docs/ACCEPTANCE-SUMMARY.md)、[docs/HANDOFF-2026-12-20.md](docs/HANDOFF-2026-12-20.md)；STATUS-137 较旧；session 删除 remote 缺口 retire 见 [docs/SESSION-DELETE-TRIAGE.md](docs/SESSION-DELETE-TRIAGE.md)。
@@ -198,7 +198,7 @@ python .\tools\compare_screens.py `
 - `docs/FILES-WATCH.md`：workspaceFiles/changes 目录/文件 watch → 列表与预览自动刷新（v0.121.0）
 - `docs/TERMINAL-LIST-RESUME.md`：右侧开始页 terminal/list「继续已有终端」→ attach（v0.122.0）
 - `docs/ACCEPT-SIZE-FONT.md`：360×640dp 小屏 + 1.3 字体缩放 + 组合配置三轮验收与裁切修复（v0.123.0 / v0.124.0 / v0.142.0）
-- `docs/ACCEPT-DARK-THEME.md`：系统深色主题 24 屏走查（3 + 3 + 2 + 2 + 1.3字号 2 + 小屏 10 + 小屏1.3字号 2：v0.170.0 / v0.178.0 / v0.181.0 / v0.182.0 / v0.186.0 / v0.195.0 / v0.196.0 / v0.197.0 / v0.198.0 / v0.199.0 / v0.200.0）
+- `docs/ACCEPT-DARK-THEME.md`：系统深色主题 25 屏走查（3 + 3 + 2 + 2 + 1.3字号 2 + 小屏 10 + 小屏1.3字号 3：v0.170.0 / v0.178.0 / v0.181.0 / v0.182.0 / v0.186.0 / v0.195.0 / v0.196.0 / v0.197.0 / v0.198.0 / v0.199.0 / v0.200.0 / v0.215.0）
 - `docs/ACCEPT-ERROR-PROBE.md`：错误态验收尝试（airplane/wifi 未切断 emulator→host，v0.185.0）
 - `docs/HANDOFF-2026-12-20.md`：交接快照：环境/发布流程/验收配方/剩余 8 个 pending（v0.214.0 刷新）
 - `docs/ACCEPTANCE-SUMMARY.md`：验收总览：结论未全部达成 / 质量门 / 8 个 pending / 下一步（v0.202.0）

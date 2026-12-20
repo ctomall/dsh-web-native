@@ -145,3 +145,14 @@
   文字放大后更宽，仍无重叠。
 - 恢复：font_scale 1.0 + wm size reset→1080x2400 + wm density reset→420 + night no + 重启；读回 1.0 / 1080x2400 / 420 / Night mode: no。
 - 小屏+1.3+dark 的 chat/sidebar 已补（极端组合 2 屏）；其它页的 1.3+dark 小屏组合仍未测。
+
+## 第 218 轮补测（v0.215.0）：小屏 + 1.3 + dark 再 1 屏 settings
+
+- 再次 wm 720x1280 + density 320 + font_scale 1.3 + night yes → 重启 → tap (46,48) → dump 更多 @[82,1201][159,1255] →
+  tap (110,1228) → 菜单 设置 @[48,953][125,1007] → tap (86,980) → 等 1s →
+  `dark/25-settings-small-1.3.png`（720×1280）。
+- 目视：设置 @[32,44][115,96]、打开配置文件 @[402,45][596,92]、关闭 desc、通用设置 @[88,130][241,190]、模型 @[350,130][427,190]、
+  Agent 预设 @[530,130][720,190]；外观三选（浅色/深色/跟随系统）大字；语言 中文 下拉。**Agent 预设 tab 文本右侧被屏幕裁切**（仍在横向 tab 行内），
+  其它可见文字可读、无重叠；深色正常。
+- 恢复 font_scale 1.0 + wm size reset→1080x2400 + wm density reset→420 + night no + 重启；读回 1.0/1080x2400/420/Night mode: no。
+- 小屏+1.3+dark 覆盖 chat/sidebar/settings；其它页极端组合未测（plugins/automation/right-sidebar/files/terminal/dialog/keyboard）。

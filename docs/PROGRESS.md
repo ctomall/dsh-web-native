@@ -3255,3 +3255,16 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未完成；goal 保持 active。
+
+## 2026-12-20 · 第 106/120 轮（第 218 轮）— 验收：小屏+1.3+dark 再 1 屏 settings（v0.215.0）
+
+### 本轮完成
+
+- wm720x1280+density320+font1.3+night yes → 重启 → 46,48 → 更多110,1228 → 设置86,980 → dark/25-settings-small-1.3.png：
+  设置/打开配置文件/关闭/通用设置/模型/Agent预设 tabs、外观三选、语言中文；Agent 预设 tab 右缘被屏裁切，其它可读无重叠。
+- 恢复 font1.0 + wm reset→1080x2400 + density reset→420 + night no + 重启确认。ACCEPT-DARK-THEME.md 更新。
+- 无代码改动；README v0.215.0/第218轮；v0.215.0（versionCode 216）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 极端组合仅 chat/sidebar/settings；其它页未测；Agent 预设 tab 裁切未改布局。
