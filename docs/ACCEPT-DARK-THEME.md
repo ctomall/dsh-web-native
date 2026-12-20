@@ -213,3 +213,14 @@
 - 恢复 font1.0 + wm reset→1080x2400 + density reset→420 + night no + 重启确认。
 - dark PNG 现 **31**；小屏+1.3+dark 覆盖 chat/sidebar/settings/plugins/automation/right-sidebar/files。
   terminal/dialog/keyboard 的极端组合仍未测。
+
+## 第 225 轮补测（v0.222.0）：小屏 + 1.3 + dark 再 1 屏 terminal
+
+- wm720x1280 + density320 + font1.3 + night yes → 重启 → 右栏 (668,50) → tap 运行中 chip (250,1070) → dump 筛出
+  `cmd.exe @[156,1115][305,1168]` / `running · e432167d @[156,1174][419,1215]` → tap (300,1160) attach。
+- `dark/32-terminal-small-1.3.png`：终端 @[76,14][160,63]、关闭终端标签/新建标签页/退出全屏/收起右栏 desc、
+  Microsoft Windows 正文大字折行（含之前的 ^@ 残留）、键条 Ctrl@[40,1129][94,1176]、Esc@[146,1129]；
+  Ctrl 后面若干键/发送键在屏右缘外，属 .horizontalScroll 键条可横滑（此前正常字号已验横滑）；输入占位「输入命令…」可见。
+- 目视无文字重叠/裁切异常；恢复 font1.0 + wm reset→1080x2400 + density reset→420 + night no + 重启确认。
+- dark PNG 现 **32**；小屏+1.3+dark 覆盖 chat/sidebar/settings/plugins/automation/right-sidebar/files/terminal。
+  dialog/keyboard 的极端组合仍未测（dialog 可用轨迹/摘要路径复测，keyboard 以真实 Gboard 为准）。

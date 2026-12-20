@@ -3357,3 +3357,17 @@
 ### 未做 / 限制
 
 - 仅 files 极端组合；terminal/dialog/keyboard 小屏1.3dark 未测；错误态/无障碍 pending。
+
+## 2026-12-20 · 第 113/120 轮（第 225 轮）— 验收：小屏+1.3+dark terminal（v0.222.0）
+
+### 本轮完成
+
+- wm720x1280+density320+font1.3+night yes → 重启 → 右栏668,50 → 运行中 chip250,1070 → dump cmd.exe running e432 → tap300,1160 attach →
+  dark/32-terminal-small-1.3.png：终端标题/正文折行/Ctrl@[40,1129]/Esc@[146,1129]/输入占位可见；
+  右侧若干键条在屏外属横滚（正常字号已验）；无重叠/异常；含 ^@ 残留。
+- 恢复 font1.0/wm/density/night 确认。ACCEPT-DARK-THEME 更新（dark 32 PNG）。无代码改动；README v0.222.0/第225轮；
+  v0.222.0（versionCode 223）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 小屏1.3dark 只剩 dialog/keyboard 未测；错误态/无障碍 pending；键条需横滑查看右边按键。
