@@ -4016,7 +4016,7 @@
 - CLOSEOUT-160 标题/正文更新至第158轮；最新 v0.267.0/code268/run50637051615/sha8f04c919…/size11854006；
   复启后进度范围121–157；补 v0.263 FINAL、v0.264 STATUS、v0.265 CLOSEOUT、v0.266 QA-265、v0.267 同步；update缓存02670。
 - STATUS-160 更新至第158轮，最新 v0.267.0/code268；goal revision10 roundsStarted158/max160；复验当时git describe v0.262.0。
-- README v0.268.0/第271轮；无代码改动；v0.268.0（versionCode 269）bump + CHANGELOG，待发版。
+- README v0.268.0/第271轮；无代码改动；v0.268.0（versionCode 269）已发布：workflow run `50637631716` 成功；latest manifest 0.268.0（code 269，size 11,854,006，sha256 c274d3db…）。
 
 ### 未做 / 限制
 
