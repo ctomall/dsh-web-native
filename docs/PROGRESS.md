@@ -4180,7 +4180,7 @@
 
 - 新增 docs/STATUS-180.md：最新 v0.280.0/code281/run50654904465/sha1797c138；57单测；UI冒烟16 PASS行（最近装0.278后跑）；
   复启后 161–170 新进展（readOnly/Registry/keybar/approvedBuilds/TIFF真机/退格/QA-279）；8 pending；环境事故（emulator重启+adb reverse）与上限提示。
-- README 加 STATUS-180 入口；README v0.281.0/第284轮；无代码改动；v0.281.0（versionCode 282）bump + CHANGELOG，待发版。
+- README 加 STATUS-180 入口；README v0.281.0/第284轮；无代码改动；v0.281.0（versionCode 282）已发布：workflow run `50655464616` 成功；latest manifest 0.281.0（code 282，size 11854002，sha256 72ee41f6…）。
 
 ### 未做 / 限制
 
