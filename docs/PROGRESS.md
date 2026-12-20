@@ -3963,7 +3963,7 @@
 - 新增 docs/STATUS-160.md：最新 v0.263.0/code264/run50633875981/sha fcd02115…；质量门51单测+UI冒烟16 PASS行；
   用户反馈启动假停止修复（v0.260/动画/图标/错误态）；仍缺8项；环境（host wrapper/cwd/pnpm、OK会话依赖、备份、Maven429）；
   上限提示（active 154/160 revision10）。
-- README 文档列表加 STATUS-160；README v0.264.0/第267轮；无代码改动；v0.264.0（versionCode 265）bump + CHANGELOG，待发版。
+- README 文档列表加 STATUS-160；README v0.264.0/第267轮；无代码改动；v0.264.0（versionCode 265）已发布：workflow run `50635017342` 成功；latest manifest 0.264.0（code 265，size 11,854,002，sha256 d9bf752f…）。
 
 ### 未做 / 限制
 
