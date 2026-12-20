@@ -4163,3 +4163,14 @@
 ### 未做 / 限制
 
 - docs-only 同步+回归；8 pending 未完成；goal active（169/180）。
+## 2026-12-21 · 第 170/180 轮（第 283 轮）— 独立下载校验公开 v0.279.0 APK（v0.280.0，docs-only）
+
+### 本轮完成
+
+- 下载最新公开 APK dsh-web-native-v0.279.0.apk（11,854,006B）→ SHA256 f21f4347… 与 update.json 一致；
+  aapt2 package dev.dsh.webnative/versionCode280/versionName0.279.0/target36/DSH Web Native/MainActivity；apksigner DN/certSHA256有效。
+- 新增 docs/QA-279.md；README文档列表加QA-279；README v0.280.0/第283轮；无代码改动；v0.280.0（versionCode 281）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 仅发布签名APK独立校验，未在emulator重装签名包；8 pending；goal active（170/180）。

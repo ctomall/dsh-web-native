@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.280.0 — 2026-12-21
+
+- docs：新增 QA-279 独立下载校验 v0.279.0 公开 APK（size 11,854,006、SHA256 f21f4347…、aapt2 code280/name0.279.0、apksigner有效）；未在emulator重装签名包。无代码改动。
+
 ## v0.279.0 — 2026-12-21
 
 - docs：安装 v0.278 debug → UI冒烟16 PASS行 exit0；收口/交接/验收/FINAL-VERIFICATION 同步 v0.278.0/code279/run50653314875/sha220e705f、57单测；补 TIFF真机与退格。无代码改动。
