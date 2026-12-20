@@ -3278,8 +3278,8 @@
 - 真机：安装后 wm720x1280+density320+font1.3+night yes → settings 初始 Agent @[530,130][720,190]，swipe 620→300 y160 后
   `Agent 预设 @[272,130][462,190]` 宽190dp + 远程连接 @[528..681]；截图 dark/26-settings-small-1.3-tabs-scrolled.png 完整；
   覆盖重截 dark/25。恢复 font1.0/wm/density/night 确认。
-- 文档 SETTINGS-TABS-WIDTH.md + ACCEPT-DARK-THEME 第219轮修复；README v0.216.0/code217；v0.216.0（versionCode 217）
-  bump + CHANGELOG，待发版；48 单测 build/lint。
+- 文档 SETTINGS-TABS-WIDTH.md + ACCEPT-DARK-THEME 第219轮修复；README v0.216.0/code217；v0.216.0（versionCode 217）已发布：
+  workflow run `50573357255` 成功（watch 期间一次 GitHub 502，复看成功）；latest manifest 指向 0.216.0（code 217，size 11,760,522，sha256 ec057592…）；48 单测 build/lint。
 
 ### 未做 / 限制
 
