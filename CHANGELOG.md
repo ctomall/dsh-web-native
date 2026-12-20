@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.216.0 — 2026-12-20
+
+- 修复小屏+1.3 settings tabs 裁切：SettingsTabStrip tab Box `.width(tab.width)` → `.widthIn(min = tab.width)`（Row 已 horizontalScroll）；真机小屏1.3dark 横滑后 Agent 预设 @[272,130][462,190] 宽190dp 完整 + 远程连接；截图 dark/26-settings-small-1.3-tabs-scrolled.png，覆盖重截 dark/25；docs/SETTINGS-TABS-WIDTH.md。
+
 ## v0.215.0 — 2026-12-20
 
 - 验收：360×640dp + 1.3 字号 + dark 再 1 屏 settings：dark/25-settings-small-1.3.png（设置/打开配置文件/通用设置/模型/Agent预设 tabs、外观三选、语言中文）；Agent预设 tab 右缘裁切；恢复 1.0/wm/density/night 并确认；ACCEPT-DARK-THEME.md 更新。无代码改动。

@@ -156,3 +156,16 @@
   其它可见文字可读、无重叠；深色正常。
 - 恢复 font_scale 1.0 + wm size reset→1080x2400 + wm density reset→420 + night no + 重启；读回 1.0/1080x2400/420/Night mode: no。
 - 小屏+1.3+dark 覆盖 chat/sidebar/settings；其它页极端组合未测（plugins/automation/right-sidebar/files/terminal/dialog/keyboard）。
+
+## 第 219 轮修复（v0.216.0）：小屏+1.3 下 settings tabs 文本裁切
+
+- 第 218 轮发现：settings tab 是固定宽度 Box（通用/模型 108dp, Agent 预设 121dp）；font_scale 1.3 时
+  Agent 预设 的 icon+文字超出 121dp 被 clip（截图旧 25）。
+- 改 `SettingsContent.kt` 的 SettingsTabStrip：Box `.width(tab.width)` → `.widthIn(min = tab.width)`（import 已有）；
+  Row 本来就有 `.horizontalScroll(scrollState)`，因此过长 tab 可以伸出并在 tab 行内横滑查看。
+- 重建安装 → wm 720x1280 + density320 + font1.3 + night yes → 重启 → 进入 settings：
+  uiautomator 初始 `Agent 预设 @[530,130][720,190]`（视口边缘），swipe (620,160)→(300,160) 后 dump：
+  `模型 @[92,130][169,190]`、**`Agent 预设 @[272,130][462,190]`（宽 190dp）**、`远程连接 @[528,130][681,190]`；
+  截图 `dark/26-settings-small-1.3-tabs-scrolled.png` 目视完整「Agent 预设」+ 远程连接，无裁切。
+- 初始截图 `dark/25-settings-small-1.3.png` 已用修复后构建覆盖（初始 viewport 仍只露部分 tab，是横滚正常行为）。
+- 恢复 font1.0 + wm reset→1080x2400 + density reset→420 + night no + 重启并确认。仍只有部分页极端组合 tested。

@@ -3268,3 +3268,19 @@
 ### 未做 / 限制
 
 - 极端组合仅 chat/sidebar/settings；其它页未测；Agent 预设 tab 裁切未改布局。
+
+## 2026-12-20 · 第 107/120 轮（第 219 轮）— 修复小屏+1.3 settings tabs 裁切（v0.216.0）
+
+### 本轮完成
+
+- 根因：SettingsTabStrip tab Box 固定 width(108/121dp)；1.3 字号 Agent 预设 icon+text 超 121dp 被 clip。改 `.width(tab.width)` →
+  `.widthIn(min = tab.width)`；已有 horizontalScroll Row 可变宽横滚。
+- 真机：安装后 wm720x1280+density320+font1.3+night yes → settings 初始 Agent @[530,130][720,190]，swipe 620→300 y160 后
+  `Agent 预设 @[272,130][462,190]` 宽190dp + 远程连接 @[528..681]；截图 dark/26-settings-small-1.3-tabs-scrolled.png 完整；
+  覆盖重截 dark/25。恢复 font1.0/wm/density/night 确认。
+- 文档 SETTINGS-TABS-WIDTH.md + ACCEPT-DARK-THEME 第219轮修复；README v0.216.0/code217；v0.216.0（versionCode 217）
+  bump + CHANGELOG，待发版；48 单测 build/lint。
+
+### 未做 / 限制
+
+- 只验证小屏+1.3；初始视口仍不自动滚到选中 tab；更大字号/长语言更未测；其它页极端组合仍缺。

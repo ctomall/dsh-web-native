@@ -538,7 +538,7 @@ private fun SettingsTabStrip(selectedIndex: Int, scrollState: ScrollState, onSel
         SETTINGS_TABS.forEachIndexed { index, tab ->
             Box(
                 modifier = Modifier
-                    .width(tab.width)
+                    .widthIn(min = tab.width)
                     .height(40.dp)
                     .clip(RoundedCornerShape(12.dp))
                     .background(if (index == selectedIndex) SelectedControl else Color.Transparent)
