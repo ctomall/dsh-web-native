@@ -3408,7 +3408,7 @@
 - 从 latest manifest 下载 .tmp/qa-02240.apk：SHA256 d5504637… / 11,760,522 bytes 与 manifest 一致。
 - apksigner：证书 DN CN=DSH Web Native, OU=Android, O=ctomall, L=Local, ST=Local, C=CN；cert SHA256 dbcdeaef… 同 v0.204；
   aapt2：dev.dsh.webnative versionCode 225 versionName 0.224.0；minSdk26 target36 compile36。
-- docs/QA-228.md；README v0.225.0/第228轮 + QA 链接；无代码改动；v0.225.0（versionCode 226）bump + CHANGELOG，待发版。
+- docs/QA-228.md；README v0.225.0/第228轮 + QA 链接；无代码改动；v0.225.0（versionCode 226）已发布：workflow run `50578754961` 成功；latest manifest 指向 0.225.0（code 226，size 11,760,522，sha256 3f02825a…）。
 
 ### 未做 / 限制
 
