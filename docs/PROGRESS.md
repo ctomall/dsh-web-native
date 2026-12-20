@@ -3196,7 +3196,7 @@
   ctrlArmed=false + log `ctrl modifier lost focus armed=false`。
 - 真机：安装重启→右栏→e432167d 卡→ Ctrl@[52,2208] → 点 79,2232 armed=true（10:20:00.723）→ 点收起右栏 1027,63 →
   lost focus armed=false（10:20:01.528），回 chat。另测点标题/点Esc/back隐藏键盘不触发失焦（仍 armed 到 5s timeout），符合 Compose。
-- 文档 TERMINAL-CTRL-MODIFIER-BLUR.md；README v0.210.0/code211；v0.210.0（versionCode 211）bump + CHANGELOG，待发版。
+- 文档 TERMINAL-CTRL-MODIFIER-BLUR.md；README v0.210.0/code211；v0.210.0（versionCode 211）已发布：workflow run `50569933254` 成功；latest manifest 指向 0.210.0（code 211，size 11,760,522，sha256 26d23995…）。
 
 ### 未做 / 限制
 
