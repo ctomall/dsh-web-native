@@ -3874,7 +3874,7 @@
 
 - 重跑 node tools/ui-smoke.mjs → **14 PASS / UI-SMOKE PASSED exit0**（含 read-image-preview；终端由新 cmd.exe 路径通过；
   files __pycache__ 正常）确认 saveExact 对话框改动未破坏 8 入口/轨迹/摘要/图片预览。
-- README v0.258.0/第261轮；无代码改动；v0.258.0（versionCode 259）bump + CHANGELOG，待发版。
+- README v0.258.0/第261轮；无代码改动；v0.258.0（versionCode 259）已发布：workflow run `50627410344` 成功；latest manifest 0.258.0（code 259，size 11,776,906，sha256 61750649…）。
 
 ### 未做 / 限制
 
