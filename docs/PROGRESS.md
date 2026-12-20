@@ -4377,3 +4377,13 @@
 ### 未做 / 限制
 
 - docs-only 刷新；8 pending 未完成；goal active（190/200）。
+## 2026-12-21 · 复启后第 191/200 轮（第 304 轮）— 新增 STATUS-200 最短接手快照（v0.301.0，docs-only）
+
+### 本轮完成
+
+- 新增 docs/STATUS-200.md：最新 v0.300/code301/run50695123837/sha fb0c2e3c；61单测；安装0.294debug/code295、ui-smoke16 PASS；180→191新增 ODS/readOnly原因/TIFF压缩真机；QA-295；8 pending/goal active191/200 max200；环境流程。
+- README 加 STATUS-200 入口；README v0.301.0/第304轮；无代码改动；v0.301.0（versionCode 302）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 接手材料；8 pending 未完成；goal active（191/200）。
