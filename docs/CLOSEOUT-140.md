@@ -7,7 +7,8 @@
 
 ## 最终已发布状态
 
-- 本轮（第 140 轮）：docs-only 收口 **v0.249.0 / versionCode 250**；tag `v0.249.0`；workflow run 与 manifest 见 PROGRESS 末尾。
+- 本轮（第 140 轮）：docs-only 收口 **v0.249.0 / versionCode 250**；tag `v0.249.0`；workflow run `50604156453` 成功；
+  latest manifest 0.249.0 / size 11,776,906 / sha256 `5a21f2af…`。
 - 上一轮（139）发布：v0.248.0 / code 249（docs-only；run `50603584521`，sha256 `ccdedb7d…`，size 11,776,906）。
 - 复启后 app 功能代码发布：v0.230-0.231 installBundle API + 安装对话框 + 失败判定（参考 host 缺 pnpm）；
   v0.235 read_image 图片预览（session/attachment，真机 log bytes26437 decoded=true，read-image-preview.png）；

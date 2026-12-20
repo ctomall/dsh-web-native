@@ -3740,7 +3740,7 @@
 - 新增 docs/CLOSEOUT-140.md：结论目标仍未全部达成/不标 complete；最终发布/复启后功能与工具修复（installBundle/启用选项/
   失败判定/removeBundle、read_image 预览、UI冒烟14 PASS）；质量门与证据；8 pending 清单；下一步。
 - ACCEPTANCE 头部→第252轮/最近发布 v0.248/code249；底部加 CLOSEOUT-140 链接；README v0.249.0/第252轮 + 链接；
-  无代码改动；v0.249.0（versionCode 250）bump + CHANGELOG，待发版。
+  无代码改动；v0.249.0（versionCode 250）已发布：workflow run `50604156453` 成功；latest manifest 0.249.0（code 250，size 11,776,906，sha256 5a21f2af…）。
 - 140 上限用尽：goal 不应标 complete，objective 仍有 8 pending。
 
 ### 未做 / 限制
