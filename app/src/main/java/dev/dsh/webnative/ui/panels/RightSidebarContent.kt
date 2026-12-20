@@ -980,20 +980,59 @@ private fun WorkspaceFilePreview(
                 parser.setInput(ByteArrayInputStream(content), "UTF-8")
                 val extracted = StringBuilder()
                 var event = parser.eventType
-                var paragraphDepth = 0
-                while (event != XmlPullParser.END_DOCUMENT) {
-                    val localName = parser.name?.substringAfter(':')
-                    if (event == XmlPullParser.START_TAG) {
-                        if (localName == "p" || localName == "h") paragraphDepth += 1
-                    } else if (event == XmlPullParser.TEXT) {
-                        if (paragraphDepth > 0) extracted.append(parser.text ?: "")
-                    } else if (event == XmlPullParser.END_TAG) {
-                        if (localName == "p" || localName == "h") {
-                            paragraphDepth = (paragraphDepth - 1).coerceAtLeast(0)
-                            extracted.append('\n')
+                if (path.substringAfterLast('.').equals("ods", ignoreCase = true)) {
+                    var sheetCount = 0
+                    var rowCells: MutableList<String>? = null
+                    var cell: StringBuilder? = null
+                    while (event != XmlPullParser.END_DOCUMENT) {
+                        val localName = parser.name?.substringAfter(':')
+                        if (event == XmlPullParser.START_TAG) {
+                            when (localName) {
+                                "table" -> {
+                                    sheetCount += 1
+                                    if (extracted.isNotEmpty()) extracted.append('\n')
+                                    extracted.append("—— 工作表 $sheetCount ——\n")
+                                }
+                                "table-row" -> rowCells = mutableListOf()
+                                "table-cell", "covered-table-cell" -> cell = StringBuilder()
+                                "p", "h" -> if (cell?.isNotEmpty() == true) cell?.append(' ')
+                            }
+                        } else if (event == XmlPullParser.TEXT) {
+                            cell?.append(parser.text ?: "")
+                        } else if (event == XmlPullParser.END_TAG) {
+                            when (localName) {
+                                "table-cell", "covered-table-cell" -> {
+                                    rowCells?.add(cell?.toString().orEmpty().trim())
+                                    cell = null
+                                }
+                                "table-row" -> {
+                                    val cells = rowCells
+                                    if (cells != null) {
+                                        val line = cells.joinToString(" | ").trimEnd(' ', '|')
+                                        if (line.isNotBlank()) extracted.append(line).append('\n')
+                                    }
+                                    rowCells = null
+                                }
+                            }
                         }
+                        event = parser.next()
                     }
-                    event = parser.next()
+                } else {
+                    var paragraphDepth = 0
+                    while (event != XmlPullParser.END_DOCUMENT) {
+                        val localName = parser.name?.substringAfter(':')
+                        if (event == XmlPullParser.START_TAG) {
+                            if (localName == "p" || localName == "h") paragraphDepth += 1
+                        } else if (event == XmlPullParser.TEXT) {
+                            if (paragraphDepth > 0) extracted.append(parser.text ?: "")
+                        } else if (event == XmlPullParser.END_TAG) {
+                            if (localName == "p" || localName == "h") {
+                                paragraphDepth = (paragraphDepth - 1).coerceAtLeast(0)
+                                extracted.append('\n')
+                            }
+                        }
+                        event = parser.next()
+                    }
                 }
                 loadedText = extracted.toString().trimEnd('\n')
                 eof = true
