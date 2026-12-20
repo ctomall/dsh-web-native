@@ -3187,3 +3187,17 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未动；goal 保持 active。
+
+## 2026-12-20 · 第 101/120 轮（第 213 轮）— 终端 Ctrl 粘滞修饰：输入框失焦自动取消（v0.210.0）
+
+### 本轮完成
+
+- RightSidebarContent 加 import onFocusChanged；终端 BasicTextField modifier 加 onFocusChanged：!isFocused && ctrlArmed →
+  ctrlArmed=false + log `ctrl modifier lost focus armed=false`。
+- 真机：安装重启→右栏→e432167d 卡→ Ctrl@[52,2208] → 点 79,2232 armed=true（10:20:00.723）→ 点收起右栏 1027,63 →
+  lost focus armed=false（10:20:01.528），回 chat。另测点标题/点Esc/back隐藏键盘不触发失焦（仍 armed 到 5s timeout），符合 Compose。
+- 文档 TERMINAL-CTRL-MODIFIER-BLUR.md；README v0.210.0/code211；v0.210.0（versionCode 211）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 仅真正失焦（收起侧栏）触发；点空白/隐藏 IME 不触发；无新增单测，仅真机 log；gap-terminal 仍缺宽字符/光标覆盖等。

@@ -54,6 +54,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
@@ -1579,7 +1580,12 @@ private fun TerminalPanel(
                         fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
                     ),
                     cursorBrush = SolidColor(DshColors.accent),
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().onFocusChanged { focusState ->
+                        if (!focusState.isFocused && ctrlArmed) {
+                            ctrlArmed = false
+                            Log.i("DshTerminal", "ctrl modifier lost focus armed=false")
+                        }
+                    },
                 )
             }
             Spacer(Modifier.width(8.dp))

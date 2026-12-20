@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.210.0 — 2026-12-20
+
+- 终端 Ctrl 粘滞修饰增加输入框失焦取消：BasicTextField modifier onFocusChanged，!isFocused && ctrlArmed → disarm + log `ctrl modifier lost focus armed=false`；真机 Ctrl armed=true → 收起右侧边栏 → lost focus armed=false；文档 TERMINAL-CTRL-MODIFIER-BLUR.md。
+
 ## v0.209.0 — 2026-12-20
 
 - docs：新增 CLOSEOUT-100.md 第 100/100 轮收口：明确目标未全部达成；当前 v0.208.0/code209、47 单测、UI 冒烟 13 PASS、QA-208、8 pending、继续接手入口。无代码改动。
