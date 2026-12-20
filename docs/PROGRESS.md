@@ -3981,3 +3981,17 @@
 ### 未做 / 限制
 
 - docs-only 收口；8 pending 未完成；goal active（155/160），**不标 complete**。
+
+## 2026-12-20 · 第 156/160 轮（第 269 轮）— 独立下载校验公开 v0.265.0 APK（v0.266.0，docs-only）
+
+### 本轮完成
+
+- 从 GitHub release 下载 `dsh-web-native-v0.265.0.apk`（11,854,006 bytes）；SHA256 ae5db51f… 与 update.json 一致；
+  aapt2：package dev.dsh.webnative, versionCode266, versionName0.265.0, targetSdk36, label DSH Web Native, MainActivity launchable；
+  apksigner 有效，cert DN CN=DSH Web Native, O=ctomall…，cert SHA256 dbcdeaef…。
+- 新增 docs/QA-265.md；README 文档列表加入口；README v0.266.0/第269轮；无代码改动；
+  v0.266.0（versionCode 267）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 未在 emulator 安装该签名 APK（debug 已验同代码的 0.262.0-debug）；8 pending 未完成；goal active（156/160）。
