@@ -1,7 +1,7 @@
 # 继续接手快照（第 154/160 轮，2026-12-20）
 
 > 接近自动轮上限时的最短接手清单。主进度看 `PROGRESS.md`，发布/环境看 `HANDOFF-2026-12-20.md`，
-> 缺口看 `ACCEPTANCE-SUMMARY.md`，启动用户反馈修复看 `STARTUP-FIX.md`。
+> 缺口看 `ACCEPTANCE-SUMMARY.md`，启动用户反馈修复看 `STARTUP-FIX.md`，轮次收口看 `CLOSEOUT-160.md`。
 
 ## 当前状态
 

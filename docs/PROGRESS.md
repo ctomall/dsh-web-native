@@ -3968,3 +3968,16 @@
 ### 未做 / 限制
 
 - docs-only 接手材料；8 pending 未完成；goal active（154/160）。
+
+## 2026-12-20 · 第 155/160 轮（第 268 轮）— 新增 CLOSEOUT-160 收口快照（v0.265.0，docs-only）
+
+### 本轮完成
+
+- 新增 docs/CLOSEOUT-160.md：结论未完成/8 pending；最新 v0.264.0/code265；121–155 真进展（read_image/插件 pnpm+60s/dshprobe成功
+  install/remove/saveExact/UI冒烟14→16/启动假停止修复+动画+图标+51单测）；8 pending；复验/获取/后续流程。
+- README 加 CLOSEOUT-160 入口；STATUS-160 加收口链接；README v0.265.0/第268轮；无代码改动；
+  v0.265.0（versionCode 266）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 收口；8 pending 未完成；goal active（155/160），**不标 complete**。
