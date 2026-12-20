@@ -3338,7 +3338,7 @@
 - 目视/ dump：开始/工作区文件/新建终端/继续已有终端2/全部2 运行中1 已结束1 chips/卡片完整，大字号无裁切或重叠；
   底部第二张 cmd.exe 卡被屏幕边缘截但可滚。恢复 font1.0/wm/density/night 确认。
 - ACCEPT-DARK-THEME.md 记录（dark 30 PNG；小屏+1.3dark 现 chat/sidebar/settings/plugins/automation/right-sidebar）；无代码改动。
-- README dark 屏数 25→30；README v0.220.0/第223轮；v0.220.0（versionCode 221）bump + CHANGELOG，待发版。
+- README dark 屏数 25→30；README v0.220.0/第223轮；v0.220.0（versionCode 221）已发布：workflow run `50575873959` 成功；latest manifest 指向 0.220.0（code 221，size 11,760,522，sha256 fff48f3f…）。
 
 ### 未做 / 限制
 
