@@ -4292,7 +4292,7 @@
 ### 本轮完成
 
 - get_goal active rev16 roundsStarted182/max200；CLOSEOUT-180/STATUS-180/HANDOFF/ACCEPTANCE同步最新 v0.291.0/code292/run50689478456/sha01c8d193/size11854002/pub22:40:36Z；goal 182/200；保留8 pending不标complete。
-- README v0.292.0/第295轮；无代码改动；v0.292.0（versionCode 293）bump + CHANGELOG，待发版。
+- README v0.292.0/第295轮；无代码改动；v0.292.0（versionCode 293）已发布：workflow run `50690133978` 成功；latest manifest 0.292.0（code 293，size 11854002，sha256 35b2ff75…）。
 
 ### 未做 / 限制
 
