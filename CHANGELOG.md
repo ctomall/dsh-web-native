@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.254.0 — 2026-12-20
+
+- docs：ACCEPTANCE-SUMMARY/HANDOFF 同步 v0.253.0/code254（run 50623623203, sha 187513b2…）：pnpm 注入、dshprobe 成功安装移除、UI 冒烟 14 PASS、host 终端/cwd 适配。无代码改动。
+
 ## v0.253.0 — 2026-12-20
 
 - UI 冒烟适配 host 重启：terminals 步骤不再固定 tap(e432 已消失)，改为按 dump 找 cmd.exe 中心或 `新建终端` 创建；断言 Microsoft Windows/Ctrl+C/关闭终端标签；同时修正参考 host wrapper cwd 为 default-workspace（避免 files __pycache__ 失败）；重跑 14 PASS。仅 tools/docs，无 app 代码改动。
