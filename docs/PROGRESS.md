@@ -3210,7 +3210,7 @@
   docs/reference/android-videos/v0.210-motion-open-normal-360x800.mp4（202,713 bytes，33 帧/2.52s/12.32fps）。
 - 亮度 (330,400)：0–23 255 → 24 196 → 25–32 126；保存 open-023/024/025.png（motion-open-normal），
   open-024 目视侧栏约半滑出+scrim 变暗。证正常速度也非瞬切，但只有1中间帧不能算时长/easing。
-- 文档 MOTION-OPEN-NORMAL.md；README v0.211.0/code212；v0.211.0（versionCode 212）bump + CHANGELOG，待发版。
+- 文档 MOTION-OPEN-NORMAL.md；README v0.211.0/code212；v0.211.0（versionCode 212）已发布：workflow run `50570501143` 成功；latest manifest 指向 0.211.0（code 212，size 11,760,522，sha256 afdd13a1…）。
 
 ### 未做 / 限制
 
