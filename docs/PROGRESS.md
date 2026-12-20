@@ -3444,7 +3444,7 @@
 ### 本轮完成
 
 - HANDOFF 头部→第231轮/v0.228.0；截至第230轮 v0.227.0/code228（run 50580024459，sha 8637a374…）；前序小屏修复/dark34/48 单测；
-  最终复验已记录。README v0.228.0/第231轮 + HANDOFF 链接文本；无代码改动；v0.228.0（versionCode 229）bump + CHANGELOG，待发版。
+  最终复验已记录。README v0.228.0/第231轮 + HANDOFF 链接文本；无代码改动；v0.228.0（versionCode 229）已发布：workflow run `50580531949` 成功；latest manifest 指向 0.228.0（code 229，size 11,760,522，sha256 788e220e…）。
 
 ### 未做 / 限制
 
