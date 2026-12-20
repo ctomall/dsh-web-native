@@ -3732,3 +3732,18 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未完成；goal active（139/140）；下一轮为最后一轮自动轮。
+
+## 2026-12-20 · 第 140/140 轮（第 252 轮）— 第 140 上限收口：目标仍未全达（v0.249.0，docs-only）
+
+### 本轮完成
+
+- 新增 docs/CLOSEOUT-140.md：结论目标仍未全部达成/不标 complete；最终发布/复启后功能与工具修复（installBundle/启用选项/
+  失败判定/removeBundle、read_image 预览、UI冒烟14 PASS）；质量门与证据；8 pending 清单；下一步。
+- ACCEPTANCE 头部→第252轮/最近发布 v0.248/code249；底部加 CLOSEOUT-140 链接；README v0.249.0/第252轮 + 链接；
+  无代码改动；v0.249.0（versionCode 250）bump + CHANGELOG，待发版。
+- 140 上限用尽：goal 不应标 complete，objective 仍有 8 pending。
+
+### 未做 / 限制
+
+- docs-only 收口；8 个 timeline pending 保持（settings/files/terminal/motion/tools/accept-screens/accept-motion/plugins）；
+  需人工或新会话接手；成功安装需参考 host 有 pnpm；removeBundle 未实测。

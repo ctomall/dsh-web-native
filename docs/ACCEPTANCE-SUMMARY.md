@@ -1,4 +1,4 @@
-# 验收总览（第 251 轮，v0.248.0 起）
+# 验收总览（第 252 轮，v0.249.0 起）
 
 ## 结论
 
@@ -9,7 +9,7 @@
 
 - 48 条 JVM 单测（含 ToolDetailFormattingTest 3 条 + TerminalCtrlKeyTest 1 条）、`:app:assembleDebug`、`:app:lintDebug` 通过。
 - 每轮一版本：SemVer minor +1，versionCode +1；GitHub Actions 自动签名 APK + update.json；app 内检查更新/下载/安装。
-- 最近发布：v0.247.0 / code 248（run `50603105991`，sha256 `e86c3523…`，size 11,776,906）；上一版 v0.246.0 / code 247。
+- 最近发布：v0.248.0 / code 249（run `50603584521`，sha256 `ccdedb7d…`，size 11,776,906）；上一版 v0.247.0 / code 248。第 140 轮 docs-only 收口 v0.249.0/code250。
   v0.245.0 刷新 FINAL-VERIFICATION：最终重跑 UI 冒烟 14 PASS（含 read-image-preview），emulator font1.0/1080x2400/420/night no，git v0.244.0 clean。
   复启：120 轮上限已解除 → maxGoalRounds 140；v0.230.0 加 installBundle API + 安装对话框（空校验/取消真机），
   v0.231.0 真实调用无效 spec 得到 host application=failed（缺 pnpm）后修正误当成功、dialog 显示 `安装失败（install / failed / exit 1）`；
@@ -68,3 +68,4 @@
 - 勿把 goal 标 complete；每条新改动保持：单测/lint → 新 docs → PROGRESS/CHANGELOG/README → bump → tag → workflow watch →
   latest manifest 核对 → release docs commit → timeline → 中文总结。
 - 第 120 轮自动轮上限收口快照见 `docs/CLOSEOUT-120.md`（目标未全达，goal 保持 active）。
+- 第 140 轮（解除 120 上限后第二轮上限）收口见 `docs/CLOSEOUT-140.md`：目标仍未全部达成，8 pending 保持，**未标 complete**。
