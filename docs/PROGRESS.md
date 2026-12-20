@@ -3702,7 +3702,7 @@
 - ACCEPTANCE-SUMMARY 头部→第249轮；最近发布→v0.245.0/code246（run 50601850235，sha cba0a0e2…，size 11,776,906），
   记 FINAL-VERIFICATION 刷新/UI 冒烟 14 PASS/emulator 恢复/git v0.244.0 clean。
 - HANDOFF 头部→第249轮/v0.246.0；截至第248轮 v0.245.0/code246；README v0.246.0/第249轮 + HANDOFF 刷新文字；
-  无代码改动；v0.246.0（versionCode 247）bump + CHANGELOG，待发版。
+  无代码改动；v0.246.0（versionCode 247）已发布：workflow run `50602519819` 成功；latest manifest 0.246.0（code 247，size 11,776,906，sha256 9d719825…）。
 
 ### 未做 / 限制
 
