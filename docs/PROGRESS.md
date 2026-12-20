@@ -4271,7 +4271,7 @@
 ### 本轮完成
 
 - get_goal：active rev13 roundsStarted180/max180；**8 pending，不标 complete**。
-- CLOSEOUT-180/STATUS-180/HANDOFF/ACCEPTANCE 同步到最新 v0.289.0/code290/run50660396540/sha285f4cc7/size11854006/pub2026-12-20T18:07:02Z；goal180/180；README v0.290.0/第293轮；无代码改动；v0.290.0（versionCode 291）bump + CHANGELOG，待发版。
+- CLOSEOUT-180/STATUS-180/HANDOFF/ACCEPTANCE 同步到最新 v0.289.0/code290/run50660396540/sha285f4cc7/size11854006/pub2026-12-20T18:07:02Z；goal180/180；README v0.290.0/第293轮；无代码改动；v0.290.0（versionCode 291）已发布：workflow run `50661107200` 成功；latest manifest 0.290.0（code 291，size 11854002，sha256 80c04417…）。
 
 ### 未做 / 限制
 
