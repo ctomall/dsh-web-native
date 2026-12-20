@@ -3621,7 +3621,7 @@
 - dump：安装插件包@[72,379][279,440]、说明@[72,456][648,597]、**安装后启用：是@[124,738][371,791]**、
   取消@[414,827][485,880]、安装@[549,827][620,880]；目视 checkbox 已勾选、文字/placeholder/按钮完整无裁切。
 - 恢复 font1.0/wm1080x2400/density420/night no 并重启确认。ACCEPT-DARK-THEME 追加；dark 仍35张（覆盖）。
-  无代码改动；README v0.240.0/第243轮；v0.240.0（versionCode 241）bump + CHANGELOG，待发版。
+  无代码改动；README v0.240.0/第243轮；v0.240.0（versionCode 241）已发布：workflow run `50597567686` 成功；latest manifest 0.240.0（code 241，size 11,776,906，sha256 7f673ae7…）。
 
 ### 未做 / 限制
 
