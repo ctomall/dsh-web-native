@@ -1,4 +1,4 @@
-# 验收总览（第 239 轮，v0.236.0 起）
+# 验收总览（第 244 轮，v0.240.0 起）
 
 ## 结论
 
@@ -9,11 +9,13 @@
 
 - 48 条 JVM 单测（含 ToolDetailFormattingTest 3 条 + TerminalCtrlKeyTest 1 条）、`:app:assembleDebug`、`:app:lintDebug` 通过。
 - 每轮一版本：SemVer minor +1，versionCode +1；GitHub Actions 自动签名 APK + update.json；app 内检查更新/下载/安装。
-- 最近发布：v0.235.0 / code 236（run `50593855410`，sha256 `73f7b519…`，size 11,776,906）；上一版 v0.234.0 / code 235。
+- 最近发布：v0.240.0 / code 241（run `50597567686`，sha256 `7f673ae7…`，size 11,776,906）；上一版 v0.239.0 / code 240。
   复启：120 轮上限已解除 → maxGoalRounds 140；v0.230.0 加 installBundle API + 安装对话框（空校验/取消真机），
   v0.231.0 真实调用无效 spec 得到 host application=failed（缺 pnpm）后修正误当成功、dialog 显示 `安装失败（install / failed / exit 1）`；
   v0.233 对话框小屏1.3dark；v0.234 read_image schema；v0.235 实现 read_image 图片预览（session/attachment base64 → BitmapFactory
-  → ToolImagePreview，真机 log bytes26437 decoded=true、read-image-preview.png）；仍无成功安装证据。v0.218-0.223 为小屏+1.3 布局修复/验收。
+  → ToolImagePreview，真机 log bytes26437 decoded=true、read-image-preview.png）；v0.237 安装后启用选项（是→否→是）；v0.238
+  removeBundle API+移除确认框（参考 host 无 removable，未真机验证）；v0.239 v0.238 APK QA-240；v0.240 带启用选项的对话框小屏1.3dark。
+  仍无成功安装证据。v0.218-0.223 为小屏+1.3 布局修复/验收。
   v0.224.0 APK 独立校验通过（QA-228：SHA256 d5504637… / 11,760,522 bytes、证书 CN=DSH Web Native、aapt2 225/0.224.0）。
   发布产物独立校验（v0.204.0 APK）：SHA256 66e4a554… / 11,760,522 bytes 与 manifest 一致、apksigner 证书 CN=DSH Web Native、aapt2 包版本 205/0.204.0 — 见 `docs/QA-208.md`。
   注：第 204-209/211/212/215/217 为 docs-only；第 210 轮 Ctrl 失焦取消；v0.216-0.223 含小屏+1.3 settings tabs 宽、plugins header 高、automation filter 横滚、composer 发送键保留等修复。

@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.241.0 — 2026-12-20
+
+- docs：ACCEPTANCE-SUMMARY/HANDOFF 同步 v0.240.0/code241（run 50597567686, sha 7f673ae7…, size 11,776,906）：安装启用选项、removeBundle 未实测、QA-240、极端对话框复测。无代码改动。
+
 ## v0.240.0 — 2026-12-20
 
 - 验收：小屏360×640dp + 1.3字号 + dark 下更新后的安装对话框（带「安装后启用：是」勾选行）：覆盖 dark/35，dump 安装插件包@[72,379][279,440] / 安装后启用@[124,738][371,791] / 取消 / 安装，无裁切；恢复 font1.0/wm/density/night 确认。无代码改动。
