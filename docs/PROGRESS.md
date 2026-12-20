@@ -4115,7 +4115,7 @@
 ### 本轮完成
 
 - CLOSEOUT-160/STATUS-160 标注 160 轮最终并更新：最新 v0.274.0/code275/run50650374167/sha b7fe81b4…；复启后 v0.271 readOnly、v0.272 Registry、v0.273 终端键、v0.274 approvedBuilds；54 单测；goal 165/180 max180。
-- ACCEPTANCE/HANDOFF 同步最新 v0.2740；README v0.275.0/第278轮；无代码改动；v0.275.0（versionCode 276）bump + CHANGELOG，待发版。
+- ACCEPTANCE/HANDOFF 同步最新 v0.2740；README v0.275.0/第278轮；无代码改动；v0.275.0（versionCode 276）已发布：workflow run `50651041742` 成功；latest manifest 0.275.0（code 276，size 11,854,006，sha256 de7a23f2…）。
 
 ### 未做 / 限制
 
