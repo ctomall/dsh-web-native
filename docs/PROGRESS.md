@@ -4367,3 +4367,13 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未完成；goal active（189/200）。
+## 2026-12-21 · 复启后第 190/200 轮（第 303 轮）— FINAL-VERIFICATION 刷新到最新（v0.300.0，docs-only）
+
+### 本轮完成
+
+- FINAL-VERIFICATION 顶部新增最新复验：已安装0.294.0-debug/code295；第188轮ui-smoke16 PASS行；61单测/assemble/lint；QA-295；TIFF未压缩与Deflate真机、ODS真机；当前latest0.299/code300；goal190/200、8pending不complete。
+- README v0.300.0/第303轮；无代码改动；v0.300.0（versionCode 301）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 刷新；8 pending 未完成；goal active（190/200）。

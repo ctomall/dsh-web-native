@@ -1,4 +1,20 @@
-﻿# 最终复验（第 153/160 轮执行，收口至第160轮；2026-12-20，验证时 v0.262.0）
+﻿# 最新复验（第 188–190/200 轮，2026-12-21，验证构建 v0.294.0-debug code295）
+
+- 验证时仓库 HEAD tag v0.299.0（docs-only 发布链）；已安装到 emulator-5556 的 debug 为 **versionName 0.294.0-debug / versionCode 295**
+  （`dumpsys package dev.dsh.webnative.debug`），包含最近的 readOnly 原因文案、ODS 行分列、TIFF Deflate/PackBits 解码代码。
+- `node tools\ui-smoke.mjs`（第188轮）→ **16 PASS 行 / UI-SMOKE PASSED exit0**（14 个功能段 + 2 条启动负向断言，末项 read-image-preview）。
+- 质量门：**61 条 JVM 单测**、`:app:testDebugUnitTest`、`:app:assembleDebug`、`:app:lintDebug` 通过（v0.299.0 bump 后重跑）。
+- 最新公开包独立校验：QA-295（v0.295.0：size 11,854,006 / sha 6540a936… / aapt2 code296/0.295.0 / apksigner 有效）。
+  当前 latest update.json 为 0.299.0 / code300 / size 11,854,002 / sha256 `71e10526…`（workflow `50694571851` 成功）。
+- 真机功能证据：v0.276/0.277 未压缩 TIFF 160×96、第185轮 Deflate 压缩 TIFF 160×96 均通过文件搜索打开图片预览
+  （`tiff-preview-1080.png`、`tiff-deflate-preview-1080.png`）；v0.291 ODS 2 行 alpha/beta、gamma/delta 显示
+  `alpha | beta` / `gamma | delta`（`ods-preview-1080.png`）。
+- **目标仍未全部达成**：8 个 timeline pending 保持（gap-settings/files/terminal/motion/tools/accept-screens/accept-motion/plugins）；
+  goal active（190/200，max200）不标 complete。历史第 153/160 轮复验详情保留如下。
+
+---
+
+# 最终复验（第 153/160 轮执行，收口至第160轮；2026-12-20，验证时 v0.262.0）
 
 验证时已发布 **v0.262.0 / versionCode 263**（workflow `50632809868`，sha256 `eb2f5aa6…`，size 11,854,002）。
 后续最新 **v0.278.0 / versionCode 279**（workflow `50653314875`，sha256 `220e705f…`，size 11,854,006；安装后 ui-smoke 16 PASS行；57单测；
