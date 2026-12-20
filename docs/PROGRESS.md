@@ -3578,7 +3578,7 @@
   API 调用传入。
 - 真机：安装 restart → 侧栏69,66→插件150,360→+900,242 → dump 安装插件包@[162,906][379,969]、
   安装后启用：是 @[230,1314][477,1367]；tap300,1340→**否** → 再 tap→**是**；截图 plugin-install-dialog-1080.png 覆盖更新；重启回 chat。
-- 文档 PLUGIN-INSTALL-DIALOG.md 追加选项节；README v0.237.0/第240轮；v0.237.0（versionCode 238）bump + CHANGELOG，待发版。
+- 文档 PLUGIN-INSTALL-DIALOG.md 追加选项节；README v0.237.0/第240轮；v0.237.0（versionCode 238）已发布：workflow run `50595841379` 成功；latest manifest 0.237.0（code 238，size 11,776,906，sha256 fe958d87…）。
 
 ### 未做 / 限制
 
