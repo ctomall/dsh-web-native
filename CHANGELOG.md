@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.252.0 — 2026-12-20
+
+- 插件安装/移除成功闭环真机验证：本地 dshprobe bundle（dsh.bundle.patch + cordis.patch.yml []）installBundle → applied/changed true/installed1（log Done476ms）；点移除→确认→removeBundle applied（Done639ms）→installed0。截图 plugin-remove-confirm-1080.png；清理 profile 恢复原状；docs/PLUGIN-INSTALL-REMOVE-SUCCESS.md。仍缺进度取消/高级选项/文件选择器等。
+
 ## v0.251.0 — 2026-12-20
 
 - docs：PLUGIN-INSTALL-PROBE.md 追加 app.asar installBundle result schema 调查：package declares no bundle→回滚并 not-bundle；成功会有 bundle/version/pendingBuilds，error.code 枚举；解释 lodash/left-pad exit0仍失败。仍无成功安装。无代码改动。

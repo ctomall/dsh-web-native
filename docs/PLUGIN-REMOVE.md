@@ -1,5 +1,8 @@
 # 插件页：removeBundle API 与「移除插件包？」确认框（v0.238.0，第 129/140 轮）
 
+> 后续（第 143 轮 / v0.252.0）：用本地 dshprobe bundle 已真机完整验证 install→移除按钮→确认框→removeBundle applied→installed0；
+> 见 `PLUGIN-INSTALL-REMOVE-SUCCESS.md`。本文的“未实测”限制已被那次实验解决。
+
 ## 改动
 
 - `DshApiClient.kt`：新增

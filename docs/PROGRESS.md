@@ -3779,3 +3779,23 @@
 ### 未做 / 限制
 
 - 仅调查；仍无成功安装/remove实测/兼容 bundle；48单测/lint/build。
+
+## 2026-12-20 · 第 143/160 轮（第 255 轮）— 插件 installBundle / removeBundle 真机成功闭环（v0.252.0）
+
+### 本轮完成
+
+- 从 asar 官方 dsh-base package.json 找到 bundle 声明 `"dsh":{"bundle":{"patch":"./cordis.patch.yml"}}`；建本地 test bundle
+  `F:\dsh-app\dshprobe`（package.json + cordis.patch.yml `[]`；临时，已删）。
+- 真机（Gboard 切英文）：插件→+/安装对话框→输入 `./dshprobe` → 安装 → logcat `stage:"enable", enabled:true, changed:true,
+  application:"applied", bundle:"dshprobe", version:"1.0.0", packageResult.exitCode0, Done in476ms`；UI 安装完成：./dshprobe（applied），
+  插件包 30 项已启用3已安装1，dshprobe 行 `已启用 · 已安装` + 移除 CLICK。
+- 点移除→确认框截图 plugin-remove-confirm-1080.png→确认 → logcat stage remove changed true application applied exit0 Done639ms；
+  UI 已移除插件包 dshprobe（applied）；listBundles 30→29 enabled3→2 installed1→0，inventory239。
+- 清理：恢复 profile package.json 备份、删 node_modules/临时 pnpm-lock.yaml/local dshprobe；app 重启 OK 会话正常。
+- 文档 PLUGIN-INSTALL-REMOVE-SUCCESS.md（+ 两旧文档后续注记）；ACCEPTANCE gap-plugins 更新；README v0.252.0/第255轮 + 链接；
+  v0.252.0（versionCode 253）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 真机验证本地 bundle 安装+移除成功；仍缺 requestId 进度/取消、registry/approvedBuilds/saveExact UI、文件选择器、readOnlyReason；
+  未验证 npm 包下载成功（本地 link包），60s timeout本轮未触发。48单测/lint/build。

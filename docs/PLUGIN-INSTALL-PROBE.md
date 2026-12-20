@@ -1,5 +1,8 @@
 # 插件 installBundle：带 pnpm 的真实 host 探查与 60s 超时（v0.250.0，第 141/160 轮）
 
+> 后续（第 143 轮 / v0.252.0）：找到 bundle 声明 `"dsh":{"bundle":{"patch":"./cordis.patch.yml"}}`，用本地 dshprobe bundle
+> 真机成功 install（applied/changed true/installed1）并成功 remove（installed0）。详见 `PLUGIN-INSTALL-REMOVE-SUCCESS.md`。
+
 ## 环境修复
 
 - 原参考 host 53999 的 PATH 无 pnpm（v0.231 失败根因）。本轮找到运行时的 pnpm 11.25.0：
