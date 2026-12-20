@@ -33,7 +33,8 @@
 - `ui/StartupAnimation.kt`：DSH 渐变标+脉动光环+标题/副标题+进度条+fade，约 2.35s（`semantics DSH 启动动画`）；
   `DshWebNativeApp` rememberSaveable overlay；新增 adaptive/legacy launcher icon；`values-v31` 设 splash 背景/图标。
 - 真机：冷启动系统 splash(DSH圆标)→light/dark 动画帧→真实 OK 会话（模型+真实统计）；坏连接 59999 只用真实错误+重试，
-  无假停止/假目标/假统计；备份恢复原连接。未点击失败态重试做在线恢复、未测 release 系统 splash/小屏动画。
+  无假停止/假目标/假统计；备份恢复原连接。第159轮已实测：停 host→错误→重启 host→点“点此重试”约2s回真实 OK 会话，
+  随后 UI 冒烟再 16 PASS 行；未测 release 系统 splash/小屏动画。
 
 ## 仍然未完成（timeline 8 pending）
 

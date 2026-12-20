@@ -4021,3 +4021,17 @@
 ### 未做 / 限制
 
 - docs-only 最新状态同步；8 pending 未完成；goal active（158/160），不标 complete。
+
+## 2026-12-20 · 第 159/160 轮（第 272 轮）— 实测启动错误态“点此重试”在线恢复（v0.269.0，docs-only）
+
+### 本轮完成
+
+- 停参考 host 53999 → 同一 app 实例 cold start 显示 `加载会话失败：unexpected end of stream…` + `点此重试 CLICK @[440,512][623,638]`。
+- wrapper 重启 host（pnpm PATH+cwd default-workspace）→ tap 531,575 → 约2s dump 回到真实 OK（DeepSeek-V4.1-Flash、11轮16步239tok/s、
+  367.0K tok 缓存83%），无 SampleChat 假数据；随后 ui-smoke 再跑 **16 PASS 行 / UI-SMOKE PASSED exit0**（含重新创建终端）。
+- 更新 STARTUP-FIX（在线重试已验/只剩小屏动画未测）、CLOSEOUT-160、STATUS-160；README v0.269.0/第272轮；无代码改动；
+  v0.269.0（versionCode 270）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 验证记录；极端小屏动画/ release splash 仍未单独复测；8 pending 未完成；goal active（159/160）。

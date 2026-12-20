@@ -47,7 +47,10 @@
   会话（`DeepSeek-V4.1-Flash`、`11 轮 16 步 · 239 tok/s`、`367.0K tok · 缓存命中 83%`）；dump 不再出现“任务已停止/第一版范围/待继续的目标”。
 - 离线启动测试：用 debug intent `--es dsh_base http://127.0.0.1:59999 --es dsh_cookie test` 写入坏连接后重启：
   dump 仅 `加载会话失败：Failed to connect to /127.0.0.1:59999` + `点此重试`，无 SampleChat timeline/goal/假统计；
-  之后从 `run-as ... shared_prefs` 备份恢复原连接，重启回正常 OK 会话。未点击失败态“点此重试”做在线恢复（逻辑已加 token）。
+  之后从 `run-as ... shared_prefs` 备份恢复原连接，重启回正常 OK 会话。
+- **第 159 轮补验在线重试**：停掉参考 host 53999 → 同 app 实例显示 `加载会话失败：unexpected end of stream…` + `点此重试`；
+  用 wrapper 重启 host 后点 (531,575) 重试 → 约 2s 后 dump 回到真实 `OK` 会话（`DeepSeek-V4.1-Flash`、`11 轮 16 步 · 239 tok/s`、
+  `367.0K tok · 缓存命中 83%`），无 SampleChat 假数据；host 新 pid 39536。随后 `ui-smoke` 再跑 16 PASS 行 / exit0（包括重新创建终端）。
 - `tools/ui-smoke.mjs`：launch 等待因 2.35s 动画从 4000→5500ms；重跑 **14 PASS / UI-SMOKE PASSED exit0**。
 - 测试后 emulator 恢复 light/font1.0/1080x2400/density420；连接原样恢复。
 
@@ -56,4 +59,4 @@
 - 启动动画是 Compose overlay + Android 系统 splash 静态图标，不是原生 AnimatedVector/SplashScreen API 的自绘动画；
   极低端机若首帧更慢，仍先显示系统 splash 再进入 Compose 动画。
 - 动画只按 API26+ Compose 实现；未测 release 签包升级安装后的系统 splash 外观（debug 已验证）。
-- “点此重试”在线恢复/极端小屏动画未单独复测；UI 冒烟不含启动动画像素断言。
+- 极端小屏动画未单独复测；UI 冒烟不含启动动画像素断言。

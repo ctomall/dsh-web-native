@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.269.0 — 2026-12-20
+
+- 验证：停参考 host 让 app 显示真实加载失败+点此重试 → 重启 host → 点击重试约2s恢复真实 OK 会话（模型/统计正常，无 SampleChat 假数据）；事后 ui-smoke 再 16 PASS 行 exit0（重建终端）。更新 STARTUP-FIX/CLOSEOUT-160/STATUS-160。无代码改动。
+
 ## v0.268.0 — 2026-12-20
 
 - docs：CLOSEOUT-160/STATUS-160 同步至第158轮、最新 v0.267.0/code268（run50637051615, sha8f04c919…）与 goal 158/160；README 同步。无代码改动。

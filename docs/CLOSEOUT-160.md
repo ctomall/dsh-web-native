@@ -30,7 +30,7 @@
   models catalog 加载后默认首个 displayName（真机 DeepSeek-V4.1-Flash）。
   新 `StartupAnimation.kt` 约 2.35s（渐变 DSH 标+脉动光环+标题/副标题+进度条+fade，semantics DSH 启动动画）；
   adaptive/legacy launcher icon + Android12 splash（`values-v31`）。真机 light/dark 启动逐帧、系统 splash、离线59999错误态验证；
-  51 单测（新增3启动测试）、assembleDebug、lintDebug 通过。
+  第159轮停 host→错误→重启 host→点重试约2s恢复真实 OK 会话；随后 UI 冒烟再 16 PASS 行。51 单测、assembleDebug、lintDebug 通过。
 - **收口**：v0.263 FINAL-VERIFICATION 刷新第153轮（安装 0.262.0-debug/263 → ui-smoke 16 PASS行 exit0、git clean）；
   v0.264 STATUS-160；v0.265 CLOSEOUT-160；v0.266 QA-265（公开 APK size/SHA256/aapt2/apksigner 校验自洽）；
   v0.267 验收/交接同步。发布遇到 Maven Central 429 时 `gh run rerun <id> --failed` 已解决（v0.263 首次失败后 rerun 成功）。
