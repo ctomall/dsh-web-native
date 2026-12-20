@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.271.0 — 2026-12-20
+
+- 插件只读支持：DshPluginInfo/pluginInventoryList 解析 readOnlyReason；RealPluginRow 显示「只读」+「锁」并禁用开关（management-required/unaddressable）。参考 host readOnly=0 未触发只读 UI，普通行与 UI 冒烟 16 PASS行回归；docs/PLUGIN-READONLY.md。
+
 ## v0.270.0 — 2026-12-20
 
 - docs：最终第160轮收口同步 v0.269.0/code270（run50638743375, sha29cc002c…, size11,854,006）；更新 CLOSEOUT-160/STATUS-160/FINAL-VERIFICATION/ACCEPTANCE/HANDOFF；goal active 160/160、8 pending 不标 complete。无代码改动。

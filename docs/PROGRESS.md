@@ -4048,3 +4048,20 @@
 ### 未做 / 限制
 
 - docs-only 最终收口；8 pending 未完成；达到 maxGoalRounds 160 后需用户解除受阻或人工接手；不标 complete。
+
+## 2026-12-20 · 复启后第 161/180 轮（第 274 轮）— 插件 readOnlyReason 只读支持（v0.271.0）
+
+### 本轮完成
+
+- 复启：用户解除 blocked round-limit → maxGoalRounds 160→180，resume active armed。
+- DshPluginInfo + pluginInventoryList 解析 readOnlyReason；RealPluginRow 只读时显示「只读」+「锁」并禁用开关；
+  日志加 readOnly 计数。
+- 新构建安装后 logcat：pluginInventory/list ok: entries239 enabled208 managementAvailable=true **readOnly=0**；普通行回归正常
+  （本机插件239/已启用208/未启用31、插件包29/已启用2/已安装0）。
+- docs/PLUGIN-READONLY.md；ACCEPTANCE gap-plugins 更新；README v0.271.0/第274轮；ui-smoke 重跑 16 PASS行 exit0；
+  v0.271.0（versionCode 272）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 只读 UI 未真机触发（host readOnly=0），只显示只读/锁不显示原因文案；仍缺 requestId 进度/取消、registry/approvedBuilds UI、
+  文件选择器；51单测未变；goal active（161/180）。

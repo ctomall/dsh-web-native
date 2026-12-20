@@ -725,6 +725,7 @@ class DshApiClient(private val connection: DshConnection) {
                 fiberPhase = if (o.isNull("fiberPhase")) null else o.optString("fiberPhase"),
                 title = localizedMetaText(meta?.opt("title")).ifBlank { o.optString("entryId", "") },
                 description = localizedMetaText(meta?.opt("description")).ifBlank { o.optString("moduleName", "") },
+                readOnlyReason = if (o.isNull("readOnlyReason")) null else o.optString("readOnlyReason").takeIf { it.isNotBlank() },
             )
         }
         DshPluginInventory(
@@ -1121,6 +1122,7 @@ data class DshPluginInfo(
     val fiberPhase: String?,
     val title: String,
     val description: String,
+    val readOnlyReason: String? = null,
 )
 
 data class DshPluginInventory(

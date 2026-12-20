@@ -171,7 +171,8 @@ fun PluginsContent(
             Log.i(
                 "DshPlugins",
                 "pluginInventory/list ok: entries=${loaded.entries.size} enabled=${loaded.entries.count { it.enabled }} " +
-                    "agentPresets=${loaded.agentPresets} managementAvailable=${loaded.managementAvailable}",
+                    "agentPresets=${loaded.agentPresets} managementAvailable=${loaded.managementAvailable} " +
+                    "readOnly=${loaded.entries.count { !it.readOnlyReason.isNullOrBlank() }}",
             )
         } catch (t: Throwable) {
             inventoryError = t.message ?: "加载失败"
@@ -920,6 +921,16 @@ private fun RealPluginRow(
             )
         }
         val phase = info.fiberPhase
+        val readOnly = !info.readOnlyReason.isNullOrBlank()
+        if (readOnly) {
+            Spacer(Modifier.width(4.dp))
+            Text(
+                "只读",
+                color = DshColors.labelCaption,
+                fontSize = 9.sp,
+                lineHeight = 12.sp,
+            )
+        }
         if (!phase.isNullOrBlank()) {
             Spacer(Modifier.width(4.dp))
             Text(phase, color = DshColors.labelCaption, fontSize = 9.sp, lineHeight = 12.sp)
@@ -931,11 +942,13 @@ private fun RealPluginRow(
                 .height(20.dp)
                 .clip(RoundedCornerShape(999.dp))
                 .background(if (info.enabled) DshColors.buttonPrimaryFill else DshColors.borderL3)
-                .clickable(enabled = !pending) { onToggle?.invoke() },
+                .clickable(enabled = !pending && !readOnly) { onToggle?.invoke() },
             contentAlignment = if (info.enabled) Alignment.CenterEnd else Alignment.CenterStart,
         ) {
             if (pending) {
                 Text("…", color = DshColors.buttonPrimaryText, fontSize = 10.sp)
+            } else if (readOnly) {
+                Text("锁", color = DshColors.labelSecondary, fontSize = 10.sp, lineHeight = 12.sp)
             } else {
                 Box(
                     modifier = Modifier
