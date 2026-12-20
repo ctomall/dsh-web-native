@@ -3606,7 +3606,7 @@
 - 下载 latest manifest 的 v0.238.0 APK → .tmp/qa-02380.apk：SHA256 5c5a43ac… / 11,776,906 bytes 与 manifest 一致。
 - apksigner：DN CN=DSH Web Native…；cert SHA256 dbcdeaef… 同 v0.204.0；aapt2：dev.dsh.webnative versionCode 239 versionName 0.238.0，
   minSdk26 target36 compile36。
-- 文档 QA-240.md；README v0.239.0/第242轮 + QA 链接；无代码改动；v0.239.0（versionCode 240）bump + CHANGELOG，待发版。
+- 文档 QA-240.md；README v0.239.0/第242轮 + QA 链接；无代码改动；v0.239.0（versionCode 240）已发布：workflow run `50597015493` 成功；latest manifest 0.239.0（code 240，size 11,776,906，sha256 bf6a12f6…）。
 
 ### 未做 / 限制
 
