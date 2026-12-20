@@ -3223,7 +3223,7 @@
 - ACCEPTANCE-SUMMARY 头部→第215轮；最近发布→v0.211.0/code212（run 50570501143，sha afdd13a1…）；
   补 v0.210 Ctrl 失焦取消（真机收起右栏 lost focus）与 v0.211 正常速度开启 1 中间帧 255→196→126；
   gap-terminal 未完成项去掉失焦取消（留宽字符/非字母 Ctrl）；README v0.212.0/第215轮；无代码改动；
-  v0.212.0（versionCode 213）bump + CHANGELOG，待发版。
+  v0.212.0（versionCode 213）已发布：workflow run `50571069806` 成功；latest manifest 指向 0.212.0（code 213，size 11,760,522，sha256 309a73a2…）。
 
 ### 未做 / 限制
 
