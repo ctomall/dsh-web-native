@@ -4191,7 +4191,7 @@
 
 - 新增 docs/CLOSEOUT-180.md：结论8 pending/不标complete；最新 v0.281.0/code282/run50655464616/sha72ee41f6；57单测；UI冒烟16 PASS行；
   161–171真进展（readOnly/Registry/keybar/approvedBuilds/TIFF真机/退格/QA279）；未完成清单与环境限制。
-- README 加 CLOSEOUT-180 入口；README v0.282.0/第285轮；无代码改动；v0.282.0（versionCode 283）bump + CHANGELOG，待发版。
+- README 加 CLOSEOUT-180 入口；README v0.282.0/第285轮；无代码改动；v0.282.0（versionCode 283）已发布：workflow run `50656056766` 成功；latest manifest 0.282.0（code 283，size 11854002，sha256 63a81e77…）。
 
 ### 未做 / 限制
 
