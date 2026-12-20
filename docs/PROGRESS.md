@@ -4327,3 +4327,13 @@
 ### 未做 / 限制
 
 - PackBits仅单测；LZW/JPEG/CMYK/tiled/多页未支持；未跑ui-smoke；goal active（185/200）。
+## 2026-12-21 · 复启后第 186/200 轮（第 299 轮）— 独立下载校验公开 v0.295.0 APK（v0.296.0，docs-only）
+
+### 本轮完成
+
+- 下载 v0.295.0 APK size11,854,006 → SHA256 6540a936… 与 manifest 一致；aapt2 code296/0.295.0/target36/DSH Web Native/MainActivity；apksigner 有效、cert SHA dbcdeaef…。
+- 新增 docs/QA-295.md；README 文档列表加入口；README v0.296.0/第299轮；无代码改动；v0.296.0（versionCode 297）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 未在emulator重装签名APK；8 pending；goal active（186/200）。
