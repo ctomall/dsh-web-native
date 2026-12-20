@@ -3867,3 +3867,15 @@
 ### 未做 / 限制
 
 - 未测极端下第二选项切换（正常字号已验 否→是）；saveExact 安装持久化仍未验；48单测/lint/build。
+
+## 2026-12-20 · 第 149/160 轮（第 261 轮）— saveExact 改动后 UI 冒烟回归 14 PASS（v0.258.0，docs-only）
+
+### 本轮完成
+
+- 重跑 node tools/ui-smoke.mjs → **14 PASS / UI-SMOKE PASSED exit0**（含 read-image-preview；终端由新 cmd.exe 路径通过；
+  files __pycache__ 正常）确认 saveExact 对话框改动未破坏 8 入口/轨迹/摘要/图片预览。
+- README v0.258.0/第261轮；无代码改动；v0.258.0（versionCode 259）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 回归；8 pending 未完成；goal active（149/160）。
