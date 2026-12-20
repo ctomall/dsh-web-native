@@ -3563,7 +3563,7 @@
 - ACCEPTANCE-SUMMARY 头部→第239轮；最近发布→v0.235.0/code236（run 50593855410，sha 73f7b519…，size 11,776,906）；
   记录 v0.233 小屏1.3dark 安装对话框 / v0.234 schema / v0.235 read_image 图片预览（log bytes26437 decoded=true）。
 - HANDOFF 头部→第239轮/v0.236.0；发布现状→v0.235.0/code236、Maven429重跑；HANDOFF 同步 read_image 预览与 dark35。
-- README v0.236.0/第239轮 + HANDOFF 链接文本；无代码改动；v0.236.0（versionCode 237）bump + CHANGELOG，待发版。
+- README v0.236.0/第239轮 + HANDOFF 链接文本；无代码改动；v0.236.0（versionCode 237）已发布：workflow run `50595225779` 成功；latest manifest 0.236.0（code 237，size 11,776,906，sha256 38f1884c…）。
 
 ### 未做 / 限制
 
