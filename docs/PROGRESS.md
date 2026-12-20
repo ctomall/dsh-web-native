@@ -4147,7 +4147,7 @@
 ### 本轮完成
 
 - terminalPlainText 对 \b 做前一个可见字符删除（不跨行/空行），其余 ANSI 清洗不变；DshTerminalTextTest 加1测试 → **57单测**；
-- docs/TERMINAL-KEYBAR 补退格说明；ACCEPTANCE gap-terminal 更新；README v0.278.0/第281轮；v0.278.0（versionCode 279）bump+CHANGELOG，待发版。
+- docs/TERMINAL-KEYBAR 补退格说明；ACCEPTANCE gap-terminal 更新；README v0.278.0/第281轮；v0.278.0（versionCode 279）已发布：workflow run `50653314875` 成功；latest manifest 0.278.0（code 279，size 11854006，sha256 220e705f…）。
 
 ### 未做 / 限制
 
