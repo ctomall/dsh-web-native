@@ -97,5 +97,14 @@ gap-plugins 的「添加插件 / installBundle」缺失；此前插件 header �
 - 极端 wm720x1280+density320+font1.3+night yes：对话框目视含两 checkbox+Registry+取消/安装完整，无裁切；覆盖 dark/35 截图
   （143217 bytes）。注：该次 uiautomator 自身 UiAutomation 连接超时（app 未崩溃），改以 screencap 目视确认；随后恢复
   light/font1.0 并确认 OK 会话/DeepSeek-V4.1-Flash。
-- 限制：未在真实安装中用非空 registry 验证 host 实际从该源解析（只验证 options 传参代码与 UI/布局）；未测滚动手势本身；
-  approvedBuilds 仍未提供。
+- 限制：未在真实安装中用非空 registry 验证 host 实际从该源解析（只验证 options 传参代码与 UI/布局）；未测滚动手势本身。
+
+## approvedBuilds 可选输入（第 164/180 轮，v0.274.0）
+
+- `DshApiClient.pluginInstallBundle(..., registry, approvedBuilds: List<String> = emptyList())`：非空时 options 放 `approvedBuilds` JSONArray。
+- `parseApprovedBuilds(raw)`：按逗号/换行拆分、trim、去空、去重；`PluginInstallOptionsTest` 两条单测 → 总 **54 单测**。
+- 对话框 Registry 下方新增第三输入框 `批准构建脚本（可选，逗号分隔包名）`；打开/安装成功重置。
+- 真机 fresh emulator：对话框有 3 个 EditText（spec @[194,1007][886,1133]、registry @[188,1305][892,1416]、approved @[188,1416][892,1542]），
+  取消/安装按钮正常；`plugin-install-dialog-1080.png` 覆盖（247257 bytes，含两个可选字段）。
+- 限制：未触发 host pendingBuilds/approvedBuilds 真实批准构建流程；极端小屏+1.3dark 未因第三字段重新截图验证（verticalScroll 已存在）；
+  fresh emulator 前两次 ui-smoke 有超时（more-menu/settings/automation）第三次 16 PASS行 exit0；已恢复 light/font1.0/1080x2400/420/night no。

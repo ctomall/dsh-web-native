@@ -778,9 +778,11 @@ class DshApiClient(private val connection: DshConnection) {
         enabled: Boolean = true,
         saveExact: Boolean = false,
         registry: String? = null,
+        approvedBuilds: List<String> = emptyList(),
     ): JSONObject = withContext(Dispatchers.IO) {
         val options = JSONObject().put("enabled", enabled).put("saveExact", saveExact)
         if (!registry.isNullOrBlank()) options.put("registry", registry.trim())
+        if (approvedBuilds.isNotEmpty()) options.put("approvedBuilds", JSONArray(approvedBuilds))
         rpc(
             "pluginManager/installBundle",
             JSONObject().put("spec", spec).put("options", options),

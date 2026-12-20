@@ -124,6 +124,10 @@ private val EXPERIMENTAL_PLUGINS = listOf(
     ),
 )
 
+/** Split comma/newline-separated pending build package names for installBundle options. */
+internal fun parseApprovedBuilds(raw: String): List<String> =
+    raw.split(',', '\n').map { it.trim() }.filter { it.isNotEmpty() }.distinct()
+
 /**
  * The DSH mobile plugin page measured at 390×844
  * (`docs/reference/measurements/plugins-metrics.json`).
@@ -151,6 +155,7 @@ fun PluginsContent(
     var addEnabled by remember { mutableStateOf(true) }
     var addExact by remember { mutableStateOf(false) }
     var addRegistry by remember { mutableStateOf("") }
+    var addApproved by remember { mutableStateOf("") }
     var addBusy by remember { mutableStateOf(false) }
     var addMessage by remember { mutableStateOf<String?>(null) }
     var removeTarget by remember { mutableStateOf<DshPluginBundle?>(null) }
@@ -275,7 +280,13 @@ fun PluginsContent(
         addMessage = null
         pluginScope.launch {
             try {
-                val result = DshApiClient(conn).pluginInstallBundle(spec, addEnabled, addExact, addRegistry.ifBlank { null })
+                val result = DshApiClient(conn).pluginInstallBundle(
+                    spec,
+                    addEnabled,
+                    addExact,
+                    addRegistry.ifBlank { null },
+                    parseApprovedBuilds(addApproved),
+                )
                 Log.i("DshPlugins", "installBundle returned spec=$spec value=${result.toString().take(1200)}")
                 val application = result.optString("application", "")
                 val stage = result.optString("stage", "install")
@@ -348,6 +359,7 @@ fun PluginsContent(
                 addEnabled = true
                 addExact = false
                 addRegistry = ""
+                addApproved = ""
                 addMessage = null
                 addOpen = true
             })
@@ -507,6 +519,8 @@ fun PluginsContent(
             onSaveExactChange = { addExact = it },
             registry = addRegistry,
             onRegistryChange = { addRegistry = it },
+            approvedBuilds = addApproved,
+            onApprovedBuildsChange = { addApproved = it },
             busy = addBusy,
             message = addMessage,
             onDismiss = { if (!addBusy) addOpen = false },
@@ -564,6 +578,8 @@ private fun PluginInstallDialog(
     onSaveExactChange: (Boolean) -> Unit,
     registry: String,
     onRegistryChange: (String) -> Unit,
+    approvedBuilds: String,
+    onApprovedBuildsChange: (String) -> Unit,
     busy: Boolean,
     message: String?,
     onDismiss: () -> Unit,
@@ -687,6 +703,30 @@ private fun PluginInstallDialog(
                 BasicTextField(
                     value = registry,
                     onValueChange = onRegistryChange,
+                    singleLine = true,
+                    enabled = !busy,
+                    textStyle = TextStyle(color = DshColors.labelPrimary, fontSize = 12.sp, lineHeight = 16.sp),
+                    cursorBrush = SolidColor(DshColors.accent),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+            Spacer(Modifier.height(6.dp))
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 36.dp)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(DshColors.bgLayer1)
+                    .border(1.dp, DshColors.borderL3, RoundedCornerShape(10.dp))
+                    .padding(horizontal = 10.dp, vertical = 8.dp),
+                contentAlignment = Alignment.CenterStart,
+            ) {
+                if (approvedBuilds.isEmpty()) {
+                    Text("批准构建脚本（可选，逗号分隔包名）", color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 16.sp)
+                }
+                BasicTextField(
+                    value = approvedBuilds,
+                    onValueChange = onApprovedBuildsChange,
                     singleLine = true,
                     enabled = !busy,
                     textStyle = TextStyle(color = DshColors.labelPrimary, fontSize = 12.sp, lineHeight = 16.sp),
