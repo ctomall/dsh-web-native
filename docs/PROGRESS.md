@@ -3921,7 +3921,7 @@
 - ACCEPTANCE 头部→第264轮；最近发布→v0.260.0/code261（run 50630511702，sha95aba0c1…，size11,854,002）；
   记 ChatUiState.startup/adoptSessionList/错误重试/默认模型/启动动画+launcher/splash/51单测/UI冒烟14。
 - HANDOFF 头部→第264轮/v0.261.0；状态→v0.260.0/code261；README v0.261.0/第264轮；无代码改动；
-  v0.261.0（versionCode 262）bump + CHANGELOG，待发版。
+  v0.261.0（versionCode 262）已发布：workflow run `50631201702` 成功；latest manifest 0.261.0（code 262，size 11,854,006，sha256 be1332aa…）。
 
 ### 未做 / 限制
 
