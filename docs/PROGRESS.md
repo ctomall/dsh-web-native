@@ -4043,7 +4043,7 @@
 - goal get_goal：active rev10 roundsStarted160/max160；**objective 仍有 8 pending，不标 complete**。
 - CLOSEOUT-160/STATUS-160 更新为最终第160轮、最新 v0.269.0/code270/run50638743375/sha29cc002c…/size11854006；
   FINAL-VERIFICATION 注明第159轮在线重试实测与收口；ACCEPTANCE/HANDOFF 同步到 v0.269.0，注明 goal 160/160。
-- README v0.270.0/第273轮；无代码改动；v0.270.0（versionCode 271）bump + CHANGELOG，待发版。
+- README v0.270.0/第273轮；无代码改动；v0.270.0（versionCode 271）已发布：workflow run `50639474941` 成功；latest manifest 0.270.0（code 271，size 11,854,002，sha256 c80f1de0…）。
 
 ### 未做 / 限制
 
