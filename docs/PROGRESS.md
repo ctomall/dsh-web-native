@@ -4092,7 +4092,8 @@
 - 真机：安装新构建打开已有 cmd.exe 终端，keybar 横滑4次后 dump 见 Home/End/PgUp/PgDn/Ins/Del/Shift+Tab 各 bounds；
   tap Home(219,2232) → logcat `key Home sent seq=3 chars`。UI冒烟重跑 UI-SMOKE PASSED exit0（16 PASS行）。
 - 新增 docs/TERMINAL-KEYBAR.md；ACCEPTANCE gap-terminal 更新（键位已加，宽字符/光标覆盖仍未做）；
-  README v0.273.0/第276轮 + 链接；v0.273.0（versionCode 274）bump + CHANGELOG，待发版。
+  README v0.273.0/第276轮 + 链接；v0.273.0（versionCode 274）已发布：workflow run `50646572390` 成功；
+  latest manifest 0.273.0（code 274，size 11,854,006，sha256 e4b06ffb…）。
 
 ### 未做 / 限制
 
