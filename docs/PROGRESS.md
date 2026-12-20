@@ -4169,7 +4169,7 @@
 
 - 下载最新公开 APK dsh-web-native-v0.279.0.apk（11,854,006B）→ SHA256 f21f4347… 与 update.json 一致；
   aapt2 package dev.dsh.webnative/versionCode280/versionName0.279.0/target36/DSH Web Native/MainActivity；apksigner DN/certSHA256有效。
-- 新增 docs/QA-279.md；README文档列表加QA-279；README v0.280.0/第283轮；无代码改动；v0.280.0（versionCode 281）bump + CHANGELOG，待发版。
+- 新增 docs/QA-279.md；README文档列表加QA-279；README v0.280.0/第283轮；无代码改动；v0.280.0（versionCode 281）已发布：workflow run `50654904465` 成功；latest manifest 0.280.0（code 281，size 11854002，sha256 1797c138…）。
 
 ### 未做 / 限制
 
