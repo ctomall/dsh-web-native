@@ -4105,7 +4105,7 @@
 - DshApiClient.pluginInstallBundle 新 approvedBuilds:List<String>；parseApprovedBuilds 逗号/换行 trim 去空去重（PluginInstallOptionsTest 2单测）；对话框 Registry 下加第三输入框，打开重置；**54 单测**。
 - 真机 fresh emulator：对话框3个EditText (spec @[194,1007][886,1133]、registry @[188,1305][892,1416]、approved @[188,1416][892,1542])，取消/安装正常；plugin-install-dialog-1080.png覆盖247257 bytes。极端 dark/35 未重新截图。
 - 过程中旧 emulator reboot 后 SystemUI/系统 ANR 且 uiautomator/screencap 卡死，`adb emu kill` 后重启 pocket5556，重新 `adb reverse tcp:53999 tcp:53999`；fresh boot 后前两次 ui-smoke 偶发 more-menu/settings/automation miss，第三次 **16 PASS行 / exit0**。已恢复 light/font1.0/1080x2400/420/night no。
-- docs/PLUGIN-INSTALL-DIALOG 追加；README v0.274.0/第277轮；v0.274.0（versionCode 275）bump + CHANGELOG，待发版。
+- docs/PLUGIN-INSTALL-DIALOG 追加；README v0.274.0/第277轮；v0.274.0（versionCode 275）已发布：workflow run `50650374167` 成功；latest manifest 0.274.0（code 275，size 11,854,006，sha256 b7fe81b4…）。
 
 ### 未做 / 限制
 
