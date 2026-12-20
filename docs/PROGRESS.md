@@ -3549,7 +3549,8 @@
 - 真机：workspace 临时 home（home.png 副本）→ chat 分段输入 read image home → agent 调 read_image（4项）→ 点摘要滑到 read_image：
   log `session/attachment ok: image/png bytes=26437 decoded=true`；dump `DESC=工具图片 f1b3… @[183,1273][897,1851]`；
   截图 docs/reference/android-screens/read-image-preview.png 中真实显示终端截图。移除临时 home 并重启。
-- 文档 READ_IMAGE-PREVIEW.md；README v0.235.0/第238轮 + 链接；v0.235.0（versionCode 236）bump + CHANGELOG，待发版。
+- 文档 READ_IMAGE-PREVIEW.md；README v0.235.0/第238轮 + 链接；v0.235.0（versionCode 236）已发布：workflow run `50593855410`
+  首次 Maven 429，gh run rerun --failed 两次后成功；latest manifest 0.235.0（code 236，size 11,776,906，sha256 73f7b519…）。
 
 ### 未做 / 限制
 
