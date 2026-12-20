@@ -3793,7 +3793,7 @@
   UI 已移除插件包 dshprobe（applied）；listBundles 30→29 enabled3→2 installed1→0，inventory239。
 - 清理：恢复 profile package.json 备份、删 node_modules/临时 pnpm-lock.yaml/local dshprobe；app 重启 OK 会话正常。
 - 文档 PLUGIN-INSTALL-REMOVE-SUCCESS.md（+ 两旧文档后续注记）；ACCEPTANCE gap-plugins 更新；README v0.252.0/第255轮 + 链接；
-  v0.252.0（versionCode 253）bump + CHANGELOG，待发版。
+  v0.252.0（versionCode 253）已发布：workflow run `50621926238` 成功；latest manifest 0.252.0（code 253，size 11,776,906，sha256 f23d5af9…）。
 
 ### 未做 / 限制
 
