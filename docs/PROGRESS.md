@@ -4206,3 +4206,13 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未完成；goal active（173/180）。
+## 2026-12-21 · 第 174/180 轮（第 287 轮）— 同步收口/交接/验收到最新 v0.283.0（v0.284.0，docs-only）
+
+### 本轮完成
+
+- 修正并同步 CLOSEOUT-180/STATUS-180/HANDOFF/ACCEPTANCE 至 v0.283.0/code284/run50656615300/sha4cf8099d、size11854006；恢复最近UI冒烟确实安装的 v0.278.0-debug/code279；57单测、16 PASS行、goal174/180。
+- README v0.284.0/第287轮；无代码改动；v0.284.0（versionCode 285）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 同步与字段纠正；8 pending 未完成；goal active（174/180）。

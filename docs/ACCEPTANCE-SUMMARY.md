@@ -1,15 +1,15 @@
-﻿# 验收总览（第 277 轮 / v0.275.0 起）
+﻿# 验收总览（第 286 轮 / v0.284.0 起）
 
 ## 结论
 
-**目标未全部达成**，goal 仍保持 active。v0.260.0 修复打开即显示 SampleChat 假“任务已停止”/假目标/假统计的启动 bug，加 DSH 启动动画与自定义图标；51 单测、UI 冒烟 14 PASS。主要聊天/会话/设置/文件/插件/终端/工具详情页面均有可运行实现，
+**目标未全部达成**，goal 仍保持 active。v0.260.0 修复打开即显示 SampleChat 假“任务已停止”/假目标/假统计的启动 bug，加 DSH 启动动画与自定义图标；57 单测、UI 冒烟 16 PASS行。主要聊天/会话/设置/文件/插件/终端/工具详情页面均有可运行实现，
 并做了大量真机验收、冒烟自动化与发布；但下面「仍未完成」是真实功能或验收缺口，不能视为完成。
 
 ## 当前质量门 / 发布
 
-- 48 条 JVM 单测（含 ToolDetailFormattingTest 3 条 + TerminalCtrlKeyTest 1 条）、`:app:assembleDebug`、`:app:lintDebug` 通过。
+- **57 条 JVM 单测**、`:app:assembleDebug`、`:app:lintDebug` 通过。
 - 每轮一版本：SemVer minor +1，versionCode +1；GitHub Actions 自动签名 APK + update.json；app 内检查更新/下载/安装。
-- 最近发布：v0.278.0 / code 279（run `50653314875`，sha256 `220e705f…`，size 11,854,006）；上一版 v0.277.0 / code 278。
+- 最近发布：v0.283.0 / code 284（run `50656615300`，sha256 `4cf8099d…`，size 11,854,006）；上一版 v0.282.0 / code 283。
   v0.260.0 修复启动显示 SampleChat 假停止/假目标/假统计：ChatUiState.startup、adoptSessionList、错误重试、默认模型 + DSH 启动动画/图标；
   **51 单测**；UI 冒烟 16 PASS 行（14 原有功能段 + 2 条启动负向断言）；FINAL-VERIFICATION 第153轮刷新；
   v0.266.0 QA-265 独立下载校验公开 v0.265.0 APK：size/SHA256/aapt2/apksigner 自洽（QA-265.md）。
