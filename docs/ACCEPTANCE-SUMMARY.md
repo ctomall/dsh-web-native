@@ -51,7 +51,7 @@
 3. `gap-terminal`：宽字符/光标覆盖（输出去 ANSI 的纯文本）、非字母 Ctrl 等细节；未核对 shell 实际效果
    （Ctrl 粘滞+5s超时+失焦取消已做）。
 4. `gap-motion` / `accept-motion`：菜单 fade、tab、dialog、滚动等其它动效；正常时长/easing 未比对（5x 只是定性）。
-5. `gap-tools`：每类型独立卡；read_image 图像结果；终端/搜索专用视图；diff 高亮仅 helper 单测、复制未回读剪贴板。
+5. `gap-tools`：每类型独立卡；终端/搜索专用视图；diff 高亮仅 helper 单测、复制未回读剪贴板。read_image 图像预览 v0.235.0 已做（单图会话真机）。
 6. `accept-screens`：错误态未触发；其它页小屏 1.3+dark、无障碍、UI 自动化只覆盖文本 contains（不覆盖像素/动效）。
 7. `gap-plugins`：v0.230.0 installBundle API + PluginInstallDialog（空校验/取消）；v0.231.0 无效 spec 真实失败路径（host 缺 pnpm、显示安装失败）。仍缺：成功安装证据、removeBundle、requestId 进度/取消、选项、文件选择器、readOnlyReason。
 

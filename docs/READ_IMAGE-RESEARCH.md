@@ -1,4 +1,6 @@
-# read_image 工具结果结构调查（第 125/140 轮，暂无代码实现）
+# read_image 工具结果结构调查（第 125/140 轮，第 126 轮已接实现）
+
+> 后续：v0.235.0 已用 `session/attachment` 读到附件并显示图片，详见 `READ_IMAGE-PREVIEW.md`。本文保留为最初 schema 调查记录。
 
 ## 目的
 

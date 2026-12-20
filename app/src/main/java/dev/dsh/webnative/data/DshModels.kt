@@ -102,3 +102,14 @@ data class DshHistoryPage(
     val hasMore: Boolean,
     val records: List<DshHistoryRecord>,
 )
+
+/** Durable image reference carried by a tool result's `image` content part. */
+data class DshImageAttachment(
+    val attachmentId: String,
+    val mediaType: String,
+    val bytes: Int = 0,
+    val width: Int = 0,
+    val height: Int = 0,
+    val name: String = "",
+    val path: String = "",
+)

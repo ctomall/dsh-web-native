@@ -1,5 +1,6 @@
 package dev.dsh.webnative.data
 
+import android.util.Base64
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
@@ -176,6 +177,28 @@ class DshApiClient(private val connection: DshConnection) {
         )
         value.optBoolean("accepted", false)
     }
+
+    /** Read the durable bytes behind an `image` tool-result content part. */
+    suspend fun sessionReadAttachment(sessionId: String, ref: DshImageAttachment): ByteArray =
+        withContext(Dispatchers.IO) {
+            val attachment = JSONObject()
+                .put("attachmentId", ref.attachmentId)
+                .put("mediaType", ref.mediaType)
+                .put("bytes", ref.bytes)
+                .put("width", ref.width)
+                .put("height", ref.height)
+            if (ref.name.isNotBlank()) attachment.put("name", ref.name)
+            val value = rpc(
+                "session/attachment",
+                JSONObject().put(
+                    "request",
+                    JSONObject().put("sessionId", sessionId).put("attachment", attachment),
+                ),
+            )
+            val encoded = value.optString("data", "")
+            if (encoded.isBlank()) throw IOException("session/attachment returned no data")
+            Base64.decode(encoded, Base64.DEFAULT)
+        }
 
     private fun rpc(method: String, args: JSONObject): JSONObject {
         val result = rpcResult(method, args)

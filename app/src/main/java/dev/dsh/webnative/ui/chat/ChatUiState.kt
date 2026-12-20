@@ -5,6 +5,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.dsh.webnative.data.BackendStatus
 import dev.dsh.webnative.data.DshHistoryRecord
+import dev.dsh.webnative.data.DshImageAttachment
 import dev.dsh.webnative.data.DshProjectionSummary
 import dev.dsh.webnative.data.DshSessionSummary
 
@@ -74,6 +75,7 @@ data class ToolCallDetail(
     val arguments: String,
     val resultText: String? = null,
     val isError: Boolean = false,
+    val images: List<DshImageAttachment> = emptyList(),
 )
 
 /** The frozen 390×844 reference state captured as `docs/reference/screens/07-chat-dark.png`. */

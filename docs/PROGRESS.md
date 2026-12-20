@@ -3537,3 +3537,20 @@
 ### 未做 / 限制
 
 - 仅调查；gap-tools read_image 图像预览仍未实现；48单测/lint/build。
+
+## 2026-12-20 · 第 126/140 轮（第 238 轮）— read_image 工具结果图片预览实现（v0.235.0）
+
+### 本轮完成
+
+- DshModels 新 DshImageAttachment；DshHistoryMapper.contentImages 解析 image part attachment（+text 的 <path>）→ ToolCallDetail.images；
+  DshApiClient.sessionReadAttachment 调 session/attachment {request:{sessionId,attachment}} base64 解码；ChatScreen 传 connection/scope
+  到 dialog/card，新 ToolImagePreview BitmapFactory decode + Image 高 ≤220dp，含加载/失败文案。
+- 首次直传 {sessionId,attachment} 得 gateway arguments-invalid missing request → 改 request 包裹。
+- 真机：workspace 临时 home（home.png 副本）→ chat 分段输入 read image home → agent 调 read_image（4项）→ 点摘要滑到 read_image：
+  log `session/attachment ok: image/png bytes=26437 decoded=true`；dump `DESC=工具图片 f1b3… @[183,1273][897,1851]`；
+  截图 docs/reference/android-screens/read-image-preview.png 中真实显示终端截图。移除临时 home 并重启。
+- 文档 READ_IMAGE-PREVIEW.md；README v0.235.0/第238轮 + 链接；v0.235.0（versionCode 236）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 仅单图/当前会话验证；无缩放/多图/重试展示；无新增单测；gap-tools 其它项仍 pending。

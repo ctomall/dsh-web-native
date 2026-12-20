@@ -2,6 +2,7 @@ package dev.dsh.webnative.ui.chat
 
 import androidx.compose.ui.unit.dp
 import dev.dsh.webnative.data.DshHistoryRecord
+import dev.dsh.webnative.data.DshImageAttachment
 import org.json.JSONArray
 import org.json.JSONObject
 import java.text.SimpleDateFormat
@@ -129,9 +130,12 @@ private fun buildTurn(
                 if (questions == null) {
                     val existing = tools[callId]
                     if (existing != null) {
+                        val content = message.optJSONArray("content")
+                        val resultText = contentText(content)
                         tools[callId] = existing.copy(
-                            resultText = contentText(message.optJSONArray("content")),
+                            resultText = resultText,
                             isError = message.optBoolean("isError", false),
+                            images = contentImages(content, resultText),
                         )
                     }
                     continue@recordLoop
@@ -190,6 +194,29 @@ private fun contentText(content: JSONArray?): String {
         if (part.optString("type") == "text") builder.append(part.optString("text"))
     }
     return builder.toString()
+}
+
+private fun contentImages(content: JSONArray?, resultText: String): List<DshImageAttachment> {
+    if (content == null) return emptyList()
+    val path = Regex("(?s)<path>(.*?)</path>").find(resultText)?.groupValues?.getOrNull(1).orEmpty()
+    val out = mutableListOf<DshImageAttachment>()
+    for (i in 0 until content.length()) {
+        val part = content.optJSONObject(i) ?: continue
+        if (part.optString("type") != "image") continue
+        val attachment = part.optJSONObject("attachment") ?: continue
+        val id = attachment.optString("attachmentId")
+        if (id.isBlank()) continue
+        out += DshImageAttachment(
+            attachmentId = id,
+            mediaType = attachment.optString("mediaType", "image/png"),
+            bytes = attachment.optInt("bytes", 0),
+            width = attachment.optInt("width", 0),
+            height = attachment.optInt("height", 0),
+            name = attachment.optString("name", ""),
+            path = path,
+        )
+    }
+    return out
 }
 
 private fun buildAnswerText(questions: JSONArray, resultText: String): String {

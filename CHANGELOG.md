@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.235.0 — 2026-12-20
+
+- read_image 工具结果图片预览：DshImageAttachment + 解析 tool/result image part；DshApiClient.sessionReadAttachment 调 session/attachment（request 包裹 {sessionId,attachment}）；ToolDetailsDialog 内 ToolImagePreview BitmapFactory decode + Image（≤220dp，加载/失败文案）；真机 log `session/attachment ok: image/png bytes=26437 decoded=true` + dump 工具图片 @[183,1273][897,1851] + read-image-preview.png；docs/READ_IMAGE-PREVIEW.md。
+
 ## v0.234.0 — 2026-12-20
 
 - docs：READ_IMAGE-RESEARCH.md：从参考 host 会话 zstd 记录确认 read_image 结果是 text part + image part{attachment:{attachmentId sha256:…,mediaType,bytes,width,height,name}}，不是 base64；现 contentText 丢弃 image part，无图像预览；调查 attachment 取 bytes 路径。无代码改动。

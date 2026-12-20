@@ -2,6 +2,7 @@
 
 package dev.dsh.webnative.ui.chat
 
+import android.graphics.BitmapFactory
 import android.util.Log
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -15,6 +16,7 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.updateTransition
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -60,6 +62,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
@@ -101,6 +106,7 @@ import dev.dsh.webnative.data.DshAuthClient
 import dev.dsh.webnative.data.DshConnection
 import dev.dsh.webnative.data.DshConnectionStore
 import dev.dsh.webnative.data.DshHistoryRecord
+import dev.dsh.webnative.data.DshImageAttachment
 import dev.dsh.webnative.data.DshFileReference
 import dev.dsh.webnative.data.DshSessionMention
 import dev.dsh.webnative.data.DshSlashCommand
@@ -1056,7 +1062,12 @@ fun ChatScreen(
                         }
                     } else {
                         if (streamingText.isEmpty()) {
-                            TimelineContent(ui.timeline, onForkAt = { seq -> forkCurrentSession(seq) })
+                            TimelineContent(
+                                ui.timeline,
+                                onForkAt = { seq -> forkCurrentSession(seq) },
+                                connection = connection,
+                                scopeId = ui.selectedSessionId,
+                            )
                         } else {
                             TimelineContent(
                                 ui.timeline + ChatTimelineItem.Assistant(
@@ -1065,6 +1076,8 @@ fun ChatScreen(
                                     gapBefore = 12.dp,
                                 ),
                                 onForkAt = { seq -> forkCurrentSession(seq) },
+                                connection = connection,
+                                scopeId = ui.selectedSessionId,
                             )
                         }
                     }
@@ -2105,7 +2118,12 @@ private fun DshIcon(
 
 /** Renders the conversation flow from state (currently the frozen v1 sample). */
 @Composable
-private fun TimelineContent(items: List<ChatTimelineItem>, onForkAt: (Long) -> Unit = {}) {
+private fun TimelineContent(
+    items: List<ChatTimelineItem>,
+    onForkAt: (Long) -> Unit = {},
+    connection: DshConnection? = null,
+    scopeId: String? = null,
+) {
     Column(Modifier.fillMaxWidth()) {
         items.forEach { item ->
             if (item.gapBefore > 0.dp) Spacer(Modifier.height(item.gapBefore))
@@ -2117,7 +2135,12 @@ private fun TimelineContent(items: List<ChatTimelineItem>, onForkAt: (Long) -> U
                     MetaRow(item.time, copyText = item.text, modifier = Modifier.padding(top = 6.dp))
                 }
                 is ChatTimelineItem.Stopped -> StopProcessRow()
-                is ChatTimelineItem.ProcessSummary -> ProcessSummaryRow(item.label, details = item.details)
+                is ChatTimelineItem.ProcessSummary -> ProcessSummaryRow(
+                    item.label,
+                    details = item.details,
+                    connection = connection,
+                    scopeId = scopeId,
+                )
                 is ChatTimelineItem.Error -> TurnErrorBlock(item.title, item.message)
             }
         }
@@ -2212,6 +2235,8 @@ private fun ProcessSummaryRow(
     details: List<ToolCallDetail> = emptyList(),
     atSeq: Long? = null,
     onForkAt: (Long) -> Unit = {},
+    connection: DshConnection? = null,
+    scopeId: String? = null,
 ) {
     var showDetails by remember { mutableStateOf(false) }
     Row(
@@ -2257,12 +2282,17 @@ private fun ProcessSummaryRow(
         }
     }
     if (showDetails) {
-        ToolDetailsDialog(details) { showDetails = false }
+        ToolDetailsDialog(details, connection, scopeId) { showDetails = false }
     }
 }
 
 @Composable
-private fun ToolDetailsDialog(details: List<ToolCallDetail>, onDismiss: () -> Unit) {
+private fun ToolDetailsDialog(
+    details: List<ToolCallDetail>,
+    connection: DshConnection?,
+    scopeId: String?,
+    onDismiss: () -> Unit,
+) {
     val clipboard = LocalClipboardManager.current
     var copied by remember(details) { mutableStateOf(false) }
     Dialog(onDismissRequest = onDismiss) {
@@ -2303,7 +2333,7 @@ private fun ToolDetailsDialog(details: List<ToolCallDetail>, onDismiss: () -> Un
             Spacer(Modifier.height(8.dp))
             Column(Modifier.fillMaxWidth().weight(1f, fill = false).verticalScroll(rememberScrollState())) {
                 details.forEach { detail ->
-                    ToolCallDetailCard(detail)
+                    ToolCallDetailCard(detail, connection, scopeId)
                     Spacer(Modifier.height(8.dp))
                 }
             }
@@ -2392,7 +2422,7 @@ internal fun diffHighlighted(text: String) = buildAnnotatedString {
 }
 
 @Composable
-private fun ToolCallDetailCard(detail: ToolCallDetail) {
+private fun ToolCallDetailCard(detail: ToolCallDetail, connection: DshConnection?, scopeId: String?) {
     var expanded by remember(detail.callId) { mutableStateOf(false) }
     val shape = RoundedCornerShape(12.dp)
     Column(
@@ -2479,6 +2509,57 @@ private fun ToolCallDetailCard(detail: ToolCallDetail) {
                 )
             }
         }
+        detail.images.forEach { image ->
+            Spacer(Modifier.height(6.dp))
+            ToolImagePreview(image, connection, scopeId)
+        }
+    }
+}
+
+@Composable
+private fun ToolImagePreview(
+    image: DshImageAttachment,
+    connection: DshConnection?,
+    scopeId: String?,
+) {
+    var bitmap by remember(image.attachmentId, connection, scopeId) { mutableStateOf<ImageBitmap?>(null) }
+    var error by remember(image.attachmentId, connection, scopeId) { mutableStateOf<String?>(null) }
+    var loading by remember(image.attachmentId, connection, scopeId) { mutableStateOf(false) }
+    LaunchedEffect(image.attachmentId, connection, scopeId) {
+        val conn = connection
+        if (conn == null || scopeId.isNullOrBlank()) {
+            error = "未连接 DSH"
+            return@LaunchedEffect
+        }
+        loading = true
+        error = null
+        try {
+            val bytes = DshApiClient(conn).sessionReadAttachment(scopeId, image)
+            val decoded = BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.asImageBitmap()
+            if (decoded == null) error = "无法解码图片" else bitmap = decoded
+            Log.i("DshTools", "session/attachment ok: ${image.mediaType} bytes=${bytes.size} decoded=${decoded != null}")
+        } catch (t: Throwable) {
+            error = t.message ?: "加载失败"
+            Log.w("DshTools", "session/attachment failed: ${t.javaClass.simpleName}: ${t.message}")
+        } finally {
+            loading = false
+        }
+    }
+    val loaded = bitmap
+    if (loaded != null) {
+        Image(
+            bitmap = loaded,
+            contentDescription = ("工具图片 " + image.name.ifBlank { image.mediaType }).trim(),
+            modifier = Modifier.fillMaxWidth().heightIn(max = 220.dp).clip(RoundedCornerShape(8.dp)),
+            contentScale = ContentScale.Fit,
+        )
+    } else {
+        Text(
+            if (loading) "正在加载图片…" else "图片加载失败：${error ?: "未知错误"}",
+            color = DshColors.labelTertiary,
+            fontSize = 11.sp,
+            lineHeight = 16.sp,
+        )
     }
 }
 
