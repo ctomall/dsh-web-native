@@ -3593,7 +3593,7 @@
   RealPluginBundleRow(onRemove) 仅 bundle.removable 时显示「移除」；点击出 Dialog「移除插件包？」（包名/取消/移除，确认才 RPC）。
 - 真机：安装重启→侧栏→插件→dump `插件包 29 项 · 已启用 2 · 已安装 0`，无「移除」匹配0；参考 host 没有 removable bundle，
   UI 确认框/真实 removeBundle 无法触发（未造假 bundle 改 host）。重启回 chat。
-- 文档 PLUGIN-REMOVE.md；README v0.238.0/第241轮 + 链接；v0.238.0（versionCode 239）bump + CHANGELOG，待发版。
+- 文档 PLUGIN-REMOVE.md；README v0.238.0/第241轮 + 链接；v0.238.0（versionCode 239）已发布：workflow run `50596500586` 成功；latest manifest 0.238.0（code 239，size 11,776,906，sha256 5c5a43ac…）。
 
 ### 未做 / 限制
 
