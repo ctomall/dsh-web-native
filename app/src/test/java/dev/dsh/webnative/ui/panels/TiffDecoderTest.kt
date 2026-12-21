@@ -49,4 +49,30 @@ class TiffDecoderTest {
         entry(256, 1); entry(257, 1); entry(258, 8); entry(259, 5); entry(262, 1); entry(277, 1)
         assertNull(decodeTiffArgb(b.array()))
     }
+
+    @Test
+    fun invertsWhiteIsZeroGrayscaleForDisplay() {
+        val b = ByteBuffer.allocate(160).order(ByteOrder.LITTLE_ENDIAN)
+        b.put('I'.code.toByte()); b.put('I'.code.toByte()); b.putShort(42); b.putInt(8)
+        val entries = 9
+        val pixelsOffset = 8 + 2 + entries * 12 + 4
+        b.position(8); b.putShort(entries.toShort())
+        fun shortEntry(tag: Int, value: Int) {
+            b.putShort(tag.toShort()); b.putShort(3); b.putInt(1); b.putShort(value.toShort()); b.putShort(0)
+        }
+        fun longEntry(tag: Int, value: Int) {
+            b.putShort(tag.toShort()); b.putShort(4); b.putInt(1); b.putInt(value)
+        }
+        shortEntry(256, 2); shortEntry(257, 1)
+        shortEntry(258, 8); shortEntry(259, 1); shortEntry(262, 0)
+        longEntry(273, pixelsOffset); shortEntry(277, 1); shortEntry(278, 1); longEntry(279, 2)
+        b.putInt(0)
+        b.position(pixelsOffset); b.put(byteArrayOf(0, 255.toByte()))
+        val image = decodeTiffArgb(b.array())
+        assertNotNull(image)
+        assertEquals(2, image!!.width)
+        assertEquals(1, image.height)
+        assertEquals(0xffffffff.toInt(), image.pixels[0])
+        assertEquals(0xff000000.toInt(), image.pixels[1])
+    }
 }

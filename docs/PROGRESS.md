@@ -5546,3 +5546,9 @@
 - SettingsContent importBusy时左按钮「取消导入」/返回键onDismissRequest同取消；importJob.cancel()，importNotice="已取消导入。"，finally清busy/job。deepseekImportArchive: upload loop与NDJSON read loop ensureActive；currentCoroutineContext Job invokeOnCompletion取消时disconnect唤醒阻塞socket；catch ensureActive优先CancellationException。
 - 真机：emulator Download 384MiB全零假ZIP，导入约350ms后返回键→dump已取消导入。按钮恢复关闭/导入；随后同对话框选11B假ZIP重试→Host正常not a readable ZIP，证明Host槽位释放；logcat第二次11/11、第一次取消无outcome；验证后rm大文件并切回OK。
 - 新增 IMPORT-CANCEL.md；更新 DEEPSEEK-IMPORT/IMPORT-UPLOAD-PROGRESS/ACCEPTANCE/README；v0.417.0（versionCode 418）已发布：workflow run `50839899062` 成功；latest manifest 0.417.0（code 418，size 11886774，sha256 e6beb4d9…）；testDebugUnitTest(79)/assembleDebug/lintDebug通过；安装含取消改动debug后 `node tools\ui-smoke.mjs`→16 PASS行/exit0。仍缺账号导入/添加工作区。
+
+## 2026-12-21 · 第 306 轮（第 420 轮）— TIFF WhiteIsZero 灰度显示修正（v0.418.0）
+
+### 本轮完成
+
+- TiffDecoder photometric==0 原与1相同直接取样本导致灰度反相；现 255-sample 后转ARGB；新增 TiffDecoderTest.invertsWhiteIsZeroGrayscaleForDisplay（2×1 0/255→白/黑）1条，总79→80；testDebugUnitTest/assembleDebug/lintDebug通过。更新 TIFF-PREVIEW/ACCEPTANCE/README/CHANGELOG；v0.418.0（versionCode 419）bump。仅JVM像素单测，无新真机截图；安装v0.418.0-debug/code419后 `node tools\ui-smoke.mjs`→16 PASS行/exit0。

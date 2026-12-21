@@ -1,4 +1,4 @@
-# 文件预览：基础 TIFF（v0.276.0，第 166/180 轮）
+﻿# 文件预览：基础 TIFF（v0.276.0，第 166/180 轮）
 
 ## 改动
 
@@ -53,3 +53,8 @@
 - 真机：Pillow 160×96 加 `tiffinfo={274:6}` 保存，Pillow重开显示96×160；安装新debug后搜索 tifforient.tif 打开 → dump
   `图片预览：tifforient.tif`、`46232 字节 · 96×160`；截图 `docs/reference/android-screens/tiff-orient6-preview-1080.png`。删probe重启。
 - 其他 orientation 未逐项真机；仍缺 JPEG/CMYK/tiled/多页。未跑完整ui-smoke。
+## 第 306 轮：PhotometricInterpretation 0 WhiteIsZero（v0.418.0）
+
+- `TiffDecoder` 原来对 photometric=0 与1 都直接取样本，WhiteIsZero 会显示反相（白底黑字变黑底白字）；现对 photometric=0 做 `255 - sample` 再转 ARGB（仅 grayscale）。
+- `TiffDecoderTest.invertsWhiteIsZeroGrayscaleForDisplay`：2×1 8bit 灰度(像素0,255)→ARGB ffffffff, ff000000；总单测 **79→80**。
+- 仍只做灰度 WhiteIsZero；BlackIsZero/RGB/CMYK 的其它 photometric/额外通道未变；无新真机截图（JVM单测验证像素）。

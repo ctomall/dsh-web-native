@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.418.0 — 2026-12-21
+
+- TIFF：修复 photometric=0 WhiteIsZero 灰度反相，255-sample 后输出ARGB；新增1条像素单测（总80）。
+
 ## v0.417.0 — 2026-12-21
 
 - DeepSeek ZIP导入上传中可取消：busy时左按钮变「取消导入」，返回键/遮罩同取消；importJob.cancel→invokeOnCompletion disconnect唤醒socket，loop ensureActive。真机384MB假ZIP 350ms后返回键→已取消提示且Host槽位释放，随后11B错误正常。

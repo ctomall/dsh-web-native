@@ -132,7 +132,10 @@ private fun parseTiff(data: ByteArray): TiffImage {
             b = raw[o + 2].toInt() and 0xff
             a = if (samples == 4) raw[o + 3].toInt() and 0xff else 0xff
         } else {
-            r = raw[o].toInt() and 0xff
+            val sample = raw[o].toInt() and 0xff
+            // PhotometricInterpretation 0 = WhiteIsZero: invert it for ARGB display.
+            val gray = if (photometric == 0) 255 - sample else sample
+            r = gray
             g = r
             b = r
             a = if (samples == 2) raw[o + 1].toInt() and 0xff else 0xff
