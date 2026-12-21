@@ -4925,7 +4925,7 @@
 ### 本轮完成
 
 - CLOSEOUT/STATUS/HANDOFF/ACCEPTANCE同步最新v0.353.0/code354/run50744027806/sha ca288a9c/size11870386/pub2026-12-21T06:37:53Z；记录v0.352插件说明Dialog真机+239插件/29包环境、v0.353 UI冒烟16 PASS；goal243/300。
-- README v0.354.0/第357轮；无代码改动；v0.354.0（versionCode 355）bump + CHANGELOG，待发版。
+- README v0.354.0/第357轮；无代码改动；v0.354.0（versionCode 355）已发布：workflow run `50744685711` 成功；latest manifest 0.354.0（code 355，size 11870390，sha256 911d3d1d…）。
 
 ### 未做 / 限制
 
