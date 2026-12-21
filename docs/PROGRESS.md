@@ -4858,3 +4858,13 @@
 ### 未做 / 限制
 
 - 仅展示已有预设说明/选择行为；自定义预设编辑、添加提供商、语言、导入会话等 gap-settings 仍未完成；goal active（236/300）。
+## 2026-12-21 · 第 237/300 轮（第 351 轮）— v0.347 debug 预设说明Dialog后 UI 冒烟回归（v0.348.0，docs-only）
+
+### 本轮完成
+
+- 安装 v0.347.0-debug/code348 到 emulator-5556，重跑 node tools\ui-smoke.mjs → **16 PASS行 / UI-SMOKE PASSED exit0**；预设说明/如何使用Dialog与onClick改动后无UI回归。
+- 71单测/lint/build保持；README v0.348.0/第351轮；无代码改动；v0.348.0（versionCode 349）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 回归记录；8 pending；goal active（237/300）。
