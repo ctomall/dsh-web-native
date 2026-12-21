@@ -5395,3 +5395,13 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未完成；goal active（289/300）。
+## 2026-12-21 · 第 290/300 轮（第 404 轮）— 刷新 CLOSEOUT-300 到当前与最新 v0.400.0（v0.401.0，docs-only）
+
+### 本轮完成
+
+- CLOSEOUT-300顶部更新为第290–300轮预览：最新v0.400.0/code401/run50792033354/sha996082b0/size11886774；docs-only区间v0.369→v0.400；goal本轮290；8pending未完成仍保留。
+- CLOSEOUT/STATUS/HANDOFF/ACCEPTANCE同步最新v0.400.0/code401/run50792033354/sha996082b0；README v0.401.0/第404轮；无代码改动；v0.401.0（versionCode 402）bump + CHANGELOG。
+
+### 未做 / 限制
+
+- docs-only；8 pending 未完成；goal active（290/300），不标 complete。

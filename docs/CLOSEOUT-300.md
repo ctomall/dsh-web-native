@@ -1,15 +1,15 @@
-# 第 283/300 轮收口预览（2026-12-21）
+﻿# 第 290–300 轮收口预览（2026-12-21）
 
 > goal 到 300 轮时若自动轮次上限触发：本文件 + `FINAL-HANDOFF-2026-12-21.md` + README/PROGRESS 是最新接手入口。
 > **原始目标未达成**，不要标 goal complete；只有 8 个原始 pending 有真实验收证据后才能关闭。
 
 ## 当前状态（写稿时）
 
-- 仓库 `C:\Users\sdkmgj\Documents\deepseek-harness\default-workspace\dsh-web-android`，main；最新发布 **v0.393.0 / versionCode 394**
-  （docs-only；workflow `50784663636`；size 11,886,770；sha256 `4d585d42…`）。最新 app 代码发布 **v0.368.0 / code369**
+- 仓库 `C:\Users\sdkmgj\Documents\deepseek-harness\default-workspace\dsh-web-android`，main；最新发布 **v0.400.0 / versionCode 401**
+  （docs-only；workflow `50792033354`；size 11,886,774；sha256 `996082b0…`）。最新 app 代码发布 **v0.368.0 / code369**
   （DeepSeek ZIP 上传导入；workflow `50759637637`；size 11,886,774；sha256 `775bd176…`）。
-  v0.369.0→v0.393.0 均为 docs-only 收口/交接/验收/README/PROGRESS/CHANGELOG。
-- goal active，当前轮 283，maxGoalRounds 300；timeline `tree-23fda552dba66d60` 8 pending：
+  v0.369.0→v0.400.0 均为 docs-only 收口/交接/验收/README/PROGRESS/CHANGELOG。
+- goal active，本轮 290，maxGoalRounds 300；timeline `tree-23fda552dba66d60` 8 pending：
   gap-settings / gap-files / gap-terminal / gap-motion / gap-tools / accept-screens / accept-motion / gap-plugins。
 - 质量门：71 JVM 单测，testDebugUnitTest / assembleDebug / lintDebug 绿；emulator-5556 安装的最近 debug
   **v0.367.0-debug / code368**（含 v0.368 app 代码），导入后 `node tools\ui-smoke.mjs` **16 PASS 行 / exit0**。
