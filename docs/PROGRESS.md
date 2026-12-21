@@ -5017,7 +5017,7 @@
 
 - VersionCard硬编码「当前版本：0.3.0-rc.4」→BuildConfig.VERSION_NAME/VERSION_CODE，显示当前安装版本。
 - 真机：安装bump前debug0.362.0-debug/363→设置通用→下滑5次→dump `当前版本：v0.362.0-debug（363）`；截图settings-version-1080.png；重启。
-- 新增 VERSION-DISPLAY.md；README v0.363.0/第366轮+链接；v0.363.0（versionCode 364）bump+CHANGELOG；71单测/assemble/lint。
+- 新增 VERSION-DISPLAY.md；README v0.363.0/第366轮+链接；v0.363.0（versionCode 364）已发布：workflow run `50753687842` 成功；latest manifest 0.363.0（code 364，size 11870386，sha256 1f2b1c70…）；71单测/assemble/lint。
 
 ### 未做 / 限制
 
