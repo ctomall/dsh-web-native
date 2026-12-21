@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.326.0 — 2026-12-21
+
+- 回归：安装 v0.325-debug/code326 重跑 ui-smoke→16 PASS行/exit0（TIFF LZW新增后）；66单测/lint/build。无代码改动。
+
 ## v0.325.0 — 2026-12-21
 
 - TIFF LZW(compression5) 解压：MSB-first9–12位、CLEAR/EOI、early change；Pillow fixture单测→66单测；真机160×96 tifflzw.tif 预览成功+截图；PackBits仍仅单测；JPEG/CMYK/tiled/多页缺。

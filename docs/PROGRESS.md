@@ -4632,3 +4632,13 @@
 ### 未做 / 限制
 
 - 仍缺JPEG/CMYK/tiled/多页TIFF；LZW仅真机测无predictor RGB，PackBits仅单测；未跑完整ui-smoke；goal active（215/300）。
+## 2026-12-21 · 第 216/300 轮（第 329 轮）— v0.325 debug LZW 改动后 UI 冒烟回归（v0.326.0，docs-only）
+
+### 本轮完成
+
+- 安装 v0.325.0-debug/code326 到 emulator-5556，重跑 node tools\ui-smoke.mjs → **16 PASS行 / UI-SMOKE PASSED exit0**（含 terminal）；TIFF LZW 新增后无UI回归。
+- 66单测/lint/build保持；README v0.326.0/第329轮；无代码改动；v0.326.0（versionCode 327）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 回归记录；8 pending；goal active（216/300）。
