@@ -5495,3 +5495,14 @@
 ### 未做 / 限制
 
 - docs-only；8 pending 未完成；goal active（299/300）。到300后需用户明确解除才能继续；不要标 complete。
+## 2026-12-21 · 第 300/300 轮（第 414 轮）— 最终收口：CLOSEOUT-300/FINAL-VERIFICATION 定稿（v0.411.0，docs-only）
+
+### 本轮完成
+
+- CLOSEOUT-300改为第300/300轮最终收口：latest v0.410.0/code411/run50802010050/sha1b2ed169/size11886770；docs-only区间v0.369→v0.410；goal roundsStarted300/max300已到上限、未标complete、未解除不再自动继续；8 pending未完成及限制保留；FINAL-HANDOFF注明最终状态看CLOSEOUT。
+- FINAL-VERIFICATION顶部改为最终复验，point到latest v0.410.0/code411/sha1b2ed169、tagv0.410.0、71单测、debug0.367与UI smoke16、v0.368 ZIP导入证据；保留旧记录。
+- v0.411.0（versionCode 412）bump + CHANGELOG；README/PROGRESS同步；71单测/assemble/lint。
+
+### 未做 / 限制
+
+- 原始目标仍未全部达成：8 pending；goal active但已到300/300轮上限，不标complete；需用户明确解除才能继续。
