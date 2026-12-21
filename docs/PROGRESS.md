@@ -4832,7 +4832,7 @@
 ### 本轮完成
 
 - CLOSEOUT/STATUS/HANDOFF/ACCEPTANCE同步最新v0.344.0/code345/run50735835396/sha65bf2057/size11870390/pub2026-12-21T05:35:24Z；记录v0.343 TIFF Orientation1..8、真机tag6 160×96→96×160+71单测、v0.344 UI冒烟16 PASS；goal234/300。
-- README v0.345.0/第348轮；无代码改动；v0.345.0（versionCode 346）bump + CHANGELOG，待发版。
+- README v0.345.0/第348轮；无代码改动；v0.345.0（versionCode 346）已发布：workflow run `50736618500` 成功；latest manifest 0.345.0（code 346，size 11870390，sha256 9500dfa7…）。
 
 ### 未做 / 限制
 
