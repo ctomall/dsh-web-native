@@ -4796,3 +4796,13 @@
 ### 未做 / 限制
 
 - docs-only 回归记录；8 pending；goal active（230/300）。
+## 2026-12-21 · 第 231/300 轮（第 345 轮）— v0.338滚动区/0.340 S/T/L/M/0.341冒烟进展同步（v0.342.0，docs-only）
+
+### 本轮完成
+
+- CLOSEOUT/STATUS/HANDOFF/ACCEPTANCE同步最新v0.341.0/code342/run50733073279/sha f50b71d8/size11870386/pub2026-12-21T05:13:09Z；记录v0.338滚动区、v0.340 S/T/L/M插删行（70单测）、v0.339/0.341两次UI冒烟16 PASS；goal231/300。
+- README v0.342.0/第345轮；无代码改动；v0.342.0（versionCode 343）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 同步；8 pending 未完成；goal active（231/300）。
