@@ -5325,3 +5325,13 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未完成；goal active（282/300）。
+## 2026-12-21 · 第 283/300 轮（第 397 轮）— 新增第300轮收口预览 CLOSEOUT-300（v0.394.0，docs-only）
+
+### 本轮完成
+
+- 新增 docs/CLOSEOUT-300.md：最新v0.393.0/code394/run50784663636/sha4d585d42、最新app代码v0.368.0 ZIP导入及证据、7项近期app改动词表、8pending逐条未做/限制、接手后流程与环境入口、禁止伪称complete。
+- README 文件列表与 v0.394.0/第397轮；无代码改动；v0.394.0（versionCode 395）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only；8 pending 未完成、goal active（283/300），不标 complete。
