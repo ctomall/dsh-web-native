@@ -4827,3 +4827,13 @@
 ### 未做 / 限制
 
 - docs-only 回归记录；8 pending；goal active（233/300）。
+## 2026-12-21 · 第 234/300 轮（第 348 轮）— TIFF orientation / 0.344 UI冒烟进展同步到收口交接（v0.345.0，docs-only）
+
+### 本轮完成
+
+- CLOSEOUT/STATUS/HANDOFF/ACCEPTANCE同步最新v0.344.0/code345/run50735835396/sha65bf2057/size11870390/pub2026-12-21T05:35:24Z；记录v0.343 TIFF Orientation1..8、真机tag6 160×96→96×160+71单测、v0.344 UI冒烟16 PASS；goal234/300。
+- README v0.345.0/第348轮；无代码改动；v0.345.0（versionCode 346）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 同步；8 pending 未完成；goal active（234/300）。
