@@ -4695,3 +4695,13 @@
 ### 未做 / 限制
 
 - docs-only 回归记录；8 pending；goal active（220/300）。
+## 2026-12-21 · 第 221/300 轮（第 335 轮）— v0.330终端编辑/0.331冒烟进展同步到收口交接（v0.332.0，docs-only）
+
+### 本轮完成
+
+- CLOSEOUT/STATUS/HANDOFF/ACCEPTANCE同步最新v0.331.0/code332/run50724854815/sha c57af7f9/size11854002/pub2026-12-21T04:03:14Z；记录v0.330终端CSI X/P/@/s/u/d、67单测、v0.331 UI冒烟16 PASS；goal221/300。
+- README v0.332.0/第335轮；无代码改动；v0.332.0（versionCode 333）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 同步；8 pending 未完成；goal active（221/300）。
