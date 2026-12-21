@@ -5435,3 +5435,13 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未完成；goal active（293/300）。
+## 2026-12-21 · 第 294/300 轮（第 408 轮）— 收口/交接/验收同步到最新 v0.404.0（v0.405.0，docs-only）
+
+### 本轮完成
+
+- CLOSEOUT/STATUS/HANDOFF/ACCEPTANCE同步最新v0.404.0/code405/run50795797760/sha54bca741/size11886770/pub2026-12-21T12:04:09Z；goal294/300。
+- README v0.405.0/第408轮；无代码改动；v0.405.0（versionCode 406）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 同步；8 pending 未完成；goal active（294/300）。
