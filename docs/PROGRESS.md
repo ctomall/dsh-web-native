@@ -5509,4 +5509,4 @@
 ## 2026-12-21 22:42 · 用户解除轮次上限（维护记录，非新功能轮）
 
 - 用户明确：「解除受阻的目标任务，轮数不设上限」。get_goal 读到 blocked(round-limit)/revision20/disarmed；update_goal edit 将 maxGoalRounds 300→2147483647（revision21），再 resume → phase=active、armed、revision22、roundsStarted=300。不标 complete，8 pending 原样保留。
-- CLOSEOUT-300 / FINAL-VERIFICATION 的 blocked/300上限表述更新为 active/可继续；v0.412.0（versionCode 413）docs-only bump；无代码改动；71单测/assemble/lint 通过。
+- CLOSEOUT-300 / FINAL-VERIFICATION 的 blocked/300上限表述更新为 active/可继续；v0.412.0（versionCode 413）已发布：workflow run `50825513627` 成功；latest manifest 0.412.0（code 413，size 11886770，sha256 685ed1da…）；无代码改动；71单测/assemble/lint 通过。
