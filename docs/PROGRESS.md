@@ -5592,3 +5592,10 @@
 
 - TiffDecoder INTERESTING_TAGS加338；extraSamples=1且a>0<255时 RGB去预乘 round(c*255/a) cap255，a0 RGB0；extraSamples=2/缺失保持原样本。像素分支r/g/b改var。
 - TiffCompressionTest helper新增extraSamples inline tag338；新单测unpremultipliesAssociatedAlphaButKeepsUnassociatedSamples（(51,102,153,85)预乘(17,34,51,85)→0x55336699；unassociated保持0x55112233），总82→83；testDebugUnitTest/assembleDebug/lintDebug通过。更新TIFF-PREVIEW/ACCEPTANCE/CHANGELOG/README；v0.424.0（versionCode 425）已发布：workflow run `50852943045` 成功；latest manifest 0.424.0（code 425，size 11886774，sha256 6b3bd729…）；bump；无新真机截图。
+## 2026-12-22 · 第 313 轮（第 427 轮）— 终端 DECAWM 按列宽自动换行（v0.425.0）
+
+### 本轮完成
+
+- terminalPlainText(raw, columns:Int=0)：columns>0&autoWrap时打印前col+charWidth>columns&&col>0则advanceLine整字换行；advanceLine复用scrollBottom滚屏或ensureRow并col=0；autoWrap默认true，CSI ?7h/l开关。
+- RightSidebarContent TerminalPanel新增terminalCols state，从DshTerminalInfo.cols与state.info.cols取值，调用terminalPlainText(raw, terminalCols)。
+- 新单测autowrapWrapsAtColumnsForNarrowAndWideCharsAndHonorsMode7：abcde+f→abcde\nf；ab汉字cols5→ab汉\n字；newline不空行；?7l超宽不换行，?7h恢复。总83→84；testDebugUnitTest/assembleDebug/lintDebug通过；更新TERMINAL-WIDE-CHARS/ACCEPTANCE/README/CHANGELOG；v0.425.0（versionCode 426）bump；安装v0.425.0-debug/code426后 `node tools\ui-smoke.mjs`→16 PASS行/exit0（terminal项通过）。仍缺pending-wrap精细光标语义/组合零宽/完整VT/新真机截图。

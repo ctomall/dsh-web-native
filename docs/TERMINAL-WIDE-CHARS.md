@@ -31,3 +31,10 @@
 - `terminalPlainText` 遇到有效 UTF-16 高/低代理对（如 😀 U+1F600）按两列写入两个 code unit，光标 col+=2；`normalizeTerminalWideCells` 识别有效代理对，孤立高/低代理变空格；`\b` 删除整对代理。
 - 新 `DshTerminalTextTest.surrogatePairEmojiOccupiesTwoCellsAndRepairsHalfOverwrites`：emoji+`1D` 写 X→` X`；`a😀b` `3G` 命中低代理→`a Xb`；emoji 后 `\bX`→`X`。总单测 **81→82**（DshTerminalTextTest17）。
 - 仍不完整：组合标记/变体选择符/零宽字符仍非零宽；emoji 的 EastAsianWidth/WCWidth 分类（部分 emoji 实际宽1或2）未细分；DECAWM 自动换行/完整 VT 未做；未真机 ANSI emoji 核对。
+## v0.425.0 第 313 轮：按列宽自动换行（DECAWM）
+
+- `terminalPlainText(raw: String, columns: Int = 0)`：columns=0 保持旧行为；终端面板取 `DshTerminalInfo.cols`（state info cols>0也更新）并传入。
+- 当 columns>0 且 autoWrap=true：打印前若 `col + charWidth > columns && col > 0`，整字符换到下一行（宽字符/代理对宽2整字换行，不留半格）；`advanceLine()` 统一处理滚动区底部滚屏或新行，并重置col=0。
+- `CSI ?7 h/l` 切换 autoWrap（默认开）；关闭时超宽不换行。普通换行仍只在显式 `\n`/滚动行结束；填满最后一列后不立刻插入空行。
+- 新 `DshTerminalTextTest.autowrapWrapsAtColumnsForNarrowAndWideCharsAndHonorsMode7`（5断言）：abcde+f→换行；ab汉字 cols5→ab汉/字；填满后显式换行不空行；?7l关闭/再?7h恢复。总单测 **83→84**。
+- 仍未完整：延迟换行(Cursor pending wrap)下 backspace/光标语义未细测；组合/零宽、device status reply、完整VT未做；无新的真机ANSI截图（面板cols由info读取）。

@@ -164,7 +164,7 @@ private fun normalizeTerminalWideCells(line: StringBuilder) {
 }
 
 /** Best-effort plain text for the terminal view (no full VT emulation yet). */
-fun terminalPlainText(raw: String): String {
+fun terminalPlainText(raw: String, columns: Int = 0): String {
     val cleaned = raw.replace(TERMINAL_OSC, "")
         .replace(TERMINAL_CHARSET, "")
         .replace(Regex("\\r+\\n"), "\n")
@@ -182,6 +182,7 @@ fun terminalPlainText(raw: String): String {
     var scrollBottom: Int? = null
     var savedMainScrollTop = 0
     var savedMainScrollBottom: Int? = null
+    var autoWrap = true
     fun ensureRow(index: Int) {
         while (rows.size <= index) rows.add(StringBuilder())
     }
@@ -203,6 +204,19 @@ fun terminalPlainText(raw: String): String {
             rows.removeAt(bottom)
             rows.add(top, StringBuilder())
         }
+    }
+    fun advanceLine() {
+        val bottom = scrollBottom
+        if (bottom != null && row >= bottom) {
+            val (top, safeBottom) = regionBounds()
+            rows.removeAt(top)
+            rows.add(safeBottom, StringBuilder())
+            row = safeBottom
+        } else {
+            row += 1
+            ensureRow(row)
+        }
+        col = 0
     }
     var i = 0
     while (i < cleaned.length) {
@@ -324,7 +338,9 @@ fun terminalPlainText(raw: String): String {
                         if (col < line.length) repeat(arg ?: 1) { line.insert(col, ' ') }
                     }
                     'h', 'l' -> {
-                        if (params == "?1049" || params == "?1047" || params == "?47") {
+                        if (params == "?7") {
+                            autoWrap = cleaned[j] == 'h'
+                        } else if (params == "?1049" || params == "?1047" || params == "?47") {
                             if (cleaned[j] == 'h' && !alternateScreen) {
                                 savedMainRows = rows.map { StringBuilder(it) }.toMutableList()
                                 savedMainRow = row
@@ -357,17 +373,7 @@ fun terminalPlainText(raw: String): String {
         }
         when (ch) {
             '\n' -> {
-                val bottom = scrollBottom
-                if (bottom != null && row >= bottom) {
-                    val (top, safeBottom) = regionBounds()
-                    rows.removeAt(top)
-                    rows.add(safeBottom, StringBuilder())
-                    row = safeBottom
-                } else {
-                    row += 1
-                    ensureRow(row)
-                }
-                col = 0
+                advanceLine()
             }
             '\r' -> col = 0 // carriage return only moves left; following bytes overwrite the line
             '\b' -> if (col > 0) {
@@ -386,9 +392,13 @@ fun terminalPlainText(raw: String): String {
                 }
             }
             else -> {
-                val line = rows[row]
                 val codePoint = Character.codePointAt(cleaned, i)
                 val charCount = Character.charCount(codePoint)
+                val charWidth = if (charCount == 2 || isTerminalWideChar(ch)) 2 else 1
+                if (columns > 0 && autoWrap && col + charWidth > columns && col > 0) {
+                    advanceLine()
+                }
+                val line = rows[row]
                 while (line.length < col) line.append(' ')
                 if (charCount == 2) {
                     if (col < line.length) line.setCharAt(col, ch) else line.append(ch)

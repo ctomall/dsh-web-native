@@ -124,4 +124,13 @@ class DshTerminalTextTest {
         assertEquals("a Xb", terminalPlainText("a${emoji}b\u001B[3GX"))
         assertEquals("X", terminalPlainText("${emoji}\bX"))
     }
+
+    @Test
+    fun autowrapWrapsAtColumnsForNarrowAndWideCharsAndHonorsMode7() {
+        assertEquals("abcde\nf", terminalPlainText("abcdef", columns = 5))
+        assertEquals("ab汉\n字", terminalPlainText("ab汉字", columns = 5))
+        assertEquals("abcde\nf", terminalPlainText("abcde\nf", columns = 5))
+        assertEquals("abcdef", terminalPlainText("abcde\u001B[?7lf", columns = 5))
+        assertEquals("abcde\nf", terminalPlainText("abcde\u001B[?7l\u001B[?7hf", columns = 5))
+    }
 }

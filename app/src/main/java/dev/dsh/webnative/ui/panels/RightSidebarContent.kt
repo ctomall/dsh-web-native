@@ -1479,6 +1479,7 @@ private fun TerminalPanel(
 ) {
     val scopeId = state.selectedSessionId
     var title by remember { mutableStateOf("终端") }
+    var terminalCols by remember { mutableStateOf(0) }
     var displayText by remember { mutableStateOf("") }
     var statusText by remember { mutableStateOf("正在准备终端…") }
     var command by remember { mutableStateOf("") }
@@ -1517,6 +1518,7 @@ private fun TerminalPanel(
             }
             terminalId = info.id
             title = info.title.ifBlank { "终端" }
+            if (info.cols > 0) terminalCols = info.cols
         }
         val term = DshTerminalClient(conn, scopeId, terminalId!!)
         terminalClient = term
@@ -1532,9 +1534,11 @@ private fun TerminalPanel(
                         val infoObj = value.optJSONObject("info")
                         val t = infoObj?.optString("title").orEmpty()
                         if (t.isNotBlank()) title = t
+                        val cols = infoObj?.optInt("cols") ?: 0
+                        if (cols > 0) terminalCols = cols
                     }
                 }
-                displayText = terminalPlainText(raw.toString())
+                displayText = terminalPlainText(raw.toString(), terminalCols)
                 terminalActivity += 1
             }
         } finally {
