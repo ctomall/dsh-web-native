@@ -5225,3 +5225,13 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未完成；goal active（272/300）。
+## 2026-12-21 · 第 273/300 轮（第 387 轮）— 收口/交接/验收同步到最新 v0.383.0（v0.384.0，docs-only）
+
+### 本轮完成
+
+- CLOSEOUT/STATUS/HANDOFF/ACCEPTANCE同步最新v0.383.0/code384/run50774697279/sha1ca9130e/size11886770/pub2026-12-21T09:59:17Z；goal273/300。
+- README v0.384.0/第387轮；无代码改动；v0.384.0（versionCode 385）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 同步；8 pending 未完成；goal active（273/300）。
