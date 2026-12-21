@@ -3,7 +3,7 @@
 用 Kotlin + Jetpack Compose 原生复刻 DSH 网页手机版（基准版本 0.3.0-rc.4）的全部页面、视觉与交互动效。
 不是 WebView 套壳；不改动 `dsh-mobile-src`（Whaleness）与 DSH 安装目录。
 
-## 当前状态（v0.419.0，第 307 轮）
+## 当前状态（v0.420.0，第 308 轮）
 
 - 独立 Kotlin + Jetpack Compose 原生工程（AGP 8.7.3 / Kotlin 2.0.21 / Compose BOM 2024.12.01 / compileSdk 36 / minSdk 26），不是 WebView；不改 DSH 安装目录或 dsh-mobile-src。
 - 已实现：Chat 真实时间线（session/list→projections→page 分页、手动加载更早）、Markdown、错误块、工具调用详情卡（过程摘要「N 项 ›」→ dialog 看参数/结果/失败，可展开收起）、GoalBar/StatsDock（phase+activation 标签、暂停/恢复、编辑含 maxGoalRounds、清除、防连点）、Composer（发送/Stop/草稿/复制、@ 提及选择器：fileReferences/list + sessionReferenceResolver/candidates、/ 指令选择器 commands/list、附件上传 fileUploads/upload → session/prompt file receipt（图片走 inline image）、commands/execute 发送 / 指令、draft mention/slash 高亮）、权限与模型菜单、更多菜单（Markdown/Session ID 复制、Session 日志导出、fork 分支会话（含完成行「分支」atSeq 精确裁切）、反馈）、session/follow WS 实时事件 + 退避重连、Home 新会话发送、模式→agentPreset、真实工作区 baseline + workspace/follow 持续增量（置顶/归档外部变更实时）与 cwd 选择、本地会话/模式/工作区恢复。
@@ -12,7 +12,7 @@
 - 轨迹：详情 dialog + 复制。
 - 会话管理：侧栏会话行 … 菜单（置顶/取消置顶、重命名、归档/取消归档），置顶排前带 pin 标记，已归档收进可展开的「已归档（N）」区，归档前确认。
 - 工作区：侧栏改用真实 workspace/follow baseline 列表；每行 … 菜单可「重命名工作区 / 删除工作区」（确认框参考文案）；默认工作区行的「在…中新建会话」图标用该工作区 path 作为 cwd 新建会话；菜单还可上移/下移（insertBefore）。
-- 发布：每步一版本，GitHub Actions 自动构建签名 APK 与 update.json；当前 v0.419.0 / versionCode 420（v0.419.0 及以前均已发布）。app 内可检查更新、下载、调用系统安装器。
+- 发布：每步一版本，GitHub Actions 自动构建签名 APK 与 update.json；当前 v0.420.0 / versionCode 421（v0.419.0 及以前均已发布）。app 内可检查更新、下载、调用系统安装器。
 - 测试：48 条 JVM 单测；`assembleDebug` 通过；各轮截图/录屏在 docs/reference/，逐轮记录在 docs/PROGRESS.md。v0.92 QA：公开 v0.91 APK 下载 size 11,465,318 与 sha256 均与 update.json 一致（docs/QA-92.md）。
 - 真实模型链路已验证（隔离参考 host 设置 DEEPSEEK_API_KEY）：models/catalog 2 模型、成功回答、7 段 text-delta 流、切到 DeepSeek-V4-Pro 后回复 OK；见 [docs/REAL-MODEL-VERIFICATION.md](docs/REAL-MODEL-VERIFICATION.md)。
 - **仍未完成**：设置快捷键编辑 / DeepSeek 账号导入（v0.368 已支持上传 ZIP；v0.415 自动刷新；v0.416 字节进度；v0.417 上传可取消；账号导入未做）/ 添加模型提供商 / 语言切换；文件 TIFF、xls 等（PDF/DOCX/PPTX/XLSX/ODF 文本与多标签已做）；终端 emoji/组合字宽/完整VT/真机ANSI核对（v0.413 已支持常见BMP CJK/全角双宽格与编辑修复，仅单测）；固定 Ctrl + 粘滞 A–Z/Space 等 + 5s 超时 + 失焦取消、exitCode 筛选、terminal/watch 已做；插件高级能力（v0.252.0 本地 dshprobe bundle 真机成功安装 applied/installed1→移除 confirmed→removeBundle applied/installed0 已做；仍缺 requestId 进度/取消、registry/approvedBuilds/saveExact UI、本地文件选择器、readOnlyReason）；工具每类型独立卡（read_image 图像预览 v0.235.0 已做；badge、diff helper、pretty 参数、复制已做）；错误态/无障碍（dark 35 屏含小屏+1.3 极端矩阵与安装对话框、UI 冒烟 14 PASS、正常速度开启 1 中间帧已做）。最新诚实清单见 [docs/ACCEPTANCE-SUMMARY.md](docs/ACCEPTANCE-SUMMARY.md)、[docs/HANDOFF-2026-12-20.md](docs/HANDOFF-2026-12-20.md)；STATUS-137 较旧；session 删除 remote 缺口 retire 见 [docs/SESSION-DELETE-TRIAGE.md](docs/SESSION-DELETE-TRIAGE.md)。
@@ -231,7 +231,7 @@ python .\tools\compare_screens.py `
 - `docs/CLOSEOUT-160.md`：160 轮收口快照：结论未完成/8 pending、121–155 真进展、51 单测、UI冒烟16 PASS行、启动修复与交接入口
 - `docs/ODS-PREVIEW.md`：ODS 表格预览同行「 | 」分隔、repeated 空列、spanned/covered 合并槽位（v0.335.0 真机 merged |  | after）
 - `docs/ODS-ROW-REPEAT.md`：ODS 预览 number-rows-repeated（每表封顶200行，v0.414.0 真机 repeat3/cap196；空行重复不膨胀）
-- `docs/IMPORT-UPLOAD-PROGRESS.md`：DeepSeek ZIP 上传字节进度（v0.416.0，首块/每MiB/末块节流，仍无取消）
+- `docs/IMPORT-UPLOAD-PROGRESS.md`：DeepSeek ZIP 上传字节进度+进度条（v0.416.0/0.420.0；取消见 IMPORT-CANCEL.md）
 - `docs/IMPORT-CANCEL.md`：DeepSeek 导入上传中取消（v0.417.0，取消按钮/返回键、job.cancel+disconnect，384MiB 真机验证）
 - `docs/TIFF-PREVIEW.md`：基础 TIFF 未压缩/8-bit/灰度RGB 图片预览 + 56单测 + 第167轮真机预览成功（tiff-preview-1080.png）
 - `docs/DEEPSEEK-IMPORT.md`：设置→通用→导入 DeepSeek 会话（v0.368.0 ZIP 上传真机成功导入；v0.415.0 成功后自动刷新会话列表；v0.416.0 上传字节进度；v0.417.0 上传中可取消；账号导入未做）

@@ -38,6 +38,7 @@ import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.WbSunny
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -674,20 +675,37 @@ fun SettingsContent(
                         Spacer(Modifier.height(4.dp))
                         Text("文件超过 Host 上限，未上传。", color = DshColors.error, fontSize = 12.sp, lineHeight = 18.sp)
                     }
-                    importProgress?.let { (done, total) ->
-                        Spacer(Modifier.height(6.dp))
-                        Text("正在导入 $done/$total", color = DshColors.labelSecondary, fontSize = 12.sp, lineHeight = 18.sp)
-                    }
                     if (importBusy) {
                         Spacer(Modifier.height(6.dp))
                         val uploaded = importUploaded.coerceAtLeast(0L)
+                        val sessionProgress = importProgress
                         val uploadText = when {
+                            sessionProgress != null -> "正在导入 ${sessionProgress.first}/${sessionProgress.second}"
                             importFileSize > 0 && uploaded >= importFileSize -> "ZIP 已上传，等待 Host 处理…"
-                            importFileSize > 0 -> "正在上传 ZIP… ${(uploaded * 100 / importFileSize).coerceIn(0, 100)}%（$uploaded/$importFileSize 字节）"
+                            importFileSize > 0 -> {
+                                val tenths = (uploaded * 1000 / importFileSize).coerceIn(0, 1000)
+                                "正在上传 ZIP… ${tenths / 10}.${tenths % 10}%（$uploaded/$importFileSize 字节）"
+                            }
                             uploaded > 0 -> "正在上传 ZIP… 已发送 $uploaded 字节"
                             else -> "上传并导入中，请保持此对话框打开…"
                         }
                         Text(uploadText, color = DshColors.labelSecondary, fontSize = 12.sp, lineHeight = 18.sp)
+                        val fraction = when {
+                            sessionProgress != null -> if (sessionProgress.second > 0) {
+                                (sessionProgress.first.toFloat() / sessionProgress.second).coerceIn(0f, 1f)
+                            } else null
+                            importFileSize > 0 -> (uploaded.toFloat() / importFileSize).coerceIn(0f, 1f)
+                            else -> null
+                        }
+                        if (fraction != null) {
+                            Spacer(Modifier.height(6.dp))
+                            LinearProgressIndicator(
+                                progress = { fraction },
+                                modifier = Modifier.fillMaxWidth().height(4.dp).clip(RoundedCornerShape(2.dp)),
+                                color = DshColors.accent,
+                                trackColor = DshColors.borderL3,
+                            )
+                        }
                     }
                     importError?.let {
                         Spacer(Modifier.height(6.dp))

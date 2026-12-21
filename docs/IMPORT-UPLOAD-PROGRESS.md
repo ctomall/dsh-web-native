@@ -17,3 +17,13 @@
 
 - 上传取消已在 v0.417.0 实现（详见 IMPORT-CANCEL.md）；
 - 账号导入、添加工作区、导入完成后的历史式字节进度条（目前文本百分比）仍未做。
+## v0.420.0 第 308 轮：进度条与状态收尾
+
+- 导入对话框 `importBusy` 时新增 Material3 `LinearProgressIndicator`（trackColor=DshColors.borderL3）：
+  - 上传阶段 fraction=importUploaded/importFileSize，文本改一位小数 `正在上传 ZIP… 9.1%（…/… 字节）`；
+  - 收到 Host `progress` 后文本改 `正在导入 n/K`，fraction=done/total；
+  - `importBusy=false` 后不再显示旧的「正在导入」行/进度条，只保留成功/失败/取消提示。
+- 真机：emu-5556 生成 384MiB 全零假 ZIP→导入中约120ms捕获截图与dump：`正在上传 ZIP… 9.1%（36765696/402653184 字节）`、`取消导入`；
+  截图 `docs/reference/android-screens/deepseek-import-upload-progress-1080.png`（画面约1.0%时捕获；有横条进度+一位小数文本）。
+  返回键取消→「已取消导入。」→删除大文件→切回 OK；`node tools\ui-smoke.mjs`→16 PASS行/exit0。
+- 单测总数仍81（UI进度条无新增单测）；仍缺账号导入、添加工作区、导入写入阶段的可靠取消/host回滚语义；`gap-settings` pending。
