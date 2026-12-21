@@ -4853,7 +4853,7 @@
 
 - AgentPresetCard：模式说明/如何使用按钮接通 Dialog，显示 preset.description/id/default状态与点选卡设定默认的现有行为；关闭可回；每preset独立remember。
 - 真机：设置→Agent预设→模式说明 dump含预设标识 standard·新任务默认+截图preset-mode-help-1080.png→关闭→如何使用 dump含当前状态新任务默认；重启回chat。
-- 新增 PRESET-HELP.md；README v0.347.0/第350轮+链接；v0.347.0（versionCode 348）bump+CHANGELOG；71单测/assemble/lint；未跑完整ui-smoke。
+- 新增 PRESET-HELP.md；README v0.347.0/第350轮+链接；v0.347.0（versionCode 348）已发布：workflow run `50738155554` 成功；latest manifest 0.347.0（code 348，size 11870390，sha256 62ca27e4…）；71单测/assemble/lint；未跑完整ui-smoke。
 
 ### 未做 / 限制
 
