@@ -997,16 +997,24 @@ private fun WorkspaceFilePreview(
                     var cell: StringBuilder? = null
                     var cellRepeat = 1
                     var cellSpan = 1
+                    var rowRepeat = 1
+                    var rowsEmitted = 0
                     while (event != XmlPullParser.END_DOCUMENT) {
                         val localName = parser.name?.substringAfter(':')
                         if (event == XmlPullParser.START_TAG) {
                             when (localName) {
                                 "table" -> {
                                     sheetCount += 1
+                                    rowsEmitted = 0
                                     if (extracted.isNotEmpty()) extracted.append('\n')
                                     extracted.append("—— 工作表 $sheetCount ——\n")
                                 }
-                                "table-row" -> rowCells = mutableListOf()
+                                "table-row" -> {
+                                    rowCells = mutableListOf()
+                                    rowRepeat = (parser.getAttributeValue(null, "number-rows-repeated")
+                                        ?: parser.getAttributeValue(null, "table:number-rows-repeated"))
+                                        ?.toIntOrNull()?.coerceIn(1, ODS_PREVIEW_MAX_ROWS) ?: 1
+                                }
                                 "table-cell", "covered-table-cell" -> {
                                     cell = StringBuilder()
                                     cellRepeat = (parser.getAttributeValue(null, "number-columns-repeated")
@@ -1041,9 +1049,14 @@ private fun WorkspaceFilePreview(
                                     val cells = rowCells
                                     if (cells != null) {
                                         val line = cells.joinToString(" | ").trimEnd(' ', '|')
-                                        if (line.isNotBlank()) extracted.append(line).append('\n')
+                                        if (line.isNotBlank()) {
+                                            val times = odsRepeatedRowCount(rowRepeat, rowsEmitted)
+                                            repeat(times) { extracted.append(line).append('\n') }
+                                            rowsEmitted += times
+                                        }
                                     }
                                     rowCells = null
+                                    rowRepeat = 1
                                 }
                             }
                         }

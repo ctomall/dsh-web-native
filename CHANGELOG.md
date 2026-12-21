@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.414.0 — 2026-12-21
+
+- ODS预览支持 number-rows-repeated：非空行重复、空行重复跳过、每表最多200行（新OdsRowRepeat.kt+2单测，总77）；真机 repeat-once1/row-repeat3/cap-row196 百万空行不膨胀；README修复25处字面反引号n。
+
 ## v0.413.0 — 2026-12-21
 
 - 终端纯文本：常见 BMP CJK/全角双宽字符占两列（占位续格），游标/`\b`/CSI G/H/X/P 等在宽字符半格上的覆盖与孤立半格修复；4 条单测，总 75（DshTerminalTextTest16）。仍非完整 VT，emoji/组合字宽/真机 ANSI 未验。

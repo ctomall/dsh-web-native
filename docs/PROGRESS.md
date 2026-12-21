@@ -5517,3 +5517,10 @@
 - DshTerminalClient terminalPlainText：新 isTerminalWideChar（BMP CJK/韩文/假名/全角标点等）；宽字符输出在下一格写TERMINAL_WIDE_CONTINUATION占位并col+=2；\b遇宽字续格整对删除；输出前normalizeTerminalWideCells把孤立半格改空格并去掉占位符，防NUL泄漏；覆盖/CSI G/H/X/P等按列。
 - DshTerminalTextTest加4条宽字符测试（占两列/3G/1D、覆盖两格、backspace整对、erase/delete孤立半格修复）；总单测71→75（此文件12→16）；testDebugUnitTest通过。
 - 新增 docs/TERMINAL-WIDE-CHARS.md；ACCEPTANCE/README更新；v0.413.0（versionCode 414）已发布：workflow run `50827064421` 首次Maven429失败，`gh run rerun --failed`后成功；latest manifest 0.413.0（code 414，size 11886774，sha256 9a648f87…）；testDebugUnitTest(75)/assembleDebug/lintDebug通过；安装v0.413.0-debug/code414后 `node tools\ui-smoke.mjs`→16 PASS行/exit0。限制：仍非完整VT，emoji/组合字宽/真机ANSI未验。
+## 2026-12-21 · 第 302 轮（第 416 轮）— ODS number-rows-repeated 行重复预览（v0.414.0）
+
+### 本轮完成
+
+- RightSidebarContent ODS：table-row 读取 number-rows-repeated（coerce1..200），非空行按预算重复输出，每工作表最多200行；空白/百万空行依旧不输出。新增 OdsRowRepeat.kt 与2单测（总75→77），test/assemble通过。
+- 真机 emulator-5556：Host default-workspace 放 odsrepeatprobe.ods（once1/repeat3/cap500/blank1048576），右侧搜索打开，dump 计数 once1 repeat3 cap196，总200行；截图 ods-row-repeat-1080.png；验证后删除临时ODS并重启。
+- 新增 docs/ODS-ROW-REPEAT.md；ACCEPTANCE/README更新；README修正历史字面反引号n共25处；v0.414.0（versionCode 415）bump+CHANGELOG。

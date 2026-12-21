@@ -3,7 +3,7 @@
 用 Kotlin + Jetpack Compose 原生复刻 DSH 网页手机版（基准版本 0.3.0-rc.4）的全部页面、视觉与交互动效。
 不是 WebView 套壳；不改动 `dsh-mobile-src`（Whaleness）与 DSH 安装目录。
 
-## 当前状态（v0.413.0，第 301 轮）
+## 当前状态（v0.414.0，第 302 轮）
 
 - 独立 Kotlin + Jetpack Compose 原生工程（AGP 8.7.3 / Kotlin 2.0.21 / Compose BOM 2024.12.01 / compileSdk 36 / minSdk 26），不是 WebView；不改 DSH 安装目录或 dsh-mobile-src。
 - 已实现：Chat 真实时间线（session/list→projections→page 分页、手动加载更早）、Markdown、错误块、工具调用详情卡（过程摘要「N 项 ›」→ dialog 看参数/结果/失败，可展开收起）、GoalBar/StatsDock（phase+activation 标签、暂停/恢复、编辑含 maxGoalRounds、清除、防连点）、Composer（发送/Stop/草稿/复制、@ 提及选择器：fileReferences/list + sessionReferenceResolver/candidates、/ 指令选择器 commands/list、附件上传 fileUploads/upload → session/prompt file receipt（图片走 inline image）、commands/execute 发送 / 指令、draft mention/slash 高亮）、权限与模型菜单、更多菜单（Markdown/Session ID 复制、Session 日志导出、fork 分支会话（含完成行「分支」atSeq 精确裁切）、反馈）、session/follow WS 实时事件 + 退避重连、Home 新会话发送、模式→agentPreset、真实工作区 baseline + workspace/follow 持续增量（置顶/归档外部变更实时）与 cwd 选择、本地会话/模式/工作区恢复。
@@ -12,7 +12,7 @@
 - 轨迹：详情 dialog + 复制。
 - 会话管理：侧栏会话行 … 菜单（置顶/取消置顶、重命名、归档/取消归档），置顶排前带 pin 标记，已归档收进可展开的「已归档（N）」区，归档前确认。
 - 工作区：侧栏改用真实 workspace/follow baseline 列表；每行 … 菜单可「重命名工作区 / 删除工作区」（确认框参考文案）；默认工作区行的「在…中新建会话」图标用该工作区 path 作为 cwd 新建会话；菜单还可上移/下移（insertBefore）。
-- 发布：每步一版本，GitHub Actions 自动构建签名 APK 与 update.json；当前 v0.413.0 / versionCode 414（v0.413.0 及以前均已发布）。app 内可检查更新、下载、调用系统安装器。
+- 发布：每步一版本，GitHub Actions 自动构建签名 APK 与 update.json；当前 v0.414.0 / versionCode 415（v0.413.0 及以前均已发布）。app 内可检查更新、下载、调用系统安装器。
 - 测试：48 条 JVM 单测；`assembleDebug` 通过；各轮截图/录屏在 docs/reference/，逐轮记录在 docs/PROGRESS.md。v0.92 QA：公开 v0.91 APK 下载 size 11,465,318 与 sha256 均与 update.json 一致（docs/QA-92.md）。
 - 真实模型链路已验证（隔离参考 host 设置 DEEPSEEK_API_KEY）：models/catalog 2 模型、成功回答、7 段 text-delta 流、切到 DeepSeek-V4-Pro 后回复 OK；见 [docs/REAL-MODEL-VERIFICATION.md](docs/REAL-MODEL-VERIFICATION.md)。
 - **仍未完成**：设置快捷键编辑 / DeepSeek 账号导入（v0.368 已支持上传 ZIP，账号导入/取消未做）/ 添加模型提供商 / 语言切换；文件 TIFF、xls 等（PDF/DOCX/PPTX/XLSX/ODF 文本与多标签已做）；终端 emoji/组合字宽/完整VT/真机ANSI核对（v0.413 已支持常见BMP CJK/全角双宽格与编辑修复，仅单测）；固定 Ctrl + 粘滞 A–Z/Space 等 + 5s 超时 + 失焦取消、exitCode 筛选、terminal/watch 已做；插件高级能力（v0.252.0 本地 dshprobe bundle 真机成功安装 applied/installed1→移除 confirmed→removeBundle applied/installed0 已做；仍缺 requestId 进度/取消、registry/approvedBuilds/saveExact UI、本地文件选择器、readOnlyReason）；工具每类型独立卡（read_image 图像预览 v0.235.0 已做；badge、diff helper、pretty 参数、复制已做）；错误态/无障碍（dark 35 屏含小屏+1.3 极端矩阵与安装对话框、UI 冒烟 14 PASS、正常速度开启 1 中间帧已做）。最新诚实清单见 [docs/ACCEPTANCE-SUMMARY.md](docs/ACCEPTANCE-SUMMARY.md)、[docs/HANDOFF-2026-12-20.md](docs/HANDOFF-2026-12-20.md)；STATUS-137 较旧；session 删除 remote 缺口 retire 见 [docs/SESSION-DELETE-TRIAGE.md](docs/SESSION-DELETE-TRIAGE.md)。
@@ -179,12 +179,23 @@ python .\tools\compare_screens.py `
 - `docs/FILE-SEARCH-TRUNCATION.md`：工作区文件搜索截断/不完整提示（v0.98.0）
 - `docs/WORKSPACE-ADD-DIALOG.md`：Home 添加工作区对话框（v0.100.0）
 - `docs/TERMINAL-FONTSIZE.md`：终端应用 ui-theme.terminalFontSize（v0.101.0）
-- `docs/TERMINAL-WIDE-CHARS.md`：终端纯文本双宽字符占两列+编辑修复（v0.413.0 单测，尚未真机 ANSI）`n- `docs/TERMINAL-KEYBAR.md`：终端 keybar 新增 Home/End/PgUp/PgDn/Ins/Del/Shift+Tab、Ctrl+方向、F1–F12（v0.273.0）
+- `docs/TERMINAL-WIDE-CHARS.md`：终端纯文本双宽字符占两列+编辑修复（v0.413.0 单测，尚未真机 ANSI）
+- `docs/TERMINAL-KEYBAR.md`：终端 keybar 新增 Home/End/PgUp/PgDn/Ins/Del/Shift+Tab、Ctrl+方向、F1–F12（v0.273.0）
 - `docs/CODE-FONTSIZE.md`：Markdown 代码应用 ui-theme.codeFontSize（v0.102.0）
 - `docs/MODEL-PROJECTION.md`：从 projections.modelSelection 恢复已选模型显示（v0.103.0）
 - `docs/GOAL-ACTIONS.md`：GoalBar 目标操作 v1（v0.105.0）
 - `docs/STATUS-110.md`：第 110 轮里程碑状态（v0.98–v0.106 新增/未完成）
-- `docs/PROVIDER-CONFIG-LINK.md`：「添加模型提供商」打开只读配置文档（v0.356.0 真机验证；不是新增向导）`n- `docs/PLUGIN-HELP.md`：插件页「插件说明」Dialog（v0.352.0 真机验证）`n- `docs/MODEL-COLLAPSE.md`：设置→模型→DeepSeek API 的模型列表标题可折叠（v0.349.0 真机验证）`n- `docs/PRESET-HELP.md`：Agent 预设卡「模式说明」「如何使用」Dialog（v0.347.0 真机验证）`n- `docs/CANCEL-BUGFIX.md`：修复用户截图「加载会话失败：The coroutine scope left the composition」（协程取消被误显示为网络错误，v0.328.0）`n- `docs/SHORTCUTS-HELP.md`：设置「编辑快捷键」只读快捷键/输入操作参考 Dialog（v0.311.0 真机验证；自定义录键编辑仍未接入）`n- `docs/CLOSEOUT-200.md`：200 轮收口快照（8 pending不标complete、61单测、0.294debug ui-smoke16 PASS、TIFF/ODS真机、QA295/302、max200）`n- `docs/STATUS-200.md`：第191/200轮最短接手快照（最新v0.300.0、61单测、0.294 debug UI冒烟、ODS/readOnly/TIFF压缩进展、8 pending）`n- `docs/CLOSEOUT-180.md`：180 轮收口快照（不标complete/8pending、161–171真进展、57单测、16PASS行、TIFF真机、环境坑）`n- `docs/STATUS-180.md`：第171/180轮最短接手快照（v0.280.0、57单测、v0.271–v0.280新增、TIFF真机、环境坑、8 pending）`n- `docs/STATUS-160.md`：第 154/160 轮最短接手清单（v0.263.0 最新、51 单测、UI 冒烟16 PASS行、启动修复、8 pending/环境坑）
+- `docs/PROVIDER-CONFIG-LINK.md`：「添加模型提供商」打开只读配置文档（v0.356.0 真机验证；不是新增向导）
+- `docs/PLUGIN-HELP.md`：插件页「插件说明」Dialog（v0.352.0 真机验证）
+- `docs/MODEL-COLLAPSE.md`：设置→模型→DeepSeek API 的模型列表标题可折叠（v0.349.0 真机验证）
+- `docs/PRESET-HELP.md`：Agent 预设卡「模式说明」「如何使用」Dialog（v0.347.0 真机验证）
+- `docs/CANCEL-BUGFIX.md`：修复用户截图「加载会话失败：The coroutine scope left the composition」（协程取消被误显示为网络错误，v0.328.0）
+- `docs/SHORTCUTS-HELP.md`：设置「编辑快捷键」只读快捷键/输入操作参考 Dialog（v0.311.0 真机验证；自定义录键编辑仍未接入）
+- `docs/CLOSEOUT-200.md`：200 轮收口快照（8 pending不标complete、61单测、0.294debug ui-smoke16 PASS、TIFF/ODS真机、QA295/302、max200）
+- `docs/STATUS-200.md`：第191/200轮最短接手快照（最新v0.300.0、61单测、0.294 debug UI冒烟、ODS/readOnly/TIFF压缩进展、8 pending）
+- `docs/CLOSEOUT-180.md`：180 轮收口快照（不标complete/8pending、161–171真进展、57单测、16PASS行、TIFF真机、环境坑）
+- `docs/STATUS-180.md`：第171/180轮最短接手快照（v0.280.0、57单测、v0.271–v0.280新增、TIFF真机、环境坑、8 pending）
+- `docs/STATUS-160.md`：第 154/160 轮最短接手清单（v0.263.0 最新、51 单测、UI 冒烟16 PASS行、启动修复、8 pending/环境坑）
 - `docs/LINT-FIXES.md`：lint 首次通过 + API27 主题/签名 flags 修复（v0.108.0）
 - `docs/SESSION-MANAGE.md`：会话置顶/取消置顶、归档/取消归档 + 侧栏行菜单（v0.110.0）
 - `docs/FILE-BYTES-PREVIEW.md`：multipart readBytes、图片预览与二进制占位（v0.111.0）
@@ -218,7 +229,22 @@ python .\tools\compare_screens.py `
 - `docs/PLUGIN-INSTALL-REMOVE-SUCCESS.md`：本地 dshprobe bundle 真机 install applied→installed1→移除→removeBundle applied→installed0（v0.252.0）
 - `docs/STARTUP-FIX.md`：修复启动显示 SampleChat 假停止态；真实启动初值/adoptSessionList/错误重试/默认模型 + DSH 启动动画/图标（v0.260.0）
 - `docs/CLOSEOUT-160.md`：160 轮收口快照：结论未完成/8 pending、121–155 真进展、51 单测、UI冒烟16 PASS行、启动修复与交接入口
-- `docs/ODS-PREVIEW.md`：ODS 表格预览同行「 | 」分隔、repeated 空列、spanned/covered 合并槽位（v0.335.0 真机 merged |  | after）`n- `docs/TIFF-PREVIEW.md`：基础 TIFF 未压缩/8-bit/灰度RGB 图片预览 + 56单测 + 第167轮真机预览成功（tiff-preview-1080.png）`n- `docs/DEEPSEEK-IMPORT.md`：设置→通用→导入 DeepSeek 会话（v0.368.0 ZIP 上传真机成功导入；账号导入/取消/自动刷新未做）`n- `docs/VERSION-DISPLAY.md`：设置版本卡显示真实 BuildConfig 版本而非硬编码 0.3.0-rc.4（v0.363.0 真机验证）`n- `docs/CLOSEOUT-300.md`：第283/300轮收口预览（最新发布、app变更证据表、8 pending未做、接手流程）`n- `docs/FINAL-HANDOFF-2026-12-21.md`：交接快照（当前发布/环境/发布流程/8 pending下一步、v0.368 导入详情）`n- `docs/CHECKPOINT-250.md`：第250/300轮检查点（8pending、71单测、最新证据、余下流程）`n- `docs/QA-370.md`：v0.370.0 公开 APK 独立下载校验（size 11,886,770 / sha c3ada832… / code371 / 签名一致）`n- `docs/QA-358.md`：v0.358.0 公开 APK 独立下载校验（size 11,870,390 / sha 49243daa… / code359 / 签名有效）`n- `docs/QA-307.md`：v0.307.0 公开 APK 独立下载校验（size 11,854,006 / sha 4dc1074c… / code308 / 签名有效）`n- `docs/QA-302.md`：v0.302.0 公开 APK 独立下载校验（size 11,854,002 / sha 91947b27… / code303 / 签名有效）`n- `docs/QA-295.md`：v0.295.0 公开 APK 独立下载校验（size 11,854,006 / sha 6540a936… / code296 / 签名有效）`n- `docs/QA-288.md`：v0.288.0 公开 APK 独立下载校验（size 11,854,002 / sha b3c12cff… / code289 / 签名有效）`n- `docs/QA-279.md`：v0.279.0 公开 APK 独立下载校验（size 11,854,006 / sha f21f4347… / code280 / 签名有效）`n- `docs/QA-265.md`：v0.265.0 公开 APK 独立下载校验：size 11,854,006 / SHA256 ae5db51f… / code266 / 签名证书通过（第156轮）
+- `docs/ODS-PREVIEW.md`：ODS 表格预览同行「 | 」分隔、repeated 空列、spanned/covered 合并槽位（v0.335.0 真机 merged |  | after）
+- `docs/ODS-ROW-REPEAT.md`：ODS 预览 number-rows-repeated（每表封顶200行，v0.414.0 真机 repeat3/cap196；空行重复不膨胀）
+- `docs/TIFF-PREVIEW.md`：基础 TIFF 未压缩/8-bit/灰度RGB 图片预览 + 56单测 + 第167轮真机预览成功（tiff-preview-1080.png）
+- `docs/DEEPSEEK-IMPORT.md`：设置→通用→导入 DeepSeek 会话（v0.368.0 ZIP 上传真机成功导入；账号导入/取消/自动刷新未做）
+- `docs/VERSION-DISPLAY.md`：设置版本卡显示真实 BuildConfig 版本而非硬编码 0.3.0-rc.4（v0.363.0 真机验证）
+- `docs/CLOSEOUT-300.md`：第283/300轮收口预览（最新发布、app变更证据表、8 pending未做、接手流程）
+- `docs/FINAL-HANDOFF-2026-12-21.md`：交接快照（当前发布/环境/发布流程/8 pending下一步、v0.368 导入详情）
+- `docs/CHECKPOINT-250.md`：第250/300轮检查点（8pending、71单测、最新证据、余下流程）
+- `docs/QA-370.md`：v0.370.0 公开 APK 独立下载校验（size 11,886,770 / sha c3ada832… / code371 / 签名一致）
+- `docs/QA-358.md`：v0.358.0 公开 APK 独立下载校验（size 11,870,390 / sha 49243daa… / code359 / 签名有效）
+- `docs/QA-307.md`：v0.307.0 公开 APK 独立下载校验（size 11,854,006 / sha 4dc1074c… / code308 / 签名有效）
+- `docs/QA-302.md`：v0.302.0 公开 APK 独立下载校验（size 11,854,002 / sha 91947b27… / code303 / 签名有效）
+- `docs/QA-295.md`：v0.295.0 公开 APK 独立下载校验（size 11,854,006 / sha 6540a936… / code296 / 签名有效）
+- `docs/QA-288.md`：v0.288.0 公开 APK 独立下载校验（size 11,854,002 / sha b3c12cff… / code289 / 签名有效）
+- `docs/QA-279.md`：v0.279.0 公开 APK 独立下载校验（size 11,854,006 / sha f21f4347… / code280 / 签名有效）
+- `docs/QA-265.md`：v0.265.0 公开 APK 独立下载校验：size 11,854,006 / SHA256 ae5db51f… / code266 / 签名证书通过（第156轮）
 - `docs/PLUGIN-READONLY.md`：插件 inventory 的 readOnlyReason 解析与「只读/锁」禁用开关（v0.271.0；参考host readOnly=0 未触发只读UI）
 - `docs/READ_IMAGE-RESEARCH.md`：read_image 结果 schema 调查（text + image attachment；v0.234.0）
 - `docs/READ_IMAGE-PREVIEW.md`：read_image 工具结果图片预览实现（session/attachment + Image，真机截图；v0.235.0）
