@@ -4991,3 +4991,13 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未完成；goal active（249/300）。
+## 2026-12-21 · 第 250/300 轮（第 364 轮）— 新增第250轮检查点（v0.361.0，docs-only）
+
+### 本轮完成
+
+- 新增 docs/CHECKPOINT-250.md：未完成8pending/active250-300；v0.360/code361/run50750697225/shaed9bf018；71单测（terminal12）；安装v0.356-debug/code357、ui-smoke16 PASS；TIFF/ODS/设置/插件/取消修复真机证据；8 gap摘要与余下流程。
+- README 加入口；README v0.361.0/第364轮；无代码改动；v0.361.0（versionCode 362）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 检查点；8 pending 未完成；goal active（250/300）。
