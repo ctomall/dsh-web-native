@@ -4516,7 +4516,7 @@
 ### 本轮完成
 
 - CLOSEOUT/STATUS/HANDOFF/ACCEPTANCE同步最新 v0.313.0/code314/run50709467928/sha aee8a5b1/size11854002/pub2026-12-20T01:49:40Z；记录 v0.313 ODS number-columns-repeated 真机 alpha |  |  | beta 证据；goal204/300。
-- README v0.314.0/第317轮；无代码改动；v0.314.0（versionCode 315）bump + CHANGELOG，待发版。
+- README v0.314.0/第317轮；无代码改动；v0.314.0（versionCode 315）已发布：workflow run `50710230185` 成功；latest manifest 0.314.0（code 315，size 11854006，sha256 09fbffcf…）。
 
 ### 未做 / 限制
 
