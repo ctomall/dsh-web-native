@@ -4680,7 +4680,7 @@
 ### 本轮完成
 
 - terminalPlainText新增CSI X擦除、P删除、@插入空格、s保存/u恢复、d绝对行；保留已有行列/清除/水平移动。
-- DshTerminalTextTest新增1（5断言）→ **67单测**；TERMINAL-KEYBAR/ACCEPTANCE更新；README v0.330.0/第333轮；v0.330.0（versionCode 331）bump+CHANGELOG；assemble/lint。
+- DshTerminalTextTest新增1（5断言）→ **67单测**；TERMINAL-KEYBAR/ACCEPTANCE更新；README v0.330.0/第333轮；v0.330.0（versionCode 331）已发布：workflow run `50724035866` 成功；latest manifest 0.330.0（code 331，size 11854002，sha256 e386d571…）；assemble/lint。
 
 ### 未做 / 限制
 
