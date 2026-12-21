@@ -5295,3 +5295,13 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未完成；goal active（279/300）。
+## 2026-12-21 · 第 280/300 轮（第 394 轮）— 收口/交接/验收同步到最新 v0.390.0（v0.391.0，docs-only）
+
+### 本轮完成
+
+- CLOSEOUT/STATUS/HANDOFF/ACCEPTANCE同步最新v0.390.0/code391/run50781762546/sha82aa0850/size11886774/pub2026-12-21T10:40:44Z；goal280/300。
+- README v0.391.0/第394轮；无代码改动；v0.391.0（versionCode 392）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 同步；8 pending 未完成；goal active（280/300）。
