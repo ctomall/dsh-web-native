@@ -5530,4 +5530,4 @@
 
 - SettingsContent import成功分支：outcome.ok→DshApiClient.listSessions()→onStateChange(state.adoptSessionList(latest,state.selectedSessionId))，保持当前选中会话；listSessions失败捕获并提示重开侧栏；成功文案改为「会话列表已自动刷新」。
 - 真机：新最小导出786B（title Imported auto-refresh probe）→progress1/1→成功提示自动刷新→关闭对话框/设置返回→未重启打开侧栏，dump显示「Imported auto-refresh probe」在OK之后、旧Imported probe之前；截图deepseek-import-autorefresh-1080.png。验证后未删该合成会话。
-- 更新 DEEPSEEK-IMPORT/ACCEPTANCE/README；v0.415.0（versionCode 416）bump+CHANGELOG；testDebugUnitTest(77)/assembleDebug/lintDebug通过；限制：账号导入/字节进度/上传取消仍缺。
+- 更新 DEEPSEEK-IMPORT/ACCEPTANCE/README；v0.415.0（versionCode 416）已发布：workflow run `50832615440` 成功；latest manifest 0.415.0（code 416，size 11886774，sha256 0f85f34b…）；testDebugUnitTest(77)/assembleDebug/lintDebug通过；限制：账号导入/字节进度/上传取消仍缺。
