@@ -127,16 +127,21 @@ fun terminalPlainText(raw: String): String {
     val cleaned = raw.replace(TERMINAL_OSC, "")
         .replace(TERMINAL_CSI, "")
         .replace(TERMINAL_CHARSET, "")
-        .replace("\r\n", "\n")
-        .replace('\r', '\n')
+        .replace(Regex("\\r+\\n"), "\n")
         .replace("\u0007", "")
     val out = StringBuilder(cleaned.length)
+    val line = StringBuilder()
     for (ch in cleaned) {
-        if (ch == '\b') {
-            if (out.isNotEmpty() && out[out.length - 1] != '\n') out.setLength(out.length - 1)
-        } else {
-            out.append(ch)
+        when (ch) {
+            '\n' -> {
+                out.append(line).append('\n')
+                line.setLength(0)
+            }
+            '\r' -> line.setLength(0) // carriage return moves to column 0; later bytes overwrite this line
+            '\b' -> if (line.isNotEmpty()) line.setLength(line.length - 1)
+            else -> line.append(ch)
         }
     }
+    out.append(line)
     return out.toString()
 }

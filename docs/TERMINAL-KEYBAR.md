@@ -29,3 +29,10 @@
 - `terminalPlainText` 改为字符级输出：`\b` 删除前一个可见字符（不跨行、空行不动），其余 ESC/OSC/CSI/CR 清洗保持原逻辑。
 - `DshTerminalTextTest` 新增 backspace 断言（OX\bK→OK、A\n\bB→A\nB、A\b\b→空）→ 总 **57 单测**；
   仍无完整 VT 屏幕/宽字符/光标覆盖；未真机观察退格显示。
+
+## 第 205/300 轮：回车覆盖当前行（v0.315.0）
+
+- `terminalPlainText` 改逐字符行缓冲：`\r` 把当前行游标回到列0并清空当前行缓冲，后续字节覆盖本行；`\r\n` / 多个`\r`+`\n` 仍换行；
+  `\b` 删除当前行上一字符；普通`\n` 提交当前行。此前所有`\r`都当换行，进度刷新会刷成多行。
+- `DshTerminalTextTest`：更新 OSC+CR 旧期望 hello\rworld→world；新增 carriageReturnOverwrites / CRLF / 多CR+LF 断言 → **62 单测**。
+- 仍只是文本行简化模型：不处理 ANSI CSI 清行/光标左右移动、宽字符宽度、完整 VT 屏幕；未真机验证 CR 进度。

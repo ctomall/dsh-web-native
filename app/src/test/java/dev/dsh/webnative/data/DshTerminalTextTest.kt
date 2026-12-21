@@ -11,9 +11,9 @@ class DshTerminalTextTest {
     }
 
     @Test
-    fun stripsOscTitleAndCarriageReturnProgress() {
+    fun stripsOscTitleAndOverwritesCarriageReturnProgress() {
         val raw = "\u001B]0;cmd title\u001B\\hello\rworld"
-        assertEquals("hello\nworld", terminalPlainText(raw))
+        assertEquals("world", terminalPlainText(raw))
     }
 
     @Test
@@ -27,5 +27,12 @@ class DshTerminalTextTest {
         assertEquals("OK", terminalPlainText("OX\bK"))
         assertEquals("A\nB", terminalPlainText("A\n\bB"))
         assertEquals("", terminalPlainText("A\b\b"))
+    }
+
+    @Test
+    fun carriageReturnOverwritesOnlyCurrentLineAndCrLfStillStartsNextLine() {
+        assertEquals("100% done", terminalPlainText("10%\r50%\r100% done"))
+        assertEquals("A\nB", terminalPlainText("A\r\nB"))
+        assertEquals("A\nB", terminalPlainText("A\r\r\nB"))
     }
 }

@@ -4521,3 +4521,13 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未完成；goal active（204/300）。
+## 2026-12-21 · 第 205/300 轮（第 318 轮）— 终端回车覆盖当前行语义 + 单测（v0.315.0）
+
+### 本轮完成
+
+- terminalPlainText 改成当前行缓冲：\r 清空当前行再覆盖，\r\n/多\r+\n仍换行，\b删当前行上一字符；新增/更新断言 → **62单测**。
+- TERMINAL-KEYBAR/ACCEPTANCE 更新；README v0.315.0/第318轮；v0.315.0（versionCode 316）bump+CHANGELOG；assemble/lint通过。
+
+### 未做 / 限制
+
+- 未真机验CR进度；仍无ANSI清行/光标左右/宽字符/完整VT模型；未跑完整ui-smoke；goal active（205/300）。
