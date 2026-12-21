@@ -4432,7 +4432,7 @@
 ### 本轮完成
 
 - 新增 docs/CLOSEOUT-200.md：8pending不标complete；用户解除180 blocked→max200；最新v0.305/code306/run50697874591/sha c5e6a8fb；61单测；0.294debug/code295、第188轮ui-smoke16 PASS；未压缩+Deflate TIFF真机、ODS真机；QA295/302；180→196新增；环境流程。
-- README 加 CLOSEOUT-200 入口；README v0.306.0/第309轮；无代码改动；v0.306.0（versionCode 307）bump + CHANGELOG，待发版。
+- README 加 CLOSEOUT-200 入口；README v0.306.0/第309轮；无代码改动；v0.306.0（versionCode 307）已发布：workflow run `50698559361` 成功；latest manifest 0.306.0（code 307，size 11854002，sha256 192da13b…）。
 
 ### 未做 / 限制
 
