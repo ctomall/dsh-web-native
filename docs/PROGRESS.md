@@ -4437,3 +4437,13 @@
 ### 未做 / 限制
 
 - docs-only 收口；8 pending 未完成；goal active（196/200）。
+## 2026-12-21 · 复启后第 197/200 轮（第 310 轮）— 收口/交接/验收/CLOSEOUT-200 同步到最新 v0.306.0（v0.307.0，docs-only）
+
+### 本轮完成
+
+- CLOSEOUT-200/STATUS-200/STATUS-180/CLOSEOUT-180/HANDOFF/ACCEPTANCE 更新到第197轮、最新 v0.306.0/code307/run50698559361/sha 192da13b/size11854002/pub2026-12-21T00:09:59Z；goal197/200 max200。
+- README v0.307.0/第310轮；无代码改动；v0.307.0（versionCode 308）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 同步；8 pending 未完成；goal active（197/200）。

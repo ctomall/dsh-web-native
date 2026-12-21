@@ -1,4 +1,4 @@
-﻿# 继续接手快照（第 195/200 轮，2026-12-21）
+﻿# 继续接手快照（第 197/200 轮，2026-12-21）
 
 > 最短接手清单（200 轮预算版）。主进度 `PROGRESS.md`；发布/环境 `HANDOFF-2026-12-20.md`；缺口 `ACCEPTANCE-SUMMARY.md`；
 > 复验 `FINAL-VERIFICATION.md`；原 180 收口 `CLOSEOUT-180.md` / `STATUS-180.md`。
@@ -6,12 +6,12 @@
 ## 当前状态
 
 - 仓库：`C:\Users\sdkmgj\Documents\deepseek-harness\default-workspace\dsh-web-android`（main）。
-- **最新已发布：v0.304.0 / versionCode 305**（docs-only sync；tag `v0.304.0`；workflow `50697346633` 成功；
-  latest manifest 0.304.0 / code305 / size 11,854,006 / sha256 `a869194f…`）。
+- **最新已发布：v0.306.0 / versionCode 307**（docs-only CLOSEOUT-200；tag `v0.306.0`；workflow `50698559361` 成功；
+  latest manifest 0.306.0 / code307 / size 11,854,002 / sha256 `192da13b…`）。
 - 最近 app 代码：**v0.294.0**（TIFF Deflate/PackBits/Predictor2）；**v0.293.0**（只读原因文案）；**v0.291.0**（ODS 行分列）；
   v0.278 终端退格；v0.276 TIFF 未压缩；v0.274 approvedBuilds；v0.273 终端 keybar；v0.272 Registry；v0.271 readOnlyReason。
 - goal `goal-6616c633-f33d-46c6-9282-cd02a78449bc`：用户第 180 轮后说「解除受阻的目标任务」→ maxGoalRounds 180→200、resume；
-  当前 active、revision 16、roundsStarted 195、maxGoalRounds 200、armed。**8 个 pending 仍未完成，不标 complete。**
+  当前 active、revision 16、roundsStarted 197、maxGoalRounds 200、armed。**8 个 pending 仍未完成，不标 complete。**
 
 ## 质量门（当前证据）
 
