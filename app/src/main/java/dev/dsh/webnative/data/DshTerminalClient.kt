@@ -144,6 +144,25 @@ fun terminalPlainText(raw: String): String {
     fun ensureRow(index: Int) {
         while (rows.size <= index) rows.add(StringBuilder())
     }
+    fun regionBounds(): Pair<Int, Int> {
+        val top = scrollTop.coerceIn(0, rows.lastIndex)
+        val bottom = (scrollBottom ?: rows.lastIndex).coerceIn(top, rows.lastIndex)
+        return top to bottom
+    }
+    fun scrollRegionUp(count: Int) {
+        val (top, bottom) = regionBounds()
+        repeat(count.coerceIn(1, bottom - top + 1)) {
+            rows.removeAt(top)
+            rows.add(bottom, StringBuilder())
+        }
+    }
+    fun scrollRegionDown(count: Int) {
+        val (top, bottom) = regionBounds()
+        repeat(count.coerceIn(1, bottom - top + 1)) {
+            rows.removeAt(bottom)
+            rows.add(top, StringBuilder())
+        }
+    }
     var i = 0
     while (i < cleaned.length) {
         val ch = cleaned[i]
@@ -220,6 +239,26 @@ fun terminalPlainText(raw: String): String {
                         ensureRow(bottom)
                         row = row.coerceIn(0, bottom)
                     }
+                    'S' -> scrollRegionUp(arg ?: 1)
+                    'T' -> scrollRegionDown(arg ?: 1)
+                    'L' -> {
+                        val (top, bottom) = regionBounds()
+                        if (row in top..bottom) {
+                            repeat((arg ?: 1).coerceIn(1, bottom - row + 1)) {
+                                rows.removeAt(bottom)
+                                rows.add(row, StringBuilder())
+                            }
+                        }
+                    }
+                    'M' -> {
+                        val (top, bottom) = regionBounds()
+                        if (row in top..bottom) {
+                            repeat((arg ?: 1).coerceIn(1, bottom - row + 1)) {
+                                rows.removeAt(row)
+                                rows.add(bottom, StringBuilder())
+                            }
+                        }
+                    }
                     's' -> {
                         savedRow = row
                         savedCol = col
@@ -279,8 +318,7 @@ fun terminalPlainText(raw: String): String {
             '\n' -> {
                 val bottom = scrollBottom
                 if (bottom != null && row >= bottom) {
-                    val top = scrollTop.coerceIn(0, rows.size - 1)
-                    val safeBottom = bottom.coerceIn(top, rows.size - 1)
+                    val (top, safeBottom) = regionBounds()
                     rows.removeAt(top)
                     rows.add(safeBottom, StringBuilder())
                     row = safeBottom

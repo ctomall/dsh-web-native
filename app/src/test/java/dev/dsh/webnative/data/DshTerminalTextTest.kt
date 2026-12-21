@@ -80,4 +80,12 @@ class DshTerminalTextTest {
         assertEquals("1\n4\n5", terminalPlainText("1\n2\n3\u001B[2;3r\n4\n5"))
         assertEquals("1\n2\n3", terminalPlainText("1\n2\n3\u001B[2;3r"))
     }
+
+    @Test
+    fun scrollsRegionAndInsertsOrDeletesLines() {
+        assertEquals("b\nc\n", terminalPlainText("a\nb\nc\u001B[S"))
+        assertEquals("\na\nb", terminalPlainText("a\nb\nc\u001B[T"))
+        assertEquals("a\n\nb", terminalPlainText("a\nb\nc\u001B[2;1H\u001B[L"))
+        assertEquals("a\nc\n", terminalPlainText("a\nb\nc\u001B[2;1H\u001B[M"))
+    }
 }

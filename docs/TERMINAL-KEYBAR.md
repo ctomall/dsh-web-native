@@ -76,3 +76,9 @@
   保存/恢复主屏 scrollTop/scrollBottom，alt 屏幕滚动区重置。
 - `DshTerminalTextTest` 新增 scrollRegionKeepsLinesOutsideRegionAndScrollsInsideIt（2断言）→ **69 单测**；未真机验证；未实现 L/M 插入删除行、
   scroll up/down CSI S/T、宽字符等。
+
+## 第 229/300 轮：CSI S/T 滚屏与 L/M 插删行（v0.340.0）
+
+- `terminalPlainText` 新增 `CSI S n`（区域上滚n）、`T n`（区域下滚n）、`L n`（在游标行插n空行，区域内）、`M n`（删除游标行起n行）
+  基于滚动区域 top/bottom，操作空行区；默认区域为当前 rows。
+- `DshTerminalTextTest` 新增 scrollsRegionAndInsertsOrDeletesLines（4断言）→ **70 单测**；未真机验证；仍缺宽字符宽度/更多VT/终端输入交互等。

@@ -4776,3 +4776,13 @@
 ### 未做 / 限制
 
 - docs-only 回归记录；8 pending；goal active（228/300）。
+## 2026-12-21 · 第 229/300 轮（第 343 轮）— 终端滚屏/插删行 CSI S,T,L,M（v0.340.0）
+
+### 本轮完成
+
+- terminalPlainText新增regionBounds/scrollRegionUp/Down与CSI S/T/L/M；基于滚动区域，默认当前rows。
+- DshTerminalTextTest新增1（4断言）→ **70单测**；TERMINAL-KEYBAR/ACCEPTANCE更新；README v0.340.0/第343轮；v0.340.0（versionCode 341）bump+CHANGELOG；assemble/lint。
+
+### 未做 / 限制
+
+- 未真机验滚屏/插删行；仍缺宽字符宽度/更多VT/真机ANSI；未跑完整ui-smoke；goal active（229/300）。
