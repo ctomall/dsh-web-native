@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.421.0 — 2026-12-21
+
+- 终端纯文本：有效UTF-16代理对emoji占两列，光标/覆盖半格修复与\b整对删除；新增1条单测（总82）。
+
 ## v0.420.0 — 2026-12-21
 
 - DeepSeek 导入 UI：上传/导入期间显示LinearProgressIndicator进度条（上传小数百分比一位；Host progress n/K），结束后隐藏旧进度文本；真机384MiB截图+9.1% dump；取消后回OK；ui-smoke16。

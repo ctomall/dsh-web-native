@@ -1,4 +1,4 @@
-# 终端纯文本：双宽字符占两列（v0.413.0，第 301 轮）
+﻿# 终端纯文本：双宽字符占两列（v0.413.0，第 301 轮）
 
 ## 改动
 
@@ -26,3 +26,8 @@
 - 仍只是去 ANSI 的纯文本近似，不是完整终端模拟器；**没有真机 ANSI 宽字符实测**（仅 JVM 单测）。
 - 代理对 emoji、零宽/组合标记/变体选择符、宽字符输入法预编辑未按 wcwidth 完整处理；未处理 DECAWM 自动换行回绕。
 - 「wide char」此前 gap-terminal 的宽字符宽度子项部分完成；完整 VT、光标/回滚、真机核对等仍在 gap-terminal pending。
+## v0.421.0 第 309 轮：代理对 emoji 两格与半格修复
+
+- `terminalPlainText` 遇到有效 UTF-16 高/低代理对（如 😀 U+1F600）按两列写入两个 code unit，光标 col+=2；`normalizeTerminalWideCells` 识别有效代理对，孤立高/低代理变空格；`\b` 删除整对代理。
+- 新 `DshTerminalTextTest.surrogatePairEmojiOccupiesTwoCellsAndRepairsHalfOverwrites`：emoji+`1D` 写 X→` X`；`a😀b` `3G` 命中低代理→`a Xb`；emoji 后 `\bX`→`X`。总单测 **81→82**（DshTerminalTextTest17）。
+- 仍不完整：组合标记/变体选择符/零宽字符仍非零宽；emoji 的 EastAsianWidth/WCWidth 分类（部分 emoji 实际宽1或2）未细分；DECAWM 自动换行/完整 VT 未做；未真机 ANSI emoji 核对。

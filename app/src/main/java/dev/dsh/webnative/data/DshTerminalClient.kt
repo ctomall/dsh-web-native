@@ -143,6 +143,15 @@ private fun normalizeTerminalWideCells(line: StringBuilder) {
         if (ch == TERMINAL_WIDE_CONTINUATION) {
             line.setCharAt(i, ' ')
             i++
+        } else if (Character.isHighSurrogate(ch)) {
+            if (i + 1 < line.length && Character.isLowSurrogate(line[i + 1])) i += 2
+            else {
+                line.setCharAt(i, ' ')
+                i++
+            }
+        } else if (Character.isLowSurrogate(ch)) {
+            line.setCharAt(i, ' ')
+            i++
         } else if (isTerminalWideChar(ch) && i + 1 < line.length && line[i + 1] == TERMINAL_WIDE_CONTINUATION) {
             i += 2
         } else if (isTerminalWideChar(ch)) {
@@ -363,7 +372,11 @@ fun terminalPlainText(raw: String): String {
             '\r' -> col = 0 // carriage return only moves left; following bytes overwrite the line
             '\b' -> if (col > 0) {
                 val line = rows[row]
-                if (col >= 2 && col - 1 < line.length &&
+                if (col >= 2 && col - 1 < line.length && Character.isLowSurrogate(line[col - 1]) &&
+                    Character.isHighSurrogate(line[col - 2])) {
+                    line.delete(col - 2, col)
+                    col -= 2
+                } else if (col >= 2 && col - 1 < line.length &&
                     line[col - 1] == TERMINAL_WIDE_CONTINUATION && isTerminalWideChar(line[col - 2])) {
                     line.delete(col - 2, col)
                     col -= 2
@@ -374,8 +387,16 @@ fun terminalPlainText(raw: String): String {
             }
             else -> {
                 val line = rows[row]
+                val codePoint = Character.codePointAt(cleaned, i)
+                val charCount = Character.charCount(codePoint)
                 while (line.length < col) line.append(' ')
-                if (isTerminalWideChar(ch)) {
+                if (charCount == 2) {
+                    if (col < line.length) line.setCharAt(col, ch) else line.append(ch)
+                    val low = cleaned[i + 1]
+                    if (col + 1 < line.length) line.setCharAt(col + 1, low) else line.append(low)
+                    col += 2
+                    i++
+                } else if (isTerminalWideChar(ch)) {
                     if (col < line.length) line.setCharAt(col, ch) else line.append(ch)
                     if (col + 1 < line.length) line.setCharAt(col + 1, TERMINAL_WIDE_CONTINUATION)
                     else line.append(TERMINAL_WIDE_CONTINUATION)

@@ -115,4 +115,13 @@ class DshTerminalTextTest {
         assertEquals(" ", terminalPlainText("汉X\u001B[2D\u001B[K"))
         assertEquals("a b", terminalPlainText("a汉b\u001B[2D\u001B[P"))
     }
+
+    @Test
+    fun surrogatePairEmojiOccupiesTwoCellsAndRepairsHalfOverwrites() {
+        val emoji = "\uD83D\uDE00"
+        assertEquals("${emoji}X", terminalPlainText("${emoji}X"))
+        assertEquals(" X", terminalPlainText("${emoji}\u001B[1DX"))
+        assertEquals("a Xb", terminalPlainText("a${emoji}b\u001B[3GX"))
+        assertEquals("X", terminalPlainText("${emoji}\bX"))
+    }
 }
