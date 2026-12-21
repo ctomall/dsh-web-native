@@ -5100,7 +5100,7 @@
 ### 本轮完成
 
 - 下载v0.370.0 APK size11,886,770→SHA256 c3ada832…与manifest一致；aapt2 code371/0.370.0/compile36；apksigner证书dbcdeaef…；QA-370.md。
-- README 加入口；README v0.371.0/第374轮；无代码改动；v0.371.0（versionCode 372）bump + CHANGELOG，待发版。
+- README 加入口；README v0.371.0/第374轮；无代码改动；v0.371.0（versionCode 372）已发布：workflow run `50762555160` 成功；latest manifest 0.371.0（code 372，size 11886770，sha256 4d4bd27c…）。
 
 ### 未做 / 限制
 
