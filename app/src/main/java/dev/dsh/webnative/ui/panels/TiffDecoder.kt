@@ -79,9 +79,15 @@ private fun parseTiff(data: ByteArray): TiffImage {
     val samples = tags[277]?.firstOrNull()?.toInt() ?: 1
     require(samples in 1..4) { "unsupported sample count" }
     val bits = tags[258]
-    require(bits != null && bits.size >= samples && bits.all { it == 8L }) { "only 8-bit TIFF unsupported" }
+    require(
+        bits != null && bits.size >= samples &&
+            (bits.all { it == 8L } || (samples == 1 && bits.all { it == 16L })),
+    ) { "only 8-bit or grayscale 16-bit TIFF is supported" }
+    val bytesPerSample = if (bits[0] == 16L) 2 else 1
     val photometric = tags[262]?.firstOrNull()?.toInt() ?: 1
     require(photometric in 0..3) { "unsupported photometric" }
+    if (bytesPerSample == 2) require(photometric == 0 || photometric == 1) { "16-bit TIFF supports grayscale only" }
+    if (bytesPerSample == 2) require(predictor == 1) { "16-bit TIFF predictor unsupported" }
     if (photometric == 2) require(samples == 3 || samples == 4) { "RGB needs 3/4 samples" }
     if (photometric == 3) require(samples == 1) { "palette TIFF needs one sample" }
     val colorMap = if (photometric == 3) {
@@ -95,7 +101,7 @@ private fun parseTiff(data: ByteArray): TiffImage {
     val stripOffsets = tags[273] ?: error("missing strips")
     val stripCounts = tags[279] ?: error("missing strip sizes")
     require(stripOffsets.size == stripCounts.size) { "strip table mismatch" }
-    val rowBytes = width * samples
+    val rowBytes = width * samples * bytesPerSample
     val total = rowBytes * height
     val raw = ByteArray(total)
     var copied = 0
@@ -128,7 +134,7 @@ private fun parseTiff(data: ByteArray): TiffImage {
 
     val pixels = IntArray(width * height)
     for (i in pixels.indices) {
-        val o = i * samples
+        val o = i * samples * bytesPerSample
         val a: Int
         var r: Int
         var g: Int
@@ -145,7 +151,12 @@ private fun parseTiff(data: ByteArray): TiffImage {
             b = (colorMap[512 + index].toInt() and 0xffff) ushr 8
             a = 0xff
         } else {
-            val sample = raw[o].toInt() and 0xff
+            val sample = if (bytesPerSample == 2) {
+                val first = raw[o].toInt() and 0xff
+                val second = raw[o + 1].toInt() and 0xff
+                val value16 = if (order == ByteOrder.LITTLE_ENDIAN) (second shl 8) or first else (first shl 8) or second
+                value16 ushr 8
+            } else raw[o].toInt() and 0xff
             // PhotometricInterpretation 0 = WhiteIsZero: invert it for ARGB display.
             val gray = if (photometric == 0) 255 - sample else sample
             r = gray

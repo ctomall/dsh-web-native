@@ -5605,3 +5605,9 @@
 
 - terminalPlainText when新增'\t'：next=((col/8)+1)*8；columns>0取min(next,columns)，补空格到target、col=target；与DECAWM配合cols8 a\tb→a+7空格换行b，cols20 12345678\tx→8空格x。
 - DshTerminalTextTest新增tabAdvancesToEightColumnStopsAndClipsAtWidth 4断言；总84→85；testDebugUnitTest(85)/assembleDebug/lintDebug通过；安装v0.426.0-debug/code427后首次ui-smoke因参考Host（53999）长时间后已停而死失败，改用 `D:\deepseek\DeepSeek Harness.exe` 的 ELECTRON_RUN_AS_NODE 运行打包CLI重启Host（旧wrapper指向已不存在的node/asar路径，已修F:\dsh-app\.tmp\refhost-start-with-pnpm.ps1）→重跑 ui-smoke 16 PASS行/exit0（terminal含换行/Tab）。更新TERMINAL-WIDE-CHARS/ACCEPTANCE/README/CHANGELOG；v0.426.0（versionCode 427）已发布：workflow run `50929465065` 成功；latest manifest 0.426.0（code 427，size 11886774，sha256 af72f02c…）；bump。仍缺自定义tabstop/HTS/TBC/组合零宽/完整VT。
+## 2026-12-22 · 第 315 轮（第 429 轮）— TIFF 16-bit 灰度支持（v0.427.0）
+
+### 本轮完成
+
+- TiffDecoder BitsPerSample接受 samples1全16；bytesPerSample=if16 then2；16-bit仅photometric0/1、predictor须1；rowBytes=width*samples*bps；读取strip解压同旧；灰度样本按文件字节序取高8位，whiteiszero invert照常；r/g/b/a仍8位输出。
+- TiffCompressionTest helper新增bitDepth（inline tags bits），新单测decodesSixteenBitLittleEndianGrayscale（2×1 0/65535→黑/白），总85→86；testDebugUnitTest(86)/assembleDebug/lintDebug通过；更新TIFF-PREVIEW/ACCEPTANCE/README/CHANGELOG；v0.427.0（versionCode 428）bump。无新真机截图/uismoke。

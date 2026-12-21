@@ -69,3 +69,8 @@
 - 新单测 `TiffCompressionTest.unpremultipliesAssociatedAlphaButKeepsUnassociatedSamples`：原色(51,102,153,85)预乘为(17,34,51,85)
   → ExtraSamples=1 得 `0x55336699`；ExtraSamples=2 保持 `0x55112233`。总单测 **82→83**。
 - 验证：JVM 83单测/assembleDebug/lintDebug通过；无新真机截图；仍缺 16-bit、JPEG/CMYK/tiled/多页、alpha 仅做8-bit chunky RGBA/灰度。
+## 第 315 轮：16-bit 灰度 TIFF（v0.427.0）
+
+- `TiffDecoder` 放宽 BitsPerSample：8-bit 原有路径保留下，新增 samples=1、BitsPerSample=16、photometric=0/1 的灰度；strip 解压/重复逻辑不变，rowBytes 按 `bytesPerSample=2` 计算，样本按文件字节序取高8位转ARGB；16-bit 暂要求 predictor=1（LZW/Deflate/PackBits可走，水平预测器2不适用16-bit）。
+- 新 `TiffCompressionTest.decodesSixteenBitLittleEndianGrayscale`：2×1 little-endian 值0/65535→ARGB ff000000/ffffffff；总单测 **85→86**。
+- 验证：JVM 86单测/assembleDebug/lintDebug通过；无新真机截图；仍缺 16-bit RGB/带alpha/预测器2、JPEG/CMYK/tiled/多页。

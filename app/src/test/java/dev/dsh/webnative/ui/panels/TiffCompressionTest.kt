@@ -22,6 +22,7 @@ class TiffCompressionTest {
         samples: Int = 3,
         colorMap: ShortArray? = null,
         extraSamples: Int? = null,
+        bitDepth: Int = 8,
     ): ByteArray {
         val entries = 9 + (if (predictor == 1) 0 else 1) + (if (orientation == null) 0 else 1) +
             (if (colorMap == null) 0 else 1) + (if (extraSamples == null) 0 else 1)
@@ -39,7 +40,7 @@ class TiffCompressionTest {
         }
         shortEntry(256, width); shortEntry(257, height)
         if (samples <= 2) {
-            shortEntry(258, 8)
+            shortEntry(258, bitDepth)
         } else {
             b.putShort(258); b.putShort(3); b.putInt(samples); b.putInt(bitsOffset)
         }
@@ -52,7 +53,7 @@ class TiffCompressionTest {
         if (orientation != null) shortEntry(274, orientation)
         if (extraSamples != null) shortEntry(338, extraSamples)
         b.putInt(0)
-        b.position(bitsOffset); repeat(samples) { b.putShort(8) }
+        b.position(bitsOffset); repeat(samples) { b.putShort(bitDepth.toShort()) }
         if (colorMap != null) {
             b.position(colorMapOffset)
             colorMap.forEach { b.putShort(it) }
@@ -139,5 +140,16 @@ class TiffCompressionTest {
         )
         assertNotNull(straight)
         assertEquals(0x55112233, straight!!.pixels[0])
+    }
+
+    @Test
+    fun decodesSixteenBitLittleEndianGrayscale() {
+        val strip = byteArrayOf(0, 0, 255.toByte(), 255.toByte())
+        val image = decodeTiffArgb(
+            tiff(1, strip, width = 2, samples = 1, photometric = 1, bitDepth = 16),
+        )
+        assertNotNull(image)
+        assertEquals(2, image!!.width)
+        assertArrayEquals(intArrayOf(0xff000000.toInt(), 0xffffffff.toInt()), image.pixels)
     }
 }
