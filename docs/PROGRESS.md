@@ -4894,7 +4894,7 @@
 ### 本轮完成
 
 - CLOSEOUT/STATUS/HANDOFF/ACCEPTANCE同步最新v0.350.0/code351/run50741311473/sha e2f504d9/size11870386/pub2026-12-21T06:18:44Z；记录v0.347 Agent预设模式说明/如何使用Dialog真机、v0.349模型标题折叠真机、v0.348/v0.350两次16 PASS冒烟；goal240/300。
-- README v0.351.0/第354轮；无代码改动；v0.351.0（versionCode 352）bump + CHANGELOG，待发版。
+- README v0.351.0/第354轮；无代码改动；v0.351.0（versionCode 352）已发布：workflow run `50742103584` 成功；latest manifest 0.351.0（code 352，size 11870386，sha256 e1a6779d…）。
 
 ### 未做 / 限制
 
