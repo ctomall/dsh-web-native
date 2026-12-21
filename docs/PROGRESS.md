@@ -4879,3 +4879,13 @@
 ### 未做 / 限制
 
 - 仅本地折叠显示，不写Host配置；未跑完整ui-smoke；8pending；goal active（238/300）。
+## 2026-12-21 · 第 239/300 轮（第 353 轮）— v0.349 debug 模型折叠后 UI 冒烟回归（v0.350.0，docs-only）
+
+### 本轮完成
+
+- 安装 v0.349.0-debug/code350 到 emulator-5556，重跑 node tools\ui-smoke.mjs → **16 PASS行 / UI-SMOKE PASSED exit0**；模型标题折叠改动后无UI回归。
+- 71单测/lint/build保持；README v0.350.0/第353轮；无代码改动；v0.350.0（versionCode 351）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 回归记录；8 pending；goal active（239/300）。
