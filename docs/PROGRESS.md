@@ -5591,4 +5591,4 @@
 ### 本轮完成
 
 - TiffDecoder INTERESTING_TAGS加338；extraSamples=1且a>0<255时 RGB去预乘 round(c*255/a) cap255，a0 RGB0；extraSamples=2/缺失保持原样本。像素分支r/g/b改var。
-- TiffCompressionTest helper新增extraSamples inline tag338；新单测unpremultipliesAssociatedAlphaButKeepsUnassociatedSamples（(51,102,153,85)预乘(17,34,51,85)→0x55336699；unassociated保持0x55112233），总82→83；testDebugUnitTest/assembleDebug/lintDebug通过。更新TIFF-PREVIEW/ACCEPTANCE/CHANGELOG/README；v0.424.0（versionCode 425）bump；无新真机截图。
+- TiffCompressionTest helper新增extraSamples inline tag338；新单测unpremultipliesAssociatedAlphaButKeepsUnassociatedSamples（(51,102,153,85)预乘(17,34,51,85)→0x55336699；unassociated保持0x55112233），总82→83；testDebugUnitTest/assembleDebug/lintDebug通过。更新TIFF-PREVIEW/ACCEPTANCE/CHANGELOG/README；v0.424.0（versionCode 425）已发布：workflow run `50852943045` 成功；latest manifest 0.424.0（code 425，size 11886774，sha256 6b3bd729…）；bump；无新真机截图。
