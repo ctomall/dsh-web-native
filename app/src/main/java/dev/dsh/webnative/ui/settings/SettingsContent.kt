@@ -1430,9 +1430,14 @@ private fun ProviderModelsSection(
     onDeleteModel: (String) -> Unit,
     onAddModel: () -> Unit,
 ) {
+    var expanded by remember { mutableStateOf(true) }
     Column(Modifier.fillMaxWidth().padding(top = 12.dp)) {
         Row(
-            modifier = Modifier.height(28.dp).clip(RoundedCornerShape(8.dp)).clickable {}.padding(start = 4.dp, end = 2.dp),
+            modifier = Modifier
+                .height(28.dp)
+                .clip(RoundedCornerShape(8.dp))
+                .clickable { expanded = !expanded }
+                .padding(start = 4.dp, end = 2.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text("模型", color = DshColors.labelPrimary, fontSize = 13.sp, lineHeight = 20.sp, fontWeight = FontWeight.Medium)
@@ -1441,38 +1446,40 @@ private fun ProviderModelsSection(
                 DshIcons.chevronDownOutlineRegular,
                 contentDescription = null,
                 tint = DshColors.labelPrimary,
-                modifier = Modifier.size(14.dp),
+                modifier = Modifier.size(14.dp).graphicsLayer { rotationZ = if (expanded) 0f else -90f },
             )
         }
-        Spacer(Modifier.height(12.dp))
-        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            models.forEach { id ->
-                ModelEntryRow(id, enabled = !busy, onDelete = { onDeleteModel(id) })
+        if (expanded) {
+            Spacer(Modifier.height(12.dp))
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                models.forEach { id ->
+                    ModelEntryRow(id, enabled = !busy, onDelete = { onDeleteModel(id) })
+                }
             }
-        }
-        if (notice != null) {
-            Spacer(Modifier.height(6.dp))
-            Text(
-                notice,
-                color = if (notice.contains("失败")) DshColors.error else DshColors.labelSecondary,
-                fontSize = 12.sp,
-                lineHeight = 18.sp,
-            )
-        }
-        Spacer(Modifier.height(16.dp))
-        Box(
-            modifier = Modifier
-                .width(90.dp)
-                .height(32.dp)
-                .clip(RoundedCornerShape(12.dp))
-                .border(1.dp, DshColors.borderL3, RoundedCornerShape(12.dp))
-                .clickable(onClick = onAddModel),
-            contentAlignment = Alignment.Center,
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(DshIcons.plusOutlineMedium, contentDescription = null, tint = DshColors.labelPrimary, modifier = Modifier.size(14.dp))
-                Spacer(Modifier.width(6.dp))
-                Text("添加模型", color = DshColors.labelPrimary, fontSize = 12.sp, lineHeight = 18.sp)
+            if (notice != null) {
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    notice,
+                    color = if (notice.contains("失败")) DshColors.error else DshColors.labelSecondary,
+                    fontSize = 12.sp,
+                    lineHeight = 18.sp,
+                )
+            }
+            Spacer(Modifier.height(16.dp))
+            Box(
+                modifier = Modifier
+                    .width(90.dp)
+                    .height(32.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .border(1.dp, DshColors.borderL3, RoundedCornerShape(12.dp))
+                    .clickable(onClick = onAddModel),
+                contentAlignment = Alignment.Center,
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(DshIcons.plusOutlineMedium, contentDescription = null, tint = DshColors.labelPrimary, modifier = Modifier.size(14.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text("添加模型", color = DshColors.labelPrimary, fontSize = 12.sp, lineHeight = 18.sp)
+                }
             }
         }
     }

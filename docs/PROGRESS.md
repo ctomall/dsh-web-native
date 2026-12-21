@@ -4868,3 +4868,14 @@
 ### 未做 / 限制
 
 - docs-only 回归记录；8 pending；goal active（237/300）。
+## 2026-12-21 · 第 238/300 轮（第 352 轮）— 模型列表折叠标题（v0.349.0）
+
+### 本轮完成
+
+- ProviderModelsSection「模型」标题从no-op改可折叠：expanded remember，隐藏/显示模型行+删除按钮+notice+添加模型；chevron旋转。
+- 真机：设置→模型 tab初始3行；点标题→dump仅余标题；截图model-section-collapsed-1080.png；再点展开3行恢复；重启。
+- 新增 MODEL-COLLAPSE.md；README v0.349.0/第352轮+链接；v0.349.0（versionCode 350）bump+CHANGELOG；71单测/assemble/lint。
+
+### 未做 / 限制
+
+- 仅本地折叠显示，不写Host配置；未跑完整ui-smoke；8pending；goal active（238/300）。
