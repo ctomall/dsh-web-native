@@ -5120,7 +5120,7 @@
 ### 本轮完成
 
 - docs/FINAL-VERIFICATION.md 顶部新复验：HEAD f20dbdd/tagv0.372.0 clean；已安装debug v0.367.0-debug/code368；导入改动后 UI smoke16 PASS；71单测；QA-370；latest0.372.0；v0.368 ZIP导入真机成功证据；TIFF/ODS/设置最新证据；8pending未完成、goal262/300。
-- README v0.373.0/第376轮；无代码改动；v0.373.0（versionCode 374）bump + CHANGELOG，待发版。
+- README v0.373.0/第376轮；无代码改动；v0.373.0（versionCode 374）已发布：workflow run `50764384386` 成功；latest manifest 0.373.0（code 374，size 11886770，sha256 8a99cad9…）。
 
 ### 未做 / 限制
 
