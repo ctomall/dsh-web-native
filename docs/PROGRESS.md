@@ -5537,5 +5537,5 @@
 
 - DshApiClient.deepseekImportArchive新增onUpload(sent,total)，流式复制时累计sent，shouldReportUploadProgress节流首块/约每1MiB/末块；回调经Main→SettingsContent importUploaded。UI busy显示「正在上传 ZIP…N%（sent/total字节）」/「ZIP已上传，等待Host处理…」，开始选新文件重置。
 - 新 UploadProgress.kt + UploadProgressTest 2条（总77→79）；真机安装含改动debug→设置导入选11B假ZIP→Host原错误不readable ZIP；logcat upload progress reported 11/11 bytes，确认onUpload末块触发。中途百分比未截图；验证后回OK。
-- 新增 IMPORT-UPLOAD-PROGRESS.md；DEEPSEEK-IMPORT/ACCEPTANCE/README更新；v0.416.0（versionCode 417）bump+CHANGELOG；testDebugUnitTest(79)/assembleDebug/lintDebug通过；安装0.415debug/code416含改动后ui-smoke首次more-menu失败（会话增多后固定500ms未等到菜单），手测菜单可开，改ui-smoke用waitForDump(3s)后重跑16 PASS行/exit0。
+- 新增 IMPORT-UPLOAD-PROGRESS.md；DEEPSEEK-IMPORT/ACCEPTANCE/README更新；v0.416.0（versionCode 417）已发布：workflow run `50837539939` 成功；latest manifest 0.416.0（code 417，size 11886770，sha256 059e5f52…）；testDebugUnitTest(79)/assembleDebug/lintDebug通过；安装0.415debug/code416含改动后ui-smoke首次more-menu失败（会话增多后固定500ms未等到菜单），手测菜单可开，改ui-smoke用waitForDump(3s)后重跑16 PASS行/exit0。
 - 仍缺：上传取消、账号导入、添加工作区；gap-settings pending。
