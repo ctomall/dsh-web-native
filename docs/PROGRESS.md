@@ -4566,7 +4566,7 @@
 ### 本轮完成
 
 - CLOSEOUT/STATUS/HANDOFF/ACCEPTANCE同步最新 v0.318.0/code319/run50713641000/sha1319122b/size11854006/pub2026-12-21T02:25:28Z；记录v0.315 CR覆盖、v0.317 CSI K/G/C/D（63单测）、0.316/0.318两次16 PASS冒烟回归；goal209/300。
-- README v0.319.0/第322轮；无代码改动；v0.319.0（versionCode 320）bump + CHANGELOG，待发版。
+- README v0.319.0/第322轮；无代码改动；v0.319.0（versionCode 320）已发布：workflow run `50714370238` 成功；latest manifest 0.319.0（code 320，size 11854006，sha256 e558487e…）。
 
 ### 未做 / 限制
 
