@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.424.0 — 2026-12-22
+
+- TIFF：读取ExtraSamples tag338，关联(premultiplied) alpha去预乘转Android直通ARGB；unassociated保持。新增1条单测（总83）。
+
 ## v0.423.0 — 2026-12-22
 
 - Agent预设tab「让Agent帮我创建预设模式」从no-op改为预填草稿并打开新任务Home（不自动发送/不直接改预设）；真机EditText验证提示全文+截图。

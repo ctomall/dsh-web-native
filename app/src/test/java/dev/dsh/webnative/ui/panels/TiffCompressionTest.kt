@@ -21,9 +21,10 @@ class TiffCompressionTest {
         photometric: Int = 2,
         samples: Int = 3,
         colorMap: ShortArray? = null,
+        extraSamples: Int? = null,
     ): ByteArray {
         val entries = 9 + (if (predictor == 1) 0 else 1) + (if (orientation == null) 0 else 1) +
-            (if (colorMap == null) 0 else 1)
+            (if (colorMap == null) 0 else 1) + (if (extraSamples == null) 0 else 1)
         val bitsOffset = 8 + 2 + entries * 12 + 4
         val colorMapOffset = bitsOffset + samples * 2
         val stripOffset = if (colorMap == null) bitsOffset + 8 else colorMapOffset + colorMap.size * 2
@@ -49,6 +50,7 @@ class TiffCompressionTest {
         }
         if (predictor != 1) shortEntry(317, predictor)
         if (orientation != null) shortEntry(274, orientation)
+        if (extraSamples != null) shortEntry(338, extraSamples)
         b.putInt(0)
         b.position(bitsOffset); repeat(samples) { b.putShort(8) }
         if (colorMap != null) {
@@ -121,5 +123,21 @@ class TiffCompressionTest {
         assertNotNull(image)
         assertEquals(2, image!!.width)
         assertArrayEquals(intArrayOf(0xffff0000.toInt(), 0xff00ff00.toInt()), image.pixels)
+    }
+
+    @Test
+    fun unpremultipliesAssociatedAlphaButKeepsUnassociatedSamples() {
+        // Premultiplied original (51,102,153,85) -> stored (17,34,51,85).
+        val premultiplied = byteArrayOf(17, 34, 51, 85)
+        val associated = decodeTiffArgb(
+            tiff(1, premultiplied, width = 1, samples = 4, extraSamples = 1),
+        )
+        assertNotNull(associated)
+        assertEquals(0x55336699, associated!!.pixels[0])
+        val straight = decodeTiffArgb(
+            tiff(1, premultiplied, width = 1, samples = 4, extraSamples = 2),
+        )
+        assertNotNull(straight)
+        assertEquals(0x55112233, straight!!.pixels[0])
     }
 }

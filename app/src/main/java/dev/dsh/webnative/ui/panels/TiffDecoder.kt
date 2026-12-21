@@ -91,6 +91,7 @@ private fun parseTiff(data: ByteArray): TiffImage {
     } else null
     val planar = tags[284]?.firstOrNull()?.toInt() ?: 1
     require(planar == 1) { "planar TIFF unsupported" }
+    val extraSamples = tags[338]?.firstOrNull()?.toInt() ?: 0
     val stripOffsets = tags[273] ?: error("missing strips")
     val stripCounts = tags[279] ?: error("missing strip sizes")
     require(stripOffsets.size == stripCounts.size) { "strip table mismatch" }
@@ -129,9 +130,9 @@ private fun parseTiff(data: ByteArray): TiffImage {
     for (i in pixels.indices) {
         val o = i * samples
         val a: Int
-        val r: Int
-        val g: Int
-        val b: Int
+        var r: Int
+        var g: Int
+        var b: Int
         if (photometric == 2) {
             r = raw[o].toInt() and 0xff
             g = raw[o + 1].toInt() and 0xff
@@ -151,6 +152,18 @@ private fun parseTiff(data: ByteArray): TiffImage {
             g = r
             b = r
             a = if (samples == 2) raw[o + 1].toInt() and 0xff else 0xff
+        }
+        if (extraSamples == 1) {
+            // ExtraSamples=1 means associated (premultiplied) alpha; Android ARGB is straight.
+            if (a == 0) {
+                r = 0
+                g = 0
+                b = 0
+            } else if (a < 255) {
+                r = ((r * 255 + a / 2) / a).coerceAtMost(255)
+                g = ((g * 255 + a / 2) / a).coerceAtMost(255)
+                b = ((b * 255 + a / 2) / a).coerceAtMost(255)
+            }
         }
         pixels[i] = (a shl 24) or (r shl 16) or (g shl 8) or b
     }
@@ -245,4 +258,4 @@ private fun unpackTiffLzw(data: ByteArray, offset: Int, length: Int): ByteArray 
     return out.toByteArray()
 }
 
-private val INTERESTING_TAGS = setOf(256, 257, 258, 259, 262, 273, 274, 277, 278, 279, 284, 317, 320)
+private val INTERESTING_TAGS = setOf(256, 257, 258, 259, 262, 273, 274, 277, 278, 279, 284, 317, 320, 338)

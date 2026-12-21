@@ -63,3 +63,9 @@
 - `TiffDecoder` 新增 photometric=3 调色板 TIFF：tag320 ColorMap（3×256 个16bit值）按样本索引0..255映射到 RGB（高8位），样本数必须1、BitsPerSample 全8。
 - `TiffCompressionTest.decodesPaletteColorMapIndices`：2×1索引0/1的palette红/绿像素→ARGB ffff0000/ff00ff00；总单测 **80→81**。
 - 验证：JVM 81单测、assembleDebug、lintDebug 通过。第310轮真机补验：Pillow 生成 160×96 mode P palette TIFF `tiffpaletteprobe.tif`（17030B，tag262=3，ColorMap768）放 host default-workspace→右栏搜索打开→dump「图片预览：tiffpaletteprobe.tif」「17030 字节 · 160×96」；截图 `tiff-palette-preview-1080.png`；已删 probe 并重启。仍缺 16bit palette、JPEG/CMYK/tiled/多页。
+## 第 312 轮：ExtraSamples 关联 alpha 去预乘（v0.424.0）
+
+- `TiffDecoder` 新增 tag338 ExtraSamples：值为1（associated/premultiplied alpha）时输出前将 RGB 去预乘 `c*255/a`（四舍五入、封顶255，a=0时RGB置0），转成 Android ARGB 直通 alpha；值2（unassociated）或缺失保持原样本。
+- 新单测 `TiffCompressionTest.unpremultipliesAssociatedAlphaButKeepsUnassociatedSamples`：原色(51,102,153,85)预乘为(17,34,51,85)
+  → ExtraSamples=1 得 `0x55336699`；ExtraSamples=2 保持 `0x55112233`。总单测 **82→83**。
+- 验证：JVM 83单测/assembleDebug/lintDebug通过；无新真机截图；仍缺 16-bit、JPEG/CMYK/tiled/多页、alpha 仅做8-bit chunky RGBA/灰度。

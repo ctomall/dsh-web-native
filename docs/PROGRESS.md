@@ -5586,3 +5586,9 @@
 
 - SettingsContent：PRESET_AGENT_PROMPT常量；AgentPresetsTab新增onAskAgent；底部「让Agent帮我创建预设模式」clickable{}→onStateChange(state.withDraft(prompt).openHome())，进入新任务Home并预填输入框，不自动发送不自动写入预设。
 - 真机：设置→Agent预设tab→滚到底tap该按钮@[312,2250]→dump EditText完整提示（请帮我创建…非默认预设…），Home显示访问模式/发送消息；截图preset-agent-prompt-1080.png；重启后回OK且输入框空（草稿未持久）。82单测/lint通过；v0.423.0（versionCode 424）已发布：workflow run `50851863715` 成功；latest manifest 0.423.0（code 424，size 11886774，sha256 5704b046…）；安装含改动debug后 `node tools\ui-smoke.mjs`→16 PASS行/exit0；仍无真正预设编辑器。
+## 2026-12-22 · 第 312 轮（第 426 轮）— TIFF 关联 alpha 去预乘（v0.424.0）
+
+### 本轮完成
+
+- TiffDecoder INTERESTING_TAGS加338；extraSamples=1且a>0<255时 RGB去预乘 round(c*255/a) cap255，a0 RGB0；extraSamples=2/缺失保持原样本。像素分支r/g/b改var。
+- TiffCompressionTest helper新增extraSamples inline tag338；新单测unpremultipliesAssociatedAlphaButKeepsUnassociatedSamples（(51,102,153,85)预乘(17,34,51,85)→0x55336699；unassociated保持0x55112233），总82→83；testDebugUnitTest/assembleDebug/lintDebug通过。更新TIFF-PREVIEW/ACCEPTANCE/CHANGELOG/README；v0.424.0（versionCode 425）bump；无新真机截图。
