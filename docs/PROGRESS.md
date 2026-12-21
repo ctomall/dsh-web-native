@@ -4889,3 +4889,13 @@
 ### 未做 / 限制
 
 - docs-only 回归记录；8 pending；goal active（239/300）。
+## 2026-12-21 · 第 240/300 轮（第 354 轮）— 预设说明Dialog/模型折叠/0.350回归进展同步到收口交接（v0.351.0，docs-only）
+
+### 本轮完成
+
+- CLOSEOUT/STATUS/HANDOFF/ACCEPTANCE同步最新v0.350.0/code351/run50741311473/sha e2f504d9/size11870386/pub2026-12-21T06:18:44Z；记录v0.347 Agent预设模式说明/如何使用Dialog真机、v0.349模型标题折叠真机、v0.348/v0.350两次16 PASS冒烟；goal240/300。
+- README v0.351.0/第354轮；无代码改动；v0.351.0（versionCode 352）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 同步；8 pending 未完成；goal active（240/300）。
