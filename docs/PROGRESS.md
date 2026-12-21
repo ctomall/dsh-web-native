@@ -5501,7 +5501,7 @@
 
 - CLOSEOUT-300改为第300/300轮最终收口：latest v0.410.0/code411/run50802010050/sha1b2ed169/size11886770；docs-only区间v0.369→v0.410；goal roundsStarted300/max300已到上限、未标complete、未解除不再自动继续；8 pending未完成及限制保留；FINAL-HANDOFF注明最终状态看CLOSEOUT。
 - FINAL-VERIFICATION顶部改为最终复验，point到latest v0.410.0/code411/sha1b2ed169、tagv0.410.0、71单测、debug0.367与UI smoke16、v0.368 ZIP导入证据；保留旧记录。
-- v0.411.0（versionCode 412）bump + CHANGELOG；README/PROGRESS同步；71单测/assemble/lint。
+- v0.411.0（versionCode 412）已发布：workflow run `50803194323` 成功；latest manifest 0.411.0（code 412，size 11886770，sha256 fc98bd98…）；README/PROGRESS同步；71单测/assemble/lint。
 
 ### 未做 / 限制
 
