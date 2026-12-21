@@ -4981,3 +4981,13 @@
 ### 未做 / 限制
 
 - 未在emulator重装签名APK；8 pending；goal active（248/300）。
+## 2026-12-21 · 第 249/300 轮（第 363 轮）— QA-358/最新 v0.359.0 同步到收口交接（v0.360.0，docs-only）
+
+### 本轮完成
+
+- CLOSEOUT/STATUS/HANDOFF/ACCEPTANCE同步最新v0.359.0/code360/run50749954366/sha b93bd1cd/size11870390/pub2026-12-21T07:21:09Z；记录QA-358独立下载校验（size/SHA/aapt2/apksigner）；goal249/300。
+- README v0.360.0/第363轮；无代码改动；v0.360.0（versionCode 361）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 同步；8 pending 未完成；goal active（249/300）。
