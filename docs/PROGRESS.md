@@ -4910,3 +4910,13 @@
 ### 未做 / 限制
 
 - 仅说明，不改插件启停/安装；未跑完整ui-smoke；8pending；goal active（241/300）。
+## 2026-12-21 · 第 242/300 轮（第 356 轮）— v0.352 debug 插件说明Dialog后 UI 冒烟回归（v0.353.0，docs-only）
+
+### 本轮完成
+
+- 安装 v0.352.0-debug/code353 到 emulator-5556，重跑 node tools\ui-smoke.mjs → **16 PASS行 / UI-SMOKE PASSED exit0**；插件说明Dialog与onHelp改动后无UI回归。
+- 71单测/lint/build保持；README v0.353.0/第356轮；无代码改动；v0.353.0（versionCode 354）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 回归记录；8 pending；goal active（242/300）。
