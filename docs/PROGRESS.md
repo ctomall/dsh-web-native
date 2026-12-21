@@ -5598,4 +5598,4 @@
 
 - terminalPlainText(raw, columns:Int=0)：columns>0&autoWrap时打印前col+charWidth>columns&&col>0则advanceLine整字换行；advanceLine复用scrollBottom滚屏或ensureRow并col=0；autoWrap默认true，CSI ?7h/l开关。
 - RightSidebarContent TerminalPanel新增terminalCols state，从DshTerminalInfo.cols与state.info.cols取值，调用terminalPlainText(raw, terminalCols)。
-- 新单测autowrapWrapsAtColumnsForNarrowAndWideCharsAndHonorsMode7：abcde+f→abcde\nf；ab汉字cols5→ab汉\n字；newline不空行；?7l超宽不换行，?7h恢复。总83→84；testDebugUnitTest/assembleDebug/lintDebug通过；更新TERMINAL-WIDE-CHARS/ACCEPTANCE/README/CHANGELOG；v0.425.0（versionCode 426）bump；安装v0.425.0-debug/code426后 `node tools\ui-smoke.mjs`→16 PASS行/exit0（terminal项通过）。仍缺pending-wrap精细光标语义/组合零宽/完整VT/新真机截图。
+- 新单测autowrapWrapsAtColumnsForNarrowAndWideCharsAndHonorsMode7：abcde+f→abcde\nf；ab汉字cols5→ab汉\n字；newline不空行；?7l超宽不换行，?7h恢复。总83→84；testDebugUnitTest/assembleDebug/lintDebug通过；更新TERMINAL-WIDE-CHARS/ACCEPTANCE/README/CHANGELOG；v0.425.0（versionCode 426）已发布：workflow run `50854950979` 成功；latest manifest 0.425.0（code 426，size 11886774，sha256 00307cac…）；安装v0.425.0-debug/code426后 `node tools\ui-smoke.mjs`→16 PASS行/exit0（terminal项通过）。仍缺pending-wrap精细光标语义/组合零宽/完整VT/新真机截图。
