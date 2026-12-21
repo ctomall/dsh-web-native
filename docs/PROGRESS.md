@@ -4817,3 +4817,13 @@
 ### 未做 / 限制
 
 - 其它orientation未逐项真机；仍缺JPEG/CMYK/tiled/多页；未跑完整ui-smoke；goal active（232/300）。
+## 2026-12-21 · 第 233/300 轮（第 347 轮）— v0.343 debug TIFF orientation 改动后 UI 冒烟回归（v0.344.0，docs-only）
+
+### 本轮完成
+
+- 安装 v0.343.0-debug/code344 到 emulator-5556，重跑 node tools\ui-smoke.mjs → **16 PASS行 / UI-SMOKE PASSED exit0**；TIFF orientation支持后无UI回归。
+- 71单测/lint/build保持；README v0.344.0/第347轮；无代码改动；v0.344.0（versionCode 345）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 回归记录；8 pending；goal active（233/300）。
