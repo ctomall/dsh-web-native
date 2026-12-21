@@ -4996,7 +4996,7 @@
 ### 本轮完成
 
 - 新增 docs/CHECKPOINT-250.md：未完成8pending/active250-300；v0.360/code361/run50750697225/shaed9bf018；71单测（terminal12）；安装v0.356-debug/code357、ui-smoke16 PASS；TIFF/ODS/设置/插件/取消修复真机证据；8 gap摘要与余下流程。
-- README 加入口；README v0.361.0/第364轮；无代码改动；v0.361.0（versionCode 362）bump + CHANGELOG，待发版。
+- README 加入口；README v0.361.0/第364轮；无代码改动；v0.361.0（versionCode 362）已发布：workflow run `50751617675` 成功；latest manifest 0.361.0（code 362，size 11870390，sha256 f94e49a2…）。
 
 ### 未做 / 限制
 
