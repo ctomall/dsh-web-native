@@ -4874,7 +4874,7 @@
 
 - ProviderModelsSection「模型」标题从no-op改可折叠：expanded remember，隐藏/显示模型行+删除按钮+notice+添加模型；chevron旋转。
 - 真机：设置→模型 tab初始3行；点标题→dump仅余标题；截图model-section-collapsed-1080.png；再点展开3行恢复；重启。
-- 新增 MODEL-COLLAPSE.md；README v0.349.0/第352轮+链接；v0.349.0（versionCode 350）bump+CHANGELOG；71单测/assemble/lint。
+- 新增 MODEL-COLLAPSE.md；README v0.349.0/第352轮+链接；v0.349.0（versionCode 350）已发布：workflow run `50740190678` 成功；latest manifest 0.349.0（code 350，size 11870390，sha256 61ae12ac…）；71单测/assemble/lint。
 
 ### 未做 / 限制
 
