@@ -4576,7 +4576,7 @@
 ### 本轮完成
 
 - terminalPlainText CSI处理新增 J：0J清当前行游标至行尾、1J清空已输出+当前前缀、2J/3J清屏并回0；线性近似屏幕。
-- DshTerminalTextTest新增1（3断言）→ **64单测**；TERMINAL-KEYBAR/ACCEPTANCE更新；README v0.320.0/第323轮；v0.320.0（versionCode 321）bump+CHANGELOG；assemble/lint。
+- DshTerminalTextTest新增1（3断言）→ **64单测**；TERMINAL-KEYBAR/ACCEPTANCE更新；README v0.320.0/第323轮；v0.320.0（versionCode 321）已发布：workflow run `50715106607` 成功；latest manifest 0.320.0（code 321，size 11854002，sha256 2173d1b5…）；assemble/lint。
 
 ### 未做 / 限制
 
