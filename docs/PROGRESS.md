@@ -4462,7 +4462,7 @@
 ### 本轮完成
 
 - 六份收口/状态文档更新到第199轮、最新 v0.308.0/code309/run50700003680/sha 83223394/size11854002/pub2026-12-21T00:23:09Z；goal199/200 max200。
-- README v0.309.0/第312轮；无代码改动；v0.309.0（versionCode 310）bump + CHANGELOG，待发版。
+- README v0.309.0/第312轮；无代码改动；v0.309.0（versionCode 310）已发布：workflow run `50700641827` 成功；latest manifest 0.309.0（code 310，size 11854006，sha256 1c15bbd2…）。
 
 ### 未做 / 限制
 
