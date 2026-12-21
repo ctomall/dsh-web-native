@@ -4976,7 +4976,7 @@
 ### 本轮完成
 
 - 下载 v0.358.0 APK size11,870,390 → SHA256 49243daa… 与 manifest 一致；aapt2 code359/0.358.0/target36/DSH Web Native/MainActivity；apksigner 有效、cert SHA dbcdeaef…。
-- 新增 docs/QA-358.md；README 文档列表加入口；README v0.359.0/第362轮；无代码改动；v0.359.0（versionCode 360）bump + CHANGELOG，待发版。
+- 新增 docs/QA-358.md；README 文档列表加入口；README v0.359.0/第362轮；无代码改动；v0.359.0（versionCode 360）已发布：workflow run `50749954366` 成功；latest manifest 0.359.0（code 360，size 11870390，sha256 b93bd1cd…）。
 
 ### 未做 / 限制
 
