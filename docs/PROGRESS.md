@@ -4966,7 +4966,7 @@
 ### 本轮完成
 
 - CLOSEOUT/STATUS/HANDOFF/ACCEPTANCE同步最新v0.357.0/code358/run50748331038/sha36b4c373/size11870390/pub2026-12-21T07:09:55Z；记录v0.356 AddProviderButton→只读配置Dialog真机、v0.357 UI冒烟16 PASS；goal247/300。
-- README v0.358.0/第361轮；无代码改动；v0.358.0（versionCode 359）bump + CHANGELOG，待发版。
+- README v0.358.0/第361轮；无代码改动；v0.358.0（versionCode 359）已发布：workflow run `50749105220` 成功；latest manifest 0.358.0（code 359，size 11870390，sha256 49243daa…）；并修复STATUS-180/CLOSEOUT-180残留v0.354版本行至v0.357。
 
 ### 未做 / 限制
 

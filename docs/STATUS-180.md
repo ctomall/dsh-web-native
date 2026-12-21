@@ -6,8 +6,8 @@
 ## 当前状态
 
 - 仓库：`C:\Users\sdkmgj\Documents\deepseek-harness\default-workspace\dsh-web-android`（main），工作树 clean。
-- **最新已发布：v0.354.0 / versionCode 355**（tag `v0.354.0`；run `50744685711` 成功；
-  latest manifest 0.354.0 / code 355 / size 11,870,390 / sha256 `911d3d1d…`）。
+- **最新已发布：v0.357.0 / versionCode 358**（tag `v0.357.0`；run `50748331038` 成功；
+  latest manifest 0.357.0 / code 358 / size 11,870,390 / sha256 `36b4c373…`）。
 - 最近含 app 代码的发布：**v0.278.0** 终端纯文本退格；**v0.276.0** 基础 TIFF；v0.274.0 approvedBuilds；v0.273.0 终端 keybar；
   v0.272.0 Registry；v0.271.0 readOnlyReason；v0.260.0 启动假停止修复+启动动画/图标。
 - goal `goal-6616c633-f33d-46c6-9282-cd02a78449bc`：active，revision 19，roundsStarted 247，maxGoalRounds 300，armed。

@@ -6,8 +6,8 @@
 截至本次更新 goal active（247/300）。用完自动轮后如被置 blocked round-limit，用户说「解除受阻的目标任务」时先 `get_goal`，
 再 `update_goal action=edit` 提高 `max_goal_rounds` 后 resume；仍不能标 complete，除非有全量达成证据。
 
-- 最新已发布：**v0.354.0 / versionCode 355**（tag `v0.354.0`；run `50744685711` 成功；
-  latest manifest 0.354.0 / code 355 / size 11,870,390 / sha256 `911d3d1d…` / 2026-12-21T03:44:15Z）。
+- 最新已发布：**v0.357.0 / versionCode 358**（tag `v0.357.0`；run `50748331038` 成功；
+  latest manifest 0.357.0 / code 358 / size 11,870,390 / sha256 `36b4c373…` / 2026-12-21T03:44:15Z）。
 - 最近 app 代码：v0.278.0 终端退格、v0.276.0 基础 TIFF、v0.274.0 approvedBuilds、v0.273.0 终端快捷键、v0.272.0 Registry、
   v0.271.0 readOnlyReason、v0.260.0 启动假停止修复+启动动画/图标。
 - 最短接手：[`STATUS-180.md`](STATUS-180.md)；历史 [`CLOSEOUT-160.md`](CLOSEOUT-160.md)；环境/发布 [`HANDOFF-2026-12-20.md`](HANDOFF-2026-12-20.md)；
