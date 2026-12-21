@@ -5,10 +5,10 @@
 
 ## 当前状态（写稿时）
 
-- 仓库 `C:\Users\sdkmgj\Documents\deepseek-harness\default-workspace\dsh-web-android`，main；最新发布 **v0.410.0 / versionCode 411**
-  （docs-only；workflow `50802010050`；size 11,886,770；sha256 `1b2ed169…`）。最新 app 代码发布 **v0.368.0 / code369**
+- 仓库 `C:\Users\sdkmgj\Documents\deepseek-harness\default-workspace\dsh-web-android`，main；最新发布 **v0.411.0 / versionCode 412**
+  （docs-only；workflow `50803194323`；size 11,886,770；sha256 `fc98bd98…`）。最新 app 代码发布 **v0.368.0 / code369**
   （DeepSeek ZIP 上传导入；workflow `50759637637`；size 11,886,774；sha256 `775bd176…`）。
-  v0.369.0→v0.410.0 均为 docs-only 收口/交接/验收/README/PROGRESS/CHANGELOG。
+  v0.369.0→v0.411.0 均为 docs-only 收口/交接/验收/README/PROGRESS/CHANGELOG。
 - goal active，本轮 300/300（已到 maxGoalRounds 300，未标 complete；需用户明确解除上限才可续）；timeline `tree-23fda552dba66d60` 8 pending：
   gap-settings / gap-files / gap-terminal / gap-motion / gap-tools / accept-screens / accept-motion / gap-plugins。
 - 质量门：71 JVM 单测，testDebugUnitTest / assembleDebug / lintDebug 绿；emulator-5556 安装的最近 debug

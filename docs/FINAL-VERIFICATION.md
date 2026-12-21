@@ -1,11 +1,11 @@
 ﻿# 最终复验（第 300/300 轮，2026-12-21；验证构建 v0.367.0-debug code368）
 
-- 最终 HEAD `c5a6114`、tag `v0.410.0`、工作树 clean（以下为第261–262轮验证记录）。已安装 emulator-5556 的 debug：
+- 最终 tag `v0.411.0`、工作树 clean（HEAD 以 `git log -1` 为准；以下为第261–262轮验证记录）。已安装 emulator-5556 的 debug：
   **versionName 0.367.0-debug / versionCode 368**（含 v0.368 ZIP 导入 app 代码；bump 到 0.368.0 在此次安装验证之后）。
 - `node tools\ui-smoke.mjs`（导入改动后、已切换回 OK 会话）→ **16 PASS 行 / UI-SMOKE PASSED exit0**（末项 read-image-preview）。
 - 质量门：**71 条 JVM 单测**、`:app:testDebugUnitTest`、`:app:assembleDebug`、`:app:lintDebug` 通过。
 - 最新公开包独立校验：**QA-370**（v0.370.0：size 11,886,770 / sha256 `c3ada832…` / aapt2 code371/0.370.0 / apksigner 证书 dbcdeaef…）。
-  最终 latest update.json 为 v0.410.0 / code411 / size 11,886,770 / sha256 `1b2ed169…`（workflow `50802010050` 成功）；之后仅 docs-only 收口版本 v0.372→v0.410。
+  最终 latest update.json 为 v0.411.0 / code412 / size 11,886,770 / sha256 `fc98bd98…`（workflow `50803194323` 成功）；之后仅 docs-only 收口版本 v0.372→v0.411。
 - 最新功能 **v0.368.0 DeepSeek ZIP 上传导入**：假 ZIP 11B → Host outcome 错误 not a readable ZIP；756B 最小合法导出 →
   `正在导入 1/1` → 成功 1 个会话 → 重启后侧栏出现 `Imported probe — native Android`，点开显示
   `Hello from imported export` / `Imported reply OK`。截图 `deepseek-import-success-1080.png`、`deepseek-import-chat-1080.png`。
