@@ -11,8 +11,15 @@ import java.util.Base64
 import java.util.zip.DeflaterOutputStream
 
 class TiffCompressionTest {
-    private fun tiff(compression: Int, strip: ByteArray, predictor: Int = 1): ByteArray {
-        val entries = if (predictor == 1) 9 else 10
+    private fun tiff(
+        compression: Int,
+        strip: ByteArray,
+        predictor: Int = 1,
+        orientation: Int? = null,
+        width: Int = 2,
+        height: Int = 1,
+    ): ByteArray {
+        val entries = 9 + (if (predictor == 1) 0 else 1) + (if (orientation == null) 0 else 1)
         val bitsOffset = 8 + 2 + entries * 12 + 4
         val stripOffset = bitsOffset + 8
         val b = ByteBuffer.allocate(stripOffset + strip.size + 16).order(ByteOrder.LITTLE_ENDIAN)
@@ -24,11 +31,12 @@ class TiffCompressionTest {
         fun longEntry(tag: Int, value: Int) {
             b.putShort(tag.toShort()); b.putShort(4); b.putInt(1); b.putInt(value)
         }
-        shortEntry(256, 2); shortEntry(257, 1)
+        shortEntry(256, width); shortEntry(257, height)
         b.putShort(258); b.putShort(3); b.putInt(3); b.putInt(bitsOffset)
         shortEntry(259, compression); shortEntry(262, 2); longEntry(273, stripOffset)
         shortEntry(277, 3); shortEntry(278, 1); longEntry(279, strip.size)
         if (predictor != 1) shortEntry(317, predictor)
+        if (orientation != null) shortEntry(274, orientation)
         b.putInt(0)
         b.position(bitsOffset); b.putShort(8); b.putShort(8); b.putShort(8)
         b.position(stripOffset); b.put(strip)
@@ -65,6 +73,23 @@ class TiffCompressionTest {
         assertEquals(1, image.height)
         assertArrayEquals(
             intArrayOf(0xffff0000.toInt(), 0xff00ff00.toInt(), 0xff0000ff.toInt(), 0xffffff00.toInt()),
+            image.pixels,
+        )
+    }
+
+    @Test
+    fun appliesTiffOrientationSixWithSwappedDimensions() {
+        // 2x2 RGB: A B / C D. Orientation 6 = rotate 90° clockwise -> C A / D B.
+        val rgb = byteArrayOf(
+            255.toByte(), 0, 0,  0, 255.toByte(), 0,
+            0, 0, 255.toByte(),  255.toByte(), 255.toByte(), 0,
+        )
+        val image = decodeTiffArgb(tiff(1, rgb, orientation = 6, height = 2))
+        assertNotNull(image)
+        assertEquals(2, image!!.width)
+        assertEquals(2, image.height)
+        assertArrayEquals(
+            intArrayOf(0xff0000ff.toInt(), 0xffff0000.toInt(), 0xffffff00.toInt(), 0xff00ff00.toInt()),
             image.pixels,
         )
     }

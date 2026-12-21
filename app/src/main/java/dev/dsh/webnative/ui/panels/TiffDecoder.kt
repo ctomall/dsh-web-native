@@ -74,6 +74,8 @@ private fun parseTiff(data: ByteArray): TiffImage {
     require(compression in setOf(1, 5, 8, 32946, 32773)) { "unsupported TIFF compression" }
     val predictor = tags[317]?.firstOrNull()?.toInt() ?: 1
     require(predictor == 1 || predictor == 2) { "unsupported TIFF predictor" }
+    val orientation = tags[274]?.firstOrNull()?.toInt() ?: 1
+    require(orientation in 1..8) { "bad TIFF orientation" }
     val samples = tags[277]?.firstOrNull()?.toInt() ?: 1
     require(samples in 1..4) { "unsupported sample count" }
     val bits = tags[258]
@@ -137,7 +139,28 @@ private fun parseTiff(data: ByteArray): TiffImage {
         }
         pixels[i] = (a shl 24) or (r shl 16) or (g shl 8) or b
     }
-    return TiffImage(width, height, pixels)
+    if (orientation == 1) return TiffImage(width, height, pixels)
+    val rotated = orientation >= 5
+    val outWidth = if (rotated) height else width
+    val outHeight = if (rotated) width else height
+    val out = IntArray(outWidth * outHeight)
+    for (y in 0 until height) {
+        for (x in 0 until width) {
+            val dx: Int
+            val dy: Int
+            when (orientation) {
+                2 -> { dx = width - 1 - x; dy = y }
+                3 -> { dx = width - 1 - x; dy = height - 1 - y }
+                4 -> { dx = x; dy = height - 1 - y }
+                5 -> { dx = y; dy = x }
+                6 -> { dx = height - 1 - y; dy = x }
+                7 -> { dx = height - 1 - y; dy = width - 1 - x }
+                else -> { dx = y; dy = width - 1 - x }
+            }
+            out[dy * outWidth + dx] = pixels[y * width + x]
+        }
+    }
+    return TiffImage(outWidth, outHeight, out)
 }
 
 private fun unpackPackBits(data: ByteArray, offset: Int, length: Int): ByteArray {
@@ -207,4 +230,4 @@ private fun unpackTiffLzw(data: ByteArray, offset: Int, length: Int): ByteArray 
     return out.toByteArray()
 }
 
-private val INTERESTING_TAGS = setOf(256, 257, 258, 259, 262, 273, 277, 278, 279, 284, 317)
+private val INTERESTING_TAGS = setOf(256, 257, 258, 259, 262, 273, 274, 277, 278, 279, 284, 317)

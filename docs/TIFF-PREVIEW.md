@@ -44,3 +44,12 @@
 - 真机：Pillow 生成 160×96 RGB `tifflzw.tif`（2,086B，compression5，无predictor）放host workspace→文件搜索→打开→dump
   `DESC=图片预览：tifflzw.tif`、`2086 字节 · 160×96`；截图 `docs/reference/android-screens/tiff-lzw-preview-1080.png`。已删probe重启。
 - 仍缺 JPEG-in-TIFF/CMYK/tiled/多页；LZW 目前只测8-bit chunky RGB/灰度、无predictor（predictor2应也适用但未用LZW组合真机测）；未跑完整ui-smoke。
+
+## 第 232/300 轮：TIFF Orientation tag274（v0.343.0）
+
+- `TiffDecoder.kt` 读取 tag274 orientation 1..8：1 正常；2 水平镜像；3 180°；4 垂直镜像；5 转置；6 顺时针90°；7 transverse；8 逆时针90°；
+  对 5..8 交换输出宽高；解码像素后按 source→dest 映射。非法 orientation 返回 null（由现有图片错误态处理）。
+- TiffCompressionTest 新增 2×2 RGB orientation6 fixture（A B / C D → C A / D B）→ **71 单测**。
+- 真机：Pillow 160×96 加 `tiffinfo={274:6}` 保存，Pillow重开显示96×160；安装新debug后搜索 tifforient.tif 打开 → dump
+  `图片预览：tifforient.tif`、`46232 字节 · 96×160`；截图 `docs/reference/android-screens/tiff-orient6-preview-1080.png`。删probe重启。
+- 其他 orientation 未逐项真机；仍缺 JPEG/CMYK/tiled/多页。未跑完整ui-smoke。
