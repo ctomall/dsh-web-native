@@ -4905,7 +4905,7 @@
 
 - PluginsContent：标题?按钮原no-op→helpOpen Dialog「插件说明」，说明本机插件/插件包/安装选项/刷新行为；底部关闭。
 - 真机：安装新debug→左侧插件页→插件说明desc @[425,294] tap→dump文案/关闭→截图plugin-help-dialog-1080.png→关闭恢复插件页→重启。Host当时239插件/29包。
-- 新增 PLUGIN-HELP.md；README v0.352.0/第355轮+链接；v0.352.0（versionCode 353）bump+CHANGELOG；71单测/assemble/lint。
+- 新增 PLUGIN-HELP.md；README v0.352.0/第355轮+链接；v0.352.0（versionCode 353）已发布：workflow run `50742931668` 成功；latest manifest 0.352.0（code 353，size 11870386，sha256 3b6e4496…）；71单测/assemble/lint。
 
 ### 未做 / 限制
 
