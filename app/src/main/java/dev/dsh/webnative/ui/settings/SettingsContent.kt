@@ -400,7 +400,7 @@ fun SettingsContent(
                         Spacer(Modifier.height(10.dp))
                         VersionCard()
                     }
-                    1 -> ModelsSettingsTab(connection)
+                    1 -> ModelsSettingsTab(connection, onOpenConfig = { openSettingsDocument() })
                     2 -> AgentPresetsTab(connection)
                     3 -> RemoteSettingsTab(connectionUrl, connection)
                     else -> {
@@ -1039,7 +1039,7 @@ private fun VersionCard() {
 }
 
 @Composable
-private fun ModelsSettingsTab(connection: DshConnection?) {
+private fun ModelsSettingsTab(connection: DshConnection?, onOpenConfig: () -> Unit = {}) {
     var apiKey by remember { mutableStateOf("") }
     var configured by remember { mutableStateOf<Boolean?>(null) }
     var saving by remember { mutableStateOf(false) }
@@ -1171,7 +1171,7 @@ private fun ModelsSettingsTab(connection: DshConnection?) {
             onAddModel = { addModelOpen = true; addModelNotice = null },
         )
         Spacer(Modifier.height(24.dp))
-        AddProviderButton()
+        AddProviderButton(onClick = onOpenConfig)
     }
     if (addModelOpen) {
         Dialog(onDismissRequest = { if (!addModelBusy) addModelOpen = false }) {
@@ -1540,7 +1540,7 @@ private fun AdvancedSection() {
 }
 
 @Composable
-private fun AddProviderButton() {
+private fun AddProviderButton(onClick: () -> Unit = {}) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -1556,7 +1556,7 @@ private fun AddProviderButton() {
                     cornerRadius = CornerRadius(20.dp.toPx()),
                 )
             }
-            .clickable {},
+            .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {

@@ -4940,3 +4940,14 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未完成；goal active（244/300）。
+## 2026-12-21 · 第 245/300 轮（第 359 轮）— 「添加模型提供商」打开配置文档只读查看（v0.356.0）
+
+### 本轮完成
+
+- AddProviderButton原no-op→onClick传到SettingsContent.openSettingsDocument，打开既有「配置文件」Dialog（settings/describe只读当前值）。
+- 真机：设置→模型→tap添加模型提供商→等2s→dump配置文件/只读；截图provider-open-config-1080.png可见llm-pi-ai.providers={}；关闭重启。
+- 新增 PROVIDER-CONFIG-LINK.md；ACCEPTANCE更新说明只是只读，非新增提供商表单；README v0.356.0/第359轮+链接；v0.356.0（versionCode 357）bump+CHANGELOG；71单测/assemble/lint。
+
+### 未做 / 限制
+
+- 不是可编辑的添加提供商向导；仍缺添加模型提供商、语言等gap-settings；未跑完整ui-smoke；goal active（245/300）。
