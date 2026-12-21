@@ -101,6 +101,10 @@ private val SETTINGS_TABS = listOf(
     SettingsTab("远程连接", DshIcons.apiOutlineRegular, 108.dp),
 )
 
+private const val PRESET_AGENT_PROMPT =
+    "请帮我创建一个新的 Agent 预设模式：先了解当前 DSH 的 Agent 预设定义格式与可配置字段，" +
+        "再向我确认名称、说明、系统提示词和工具范围，最后帮我保存为一个新的非默认预设。不要覆盖或删除现有预设。"
+
 private data class DshSwitchBinding(val label: String, val ns: String, val field: String)
 
 private data class DshOptionChoice(val value: String, val label: String)
@@ -505,7 +509,10 @@ fun SettingsContent(
                         VersionCard()
                     }
                     1 -> ModelsSettingsTab(connection, onOpenConfig = { openSettingsDocument() })
-                    2 -> AgentPresetsTab(connection)
+                    2 -> AgentPresetsTab(
+                        connection,
+                        onAskAgent = { prompt -> onStateChange(state.withDraft(prompt).openHome()) },
+                    )
                     3 -> RemoteSettingsTab(connectionUrl, connection)
                     else -> {
                         Spacer(Modifier.height(16.dp))
@@ -2197,7 +2204,7 @@ private val AGENT_PRESETS = listOf(
 )
 
 @Composable
-private fun AgentPresetsTab(connection: DshConnection? = null) {
+private fun AgentPresetsTab(connection: DshConnection? = null, onAskAgent: (String) -> Unit = {}) {
     var selectedPreset by remember { mutableStateOf("standard") }
     var presetIds by remember { mutableStateOf<List<String>>(emptyList()) }
     var presetNotice by remember { mutableStateOf<String?>(null) }
@@ -2283,7 +2290,7 @@ private fun AgentPresetsTab(connection: DshConnection? = null) {
                 .height(44.dp)
                 .clip(RoundedCornerShape(20.dp))
                 .border(1.dp, DshColors.borderL3, RoundedCornerShape(20.dp))
-                .clickable {},
+                .clickable { onAskAgent(PRESET_AGENT_PROMPT) },
             contentAlignment = Alignment.Center,
         ) {
             Text("让 Agent 帮我创建预设模式", color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp)
