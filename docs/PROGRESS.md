@@ -5545,4 +5545,4 @@
 
 - SettingsContent importBusy时左按钮「取消导入」/返回键onDismissRequest同取消；importJob.cancel()，importNotice="已取消导入。"，finally清busy/job。deepseekImportArchive: upload loop与NDJSON read loop ensureActive；currentCoroutineContext Job invokeOnCompletion取消时disconnect唤醒阻塞socket；catch ensureActive优先CancellationException。
 - 真机：emulator Download 384MiB全零假ZIP，导入约350ms后返回键→dump已取消导入。按钮恢复关闭/导入；随后同对话框选11B假ZIP重试→Host正常not a readable ZIP，证明Host槽位释放；logcat第二次11/11、第一次取消无outcome；验证后rm大文件并切回OK。
-- 新增 IMPORT-CANCEL.md；更新 DEEPSEEK-IMPORT/IMPORT-UPLOAD-PROGRESS/ACCEPTANCE/README；v0.417.0（versionCode 418）bump+CHANGELOG；testDebugUnitTest(79)/assembleDebug/lintDebug通过；安装含取消改动debug后 `node tools\ui-smoke.mjs`→16 PASS行/exit0。仍缺账号导入/添加工作区。
+- 新增 IMPORT-CANCEL.md；更新 DEEPSEEK-IMPORT/IMPORT-UPLOAD-PROGRESS/ACCEPTANCE/README；v0.417.0（versionCode 418）已发布：workflow run `50839899062` 成功；latest manifest 0.417.0（code 418，size 11886774，sha256 e6beb4d9…）；testDebugUnitTest(79)/assembleDebug/lintDebug通过；安装含取消改动debug后 `node tools\ui-smoke.mjs`→16 PASS行/exit0。仍缺账号导入/添加工作区。
