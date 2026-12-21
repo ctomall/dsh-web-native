@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.311.0 — 2026-12-21
+
+- 设置「编辑快捷键」打开只读「快捷键与输入操作」Dialog（聊天发送/终端keybar/粘滞Ctrl/提交/插件安装说明+限制），真机验证+截图；明确不是可编辑快捷键。61单测。
+
 ## v0.310.0 — 2026-12-21
 
 - docs：最后第200轮同步最新 v0.309.0/code310/run50700641827/sha1c15bbd2；goal200/200、8pending不complete。无代码改动。

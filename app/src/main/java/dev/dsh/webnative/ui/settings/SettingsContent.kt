@@ -174,6 +174,7 @@ fun SettingsContent(
     var configText by remember { mutableStateOf("") }
     var configError by remember { mutableStateOf<String?>(null) }
     var configLoading by remember { mutableStateOf(false) }
+    var shortcutsDialogOpen by remember { mutableStateOf(false) }
     val settingsScope = rememberCoroutineScope()
     fun openSettingsDocument() {
         configDialogOpen = true
@@ -383,7 +384,7 @@ fun SettingsContent(
                         Spacer(Modifier.height(28.dp))
                         SettingsSectionTitle("交互与快捷键")
                         Spacer(Modifier.height(10.dp))
-                        InteractionSettingsCard(optionValues, ::changeOption)
+                        InteractionSettingsCard(optionValues, ::changeOption, onShortcuts = { shortcutsDialogOpen = true })
                         Spacer(Modifier.height(28.dp))
                         SettingsSectionTitle("数据管理")
                         Spacer(Modifier.height(10.dp))
@@ -404,6 +405,56 @@ fun SettingsContent(
                             fontSize = 14.sp,
                             lineHeight = 22.sp,
                         )
+                    }
+                }
+            }
+        }
+    }
+    if (shortcutsDialogOpen) {
+        Dialog(onDismissRequest = { shortcutsDialogOpen = false }) {
+            Column(
+                modifier = Modifier
+                    .width(340.dp)
+                    .heightIn(max = 580.dp)
+                    .clip(RoundedCornerShape(18.dp))
+                    .background(DshColors.bgLayer1)
+                    .border(1.dp, DshColors.borderL3, RoundedCornerShape(18.dp))
+                    .padding(16.dp),
+            ) {
+                Text(
+                    "快捷键与输入操作",
+                    color = DshColors.labelPrimary,
+                    fontSize = 16.sp,
+                    lineHeight = 24.sp,
+                    fontWeight = FontWeight.Medium,
+                )
+                Spacer(Modifier.height(8.dp))
+                Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
+                    ShortcutHelpRow("聊天发送", "在聊天输入框按软键盘的「发送」提交当前消息；空输入不会发送。")
+                    ShortcutHelpRow("终端快捷键栏", "Esc、Tab、Ctrl、方向键、Home/End、PgUp/PgDn、Ins/Del、Shift+Tab、Ctrl+Space、F1–F12 会向终端发送对应 xterm 序列。")
+                    ShortcutHelpRow("Ctrl 粘滞键", "点 Ctrl 后为下一次按键加 Ctrl（5 秒内有效，失焦或再次点按取消）；Ctrl+方向键、Ctrl+Space 有专用键。")
+                    ShortcutHelpRow("终端提交", "在终端输入框按软键盘的「发送」提交命令；终端页面右上 × 关闭当前终端标签。")
+                    ShortcutHelpRow("插件安装", "安装对话框可填 Registry 与逗号/换行分隔的 approvedBuilds 包名；可选开关保存精确版本（saveExact）。")
+                }
+                Spacer(Modifier.height(10.dp))
+                Text(
+                    "应用内快捷键暂时固定为以上操作，自定义录键编辑尚未接入。",
+                    color = DshColors.labelTertiary,
+                    fontSize = 12.sp,
+                    lineHeight = 18.sp,
+                )
+                Spacer(Modifier.height(12.dp))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                    Box(
+                        modifier = Modifier
+                            .height(36.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(FieldBackground)
+                            .clickable { shortcutsDialogOpen = false }
+                            .padding(horizontal = 16.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text("关闭", color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp)
                     }
                 }
             }
@@ -878,6 +929,7 @@ private fun SettingsSwitch(checked: Boolean, onClick: () -> Unit) {
 private fun InteractionSettingsCard(
     optionValues: Map<String, String>,
     onOptionChange: (String, String) -> Unit,
+    onShortcuts: () -> Unit = {},
 ) {
     val shape = RoundedCornerShape(20.dp)
     Column(
@@ -900,6 +952,7 @@ private fun InteractionSettingsCard(
             "查看和编辑当前可用的快捷键和输入操作",
             "编辑快捷键",
             98.dp,
+            onClick = onShortcuts,
         )
     }
 }
@@ -930,7 +983,7 @@ private fun DataManagementCard(switches: Set<String>, onToggle: (String) -> Unit
 }
 
 @Composable
-private fun ActionPreferenceRow(title: String, description: String, action: String, actionWidth: Dp) {
+private fun ActionPreferenceRow(title: String, description: String, action: String, actionWidth: Dp, onClick: () -> Unit = {}) {
     Row(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -947,12 +1000,21 @@ private fun ActionPreferenceRow(title: String, description: String, action: Stri
                 .height(36.dp)
                 .clip(RoundedCornerShape(12.dp))
                 .background(FieldBackground)
-                .clickable {}
+                .clickable(onClick = onClick)
                 .padding(horizontal = 14.dp),
             contentAlignment = Alignment.Center,
         ) {
             Text(action, color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp, maxLines = 1)
         }
+    }
+}
+
+@Composable
+private fun ShortcutHelpRow(title: String, description: String) {
+    Column(Modifier.fillMaxWidth().padding(vertical = 7.dp)) {
+        Text(title, color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp, fontWeight = FontWeight.Medium)
+        Spacer(Modifier.height(2.dp))
+        Text(description, color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 18.sp)
     }
 }
 

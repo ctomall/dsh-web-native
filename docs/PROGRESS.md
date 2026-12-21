@@ -4478,3 +4478,15 @@
 ### 未做 / 限制
 
 - docs-only 最终收口；8 pending 未完成；达到 maxGoalRounds 200 后需用户解除或人工接手；不标 complete。
+## 2026-12-21 · 第 201/300 轮（第 314 轮）— 设置快捷键只读参考 Dialog（v0.311.0）
+
+### 本轮完成
+
+- 解除200上限→300：get_goal rev17 blocked→edit max300(rev18)→resume rev19 active armed。
+- SettingsContent：「编辑快捷键」可点开 Dialog「快捷键与输入操作」：聊天发送、终端快捷键栏、Ctrl粘滞、终端提交、插件安装说明；明确「自定义录键编辑尚未接入」；关闭按钮。ActionPreferenceRow 增 onClick。
+- 真机：安装新debug→设置上滑3次→tap编辑快捷键→dump全部文案/关闭按钮→截图shortcuts-dialog-1080.png→关闭验证回设置→重启；61单测/assemble/lint。
+- 新增 SHORTCUTS-HELP.md；ACCEPTANCE gap-settings 更新；README v0.311.0/第314轮 +链接；v0.311.0（versionCode 312）bump+CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- **只是参考说明，不是可编辑快捷键**；仍缺自定义录键编辑、导入会话、添加提供商、语言切换；未跑完整ui-smoke；goal active（201/300）。
