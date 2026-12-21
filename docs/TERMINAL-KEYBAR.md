@@ -36,3 +36,10 @@
   `\b` 删除当前行上一字符；普通`\n` 提交当前行。此前所有`\r`都当换行，进度刷新会刷成多行。
 - `DshTerminalTextTest`：更新 OSC+CR 旧期望 hello\rworld→world；新增 carriageReturnOverwrites / CRLF / 多CR+LF 断言 → **62 单测**。
 - 仍只是文本行简化模型：不处理 ANSI CSI 清行/光标左右移动、宽字符宽度、完整 VT 屏幕；未真机验证 CR 进度。
+
+## 第 207/300 轮：CSI 清行/光标水平移动（v0.317.0）
+
+- `terminalPlainText` 改为支持少量 ANSI CSI 控制：`K`（0 从游标清到行尾）、`1K`（清到游标）、`2K`（清整行）、`G`（1-based列）、
+  `C`/`D`（向右/左 n 列）。行缓冲带 cursor：`\r` 仅回列0，后续字符覆盖而非清整行；`\b` 删游标前字符；普通字符可原位覆盖。
+- 仍忽略颜色/光标显隐等其它 CSI（像此前一样不影响文字）。`DshTerminalTextTest` 新增 CSI K/G/C/D 断言 → **63 单测**；未真机验证。
+- 仍未做宽字符宽度、CSI J 清屏、上/下移动/设备状态应答/完整 VT 屏幕模型；本轮未跑 UI 冒烟。

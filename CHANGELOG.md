@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.317.0 — 2026-12-21
+
+- 终端纯文本加 cursor 行缓冲：支持 ANSI CSI K/1K/2K 清行与 G/C/D 水平光标移动；\r回列0原位覆盖；DshTerminalTextTest新增1→63单测；未真机验ANSI；仍缺宽字符/J清屏/上下移动/VT。
+
 ## v0.316.0 — 2026-12-21
 
 - 回归：安装 v0.315.0-debug/code316 重跑 ui-smoke →16 PASS行/UI-SMOKE PASSED exit0（CR行缓冲改动后）；62单测/lint/build。无代码改动。

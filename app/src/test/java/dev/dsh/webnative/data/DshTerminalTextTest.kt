@@ -35,4 +35,12 @@ class DshTerminalTextTest {
         assertEquals("A\nB", terminalPlainText("A\r\nB"))
         assertEquals("A\nB", terminalPlainText("A\r\r\nB"))
     }
+
+    @Test
+    fun supportsEraseLineAndHorizontalCursorMovement() {
+        assertEquals("abc", terminalPlainText("abcdef\u001B[3D\u001B[K"))
+        assertEquals("new", terminalPlainText("old line\u001B[2Knew"))
+        assertEquals("abX", terminalPlainText("abc\u001B[3D\u001B[2CX"))
+        assertEquals("aXc", terminalPlainText("abc\u001B[3D\u001B[2GX"))
+    }
 }

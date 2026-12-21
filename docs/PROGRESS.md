@@ -4541,3 +4541,13 @@
 ### 未做 / 限制
 
 - docs-only 回归记录；未真机单独验证CR进度；8 pending；goal active（206/300）。
+## 2026-12-21 · 第 207/300 轮（第 320 轮）— 终端 CSI 清行/光标水平移动（v0.317.0）
+
+### 本轮完成
+
+- terminalPlainText：带 cursor 的行缓冲，支持 CSI K/1K/2K 清行、G列、C/D水平移动；\r仅回列0原位覆盖，\b删前一字符；其他CSI忽略。移除旧的全局 CSI strip regex。
+- DshTerminalTextTest 新增 eraseLineAndHorizontalCursorMovement（4断言）→ **63单测**；TERMINAL-KEYBAR/ACCEPTANCE更新；README v0.317.0/第320轮；v0.317.0（versionCode 318）bump+CHANGELOG；assemble/lint。
+
+### 未做 / 限制
+
+- 未真机验ANSI光标；仍缺宽字符宽度/J清屏/上下移动/应答/完整VT；未跑完整ui-smoke；goal active（207/300）。

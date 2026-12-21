@@ -119,28 +119,64 @@ class DshTerminalClient(
 }
 
 private val TERMINAL_OSC = Regex("\u001B\\][^\u0007]*(?:\u0007|\u001B\\\\)")
-private val TERMINAL_CSI = Regex("\u001B\\[[0-9;?]*[ -/]*[@-~]")
 private val TERMINAL_CHARSET = Regex("\u001B[()][A-Za-z0-9]")
 
 /** Best-effort plain text for the terminal view (no full VT emulation yet). */
 fun terminalPlainText(raw: String): String {
     val cleaned = raw.replace(TERMINAL_OSC, "")
-        .replace(TERMINAL_CSI, "")
         .replace(TERMINAL_CHARSET, "")
         .replace(Regex("\\r+\\n"), "\n")
         .replace("\u0007", "")
     val out = StringBuilder(cleaned.length)
     val line = StringBuilder()
-    for (ch in cleaned) {
+    var cursor = 0
+    var i = 0
+    while (i < cleaned.length) {
+        val ch = cleaned[i]
+        if (ch == '\u001B' && i + 1 < cleaned.length && cleaned[i + 1] == '[') {
+            var j = i + 2
+            while (j < cleaned.length && (cleaned[j].isDigit() || cleaned[j] in ";?!")) j++
+            if (j < cleaned.length && cleaned[j] in '@'..'~') {
+                val params = cleaned.substring(i + 2, j)
+                val arg = params.substringAfterLast(';').trimStart('?', '>', '!').toIntOrNull()
+                when (cleaned[j]) {
+                    'K' -> when (arg ?: 0) {
+                        0 -> if (cursor < line.length) line.delete(cursor, line.length)
+                        1 -> {
+                            val end = cursor.coerceAtMost(line.length)
+                            line.delete(0, end)
+                            cursor = 0
+                        }
+                        2 -> {
+                            line.setLength(0)
+                            cursor = 0
+                        }
+                    }
+                    'G' -> cursor = ((arg ?: 1) - 1).coerceIn(0, line.length)
+                    'C' -> cursor = (cursor + (arg ?: 1)).coerceAtMost(line.length)
+                    'D' -> cursor = (cursor - (arg ?: 1)).coerceAtLeast(0)
+                }
+                i = j + 1
+                continue
+            }
+        }
         when (ch) {
             '\n' -> {
                 out.append(line).append('\n')
                 line.setLength(0)
+                cursor = 0
             }
-            '\r' -> line.setLength(0) // carriage return moves to column 0; later bytes overwrite this line
-            '\b' -> if (line.isNotEmpty()) line.setLength(line.length - 1)
-            else -> line.append(ch)
+            '\r' -> cursor = 0 // carriage return only moves left; following bytes overwrite the line
+            '\b' -> if (cursor > 0) {
+                line.deleteCharAt(cursor - 1)
+                cursor -= 1
+            }
+            else -> {
+                if (cursor < line.length) line.setCharAt(cursor, ch) else line.append(ch)
+                cursor += 1
+            }
         }
+        i += 1
     }
     out.append(line)
     return out.toString()
