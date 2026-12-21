@@ -4581,3 +4581,13 @@
 ### 未做 / 限制
 
 - 未真机验CSI J；仍缺宽字/上下移动/完整VT；未跑完整ui-smoke；goal active（210/300）。
+## 2026-12-21 · 第 211/300 轮（第 324 轮）— v0.320 debug CSI J 改动后 UI 冒烟回归（v0.321.0，docs-only）
+
+### 本轮完成
+
+- 安装 v0.320.0-debug/code321 到 emulator-5556，重跑 node tools\ui-smoke.mjs → **16 PASS行 / UI-SMOKE PASSED exit0**（含 terminal步骤）；CSI J 改动后未见回归。
+- 64单测/lint/build保持；README v0.321.0/第324轮；无代码改动；v0.321.0（versionCode 322）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 回归记录；未真机单独验CSI J；8 pending；goal active（211/300）。
