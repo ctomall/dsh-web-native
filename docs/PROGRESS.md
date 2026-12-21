@@ -5042,3 +5042,13 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未完成；goal active（254/300）。
+## 2026-12-21 · 第 255/300 轮（第 369 轮）— 收口/交接/验收同步到最新 v0.365.0（v0.366.0，docs-only）
+
+### 本轮完成
+
+- CLOSEOUT/STATUS/HANDOFF/ACCEPTANCE同步最新v0.365.0/code366/run50755754646/sha d9235ccd/size11870390/pub2026-12-21T08:01:43Z；goal255/300。
+- README v0.366.0/第369轮；无代码改动；v0.366.0（versionCode 367）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 同步；8 pending 未完成；goal active（255/300）。
