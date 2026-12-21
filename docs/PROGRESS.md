@@ -5552,3 +5552,10 @@
 ### 本轮完成
 
 - TiffDecoder photometric==0 原与1相同直接取样本导致灰度反相；现 255-sample 后转ARGB；新增 TiffDecoderTest.invertsWhiteIsZeroGrayscaleForDisplay（2×1 0/255→白/黑）1条，总79→80；testDebugUnitTest/assembleDebug/lintDebug通过。更新 TIFF-PREVIEW/ACCEPTANCE/README/CHANGELOG；v0.418.0（versionCode 419）已发布：workflow run `50841868876` 成功；latest manifest 0.418.0（code 419，size 11886774，sha256 d8df7832…）。仅JVM像素单测，无新真机截图；安装v0.418.0-debug/code419后 `node tools\ui-smoke.mjs`→16 PASS行/exit0。
+
+## 2026-12-21 · 第 307 轮（第 421 轮）— TIFF palette ColorMap 索引映射（v0.419.0）
+
+### 本轮完成
+
+- TiffDecoder INTERESTING_TAGS加320 ColorMap；photometric放宽0..3；photometric3要求samples1，ColorMap至少768值，按index映射RGB高8位、alpha255；新增 decodesPaletteColorMapIndices（索引0红/1绿），并修测试TIFF helper bits单样本inline写/计数避免错读。总单测80→81。
+- testDebugUnitTest/assembleDebug/lintDebug通过（见后）；无新真机截图；v0.419.0（versionCode 420）bump+CHANGELOG；更新TIFF-PREVIEW/ACCEPTANCE/README。

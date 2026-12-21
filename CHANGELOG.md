@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.419.0 — 2026-12-21
+
+- TIFF：新增 photometric=3 palette ColorMap（tag320）索引映射RGB高8位；1条索引0红/1绿单测（总81）。
+
 ## v0.418.0 — 2026-12-21
 
 - TIFF：修复 photometric=0 WhiteIsZero 灰度反相，255-sample 后输出ARGB；新增1条像素单测（总80）。

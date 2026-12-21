@@ -18,10 +18,15 @@ class TiffCompressionTest {
         orientation: Int? = null,
         width: Int = 2,
         height: Int = 1,
+        photometric: Int = 2,
+        samples: Int = 3,
+        colorMap: ShortArray? = null,
     ): ByteArray {
-        val entries = 9 + (if (predictor == 1) 0 else 1) + (if (orientation == null) 0 else 1)
+        val entries = 9 + (if (predictor == 1) 0 else 1) + (if (orientation == null) 0 else 1) +
+            (if (colorMap == null) 0 else 1)
         val bitsOffset = 8 + 2 + entries * 12 + 4
-        val stripOffset = bitsOffset + 8
+        val colorMapOffset = bitsOffset + samples * 2
+        val stripOffset = if (colorMap == null) bitsOffset + 8 else colorMapOffset + colorMap.size * 2
         val b = ByteBuffer.allocate(stripOffset + strip.size + 16).order(ByteOrder.LITTLE_ENDIAN)
         b.put('I'.code.toByte()); b.put('I'.code.toByte()); b.putShort(42); b.putInt(8)
         b.position(8); b.putShort(entries.toShort())
@@ -32,13 +37,24 @@ class TiffCompressionTest {
             b.putShort(tag.toShort()); b.putShort(4); b.putInt(1); b.putInt(value)
         }
         shortEntry(256, width); shortEntry(257, height)
-        b.putShort(258); b.putShort(3); b.putInt(3); b.putInt(bitsOffset)
-        shortEntry(259, compression); shortEntry(262, 2); longEntry(273, stripOffset)
-        shortEntry(277, 3); shortEntry(278, 1); longEntry(279, strip.size)
+        if (samples <= 2) {
+            shortEntry(258, 8)
+        } else {
+            b.putShort(258); b.putShort(3); b.putInt(samples); b.putInt(bitsOffset)
+        }
+        shortEntry(259, compression); shortEntry(262, photometric); longEntry(273, stripOffset)
+        shortEntry(277, samples); shortEntry(278, 1); longEntry(279, strip.size)
+        if (colorMap != null) {
+            b.putShort(320); b.putShort(3); b.putInt(colorMap.size); b.putInt(colorMapOffset)
+        }
         if (predictor != 1) shortEntry(317, predictor)
         if (orientation != null) shortEntry(274, orientation)
         b.putInt(0)
-        b.position(bitsOffset); b.putShort(8); b.putShort(8); b.putShort(8)
+        b.position(bitsOffset); repeat(samples) { b.putShort(8) }
+        if (colorMap != null) {
+            b.position(colorMapOffset)
+            colorMap.forEach { b.putShort(it) }
+        }
         b.position(stripOffset); b.put(strip)
         return b.array()
     }
@@ -92,5 +108,18 @@ class TiffCompressionTest {
             intArrayOf(0xff0000ff.toInt(), 0xffff0000.toInt(), 0xffffff00.toInt(), 0xff00ff00.toInt()),
             image.pixels,
         )
+    }
+
+    @Test
+    fun decodesPaletteColorMapIndices() {
+        val colorMap = ShortArray(768)
+        colorMap[0] = 0xffff.toShort() // palette[0].red
+        colorMap[256 + 1] = 0xffff.toShort() // palette[1].green
+        val image = decodeTiffArgb(
+            tiff(1, byteArrayOf(0, 1), width = 2, photometric = 3, samples = 1, colorMap = colorMap),
+        )
+        assertNotNull(image)
+        assertEquals(2, image!!.width)
+        assertArrayEquals(intArrayOf(0xffff0000.toInt(), 0xff00ff00.toInt()), image.pixels)
     }
 }

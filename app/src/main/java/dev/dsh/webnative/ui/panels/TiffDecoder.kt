@@ -81,8 +81,14 @@ private fun parseTiff(data: ByteArray): TiffImage {
     val bits = tags[258]
     require(bits != null && bits.size >= samples && bits.all { it == 8L }) { "only 8-bit TIFF unsupported" }
     val photometric = tags[262]?.firstOrNull()?.toInt() ?: 1
-    require(photometric == 0 || photometric == 1 || photometric == 2) { "unsupported photometric" }
+    require(photometric in 0..3) { "unsupported photometric" }
     if (photometric == 2) require(samples == 3 || samples == 4) { "RGB needs 3/4 samples" }
+    if (photometric == 3) require(samples == 1) { "palette TIFF needs one sample" }
+    val colorMap = if (photometric == 3) {
+        val map = tags[320] ?: error("palette TIFF missing ColorMap")
+        require(map.size >= 768) { "palette TIFF ColorMap too short" }
+        map
+    } else null
     val planar = tags[284]?.firstOrNull()?.toInt() ?: 1
     require(planar == 1) { "planar TIFF unsupported" }
     val stripOffsets = tags[273] ?: error("missing strips")
@@ -131,6 +137,12 @@ private fun parseTiff(data: ByteArray): TiffImage {
             g = raw[o + 1].toInt() and 0xff
             b = raw[o + 2].toInt() and 0xff
             a = if (samples == 4) raw[o + 3].toInt() and 0xff else 0xff
+        } else if (colorMap != null) {
+            val index = raw[o].toInt() and 0xff
+            r = (colorMap[index].toInt() and 0xffff) ushr 8
+            g = (colorMap[256 + index].toInt() and 0xffff) ushr 8
+            b = (colorMap[512 + index].toInt() and 0xffff) ushr 8
+            a = 0xff
         } else {
             val sample = raw[o].toInt() and 0xff
             // PhotometricInterpretation 0 = WhiteIsZero: invert it for ARGB display.
@@ -233,4 +245,4 @@ private fun unpackTiffLzw(data: ByteArray, offset: Int, length: Int): ByteArray 
     return out.toByteArray()
 }
 
-private val INTERESTING_TAGS = setOf(256, 257, 258, 259, 262, 273, 274, 277, 278, 279, 284, 317)
+private val INTERESTING_TAGS = setOf(256, 257, 258, 259, 262, 273, 274, 277, 278, 279, 284, 317, 320)

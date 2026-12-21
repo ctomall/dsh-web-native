@@ -58,3 +58,8 @@
 - `TiffDecoder` 原来对 photometric=0 与1 都直接取样本，WhiteIsZero 会显示反相（白底黑字变黑底白字）；现对 photometric=0 做 `255 - sample` 再转 ARGB（仅 grayscale）。
 - `TiffDecoderTest.invertsWhiteIsZeroGrayscaleForDisplay`：2×1 8bit 灰度(像素0,255)→ARGB ffffffff, ff000000；总单测 **79→80**。
 - 仍只做灰度 WhiteIsZero；BlackIsZero/RGB/CMYK 的其它 photometric/额外通道未变；无新真机截图（JVM单测验证像素）。
+## 第 307 轮：Photometric 3 palette ColorMap（v0.419.0）
+
+- `TiffDecoder` 新增 photometric=3 调色板 TIFF：tag320 ColorMap（3×256 个16bit值）按样本索引0..255映射到 RGB（高8位），样本数必须1、BitsPerSample 全8。
+- `TiffCompressionTest.decodesPaletteColorMapIndices`：2×1索引0/1的palette红/绿像素→ARGB ffff0000/ff00ff00；总单测 **80→81**。
+- 验证：JVM 81单测、assembleDebug、lintDebug 通过；无新真机截图；仍缺 16bit palette、JPEG/CMYK/tiled/多页。
