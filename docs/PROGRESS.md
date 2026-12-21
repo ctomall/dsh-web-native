@@ -4647,7 +4647,7 @@
 ### 本轮完成
 
 - CLOSEOUT/STATUS/HANDOFF/ACCEPTANCE同步最新v0.326.0/code327/run50720539470/sha04f45888/size11854006/pub2026-12-21T03:24:34Z；记录v0.325 LZW解压+真机160×96+66单测、0.326 UI冒烟16 PASS；goal217/300。
-- README v0.327.0/第330轮；无代码改动；v0.327.0（versionCode 328）bump + CHANGELOG，待发版。
+- README v0.327.0/第330轮；无代码改动；v0.327.0（versionCode 328）已发布：workflow run `50721148386` 成功；latest manifest 0.327.0（code 328，size 11854006，sha256 7f8d6d7e…）。
 
 ### 未做 / 限制
 
