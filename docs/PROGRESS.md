@@ -5105,3 +5105,13 @@
 ### 未做 / 限制
 
 - 未在emulator重装release APK；8 pending；goal active（260/300）。
+## 2026-12-21 · 第 261/300 轮（第 375 轮）— QA-370/最新 v0.371.0 同步到收口交接（v0.372.0，docs-only）
+
+### 本轮完成
+
+- CLOSEOUT/STATUS/HANDOFF/ACCEPTANCE同步最新v0.371.0/code372/run50762555160/sha4d4bd27c/size11886770/pub2026-12-21T08:46:32Z；记录QA-370公开APK校验；goal261/300。
+- README v0.372.0/第375轮；无代码改动；v0.372.0（versionCode 373）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 同步；8 pending 未完成；goal active（261/300）。
