@@ -4659,7 +4659,7 @@
 - 用户截图：大会话 admin-os 显示「加载会话失败：The coroutine scope left the composition」。
 - 根因：LaunchedEffect/rememberCoroutineScope 取消时抛 CancellationException，ChatScreen 历史加载等 26个catch(Throwable)+4个onFailure 把它当网络错误写入historyError。
 - 修复：ChatScreen 30处先判断 CancellationException→throw；其余主源码84处catch同样 rethrow，共89处。正常失败提示不变。
-- 新增 docs/CANCEL-BUGFIX.md；README 加链接；README v0.328.0/第331轮；v0.328.0（versionCode 329）bump+CHANGELOG。
+- 新增 docs/CANCEL-BUGFIX.md；README 加链接；README v0.328.0/第331轮；v0.328.0（versionCode 329）已发布：workflow run `50722676759` 成功；latest manifest 0.328.0（code 329，size 11854006，sha256 86d4f095…）。
 - 验证：66单测、assemble、lint；安装修复后 debug 0.328.0-debug/code329→ui-smoke 16 PASS行 exit0；lint 通过；logcat 无异味。未现场稳定重放用户大历史+取消时序。
 
 ### 未做 / 限制
