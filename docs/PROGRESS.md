@@ -5523,4 +5523,4 @@
 
 - RightSidebarContent ODS：table-row 读取 number-rows-repeated（coerce1..200），非空行按预算重复输出，每工作表最多200行；空白/百万空行依旧不输出。新增 OdsRowRepeat.kt 与2单测（总75→77），test/assemble通过。
 - 真机 emulator-5556：Host default-workspace 放 odsrepeatprobe.ods（once1/repeat3/cap500/blank1048576），右侧搜索打开，dump 计数 once1 repeat3 cap196，总200行；截图 ods-row-repeat-1080.png；验证后删除临时ODS并重启。
-- 新增 docs/ODS-ROW-REPEAT.md；ACCEPTANCE/README更新；README修正历史字面反引号n共25处；v0.414.0（versionCode 415）已发布：workflow run `50830302008` 成功；latest manifest 0.414.0（code 415，size 11886774，sha256 8fae1c7c…）；bump+CHANGELOG。
+- 新增 docs/ODS-ROW-REPEAT.md；ACCEPTANCE/README更新；README修正历史字面反引号n共25处；v0.414.0（versionCode 415）已发布：workflow run `50830302008` 成功；latest manifest 0.414.0（code 415，size 11886774，sha256 8fae1c7c…）；bump+CHANGELOG；安装0.413.0-debug/code414（含ODS改动）后 `node tools\ui-smoke.mjs`→16 PASS行/exit0。
