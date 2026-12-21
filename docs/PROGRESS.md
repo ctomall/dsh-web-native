@@ -4591,3 +4591,13 @@
 ### 未做 / 限制
 
 - docs-only 回归记录；未真机单独验CSI J；8 pending；goal active（211/300）。
+## 2026-12-21 · 第 212/300 轮（第 325 轮）— 终端行列光标模型（v0.322.0）
+
+### 本轮完成
+
+- terminalPlainText 重写为 rows 行列缓冲：CSI A/B/E/F/H/f 上下/定位，J/K/G/C/D现有语义保留；普通字符按col补空格或覆盖，\n/ \r/ \b 行为保持；输出行join。
+- DshTerminalTextTest新增1（4断言）→ **65单测**；TERMINAL-KEYBAR/ACCEPTANCE更新；README v0.322.0/第325轮；v0.322.0（versionCode 323）bump+CHANGELOG；assemble/lint。
+
+### 未做 / 限制
+
+- 未真机验证行列光标；仍无滚屏区域/宽字符/alternate buffer/完整VT；未跑完整ui-smoke；goal active（212/300）。

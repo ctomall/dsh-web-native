@@ -127,9 +127,12 @@ fun terminalPlainText(raw: String): String {
         .replace(TERMINAL_CHARSET, "")
         .replace(Regex("\\r+\\n"), "\n")
         .replace("\u0007", "")
-    val out = StringBuilder(cleaned.length)
-    val line = StringBuilder()
-    var cursor = 0
+    val rows = mutableListOf(StringBuilder())
+    var row = 0
+    var col = 0
+    fun ensureRow(index: Int) {
+        while (rows.size <= index) rows.add(StringBuilder())
+    }
     var i = 0
     while (i < cleaned.length) {
         val ch = cleaned[i]
@@ -141,32 +144,56 @@ fun terminalPlainText(raw: String): String {
                 val arg = params.substringAfterLast(';').trimStart('?', '>', '!').toIntOrNull()
                 when (cleaned[j]) {
                     'K' -> when (arg ?: 0) {
-                        0 -> if (cursor < line.length) line.delete(cursor, line.length)
+                        0 -> if (col < rows[row].length) rows[row].delete(col, rows[row].length)
                         1 -> {
-                            val end = cursor.coerceAtMost(line.length)
-                            line.delete(0, end)
-                            cursor = 0
+                            val end = col.coerceAtMost(rows[row].length)
+                            rows[row].delete(0, end)
+                            col = 0
                         }
                         2 -> {
-                            line.setLength(0)
-                            cursor = 0
+                            rows[row].setLength(0)
+                            col = 0
                         }
                     }
-                    'G' -> cursor = ((arg ?: 1) - 1).coerceIn(0, line.length)
-                    'C' -> cursor = (cursor + (arg ?: 1)).coerceAtMost(line.length)
-                    'D' -> cursor = (cursor - (arg ?: 1)).coerceAtLeast(0)
+                    'G' -> col = ((arg ?: 1) - 1).coerceIn(0, 2000)
+                    'C' -> col = (col + (arg ?: 1)).coerceAtMost(rows[row].length)
+                    'D' -> col = (col - (arg ?: 1)).coerceAtLeast(0)
                     'J' -> when (arg ?: 0) {
-                        0 -> if (cursor < line.length) line.delete(cursor, line.length)
+                        0 -> {
+                            if (col < rows[row].length) rows[row].delete(col, rows[row].length)
+                            for (r in row + 1 until rows.size) rows[r].setLength(0)
+                        }
                         1 -> {
-                            out.setLength(0)
-                            line.delete(0, cursor.coerceAtMost(line.length))
-                            cursor = 0
+                            for (r in 0 until row) rows[r].setLength(0)
+                            rows[row].delete(0, col.coerceAtMost(rows[row].length))
+                            col = 0
                         }
                         2, 3 -> {
-                            out.setLength(0)
-                            line.setLength(0)
-                            cursor = 0
+                            rows.clear()
+                            rows.add(StringBuilder())
+                            row = 0
+                            col = 0
                         }
+                    }
+                    'A' -> row = (row - (arg ?: 1)).coerceAtLeast(0)
+                    'B' -> {
+                        row = (row + (arg ?: 1)).coerceAtMost(2000)
+                        ensureRow(row)
+                    }
+                    'E' -> {
+                        row = (row + (arg ?: 1)).coerceAtMost(2000)
+                        ensureRow(row)
+                        col = 0
+                    }
+                    'F' -> {
+                        row = (row - (arg ?: 1)).coerceAtLeast(0)
+                        col = 0
+                    }
+                    'H', 'f' -> {
+                        val parts = params.split(';')
+                        row = ((parts.getOrNull(0)?.toIntOrNull() ?: 1) - 1).coerceIn(0, 2000)
+                        col = ((parts.getOrNull(1)?.toIntOrNull() ?: 1) - 1).coerceIn(0, 2000)
+                        ensureRow(row)
                     }
                 }
                 i = j + 1
@@ -175,22 +202,23 @@ fun terminalPlainText(raw: String): String {
         }
         when (ch) {
             '\n' -> {
-                out.append(line).append('\n')
-                line.setLength(0)
-                cursor = 0
+                row += 1
+                ensureRow(row)
+                col = 0
             }
-            '\r' -> cursor = 0 // carriage return only moves left; following bytes overwrite the line
-            '\b' -> if (cursor > 0) {
-                line.deleteCharAt(cursor - 1)
-                cursor -= 1
+            '\r' -> col = 0 // carriage return only moves left; following bytes overwrite the line
+            '\b' -> if (col > 0) {
+                if (col - 1 < rows[row].length) rows[row].deleteCharAt(col - 1)
+                col -= 1
             }
             else -> {
-                if (cursor < line.length) line.setCharAt(cursor, ch) else line.append(ch)
-                cursor += 1
+                val line = rows[row]
+                while (line.length < col) line.append(' ')
+                if (col < line.length) line.setCharAt(col, ch) else line.append(ch)
+                col += 1
             }
         }
         i += 1
     }
-    out.append(line)
-    return out.toString()
+    return rows.joinToString("\n") { it.toString() }
 }

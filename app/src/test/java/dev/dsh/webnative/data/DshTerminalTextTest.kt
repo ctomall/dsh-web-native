@@ -50,4 +50,12 @@ class DshTerminalTextTest {
         assertEquals("", terminalPlainText("abc\ndef\u001B[2J"))
         assertEquals("", terminalPlainText("abc\ndef\u001B[3J"))
     }
+
+    @Test
+    fun movesCursorVerticallyAndAddressesRowsAndColumns() {
+        assertEquals("aXc\nxyz", terminalPlainText("abc\nxyz\u001B[1A\u001B[2GX"))
+        assertEquals("abc\nxXz", terminalPlainText("abc\nxyz\u001B[2;2HX"))
+        assertEquals("Xbc\nxyz", terminalPlainText("abc\nxyz\u001B[1A\u001B[3DX"))
+        assertEquals("abc\n", terminalPlainText("abc\nxyz\u001B[2K"))
+    }
 }

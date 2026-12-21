@@ -49,3 +49,10 @@
 - `terminalPlainText` 的 CSI 处理新增 `J`：`0J` 清当前行游标到行尾，`1J` 清已输出行 + 当前行游标前，`2J`/`3J` 清空整屏与当前行；
   仍无法上移行列，所以是线性输出的近似屏幕清空。
 - `DshTerminalTextTest` 新增 screenEraseControlsDiscardRenderedLines → **64 单测**。仍缺宽字符、上下移动、完整 VT 屏幕；未真机验证 CSI J。
+
+## 第 212/300 轮：终端带行列的光标模型（v0.322.0）
+
+- `terminalPlainText` 从单行+历史输出改为 `rows` 行缓冲 + row/col：支持 CSI A(上)/B(下)/E(下n列0)/F(上n列0)/H或f(行;列 1-based) 定位；
+  J/K/G/C/D 现有语义在新行缓冲上保留；`\n` 换行回列0，`\r` 回列0原位覆盖，`\b` 删除并左移，普通字符可空格补位/覆盖；输出按行 join。
+- 新单测 `movesCursorVerticallyAndAddressesRowsAndColumns`（4 asserts）→ **65 单测**；仍为终端模型近似（无 scroll region/宽字符/alternate buffer 等），
+  未真机验证上下移动；未跑完整 UI 冒烟。
