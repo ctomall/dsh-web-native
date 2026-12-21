@@ -5585,4 +5585,4 @@
 ### 本轮完成
 
 - SettingsContent：PRESET_AGENT_PROMPT常量；AgentPresetsTab新增onAskAgent；底部「让Agent帮我创建预设模式」clickable{}→onStateChange(state.withDraft(prompt).openHome())，进入新任务Home并预填输入框，不自动发送不自动写入预设。
-- 真机：设置→Agent预设tab→滚到底tap该按钮@[312,2250]→dump EditText完整提示（请帮我创建…非默认预设…），Home显示访问模式/发送消息；截图preset-agent-prompt-1080.png；重启后回OK且输入框空（草稿未持久）。82单测/lint通过；安装含改动debug后 `node tools\ui-smoke.mjs`→16 PASS行/exit0；仍无真正预设编辑器。
+- 真机：设置→Agent预设tab→滚到底tap该按钮@[312,2250]→dump EditText完整提示（请帮我创建…非默认预设…），Home显示访问模式/发送消息；截图preset-agent-prompt-1080.png；重启后回OK且输入框空（草稿未持久）。82单测/lint通过；v0.423.0（versionCode 424）已发布：workflow run `50851863715` 成功；latest manifest 0.423.0（code 424，size 11886774，sha256 5704b046…）；安装含改动debug后 `node tools\ui-smoke.mjs`→16 PASS行/exit0；仍无真正预设编辑器。
