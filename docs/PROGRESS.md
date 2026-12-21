@@ -4637,7 +4637,7 @@
 ### 本轮完成
 
 - 安装 v0.325.0-debug/code326 到 emulator-5556，重跑 node tools\ui-smoke.mjs → **16 PASS行 / UI-SMOKE PASSED exit0**（含 terminal）；TIFF LZW 新增后无UI回归。
-- 66单测/lint/build保持；README v0.326.0/第329轮；无代码改动；v0.326.0（versionCode 327）bump + CHANGELOG，待发版。
+- 66单测/lint/build保持；README v0.326.0/第329轮；无代码改动；v0.326.0（versionCode 327）已发布：workflow run `50720539470` 成功；latest manifest 0.326.0（code 327，size 11854006，sha256 04f45888…）。
 
 ### 未做 / 限制
 
