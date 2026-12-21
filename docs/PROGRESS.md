@@ -4526,7 +4526,7 @@
 ### 本轮完成
 
 - terminalPlainText 改成当前行缓冲：\r 清空当前行再覆盖，\r\n/多\r+\n仍换行，\b删当前行上一字符；新增/更新断言 → **62单测**。
-- TERMINAL-KEYBAR/ACCEPTANCE 更新；README v0.315.0/第318轮；v0.315.0（versionCode 316）bump+CHANGELOG；assemble/lint通过。
+- TERMINAL-KEYBAR/ACCEPTANCE 更新；README v0.315.0/第318轮；v0.315.0（versionCode 316）已发布：workflow run `50710938421` 成功；latest manifest 0.315.0（code 316，size 11854006，sha256 4861ecc1…）；assemble/lint通过。
 
 ### 未做 / 限制
 
