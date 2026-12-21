@@ -5572,4 +5572,4 @@
 ### 本轮完成
 
 - DshTerminalClient terminalPlainText：有效UTF-16代理对按两列写入高+低code unit，col+=2，i前进2；\b遇低代理且前高代理整对删除；normalize识别有效代理对，孤立代理→空格。新增surrogatePairEmoji测试（emoji1D→ X、a😀b 3G→a Xb、emoji\bX→X），总81→82。
-- 更新TERMINAL-WIDE-CHARS/ACCEPTANCE/README/CHANGELOG；v0.421.0（versionCode 422）bump；testDebugUnitTest(82)/assembleDebug/lintDebug通过；安装v0.421.0-debug/code422后 `node tools\ui-smoke.mjs`→16 PASS行/exit0。仍缺组合/零宽/DECAWM/完整VT/真机ANSI。
+- 更新TERMINAL-WIDE-CHARS/ACCEPTANCE/README/CHANGELOG；v0.421.0（versionCode 422）已发布：workflow run `50848124091` 成功；latest manifest 0.421.0（code 422，size 11886770，sha256 c2ecb592…）；testDebugUnitTest(82)/assembleDebug/lintDebug通过；安装v0.421.0-debug/code422后 `node tools\ui-smoke.mjs`→16 PASS行/exit0。仍缺组合/零宽/DECAWM/完整VT/真机ANSI。
