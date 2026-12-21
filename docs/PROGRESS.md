@@ -5150,7 +5150,7 @@
 ### 本轮完成
 
 - CLOSEOUT/STATUS/HANDOFF/ACCEPTANCE同步最新v0.375.0/code376/run50766307977/sha9be3dd16/size11886774/pub2026-12-21T09:10:17Z；goal265/300。
-- README v0.376.0/第379轮；无代码改动；v0.376.0（versionCode 377）bump + CHANGELOG，待发版。
+- README v0.376.0/第379轮；无代码改动；v0.376.0（versionCode 377）已发布：workflow run `50767258357` 首次Maven 429失败，`gh run rerun --failed`后成功；latest manifest 0.376.0（code 377，size 11886774，sha256 aecf36c5…）。
 
 ### 未做 / 限制
 
