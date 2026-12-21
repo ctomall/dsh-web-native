@@ -4531,3 +4531,13 @@
 ### 未做 / 限制
 
 - 未真机验CR进度；仍无ANSI清行/光标左右/宽字符/完整VT模型；未跑完整ui-smoke；goal active（205/300）。
+## 2026-12-21 · 第 206/300 轮（第 319 轮）— v0.315 debug 的 CR 改动后 UI 冒烟回归（v0.316.0，docs-only）
+
+### 本轮完成
+
+- 安装 v0.315.0-debug/code316 到 emulator-5556，重跑 node tools\ui-smoke.mjs → **16 PASS行 / UI-SMOKE PASSED exit0**（含 terminal、terminal 工具栏关闭标签步骤）；验证 CR 行缓冲改动未破坏终端/其他UI。
+- 62单测/lint/build保持；README v0.316.0/第319轮；无代码改动；v0.316.0（versionCode 317）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 回归记录；未真机单独验证CR进度；8 pending；goal active（206/300）。
