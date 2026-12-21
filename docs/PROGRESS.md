@@ -4736,3 +4736,13 @@
 ### 未做 / 限制
 
 - 只占位列槽，不渲染真实合并视觉/边框/样式/公式/图片；未跑完整ui-smoke；goal active（224/300）。
+## 2026-12-21 · 第 225/300 轮（第 339 轮）— v0.335 debug ODS span 改动后 UI 冒烟回归（v0.336.0，docs-only）
+
+### 本轮完成
+
+- 安装 v0.335.0-debug/code336 到 emulator-5556，重跑 node tools\ui-smoke.mjs → **16 PASS行 / UI-SMOKE PASSED exit0**；ODS span/covered cell处理未见UI回归。
+- 68单测/lint/build保持；README v0.336.0/第339轮；无代码改动；v0.336.0（versionCode 337）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 回归记录；8 pending；goal active（225/300）。
