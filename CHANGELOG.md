@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.368.0 — 2026-12-21
+
+- 设置→通用→数据管理「导入 DeepSeek 会话」实现ZIP上传导入：limits/workspace baseline/SAF文件选择/流式Cookie POST/NDJSON progress与outcome；真机假ZIP错误+合法756B导出成功导入并显示会话（截图+侧栏+聊天）；账号导入/取消/自动刷新未做；71单测/UI smoke16。
+
 ## v0.367.0 — 2026-12-21
 
 - docs：收口/交接/验收同步v0.366.0/code367/run50756546903/sha61165b07；goal256/300。无代码改动。

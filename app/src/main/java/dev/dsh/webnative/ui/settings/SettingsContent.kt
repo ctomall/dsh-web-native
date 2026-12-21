@@ -1,7 +1,11 @@
 package dev.dsh.webnative.ui.settings
 
+import android.net.Uri
+import android.provider.OpenableColumns
 import android.util.Log
 import dev.dsh.webnative.BuildConfig
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -56,6 +60,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -72,8 +77,11 @@ import dev.dsh.webnative.ui.theme.DshColors
 import dev.dsh.webnative.ui.theme.DshThemePreference
 import dev.dsh.webnative.data.DshApiClient
 import dev.dsh.webnative.data.DshConnection
+import dev.dsh.webnative.data.DshDeepseekImportLimits
 import dev.dsh.webnative.data.DshDeviceInfo
+import dev.dsh.webnative.data.DshWorkspaceClient
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeout
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -176,6 +184,87 @@ fun SettingsContent(
     var configError by remember { mutableStateOf<String?>(null) }
     var configLoading by remember { mutableStateOf(false) }
     var shortcutsDialogOpen by remember { mutableStateOf(false) }
+    var importOpen by remember { mutableStateOf(false) }
+    var importWorkspaces by remember { mutableStateOf<List<Pair<String, String>>>(emptyList()) }
+    var importWorkspaceIndex by remember { mutableStateOf(0) }
+    var importUri by remember { mutableStateOf<Uri?>(null) }
+    var importFileName by remember { mutableStateOf("") }
+    var importFileSize by remember { mutableStateOf(-1L) }
+    var importLimits by remember { mutableStateOf<DshDeepseekImportLimits?>(null) }
+    var importLoading by remember { mutableStateOf(false) }
+    var importBusy by remember { mutableStateOf(false) }
+    var importError by remember { mutableStateOf<String?>(null) }
+    var importNotice by remember { mutableStateOf<String?>(null) }
+    var importProgress by remember { mutableStateOf<Pair<Int, Int>?>(null) }
+    val importContext = LocalContext.current
+    val importPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) {
+            var name = uri.lastPathSegment.orEmpty()
+            var size = -1L
+            try {
+                importContext.contentResolver.query(
+                    uri,
+                    arrayOf(OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE),
+                    null,
+                    null,
+                    null,
+                )?.use { cursor ->
+                    if (cursor.moveToFirst()) {
+                        name = cursor.getString(0) ?: name
+                        if (!cursor.isNull(1)) size = cursor.getLong(1)
+                    }
+                }
+            } catch (t: Throwable) {
+                if (t is kotlinx.coroutines.CancellationException) { throw t }
+                Log.w("DshImport", "query selected ZIP failed: ${t.javaClass.simpleName}: ${t.message}")
+            }
+            importUri = uri
+            importFileName = name
+            importFileSize = size
+            importError = null
+            importNotice = null
+            importProgress = null
+        }
+    }
+    LaunchedEffect(importOpen, connection) {
+        if (!importOpen) return@LaunchedEffect
+        importError = null
+        importNotice = null
+        importProgress = null
+        if (connection == null) {
+            importError = "未连接 DSH"
+            return@LaunchedEffect
+        }
+        importLoading = true
+        var workspaceClient: DshWorkspaceClient? = null
+        try {
+            importLimits = DshApiClient(connection).deepseekImportLimits()
+            val client = DshWorkspaceClient(connection)
+            workspaceClient = client
+            client.connect()
+            val baseline = withTimeout(6000) { client.baselines.receive() }
+            val baselineValue = baseline.optJSONObject("value") ?: baseline
+            val items = baselineValue.optJSONArray("items") ?: JSONArray()
+            val rows = buildList {
+                for (i in 0 until items.length()) {
+                    val item = items.optJSONObject(i) ?: continue
+                    val id = item.optString("workspaceId", "")
+                    val title = item.optString("title", "").ifBlank { item.optString("path", "") }
+                    if (id.isNotBlank() && title.isNotBlank()) add(id to title)
+                }
+            }
+            importWorkspaces = rows
+            importWorkspaceIndex = rows.indexOfFirst { it.second == state.selectedWorkspace }.coerceAtLeast(0)
+            Log.i("DshImport", "limits maxUpload=${importLimits?.maxUploadBytes} maxSessions=${importLimits?.maxSessions} account=${importLimits?.account}; workspaces=${rows.size}")
+        } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
+            importError = "读取导入选项失败：${t.message ?: t.javaClass.simpleName}"
+            Log.w("DshImport", "load options failed: ${t.javaClass.simpleName}: ${t.message}")
+        } finally {
+            workspaceClient?.close()
+            importLoading = false
+        }
+    }
     val settingsScope = rememberCoroutineScope()
     fun openSettingsDocument() {
         configDialogOpen = true
@@ -395,7 +484,15 @@ fun SettingsContent(
                         Spacer(Modifier.height(28.dp))
                         SettingsSectionTitle("数据管理")
                         Spacer(Modifier.height(10.dp))
-                        DataManagementCard(switches, ::toggleSwitch)
+                        DataManagementCard(switches, ::toggleSwitch, onImport = {
+                            importUri = null
+                            importFileName = ""
+                            importFileSize = -1L
+                            importError = null
+                            importNotice = null
+                            importProgress = null
+                            importOpen = true
+                        })
                         Spacer(Modifier.height(28.dp))
                         SettingsSectionTitle("版本与更新")
                         Spacer(Modifier.height(10.dp))
@@ -462,6 +559,188 @@ fun SettingsContent(
                         contentAlignment = Alignment.Center,
                     ) {
                         Text("关闭", color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp)
+                    }
+                }
+            }
+        }
+    }
+    if (importOpen) {
+        val selectedWorkspace = importWorkspaces.getOrNull(importWorkspaceIndex)
+        val exceedsLimit = importFileSize >= 0 && importLimits != null &&
+            importFileSize > importLimits!!.maxUploadBytes
+        val canImport = !importBusy && !importLoading && importUri != null &&
+            selectedWorkspace != null && !exceedsLimit && connection != null
+        Dialog(onDismissRequest = { if (!importBusy) importOpen = false }) {
+            Column(
+                modifier = Modifier
+                    .width(340.dp)
+                    .heightIn(max = 580.dp)
+                    .clip(RoundedCornerShape(18.dp))
+                    .background(DshColors.bgLayer1)
+                    .border(1.dp, DshColors.borderL3, RoundedCornerShape(18.dp))
+                    .padding(16.dp)
+                    .verticalScroll(rememberScrollState()),
+            ) {
+                Text(
+                    "导入 DeepSeek 会话",
+                    color = DshColors.labelPrimary,
+                    fontSize = 16.sp,
+                    lineHeight = 24.sp,
+                    fontWeight = FontWeight.Medium,
+                )
+                Spacer(Modifier.height(8.dp))
+                if (importLoading) {
+                    Text("正在读取 Host 导入选项…", color = DshColors.labelSecondary, fontSize = 13.sp, lineHeight = 20.sp)
+                } else {
+                    importLimits?.let { limits ->
+                        Text(
+                            "Host 上限：单个 ZIP 最多 ${limits.maxUploadBytes} 字节，一次最多 ${limits.maxSessions} 个会话。",
+                            color = DshColors.labelTertiary,
+                            fontSize = 12.sp,
+                            lineHeight = 18.sp,
+                        )
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    Text("导入到", color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 18.sp)
+                    Spacer(Modifier.height(4.dp))
+                    if (selectedWorkspace != null) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(36.dp)
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(DshColors.bgLayer2)
+                                .clickable(enabled = !importBusy && importWorkspaces.size > 1) {
+                                    importWorkspaceIndex = (importWorkspaceIndex + 1) % importWorkspaces.size
+                                }
+                                .padding(horizontal = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(
+                                selectedWorkspace.second,
+                                color = DshColors.labelPrimary,
+                                fontSize = 13.sp,
+                                lineHeight = 20.sp,
+                                modifier = Modifier.weight(1f),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            if (importWorkspaces.size > 1) {
+                                Text("切换", color = DshColors.accent, fontSize = 12.sp, lineHeight = 18.sp)
+                            }
+                        }
+                    } else {
+                        Text("没有可用工作区", color = DshColors.error, fontSize = 12.sp, lineHeight = 18.sp)
+                    }
+                    Spacer(Modifier.height(10.dp))
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(36.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .border(1.dp, DshColors.borderL3, RoundedCornerShape(12.dp))
+                            .clickable(enabled = !importBusy) { importPicker.launch(arrayOf("*/*")) },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            if (importUri == null) "选择 ZIP 文件" else "重新选择 ZIP 文件",
+                            color = DshColors.labelPrimary,
+                            fontSize = 13.sp,
+                            lineHeight = 20.sp,
+                        )
+                    }
+                    if (importFileName.isNotBlank()) {
+                        Spacer(Modifier.height(4.dp))
+                        Text(
+                            importFileName + if (importFileSize >= 0) " · ${importFileSize} 字节" else "",
+                            color = DshColors.labelSecondary,
+                            fontSize = 12.sp,
+                            lineHeight = 18.sp,
+                        )
+                    }
+                    if (exceedsLimit) {
+                        Spacer(Modifier.height(4.dp))
+                        Text("文件超过 Host 上限，未上传。", color = DshColors.error, fontSize = 12.sp, lineHeight = 18.sp)
+                    }
+                    importProgress?.let { (done, total) ->
+                        Spacer(Modifier.height(6.dp))
+                        Text("正在导入 $done/$total", color = DshColors.labelSecondary, fontSize = 12.sp, lineHeight = 18.sp)
+                    }
+                    if (importBusy) {
+                        Spacer(Modifier.height(6.dp))
+                        Text("上传并导入中，请保持此对话框打开…", color = DshColors.labelSecondary, fontSize = 12.sp, lineHeight = 18.sp)
+                    }
+                    importError?.let {
+                        Spacer(Modifier.height(6.dp))
+                        Text(it, color = DshColors.error, fontSize = 12.sp, lineHeight = 18.sp)
+                    }
+                    importNotice?.let {
+                        Spacer(Modifier.height(6.dp))
+                        Text(it, color = DshColors.accent, fontSize = 12.sp, lineHeight = 18.sp)
+                    }
+                    Spacer(Modifier.height(12.dp))
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                        Box(
+                            modifier = Modifier
+                                .height(36.dp)
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(DshColors.bgLayer2)
+                                .clickable(enabled = !importBusy) { importOpen = false }
+                                .padding(horizontal = 14.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text("关闭", color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp)
+                        }
+                        Spacer(Modifier.width(8.dp))
+                        Box(
+                            modifier = Modifier
+                                .height(36.dp)
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(if (canImport) DshColors.accent else DshColors.bgLayer3)
+                                .clickable(enabled = canImport) {
+                                    val uri = importUri ?: return@clickable
+                                    val ws = selectedWorkspace ?: return@clickable
+                                    val conn = connection ?: return@clickable
+                                    importBusy = true
+                                    importError = null
+                                    importNotice = null
+                                    importProgress = null
+                                    Log.i("DshImport", "archive upload start workspace=${ws.first} file=$importFileName bytes=$importFileSize")
+                                    settingsScope.launch {
+                                        try {
+                                            val outcome = importContext.contentResolver.openInputStream(uri)?.use { input ->
+                                                DshApiClient(conn).deepseekImportArchive(ws.first, input, importFileSize) { done, total ->
+                                                    importProgress = done to total
+                                                }
+                                            } ?: error("无法读取所选文件")
+                                            if (outcome.ok) {
+                                                importNotice = buildString {
+                                                    append("导入完成：${outcome.sessionIds.size} 个会话")
+                                                    if (outcome.conversationCount > 0) append("（共 ${outcome.conversationCount} 个）")
+                                                    if (outcome.omittedByLimit > 0) append("，超上限 ${outcome.omittedByLimit}")
+                                                    if (outcome.skippedCount > 0) append("，跳过 ${outcome.skippedCount}")
+                                                    outcome.workspacePath?.let { append(" → $it") }
+                                                    append("。返回聊天后重新打开侧栏可刷新会话列表。")
+                                                }
+                                                Log.i("DshImport", "archive ok sessions=${outcome.sessionIds.size} skipped=${outcome.skippedCount} omitted=${outcome.omittedByLimit}")
+                                            } else {
+                                                importError = "导入失败：${outcome.errorMessage ?: "未知错误"}"
+                                                Log.w("DshImport", "archive failed: ${outcome.errorMessage}")
+                                            }
+                                        } catch (t: Throwable) {
+                                            if (t is kotlinx.coroutines.CancellationException) { throw t }
+                                            importError = "导入失败：${t.message ?: t.javaClass.simpleName}"
+                                            Log.w("DshImport", "archive threw ${t.javaClass.simpleName}: ${t.message}")
+                                        } finally {
+                                            importBusy = false
+                                        }
+                                    }
+                                }
+                                .padding(horizontal = 14.dp),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text("导入", color = if (canImport) DshColors.buttonPrimaryText else DshColors.labelTertiary, fontSize = 14.sp, lineHeight = 22.sp)
+                        }
                     }
                 }
             }
@@ -965,7 +1244,7 @@ private fun InteractionSettingsCard(
 }
 
 @Composable
-private fun DataManagementCard(switches: Set<String>, onToggle: (String) -> Unit) {
+private fun DataManagementCard(switches: Set<String>, onToggle: (String) -> Unit, onImport: () -> Unit = {}) {
     val shape = RoundedCornerShape(20.dp)
     Column(
         modifier = Modifier
@@ -985,6 +1264,7 @@ private fun DataManagementCard(switches: Set<String>, onToggle: (String) -> Unit
             "从 DeepSeek 账号或官网导出的 ZIP 文件导入聊天记录，在 DeepSeek Harness 中继续对话",
             "导入",
             58.dp,
+            onClick = onImport,
         )
     }
 }

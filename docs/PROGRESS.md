@@ -5062,3 +5062,16 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未完成；goal active（256/300）。
+## 2026-12-21 · 第 257/300 轮（第 371 轮）— DeepSeek 会话 ZIP 导入（v0.368.0）
+
+### 本轮完成
+
+- DshApiClient新增deepseekImportLimits（deepseekChatImport/limits）和deepseekImportArchive（Cookie POST /api/deepseek-chat-import/archive?workspaceId=… application/octet-stream，NDJSON progress/outcome，读超时600s，InputStream流式复制）；新DshDeepseekImportLimits/Outcome。
+- SettingsContent：导入DeepSeek会话按钮原no-op→Dialog；打开时读limits(5,368,709,120B/1000会话/account true)+workspace/follow baseline(8个工作区，默认default-workspace，可切换)；SAF选ZIP显示名/字节数并限制大小；上传中/进度/成功摘要/错误；主线程更新progress。
+- 真机：假ZIP11B→Host outcome错误"not a readable ZIP archive"；756B最小合法导出(v3/1索引/1问答)→progress1/1→成功1会话→default-workspace路径；重启侧栏出现Imported probe — native Android，点开显示Hello from imported export/Imported reply OK。截图deepseek-import-success-1080.png、deepseek-import-chat-1080.png。
+- UI smoke仍16 PASS行；71单测/assemble/lint；新增DEEPSEEK-IMPORT.md；README/ACCEPTANCE修正；v0.368.0(code369) bump+CHANGELOG。
+- 限制：仅上传ZIP，无账号导入/上传字节进度/取消/自动刷新；gap-settings仍pending（其余快捷键编辑/添加提供商/语言等）。
+
+### 未做 / 限制
+
+- 导入了一条合成会话到reference Host default-workspace（Imported probe — native Android，756B测试），未删除；不声称账号导入完成；goal active（257/300）。

@@ -6,8 +6,10 @@ import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.IOException
+import java.io.InputStream
 import java.net.HttpURLConnection
 import java.net.URL
+import java.net.URLEncoder
 import java.util.UUID
 
 /**
@@ -830,6 +832,95 @@ class DshApiClient(private val connection: DshConnection) {
             parseTerminalInfo(value) ?: error("terminal/create 返回缺少 id")
         }
 
+    suspend fun deepseekImportLimits(): DshDeepseekImportLimits = withContext(Dispatchers.IO) {
+        val v = rpc("deepseekChatImport/limits", JSONObject())
+        DshDeepseekImportLimits(
+            maxUploadBytes = v.optLong("maxUploadBytes", 0L),
+            maxSessions = v.optInt("maxSessions", 0),
+            account = v.optBoolean("account", false),
+        )
+    }
+
+    /**
+     * POST a DeepSeek export ZIP to the Host owner-only import route and read
+     * its NDJSON progress/outcome stream. [input] remains owned by the caller.
+     */
+    suspend fun deepseekImportArchive(
+        workspaceId: String,
+        input: InputStream,
+        contentLength: Long,
+        onProgress: (done: Int, total: Int) -> Unit = { _, _ -> },
+    ): DshDeepseekImportOutcome = withContext(Dispatchers.IO) {
+        val endpoint = URL(
+            connection.baseUrl.trimEnd('/') +
+                "/api/deepseek-chat-import/archive?workspaceId=" +
+                URLEncoder.encode(workspaceId, "UTF-8"),
+        )
+        val conn = (endpoint.openConnection() as HttpURLConnection).apply {
+            requestMethod = "POST"
+            connectTimeout = 15_000
+            readTimeout = 600_000
+            doOutput = true
+            setRequestProperty("Content-Type", "application/octet-stream")
+            setRequestProperty("Accept", "application/x-ndjson")
+            setRequestProperty("Cookie", connection.cookie)
+            if (contentLength >= 0) setFixedLengthStreamingMode(contentLength) else setChunkedStreamingMode(65_536)
+        }
+        try {
+            conn.outputStream.use { out ->
+                val buffer = ByteArray(65_536)
+                while (true) {
+                    val n = input.read(buffer)
+                    if (n < 0) break
+                    if (n > 0) out.write(buffer, 0, n)
+                }
+            }
+            val code = conn.responseCode
+            val stream = if (code in 200..299) conn.inputStream else conn.errorStream
+            if (code !in 200..299) {
+                val text = stream?.bufferedReader(Charsets.UTF_8)?.use { it.readText() } ?: ""
+                throw IOException("导入请求失败 HTTP $code: ${text.take(300)}")
+            }
+            var outcome: JSONObject? = null
+            stream?.bufferedReader(Charsets.UTF_8)?.use { reader ->
+                while (true) {
+                    val line = reader.readLine() ?: break
+                    if (line.isBlank()) continue
+                    val frame = JSONObject(line)
+                    when (frame.optString("type")) {
+                        "progress" -> {
+                            val done = frame.optInt("done")
+                            val total = frame.optInt("total")
+                            withContext(Dispatchers.Main) { onProgress(done, total) }
+                        }
+                        "outcome" -> outcome = frame.optJSONObject("outcome")
+                    }
+                }
+            }
+            val raw = outcome ?: throw IOException("导入被中断：未收到 outcome")
+            if (!raw.optBoolean("ok", false)) {
+                val err = raw.optJSONObject("error")
+                val reason = err?.optString("reason").orEmpty()
+                val message = err?.optString("message").orEmpty().ifBlank { reason.ifBlank { "导入失败" } }
+                return@withContext DshDeepseekImportOutcome(ok = false, errorMessage = message)
+            }
+            val value = raw.optJSONObject("value") ?: JSONObject()
+            val ids = mutableListOf<String>()
+            val arr = value.optJSONArray("sessionIds")
+            if (arr != null) for (i in 0 until arr.length()) ids += arr.optString(i)
+            DshDeepseekImportOutcome(
+                ok = true,
+                sessionIds = ids,
+                conversationCount = value.optInt("conversationCount", 0),
+                omittedByLimit = value.optInt("omittedByLimit", 0),
+                skippedCount = value.optJSONArray("skipped")?.length() ?: 0,
+                workspacePath = value.optString("workspacePath").takeIf { it.isNotBlank() },
+            )
+        } finally {
+            conn.disconnect()
+        }
+    }
+
     suspend fun terminalClose(agentId: String, id: String) =
         withContext(Dispatchers.IO) {
             rpc("terminal/close", JSONObject().put("agentId", agentId).put("id", id))
@@ -1155,6 +1246,22 @@ data class DshModelOption(
     val providerName: String,
     val modelId: String,
     val displayName: String,
+)
+
+data class DshDeepseekImportLimits(
+    val maxUploadBytes: Long,
+    val maxSessions: Int,
+    val account: Boolean,
+)
+
+data class DshDeepseekImportOutcome(
+    val ok: Boolean,
+    val sessionIds: List<String> = emptyList(),
+    val conversationCount: Int = 0,
+    val omittedByLimit: Int = 0,
+    val skippedCount: Int = 0,
+    val workspacePath: String? = null,
+    val errorMessage: String? = null,
 )
 
 data class DshWorkspaceEntry(
