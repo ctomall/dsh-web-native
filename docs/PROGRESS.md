@@ -5551,4 +5551,4 @@
 
 ### 本轮完成
 
-- TiffDecoder photometric==0 原与1相同直接取样本导致灰度反相；现 255-sample 后转ARGB；新增 TiffDecoderTest.invertsWhiteIsZeroGrayscaleForDisplay（2×1 0/255→白/黑）1条，总79→80；testDebugUnitTest/assembleDebug/lintDebug通过。更新 TIFF-PREVIEW/ACCEPTANCE/README/CHANGELOG；v0.418.0（versionCode 419）bump。仅JVM像素单测，无新真机截图；安装v0.418.0-debug/code419后 `node tools\ui-smoke.mjs`→16 PASS行/exit0。
+- TiffDecoder photometric==0 原与1相同直接取样本导致灰度反相；现 255-sample 后转ARGB；新增 TiffDecoderTest.invertsWhiteIsZeroGrayscaleForDisplay（2×1 0/255→白/黑）1条，总79→80；testDebugUnitTest/assembleDebug/lintDebug通过。更新 TIFF-PREVIEW/ACCEPTANCE/README/CHANGELOG；v0.418.0（versionCode 419）已发布：workflow run `50841868876` 成功；latest manifest 0.418.0（code 419，size 11886774，sha256 d8df7832…）。仅JVM像素单测，无新真机截图；安装v0.418.0-debug/code419后 `node tools\ui-smoke.mjs`→16 PASS行/exit0。
