@@ -4761,7 +4761,7 @@
 ### 本轮完成
 
 - terminalPlainText新增scrollTop/scrollBottom与CSI r；LF到scrollBottom时区域内上滚（删top行+在bottom插空行），alt保存恢复滚动区。
-- DshTerminalTextTest新增1（2断言）→ **69单测**；TERMINAL-KEYBAR/ACCEPTANCE更新；README v0.338.0/第341轮；v0.338.0（versionCode 339）bump+CHANGELOG；assemble/lint。
+- DshTerminalTextTest新增1（2断言）→ **69单测**；TERMINAL-KEYBAR/ACCEPTANCE更新；README v0.338.0/第341轮；v0.338.0（versionCode 339）已发布：workflow run `50730478402` 成功；latest manifest 0.338.0（code 339，size 11854002，sha256 e3b5d241…）；assemble/lint。
 
 ### 未做 / 限制
 
