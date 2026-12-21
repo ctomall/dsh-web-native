@@ -5075,3 +5075,13 @@
 ### 未做 / 限制
 
 - 导入了一条合成会话到reference Host default-workspace（Imported probe — native Android，756B测试），未删除；不声称账号导入完成；goal active（257/300）。
+## 2026-12-21 · 第 258/300 轮（第 372 轮）— DeepSeek ZIP 导入进展同步到收口交接（v0.369.0，docs-only）
+
+### 本轮完成
+
+- CLOSEOUT/STATUS/HANDOFF/ACCEPTANCE同步最新v0.368.0/code369/run50759637637/sha775bd176/size11886774/pub2026-12-21T08:27:46Z；记录v0.368 ZIP导入真机成功+假ZIP错误+UI smoke16 PASS；gap-settings仍pending但注明ZIP上传已做、账号导入/取消/字节进度/自动刷新等未做；goal258/300。
+- README v0.369.0/第372轮；无代码改动；v0.369.0（versionCode 370）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 同步；8 pending 未完成；goal active（258/300）。
