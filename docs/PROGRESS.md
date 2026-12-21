@@ -4490,3 +4490,13 @@
 ### 未做 / 限制
 
 - **只是参考说明，不是可编辑快捷键**；仍缺自定义录键编辑、导入会话、添加提供商、语言切换；未跑完整ui-smoke；goal active（201/300）。
+## 2026-12-21 · 第 202/300 轮（第 315 轮）— 快捷键只读 Dialog 后收口/交接/验收同步（v0.312.0，docs-only）
+
+### 本轮完成
+
+- get_goal active rev19 roundsStarted202/max300；CLOSEOUT/STATUS/HANDOFF/ACCEPTANCE同步最新 v0.311.0/code312/run50708031121/sha22e35bd6/size11854002/pub2026-12-21T01:34:54Z；记录 v0.311只读快捷键Dialog真机证据。
+- 修正文档中 active revision/max 300/用户两次解除上限；README v0.312.0/第315轮；无代码改动；v0.312.0（versionCode 313）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 同步；8 pending 未完成；goal active（202/300）。
