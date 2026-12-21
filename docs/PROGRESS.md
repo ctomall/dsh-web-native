@@ -4467,3 +4467,14 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未完成；goal active（199/200）。
+## 2026-12-21 · 复启后第 200/200 轮（第 313 轮）— 最后一轮最终状态同步/收口（v0.310.0，docs-only）
+
+### 本轮完成
+
+- get_goal active rev16 roundsStarted200/max200；**8 pending，不标 complete**。
+- 六份收口/状态文档更新到第200轮、最新 v0.309.0/code310/run50700641827/sha 1c15bbd2/size11854006/pub2026-12-21T00:29:15Z；goal200/200 max200。
+- README v0.310.0/第313轮；无代码改动；v0.310.0（versionCode 311）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 最终收口；8 pending 未完成；达到 maxGoalRounds 200 后需用户解除或人工接手；不标 complete。

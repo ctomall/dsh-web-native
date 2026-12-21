@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.310.0 — 2026-12-21
+
+- docs：最后第200轮同步最新 v0.309.0/code310/run50700641827/sha1c15bbd2；goal200/200、8pending不complete。无代码改动。
+
 ## v0.309.0 — 2026-12-21
 
 - docs：收口/交接/验收/CLOSEOUT-200同步 v0.308.0/code309/run50700003680/sha83223394；goal199/200。无代码改动。
