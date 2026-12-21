@@ -4473,7 +4473,7 @@
 
 - get_goal active rev16 roundsStarted200/max200；**8 pending，不标 complete**。
 - 六份收口/状态文档更新到第200轮、最新 v0.309.0/code310/run50700641827/sha 1c15bbd2/size11854006/pub2026-12-21T00:29:15Z；goal200/200 max200。
-- README v0.310.0/第313轮；无代码改动；v0.310.0（versionCode 311）bump + CHANGELOG，待发版。
+- README v0.310.0/第313轮；无代码改动；v0.310.0（versionCode 311）已发布：workflow run `50701296729` 成功；latest manifest 0.310.0（code 311，size 11854002，sha256 b26d7218…）。
 
 ### 未做 / 限制
 
