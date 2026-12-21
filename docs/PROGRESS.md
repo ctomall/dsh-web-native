@@ -4766,3 +4766,13 @@
 ### 未做 / 限制
 
 - 未真机验滚动区；缺L/M滚动行、S/T、宽字符；未跑完整ui-smoke；goal active（227/300）。
+## 2026-12-21 · 第 228/300 轮（第 342 轮）— v0.338 debug scroll region 改动后 UI 冒烟回归（v0.339.0，docs-only）
+
+### 本轮完成
+
+- 安装 v0.338.0-debug/code339 到 emulator-5556，重跑 node tools\ui-smoke.mjs → **16 PASS行 / UI-SMOKE PASSED exit0**（含 terminal）；滚动区域支持后无UI回归。
+- 69单测/lint/build保持；README v0.339.0/第342轮；无代码改动；v0.339.0（versionCode 340）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 回归记录；8 pending；goal active（228/300）。
