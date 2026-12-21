@@ -4452,7 +4452,7 @@
 ### 本轮完成
 
 - 下载 v0.307.0 APK size11,854,006 → SHA256 4dc1074c… 与 manifest 一致；aapt2 code308/0.307.0/target36/DSH Web Native/MainActivity；apksigner 有效、cert SHA dbcdeaef…。
-- 新增 docs/QA-307.md；README 文档列表加入口；README v0.308.0/第311轮；无代码改动；v0.308.0（versionCode 309）bump + CHANGELOG，待发版。
+- 新增 docs/QA-307.md；README 文档列表加入口；README v0.308.0/第311轮；无代码改动；v0.308.0（versionCode 309）已发布：workflow run `50700003680` 成功；latest manifest 0.308.0（code 309，size 11854002，sha256 83223394…）。
 
 ### 未做 / 限制
 
