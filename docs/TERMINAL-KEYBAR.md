@@ -56,3 +56,9 @@
   J/K/G/C/D 现有语义在新行缓冲上保留；`\n` 换行回列0，`\r` 回列0原位覆盖，`\b` 删除并左移，普通字符可空格补位/覆盖；输出按行 join。
 - 新单测 `movesCursorVerticallyAndAddressesRowsAndColumns`（4 asserts）→ **65 单测**；仍为终端模型近似（无 scroll region/宽字符/alternate buffer 等），
   未真机验证上下移动；未跑完整 UI 冒烟。
+
+## 第 219/300 轮：终端字符编辑与保存/恢复光标（v0.330.0）
+
+- `terminalPlainText` 新增 CSI `X`（擦除n字符为空格）、`P`（删除n字符）、`@`（游标处插入n空格）、`s`（保存行列）、`u`（恢复行列）、
+  `d`（VPA 1-based行，保留列）；在已有 rows/row/col 模型上操作。
+- `DshTerminalTextTest` 新增 editsCharactersAndSavesRestoresCursor（5断言）→ **67 单测**；仍缺宽字符/滚动区域/alternate buffer/完整VT，未真机验证。

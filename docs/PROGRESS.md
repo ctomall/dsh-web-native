@@ -4675,3 +4675,13 @@
 ### 未做 / 限制
 
 - 未现场重放用户大历史+取消竞态；8 pending；goal active（218/300）。
+## 2026-12-21 · 第 219/300 轮（第 333 轮）— 终端字符编辑/保存恢复光标（v0.330.0）
+
+### 本轮完成
+
+- terminalPlainText新增CSI X擦除、P删除、@插入空格、s保存/u恢复、d绝对行；保留已有行列/清除/水平移动。
+- DshTerminalTextTest新增1（5断言）→ **67单测**；TERMINAL-KEYBAR/ACCEPTANCE更新；README v0.330.0/第333轮；v0.330.0（versionCode 331）bump+CHANGELOG；assemble/lint。
+
+### 未做 / 限制
+
+- 未真机验字符编辑/保存光标；仍缺宽字符/滚屏区域/alternate buffer/完整VT；未跑完整ui-smoke；goal active（219/300）。

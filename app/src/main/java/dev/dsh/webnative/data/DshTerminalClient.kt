@@ -1,4 +1,4 @@
-﻿package dev.dsh.webnative.data
+package dev.dsh.webnative.data
 
 import android.util.Log
 import kotlinx.coroutines.channels.Channel
@@ -131,6 +131,8 @@ fun terminalPlainText(raw: String): String {
     val rows = mutableListOf(StringBuilder())
     var row = 0
     var col = 0
+    var savedRow = 0
+    var savedCol = 0
     fun ensureRow(index: Int) {
         while (rows.size <= index) rows.add(StringBuilder())
     }
@@ -195,6 +197,33 @@ fun terminalPlainText(raw: String): String {
                         row = ((parts.getOrNull(0)?.toIntOrNull() ?: 1) - 1).coerceIn(0, 2000)
                         col = ((parts.getOrNull(1)?.toIntOrNull() ?: 1) - 1).coerceIn(0, 2000)
                         ensureRow(row)
+                    }
+                    'd' -> {
+                        row = ((arg ?: 1) - 1).coerceIn(0, 2000)
+                        ensureRow(row)
+                    }
+                    's' -> {
+                        savedRow = row
+                        savedCol = col
+                    }
+                    'u' -> {
+                        row = savedRow.coerceIn(0, 2000)
+                        col = savedCol.coerceIn(0, 2000)
+                        ensureRow(row)
+                    }
+                    'X' -> {
+                        val line = rows[row]
+                        val end = (col + (arg ?: 1)).coerceAtMost(line.length)
+                        for (k in col until end) line.setCharAt(k, ' ')
+                    }
+                    'P' -> {
+                        val line = rows[row]
+                        val end = (col + (arg ?: 1)).coerceAtMost(line.length)
+                        if (col < line.length) line.delete(col, end)
+                    }
+                    '@' -> {
+                        val line = rows[row]
+                        if (col < line.length) repeat(arg ?: 1) { line.insert(col, ' ') }
                     }
                 }
                 i = j + 1

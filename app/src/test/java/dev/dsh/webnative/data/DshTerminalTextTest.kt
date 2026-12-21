@@ -58,4 +58,13 @@ class DshTerminalTextTest {
         assertEquals("Xbc\nxyz", terminalPlainText("abc\nxyz\u001B[1A\u001B[3DX"))
         assertEquals("abc\n", terminalPlainText("abc\nxyz\u001B[2K"))
     }
+
+    @Test
+    fun editsCharactersAndSavesRestoresCursor() {
+        assertEquals("abc  f", terminalPlainText("abcdef\u001B[3D\u001B[2X"))
+        assertEquals("abcf", terminalPlainText("abcdef\u001B[3D\u001B[2P"))
+        assertEquals("abc  def", terminalPlainText("abcdef\u001B[3D\u001B[2@"))
+        assertEquals("abcZ\nxyz", terminalPlainText("abc\u001B[s\nxyz\u001B[uZ"))
+        assertEquals("abcA\nxyz", terminalPlainText("abc\nxyz\u001B[1dA"))
+    }
 }

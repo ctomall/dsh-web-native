@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.330.0 — 2026-12-21
+
+- 终端 CSI X/P/@字符编辑、s/u保存恢复光标、d绝对行；DshTerminalTextTest新增1→67单测；未真机验；仍缺宽字符/滚屏/alternate buffer/VT。
+
 ## v0.329.0 — 2026-12-21
 
 - docs：收口/交接/验收同步v0.328.0/code329/run50722676759/sha86d4f095；记录取消异常误报修复89处guard、CANCEL-BUGFIX、66单测和ui-smoke16 PASS；静态审计85catch+4onFailure全守卫。无代码改动。
