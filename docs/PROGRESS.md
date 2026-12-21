@@ -5022,3 +5022,13 @@
 ### 未做 / 限制
 
 - 仅版本显示真实性修复；未改更新逻辑；未跑完整ui-smoke；8pending；goal active（252/300）。
+## 2026-12-21 · 第 253/300 轮（第 367 轮）— v0.363 debug 真实版本显示后 UI 冒烟回归（v0.364.0，docs-only）
+
+### 本轮完成
+
+- 安装 v0.363.0-debug/code364 到 emulator-5556，重跑 node tools\ui-smoke.mjs → **16 PASS行 / UI-SMOKE PASSED exit0**；VersionCard改动后无UI回归。
+- 71单测/lint/build保持；README v0.364.0/第367轮；无代码改动；v0.364.0（versionCode 365）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 回归记录；8 pending；goal active（253/300）。
