@@ -4710,7 +4710,7 @@
 ### 本轮完成
 
 - terminalPlainText处理CSI ?1049/?1047/?47 h/l：保存/恢复主rows+行列；alt空屏。DshTerminalTextTest新增1（3断言）→ **68单测**。
-- TERMINAL-KEYBAR/ACCEPTANCE更新；README v0.333.0/第336轮；v0.333.0（versionCode 334）bump+CHANGELOG；assemble/lint。
+- TERMINAL-KEYBAR/ACCEPTANCE更新；README v0.333.0/第336轮；v0.333.0（versionCode 334）已发布：workflow run `50726092519` 成功；latest manifest 0.333.0（code 334，size 11854002，sha256 63e67936…）；assemble/lint。
 
 ### 未做 / 限制
 
