@@ -23,7 +23,7 @@
 ## 仍未做 / 限制
 
 - 仅接入了 **上传 ZIP** 路径。未实现「从 DeepSeek 账号导入」（账号 OAuth/导出轮询），也未做「添加工作区…」。
-- v0.416.0：上传阶段有字节进度文本（首块/约每1MiB/末块回调；`UploadProgress.kt`+2单测，总79）；`progress` 仅统计已写入会话数。仍没有取消按钮，上传中关闭按钮禁用，不能中止。
-- v0.415.0 已做成功后自动刷新（见上）；保留的限制：账号导入、上传取消、添加工作区。真机无重启打开侧栏即见新导入的 `Imported auto-refresh probe`（截图 deepseek-import-autorefresh-1080.png）。
+- v0.416.0：上传阶段有字节进度文本（首块/约每1MiB/末块回调；`UploadProgress.kt`+2单测，总79）；`progress` 仅统计已写入会话数。v0.417.0 上传中可取消（按钮「取消导入」/返回键→job.cancel+disconnect，真机384MB取消后Host槽位释放可重试，详见 IMPORT-CANCEL.md）。
+- v0.415.0 已做成功后自动刷新（见上）；保留的限制：账号导入、添加工作区。真机无重启打开侧栏即见新导入的 `Imported auto-refresh probe`（截图 deepseek-import-autorefresh-1080.png）。
 - 文件选择器允许任意 MIME；非 ZIP 由 Host 拒绝并显示错误。未做浏览器版拖放或“重新选择”文件校验细节。
 - 这是 gap-settings 的部分完成，仍保留 pending（快捷键编辑、可编辑添加提供商/高级设置、语言切换、账号导入等）。

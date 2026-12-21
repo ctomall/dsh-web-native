@@ -1,4 +1,4 @@
-# DeepSeek 导入：上传字节进度（v0.416.0，第 304 轮）
+﻿# DeepSeek 导入：上传字节进度（v0.416.0，第 304 轮）
 
 - `DshApiClient.deepseekImportArchive(...)` 新增 `onUpload: (sent, total)`；流式复制 ZIP 时累计字节，按
   `shouldReportUploadProgress(sent, lastReported, total, chunk)` 节流：首块、约每 1 MiB、以及 `sent==total` 最后一块回调；
@@ -15,5 +15,5 @@
 
 ## 仍缺
 
-- 上传取消仍未做（上传中关闭按钮禁用），没有可中止的 `HttpURLConnection.disconnect` 取消路径；
+- 上传取消已在 v0.417.0 实现（详见 IMPORT-CANCEL.md）；
 - 账号导入、添加工作区、导入完成后的历史式字节进度条（目前文本百分比）仍未做。

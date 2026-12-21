@@ -80,6 +80,7 @@ import dev.dsh.webnative.data.DshConnection
 import dev.dsh.webnative.data.DshDeepseekImportLimits
 import dev.dsh.webnative.data.DshDeviceInfo
 import dev.dsh.webnative.data.DshWorkspaceClient
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeout
 import org.json.JSONArray
@@ -197,6 +198,7 @@ fun SettingsContent(
     var importNotice by remember { mutableStateOf<String?>(null) }
     var importProgress by remember { mutableStateOf<Pair<Int, Int>?>(null) }
     var importUploaded by remember { mutableStateOf(-1L) }
+    var importJob by remember { mutableStateOf<Job?>(null) }
     val importContext = LocalContext.current
     val importPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) {
@@ -573,7 +575,14 @@ fun SettingsContent(
             importFileSize > importLimits!!.maxUploadBytes
         val canImport = !importBusy && !importLoading && importUri != null &&
             selectedWorkspace != null && !exceedsLimit && connection != null
-        Dialog(onDismissRequest = { if (!importBusy) importOpen = false }) {
+        Dialog(onDismissRequest = {
+            if (importBusy) {
+                importNotice = "已取消导入。"
+                importJob?.cancel()
+            } else {
+                importOpen = false
+            }
+        }) {
             Column(
                 modifier = Modifier
                     .width(340.dp)
@@ -695,11 +704,18 @@ fun SettingsContent(
                                 .height(36.dp)
                                 .clip(RoundedCornerShape(12.dp))
                                 .background(DshColors.bgLayer2)
-                                .clickable(enabled = !importBusy) { importOpen = false }
+                                .clickable {
+                                    if (importBusy) {
+                                        importNotice = "已取消导入。"
+                                        importJob?.cancel()
+                                    } else {
+                                        importOpen = false
+                                    }
+                                }
                                 .padding(horizontal = 14.dp),
                             contentAlignment = Alignment.Center,
                         ) {
-                            Text("关闭", color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp)
+                            Text(if (importBusy) "取消导入" else "关闭", color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp)
                         }
                         Spacer(Modifier.width(8.dp))
                         Box(
@@ -717,7 +733,7 @@ fun SettingsContent(
                                     importProgress = null
                                     importUploaded = 0L
                                     Log.i("DshImport", "archive upload start workspace=${ws.first} file=$importFileName bytes=$importFileSize")
-                                    settingsScope.launch {
+                                    importJob = settingsScope.launch {
                                         try {
                                             val outcome = importContext.contentResolver.openInputStream(uri)?.use { input ->
                                                 DshApiClient(conn).deepseekImportArchive(
@@ -761,6 +777,7 @@ fun SettingsContent(
                                             Log.w("DshImport", "archive threw ${t.javaClass.simpleName}: ${t.message}")
                                         } finally {
                                             importBusy = false
+                                            importJob = null
                                         }
                                     }
                                 }

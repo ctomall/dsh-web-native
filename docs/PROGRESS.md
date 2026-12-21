@@ -5539,3 +5539,10 @@
 - 新 UploadProgress.kt + UploadProgressTest 2条（总77→79）；真机安装含改动debug→设置导入选11B假ZIP→Host原错误不readable ZIP；logcat upload progress reported 11/11 bytes，确认onUpload末块触发。中途百分比未截图；验证后回OK。
 - 新增 IMPORT-UPLOAD-PROGRESS.md；DEEPSEEK-IMPORT/ACCEPTANCE/README更新；v0.416.0（versionCode 417）已发布：workflow run `50837539939` 成功；latest manifest 0.416.0（code 417，size 11886770，sha256 059e5f52…）；testDebugUnitTest(79)/assembleDebug/lintDebug通过；安装0.415debug/code416含改动后ui-smoke首次more-menu失败（会话增多后固定500ms未等到菜单），手测菜单可开，改ui-smoke用waitForDump(3s)后重跑16 PASS行/exit0。
 - 仍缺：上传取消、账号导入、添加工作区；gap-settings pending。
+## 2026-12-21 · 第 305 轮（第 419 轮）— DeepSeek 导入上传中取消（v0.417.0）
+
+### 本轮完成
+
+- SettingsContent importBusy时左按钮「取消导入」/返回键onDismissRequest同取消；importJob.cancel()，importNotice="已取消导入。"，finally清busy/job。deepseekImportArchive: upload loop与NDJSON read loop ensureActive；currentCoroutineContext Job invokeOnCompletion取消时disconnect唤醒阻塞socket；catch ensureActive优先CancellationException。
+- 真机：emulator Download 384MiB全零假ZIP，导入约350ms后返回键→dump已取消导入。按钮恢复关闭/导入；随后同对话框选11B假ZIP重试→Host正常not a readable ZIP，证明Host槽位释放；logcat第二次11/11、第一次取消无outcome；验证后rm大文件并切回OK。
+- 新增 IMPORT-CANCEL.md；更新 DEEPSEEK-IMPORT/IMPORT-UPLOAD-PROGRESS/ACCEPTANCE/README；v0.417.0（versionCode 418）bump+CHANGELOG；testDebugUnitTest(79)/assembleDebug/lintDebug通过；安装含取消改动debug后 `node tools\ui-smoke.mjs`→16 PASS行/exit0。仍缺账号导入/添加工作区。

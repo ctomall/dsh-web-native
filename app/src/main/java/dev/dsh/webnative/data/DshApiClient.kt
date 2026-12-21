@@ -2,6 +2,8 @@ package dev.dsh.webnative.data
 
 import android.util.Base64
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
@@ -867,12 +869,16 @@ class DshApiClient(private val connection: DshConnection) {
             setRequestProperty("Cookie", connection.cookie)
             if (contentLength >= 0) setFixedLengthStreamingMode(contentLength) else setChunkedStreamingMode(65_536)
         }
+        val disconnectOnCancel = currentCoroutineContext()[kotlinx.coroutines.Job]?.invokeOnCompletion { cause ->
+            if (cause is kotlinx.coroutines.CancellationException) runCatching { conn.disconnect() }
+        }
         try {
             conn.outputStream.use { out ->
                 val buffer = ByteArray(65_536)
                 var sent = 0L
                 var lastReported = -1L
                 while (true) {
+                    currentCoroutineContext().ensureActive()
                     val n = input.read(buffer)
                     if (n < 0) break
                     if (n > 0) {
@@ -894,6 +900,7 @@ class DshApiClient(private val connection: DshConnection) {
             var outcome: JSONObject? = null
             stream?.bufferedReader(Charsets.UTF_8)?.use { reader ->
                 while (true) {
+                    currentCoroutineContext().ensureActive()
                     val line = reader.readLine() ?: break
                     if (line.isBlank()) continue
                     val frame = JSONObject(line)
@@ -926,7 +933,13 @@ class DshApiClient(private val connection: DshConnection) {
                 skippedCount = value.optJSONArray("skipped")?.length() ?: 0,
                 workspacePath = value.optString("workspacePath").takeIf { it.isNotBlank() },
             )
+        } catch (t: Throwable) {
+            // A cancel closes the connection; prefer the cancellation signal
+            // over the resulting socket/stream IOException in the UI.
+            currentCoroutineContext().ensureActive()
+            throw t
         } finally {
+            disconnectOnCancel?.dispose()
             conn.disconnect()
         }
     }
