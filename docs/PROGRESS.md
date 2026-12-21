@@ -4536,7 +4536,7 @@
 ### 本轮完成
 
 - 安装 v0.315.0-debug/code316 到 emulator-5556，重跑 node tools\ui-smoke.mjs → **16 PASS行 / UI-SMOKE PASSED exit0**（含 terminal、terminal 工具栏关闭标签步骤）；验证 CR 行缓冲改动未破坏终端/其他UI。
-- 62单测/lint/build保持；README v0.316.0/第319轮；无代码改动；v0.316.0（versionCode 317）bump + CHANGELOG，待发版。
+- 62单测/lint/build保持；README v0.316.0/第319轮；无代码改动；v0.316.0（versionCode 317）已发布：workflow run `50711864661` 成功；latest manifest 0.316.0（code 317，size 11854002，sha256 31c530c6…）。
 
 ### 未做 / 限制
 
