@@ -1,4 +1,4 @@
-package dev.dsh.webnative.data
+﻿package dev.dsh.webnative.data
 
 import android.util.Log
 import kotlinx.coroutines.channels.Channel
@@ -71,6 +71,7 @@ class DshTerminalClient(
                     }
                     frames.trySend(value)
                 } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                     Log.w("DshTerminal", "bad terminal frame: ${t.javaClass.simpleName}: ${t.message}")
                 }
             }

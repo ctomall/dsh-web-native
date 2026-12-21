@@ -1,4 +1,4 @@
-package dev.dsh.webnative.ui.sidebar
+﻿package dev.dsh.webnative.ui.sidebar
 
 import android.util.Log
 import androidx.compose.foundation.background
@@ -173,6 +173,7 @@ fun SidebarDrawer(
         try {
             searchHits = DshApiClient(connection).sessionSearch(q).hits
         } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
             searchHits = emptyList()
             searchError = t.message ?: "搜索失败"
         }
@@ -301,6 +302,7 @@ fun SidebarDrawer(
                                         onRenameSession(target.id, renameText.trim())
                                         renameTarget = null
                                     } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                                         renameError = t.message ?: "重命名失败"
                                     }
                                     renameBusy = false
@@ -446,6 +448,7 @@ fun SidebarDrawer(
                             try {
                                 onMoveWorkspace(wsMenu, workspaceRows[wsIndex - 1])
                             } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                                 workspaceMoveError = t.message ?: "上移失败"
                             }
                         }
@@ -458,6 +461,7 @@ fun SidebarDrawer(
                             try {
                                 onMoveWorkspace(wsMenu, workspaceRows.getOrNull(wsIndex + 2))
                             } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                                 workspaceMoveError = t.message ?: "下移失败"
                             }
                         }
@@ -548,6 +552,7 @@ fun SidebarDrawer(
                                         onRenameWorkspace(wsRename, workspaceRenameText.trim())
                                         workspaceRenameTarget = null
                                     } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                                         Log.w("DshWorkspace", "workspace/rename failed: ${t.javaClass.simpleName}: ${t.message}")
                                         workspaceRenameError = t.message ?: "重命名失败"
                                     }
@@ -612,6 +617,7 @@ fun SidebarDrawer(
                                         onDeleteWorkspace(wsDelete)
                                         workspaceDeleteTarget = null
                                     } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                                         workspaceDeleteError = t.message ?: "删除失败"
                                     }
                                     workspaceBusy = false

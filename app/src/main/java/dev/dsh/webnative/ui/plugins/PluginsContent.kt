@@ -1,4 +1,4 @@
-package dev.dsh.webnative.ui.plugins
+﻿package dev.dsh.webnative.ui.plugins
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -187,6 +187,7 @@ fun PluginsContent(
                     "readOnly=${loaded.entries.count { !it.readOnlyReason.isNullOrBlank() }}",
             )
         } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
             inventoryError = t.message ?: "加载失败"
             Log.w("DshPlugins", "pluginInventory/list failed: ${t.javaClass.simpleName}: ${t.message}")
         } finally {
@@ -204,6 +205,7 @@ fun PluginsContent(
                 "pluginManager/listBundles ok: count=${list.size} enabled=${list.count { it.enabled }} installed=${list.count { it.installed }}",
             )
         } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
             bundlesError = t.message ?: "加载失败"
             Log.w("DshPlugins", "pluginManager/listBundles failed: ${t.javaClass.simpleName}: ${t.message}")
         }
@@ -235,6 +237,7 @@ fun PluginsContent(
                 inventory = DshApiClient(conn).pluginInventoryList()
                 pluginActionMessage = "已${if (result.enabled) "启用" else "禁用"}插件包 ${bundle.name}（${result.application}）"
             } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                 pluginActionMessage = "插件包切换失败：${t.message ?: "未知错误"}"
                 Log.w("DshPlugins", "setBundleEnabled failed: ${t.javaClass.simpleName}: ${t.message}")
             } finally {
@@ -263,6 +266,7 @@ fun PluginsContent(
                 )
                 pluginActionMessage = "已${if (result.enabled) "启用" else "禁用"} ${info.title}（${result.application}）"
             } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                 pluginActionMessage = "切换失败：${t.message ?: "未知错误"}"
                 Log.w("DshPlugins", "setPluginEnabled failed: ${t.javaClass.simpleName}: ${t.message}")
             } finally {
@@ -308,6 +312,7 @@ fun PluginsContent(
                     refreshKey += 1
                 }
             } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                 addMessage = "安装失败：${t.message ?: "未知错误"}"
                 Log.w("DshPlugins", "installBundle failed: ${t.javaClass.simpleName}: ${t.message}")
             } finally {
@@ -341,6 +346,7 @@ fun PluginsContent(
                     refreshKey += 1
                 }
             } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                 removeMessage = "移除失败：${t.message ?: "未知错误"}"
                 Log.w("DshPlugins", "removeBundle failed: ${t.javaClass.simpleName}: ${t.message}")
             } finally {

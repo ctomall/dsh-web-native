@@ -1,4 +1,4 @@
-package dev.dsh.webnative.data
+﻿package dev.dsh.webnative.data
 
 import android.util.Log
 import kotlinx.coroutines.channels.Channel
@@ -71,6 +71,7 @@ class DshWorkspaceChangesClient(
                         Log.i("DshFilesWatch", "change kind=${if (change?.optBoolean("absent") == true) "absent" else "present"} path=$path")
                     }
                 } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                     Log.w("DshFilesWatch", "bad ws frame: ${t.javaClass.simpleName}: ${t.message}")
                 }
             }

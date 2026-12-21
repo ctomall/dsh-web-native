@@ -1,4 +1,4 @@
-@file:Suppress("unused")
+﻿@file:Suppress("unused")
 
 package dev.dsh.webnative.ui.chat
 
@@ -230,6 +230,7 @@ fun ChatScreen(
                             Log.i("DshUpload", "fileUploads/upload ok receipt=${receipt.receiptId} name=${receipt.name} bytes=${receipt.bytes} attachment=${receipt.attachmentId}")
                         }
                     } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                         uploadNotice = "上传失败：${(t.message ?: "未知错误").take(140)}"
                         Log.w("DshUpload", "fileUploads/upload failed: ${t.javaClass.simpleName}: ${t.message}")
                     }
@@ -267,6 +268,7 @@ fun ChatScreen(
             mentionError = null
             Log.i("DshMention", "mention query='$q' files=${files.size} sessions=${sessions.size}")
         } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
             mentionFiles = emptyList()
             mentionSessions = emptyList()
             mentionError = t.message
@@ -289,6 +291,7 @@ fun ChatScreen(
             slashCommandList = all
             Log.i("DshSlash", "commands query='$q' total=${all.size}")
         } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
             slashCommandList = emptyList()
             Log.w("DshSlash", "commands/list failed: ${t.javaClass.simpleName}: ${t.message}")
         }
@@ -345,6 +348,7 @@ fun ChatScreen(
                 val selected = ui.selectSession(newId)
                 ui = if (latest != null) selected.copy(sessions = latest) else selected
             } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                 Log.w("DshBackend", "session/fork failed: ${t.javaClass.simpleName}: ${t.message}")
                 Toast.makeText(context, "创建分支会话失败：${t.message}", Toast.LENGTH_SHORT).show()
             }
@@ -389,6 +393,7 @@ fun ChatScreen(
                     historyError = null,
                 )
             } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                 Log.w("DshBackend", "session/create failed: ${t.javaClass.simpleName}: ${t.message}")
                 ui = ui.openChat().copy(
                     backendStatus = BackendStatus.Failed("创建会话失败：${t.message ?: "未知错误"}"),
@@ -470,10 +475,11 @@ fun ChatScreen(
                 )
             }
             Log.i("DshBackend", "models/catalog ok: ${models.size} models")
-            }.onFailure { t ->
+            }.onFailure { t -> if (t is kotlinx.coroutines.CancellationException) { throw t }
                 Log.w("DshBackend", "models/catalog failed: ${t.javaClass.simpleName}: ${t.message}")
             }
         } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
             Log.w("DshBackend", "session/list failed: ${t.javaClass.simpleName}: ${t.message}")
             ui = ui.copy(
                 backendStatus = BackendStatus.Failed(t.message ?: "连接 DSH 失败"),
@@ -548,6 +554,7 @@ fun ChatScreen(
                 applyWorkspaceFrame(frame)
             }
         } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
             Log.w("DshWorkspace", "workspace/follow failed: ${t.javaClass.simpleName}: ${t.message}")
         } finally {
             client.close()
@@ -571,6 +578,7 @@ fun ChatScreen(
             } catch (t: kotlinx.coroutines.CancellationException) {
                 throw t
             } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                 Log.w("DshWorkspace", "workspace/follow failed: ${t.javaClass.simpleName}: ${t.message}; retry in ${retryMs}ms")
             } finally {
                 client.close()
@@ -600,7 +608,7 @@ fun ChatScreen(
                 )
             }
             Log.i("DshBackend", "models/catalog refresh ok: ${models.size} models")
-        }.onFailure { t ->
+        }.onFailure { t -> if (t is kotlinx.coroutines.CancellationException) { throw t }
             Log.w("DshBackend", "models/catalog refresh failed: ${t.javaClass.simpleName}: ${t.message}")
         }
         runCatching { DshApiClient(currentConnection).settingsDescribe() }.onSuccess { namespaces ->
@@ -640,7 +648,7 @@ fun ChatScreen(
                     Log.i("DshBackend", "models/catalog fallback from settings: ${fallback.size} models")
                 }
             }
-        }.onFailure { t ->
+        }.onFailure { t -> if (t is kotlinx.coroutines.CancellationException) { throw t }
             Log.w("DshTheme", "ui-theme.fontSize read failed: ${t.javaClass.simpleName}: ${t.message}")
         }
     }
@@ -653,7 +661,7 @@ fun ChatScreen(
         runCatching { DshApiClient(conn).listSessions() }.onSuccess { latest ->
             Log.i("DshBackend", "session/list refresh ok: ${latest.size} sessions")
             ui = ui.copy(sessions = latest)
-        }.onFailure { t ->
+        }.onFailure { t -> if (t is kotlinx.coroutines.CancellationException) { throw t }
             Log.w("DshBackend", "session/list refresh failed: ${t.javaClass.simpleName}: ${t.message}")
         }
     }
@@ -684,6 +692,7 @@ fun ChatScreen(
                         Log.i("DshGoal", "goals/get ok: phase=${it?.phase} activation=${it?.activation} rounds=${it?.roundsStarted}/${it?.maxGoalRounds}")
                     }
                 } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                     Log.w("DshGoal", "goals/get failed: ${t.javaClass.simpleName}: ${t.message}")
                     null
                 }
@@ -724,6 +733,7 @@ fun ChatScreen(
             )
             ui = ui.copy(timeline = mapped, historyRecords = allRecords, historyLoading = false, historyError = null)
         } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
             Log.w("DshBackend", "selected session load failed: ${t.javaClass.simpleName}: ${t.message}")
             ui = ui.copy(historyLoading = false, historyError = t.message ?: "加载会话失败")
         }
@@ -754,6 +764,7 @@ fun ChatScreen(
                     "session/page earlier ok: session=$sid records=${page.records.size} total=${merged.size} hasMore=${page.hasMore}",
                 )
             } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                 Log.w("DshBackend", "session/page earlier failed: ${t.javaClass.simpleName}: ${t.message}")
                 ui = ui.copy(historyError = t.message ?: "加载更早消息失败")
             } finally {
@@ -896,6 +907,7 @@ fun ChatScreen(
                     quiet = if (running) 0 else quiet + 1
                 }
             } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                 Log.w("DshBackend", "home prompt failed: ${t.javaClass.simpleName}: ${t.message}")
                 if (sendingSessionId == created) sendingSessionId = null
                 ui = ui.withDraft(text)
@@ -980,6 +992,7 @@ fun ChatScreen(
                                     addWorkspaceDialogOpen = false
                                     addWorkspacePath = ""
                                 } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                                     Log.w("DshWorkspace", "workspace/create failed: ${t.javaClass.simpleName}: ${t.message}")
                                     addWorkspaceError = t.message ?: "添加工作区失败"
                                 } finally {
@@ -1143,6 +1156,7 @@ fun ChatScreen(
                                     Log.i("DshGoal", "goals/edit ok: $goalId rev=$rev max=$maxRounds")
                                     refreshToken += 1
                                 } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                                     Log.w("DshGoal", "goals/edit failed: ${t.javaClass.simpleName}: ${t.message}")
                                     Toast.makeText(context, "编辑目标失败：${(t.message ?: "").take(140)}", Toast.LENGTH_SHORT).show()
                                 } finally {
@@ -1168,6 +1182,7 @@ fun ChatScreen(
                                     Log.i("DshGoal", "goals/clear ok: $goalId rev=$rev")
                                     refreshToken += 1
                                 } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                                     Log.w("DshGoal", "goals/clear failed: ${t.javaClass.simpleName}: ${t.message}")
                                     Toast.makeText(context, "清除目标失败：${(t.message ?: "").take(140)}", Toast.LENGTH_SHORT).show()
                                 } finally {
@@ -1193,6 +1208,7 @@ fun ChatScreen(
                                     Log.i("DshGoal", "goals/resume ok: $goalId rev=$rev")
                                     refreshToken += 1
                                 } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                                     Log.w("DshGoal", "goals/resume failed: ${t.javaClass.simpleName}: ${t.message}")
                                     Toast.makeText(context, "恢复目标失败：${(t.message ?: "").take(140)}", Toast.LENGTH_SHORT).show()
                                 } finally {
@@ -1218,6 +1234,7 @@ fun ChatScreen(
                                     Log.i("DshGoal", "goals/pause ok: $goalId rev=$rev")
                                     refreshToken += 1
                                 } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                                     Log.w("DshGoal", "goals/pause failed: ${t.javaClass.simpleName}: ${t.message}")
                                     Toast.makeText(context, "暂停目标失败：${(t.message ?: "").take(140)}", Toast.LENGTH_SHORT).show()
                                 } finally {
@@ -1237,6 +1254,7 @@ fun ChatScreen(
                                             val accepted = DshApiClient(conn).sessionCancel(sid)
                                             Log.i("DshBackend", "session/cancel ok: $sid accepted=$accepted")
                                         } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                                             Log.w("DshBackend", "session/cancel failed: ${t.javaClass.simpleName}: ${t.message}")
                                         }
                                     }
@@ -1284,6 +1302,7 @@ fun ChatScreen(
                                             quiet = if (running) 0 else quiet + 1
                                         }
                                     } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                                         Log.w("DshBackend", "session/prompt failed: ${t.javaClass.simpleName}: ${t.message}")
                                         if (ui.draft.isBlank()) ui = ui.withDraft(text)
                                     } finally {
@@ -1357,6 +1376,7 @@ fun ChatScreen(
                             pinnedSessionIds = ids
                             Log.i("DshWorkspace", "workspace/${if (pin) "pinSession" else "unpinSession"} ok: $id pinned=${ids.size}")
                         } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                             Log.w("DshWorkspace", "workspace/${if (pin) "pinSession" else "unpinSession"} failed: ${t.javaClass.simpleName}: ${t.message}")
                             Toast.makeText(context, (if (pin) "置顶失败：" else "取消置顶失败：") + (t.message ?: "").take(120), Toast.LENGTH_SHORT).show()
                         }
@@ -1377,6 +1397,7 @@ fun ChatScreen(
                                 )
                             }
                         } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                             Log.w("DshWorkspace", "workspace/${if (archive) "archiveSession" else "unarchiveSession"} failed: ${t.javaClass.simpleName}: ${t.message}")
                             Toast.makeText(context, (if (archive) "归档失败：" else "取消归档失败：") + (t.message ?: "").take(120), Toast.LENGTH_SHORT).show()
                         }
@@ -1478,6 +1499,7 @@ fun ChatScreen(
                                 ui = ui.selectModel(name)
                                 refreshToken += 1
                             } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                                 Log.w("DshBackend", "session/selectModel failed: ${t.javaClass.simpleName}: ${t.message}")
                                 Toast.makeText(
                                     context,
@@ -1734,6 +1756,7 @@ private fun ConnectionDialog(
                                     DshApiClient(conn).listSessions()
                                     onConnected(conn)
                                 } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                                     error = t.message ?: t.javaClass.simpleName
                                 } finally {
                                     busy = false
@@ -2553,6 +2576,7 @@ private fun ToolImagePreview(
             if (decoded == null) error = "无法解码图片" else bitmap = decoded
             Log.i("DshTools", "session/attachment ok: ${image.mediaType} bytes=${bytes.size} decoded=${decoded != null}")
         } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
             error = t.message ?: "加载失败"
             Log.w("DshTools", "session/attachment failed: ${t.javaClass.simpleName}: ${t.message}")
         } finally {
@@ -3825,6 +3849,7 @@ private fun ChatMoreMenu(state: ChatUiState, onDismiss: () -> Unit, onForkSessio
                         file.writeText(root.toString())
                         file.absolutePath
                     } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                         Log.w("DshExport", "session log export failed: ${t.javaClass.simpleName}: ${t.message}")
                         null
                     }
@@ -3859,6 +3884,7 @@ private fun ChatMoreMenu(state: ChatUiState, onDismiss: () -> Unit, onForkSessio
                 exportContext.startActivity(intent)
                 Log.i("DshFeedback", "opened feedback page")
             } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                 Log.w("DshFeedback", "open feedback failed: ${t.javaClass.simpleName}: ${t.message}")
                 Toast.makeText(exportContext, "无法打开反馈页面", Toast.LENGTH_SHORT).show()
             }

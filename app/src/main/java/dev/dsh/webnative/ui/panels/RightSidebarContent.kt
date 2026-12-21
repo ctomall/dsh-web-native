@@ -1,4 +1,4 @@
-package dev.dsh.webnative.ui.panels
+﻿package dev.dsh.webnative.ui.panels
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -125,6 +125,7 @@ fun RightSidebarContent(
                     runningTerminals.joinToString(",") { "${it.id.take(8)}:${it.state}" },
             )
         } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
             terminalListError = t.message
             Log.w("DshTerminal", "terminal/list failed: ${t.javaClass.simpleName}: ${t.message}")
         }
@@ -148,6 +149,7 @@ fun RightSidebarContent(
                             list.joinToString(",") { "${it.id.take(8)}:${it.state}:${it.exitCode}" },
                     )
                 } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                     terminalListError = t.message
                     Log.w("DshTerminalWatch", "terminal/list after watch failed: ${t.message}")
                 }
@@ -420,6 +422,7 @@ private fun WorkspaceFilesPanel(
                 path.ifBlank { "." },
             )
         } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
             entries = emptyList()
             error = t.message ?: "读取文件失败"
         }
@@ -447,6 +450,7 @@ private fun WorkspaceFilesPanel(
         } catch (t: kotlinx.coroutines.CancellationException) {
             throw t
         } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
             Log.w("DshFilesWatch", "watch failed: ${t.javaClass.simpleName}: ${t.message}")
         } finally {
             watcher.close()
@@ -476,6 +480,7 @@ private fun WorkspaceFilesPanel(
                 "file search ok matches=${result.matches.size} truncated=${result.truncated} incomplete=${result.incomplete}",
             )
         } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
             searchResult = null
             searchError = t.message ?: "搜索失败"
         }
@@ -672,6 +677,7 @@ private fun decodeSvgBitmap(bytes: ByteArray): Bitmap? {
         Log.i("DshFiles", "svg decoded: ${w}x$h")
         bitmap
     } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
         Log.w("DshFiles", "svg decode failed: ${t.javaClass.simpleName}: ${t.message}")
         null
     }
@@ -726,6 +732,7 @@ private fun WorkspaceFilePreview(
                 }
                 Log.i("DshFiles", "workspaceFiles/readBytes ok: $path bytes=${file.data.size}")
             } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                 error = t.message ?: "读取图片失败"
                 Log.w("DshFiles", "workspaceFiles/readBytes failed: ${t.javaClass.simpleName}: ${t.message}")
             }
@@ -758,6 +765,7 @@ private fun WorkspaceFilePreview(
                 imageMeta = "PDF $pageCount 页 · 显示前 ${pages.size} 页 · ${file.totalBytes ?: file.data.size.toLong()} 字节"
                 Log.i("DshFiles", "workspaceFiles/readBytes pdf ok: $path bytes=${file.data.size} pages=$pageCount rendered=${pages.size}")
             } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                 error = t.message ?: "读取 PDF 失败"
                 Log.w("DshFiles", "pdf preview failed: ${t.javaClass.simpleName}: ${t.message}")
             }
@@ -801,6 +809,7 @@ private fun WorkspaceFilePreview(
                 nextOffset = 1
                 Log.i("DshFiles", "workspaceFiles/docx preview ok: $path bytes=${file.data.size} chars=${loadedText.length}")
             } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                 error = t.message ?: "读取 Word 文档失败"
                 Log.w("DshFiles", "docx preview failed: ${t.javaClass.simpleName}: ${t.message}")
             }
@@ -849,6 +858,7 @@ private fun WorkspaceFilePreview(
                 nextOffset = 1
                 Log.i("DshFiles", "workspaceFiles/pptx preview ok: $path bytes=${file.data.size} slides=${slides.size} chars=${loadedText.length}")
             } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                 error = t.message ?: "读取 PowerPoint 文档失败"
                 Log.w("DshFiles", "pptx preview failed: ${t.javaClass.simpleName}: ${t.message}")
             }
@@ -957,6 +967,7 @@ private fun WorkspaceFilePreview(
                 nextOffset = 1
                 Log.i("DshFiles", "workspaceFiles/xlsx preview ok: $path bytes=${file.data.size} sheets=${sheets.size} rows=$totalRows chars=${loadedText.length}")
             } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                 error = t.message ?: "读取 Excel 工作簿失败"
                 Log.w("DshFiles", "xlsx preview failed: ${t.javaClass.simpleName}: ${t.message}")
             }
@@ -1047,6 +1058,7 @@ private fun WorkspaceFilePreview(
                 nextOffset = 1
                 Log.i("DshFiles", "workspaceFiles/odf preview ok: $path bytes=${file.data.size} chars=${loadedText.length}")
             } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                 error = t.message ?: "读取 OpenDocument 失败"
                 Log.w("DshFiles", "odf preview failed: ${t.javaClass.simpleName}: ${t.message}")
             }
@@ -1062,6 +1074,7 @@ private fun WorkspaceFilePreview(
                 eof = page.eof
                 nextOffset = page.offset + page.lines
             } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                 error = t.message ?: "读取文件失败"
             }
             loading = false
@@ -1088,6 +1101,7 @@ private fun WorkspaceFilePreview(
         } catch (t: kotlinx.coroutines.CancellationException) {
             throw t
         } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
             Log.w("DshFilesWatch", "watch failed: ${t.javaClass.simpleName}: ${t.message}")
         } finally {
             watcher.close()
@@ -1276,6 +1290,7 @@ private fun WorkspaceFilePreview(
                                             eof = page.eof
                                             nextOffset = page.offset + page.lines
                                         } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                                             moreError = t.message ?: "加载更多失败"
                                         }
                                         moreLoading = false
@@ -1470,6 +1485,7 @@ private fun TerminalPanel(
             val info: DshTerminalInfo = try {
                 DshApiClient(conn).terminalCreate(scopeId, UUID.randomUUID().toString())
             } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                 statusText = "打开终端失败：${t.message}"
                 return@LaunchedEffect
             }
@@ -1520,6 +1536,7 @@ private fun TerminalPanel(
                 DshApiClient(conn).terminalClose(scopeId, id)
                 Log.i("DshTerminal", "terminal/close ok: $id")
             } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                 Log.w("DshTerminal", "terminal/close failed: ${t.javaClass.simpleName}: ${t.message}")
             }
             onCloseTab()

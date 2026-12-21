@@ -1,4 +1,4 @@
-package dev.dsh.webnative.ui.automation
+﻿package dev.dsh.webnative.ui.automation
 
 import android.util.Log
 import androidx.compose.foundation.Canvas
@@ -134,6 +134,7 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                 "schedule/list ok: total=${list.size} statuses=${list.groupingBy { it.status }.eachCount()}",
             )
         } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
             tasksError = t.message ?: "读取自动化任务失败"
             Log.w("DshAutomation", "schedule/list failed: ${t.javaClass.simpleName}: ${t.message}")
         }
@@ -151,6 +152,7 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                     Log.i("DshAutomation", "schedule/list auto-refresh: total=${list.size}")
                 }
             } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                 Log.w("DshAutomation", "schedule/list auto-refresh failed: ${t.javaClass.simpleName}: ${t.message}")
             }
         }
@@ -399,6 +401,7 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                                             taskNotice = "已触发运行"
                                             Log.i("DshAutomation", "schedule/run ok: ${dialogTask.id}")
                                         } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                                             taskNotice = "运行失败：${t.message ?: "未知错误"}"
                                             Log.w("DshAutomation", "schedule/run failed: ${t.javaClass.simpleName}: ${t.message}")
                                         }
@@ -450,6 +453,7 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                                                     "retention=${history.retentionDays}d/${history.retentionRecords}",
                                             )
                                         } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                                             historyError = "读取历史失败：${t.message ?: "未知错误"}"
                                             Log.w("DshAutomation", "schedule/history failed: ${t.javaClass.simpleName}: ${t.message}")
                                         }
@@ -502,6 +506,7 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                                             Log.i("DshAutomation", "schedule/list ok after delete: total=${refreshed.size}")
                                             selectedTask = null
                                         } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                                             taskNotice = "删除失败：${t.message ?: "未知错误"}"
                                             Log.w("DshAutomation", "schedule/edit delete failed: ${t.javaClass.simpleName}: ${t.message}")
                                         }
@@ -650,6 +655,7 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                                                     "schedule/history more ok: $historyId added=${more.records.size} total=${historyRecords.size}",
                                                 )
                                             } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                                                 historyMoreError = "加载失败：${t.message ?: "未知错误"}"
                                                 Log.w("DshAutomation", "schedule/history more failed: ${t.javaClass.simpleName}: ${t.message}")
                                             }
@@ -968,6 +974,7 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                                             tasks = refreshed
                                             Log.i("DshAutomation", "schedule/list ok after create: total=${refreshed.size}")
                                         } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                                             createNotice = "创建失败：${t.message ?: "未知错误"}"
                                             Log.w("DshAutomation", "schedule/create failed: ${t.javaClass.simpleName}: ${t.message}")
                                         }
@@ -1062,6 +1069,7 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                                             Log.i("DshAutomation", "schedule/list ok after edit: total=${refreshed.size}")
                                             editTask = null
                                         } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                                             editNotice = "保存失败：${t.message ?: "未知错误"}"
                                             Log.w("DshAutomation", "schedule/edit update failed: ${t.javaClass.simpleName}: ${t.message}")
                                         }
@@ -1123,6 +1131,7 @@ private fun formatHistoryTime(iso: String): String {
         val date = parser.parse(iso) ?: return iso
         java.text.SimpleDateFormat("yyyy/M/d HH:mm:ss", java.util.Locale.getDefault()).format(date)
     } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
         iso
     }
 }

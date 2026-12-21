@@ -1,4 +1,4 @@
-package dev.dsh.webnative.data
+﻿package dev.dsh.webnative.data
 
 import android.util.Log
 import kotlinx.coroutines.channels.Channel
@@ -58,6 +58,7 @@ class DshTerminalWatchClient(
                     if (frame.optString("type") != "item") return
                     events.trySend(Unit)
                 } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                     Log.w("DshTerminalWatch", "bad ws frame: ${t.javaClass.simpleName}: ${t.message}")
                 }
             }

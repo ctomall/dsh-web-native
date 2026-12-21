@@ -1,4 +1,4 @@
-package dev.dsh.webnative.ui.settings
+﻿package dev.dsh.webnative.ui.settings
 
 import android.util.Log
 import androidx.compose.foundation.background
@@ -197,6 +197,7 @@ fun SettingsContent(
                 configError = null
                 Log.i("DshSettings", "settings document ok: namespaces=${namespaces.size} chars=${configText.length}")
             } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                 configError = t.message ?: "读取设置文档失败"
                 Log.w("DshSettings", "settings document failed: ${t.javaClass.simpleName}: ${t.message}")
             }
@@ -219,6 +220,7 @@ fun SettingsContent(
                 remoteNotice = null
                 Log.i("DshSettings", "settings/update ok: ${binding.ns}.${binding.field}=$value")
             } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                 optionValues = optionValues + (title to old)
                 remoteNotice = "设置保存失败：${t.message ?: "未知错误"}"
                 Log.w("DshSettings", "settings/update failed: ${binding.ns}: ${t.message}")
@@ -244,6 +246,7 @@ fun SettingsContent(
                 remoteNotice = null
                 Log.i("DshSettings", "settings/update ok: ui-theme.preference=$pref")
             } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                 appearance = old
                 DshThemePreference.preference = oldPref
                 remoteNotice = "设置保存失败：${t.message ?: "未知错误"}"
@@ -264,6 +267,7 @@ fun SettingsContent(
                 remoteNotice = null
                 Log.i("DshSettings", "settings/update ok: ui-theme.fontSize=$next")
             } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                 fontSize = old
                 remoteNotice = "设置保存失败：${t.message ?: "未知错误"}"
                 Log.w("DshSettings", "settings/update failed: ui-theme: ${t.message}")
@@ -285,6 +289,7 @@ fun SettingsContent(
                     remoteNotice = null
                     Log.i("DshSettings", "settings/update ok: ${binding.ns}.${binding.field}=${!wasOn}")
                 } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                     switches = if (wasOn) switches + key else switches - key
                     remoteNotice = "设置保存失败：${t.message ?: "未知错误"}"
                     Log.w("DshSettings", "settings/update failed: ${binding.ns}: ${t.message}")
@@ -325,6 +330,7 @@ fun SettingsContent(
             remoteNotice = null
             Log.i("DshSettings", "settings/describe ok: namespaces=${namespaces.size}")
         } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
             remoteNotice = "读取设置失败：${t.message ?: "未知错误"}"
             Log.w("DshSettings", "settings/describe failed: ${t.message}")
         }
@@ -1055,6 +1061,7 @@ private fun ModelsSettingsTab(connection: DshConnection?) {
             configured = info?.configured ?: false
             Log.i("DshSettings", "credentials/describe ok: $DEEPSEEK_OFFICIAL_KEY_REF configured=$configured")
         } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
             apiKeyNotice = "读取 API 密钥状态失败：${t.message ?: "未知错误"}"
             Log.w("DshSettings", "credentials/describe failed: ${t.message}")
         }
@@ -1072,6 +1079,7 @@ private fun ModelsSettingsTab(connection: DshConnection?) {
                 Log.i("DshSettings", "llm-deepseek models loaded: ${ids.joinToString(",")}")
             }
         } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
             Log.w("DshSettings", "llm-deepseek models load failed: ${t.message}")
         }
     }
@@ -1101,6 +1109,7 @@ private fun ModelsSettingsTab(connection: DshConnection?) {
                             apiKeyNotice = "已移除保存的 API 密钥"
                             Log.i("DshSettings", "credentials/unset ok: $DEEPSEEK_OFFICIAL_KEY_REF")
                         } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                             apiKeyNotice = "移除 API 密钥失败：${t.message ?: "未知错误"}"
                             Log.w("DshSettings", "credentials/unset failed: ${t.message}")
                         }
@@ -1121,6 +1130,7 @@ private fun ModelsSettingsTab(connection: DshConnection?) {
                             apiKeyNotice = "API 密钥已保存"
                             Log.i("DshSettings", "credentials/set ok: $DEEPSEEK_OFFICIAL_KEY_REF")
                         } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                             apiKeyNotice = "保存 API 密钥失败：${t.message ?: "未知错误"}"
                             Log.w("DshSettings", "credentials/set failed: ${t.message}")
                         }
@@ -1150,6 +1160,7 @@ private fun ModelsSettingsTab(connection: DshConnection?) {
                             modelNotice = "已删除模型 $id"
                             Log.i("DshSettings", "settings/update ok: llm-deepseek.models delete $id remaining=${modelIds.joinToString(",")}")
                         } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                             modelNotice = "删除模型失败：${t.message ?: "未知错误"}"
                             Log.w("DshSettings", "settings/update failed: llm-deepseek.models delete $id: ${t.message}")
                         }
@@ -1253,6 +1264,7 @@ private fun ModelsSettingsTab(connection: DshConnection?) {
                                             modelNotice = "已添加模型 $id"
                                             Log.i("DshSettings", "settings/update ok: llm-deepseek.models add $id total=${modelIds.size}")
                                         } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                                             addModelNotice = "添加失败：${t.message ?: "未知错误"}"
                                             Log.w("DshSettings", "settings/update failed: llm-deepseek.models add: ${t.message}")
                                         }
@@ -1566,6 +1578,7 @@ private fun RemoteSettingsTab(connectionUrl: String, connection: DshConnection?)
                     "states=${list.devices.joinToString(",") { it.statuses.joinToString("/") }}",
             )
         } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
             devicesError = t.message ?: "读取设备失败"
             Log.w("DshSettings", "deviceHub/list failed: ${t.javaClass.simpleName}: ${t.message}")
         }
@@ -1778,6 +1791,7 @@ private fun formatDeviceTime(millis: Long): String {
     return try {
         java.text.SimpleDateFormat("yyyy/M/d HH:mm", java.util.Locale.getDefault()).format(java.util.Date(millis))
     } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
         "—"
     }
 }
@@ -1841,6 +1855,7 @@ private fun AgentPresetsTab(connection: DshConnection? = null) {
             selectedPreset = roster.firstOrNull { it.isDefault }?.id ?: presetIds.firstOrNull() ?: "standard"
             Log.i("DshSettings", "agentPresets/list ok: ${presetIds.joinToString("|")} default=$selectedPreset")
         } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
             presetNotice = "读取 Agent 预设失败：${t.message ?: "未知错误"}"
             Log.w("DshSettings", "agentPresets/list failed: ${t.javaClass.simpleName}: ${t.message}")
         }
@@ -1891,6 +1906,7 @@ private fun AgentPresetsTab(connection: DshConnection? = null) {
                                             selectedPreset = refreshed.firstOrNull { it.isDefault }?.id ?: preset.id
                                         }
                                     } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
                                         presetNotice = "保存失败：${t.message ?: "未知错误"}"
                                         Log.w("DshSettings", "settings/update failed: agent-preset-registry: ${t.message}")
                                     }
