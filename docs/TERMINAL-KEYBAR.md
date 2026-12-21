@@ -68,3 +68,11 @@
 - 终端解析 DEC 私有模式 `CSI ?1049h/l`、`?1047h/l`、`?47h/l`：进入时保存主缓冲 rows/row/col 并切空 alt 屏幕；退出时恢复主缓冲与光标。
   其它私有模式继续忽略。`DshTerminalTextTest` 新增 switchesAlternateScreenAndRestoresMainBuffer（3断言）→ **68 单测**。
 - 仍未实现滚动区域、宽字符宽度、鼠标、更多 VT；未真机验证 alternate screen；全屏 TUI 的输入/回显仍有其它未支持序列。
+
+## 第 227/300 轮：滚动区域 CSI r（v0.338.0）
+
+- `terminalPlainText` 支持 `CSI top;bottom r`（1-based，顶部/底部夹在0..2000，会 ensureRow 到底部）；滚动区外行不受影响。
+  当 LF 到达/超过 `scrollBottom` 时在区域内上滚一行（删 scrollTop 行、在 scrollBottom 插空行），光标停在底部。进入 alternate screen 时
+  保存/恢复主屏 scrollTop/scrollBottom，alt 屏幕滚动区重置。
+- `DshTerminalTextTest` 新增 scrollRegionKeepsLinesOutsideRegionAndScrollsInsideIt（2断言）→ **69 单测**；未真机验证；未实现 L/M 插入删除行、
+  scroll up/down CSI S/T、宽字符等。

@@ -137,6 +137,10 @@ fun terminalPlainText(raw: String): String {
     var savedMainRows = mutableListOf<StringBuilder>()
     var savedMainRow = 0
     var savedMainCol = 0
+    var scrollTop = 0
+    var scrollBottom: Int? = null
+    var savedMainScrollTop = 0
+    var savedMainScrollBottom: Int? = null
     fun ensureRow(index: Int) {
         while (rows.size <= index) rows.add(StringBuilder())
     }
@@ -206,6 +210,16 @@ fun terminalPlainText(raw: String): String {
                         row = ((arg ?: 1) - 1).coerceIn(0, 2000)
                         ensureRow(row)
                     }
+                    'r' -> {
+                        val parts = params.split(';')
+                        val top = ((parts.getOrNull(0)?.toIntOrNull() ?: 1) - 1).coerceIn(0, 2000)
+                        val bottom = ((parts.getOrNull(1)?.toIntOrNull() ?: rows.size.coerceAtLeast(1)) - 1)
+                            .coerceIn(top, 2000)
+                        scrollTop = top
+                        scrollBottom = bottom
+                        ensureRow(bottom)
+                        row = row.coerceIn(0, bottom)
+                    }
                     's' -> {
                         savedRow = row
                         savedCol = col
@@ -235,10 +249,14 @@ fun terminalPlainText(raw: String): String {
                                 savedMainRows = rows.map { StringBuilder(it) }.toMutableList()
                                 savedMainRow = row
                                 savedMainCol = col
+                                savedMainScrollTop = scrollTop
+                                savedMainScrollBottom = scrollBottom
                                 rows.clear()
                                 rows.add(StringBuilder())
                                 row = 0
                                 col = 0
+                                scrollTop = 0
+                                scrollBottom = null
                                 alternateScreen = true
                             } else if (cleaned[j] == 'l' && alternateScreen) {
                                 rows.clear()
@@ -246,6 +264,8 @@ fun terminalPlainText(raw: String): String {
                                 if (rows.isEmpty()) rows.add(StringBuilder())
                                 row = savedMainRow.coerceIn(0, rows.size - 1)
                                 col = savedMainCol
+                                scrollTop = savedMainScrollTop
+                                scrollBottom = savedMainScrollBottom
                                 alternateScreen = false
                             }
                         }
@@ -257,8 +277,17 @@ fun terminalPlainText(raw: String): String {
         }
         when (ch) {
             '\n' -> {
-                row += 1
-                ensureRow(row)
+                val bottom = scrollBottom
+                if (bottom != null && row >= bottom) {
+                    val top = scrollTop.coerceIn(0, rows.size - 1)
+                    val safeBottom = bottom.coerceIn(top, rows.size - 1)
+                    rows.removeAt(top)
+                    rows.add(safeBottom, StringBuilder())
+                    row = safeBottom
+                } else {
+                    row += 1
+                    ensureRow(row)
+                }
                 col = 0
             }
             '\r' -> col = 0 // carriage return only moves left; following bytes overwrite the line

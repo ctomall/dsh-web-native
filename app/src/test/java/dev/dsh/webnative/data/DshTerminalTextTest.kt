@@ -74,4 +74,10 @@ class DshTerminalTextTest {
         assertEquals("main\nfooter!", terminalPlainText("main\nfooter\u001B[?1049hALT\u001B[?1049l!"))
         assertEquals("main", terminalPlainText("main\u001B[?47hALT\u001B[?47l"))
     }
+
+    @Test
+    fun scrollRegionKeepsLinesOutsideRegionAndScrollsInsideIt() {
+        assertEquals("1\n4\n5", terminalPlainText("1\n2\n3\u001B[2;3r\n4\n5"))
+        assertEquals("1\n2\n3", terminalPlainText("1\n2\n3\u001B[2;3r"))
+    }
 }

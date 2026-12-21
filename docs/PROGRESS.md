@@ -4756,3 +4756,13 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未完成；goal active（226/300）。
+## 2026-12-21 · 第 227/300 轮（第 341 轮）— 终端 CSI r 滚动区域（v0.338.0）
+
+### 本轮完成
+
+- terminalPlainText新增scrollTop/scrollBottom与CSI r；LF到scrollBottom时区域内上滚（删top行+在bottom插空行），alt保存恢复滚动区。
+- DshTerminalTextTest新增1（2断言）→ **69单测**；TERMINAL-KEYBAR/ACCEPTANCE更新；README v0.338.0/第341轮；v0.338.0（versionCode 339）bump+CHANGELOG；assemble/lint。
+
+### 未做 / 限制
+
+- 未真机验滚动区；缺L/M滚动行、S/T、宽字符；未跑完整ui-smoke；goal active（227/300）。
