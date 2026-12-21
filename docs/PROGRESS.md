@@ -4884,7 +4884,7 @@
 ### 本轮完成
 
 - 安装 v0.349.0-debug/code350 到 emulator-5556，重跑 node tools\ui-smoke.mjs → **16 PASS行 / UI-SMOKE PASSED exit0**；模型标题折叠改动后无UI回归。
-- 71单测/lint/build保持；README v0.350.0/第353轮；无代码改动；v0.350.0（versionCode 351）bump + CHANGELOG，待发版。
+- 71单测/lint/build保持；README v0.350.0/第353轮；无代码改动；v0.350.0（versionCode 351）已发布：workflow run `50741311473` 成功；latest manifest 0.350.0（code 351，size 11870386，sha256 e2f504d9…）。
 
 ### 未做 / 限制
 
