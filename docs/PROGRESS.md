@@ -4822,7 +4822,7 @@
 ### 本轮完成
 
 - 安装 v0.343.0-debug/code344 到 emulator-5556，重跑 node tools\ui-smoke.mjs → **16 PASS行 / UI-SMOKE PASSED exit0**；TIFF orientation支持后无UI回归。
-- 71单测/lint/build保持；README v0.344.0/第347轮；无代码改动；v0.344.0（versionCode 345）bump + CHANGELOG，待发版。
+- 71单测/lint/build保持；README v0.344.0/第347轮；无代码改动；v0.344.0（versionCode 345）已发布：workflow run `50735835396` 成功；latest manifest 0.344.0（code 345，size 11870390，sha256 65bf2057…）。
 
 ### 未做 / 限制
 
