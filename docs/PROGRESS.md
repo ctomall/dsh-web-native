@@ -5335,3 +5335,13 @@
 ### 未做 / 限制
 
 - docs-only；8 pending 未完成、goal active（283/300），不标 complete。
+## 2026-12-21 · 第 284/300 轮（第 398 轮）— CLOSEOUT-300/最新 v0.394.0 同步到收口交接（v0.395.0，docs-only）
+
+### 本轮完成
+
+- CLOSEOUT/STATUS/HANDOFF/ACCEPTANCE同步最新v0.394.0/code395/run50785676706/sha11a96fcf/size11886774/pub2026-12-21T11:04:32Z；记录CLOSEOUT-300收口预览；goal284/300。
+- README v0.395.0/第398轮；无代码改动；v0.395.0（versionCode 396）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 同步；8 pending 未完成；goal active（284/300）。
