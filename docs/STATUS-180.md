@@ -1,4 +1,4 @@
-﻿# 继续接手快照（原 180 轮收口；复启后更新至第 258/300 轮）
+﻿# 继续接手快照（原 180 轮收口；复启后更新至第 259/300 轮）
 
 > 最短接手清单。主进度 `PROGRESS.md`；发布/环境 `HANDOFF-2026-12-20.md`；缺口 `ACCEPTANCE-SUMMARY.md`；
 > 复启后 161–170 新增说明见本文件；启动反馈 `STARTUP-FIX.md`；最终复验 `FINAL-VERIFICATION.md`。
@@ -6,11 +6,11 @@
 ## 当前状态
 
 - 仓库：`C:\Users\sdkmgj\Documents\deepseek-harness\default-workspace\dsh-web-android`（main），工作树 clean。
-- **最新已发布：v0.368.0 / versionCode 369**（tag `v0.368.0`；run `50759637637` 成功；
-  latest manifest 0.368.0 / code 369 / size 11,886,774 / sha256 `775bd176…`）。
+- **最新已发布：v0.369.0 / versionCode 370**（tag `v0.369.0`；run `50760505985` 成功；
+  latest manifest 0.369.0 / code 370 / size 11,886,774 / sha256 `8aab84a4…`）。
 - 最近含 app 代码的发布：**v0.278.0** 终端纯文本退格；**v0.276.0** 基础 TIFF；v0.274.0 approvedBuilds；v0.273.0 终端 keybar；
   v0.272.0 Registry；v0.271.0 readOnlyReason；v0.260.0 启动假停止修复+启动动画/图标。
-- goal `goal-6616c633-f33d-46c6-9282-cd02a78449bc`：active，revision 19，roundsStarted 258，maxGoalRounds 300，armed。
+- goal `goal-6616c633-f33d-46c6-9282-cd02a78449bc`：active，revision 19，roundsStarted 259，maxGoalRounds 300，armed。
   **objective 未达成，8 个 pending，不能标 complete。**
 
 ## 质量门
