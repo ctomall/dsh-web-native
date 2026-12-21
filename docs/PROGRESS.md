@@ -4485,7 +4485,7 @@
 - 解除200上限→300：get_goal rev17 blocked→edit max300(rev18)→resume rev19 active armed。
 - SettingsContent：「编辑快捷键」可点开 Dialog「快捷键与输入操作」：聊天发送、终端快捷键栏、Ctrl粘滞、终端提交、插件安装说明；明确「自定义录键编辑尚未接入」；关闭按钮。ActionPreferenceRow 增 onClick。
 - 真机：安装新debug→设置上滑3次→tap编辑快捷键→dump全部文案/关闭按钮→截图shortcuts-dialog-1080.png→关闭验证回设置→重启；61单测/assemble/lint。
-- 新增 SHORTCUTS-HELP.md；ACCEPTANCE gap-settings 更新；README v0.311.0/第314轮 +链接；v0.311.0（versionCode 312）bump+CHANGELOG，待发版。
+- 新增 SHORTCUTS-HELP.md；ACCEPTANCE gap-settings 更新；README v0.311.0/第314轮 +链接；v0.311.0（versionCode 312）已发布：workflow run `50708031121` 成功；latest manifest 0.311.0（code 312，size 11854002，sha256 22e35bd6…）。
 
 ### 未做 / 限制
 
