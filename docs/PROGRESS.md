@@ -5578,4 +5578,4 @@
 ### 本轮完成
 
 - 用 bundled Python Pillow 生成 160×96 mode P TIFF tiffpaletteprobe.tif（17030B，tag262=3，258=(8,)，ColorMap768），放host default-workspace；安装v0.421.0-debug/code422后右栏搜 tiffpaletteprobe→点开→dump「图片预览：tiffpaletteprobe.tif」「17030字节·160×96」；截图 docs/reference/android-screens/tiff-palette-preview-1080.png（绿/蓝/洋红/黑四块）；读取截图确认有颜色；删除probe并重启。
-- 更新 TIFF-PREVIEW 真机补验；README v0.422.0/第424轮；无代码改动；v0.422.0（versionCode 423）bump+CHANGELOG。仍缺16bit palette/JPEG/CMYK/tiled/多页；8 pending。
+- 更新 TIFF-PREVIEW 真机补验；README v0.422.0/第424轮；无代码改动；v0.422.0（versionCode 423）已发布：workflow run `50849610992` 成功；latest manifest 0.422.0（code 423，size 11886770，sha256 587dac67…）；bump+CHANGELOG。仍缺16bit palette/JPEG/CMYK/tiled/多页；8 pending。
