@@ -4791,7 +4791,7 @@
 ### 本轮完成
 
 - 安装 v0.340.0-debug/code341 到 emulator-5556，重跑 node tools\ui-smoke.mjs → **16 PASS行 / UI-SMOKE PASSED exit0**（含 terminal）；S/T/L/M 支持后无UI回归。
-- 70单测/lint/build保持；README v0.341.0/第344轮；无代码改动；v0.341.0（versionCode 342）bump + CHANGELOG，待发版。
+- 70单测/lint/build保持；README v0.341.0/第344轮；无代码改动；v0.341.0（versionCode 342）已发布：workflow run `50733073279` 成功；latest manifest 0.341.0（code 342，size 11870386，sha256 f50b71d8…）。
 
 ### 未做 / 限制
 
