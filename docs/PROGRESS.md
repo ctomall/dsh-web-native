@@ -5410,7 +5410,7 @@
 ### 本轮完成
 
 - CLOSEOUT/STATUS/HANDOFF/ACCEPTANCE同步最新v0.401.0/code402/run50792994550/sha900175ad/size11886774/pub2026-12-21T11:46:02Z；goal291/300。
-- README v0.402.0/第405轮；无代码改动；v0.402.0（versionCode 403）bump + CHANGELOG，待发版。
+- README v0.402.0/第405轮；无代码改动；v0.402.0（versionCode 403）已发布：workflow run `50793821026` 成功；latest manifest 0.402.0（code 403，size 11886774，sha256 6b5a0090…）。
 
 ### 未做 / 限制
 
