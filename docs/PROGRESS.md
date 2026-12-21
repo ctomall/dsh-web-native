@@ -4621,3 +4621,14 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未完成；goal active（214/300）。
+## 2026-12-21 · 第 215/300 轮（第 328 轮）— TIFF LZW 解码 + 真机验证（v0.325.0）
+
+### 本轮完成
+
+- TiffDecoder: unpackTiffLzw MSB-first 9-12 bits CLEAR256 EOI257 earlychange511/1023/2047；compression5接通。
+- TiffCompressionTest新增Pillow tiff_lzw 4x1 RGB fixture → **66单测**；真机Pillow 160×96 tifflzw.tif 2086B →文件搜索打开→图片预览/2086字节·160×96/截图tiff-lzw-preview-1080.png；删probe重启。
+- TIFF-PREVIEW/ACCEPTANCE更新；README v0.325.0/第328轮；v0.325.0（versionCode 326）bump+CHANGELOG；assemble/lint。
+
+### 未做 / 限制
+
+- 仍缺JPEG/CMYK/tiled/多页TIFF；LZW仅真机测无predictor RGB，PackBits仅单测；未跑完整ui-smoke；goal active（215/300）。

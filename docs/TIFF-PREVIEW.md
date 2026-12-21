@@ -36,3 +36,11 @@
   安装 v0.294 新 debug 后右侧边栏→工作区文件→搜索 tiffdeflate→打开：dump `DESC=图片预览：tiffdeflate.tif`、`1112 字节 · 160×96`；
   截图 `docs/reference/android-screens/tiff-deflate-preview-1080.png`。测试后删除 probe 并重启 app。
 - PackBits 仍仅单测（未真机）。LZW/JPEG/CMYK/tiled/多页仍不支持。
+
+## 第 215/300 轮：LZW TIFF（compression 5）（v0.325.0）
+
+- `TiffDecoder.kt` 新增 TIFF LZW 解压：MSB-first 9–12位码、CLEAR=256、EOI=257、字典重建/old+first 特例，early change 511/1023/2047；
+  接通 compression=5。`TiffCompressionTest` 新增 Pillow `compression=tiff_lzw` 的 4×1 RGB fixture（red/green/blue/yellow）→ **66 单测**。
+- 真机：Pillow 生成 160×96 RGB `tifflzw.tif`（2,086B，compression5，无predictor）放host workspace→文件搜索→打开→dump
+  `DESC=图片预览：tifflzw.tif`、`2086 字节 · 160×96`；截图 `docs/reference/android-screens/tiff-lzw-preview-1080.png`。已删probe重启。
+- 仍缺 JPEG-in-TIFF/CMYK/tiled/多页；LZW 目前只测8-bit chunky RGB/灰度、无predictor（predictor2应也适用但未用LZW组合真机测）；未跑完整ui-smoke。

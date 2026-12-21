@@ -7,6 +7,7 @@ import org.junit.Test
 import java.io.ByteArrayOutputStream
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
+import java.util.Base64
 import java.util.zip.DeflaterOutputStream
 
 class TiffCompressionTest {
@@ -52,5 +53,19 @@ class TiffCompressionTest {
         assertNotNull(image)
         assertEquals(2, image!!.width)
         assertArrayEquals(intArrayOf(0xff0a141e.toInt(), 0xff14283c.toInt()), image.pixels)
+    }
+
+    @Test
+    fun decodesPillowLzwRgbFixture() {
+        // Pillow Image.new('RGB',(4,1)) pixels: red, green, blue, yellow; compression='tiff_lzw'.
+        val encoded = "SUkqABQAAACAP8AQOBQR/wKAgAAKAAABAwABAAAABAAAAAEBAwABAAAAAQAAAAIBAwADAAAAkgAAAAMBAwABAAAABQAAAAYBAwABAAAAAgAAABEBBAABAAAACAAAABUBAwABAAAAAwAAABYBAwABAAAAAQAAABcBBAABAAAACwAAABwBAwABAAAAAQAAAAAAAAAIAAgACAA="
+        val image = decodeTiffArgb(Base64.getDecoder().decode(encoded))
+        assertNotNull(image)
+        assertEquals(4, image!!.width)
+        assertEquals(1, image.height)
+        assertArrayEquals(
+            intArrayOf(0xffff0000.toInt(), 0xff00ff00.toInt(), 0xff0000ff.toInt(), 0xffffff00.toInt()),
+            image.pixels,
+        )
     }
 }

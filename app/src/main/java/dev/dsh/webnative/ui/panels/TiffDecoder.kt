@@ -71,7 +71,7 @@ private fun parseTiff(data: ByteArray): TiffImage {
     val height = tags[257]?.firstOrNull()?.toInt() ?: error("missing height")
     require(width in 1..8192 && height in 1..8192 && width.toLong() * height <= 16_000_000L) { "bad TIFF size" }
     val compression = tags[259]?.firstOrNull()?.toInt() ?: 1
-    require(compression in setOf(1, 8, 32946, 32773)) { "unsupported TIFF compression" }
+    require(compression in setOf(1, 5, 8, 32946, 32773)) { "unsupported TIFF compression" }
     val predictor = tags[317]?.firstOrNull()?.toInt() ?: 1
     require(predictor == 1 || predictor == 2) { "unsupported TIFF predictor" }
     val samples = tags[277]?.firstOrNull()?.toInt() ?: 1
@@ -98,7 +98,8 @@ private fun parseTiff(data: ByteArray): TiffImage {
         val decoded = when (compression) {
             1 -> data.copyOfRange(off, off + len)
             8, 32946 -> InflaterInputStream(ByteArrayInputStream(data, off, len)).use { it.readBytes() }
-            else -> unpackPackBits(data, off, len)
+            32773 -> unpackPackBits(data, off, len)
+            else -> unpackTiffLzw(data, off, len)
         }
         val take = minOf(decoded.size, total - copied)
         decoded.copyInto(raw, copied, 0, take)
@@ -155,6 +156,53 @@ private fun unpackPackBits(data: ByteArray, offset: Int, length: Int): ByteArray
             val value = data[i++].toInt() and 0xff
             repeat(1 - n) { out.write(value) }
         }
+    }
+    return out.toByteArray()
+}
+
+/** TIFF LZW: MSB-first 9-12 bit codes, CLEAR=256, EOI=257, early change at 511/1023/2047. */
+private fun unpackTiffLzw(data: ByteArray, offset: Int, length: Int): ByteArray {
+    val table = ArrayList<ByteArray>(4096)
+    var codeSize = 9
+    var bitPos = 0
+    fun resetTable() {
+        table.clear()
+        for (i in 0..255) table.add(byteArrayOf(i.toByte()))
+        table.add(ByteArray(0)) // CLEAR
+        table.add(ByteArray(0)) // EOI
+        codeSize = 9
+    }
+    fun readCode(): Int {
+        if (bitPos + codeSize > length * 8) return -1
+        var code = 0
+        repeat(codeSize) {
+            val b = data[offset + (bitPos ushr 3)].toInt() and 0xff
+            code = (code shl 1) or ((b shr (7 - (bitPos and 7))) and 1)
+            bitPos++
+        }
+        return code
+    }
+    resetTable()
+    val out = ByteArrayOutputStream()
+    var old: ByteArray? = null
+    while (true) {
+        val code = readCode()
+        if (code < 0) break
+        if (code == 256) {
+            resetTable()
+            old = null
+            continue
+        }
+        if (code == 257) break
+        val entry = when {
+            code < table.size -> table[code]
+            code == table.size && old != null -> old + old[0]
+            else -> error("bad TIFF LZW code")
+        }
+        out.write(entry)
+        if (old != null && table.size < 4096) table.add(old + entry[0])
+        old = entry
+        if (table.size == 511 || table.size == 1023 || table.size == 2047) codeSize += 1
     }
     return out.toByteArray()
 }
