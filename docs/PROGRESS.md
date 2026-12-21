@@ -4611,3 +4611,13 @@
 ### 未做 / 限制
 
 - docs-only 回归记录；未真机单独验行列移动；8 pending；goal active（213/300）。
+## 2026-12-21 · 第 214/300 轮（第 327 轮）— 终端2D光标/两次UI冒烟进展同步到收口交接（v0.324.0，docs-only）
+
+### 本轮完成
+
+- CLOSEOUT/STATUS/HANDOFF/ACCEPTANCE同步最新v0.323.0/code324/run50717821851/sha001558b7/size11854002/pub2026-12-21T03:02:31Z；记录v0.320 CSI J、v0.322行列光标A/B/E/F/H/f（65单测）、0.321/0.323两次16 PASS冒烟回归；goal214/300。
+- README v0.324.0/第327轮；无代码改动；v0.324.0（versionCode 325）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 同步；8 pending 未完成；goal active（214/300）。
