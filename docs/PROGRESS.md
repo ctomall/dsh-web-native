@@ -4812,7 +4812,7 @@
 
 - TiffDecoder处理orientation1..8（镜像/旋转/转置/transverse），5..8换宽高；TiffCompressionTest新增2×2 orientation6 → **71单测**。
 - 真机Pillow160×96 tag274=6保存→Pillow size96×160；新debug搜索tifforient.tif打开→dump96×160/截图tiff-orient6-preview-1080.png；删probe重启。
-- TIFF-PREVIEW/ACCEPTANCE更新；README v0.343.0/第346轮；v0.343.0（versionCode 344）bump+CHANGELOG；assemble/lint。
+- TIFF-PREVIEW/ACCEPTANCE更新；README v0.343.0/第346轮；v0.343.0（versionCode 344）已发布：workflow run `50734744732` 成功；latest manifest 0.343.0（code 344，size 11870390，sha256 c8a1991d…）；assemble/lint。
 
 ### 未做 / 限制
 
