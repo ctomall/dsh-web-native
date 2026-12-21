@@ -4596,7 +4596,7 @@
 ### 本轮完成
 
 - terminalPlainText 重写为 rows 行列缓冲：CSI A/B/E/F/H/f 上下/定位，J/K/G/C/D现有语义保留；普通字符按col补空格或覆盖，\n/ \r/ \b 行为保持；输出行join。
-- DshTerminalTextTest新增1（4断言）→ **65单测**；TERMINAL-KEYBAR/ACCEPTANCE更新；README v0.322.0/第325轮；v0.322.0（versionCode 323）bump+CHANGELOG；assemble/lint。
+- DshTerminalTextTest新增1（4断言）→ **65单测**；TERMINAL-KEYBAR/ACCEPTANCE更新；README v0.322.0/第325轮；v0.322.0（versionCode 323）已发布：workflow run `50716849192` 成功；latest manifest 0.322.0（code 323，size 11854002，sha256 1a6e9579…）；assemble/lint。
 
 ### 未做 / 限制
 
