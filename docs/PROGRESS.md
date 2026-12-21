@@ -4899,3 +4899,14 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未完成；goal active（240/300）。
+## 2026-12-21 · 第 241/300 轮（第 355 轮）— 插件页「插件说明」Dialog（v0.352.0）
+
+### 本轮完成
+
+- PluginsContent：标题?按钮原no-op→helpOpen Dialog「插件说明」，说明本机插件/插件包/安装选项/刷新行为；底部关闭。
+- 真机：安装新debug→左侧插件页→插件说明desc @[425,294] tap→dump文案/关闭→截图plugin-help-dialog-1080.png→关闭恢复插件页→重启。Host当时239插件/29包。
+- 新增 PLUGIN-HELP.md；README v0.352.0/第355轮+链接；v0.352.0（versionCode 353）bump+CHANGELOG；71单测/assemble/lint。
+
+### 未做 / 限制
+
+- 仅说明，不改插件启停/安装；未跑完整ui-smoke；8pending；goal active（241/300）。

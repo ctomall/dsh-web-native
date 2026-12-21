@@ -1,4 +1,4 @@
-﻿package dev.dsh.webnative.ui.plugins
+package dev.dsh.webnative.ui.plugins
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -167,7 +167,51 @@ fun PluginsContent(
     var removeTarget by remember { mutableStateOf<DshPluginBundle?>(null) }
     var removeBusy by remember { mutableStateOf(false) }
     var removeMessage by remember { mutableStateOf<String?>(null) }
+    var helpOpen by remember { mutableStateOf(false) }
     val pluginScope = rememberCoroutineScope()
+    if (helpOpen) {
+        Dialog(onDismissRequest = { helpOpen = false }) {
+            Column(
+                modifier = Modifier
+                    .width(340.dp)
+                    .clip(RoundedCornerShape(18.dp))
+                    .background(DshColors.bgLayer1)
+                    .border(1.dp, DshColors.borderL3, RoundedCornerShape(18.dp))
+                    .padding(16.dp),
+            ) {
+                Text(
+                    "插件说明",
+                    color = DshColors.labelPrimary,
+                    fontSize = 16.sp,
+                    lineHeight = 24.sp,
+                    fontWeight = FontWeight.Medium,
+                )
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    "• 本机插件：开关会启用/禁用 Host 当前 profile 中可管理的插件；只读条目显示原因并禁用开关。\n" +
+                        "• 插件包：可切换已安装 bundle 的启用状态，或移除；「安装插件包」可填包规格、Registry（可选）、保存精确版本和批准构建脚本的包名。\n" +
+                        "• 刷新会重新请求 Host 的 inventory / bundles，状态以 Host 返回为准。",
+                    color = DshColors.labelSecondary,
+                    fontSize = 13.sp,
+                    lineHeight = 20.sp,
+                )
+                Spacer(Modifier.height(12.dp))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                    Box(
+                        modifier = Modifier
+                            .height(36.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(DshColors.bgLayer2)
+                            .clickable { helpOpen = false }
+                            .padding(horizontal = 16.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text("关闭", color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp)
+                    }
+                }
+            }
+        }
+    }
     LaunchedEffect(connection, refreshKey) {
         val conn = connection
         if (conn == null) {
@@ -374,7 +418,7 @@ fun PluginsContent(
                 addApproved = ""
                 addMessage = null
                 addOpen = true
-            })
+            }, onHelp = { helpOpen = true })
             Spacer(Modifier.height(32.dp))
             Column(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
@@ -767,7 +811,7 @@ private fun PluginInstallDialog(
 }
 
 @Composable
-private fun PluginsHeader(onRefresh: () -> Unit = {}, onAdd: () -> Unit = {}) {
+private fun PluginsHeader(onRefresh: () -> Unit = {}, onAdd: () -> Unit = {}, onHelp: () -> Unit = {}) {
     Box(Modifier.fillMaxWidth().padding(horizontal = 20.dp).heightIn(min = 80.dp)) {
         Column(Modifier.align(Alignment.TopStart).padding(top = 28.dp)) {
             Text("插件", color = DshColors.labelPrimary, fontSize = 20.sp, lineHeight = 28.sp, fontWeight = FontWeight.Medium)
@@ -775,7 +819,7 @@ private fun PluginsHeader(onRefresh: () -> Unit = {}, onAdd: () -> Unit = {}) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("安装、启用和配置插件", color = DshColors.labelSecondary, fontSize = 13.sp, lineHeight = 20.sp)
                 Spacer(Modifier.width(4.dp))
-                Box(Modifier.size(20.dp).clip(RoundedCornerShape(8.dp)).clickable {}, contentAlignment = Alignment.Center) {
+                Box(Modifier.size(20.dp).clip(RoundedCornerShape(8.dp)).clickable(onClick = onHelp), contentAlignment = Alignment.Center) {
                     Icon(
                         DshIcons.questionOutlineRegular,
                         contentDescription = "插件说明",
