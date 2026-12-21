@@ -5310,7 +5310,7 @@
 ### 本轮完成
 
 - CLOSEOUT/STATUS/HANDOFF/ACCEPTANCE同步最新v0.391.0/code392/run50782842889/sha621dbd39/size11886774/pub2026-12-21T10:46:12Z；goal281/300。
-- README v0.392.0/第395轮；无代码改动；v0.392.0（versionCode 393）bump + CHANGELOG，待发版。
+- README v0.392.0/第395轮；无代码改动；v0.392.0（versionCode 393）已发布：workflow run `50783738926` 成功；latest manifest 0.392.0（code 393，size 11886774，sha256 312c70b1…）。
 
 ### 未做 / 限制
 
