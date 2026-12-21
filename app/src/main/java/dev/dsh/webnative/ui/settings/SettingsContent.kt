@@ -1,4 +1,4 @@
-﻿package dev.dsh.webnative.ui.settings
+package dev.dsh.webnative.ui.settings
 
 import android.util.Log
 import androidx.compose.foundation.background
@@ -1937,6 +1937,7 @@ private fun AgentPresetsTab(connection: DshConnection? = null) {
 
 @Composable
 private fun AgentPresetCard(preset: AgentPresetInfo, isDefault: Boolean, onSelect: () -> Unit) {
+    var helpDialog by remember(preset.id) { mutableStateOf<String?>(null) }
     val shape = RoundedCornerShape(20.dp)
     Column(
         modifier = Modifier
@@ -1982,9 +1983,9 @@ private fun AgentPresetCard(preset: AgentPresetInfo, isDefault: Boolean, onSelec
             modifier = Modifier.fillMaxWidth().height(49.dp).padding(horizontal = 10.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            PresetFooterButton("模式说明")
+            PresetFooterButton("模式说明") { helpDialog = "mode" }
             Spacer(Modifier.width(2.dp))
-            PresetFooterButton("如何使用")
+            PresetFooterButton("如何使用") { helpDialog = "how" }
             Spacer(Modifier.weight(1f))
             Box(
                 modifier = Modifier
@@ -1995,6 +1996,59 @@ private fun AgentPresetCard(preset: AgentPresetInfo, isDefault: Boolean, onSelec
                 contentAlignment = Alignment.Center,
             ) {
                 Box(Modifier.width(8.dp).height(1.dp).background(DshColors.labelTertiary))
+            }
+        }
+    }
+    if (helpDialog != null) {
+        Dialog(onDismissRequest = { helpDialog = null }) {
+            Column(
+                modifier = Modifier
+                    .width(340.dp)
+                    .clip(RoundedCornerShape(18.dp))
+                    .background(DshColors.bgLayer1)
+                    .border(1.dp, DshColors.borderL3, RoundedCornerShape(18.dp))
+                    .padding(16.dp),
+            ) {
+                Text(
+                    if (helpDialog == "mode") "模式说明" else "如何使用",
+                    color = DshColors.labelPrimary,
+                    fontSize = 16.sp,
+                    lineHeight = 24.sp,
+                    fontWeight = FontWeight.Medium,
+                )
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    preset.title,
+                    color = DshColors.labelPrimary,
+                    fontSize = 14.sp,
+                    lineHeight = 22.sp,
+                    fontWeight = FontWeight.SemiBold,
+                )
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    if (helpDialog == "mode") {
+                        "${preset.description}\n\n预设标识：${preset.id}${if (isDefault) " · 新任务默认" else ""}"
+                    } else {
+                        "点按此预设卡可把它设为当前默认模式（会写入本机 Host 配置）。回到聊天页新建任务后会使用当前默认预设。\n\n当前状态：${if (isDefault) "新任务默认" else "未设为默认"}。"
+                    },
+                    color = DshColors.labelSecondary,
+                    fontSize = 13.sp,
+                    lineHeight = 20.sp,
+                )
+                Spacer(Modifier.height(12.dp))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                    Box(
+                        modifier = Modifier
+                            .height(36.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(FieldBackground)
+                            .clickable { helpDialog = null }
+                            .padding(horizontal = 16.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text("关闭", color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp)
+                    }
+                }
             }
         }
     }
@@ -2025,9 +2079,9 @@ private fun BuiltInBadge() {
 }
 
 @Composable
-private fun PresetFooterButton(label: String) {
+private fun PresetFooterButton(label: String, onClick: () -> Unit = {}) {
     Box(
-        modifier = Modifier.width(60.dp).height(36.dp).clip(RoundedCornerShape(12.dp)).clickable {},
+        modifier = Modifier.width(60.dp).height(36.dp).clip(RoundedCornerShape(12.dp)).clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         Text(label, color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 22.sp, maxLines = 1)
