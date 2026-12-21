@@ -67,4 +67,11 @@ class DshTerminalTextTest {
         assertEquals("abcZ\nxyz", terminalPlainText("abc\u001B[s\nxyz\u001B[uZ"))
         assertEquals("abcA\nxyz", terminalPlainText("abc\nxyz\u001B[1dA"))
     }
+
+    @Test
+    fun switchesAlternateScreenAndRestoresMainBuffer() {
+        assertEquals("ALT", terminalPlainText("main\nfooter\u001B[?1049hALT"))
+        assertEquals("main\nfooter!", terminalPlainText("main\nfooter\u001B[?1049hALT\u001B[?1049l!"))
+        assertEquals("main", terminalPlainText("main\u001B[?47hALT\u001B[?47l"))
+    }
 }

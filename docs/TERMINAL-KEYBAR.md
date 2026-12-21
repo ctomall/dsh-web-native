@@ -62,3 +62,9 @@
 - `terminalPlainText` 新增 CSI `X`（擦除n字符为空格）、`P`（删除n字符）、`@`（游标处插入n空格）、`s`（保存行列）、`u`（恢复行列）、
   `d`（VPA 1-based行，保留列）；在已有 rows/row/col 模型上操作。
 - `DshTerminalTextTest` 新增 editsCharactersAndSavesRestoresCursor（5断言）→ **67 单测**；仍缺宽字符/滚动区域/alternate buffer/完整VT，未真机验证。
+
+## 第 222/300 轮：alternate screen 缓冲（v0.333.0）
+
+- 终端解析 DEC 私有模式 `CSI ?1049h/l`、`?1047h/l`、`?47h/l`：进入时保存主缓冲 rows/row/col 并切空 alt 屏幕；退出时恢复主缓冲与光标。
+  其它私有模式继续忽略。`DshTerminalTextTest` 新增 switchesAlternateScreenAndRestoresMainBuffer（3断言）→ **68 单测**。
+- 仍未实现滚动区域、宽字符宽度、鼠标、更多 VT；未真机验证 alternate screen；全屏 TUI 的输入/回显仍有其它未支持序列。

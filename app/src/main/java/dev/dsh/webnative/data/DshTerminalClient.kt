@@ -133,6 +133,10 @@ fun terminalPlainText(raw: String): String {
     var col = 0
     var savedRow = 0
     var savedCol = 0
+    var alternateScreen = false
+    var savedMainRows = mutableListOf<StringBuilder>()
+    var savedMainRow = 0
+    var savedMainCol = 0
     fun ensureRow(index: Int) {
         while (rows.size <= index) rows.add(StringBuilder())
     }
@@ -224,6 +228,27 @@ fun terminalPlainText(raw: String): String {
                     '@' -> {
                         val line = rows[row]
                         if (col < line.length) repeat(arg ?: 1) { line.insert(col, ' ') }
+                    }
+                    'h', 'l' -> {
+                        if (params == "?1049" || params == "?1047" || params == "?47") {
+                            if (cleaned[j] == 'h' && !alternateScreen) {
+                                savedMainRows = rows.map { StringBuilder(it) }.toMutableList()
+                                savedMainRow = row
+                                savedMainCol = col
+                                rows.clear()
+                                rows.add(StringBuilder())
+                                row = 0
+                                col = 0
+                                alternateScreen = true
+                            } else if (cleaned[j] == 'l' && alternateScreen) {
+                                rows.clear()
+                                rows.addAll(savedMainRows)
+                                if (rows.isEmpty()) rows.add(StringBuilder())
+                                row = savedMainRow.coerceIn(0, rows.size - 1)
+                                col = savedMainCol
+                                alternateScreen = false
+                            }
+                        }
                     }
                 }
                 i = j + 1

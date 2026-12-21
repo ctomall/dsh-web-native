@@ -4705,3 +4705,13 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未完成；goal active（221/300）。
+## 2026-12-21 · 第 222/300 轮（第 336 轮）— 终端 alternate screen 缓冲（v0.333.0）
+
+### 本轮完成
+
+- terminalPlainText处理CSI ?1049/?1047/?47 h/l：保存/恢复主rows+行列；alt空屏。DshTerminalTextTest新增1（3断言）→ **68单测**。
+- TERMINAL-KEYBAR/ACCEPTANCE更新；README v0.333.0/第336轮；v0.333.0（versionCode 334）bump+CHANGELOG；assemble/lint。
+
+### 未做 / 限制
+
+- 未真机验alternate screen；仍缺滚动区域/宽字符/更多VT；未跑完整ui-smoke；goal active（222/300）。
