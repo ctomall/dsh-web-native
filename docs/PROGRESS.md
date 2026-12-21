@@ -4731,7 +4731,7 @@
 
 - ODS parser读取number-columns-spanned，普通cell结束后追加值+空槽，跳过covered-table-cell防重复；继续repeat/cap64规律。
 - 真机odsmerge.ods(merged span2+covered+after/next)→dump `merged |  | after\nnext`；截图ods-merged-preview-1080.png；删probe重启。
-- ODS-PREVIEW/ACCEPTANCE更新；README v0.335.0/第338轮；v0.335.0（versionCode 336）bump+CHANGELOG；assemble/lint；68单测。
+- ODS-PREVIEW/ACCEPTANCE更新；README v0.335.0/第338轮；v0.335.0（versionCode 336）已发布：workflow run `50727950662` 成功；latest manifest 0.335.0（code 336，size 11854006，sha256 8113b9fb…）；assemble/lint；68单测。
 
 ### 未做 / 限制
 
