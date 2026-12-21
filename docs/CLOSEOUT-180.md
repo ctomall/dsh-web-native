@@ -1,9 +1,9 @@
-﻿# 180 轮收口快照（原 180 轮收口；复启后更新至第 244/300 轮）
+﻿# 180 轮收口快照（原 180 轮收口；复启后更新至第 247/300 轮）
 
 ## 结论
 
 **原始 objective 仍有 8 个 timeline pending，未全部达成，goal 不标 complete。** 用户两次解除上限，当前 maxGoalRounds=300；
-截至本次更新 goal active（244/300）。用完自动轮后如被置 blocked round-limit，用户说「解除受阻的目标任务」时先 `get_goal`，
+截至本次更新 goal active（247/300）。用完自动轮后如被置 blocked round-limit，用户说「解除受阻的目标任务」时先 `get_goal`，
 再 `update_goal action=edit` 提高 `max_goal_rounds` 后 resume；仍不能标 complete，除非有全量达成证据。
 
 - 最新已发布：**v0.354.0 / versionCode 355**（tag `v0.354.0`；run `50744685711` 成功；

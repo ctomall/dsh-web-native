@@ -4961,3 +4961,13 @@
 ### 未做 / 限制
 
 - docs-only 回归记录；仍缺真正的添加提供商编辑；8 pending；goal active（246/300）。
+## 2026-12-21 · 第 247/300 轮（第 361 轮）— 添加提供商配置入口/0.357冒烟进展同步到收口交接（v0.358.0，docs-only）
+
+### 本轮完成
+
+- CLOSEOUT/STATUS/HANDOFF/ACCEPTANCE同步最新v0.357.0/code358/run50748331038/sha36b4c373/size11870390/pub2026-12-21T07:09:55Z；记录v0.356 AddProviderButton→只读配置Dialog真机、v0.357 UI冒烟16 PASS；goal247/300。
+- README v0.358.0/第361轮；无代码改动；v0.358.0（versionCode 359）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 同步；8 pending 未完成；goal active（247/300）。
