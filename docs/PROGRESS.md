@@ -4561,3 +4561,13 @@
 ### 未做 / 限制
 
 - docs-only 回归记录；未真机单独验ANSI光标；8 pending；goal active（208/300）。
+## 2026-12-21 · 第 209/300 轮（第 322 轮）— 终端 v0.315–v0.318 进展同步到收口交接（v0.319.0，docs-only）
+
+### 本轮完成
+
+- CLOSEOUT/STATUS/HANDOFF/ACCEPTANCE同步最新 v0.318.0/code319/run50713641000/sha1319122b/size11854006/pub2026-12-21T02:25:28Z；记录v0.315 CR覆盖、v0.317 CSI K/G/C/D（63单测）、0.316/0.318两次16 PASS冒烟回归；goal209/300。
+- README v0.319.0/第322轮；无代码改动；v0.319.0（versionCode 320）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 同步；8 pending 未完成；goal active（209/300）。
