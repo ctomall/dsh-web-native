@@ -4556,7 +4556,7 @@
 ### 本轮完成
 
 - 安装 v0.317.0-debug/code318 到 emulator-5556，重跑 node tools\ui-smoke.mjs → **16 PASS行 / UI-SMOKE PASSED exit0**（含 terminal步骤）；验证 CSI cursor 改动未破坏其他UI。
-- 63单测/lint/build保持；README v0.318.0/第321轮；无代码改动；v0.318.0（versionCode 319）bump + CHANGELOG，待发版。
+- 63单测/lint/build保持；README v0.318.0/第321轮；无代码改动；v0.318.0（versionCode 319）已发布：workflow run `50713641000` 成功；latest manifest 0.318.0（code 319，size 11854006，sha256 1319122b…）。
 
 ### 未做 / 限制
 
