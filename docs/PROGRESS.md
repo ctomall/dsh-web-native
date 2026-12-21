@@ -4863,7 +4863,7 @@
 ### 本轮完成
 
 - 安装 v0.347.0-debug/code348 到 emulator-5556，重跑 node tools\ui-smoke.mjs → **16 PASS行 / UI-SMOKE PASSED exit0**；预设说明/如何使用Dialog与onClick改动后无UI回归。
-- 71单测/lint/build保持；README v0.348.0/第351轮；无代码改动；v0.348.0（versionCode 349）bump + CHANGELOG，待发版。
+- 71单测/lint/build保持；README v0.348.0/第351轮；无代码改动；v0.348.0（versionCode 349）已发布：workflow run `50739262020` 成功；latest manifest 0.348.0（code 349，size 11870390，sha256 0a7f0b5c…）。
 
 ### 未做 / 限制
 
