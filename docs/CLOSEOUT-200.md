@@ -1,14 +1,14 @@
-﻿# 200 轮收口快照（第 267/300 轮，2026-12-21）
+﻿# 200 轮收口快照（第 268/300 轮，2026-12-21）
 
 ## 结论
 
 **原始 objective 仍有 8 个 timeline pending，未全部达成，goal 不标 complete。** 用户在第 180 轮 blocked round-limit 后说
 「解除受阻的目标任务」；`get_goal` 得 revision14 blocked → `update_goal edit maxGoalRounds=200` → `resume`，当前 active、revision19、armed；用户其后再次解除至300。
-截至本文件写入时 goal roundsStarted267、maxGoalRounds300。用完自动轮后如被置 blocked round-limit，用户说解除时同样先 get_goal，
+截至本文件写入时 goal roundsStarted268、maxGoalRounds300。用完自动轮后如被置 blocked round-limit，用户说解除时同样先 get_goal，
 再 edit 提高 max 后 resume；仍不能标 complete。
 
-- **最新已发布：v0.377.0 / versionCode 378**（docs sync；tag `v0.377.0`；run `50769026466` 成功；
-  latest manifest 0.377.0 / code378 / size 11,886,774 / sha256 `80893d77…`）。
+- **最新已发布：v0.378.0 / versionCode 379**（docs sync；tag `v0.378.0`；run `50769850482` 成功；
+  latest manifest 0.378.0 / code379 / size 11,886,774 / sha256 `06d97243…`）。
 - 最近 app 代码：v0.294 TIFF Deflate/PackBits/Predictor2、v0.293 只读原因文案、v0.291 ODS 同行分列、v0.278 终端退格、
   v0.276 TIFF 未压缩、v0.274 approvedBuilds、v0.273 终端 keybar、v0.272 Registry、v0.271 readOnlyReason。
 - 最短接手：[`STATUS-200.md`](STATUS-200.md)；历史 [`CLOSEOUT-180.md`](CLOSEOUT-180.md) / [`STATUS-180.md`](STATUS-180.md)；
