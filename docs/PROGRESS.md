@@ -5330,7 +5330,7 @@
 ### 本轮完成
 
 - 新增 docs/CLOSEOUT-300.md：最新v0.393.0/code394/run50784663636/sha4d585d42、最新app代码v0.368.0 ZIP导入及证据、7项近期app改动词表、8pending逐条未做/限制、接手后流程与环境入口、禁止伪称complete。
-- README 文件列表与 v0.394.0/第397轮；无代码改动；v0.394.0（versionCode 395）bump + CHANGELOG，待发版。
+- README 文件列表与 v0.394.0/第397轮；无代码改动；v0.394.0（versionCode 395）已发布：workflow run `50785676706` 成功；latest manifest 0.394.0（code 395，size 11886774，sha256 11a96fcf…）。
 
 ### 未做 / 限制
 
