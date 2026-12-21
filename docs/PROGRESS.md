@@ -4771,7 +4771,7 @@
 ### 本轮完成
 
 - 安装 v0.338.0-debug/code339 到 emulator-5556，重跑 node tools\ui-smoke.mjs → **16 PASS行 / UI-SMOKE PASSED exit0**（含 terminal）；滚动区域支持后无UI回归。
-- 69单测/lint/build保持；README v0.339.0/第342轮；无代码改动；v0.339.0（versionCode 340）bump + CHANGELOG，待发版。
+- 69单测/lint/build保持；README v0.339.0/第342轮；无代码改动；v0.339.0（versionCode 340）已发布：workflow run `50731382148` 成功；latest manifest 0.339.0（code 340，size 11854002，sha256 0eb72209…）。
 
 ### 未做 / 限制
 
