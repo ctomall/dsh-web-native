@@ -4506,7 +4506,7 @@
 
 - RightSidebarContent ODS cell读取 number-columns-repeated（raw/local name均尝试，coerce1..64），行内重复空/同值单元格；已有行分列不变。
 - 真机 odsrepeat.ods(alpha+空列重复2+beta)→搜索打开→dump `—— 工作表 1 ——\nalpha |  |  | beta`；截图ods-repeated-preview-1080.png；删probe重启。
-- ODS-PREVIEW/ACCEPTANCE更新；README v0.313.0/第316轮；v0.313.0（versionCode 314）bump+CHANGELOG；61单测/lint/build。
+- ODS-PREVIEW/ACCEPTANCE更新；README v0.313.0/第316轮；v0.313.0（versionCode 314）已发布：workflow run `50709467928` 成功；latest manifest 0.313.0（code 314，size 11854002，sha256 aee8a5b1…）；61单测/lint/build。
 
 ### 未做 / 限制
 
