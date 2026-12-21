@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.314.0 — 2026-12-21
+
+- docs：收口/交接/验收同步 v0.313.0/code314/run50709467928/sha aee8a5b1、ODS重复列真机证据；goal204/300。无代码改动。
+
 ## v0.313.0 — 2026-12-21
 
 - ODS 重复空列 number-columns-repeated（cap64）；真机 odsrepeat.ods 显示 alpha |  |  | beta+截图；61单测。无合并span/样式/公式。

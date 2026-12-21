@@ -4511,3 +4511,13 @@
 ### 未做 / 限制
 
 - 不支持合并span语义/样式/公式/图片；未跑完整ui-smoke；8 pending；goal active（203/300）。
+## 2026-12-21 · 第 204/300 轮（第 317 轮）— ODS 重复列进展同步到收口交接（v0.314.0，docs-only）
+
+### 本轮完成
+
+- CLOSEOUT/STATUS/HANDOFF/ACCEPTANCE同步最新 v0.313.0/code314/run50709467928/sha aee8a5b1/size11854002/pub2026-12-20T01:49:40Z；记录 v0.313 ODS number-columns-repeated 真机 alpha |  |  | beta 证据；goal204/300。
+- README v0.314.0/第317轮；无代码改动；v0.314.0（versionCode 315）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 同步；8 pending 未完成；goal active（204/300）。
