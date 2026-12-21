@@ -4690,7 +4690,7 @@
 ### 本轮完成
 
 - 安装 v0.330.0-debug/code331 到 emulator-5556，重跑 node tools\ui-smoke.mjs → **16 PASS行 / UI-SMOKE PASSED exit0**（含 terminal）；字符编辑/Save cursor 控制新增后无UI回归。
-- 67单测/lint/build保持；README v0.331.0/第334轮；无代码改动；v0.331.0（versionCode 332）bump + CHANGELOG，待发版。
+- 67单测/lint/build保持；README v0.331.0/第334轮；无代码改动；v0.331.0（versionCode 332）已发布：workflow run `50724854815` 成功；latest manifest 0.331.0（code 332，size 11854002，sha256 c57af7f9…）。
 
 ### 未做 / 限制
 
