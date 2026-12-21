@@ -4546,7 +4546,7 @@
 ### 本轮完成
 
 - terminalPlainText：带 cursor 的行缓冲，支持 CSI K/1K/2K 清行、G列、C/D水平移动；\r仅回列0原位覆盖，\b删前一字符；其他CSI忽略。移除旧的全局 CSI strip regex。
-- DshTerminalTextTest 新增 eraseLineAndHorizontalCursorMovement（4断言）→ **63单测**；TERMINAL-KEYBAR/ACCEPTANCE更新；README v0.317.0/第320轮；v0.317.0（versionCode 318）bump+CHANGELOG；assemble/lint。
+- DshTerminalTextTest 新增 eraseLineAndHorizontalCursorMovement（4断言）→ **63单测**；TERMINAL-KEYBAR/ACCEPTANCE更新；README v0.317.0/第320轮；v0.317.0（versionCode 318）已发布：workflow run `50712562572` 成功；latest manifest 0.317.0（code 318，size 11854006，sha256 f4371ec8…）；assemble/lint。
 
 ### 未做 / 限制
 
