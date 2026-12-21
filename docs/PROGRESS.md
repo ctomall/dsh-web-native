@@ -5095,3 +5095,13 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未完成；goal active（259/300）。
+## 2026-12-21 · 第 260/300 轮（第 374 轮）— 独立下载校验公开 v0.370.0 APK（v0.371.0，docs-only）
+
+### 本轮完成
+
+- 下载v0.370.0 APK size11,886,770→SHA256 c3ada832…与manifest一致；aapt2 code371/0.370.0/compile36；apksigner证书dbcdeaef…；QA-370.md。
+- README 加入口；README v0.371.0/第374轮；无代码改动；v0.371.0（versionCode 372）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 未在emulator重装release APK；8 pending；goal active（260/300）。
