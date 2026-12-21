@@ -5032,3 +5032,13 @@
 ### 未做 / 限制
 
 - docs-only 回归记录；8 pending；goal active（253/300）。
+## 2026-12-21 · 第 254/300 轮（第 368 轮）— 真实版本显示/0.364 UI冒烟进展同步到收口交接（v0.365.0，docs-only）
+
+### 本轮完成
+
+- CLOSEOUT/STATUS/HANDOFF/ACCEPTANCE同步最新v0.364.0/code365/run50754868978/sha2764a385/size11870390/pub2026-12-21T07:56:44Z；记录v0.363 VersionCard BuildConfig真实版本真机+截图、v0.364 UI冒烟16 PASS；goal254/300。
+- README v0.365.0/第368轮；无代码改动；v0.365.0（versionCode 366）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 同步；8 pending 未完成；goal active（254/300）。
