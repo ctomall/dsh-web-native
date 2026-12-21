@@ -5155,3 +5155,13 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未完成；goal active（265/300）。
+## 2026-12-21 · 第 266/300 轮（第 380 轮）— 收口/交接/验收同步到最新 v0.376.0（v0.377.0，docs-only）
+
+### 本轮完成
+
+- CLOSEOUT/STATUS/HANDOFF/ACCEPTANCE同步最新v0.376.0/code377/run50767258357/sha aecf36c5/size11886774/pub2026-12-21T09:20:36Z；记录首次Maven429后rerun成功；goal266/300。
+- README v0.377.0/第380轮；无代码改动；v0.377.0（versionCode 378）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 同步；8 pending 未完成；goal active（266/300）。
