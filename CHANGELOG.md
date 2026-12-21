@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.416.0 — 2026-12-21
+
+- DeepSeek ZIP导入上传字节进度：onUpload节流首块/约每1MiB/末块→UI文本百分比/已发送字节；新UploadProgress.kt+2单测总79；真机log确认11/11字节回调；仍无取消/账号导入。
+
 ## v0.415.0 — 2026-12-21
 
 - DeepSeek 导入成功后自动刷新：listSessions→adoptSessionList(保持当前会话)；真机无重启侧栏出现新导入 Imported auto-refresh probe 截图；账号导入/字节进度/取消仍缺。

@@ -849,6 +849,7 @@ class DshApiClient(private val connection: DshConnection) {
         workspaceId: String,
         input: InputStream,
         contentLength: Long,
+        onUpload: (sent: Long, total: Long) -> Unit = { _, _ -> },
         onProgress: (done: Int, total: Int) -> Unit = { _, _ -> },
     ): DshDeepseekImportOutcome = withContext(Dispatchers.IO) {
         val endpoint = URL(
@@ -869,10 +870,19 @@ class DshApiClient(private val connection: DshConnection) {
         try {
             conn.outputStream.use { out ->
                 val buffer = ByteArray(65_536)
+                var sent = 0L
+                var lastReported = -1L
                 while (true) {
                     val n = input.read(buffer)
                     if (n < 0) break
-                    if (n > 0) out.write(buffer, 0, n)
+                    if (n > 0) {
+                        out.write(buffer, 0, n)
+                        sent += n
+                        if (shouldReportUploadProgress(sent, lastReported, contentLength, n)) {
+                            lastReported = sent
+                            withContext(Dispatchers.Main) { onUpload(sent, contentLength) }
+                        }
+                    }
                 }
             }
             val code = conn.responseCode

@@ -196,6 +196,7 @@ fun SettingsContent(
     var importError by remember { mutableStateOf<String?>(null) }
     var importNotice by remember { mutableStateOf<String?>(null) }
     var importProgress by remember { mutableStateOf<Pair<Int, Int>?>(null) }
+    var importUploaded by remember { mutableStateOf(-1L) }
     val importContext = LocalContext.current
     val importPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) {
@@ -224,6 +225,7 @@ fun SettingsContent(
             importError = null
             importNotice = null
             importProgress = null
+            importUploaded = -1L
         }
     }
     LaunchedEffect(importOpen, connection) {
@@ -491,6 +493,7 @@ fun SettingsContent(
                             importError = null
                             importNotice = null
                             importProgress = null
+                            importUploaded = -1L
                             importOpen = true
                         })
                         Spacer(Modifier.height(28.dp))
@@ -668,7 +671,14 @@ fun SettingsContent(
                     }
                     if (importBusy) {
                         Spacer(Modifier.height(6.dp))
-                        Text("上传并导入中，请保持此对话框打开…", color = DshColors.labelSecondary, fontSize = 12.sp, lineHeight = 18.sp)
+                        val uploaded = importUploaded.coerceAtLeast(0L)
+                        val uploadText = when {
+                            importFileSize > 0 && uploaded >= importFileSize -> "ZIP 已上传，等待 Host 处理…"
+                            importFileSize > 0 -> "正在上传 ZIP… ${(uploaded * 100 / importFileSize).coerceIn(0, 100)}%（$uploaded/$importFileSize 字节）"
+                            uploaded > 0 -> "正在上传 ZIP… 已发送 $uploaded 字节"
+                            else -> "上传并导入中，请保持此对话框打开…"
+                        }
+                        Text(uploadText, color = DshColors.labelSecondary, fontSize = 12.sp, lineHeight = 18.sp)
                     }
                     importError?.let {
                         Spacer(Modifier.height(6.dp))
@@ -705,13 +715,21 @@ fun SettingsContent(
                                     importError = null
                                     importNotice = null
                                     importProgress = null
+                                    importUploaded = 0L
                                     Log.i("DshImport", "archive upload start workspace=${ws.first} file=$importFileName bytes=$importFileSize")
                                     settingsScope.launch {
                                         try {
                                             val outcome = importContext.contentResolver.openInputStream(uri)?.use { input ->
-                                                DshApiClient(conn).deepseekImportArchive(ws.first, input, importFileSize) { done, total ->
-                                                    importProgress = done to total
-                                                }
+                                                DshApiClient(conn).deepseekImportArchive(
+                                                    ws.first, input, importFileSize,
+                                                    onUpload = { sent, total ->
+                                                        importUploaded = sent
+                                                        if (total > 0 && sent >= total) {
+                                                            Log.i("DshImport", "upload progress reported $sent/$total bytes")
+                                                        }
+                                                    },
+                                                    onProgress = { done, total -> importProgress = done to total },
+                                                )
                                             } ?: error("无法读取所选文件")
                                             if (outcome.ok) {
                                                 val refreshed = try {

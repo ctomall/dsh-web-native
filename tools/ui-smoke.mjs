@@ -107,11 +107,11 @@ async function main() {
   tap(69, 66);
   await sleep(650);
   tap(145, 2332);
-  await sleep(500);
-  check('more-menu', dump(), ['text="设置"']);
+  const moreMenuXml = await waitForDump('text="设置"', 3000);
+  check('more-menu', moreMenuXml, ['text="设置"']);
   tap(110, 2000);
   await sleep(900);
-  check('settings', dump(), ['text="设置"', 'text="通用设置"', 'text="模型"', 'text="Agent 预设"', 'text="语言"']);
+  check('settings', await waitForDump('text="通用设置"', 3000), ['text="设置"', 'text="通用设置"', 'text="模型"', 'text="Agent 预设"', 'text="语言"']);
   // 6) automation page
   restart();
   await sleep(5500);
