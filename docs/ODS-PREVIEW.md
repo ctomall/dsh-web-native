@@ -17,3 +17,11 @@
 - 真机生成 `odsrepeat.ods`（alpha + 空列重复2 + beta）→右侧文件搜索→打开（首次 tap 未打开，重试一次）→dump 显示
   `—— 工作表 1 ——\nalpha |  |  | beta`；截图 `docs/reference/android-screens/ods-repeated-preview-1080.png`。已删 probe 并重启。
 - 61 单测未增；assembleDebug/lintDebug 通过；未跑完整ui-smoke。
+
+## 第 224/300 轮：ODS merged span / covered-cell（v0.335.0）
+
+- ODS 解析读取 `number-columns-spanned`（raw/local name 两种）；普通 `table-cell` 结束后按 span 追加一个值槽 + 空格占位（受 repeat/cap64 约束），
+  **跳过 `covered-table-cell`** 避免重复。普通非合并单元格不变。
+- 真机生成 `odsmerge.ods`：`merged` span=2 + `<covered-table-cell/>` + `after`，下一行 `next` →
+  dump `—— 工作表 1 ——\nmerged |  | after\nnext`；截图 `docs/reference/android-screens/ods-merged-preview-1080.png`；已删 probe 重启。
+- 只保留合并的列槽位/空白，不渲染边框/真实合并视觉；无样式/公式/图片；68 单测未增。

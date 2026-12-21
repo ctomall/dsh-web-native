@@ -1,4 +1,4 @@
-﻿package dev.dsh.webnative.ui.panels
+package dev.dsh.webnative.ui.panels
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -996,6 +996,7 @@ private fun WorkspaceFilePreview(
                     var rowCells: MutableList<String>? = null
                     var cell: StringBuilder? = null
                     var cellRepeat = 1
+                    var cellSpan = 1
                     while (event != XmlPullParser.END_DOCUMENT) {
                         val localName = parser.name?.substringAfter(':')
                         if (event == XmlPullParser.START_TAG) {
@@ -1011,6 +1012,11 @@ private fun WorkspaceFilePreview(
                                     cellRepeat = (parser.getAttributeValue(null, "number-columns-repeated")
                                         ?: parser.getAttributeValue(null, "table:number-columns-repeated"))
                                         ?.toIntOrNull()?.coerceIn(1, 64) ?: 1
+                                    cellSpan = if (localName == "table-cell") {
+                                        (parser.getAttributeValue(null, "number-columns-spanned")
+                                            ?: parser.getAttributeValue(null, "table:number-columns-spanned"))
+                                            ?.toIntOrNull()?.coerceIn(1, 64) ?: 1
+                                    } else 1
                                 }
                                 "p", "h" -> if (cell?.isNotEmpty() == true) cell?.append(' ')
                             }
@@ -1020,9 +1026,16 @@ private fun WorkspaceFilePreview(
                             when (localName) {
                                 "table-cell", "covered-table-cell" -> {
                                     val value = cell?.toString().orEmpty().trim()
-                                    repeat(cellRepeat) { rowCells?.add(value) }
+                                    if (localName == "table-cell") {
+                                        // A spanning cell is followed by covered-table-cell placeholders in ODS;
+                                        // keep one slot here and skip those covered cells to avoid double counting.
+                                        repeat(cellRepeat) {
+                                            repeat(cellSpan) { index -> rowCells?.add(if (index == 0) value else "") }
+                                        }
+                                    }
                                     cell = null
                                     cellRepeat = 1
+                                    cellSpan = 1
                                 }
                                 "table-row" -> {
                                     val cells = rowCells

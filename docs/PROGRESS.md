@@ -4725,3 +4725,14 @@
 ### 未做 / 限制
 
 - docs-only 回归记录；8 pending；goal active（223/300）。
+## 2026-12-21 · 第 224/300 轮（第 338 轮）— ODS 合并 span / covered cell 支持 + 真机验证（v0.335.0）
+
+### 本轮完成
+
+- ODS parser读取number-columns-spanned，普通cell结束后追加值+空槽，跳过covered-table-cell防重复；继续repeat/cap64规律。
+- 真机odsmerge.ods(merged span2+covered+after/next)→dump `merged |  | after\nnext`；截图ods-merged-preview-1080.png；删probe重启。
+- ODS-PREVIEW/ACCEPTANCE更新；README v0.335.0/第338轮；v0.335.0（versionCode 336）bump+CHANGELOG；assemble/lint；68单测。
+
+### 未做 / 限制
+
+- 只占位列槽，不渲染真实合并视觉/边框/样式/公式/图片；未跑完整ui-smoke；goal active（224/300）。
