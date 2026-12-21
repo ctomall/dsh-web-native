@@ -62,4 +62,4 @@
 
 - `TiffDecoder` 新增 photometric=3 调色板 TIFF：tag320 ColorMap（3×256 个16bit值）按样本索引0..255映射到 RGB（高8位），样本数必须1、BitsPerSample 全8。
 - `TiffCompressionTest.decodesPaletteColorMapIndices`：2×1索引0/1的palette红/绿像素→ARGB ffff0000/ff00ff00；总单测 **80→81**。
-- 验证：JVM 81单测、assembleDebug、lintDebug 通过；无新真机截图；仍缺 16bit palette、JPEG/CMYK/tiled/多页。
+- 验证：JVM 81单测、assembleDebug、lintDebug 通过。第310轮真机补验：Pillow 生成 160×96 mode P palette TIFF `tiffpaletteprobe.tif`（17030B，tag262=3，ColorMap768）放 host default-workspace→右栏搜索打开→dump「图片预览：tiffpaletteprobe.tif」「17030 字节 · 160×96」；截图 `tiff-palette-preview-1080.png`；已删 probe 并重启。仍缺 16bit palette、JPEG/CMYK/tiled/多页。

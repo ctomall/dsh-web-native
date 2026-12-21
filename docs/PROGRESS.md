@@ -5573,3 +5573,9 @@
 
 - DshTerminalClient terminalPlainText：有效UTF-16代理对按两列写入高+低code unit，col+=2，i前进2；\b遇低代理且前高代理整对删除；normalize识别有效代理对，孤立代理→空格。新增surrogatePairEmoji测试（emoji1D→ X、a😀b 3G→a Xb、emoji\bX→X），总81→82。
 - 更新TERMINAL-WIDE-CHARS/ACCEPTANCE/README/CHANGELOG；v0.421.0（versionCode 422）已发布：workflow run `50848124091` 成功；latest manifest 0.421.0（code 422，size 11886770，sha256 c2ecb592…）；testDebugUnitTest(82)/assembleDebug/lintDebug通过；安装v0.421.0-debug/code422后 `node tools\ui-smoke.mjs`→16 PASS行/exit0。仍缺组合/零宽/DECAWM/完整VT/真机ANSI。
+## 2026-12-22 · 第 310 轮（第 424 轮）— TIFF palette 真机补验（v0.422.0，docs-only）
+
+### 本轮完成
+
+- 用 bundled Python Pillow 生成 160×96 mode P TIFF tiffpaletteprobe.tif（17030B，tag262=3，258=(8,)，ColorMap768），放host default-workspace；安装v0.421.0-debug/code422后右栏搜 tiffpaletteprobe→点开→dump「图片预览：tiffpaletteprobe.tif」「17030字节·160×96」；截图 docs/reference/android-screens/tiff-palette-preview-1080.png（绿/蓝/洋红/黑四块）；读取截图确认有颜色；删除probe并重启。
+- 更新 TIFF-PREVIEW 真机补验；README v0.422.0/第424轮；无代码改动；v0.422.0（versionCode 423）bump+CHANGELOG。仍缺16bit palette/JPEG/CMYK/tiled/多页；8 pending。
