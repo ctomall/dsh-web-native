@@ -4551,3 +4551,13 @@
 ### 未做 / 限制
 
 - 未真机验ANSI光标；仍缺宽字符宽度/J清屏/上下移动/应答/完整VT；未跑完整ui-smoke；goal active（207/300）。
+## 2026-12-21 · 第 208/300 轮（第 321 轮）— v0.317 debug CSI 改动后 UI 冒烟回归（v0.318.0，docs-only）
+
+### 本轮完成
+
+- 安装 v0.317.0-debug/code318 到 emulator-5556，重跑 node tools\ui-smoke.mjs → **16 PASS行 / UI-SMOKE PASSED exit0**（含 terminal步骤）；验证 CSI cursor 改动未破坏其他UI。
+- 63单测/lint/build保持；README v0.318.0/第321轮；无代码改动；v0.318.0（versionCode 319）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 回归记录；未真机单独验ANSI光标；8 pending；goal active（208/300）。
