@@ -4447,3 +4447,13 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未完成；goal active（197/200）。
+## 2026-12-21 · 复启后第 198/200 轮（第 311 轮）— 独立下载校验公开 v0.307.0 APK（v0.308.0，docs-only）
+
+### 本轮完成
+
+- 下载 v0.307.0 APK size11,854,006 → SHA256 4dc1074c… 与 manifest 一致；aapt2 code308/0.307.0/target36/DSH Web Native/MainActivity；apksigner 有效、cert SHA dbcdeaef…。
+- 新增 docs/QA-307.md；README 文档列表加入口；README v0.308.0/第311轮；无代码改动；v0.308.0（versionCode 309）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 未在emulator重装签名APK；8 pending；goal active（198/200）。
