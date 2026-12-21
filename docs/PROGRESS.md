@@ -5210,7 +5210,7 @@
 ### 本轮完成
 
 - 新增 docs/FINAL-HANDOFF-2026-12-21.md：仓库/goal/timeline8pending、最新v0.381.0/code382/run50772842510/sha9408a5e4、上一条代码v0.368 ZIP导入细节、v0.363真实版本/v0.356配置入口/v0.352插件说明/v0.349模型折叠/v0.347预设帮助/v0.343 TIFF方向、质量门71单测/debug0.367/code368/ui-smoke16、QA-370、环境与每轮发布流程、8pending后续任务。
-- README 文件列表与 v0.382.0/第385轮；无代码改动；v0.382.0（versionCode 383）bump + CHANGELOG，待发版。
+- README 文件列表与 v0.382.0/第385轮；无代码改动；v0.382.0（versionCode 383）已发布：workflow run `50773909084` 成功；latest manifest 0.382.0（code 383，size 11886774，sha256 2b616b22…）。
 
 ### 未做 / 限制
 
