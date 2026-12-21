@@ -5516,4 +5516,4 @@
 
 - DshTerminalClient terminalPlainText：新 isTerminalWideChar（BMP CJK/韩文/假名/全角标点等）；宽字符输出在下一格写TERMINAL_WIDE_CONTINUATION占位并col+=2；\b遇宽字续格整对删除；输出前normalizeTerminalWideCells把孤立半格改空格并去掉占位符，防NUL泄漏；覆盖/CSI G/H/X/P等按列。
 - DshTerminalTextTest加4条宽字符测试（占两列/3G/1D、覆盖两格、backspace整对、erase/delete孤立半格修复）；总单测71→75（此文件12→16）；testDebugUnitTest通过。
-- 新增 docs/TERMINAL-WIDE-CHARS.md；ACCEPTANCE/README更新；v0.413.0（versionCode 414）bump+CHANGELOG；testDebugUnitTest(75)/assembleDebug/lintDebug通过。限制：仍非完整VT，emoji/组合字宽/真机ANSI未验。
+- 新增 docs/TERMINAL-WIDE-CHARS.md；ACCEPTANCE/README更新；v0.413.0（versionCode 414）已发布：workflow run `50827064421` 首次Maven429失败，`gh run rerun --failed`后成功；latest manifest 0.413.0（code 414，size 11886774，sha256 9a648f87…）；testDebugUnitTest(75)/assembleDebug/lintDebug通过。限制：仍非完整VT，emoji/组合字宽/真机ANSI未验。
