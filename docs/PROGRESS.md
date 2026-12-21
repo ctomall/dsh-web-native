@@ -5565,4 +5565,4 @@
 
 - SettingsContent导入Dialog：busy时用Material3 LinearProgressIndicator（上传fraction uploaded/size→Host progress done/total；track borderL3），上传文本改一位小数如9.1%；仅busy显示进度/文本，结束后不残留「正在导入1/1」。importProgress块移入busy。
 - 真机384MiB零ZIP：开始上传后约120ms screencap/dump→截图deepseek-import-upload-progress-1080.png（画面1.0%，横条+文本）、dump9.1% 36765696/402653184；返回键取消→已取消导入；删大文件→切OK；ui-smoke16 PASS。
-- 更新IMPORT-UPLOAD-PROGRESS/README/ACCEPTANCE/CHANGELOG；v0.420.0（versionCode 421）bump；81单测/assemble/lint通过。仍缺账号导入/添加工作区。
+- 更新IMPORT-UPLOAD-PROGRESS/README/ACCEPTANCE/CHANGELOG；v0.420.0（versionCode 421）已发布：workflow run `50846189322` 成功；latest manifest 0.420.0（code 421，size 11886770，sha256 085ec734…）；81单测/assemble/lint通过。仍缺账号导入/添加工作区。
