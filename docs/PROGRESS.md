@@ -5011,3 +5011,14 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未完成；goal active（251/300）。
+## 2026-12-21 · 第 252/300 轮（第 366 轮）— 设置版本卡显示真实 APK 版本（v0.363.0）
+
+### 本轮完成
+
+- VersionCard硬编码「当前版本：0.3.0-rc.4」→BuildConfig.VERSION_NAME/VERSION_CODE，显示当前安装版本。
+- 真机：安装bump前debug0.362.0-debug/363→设置通用→下滑5次→dump `当前版本：v0.362.0-debug（363）`；截图settings-version-1080.png；重启。
+- 新增 VERSION-DISPLAY.md；README v0.363.0/第366轮+链接；v0.363.0（versionCode 364）bump+CHANGELOG；71单测/assemble/lint。
+
+### 未做 / 限制
+
+- 仅版本显示真实性修复；未改更新逻辑；未跑完整ui-smoke；8pending；goal active（252/300）。

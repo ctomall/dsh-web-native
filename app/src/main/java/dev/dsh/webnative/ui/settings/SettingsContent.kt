@@ -1,6 +1,7 @@
 package dev.dsh.webnative.ui.settings
 
 import android.util.Log
+import dev.dsh.webnative.BuildConfig
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -1034,7 +1035,12 @@ private fun VersionCard() {
             .border(1.dp, SettingsBorder, shape)
             .padding(horizontal = 16.dp, vertical = 16.dp),
     ) {
-        Text("当前版本：0.3.0-rc.4", color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp)
+        Text(
+            "当前版本：v${BuildConfig.VERSION_NAME}（${BuildConfig.VERSION_CODE}）",
+            color = DshColors.labelPrimary,
+            fontSize = 14.sp,
+            lineHeight = 22.sp,
+        )
     }
 }
 
