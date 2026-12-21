@@ -4586,7 +4586,7 @@
 ### 本轮完成
 
 - 安装 v0.320.0-debug/code321 到 emulator-5556，重跑 node tools\ui-smoke.mjs → **16 PASS行 / UI-SMOKE PASSED exit0**（含 terminal步骤）；CSI J 改动后未见回归。
-- 64单测/lint/build保持；README v0.321.0/第324轮；无代码改动；v0.321.0（versionCode 322）bump + CHANGELOG，待发版。
+- 64单测/lint/build保持；README v0.321.0/第324轮；无代码改动；v0.321.0（versionCode 322）已发布：workflow run `50716129570` 成功；latest manifest 0.321.0（code 322，size 11854002，sha256 554336ef…）。
 
 ### 未做 / 限制
 
