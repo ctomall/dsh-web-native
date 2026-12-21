@@ -5558,4 +5558,4 @@
 ### 本轮完成
 
 - TiffDecoder INTERESTING_TAGS加320 ColorMap；photometric放宽0..3；photometric3要求samples1，ColorMap至少768值，按index映射RGB高8位、alpha255；新增 decodesPaletteColorMapIndices（索引0红/1绿），并修测试TIFF helper bits单样本inline写/计数避免错读。总单测80→81。
-- testDebugUnitTest/assembleDebug/lintDebug通过（见后）；无新真机截图；v0.419.0（versionCode 420）bump+CHANGELOG；更新TIFF-PREVIEW/ACCEPTANCE/README。
+- testDebugUnitTest(81)/assembleDebug/lintDebug通过；安装v0.419.0-debug/code420后 `node tools\ui-smoke.mjs`→16 PASS行/exit0；无新真机截图；v0.419.0（versionCode 420）已发布：workflow run `50843401402` 成功；latest manifest 0.419.0（code 420，size 11886774，sha256 7bdb3e85…）；更新TIFF-PREVIEW/ACCEPTANCE/README。
