@@ -5001,3 +5001,13 @@
 ### 未做 / 限制
 
 - docs-only 检查点；8 pending 未完成；goal active（250/300）。
+## 2026-12-21 · 第 251/300 轮（第 365 轮）— CHECKPOINT-250/最新 v0.361.0 同步到收口交接（v0.362.0，docs-only）
+
+### 本轮完成
+
+- CLOSEOUT/STATUS/HANDOFF/ACCEPTANCE同步最新v0.361.0/code362/run50751617675/sha f94e49a2/size11870390/pub2026-12-21T07:34:15Z；记录CHECKPOINT-250与当前质量门；goal251/300。
+- README v0.362.0/第365轮；无代码改动；v0.362.0（versionCode 363）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 同步；8 pending 未完成；goal active（251/300）。
