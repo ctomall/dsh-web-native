@@ -4971,3 +4971,13 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未完成；goal active（247/300）。
+## 2026-12-21 · 第 248/300 轮（第 362 轮）— 独立下载校验公开 v0.358.0 APK（v0.359.0，docs-only）
+
+### 本轮完成
+
+- 下载 v0.358.0 APK size11,870,390 → SHA256 49243daa… 与 manifest 一致；aapt2 code359/0.358.0/target36/DSH Web Native/MainActivity；apksigner 有效、cert SHA dbcdeaef…。
+- 新增 docs/QA-358.md；README 文档列表加入口；README v0.359.0/第362轮；无代码改动；v0.359.0（versionCode 360）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- 未在emulator重装签名APK；8 pending；goal active（248/300）。
