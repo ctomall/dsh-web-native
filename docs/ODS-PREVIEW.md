@@ -9,3 +9,11 @@
   测试后已从 workspace 删除 probe 并重启 app。
 - `testDebugUnitTest`/assembleDebug 通过（57 单测未变）；未单独跑 UI 冒烟。
 - 限制：未处理重复列/合并单元格的空白占位，无样式/公式/图片；只对 `.ods` 生效。
+
+## 第 203/300 轮：ODS number-columns-repeated 支持（v0.313.0）
+
+- ODS 解析对 `table:table-cell`/`covered-table-cell` 的 `table:number-columns-repeated` 读取并重复加入空/同值单元格（上限64避免巨大行）；
+  原两行/分列逻辑不变。仍不支持合并单元格 span 语义、样式/公式/图片。
+- 真机生成 `odsrepeat.ods`（alpha + 空列重复2 + beta）→右侧文件搜索→打开（首次 tap 未打开，重试一次）→dump 显示
+  `—— 工作表 1 ——\nalpha |  |  | beta`；截图 `docs/reference/android-screens/ods-repeated-preview-1080.png`。已删 probe 并重启。
+- 61 单测未增；assembleDebug/lintDebug 通过；未跑完整ui-smoke。

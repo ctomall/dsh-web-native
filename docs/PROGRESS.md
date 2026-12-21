@@ -4500,3 +4500,14 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未完成；goal active（202/300）。
+## 2026-12-21 · 第 203/300 轮（第 316 轮）— ODS 重复列支持 + 真机验证（v0.313.0）
+
+### 本轮完成
+
+- RightSidebarContent ODS cell读取 number-columns-repeated（raw/local name均尝试，coerce1..64），行内重复空/同值单元格；已有行分列不变。
+- 真机 odsrepeat.ods(alpha+空列重复2+beta)→搜索打开→dump `—— 工作表 1 ——\nalpha |  |  | beta`；截图ods-repeated-preview-1080.png；删probe重启。
+- ODS-PREVIEW/ACCEPTANCE更新；README v0.313.0/第316轮；v0.313.0（versionCode 314）bump+CHANGELOG；61单测/lint/build。
+
+### 未做 / 限制
+
+- 不支持合并span语义/样式/公式/图片；未跑完整ui-smoke；8 pending；goal active（203/300）。

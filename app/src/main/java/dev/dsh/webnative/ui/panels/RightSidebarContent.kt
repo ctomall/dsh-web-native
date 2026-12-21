@@ -984,6 +984,7 @@ private fun WorkspaceFilePreview(
                     var sheetCount = 0
                     var rowCells: MutableList<String>? = null
                     var cell: StringBuilder? = null
+                    var cellRepeat = 1
                     while (event != XmlPullParser.END_DOCUMENT) {
                         val localName = parser.name?.substringAfter(':')
                         if (event == XmlPullParser.START_TAG) {
@@ -994,7 +995,12 @@ private fun WorkspaceFilePreview(
                                     extracted.append("—— 工作表 $sheetCount ——\n")
                                 }
                                 "table-row" -> rowCells = mutableListOf()
-                                "table-cell", "covered-table-cell" -> cell = StringBuilder()
+                                "table-cell", "covered-table-cell" -> {
+                                    cell = StringBuilder()
+                                    cellRepeat = (parser.getAttributeValue(null, "number-columns-repeated")
+                                        ?: parser.getAttributeValue(null, "table:number-columns-repeated"))
+                                        ?.toIntOrNull()?.coerceIn(1, 64) ?: 1
+                                }
                                 "p", "h" -> if (cell?.isNotEmpty() == true) cell?.append(' ')
                             }
                         } else if (event == XmlPullParser.TEXT) {
@@ -1002,8 +1008,10 @@ private fun WorkspaceFilePreview(
                         } else if (event == XmlPullParser.END_TAG) {
                             when (localName) {
                                 "table-cell", "covered-table-cell" -> {
-                                    rowCells?.add(cell?.toString().orEmpty().trim())
+                                    val value = cell?.toString().orEmpty().trim()
+                                    repeat(cellRepeat) { rowCells?.add(value) }
                                     cell = null
+                                    cellRepeat = 1
                                 }
                                 "table-row" -> {
                                     val cells = rowCells
