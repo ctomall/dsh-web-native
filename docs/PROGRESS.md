@@ -5027,7 +5027,7 @@
 ### 本轮完成
 
 - 安装 v0.363.0-debug/code364 到 emulator-5556，重跑 node tools\ui-smoke.mjs → **16 PASS行 / UI-SMOKE PASSED exit0**；VersionCard改动后无UI回归。
-- 71单测/lint/build保持；README v0.364.0/第367轮；无代码改动；v0.364.0（versionCode 365）bump + CHANGELOG，待发版。
+- 71单测/lint/build保持；README v0.364.0/第367轮；无代码改动；v0.364.0（versionCode 365）已发布：workflow run `50754868978` 成功；latest manifest 0.364.0（code 365，size 11870390，sha256 2764a385…）。
 
 ### 未做 / 限制
 
