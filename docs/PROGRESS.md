@@ -5265,3 +5265,13 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未完成；goal active（276/300）。
+## 2026-12-21 · 第 277/300 轮（第 391 轮）— 收口/交接/验收同步到最新 v0.387.0（v0.388.0，docs-only）
+
+### 本轮完成
+
+- CLOSEOUT/STATUS/HANDOFF/ACCEPTANCE同步最新v0.387.0/code388/run50778947648/sha dc69986e/size11886774/pub2026-12-21T10:24:07Z；goal277/300。
+- README v0.388.0/第391轮；无代码改动；v0.388.0（versionCode 389）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 同步；8 pending 未完成；goal active（277/300）。
