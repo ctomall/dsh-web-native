@@ -4956,7 +4956,7 @@
 ### 本轮完成
 
 - 安装 v0.356.0-debug/code357 到 emulator-5556，重跑 node tools\ui-smoke.mjs → **16 PASS行 / UI-SMOKE PASSED exit0**；AddProviderButton→配置Dialog接线无UI回归。
-- 71单测/lint/build保持；README v0.357.0/第360轮；无代码改动；v0.357.0（versionCode 358）bump + CHANGELOG，待发版。
+- 71单测/lint/build保持；README v0.357.0/第360轮；无代码改动；v0.357.0（versionCode 358）已发布：workflow run `50748331038` 成功；latest manifest 0.357.0（code 358，size 11870390，sha256 36b4c373…）。
 
 ### 未做 / 限制
 
