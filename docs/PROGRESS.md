@@ -4946,7 +4946,7 @@
 
 - AddProviderButton原no-op→onClick传到SettingsContent.openSettingsDocument，打开既有「配置文件」Dialog（settings/describe只读当前值）。
 - 真机：设置→模型→tap添加模型提供商→等2s→dump配置文件/只读；截图provider-open-config-1080.png可见llm-pi-ai.providers={}；关闭重启。
-- 新增 PROVIDER-CONFIG-LINK.md；ACCEPTANCE更新说明只是只读，非新增提供商表单；README v0.356.0/第359轮+链接；v0.356.0（versionCode 357）bump+CHANGELOG；71单测/assemble/lint。
+- 新增 PROVIDER-CONFIG-LINK.md；ACCEPTANCE更新说明只是只读，非新增提供商表单；README v0.356.0/第359轮+链接；v0.356.0（versionCode 357）已发布：workflow run `50747108147` 成功；latest manifest 0.356.0（code 357，size 11870390，sha256 50413887…）；71单测/assemble/lint。
 
 ### 未做 / 限制
 
