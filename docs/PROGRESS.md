@@ -4685,3 +4685,13 @@
 ### 未做 / 限制
 
 - 未真机验字符编辑/保存光标；仍缺宽字符/滚屏区域/alternate buffer/完整VT；未跑完整ui-smoke；goal active（219/300）。
+## 2026-12-21 · 第 220/300 轮（第 334 轮）— v0.330 debug 编辑控制后 UI 冒烟回归（v0.331.0，docs-only）
+
+### 本轮完成
+
+- 安装 v0.330.0-debug/code331 到 emulator-5556，重跑 node tools\ui-smoke.mjs → **16 PASS行 / UI-SMOKE PASSED exit0**（含 terminal）；字符编辑/Save cursor 控制新增后无UI回归。
+- 67单测/lint/build保持；README v0.331.0/第334轮；无代码改动；v0.331.0（versionCode 332）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 回归记录；8 pending；goal active（220/300）。
