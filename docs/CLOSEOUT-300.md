@@ -1,6 +1,7 @@
-﻿# 第 300/300 轮最终收口（2026-12-21）
+# 第 300 轮收口与恢复记录（2026-12-21）
 
-> 已到 goal 300/300 轮自动轮次上限（用户未解除前不再自动继续）：本文件 + `FINAL-HANDOFF-2026-12-21.md` + README/PROGRESS 是最新接手入口。
+> 用户已于 2026-12-21 22:42 明确「解除受阻目标任务，轮数不设上限」。goal 已从 blocked(round-limit) 恢复为 active、armed，
+> revision 22，`roundsStarted=300`、`maxGoalRounds=2147483647`；本文件 + `FINAL-HANDOFF-2026-12-21.md` + README/PROGRESS 是最新接手入口。
 > **原始目标未达成**，不要标 goal complete；只有 8 个原始 pending 有真实验收证据后才能关闭。
 
 ## 当前状态（写稿时）
@@ -9,7 +10,7 @@
   （docs-only；workflow `50803194323`；size 11,886,770；sha256 `fc98bd98…`）。最新 app 代码发布 **v0.368.0 / code369**
   （DeepSeek ZIP 上传导入；workflow `50759637637`；size 11,886,774；sha256 `775bd176…`）。
   v0.369.0→v0.411.0 均为 docs-only 收口/交接/验收/README/PROGRESS/CHANGELOG。
-- goal active，本轮 300/300（已到 maxGoalRounds 300，未标 complete；需用户明确解除上限才可续）；timeline `tree-23fda552dba66d60` 8 pending：
+- goal active，roundsStarted=300、maxGoalRounds=2147483647（用户已解除轮次上限，可继续）；timeline `tree-23fda552dba66d60` 8 pending：
   gap-settings / gap-files / gap-terminal / gap-motion / gap-tools / accept-screens / accept-motion / gap-plugins。
 - 质量门：71 JVM 单测，testDebugUnitTest / assembleDebug / lintDebug 绿；emulator-5556 安装的最近 debug
   **v0.367.0-debug / code368**（含 v0.368 app 代码），导入后 `node tools\ui-smoke.mjs` **16 PASS 行 / exit0**。

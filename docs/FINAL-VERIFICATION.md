@@ -1,4 +1,4 @@
-﻿# 最终复验（第 300/300 轮，2026-12-21；验证构建 v0.367.0-debug code368）
+# 最终复验（第 300/300 轮，2026-12-21；验证构建 v0.367.0-debug code368）
 
 - 最终 tag `v0.411.0`、工作树 clean（HEAD 以 `git log -1` 为准；以下为第261–262轮验证记录）。已安装 emulator-5556 的 debug：
   **versionName 0.367.0-debug / versionCode 368**（含 v0.368 ZIP 导入 app 代码；bump 到 0.368.0 在此次安装验证之后）。
@@ -13,7 +13,7 @@
 - 最新其他真机证据：TIFF 未压缩/Deflate/LZW/orientation6（`tiff-*-preview-1080.png`）、ODS 分列/repeated/合并槽位
   （`ods-*-preview-1080.png`）、设置快捷键/预设/模型折叠/只读配置/插件说明 Dialog、真实 BuildConfig 版本显示。
 - **目标仍未全部达成**：8 个 timeline pending 保持（gap-settings/files/terminal/motion/tools/accept-screens/accept-motion/plugins）；
-  goal active，roundsStarted 300 / maxGoalRounds 300（轮次上限已达，未标 complete；用户未明确解除上限前不再自动继续）。以下保留较早复验记录。
+  goal active，roundsStarted 300 / maxGoalRounds 2147483647（用户 2026-12-21 22:42 解除轮次上限并 resume；仍不标 complete）。以下保留较早复验记录。
 
 ---
 

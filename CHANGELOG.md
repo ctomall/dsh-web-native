@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.412.0 — 2026-12-21
+
+- docs：用户解除轮次上限，goal 由 blocked(round-limit) 恢复 active/armed（revision22、maxGoalRounds 2147483647、roundsStarted300）；CLOSEOUT-300/FINAL-VERIFICATION记录可继续，不标complete。无代码改动。
+
 ## v0.411.0 — 2026-12-21
 
 - docs：第300/300轮最终收口定稿（CLOSEOUT-300最终轮上限/8pending未完成、FINAL-VERIFICATION最终复验、FINAL-HANDOFF指向最终状态）。无代码改动。
