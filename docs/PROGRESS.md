@@ -4781,7 +4781,7 @@
 ### 本轮完成
 
 - terminalPlainText新增regionBounds/scrollRegionUp/Down与CSI S/T/L/M；基于滚动区域，默认当前rows。
-- DshTerminalTextTest新增1（4断言）→ **70单测**；TERMINAL-KEYBAR/ACCEPTANCE更新；README v0.340.0/第343轮；v0.340.0（versionCode 341）bump+CHANGELOG；assemble/lint。
+- DshTerminalTextTest新增1（4断言）→ **70单测**；TERMINAL-KEYBAR/ACCEPTANCE更新；README v0.340.0/第343轮；v0.340.0（versionCode 341）已发布：workflow run `50732074372` 成功；latest manifest 0.340.0（code 341，size 11870386，sha256 983ccf28…）；assemble/lint。
 
 ### 未做 / 限制
 
