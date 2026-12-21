@@ -4495,7 +4495,7 @@
 ### 本轮完成
 
 - get_goal active rev19 roundsStarted202/max300；CLOSEOUT/STATUS/HANDOFF/ACCEPTANCE同步最新 v0.311.0/code312/run50708031121/sha22e35bd6/size11854002/pub2026-12-21T01:34:54Z；记录 v0.311只读快捷键Dialog真机证据。
-- 修正文档中 active revision/max 300/用户两次解除上限；README v0.312.0/第315轮；无代码改动；v0.312.0（versionCode 313）bump + CHANGELOG，待发版。
+- 修正文档中 active revision/max 300/用户两次解除上限；README v0.312.0/第315轮；无代码改动；v0.312.0（versionCode 313）已发布：workflow run `50708612332` 成功；latest manifest 0.312.0（code 313，size 11854002，sha256 e327a9ee…）。
 
 ### 未做 / 限制
 
