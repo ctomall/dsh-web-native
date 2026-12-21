@@ -5524,3 +5524,10 @@
 - RightSidebarContent ODS：table-row 读取 number-rows-repeated（coerce1..200），非空行按预算重复输出，每工作表最多200行；空白/百万空行依旧不输出。新增 OdsRowRepeat.kt 与2单测（总75→77），test/assemble通过。
 - 真机 emulator-5556：Host default-workspace 放 odsrepeatprobe.ods（once1/repeat3/cap500/blank1048576），右侧搜索打开，dump 计数 once1 repeat3 cap196，总200行；截图 ods-row-repeat-1080.png；验证后删除临时ODS并重启。
 - 新增 docs/ODS-ROW-REPEAT.md；ACCEPTANCE/README更新；README修正历史字面反引号n共25处；v0.414.0（versionCode 415）已发布：workflow run `50830302008` 成功；latest manifest 0.414.0（code 415，size 11886774，sha256 8fae1c7c…）；bump+CHANGELOG；安装0.413.0-debug/code414（含ODS改动）后 `node tools\ui-smoke.mjs`→16 PASS行/exit0。
+## 2026-12-21 · 第 303 轮（第 417 轮）— DeepSeek 导入成功后自动刷新会话列表（v0.415.0）
+
+### 本轮完成
+
+- SettingsContent import成功分支：outcome.ok→DshApiClient.listSessions()→onStateChange(state.adoptSessionList(latest,state.selectedSessionId))，保持当前选中会话；listSessions失败捕获并提示重开侧栏；成功文案改为「会话列表已自动刷新」。
+- 真机：新最小导出786B（title Imported auto-refresh probe）→progress1/1→成功提示自动刷新→关闭对话框/设置返回→未重启打开侧栏，dump显示「Imported auto-refresh probe」在OK之后、旧Imported probe之前；截图deepseek-import-autorefresh-1080.png。验证后未删该合成会话。
+- 更新 DEEPSEEK-IMPORT/ACCEPTANCE/README；v0.415.0（versionCode 416）bump+CHANGELOG；testDebugUnitTest(77)/assembleDebug/lintDebug通过；限制：账号导入/字节进度/上传取消仍缺。

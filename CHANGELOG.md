@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.415.0 — 2026-12-21
+
+- DeepSeek 导入成功后自动刷新：listSessions→adoptSessionList(保持当前会话)；真机无重启侧栏出现新导入 Imported auto-refresh probe 截图；账号导入/字节进度/取消仍缺。
+
 ## v0.414.0 — 2026-12-21
 
 - ODS预览支持 number-rows-repeated：非空行重复、空行重复跳过、每表最多200行（新OdsRowRepeat.kt+2单测，总77）；真机 repeat-once1/row-repeat3/cap-row196 百万空行不膨胀；README修复25处字面反引号n。

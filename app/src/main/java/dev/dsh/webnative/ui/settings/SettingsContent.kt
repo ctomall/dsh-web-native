@@ -714,13 +714,23 @@ fun SettingsContent(
                                                 }
                                             } ?: error("无法读取所选文件")
                                             if (outcome.ok) {
+                                                val refreshed = try {
+                                                    val latest = DshApiClient(conn).listSessions()
+                                                    onStateChange(state.adoptSessionList(latest, state.selectedSessionId))
+                                                    Log.i("DshImport", "session/list refreshed after import: ${latest.size}")
+                                                    true
+                                                } catch (t: Throwable) {
+                                                    if (t is kotlinx.coroutines.CancellationException) { throw t }
+                                                    Log.w("DshImport", "session/list refresh after import failed: ${t.javaClass.simpleName}: ${t.message}")
+                                                    false
+                                                }
                                                 importNotice = buildString {
                                                     append("导入完成：${outcome.sessionIds.size} 个会话")
                                                     if (outcome.conversationCount > 0) append("（共 ${outcome.conversationCount} 个）")
                                                     if (outcome.omittedByLimit > 0) append("，超上限 ${outcome.omittedByLimit}")
                                                     if (outcome.skippedCount > 0) append("，跳过 ${outcome.skippedCount}")
                                                     outcome.workspacePath?.let { append(" → $it") }
-                                                    append("。返回聊天后重新打开侧栏可刷新会话列表。")
+                                                    append(if (refreshed) "。会话列表已自动刷新。" else "。刷新会话列表失败，返回聊天后重新打开侧栏可重试。")
                                                 }
                                                 Log.i("DshImport", "archive ok sessions=${outcome.sessionIds.size} skipped=${outcome.skippedCount} omitted=${outcome.omittedByLimit}")
                                             } else {
