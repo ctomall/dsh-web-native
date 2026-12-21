@@ -5510,3 +5510,10 @@
 
 - 用户明确：「解除受阻的目标任务，轮数不设上限」。get_goal 读到 blocked(round-limit)/revision20/disarmed；update_goal edit 将 maxGoalRounds 300→2147483647（revision21），再 resume → phase=active、armed、revision22、roundsStarted=300。不标 complete，8 pending 原样保留。
 - CLOSEOUT-300 / FINAL-VERIFICATION 的 blocked/300上限表述更新为 active/可继续；v0.412.0（versionCode 413）已发布：workflow run `50825513627` 成功；latest manifest 0.412.0（code 413，size 11886770，sha256 685ed1da…）；无代码改动；71单测/assemble/lint 通过。
+## 2026-12-21 · 第 301 轮（第 415 轮）— 终端纯文本双宽字符占两列（v0.413.0）
+
+### 本轮完成
+
+- DshTerminalClient terminalPlainText：新 isTerminalWideChar（BMP CJK/韩文/假名/全角标点等）；宽字符输出在下一格写TERMINAL_WIDE_CONTINUATION占位并col+=2；\b遇宽字续格整对删除；输出前normalizeTerminalWideCells把孤立半格改空格并去掉占位符，防NUL泄漏；覆盖/CSI G/H/X/P等按列。
+- DshTerminalTextTest加4条宽字符测试（占两列/3G/1D、覆盖两格、backspace整对、erase/delete孤立半格修复）；总单测71→75（此文件12→16）；testDebugUnitTest通过。
+- 新增 docs/TERMINAL-WIDE-CHARS.md；ACCEPTANCE/README更新；v0.413.0（versionCode 414）bump+CHANGELOG；testDebugUnitTest(75)/assembleDebug/lintDebug通过。限制：仍非完整VT，emoji/组合字宽/真机ANSI未验。

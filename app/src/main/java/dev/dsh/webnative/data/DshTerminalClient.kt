@@ -121,6 +121,38 @@ class DshTerminalClient(
 
 private val TERMINAL_OSC = Regex("\u001B\\][^\u0007]*(?:\u0007|\u001B\\\\)")
 private val TERMINAL_CHARSET = Regex("\u001B[()][A-Za-z0-9]")
+private const val TERMINAL_WIDE_CONTINUATION = '\u0000'
+
+/**
+ * Terminal cells for the common East Asian wide/fullwidth BMP characters.
+ * Surrogate pairs (emoji) and zero-width combining marks are still not cell-aware.
+ */
+private fun isTerminalWideChar(ch: Char): Boolean {
+    val c = ch.code
+    return c in 0x1100..0x115F || c == 0x2329 || c == 0x232A ||
+        c in 0x2E80..0x303E || c in 0x3040..0xA4CF || c in 0xAC00..0xD7A3 ||
+        c in 0xF900..0xFAFF || c in 0xFE10..0xFE19 || c in 0xFE30..0xFE6F ||
+        c in 0xFF01..0xFF60 || c in 0xFFE0..0xFFE6
+}
+
+/** Blank an orphaned half of a wide character after a cell-level edit. */
+private fun normalizeTerminalWideCells(line: StringBuilder) {
+    var i = 0
+    while (i < line.length) {
+        val ch = line[i]
+        if (ch == TERMINAL_WIDE_CONTINUATION) {
+            line.setCharAt(i, ' ')
+            i++
+        } else if (isTerminalWideChar(ch) && i + 1 < line.length && line[i + 1] == TERMINAL_WIDE_CONTINUATION) {
+            i += 2
+        } else if (isTerminalWideChar(ch)) {
+            line.setCharAt(i, ' ')
+            i++
+        } else {
+            i++
+        }
+    }
+}
 
 /** Best-effort plain text for the terminal view (no full VT emulation yet). */
 fun terminalPlainText(raw: String): String {
@@ -330,17 +362,34 @@ fun terminalPlainText(raw: String): String {
             }
             '\r' -> col = 0 // carriage return only moves left; following bytes overwrite the line
             '\b' -> if (col > 0) {
-                if (col - 1 < rows[row].length) rows[row].deleteCharAt(col - 1)
-                col -= 1
+                val line = rows[row]
+                if (col >= 2 && col - 1 < line.length &&
+                    line[col - 1] == TERMINAL_WIDE_CONTINUATION && isTerminalWideChar(line[col - 2])) {
+                    line.delete(col - 2, col)
+                    col -= 2
+                } else {
+                    if (col - 1 < line.length) line.deleteCharAt(col - 1)
+                    col -= 1
+                }
             }
             else -> {
                 val line = rows[row]
                 while (line.length < col) line.append(' ')
-                if (col < line.length) line.setCharAt(col, ch) else line.append(ch)
-                col += 1
+                if (isTerminalWideChar(ch)) {
+                    if (col < line.length) line.setCharAt(col, ch) else line.append(ch)
+                    if (col + 1 < line.length) line.setCharAt(col + 1, TERMINAL_WIDE_CONTINUATION)
+                    else line.append(TERMINAL_WIDE_CONTINUATION)
+                    col += 2
+                } else {
+                    if (col < line.length) line.setCharAt(col, ch) else line.append(ch)
+                    col += 1
+                }
             }
         }
         i += 1
     }
-    return rows.joinToString("\n") { it.toString() }
+    return rows.joinToString("\n") {
+        normalizeTerminalWideCells(it)
+        it.toString().replace(TERMINAL_WIDE_CONTINUATION.toString(), "")
+    }
 }

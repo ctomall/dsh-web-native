@@ -88,4 +88,31 @@ class DshTerminalTextTest {
         assertEquals("a\n\nb", terminalPlainText("a\nb\nc\u001B[2;1H\u001B[L"))
         assertEquals("a\nc\n", terminalPlainText("a\nb\nc\u001B[2;1H\u001B[M"))
     }
+
+    @Test
+    fun wideCharactersOccupyTwoCellsAndCursorMovementCountsCells() {
+        assertEquals("a汉b", terminalPlainText("a汉b"))
+        assertEquals("a Xb", terminalPlainText("a汉b\u001B[3GX"))
+        assertEquals(" X", terminalPlainText("汉\u001B[1DX"))
+        assertEquals(" X", terminalPlainText("カ\u001B[1DX"))
+    }
+
+    @Test
+    fun wideCharacterOverwriteClearsBothCells() {
+        assertEquals("汉c", terminalPlainText("abc\r汉"))
+        assertEquals("Ａ", terminalPlainText("汉\rＡ"))
+        assertEquals("X ", terminalPlainText("汉\rX"))
+    }
+
+    @Test
+    fun backspaceErasesWidePair() {
+        assertEquals("X", terminalPlainText("汉\bX"))
+        assertEquals("XY", terminalPlainText("X汉\bY"))
+    }
+
+    @Test
+    fun editingRepairsOrphanedWideHalfCells() {
+        assertEquals(" ", terminalPlainText("汉X\u001B[2D\u001B[K"))
+        assertEquals("a b", terminalPlainText("a汉b\u001B[2D\u001B[P"))
+    }
 }
