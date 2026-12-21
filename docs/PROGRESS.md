@@ -4670,7 +4670,7 @@
 ### 本轮完成
 
 - CLOSEOUT/STATUS/HANDOFF/ACCEPTANCE同步最新v0.328.0/code329/run50722676759/sha86d4f095/size11854006/pub2026-12-21T03:44:15Z；记录用户截图取消误报修复89处 guard、CANCEL-BUGFIX、66单测与0.328 debug ui-smoke16 PASS。
-- 静态审计：main源码 catch(Throwable) 85/85 与 onFailure 4/4 均有 CancellationException 守卫；README v0.329.0/第332轮；无代码改动；v0.329.0（versionCode 330）bump + CHANGELOG，待发版。
+- 静态审计：main源码 catch(Throwable) 85/85 与 onFailure 4/4 均有 CancellationException 守卫；README v0.329.0/第332轮；无代码改动；v0.329.0（versionCode 330）已发布：workflow run `50723421353` 成功；latest manifest 0.329.0（code 330，size 11854006，sha256 85f129a2…）。
 
 ### 未做 / 限制
 
