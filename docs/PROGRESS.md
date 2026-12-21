@@ -5400,7 +5400,7 @@
 ### 本轮完成
 
 - CLOSEOUT-300顶部更新为第290–300轮预览：最新v0.400.0/code401/run50792033354/sha996082b0/size11886774；docs-only区间v0.369→v0.400；goal本轮290；8pending未完成仍保留。
-- CLOSEOUT/STATUS/HANDOFF/ACCEPTANCE同步最新v0.400.0/code401/run50792033354/sha996082b0；README v0.401.0/第404轮；无代码改动；v0.401.0（versionCode 402）bump + CHANGELOG。
+- CLOSEOUT/STATUS/HANDOFF/ACCEPTANCE同步最新v0.400.0/code401/run50792033354/sha996082b0；README v0.401.0/第404轮；无代码改动；v0.401.0（versionCode 402）已发布：workflow run `50792994550` 成功；latest manifest 0.401.0（code 402，size 11886774，sha256 900175ad…）。
 
 ### 未做 / 限制
 
