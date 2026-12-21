@@ -38,3 +38,9 @@
 - `CSI ?7 h/l` 切换 autoWrap（默认开）；关闭时超宽不换行。普通换行仍只在显式 `\n`/滚动行结束；填满最后一列后不立刻插入空行。
 - 新 `DshTerminalTextTest.autowrapWrapsAtColumnsForNarrowAndWideCharsAndHonorsMode7`（5断言）：abcde+f→换行；ab汉字 cols5→ab汉/字；填满后显式换行不空行；?7l关闭/再?7h恢复。总单测 **83→84**。
 - 仍未完整：延迟换行(Cursor pending wrap)下 backspace/光标语义未细测；组合/零宽、device status reply、完整VT未做；无新的真机ANSI截图（面板cols由info读取）。
+## v0.426.0 第 314 轮：水平 Tab 到 8 列制表位
+
+- `terminalPlainText` 新增 `\t` 分支：`next=((col/8)+1)*8`；无列宽时补空格到 next；有 columns 时 `target=next.coerceAtMost(columns)`，补空格到 target 并 `col=target`（不再把字面 Tab 当1列打印）。
+- 与 DECAWM 配合：cols=8 时 `a\tb`→`a`补7空格后填满，b整字换行（`a       \nb`）；20列时 `12345678\tx`→16列处x（8空格）。
+- 新 `DshTerminalTextTest.tabAdvancesToEightColumnStopsAndClipsAtWidth` 4断言；总单测 **84→85**。
+- 仍未做：非8倍数自定义 tab stop（HTS/TBC）、vertical tab/form feed、组合/零宽字宽及完整VT。

@@ -5599,3 +5599,9 @@
 - terminalPlainText(raw, columns:Int=0)：columns>0&autoWrap时打印前col+charWidth>columns&&col>0则advanceLine整字换行；advanceLine复用scrollBottom滚屏或ensureRow并col=0；autoWrap默认true，CSI ?7h/l开关。
 - RightSidebarContent TerminalPanel新增terminalCols state，从DshTerminalInfo.cols与state.info.cols取值，调用terminalPlainText(raw, terminalCols)。
 - 新单测autowrapWrapsAtColumnsForNarrowAndWideCharsAndHonorsMode7：abcde+f→abcde\nf；ab汉字cols5→ab汉\n字；newline不空行；?7l超宽不换行，?7h恢复。总83→84；testDebugUnitTest/assembleDebug/lintDebug通过；更新TERMINAL-WIDE-CHARS/ACCEPTANCE/README/CHANGELOG；v0.425.0（versionCode 426）已发布：workflow run `50854950979` 成功；latest manifest 0.425.0（code 426，size 11886774，sha256 00307cac…）；安装v0.425.0-debug/code426后 `node tools\ui-smoke.mjs`→16 PASS行/exit0（terminal项通过）。仍缺pending-wrap精细光标语义/组合零宽/完整VT/新真机截图。
+## 2026-12-22 · 第 314 轮（第 428 轮）— 终端水平 Tab 8列制表位（v0.426.0）
+
+### 本轮完成
+
+- terminalPlainText when新增'\t'：next=((col/8)+1)*8；columns>0取min(next,columns)，补空格到target、col=target；与DECAWM配合cols8 a\tb→a+7空格换行b，cols20 12345678\tx→8空格x。
+- DshTerminalTextTest新增tabAdvancesToEightColumnStopsAndClipsAtWidth 4断言；总84→85；testDebugUnitTest(85)/assembleDebug/lintDebug通过；安装v0.426.0-debug/code427后首次ui-smoke因参考Host（53999）长时间后已停而死失败，改用 `D:\deepseek\DeepSeek Harness.exe` 的 ELECTRON_RUN_AS_NODE 运行打包CLI重启Host（旧wrapper指向已不存在的node/asar路径，已修F:\dsh-app\.tmp\refhost-start-with-pnpm.ps1）→重跑 ui-smoke 16 PASS行/exit0（terminal含换行/Tab）。更新TERMINAL-WIDE-CHARS/ACCEPTANCE/README/CHANGELOG；v0.426.0（versionCode 427）bump。仍缺自定义tabstop/HTS/TBC/组合零宽/完整VT。

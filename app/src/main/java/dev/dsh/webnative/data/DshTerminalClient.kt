@@ -376,6 +376,14 @@ fun terminalPlainText(raw: String, columns: Int = 0): String {
                 advanceLine()
             }
             '\r' -> col = 0 // carriage return only moves left; following bytes overwrite the line
+            '\t' -> {
+                // Horizontal tab advances to the next 8-column stop (clipped to the terminal width).
+                val next = ((col / 8) + 1) * 8
+                val target = if (columns > 0) next.coerceAtMost(columns) else next
+                val line = rows[row]
+                while (line.length < target) line.append(' ')
+                col = target
+            }
             '\b' -> if (col > 0) {
                 val line = rows[row]
                 if (col >= 2 && col - 1 < line.length && Character.isLowSurrogate(line[col - 1]) &&

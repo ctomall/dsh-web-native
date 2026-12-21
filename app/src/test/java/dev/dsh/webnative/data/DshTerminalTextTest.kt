@@ -133,4 +133,12 @@ class DshTerminalTextTest {
         assertEquals("abcdef", terminalPlainText("abcde\u001B[?7lf", columns = 5))
         assertEquals("abcde\nf", terminalPlainText("abcde\u001B[?7l\u001B[?7hf", columns = 5))
     }
+
+    @Test
+    fun tabAdvancesToEightColumnStopsAndClipsAtWidth() {
+        assertEquals("a       b", terminalPlainText("a\tb"))
+        assertEquals("a       b", terminalPlainText("a\tb", columns = 20))
+        assertEquals("a       \nb", terminalPlainText("a\tb", columns = 8))
+        assertEquals("12345678        x", terminalPlainText("12345678\tx", columns = 20))
+    }
 }
