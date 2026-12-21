@@ -4741,7 +4741,7 @@
 ### 本轮完成
 
 - 安装 v0.335.0-debug/code336 到 emulator-5556，重跑 node tools\ui-smoke.mjs → **16 PASS行 / UI-SMOKE PASSED exit0**；ODS span/covered cell处理未见UI回归。
-- 68单测/lint/build保持；README v0.336.0/第339轮；无代码改动；v0.336.0（versionCode 337）bump + CHANGELOG，待发版。
+- 68单测/lint/build保持；README v0.336.0/第339轮；无代码改动；v0.336.0（versionCode 337）已发布：workflow run `50728955102` 成功；latest manifest 0.336.0（code 337，size 11854002，sha256 768c5462…）。
 
 ### 未做 / 限制
 
