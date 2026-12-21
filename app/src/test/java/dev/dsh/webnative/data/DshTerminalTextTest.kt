@@ -43,4 +43,11 @@ class DshTerminalTextTest {
         assertEquals("abX", terminalPlainText("abc\u001B[3D\u001B[2CX"))
         assertEquals("aXc", terminalPlainText("abc\u001B[3D\u001B[2GX"))
     }
+
+    @Test
+    fun screenEraseControlsDiscardRenderedLines() {
+        assertEquals("abc\n", terminalPlainText("abc\ndef\u001B[3D\u001B[K"))
+        assertEquals("", terminalPlainText("abc\ndef\u001B[2J"))
+        assertEquals("", terminalPlainText("abc\ndef\u001B[3J"))
+    }
 }

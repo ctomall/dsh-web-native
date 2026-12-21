@@ -155,6 +155,19 @@ fun terminalPlainText(raw: String): String {
                     'G' -> cursor = ((arg ?: 1) - 1).coerceIn(0, line.length)
                     'C' -> cursor = (cursor + (arg ?: 1)).coerceAtMost(line.length)
                     'D' -> cursor = (cursor - (arg ?: 1)).coerceAtLeast(0)
+                    'J' -> when (arg ?: 0) {
+                        0 -> if (cursor < line.length) line.delete(cursor, line.length)
+                        1 -> {
+                            out.setLength(0)
+                            line.delete(0, cursor.coerceAtMost(line.length))
+                            cursor = 0
+                        }
+                        2, 3 -> {
+                            out.setLength(0)
+                            line.setLength(0)
+                            cursor = 0
+                        }
+                    }
                 }
                 i = j + 1
                 continue

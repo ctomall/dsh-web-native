@@ -43,3 +43,9 @@
   `C`/`D`（向右/左 n 列）。行缓冲带 cursor：`\r` 仅回列0，后续字符覆盖而非清整行；`\b` 删游标前字符；普通字符可原位覆盖。
 - 仍忽略颜色/光标显隐等其它 CSI（像此前一样不影响文字）。`DshTerminalTextTest` 新增 CSI K/G/C/D 断言 → **63 单测**；未真机验证。
 - 仍未做宽字符宽度、CSI J 清屏、上/下移动/设备状态应答/完整 VT 屏幕模型；本轮未跑 UI 冒烟。
+
+## 第 210/300 轮：CSI J 清屏语义（v0.320.0）
+
+- `terminalPlainText` 的 CSI 处理新增 `J`：`0J` 清当前行游标到行尾，`1J` 清已输出行 + 当前行游标前，`2J`/`3J` 清空整屏与当前行；
+  仍无法上移行列，所以是线性输出的近似屏幕清空。
+- `DshTerminalTextTest` 新增 screenEraseControlsDiscardRenderedLines → **64 单测**。仍缺宽字符、上下移动、完整 VT 屏幕；未真机验证 CSI J。

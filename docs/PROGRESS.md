@@ -4571,3 +4571,13 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未完成；goal active（209/300）。
+## 2026-12-21 · 第 210/300 轮（第 323 轮）— 终端 CSI J 清屏（v0.320.0）
+
+### 本轮完成
+
+- terminalPlainText CSI处理新增 J：0J清当前行游标至行尾、1J清空已输出+当前前缀、2J/3J清屏并回0；线性近似屏幕。
+- DshTerminalTextTest新增1（3断言）→ **64单测**；TERMINAL-KEYBAR/ACCEPTANCE更新；README v0.320.0/第323轮；v0.320.0（versionCode 321）bump+CHANGELOG；assemble/lint。
+
+### 未做 / 限制
+
+- 未真机验CSI J；仍缺宽字/上下移动/完整VT；未跑完整ui-smoke；goal active（210/300）。
