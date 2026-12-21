@@ -4601,3 +4601,13 @@
 ### 未做 / 限制
 
 - 未真机验证行列光标；仍无滚屏区域/宽字符/alternate buffer/完整VT；未跑完整ui-smoke；goal active（212/300）。
+## 2026-12-21 · 第 213/300 轮（第 326 轮）— v0.322 debug 行列光标改动后 UI 冒烟回归（v0.323.0，docs-only）
+
+### 本轮完成
+
+- 安装 v0.322.0-debug/code323 到 emulator-5556，重跑 node tools\ui-smoke.mjs → **16 PASS行 / UI-SMOKE PASSED exit0**（含 terminal步骤）；2D cursor重写未见回归。
+- 65单测/lint/build保持；README v0.323.0/第326轮；无代码改动；v0.323.0（versionCode 324）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 回归记录；未真机单独验行列移动；8 pending；goal active（213/300）。
