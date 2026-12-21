@@ -5080,7 +5080,7 @@
 ### 本轮完成
 
 - CLOSEOUT/STATUS/HANDOFF/ACCEPTANCE同步最新v0.368.0/code369/run50759637637/sha775bd176/size11886774/pub2026-12-21T08:27:46Z；记录v0.368 ZIP导入真机成功+假ZIP错误+UI smoke16 PASS；gap-settings仍pending但注明ZIP上传已做、账号导入/取消/字节进度/自动刷新等未做；goal258/300。
-- README v0.369.0/第372轮；无代码改动；v0.369.0（versionCode 370）bump + CHANGELOG，待发版。
+- README v0.369.0/第372轮；无代码改动；v0.369.0（versionCode 370）已发布：workflow run `50760505985` 成功（首次 watch 遇 gh API EOF，重查后在跑，再 watch 成功）；latest manifest 0.369.0（code 370，size 11886774，sha256 8aab84a4…）。
 
 ### 未做 / 限制
 
