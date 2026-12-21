@@ -4606,7 +4606,7 @@
 ### 本轮完成
 
 - 安装 v0.322.0-debug/code323 到 emulator-5556，重跑 node tools\ui-smoke.mjs → **16 PASS行 / UI-SMOKE PASSED exit0**（含 terminal步骤）；2D cursor重写未见回归。
-- 65单测/lint/build保持；README v0.323.0/第326轮；无代码改动；v0.323.0（versionCode 324）bump + CHANGELOG，待发版。
+- 65单测/lint/build保持；README v0.323.0/第326轮；无代码改动；v0.323.0（versionCode 324）已发布：workflow run `50717821851` 成功；latest manifest 0.323.0（code 324，size 11854002，sha256 001558b7…）。
 
 ### 未做 / 限制
 
