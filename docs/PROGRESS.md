@@ -5115,3 +5115,13 @@
 ### 未做 / 限制
 
 - docs-only 同步；8 pending 未完成；goal active（261/300）。
+## 2026-12-21 · 第 262/300 轮（第 376 轮）— 刷新 FINAL-VERIFICATION 到导入验证构建（v0.373.0，docs-only）
+
+### 本轮完成
+
+- docs/FINAL-VERIFICATION.md 顶部新复验：HEAD f20dbdd/tagv0.372.0 clean；已安装debug v0.367.0-debug/code368；导入改动后 UI smoke16 PASS；71单测；QA-370；latest0.372.0；v0.368 ZIP导入真机成功证据；TIFF/ODS/设置最新证据；8pending未完成、goal262/300。
+- README v0.373.0/第376轮；无代码改动；v0.373.0（versionCode 374）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 刷新；8 pending 未完成；goal active（262/300）。

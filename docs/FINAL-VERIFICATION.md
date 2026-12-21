@@ -1,4 +1,23 @@
-﻿# 最新复验（第 188–190/200 轮，2026-12-21，验证构建 v0.294.0-debug code295）
+# 最新复验（第 261–262/300 轮，2026-12-21；验证构建 v0.367.0-debug code368）
+
+- 仓库 HEAD `f20dbdd`、tag `v0.372.0`、工作树 clean。已安装 emulator-5556 的 debug：
+  **versionName 0.367.0-debug / versionCode 368**（含 v0.368 ZIP 导入 app 代码；bump 到 0.368.0 在此次安装验证之后）。
+- `node tools\ui-smoke.mjs`（导入改动后、已切换回 OK 会话）→ **16 PASS 行 / UI-SMOKE PASSED exit0**（末项 read-image-preview）。
+- 质量门：**71 条 JVM 单测**、`:app:testDebugUnitTest`、`:app:assembleDebug`、`:app:lintDebug` 通过。
+- 最新公开包独立校验：**QA-370**（v0.370.0：size 11,886,770 / sha256 `c3ada832…` / aapt2 code371/0.370.0 / apksigner 证书 dbcdeaef…）。
+  当前 latest update.json 为 v0.372.0 / code373 / size 11,886,774 / sha256 `f5bb6854…`（workflow `50763447858` 成功）。
+- 最新功能 **v0.368.0 DeepSeek ZIP 上传导入**：假 ZIP 11B → Host outcome 错误 not a readable ZIP；756B 最小合法导出 →
+  `正在导入 1/1` → 成功 1 个会话 → 重启后侧栏出现 `Imported probe — native Android`，点开显示
+  `Hello from imported export` / `Imported reply OK`。截图 `deepseek-import-success-1080.png`、`deepseek-import-chat-1080.png`。
+  账号导入/上传取消/字节进度/自动刷新仍未做。
+- 最新其他真机证据：TIFF 未压缩/Deflate/LZW/orientation6（`tiff-*-preview-1080.png`）、ODS 分列/repeated/合并槽位
+  （`ods-*-preview-1080.png`）、设置快捷键/预设/模型折叠/只读配置/插件说明 Dialog、真实 BuildConfig 版本显示。
+- **目标仍未全部达成**：8 个 timeline pending 保持（gap-settings/files/terminal/motion/tools/accept-screens/accept-motion/plugins）；
+  goal active（当前轮 262/300，max300），不标 complete。以下保留较早复验记录。
+
+---
+
+# 复验记录（第 188–190/200 轮，2026-12-21，验证构建 v0.294.0-debug code295）
 
 - 验证时仓库 HEAD tag v0.299.0（docs-only 发布链）；已安装到 emulator-5556 的 debug 为 **versionName 0.294.0-debug / versionCode 295**
   （`dumpsys package dev.dsh.webnative.debug`），包含最近的 readOnly 原因文案、ODS 行分列、TIFF Deflate/PackBits 解码代码。
