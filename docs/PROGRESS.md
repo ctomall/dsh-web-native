@@ -5490,7 +5490,7 @@
 ### 本轮完成
 
 - CLOSEOUT-300更新为第299–300轮收口预览：最新v0.409.0/code410/run50800843670/sha85e3bac3/size11886774；docs-only区间v0.369→v0.409；goal本轮299；8pending未完成不标complete。
-- CLOSEOUT/STATUS/HANDOFF/ACCEPTANCE同步最新v0.409.0；README v0.410.0/第413轮；无代码改动；v0.410.0（versionCode 411）bump + CHANGELOG，待发版。
+- CLOSEOUT/STATUS/HANDOFF/ACCEPTANCE同步最新v0.409.0；README v0.410.0/第413轮；无代码改动；v0.410.0（versionCode 411）已发布：workflow run `50802010050` 成功；latest manifest 0.410.0（code 411，size 11886770，sha256 1b2ed169…）。
 
 ### 未做 / 限制
 
