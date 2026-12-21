@@ -4951,3 +4951,13 @@
 ### 未做 / 限制
 
 - 不是可编辑的添加提供商向导；仍缺添加模型提供商、语言等gap-settings；未跑完整ui-smoke；goal active（245/300）。
+## 2026-12-21 · 第 246/300 轮（第 360 轮）— v0.356 debug 添加提供商配置入口后 UI 冒烟回归（v0.357.0，docs-only）
+
+### 本轮完成
+
+- 安装 v0.356.0-debug/code357 到 emulator-5556，重跑 node tools\ui-smoke.mjs → **16 PASS行 / UI-SMOKE PASSED exit0**；AddProviderButton→配置Dialog接线无UI回归。
+- 71单测/lint/build保持；README v0.357.0/第360轮；无代码改动；v0.357.0（versionCode 358）bump + CHANGELOG，待发版。
+
+### 未做 / 限制
+
+- docs-only 回归记录；仍缺真正的添加提供商编辑；8 pending；goal active（246/300）。
