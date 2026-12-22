@@ -995,6 +995,7 @@ private fun WorkspaceFilePreview(
                     var sheetCount = 0
                     var rowCells: MutableList<String>? = null
                     var cell: StringBuilder? = null
+                    var cellFallback: String? = null
                     var cellRepeat = 1
                     var cellSpan = 1
                     var rowRepeat = 1
@@ -1017,6 +1018,10 @@ private fun WorkspaceFilePreview(
                                 }
                                 "table-cell", "covered-table-cell" -> {
                                     cell = StringBuilder()
+                                    cellFallback = if (localName == "table-cell") {
+                                        listOf("office:string-value", "office:value", "office:boolean-value", "office:date-value", "office:time-value")
+                                            .firstNotNullOfOrNull { parser.getAttributeValue(null, it)?.takeIf { v -> v.isNotBlank() } }
+                                    } else null
                                     cellRepeat = (parser.getAttributeValue(null, "number-columns-repeated")
                                         ?: parser.getAttributeValue(null, "table:number-columns-repeated"))
                                         ?.toIntOrNull()?.coerceIn(1, 64) ?: 1
@@ -1033,7 +1038,7 @@ private fun WorkspaceFilePreview(
                         } else if (event == XmlPullParser.END_TAG) {
                             when (localName) {
                                 "table-cell", "covered-table-cell" -> {
-                                    val value = cell?.toString().orEmpty().trim()
+                                    val value = cell?.toString().orEmpty().trim().ifEmpty { cellFallback.orEmpty() }
                                     if (localName == "table-cell") {
                                         // A spanning cell is followed by covered-table-cell placeholders in ODS;
                                         // keep one slot here and skip those covered cells to avoid double counting.
@@ -1042,6 +1047,7 @@ private fun WorkspaceFilePreview(
                                         }
                                     }
                                     cell = null
+                                    cellFallback = null
                                     cellRepeat = 1
                                     cellSpan = 1
                                 }

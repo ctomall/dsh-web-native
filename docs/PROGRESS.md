@@ -5716,3 +5716,9 @@
 
 - TiffDecoder读tag339 SampleFormat；bits32&fmt3允许float32灰度/RGB/RGBA/灰度alpha；bytesPerSample=bits/8；禁float predictor2/palette；rawView ByteBuffer.getFloat按字节序；unitByte clamp0..1 round，NaN0，WhiteIsZero float用1-v；RGB o/o+4/o+8 alpha o+12；关联alpha沿用8位去预乘。
 - helper加sampleFormat tag339；新decodesThirtyTwoBitFloatGrayscaleAndRgb（小端float灰度0/1→黑/白，RGB1/0.5/0→ffff8000），总97→98；testDebugUnitTest(98)/assembleDebug/lintDebug通过；更新TIFF-PREVIEW/README/CHANGELOG；安装v0.444.0-debug/code445后 `node tools\ui-smoke.mjs`→16 PASS行/exit0；v0.444.0（versionCode 445）已发布：workflow run `50972618147` 成功；latest manifest 0.444.0（code 445，size 11919538，sha256 6be897dc…）；bump。无新真机截图/uismoke。
+## 2026-12-22 · 第 334 轮（第 447 轮）— ODS 单元格值属性回退（v0.445.0）
+
+### 本轮完成
+
+- RightSidebarContent ODS：cellFallback记录office:string-value/value/boolean-value/date-value/time-value首个非空；cell END value=text.trim().ifEmpty{fallback}，显式text优先；covered cell不回退；原repeat/span逻辑不变。
+- Python最小ODS592B（属性only数值/布尔/字符串/日期+有text的数值/常规显式text+第二行99）→右栏搜索打开→dump 工作表1、12.5|显示42|true|fallback string|2026-12-22T10:30:00|explicit text、99；截图ods-value-fallbacks-1080.png；删probe重启OK；ui-smoke16 PASS；98单测/assemble/lint；新增ODS-VALUE-FALLBACK.md+README链接；v0.445.0（versionCode 446）bump。
