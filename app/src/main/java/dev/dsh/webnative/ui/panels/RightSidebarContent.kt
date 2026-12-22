@@ -917,6 +917,7 @@ private fun WorkspaceFilePreview(
             try {
                 val file = DshApiClient(connection).workspaceFilesReadBytes(scopeId, path)
                 var sharedStringsBytes: ByteArray? = null
+                var stylesBytes: ByteArray? = null
                 val sheets = mutableMapOf<Int, ByteArray>()
                 ZipInputStream(ByteArrayInputStream(file.data)).use { zip ->
                     while (true) {
@@ -924,6 +925,8 @@ private fun WorkspaceFilePreview(
                         val name = entry.name.replace('\\', '/')
                         if (name == "xl/sharedStrings.xml") {
                             sharedStringsBytes = zip.readBytes()
+                        } else if (name == "xl/styles.xml") {
+                            stylesBytes = zip.readBytes()
                         } else if (name.startsWith("xl/worksheets/sheet") && name.endsWith(".xml")) {
                             val number = name.removePrefix("xl/worksheets/sheet").removeSuffix(".xml").toIntOrNull()
                             if (number != null) sheets[number] = zip.readBytes()
@@ -952,6 +955,34 @@ private fun WorkspaceFilePreview(
                         event = parser.next()
                     }
                 }
+                val customFormats = mutableMapOf<Int, String>()
+                val xfNumFmtIds = mutableListOf<Int>()
+                if (stylesBytes != null) {
+                    val parser = Xml.newPullParser()
+                    parser.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, false)
+                    parser.setInput(ByteArrayInputStream(stylesBytes), "UTF-8")
+                    var event = parser.eventType
+                    var inCellXfs = false
+                    while (event != XmlPullParser.END_DOCUMENT) {
+                        val localName = parser.name?.substringAfter(':')
+                        if (event == XmlPullParser.START_TAG) {
+                            when (localName) {
+                                "numFmt" -> {
+                                    val id = parser.getAttributeValue(null, "numFmtId")?.toIntOrNull()
+                                    val code = parser.getAttributeValue(null, "formatCode")
+                                    if (id != null && code != null) customFormats[id] = code
+                                }
+                                "cellXfs" -> inCellXfs = true
+                                "xf" -> if (inCellXfs) {
+                                    xfNumFmtIds.add(parser.getAttributeValue(null, "numFmtId")?.toIntOrNull() ?: 0)
+                                }
+                            }
+                        } else if (event == XmlPullParser.END_TAG && localName == "cellXfs") {
+                            inCellXfs = false
+                        }
+                        event = parser.next()
+                    }
+                }
                 val extracted = StringBuilder()
                 var totalRows = 0
                 for ((number, data) in sheets.toSortedMap()) {
@@ -964,6 +995,7 @@ private fun WorkspaceFilePreview(
                     var cellType: String? = null
                     var cellValue: StringBuilder? = null
                     var cellColumn: Int? = null
+                    var cellStyleIndex: Int? = null
                     var rowCount = 0
                     while (event != XmlPullParser.END_DOCUMENT) {
                         val localName = parser.name?.substringAfter(':')
@@ -974,6 +1006,7 @@ private fun WorkspaceFilePreview(
                                     cellType = parser.getAttributeValue(null, "t")
                                     cellValue = StringBuilder()
                                     cellColumn = xlsxColumnIndex(parser.getAttributeValue(null, "r"))
+                                    cellStyleIndex = parser.getAttributeValue(null, "s")?.toIntOrNull()
                                 }
                                 "v" -> {
                                     if (cellValue != null) cellValue.append(parser.nextText())
@@ -988,7 +1021,14 @@ private fun WorkspaceFilePreview(
                             when (localName) {
                                 "c" -> {
                                     val raw = cellValue?.toString().orEmpty()
-                                    val display = xlsxCellDisplay(cellType, raw, sharedStrings)
+                                    var display = xlsxCellDisplay(cellType, raw, sharedStrings)
+                                    if (cellType == null || cellType == "n") {
+                                        val dateFormat = xlsxDateFormatCode(cellStyleIndex, xfNumFmtIds, customFormats)
+                                        val serial = raw.toDoubleOrNull()
+                                        if (dateFormat != null && serial != null) {
+                                            display = xlsxFormatSerialDateTime(serial, dateFormat) ?: display
+                                        }
+                                    }
                                     if (display.isNotEmpty()) {
                                         val cells = rowCells
                                         if (cells != null) {
@@ -1000,6 +1040,7 @@ private fun WorkspaceFilePreview(
                                     cellType = null
                                     cellValue = null
                                     cellColumn = null
+                                    cellStyleIndex = null
                                 }
                                 "row" -> {
                                     extracted.append(rowCells.orEmpty().joinToString(" | ")).append('\n')

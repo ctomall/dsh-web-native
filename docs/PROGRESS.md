@@ -5820,3 +5820,9 @@
 
 - SidebarDrawer搜索状态提示后新增条件Row（searchOpen&&query非空&&!searchLoading&&shownSessions空）：「没有匹配的会话」labelTertiary11sp + accent「清除搜索」clickable query=""（保留搜索打开）。可与内容搜索不可用提示共存。
 - 真机安装含改动debug→侧栏搜索icon[483,635]→输入zzzz-no-such-session-xyz等3s→dump内容搜索不可用/没有匹配的会话@[47,765][549,796]/清除搜索CLICK@[549,723][688,796]；截图sidebar-search-no-results-1080.png；tap清除→EditText空、空态消失、工作区列表恢复；重启OK；106单测/assemble/lint；ui-smoke16 PASS。新增SIDEBAR-SEARCH-EMPTY.md+README链接；v0.461.0（versionCode 462）已发布：workflow run `51000198937` 成功（watch时gh API EOF，后gh run view确认success）；latest manifest 0.461.0（code 462，size 11919542，sha256 8a9f325e…）；bump。
+## 2026-12-22 · 第 351 轮（第 464 轮）— XLSX 日期/时间样式格式化（v0.462.0）
+
+### 本轮完成
+
+- SpreadsheetRef新增xlsxDateFormatCode/xlsxDateFormatLetters/xlsxFormatSerialDateTime：样式索引→cellXfs numFmtId→custom numFmt或内置14–22/45–47；date-only yyyy-MM-dd、time HH:mm[:ss]、mixed yyyy-MM-dd HH:mm:ss；1900日期系统、拒绝负/NaN；不处理elapsed/区域化。XLSX ZIP解析styles.xml(cellXfs/numFmts)，sheet<c>记录s，numeric日期显示替换raw；普通数值/文本/布尔不变。
+- 新增2条SpreadsheetRefTest（日期样式解析/ serial格式化）总106→108；首次返回格式串而非日期值，改DateTimeFormatter后通过。openpyxl生成xlsxdateprobe：A date2024-01-01格式yyyy-mm-dd、B datetime12:34:56、C time18:00、D plain45292、E默认date→真机dump 2024-01-01 | 2024-01-01 12:34:56 | 18:00 | 45292 | 2024-01-01；截图xlsx-date-formatting-1080.png；Host曾停→重启隔离53999；删probe exists False重启OK；108单测/assemble/lint，ui-smoke16 PASS。新增XLSX-DATE-FORMATTING.md+README链接；v0.462.0（versionCode 463）bump。

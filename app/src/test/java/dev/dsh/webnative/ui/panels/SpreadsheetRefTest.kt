@@ -34,4 +34,25 @@ class SpreadsheetRefTest {
         assertEquals("12.5", xlsxCellDisplay(null, "12.5", shared))
         assertEquals("#DIV/0!", xlsxCellDisplay("e", "#DIV/0!", shared))
     }
+
+    @Test
+    fun resolvesDateFormatsOnlyForDateStyles() {
+        val custom = mapOf(164 to "yyyy-mm-dd h:mm:ss")
+        val xfIds = listOf(0, 164, 14)
+        assertEquals("yyyy-mm-dd h:mm:ss", xlsxDateFormatCode(1, xfIds, custom))
+        assertEquals("m/d/yy", xlsxDateFormatCode(2, xfIds, custom))
+        assertNull(xlsxDateFormatCode(0, xfIds, custom))
+        assertNull(xlsxDateFormatCode(9, xfIds, custom))
+        assertNull(xlsxDateFormatCode(null, xfIds, custom))
+    }
+
+    @Test
+    fun formatsExcelSerialDatesTimesAndMixedStyles() {
+        assertEquals("2024-01-01", xlsxFormatSerialDateTime(45292.0, "yyyy-mm-dd"))
+        assertEquals("2024-01-01 12:34:56", xlsxFormatSerialDateTime(45292.52425925926, "yyyy-mm-dd h:mm:ss"))
+        assertEquals("12:00:00", xlsxFormatSerialDateTime(0.5, "h:mm:ss"))
+        assertEquals("18:00", xlsxFormatSerialDateTime(45292.75, "h:mm"))
+        assertNull(xlsxFormatSerialDateTime(45292.0, "0 \"days\""))
+        assertNull(xlsxFormatSerialDateTime(-1.0, "yyyy-mm-dd"))
+    }
 }
