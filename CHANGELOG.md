@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.433.0 — 2026-12-22
+
+- 自动化推荐卡频率：每日/工作日/周X+HH:mm → 下一本地时刻转UTC DTSTART+RRULE，点击预填createEvery=6/rrule；新3条纯函数单测（总93），真机每日简报预填工作日RRULE。
+
 ## v0.432.0 — 2026-12-22
 
 - 自动化推荐卡不再是no-op：点击预填新建任务标题/指令并打开Dialog（不自动创建，频率默认保留）；真机EditText验证+截图；ui-smoke16 PASS。

@@ -319,6 +319,11 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                     AutomationRecommendationRow(item) {
                         createTitle = item.title
                         createPrompt = item.description
+                        val rule = automationRecommendationRrule(item.schedule)
+                        if (rule != null) {
+                            createEvery = 6
+                            createRrule = rule
+                        }
                         createNotice = null
                         createOpen = true
                     }
