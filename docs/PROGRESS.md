@@ -5739,4 +5739,4 @@
 ### 本轮完成
 
 - tiledGray helper新增bitDepth8/16：16-bit每tile每样本2字节小端、tileByteCounts*2、predictor2 16-bit差值mod65536编码（padding0参与）。
-- 新decodesSixteenBitTiledGrayscaleWithPredictor（3×2/2×1 4块，值0x0a00..0x3c00→ARGB高8位0a..3c），总100→101；仅测试代码/文档；testDebugUnitTest(101)/assembleDebug/lintDebug通过；更新TIFF-PREVIEW/README/CHANGELOG；v0.448.0（versionCode 449）bump。无新真机/UI smoke。
+- 新decodesSixteenBitTiledGrayscaleWithPredictor（3×2/2×1 4块，值0x0a00..0x3c00→ARGB高8位0a..3c），总100→101；仅测试代码/文档；testDebugUnitTest(101)/assembleDebug/lintDebug通过；更新TIFF-PREVIEW/README/CHANGELOG；v0.448.0（versionCode 449）已发布：workflow run `50978319867` 成功；latest manifest 0.448.0（code 449，size 11919542，sha256 c30443d8…）；bump。无新真机/UI smoke。
