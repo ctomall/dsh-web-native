@@ -6083,3 +6083,9 @@
 
 - WorkspaceMenu行clickable→selectable(name==current,Role.RadioButton)，ModeMenu HOME_MODES行clickable→selectable(option.title==current,Role.RadioButton)，保留回调/布局。
 - 126单测/assemble/lint；安装含改动debug后尝试侧栏新会话，dump只有新会话标题+composer无Home工作区/模式入口（出现多个新会话空项）；未取得这两菜单a11y直接dump。侧栏点OK恢复原会话（OK/4项摘要/工作区内修改）后ui-smoke16 PASS。更新MODEL-MENU-A11Y/README/CHANGELOG；v0.504.0（versionCode 505）已发布：workflow run `51137305400` 成功；latest manifest 0.504.0（code 505，size 11952310，sha256 3adc6a70…）；bump。
+## 2026-12-23 · 第 394 轮（第 507 轮）— XLSX 外部超链接目标预览（v0.505.0）
+
+### 本轮完成
+
+- XLSX ZIP新增sheetRels收集；每个sheet解析rels Relationship Type ends /hyperlink Id→Target；主parser START hyperlink读ref+带前缀r:id映射sheetHyperlinks，在sheet行后追加——超链接——A1：target。rels畸形catch，无links不变。
+- openpyxl Links A1 Example site hyperlink https://example.com/docs、A2 Mail mailto:test@example.com、B1 Plain→install含改动debug右栏dump工作表行+超链接A1/A2正确；截图xlsx-hyperlinks-1080.png；删probe重启OK；126单测/assemble/lint；ui-smoke16 PASS。新增XLSX-HYPERLINKS.md+README链接；v0.505.0（versionCode506）bump。

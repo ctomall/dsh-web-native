@@ -1262,6 +1262,7 @@ private fun WorkspaceFilePreview(
                 var workbookRelsBytes: ByteArray? = null
                 val sheets = mutableMapOf<Int, ByteArray>()
                 val commentParts = mutableListOf<Pair<String, ByteArray>>()
+                val sheetRels = mutableMapOf<Int, ByteArray>()
                 ZipInputStream(ByteArrayInputStream(file.data)).use { zip ->
                     while (true) {
                         val entry = zip.nextEntry ?: break
@@ -1274,6 +1275,9 @@ private fun WorkspaceFilePreview(
                             workbookBytes = zip.readBytes()
                         } else if (name == "xl/_rels/workbook.xml.rels") {
                             workbookRelsBytes = zip.readBytes()
+                        } else if (name.startsWith("xl/worksheets/_rels/sheet") && name.endsWith(".xml.rels")) {
+                            val number = name.removePrefix("xl/worksheets/_rels/sheet").removeSuffix(".xml.rels").toIntOrNull()
+                            if (number != null) sheetRels[number] = zip.readBytes()
                         } else if (name.startsWith("xl/worksheets/sheet") && name.endsWith(".xml")) {
                             val number = name.removePrefix("xl/worksheets/sheet").removeSuffix(".xml").toIntOrNull()
                             if (number != null) sheets[number] = zip.readBytes()
@@ -1393,6 +1397,30 @@ private fun WorkspaceFilePreview(
                     val data = sheets[number] ?: continue
                     val sheetLabel = sheetNames[number]?.takeIf { it.isNotBlank() } ?: "sheet$number"
                     extracted.append("—— 工作表 $sheetLabel ——\n")
+                    val hyperlinkTargets = mutableMapOf<String, String>()
+                    val sheetHyperlinks = mutableListOf<Pair<String, String>>()
+                    val sheetRelBytes = sheetRels[number]
+                    if (sheetRelBytes != null) {
+                        try {
+                            val relParser = Xml.newPullParser()
+                            relParser.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, false)
+                            relParser.setInput(ByteArrayInputStream(sheetRelBytes), "UTF-8")
+                            var relEvent = relParser.eventType
+                            while (relEvent != XmlPullParser.END_DOCUMENT) {
+                                if (relEvent == XmlPullParser.START_TAG && relParser.name?.substringAfter(':') == "Relationship") {
+                                    val type = relParser.getAttributeValue(null, "Type").orEmpty()
+                                    val id = relParser.getAttributeValue(null, "Id")
+                                    val target = relParser.getAttributeValue(null, "Target")
+                                    if (type.endsWith("/hyperlink") && !id.isNullOrBlank() && !target.isNullOrBlank()) {
+                                        hyperlinkTargets[id] = target
+                                    }
+                                }
+                                relEvent = relParser.next()
+                            }
+                        } catch (_: Throwable) {
+                            // Broken optional sheet relationships only omit link targets.
+                        }
+                    }
                     val parser = Xml.newPullParser()
                     parser.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, false)
                     parser.setInput(ByteArrayInputStream(data), "UTF-8")
@@ -1430,6 +1458,19 @@ private fun WorkspaceFilePreview(
                                 "t" -> {
                                     if (cellValue != null && cellPhoneticDepth == 0) cellValue.append(parser.nextText())
                                     event = parser.eventType
+                                }
+                                "hyperlink" -> {
+                                    val ref = parser.getAttributeValue(null, "ref").orEmpty()
+                                    var relId: String? = null
+                                    for (index in 0 until parser.attributeCount) {
+                                        val attrName = parser.getAttributeName(index) ?: continue
+                                        if (attrName == "r:id" || (attrName != "id" && attrName.endsWith(":id"))) {
+                                            relId = parser.getAttributeValue(index)
+                                            break
+                                        }
+                                    }
+                                    val target = relId?.let { hyperlinkTargets[it] }
+                                    if (ref.isNotBlank() && !target.isNullOrBlank()) sheetHyperlinks.add(ref to target)
                                 }
                             }
                         } else if (event == XmlPullParser.END_TAG) {
@@ -1485,6 +1526,10 @@ private fun WorkspaceFilePreview(
                         }
                         if (rowCount >= 200) break
                         event = parser.next()
+                    }
+                    if (sheetHyperlinks.isNotEmpty()) {
+                        extracted.append("—— 超链接 ——\n")
+                        sheetHyperlinks.forEach { (ref, target) -> extracted.append("$ref：$target\n") }
                     }
                     extracted.append('\n')
                 }
