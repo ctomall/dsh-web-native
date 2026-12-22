@@ -69,4 +69,11 @@ class SpreadsheetRefTest {
         assertNull(xlsxFormatStyledNumber("1234.5", "0.00E+00"))
         assertNull(xlsxFormatStyledNumber("not-a-number", "0.00"))
     }
+
+    @Test
+    fun preservesWorkbookSheetOrderAndAppendsUnlistedFiles() {
+        assertEquals(listOf(3, 1, 2), xlsxOrderedSheetNumbers(listOf(3, 1, 2), setOf(1, 2, 3)))
+        assertEquals(listOf(2, 1, 3, 4), xlsxOrderedSheetNumbers(listOf(2, 1, 2), setOf(1, 2, 3, 4)))
+        assertEquals(listOf(1, 2), xlsxOrderedSheetNumbers(emptyList(), setOf(2, 1)))
+    }
 }

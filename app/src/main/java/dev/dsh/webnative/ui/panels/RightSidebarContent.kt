@@ -990,6 +990,7 @@ private fun WorkspaceFilePreview(
                     }
                 }
                 val sheetNames = mutableMapOf<Int, String>()
+                val sheetOrder = mutableListOf<Int>()
                 if (workbookBytes != null) {
                     val relTargets = mutableMapOf<String, String>()
                     if (workbookRelsBytes != null) {
@@ -1025,14 +1026,18 @@ private fun WorkspaceFilePreview(
                             val normalized = target?.let { if (it.startsWith("xl/")) it else "xl/$it" }
                             val number = normalized?.substringAfterLast('/')
                                 ?.removePrefix("sheet")?.removeSuffix(".xml")?.toIntOrNull()
-                            if (number != null && !name.isNullOrBlank()) sheetNames[number] = name
+                            if (number != null && !name.isNullOrBlank()) {
+                                sheetNames[number] = name
+                                sheetOrder.add(number)
+                            }
                         }
                         event = parser.next()
                     }
                 }
                 val extracted = StringBuilder()
                 var totalRows = 0
-                for ((number, data) in sheets.toSortedMap()) {
+                for (number in xlsxOrderedSheetNumbers(sheetOrder, sheets.keys)) {
+                    val data = sheets[number] ?: continue
                     val sheetLabel = sheetNames[number]?.takeIf { it.isNotBlank() } ?: "sheet$number"
                     extracted.append("—— 工作表 $sheetLabel ——\n")
                     val parser = Xml.newPullParser()

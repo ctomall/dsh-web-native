@@ -10,6 +10,10 @@ import java.util.Locale
 import kotlin.math.floor
 import kotlin.math.roundToLong
 
+/** Keep workbook-declared sheet order, appending any unlisted extracted files numerically. */
+internal fun xlsxOrderedSheetNumbers(workbookOrder: List<Int>, available: Collection<Int>): List<Int> =
+    (workbookOrder.distinct().filter { it in available } + available.filter { it !in workbookOrder }.sorted()).distinct()
+
 /** Zero-based column index from an XLSX cell reference such as C5 or AB12. */
 internal fun xlsxColumnIndex(cellRef: String?): Int? {
     val ref = cellRef?.trim().orEmpty()

@@ -5844,3 +5844,9 @@
 
 - XLSX ZIP读取workbook.xml+workbook.xml.rels；关系Id→Target归一为xl/worksheets/sheetN.xml编号，sheet name记录sheetNames[N]，输出标题真实名；元数据缺失/name空白回退sheetN。仍按sheetN编号排序。
 - 真机openpyxl xlsxsheetnamesprobe：表1销售数据A1区域B1金额A2华东B2 1234.5；表2Summary A1Total B1 99→右栏dump「—— 工作表 销售数据 ——…」「—— 工作表 Summary ——/Total | 99」；截图xlsx-sheet-names-1080.png；删probe重启OK；111单测/assemble/lint；ui-smoke16 PASS。新增XLSX-SHEET-NAMES.md+README链接；v0.465.0（versionCode 466）已发布：workflow run `51029746673` 成功；latest manifest 0.465.0（code 466，size 11935926，sha256 f0653b92…）；bump。
+## 2026-12-22 · 第 355 轮（第 468 轮）— XLSX 按 workbook 标签顺序输出（v0.466.0）
+
+### 本轮完成
+
+- workbook解析收集sheetOrder（按<sheet>声明经rels映射N）；输出用xlsxOrderedSheetNumbers(sheetOrder, sheets.keys)先声明去重再未声明升序追加distinct。新增xlsxOrderedSheetNumbers纯函数+1条SpreadsheetRefTest（乱序/重复/缺声明）总111→112。
+- 真机openpyxl三表First/Second/Third再重排wb._sheets=[Third,First,Second]→xlsxsheetorderprobe右栏打开dump Third/three→First/one→Second/two；截图xlsx-sheet-order-1080.png；删probe重启OK；112单测/assemble/lint；ui-smoke16 PASS。更新XLSX-SHEET-NAMES/README/CHANGELOG；v0.466.0（versionCode 467）bump。
