@@ -5796,3 +5796,9 @@
 
 - RightSidebarContent PPTX每slide解析新增tableDepth/rowCells/cellText：a:tbl>a:tr>a:tc内a:t/tab/br累积；格内a:p结束空格；tc结束trim加入行；tr结束join「 | 」换行；tbl结束不额外空行；非表文本/标题按旧路径。
 - bundled python-pptx生成28592B pptxtableprobe.pptx（标题Table Slide、Before table文本框、2×3 A1/B1/C1 A2/line1 line2/C2）→右栏打开→dump —— 幻灯片1 ——/Table Slide/Before table/A1 | B1 | C1/A2 | line1 line2 | C2；截图pptx-table-preview-1080.png；删probe exists False，重启OK；103单测/assemble/lint；ui-smoke16 PASS。新增PPTX-TABLE-PREVIEW.md+README链接；v0.457.0（versionCode 458）已发布：workflow run `50992973500` 成功；latest manifest 0.457.0（code 458，size 11919542，sha256 02138175…）；bump。
+## 2026-12-22 · 第 347 轮（第 460 轮）— XLSX 空列占位对齐（v0.458.0）
+
+### 本轮完成
+
+- 新增SpreadsheetRef.xlsxColumnIndex internal纯函数（A→0 AA→26 AAA→702，大小写不敏感≤3字母，null/空/无字母/4字母null）；XLSX解析读<c r>列号，display非空扩展rowCells空串再按索引放入，重复替换，行结束join「 | 」；无r回退顺序；尾随空列不补。
+- 新增SpreadsheetRefTest2条，总103→105（先AAA预期701误写，修正702）。真机openpyxl生成4872B xlsxcolumnprobe：A1/C1/E1、B2、D3=123→右栏打开dump「A1 |  | C1 |  | E1」「 | B2」「 |  |  | D3 | 123」；首轮安装旧APK无占位→重跑assembleDebug安装复验通过；截图xlsx-column-gaps-1080.png；删probe重启OK；105单测/assemble/lint；ui-smoke16 PASS。新增XLSX-COLUMN-ALIGNMENT.md+README链接；v0.458.0（versionCode 459）bump。

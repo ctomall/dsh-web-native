@@ -960,18 +960,20 @@ private fun WorkspaceFilePreview(
                     parser.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, false)
                     parser.setInput(ByteArrayInputStream(data), "UTF-8")
                     var event = parser.eventType
-                    var row: StringBuilder? = null
+                    var rowCells: MutableList<String>? = null
                     var cellType: String? = null
                     var cellValue: StringBuilder? = null
+                    var cellColumn: Int? = null
                     var rowCount = 0
                     while (event != XmlPullParser.END_DOCUMENT) {
                         val localName = parser.name?.substringAfter(':')
                         if (event == XmlPullParser.START_TAG) {
                             when (localName) {
-                                "row" -> row = StringBuilder()
+                                "row" -> rowCells = mutableListOf()
                                 "c" -> {
                                     cellType = parser.getAttributeValue(null, "t")
                                     cellValue = StringBuilder()
+                                    cellColumn = xlsxColumnIndex(parser.getAttributeValue(null, "r"))
                                 }
                                 "v" -> {
                                     if (cellValue != null) cellValue.append(parser.nextText())
@@ -992,15 +994,20 @@ private fun WorkspaceFilePreview(
                                         raw
                                     }
                                     if (display.isNotEmpty()) {
-                                        if (row?.isNotEmpty() == true) row?.append(" | ")
-                                        row?.append(display)
+                                        val cells = rowCells
+                                        if (cells != null) {
+                                            val col = cellColumn ?: cells.size
+                                            while (cells.size < col) cells.add("")
+                                            if (col < cells.size) cells[col] = display else cells.add(display)
+                                        }
                                     }
                                     cellType = null
                                     cellValue = null
+                                    cellColumn = null
                                 }
                                 "row" -> {
-                                    extracted.append(row?.toString().orEmpty()).append('\n')
-                                    row = null
+                                    extracted.append(rowCells.orEmpty().joinToString(" | ")).append('\n')
+                                    rowCells = null
                                     rowCount += 1
                                     totalRows += 1
                                     if (rowCount >= 200) break

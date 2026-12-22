@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.458.0 — 2026-12-22
+
+- XLSX预览：读取单元格r属性列号并用空串占位补齐跳过的列；新增xlsxColumnIndex纯函数+2单测总103→105；真机稀疏A1/C1/E1、B2、D3=123→A1 |  | C1 |  | E1等+截图；ui-smoke16 PASS。
+
 ## v0.457.0 — 2026-12-22
 
 - PPTX预览：顶层表格按行提取，单元格「 | 」连接、单元格内多段落以空格合并；真机python-pptx 2×3表（line1 line2）dump匹配+截图；ui-smoke16 PASS。
