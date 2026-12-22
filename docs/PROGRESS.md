@@ -5715,4 +5715,4 @@
 ### 本轮完成
 
 - TiffDecoder读tag339 SampleFormat；bits32&fmt3允许float32灰度/RGB/RGBA/灰度alpha；bytesPerSample=bits/8；禁float predictor2/palette；rawView ByteBuffer.getFloat按字节序；unitByte clamp0..1 round，NaN0，WhiteIsZero float用1-v；RGB o/o+4/o+8 alpha o+12；关联alpha沿用8位去预乘。
-- helper加sampleFormat tag339；新decodesThirtyTwoBitFloatGrayscaleAndRgb（小端float灰度0/1→黑/白，RGB1/0.5/0→ffff8000），总97→98；testDebugUnitTest(98)/assembleDebug/lintDebug通过；更新TIFF-PREVIEW/README/CHANGELOG；安装v0.444.0-debug/code445后 `node tools\ui-smoke.mjs`→16 PASS行/exit0；v0.444.0（versionCode 445）bump。无新真机截图/uismoke。
+- helper加sampleFormat tag339；新decodesThirtyTwoBitFloatGrayscaleAndRgb（小端float灰度0/1→黑/白，RGB1/0.5/0→ffff8000），总97→98；testDebugUnitTest(98)/assembleDebug/lintDebug通过；更新TIFF-PREVIEW/README/CHANGELOG；安装v0.444.0-debug/code445后 `node tools\ui-smoke.mjs`→16 PASS行/exit0；v0.444.0（versionCode 445）已发布：workflow run `50972618147` 成功；latest manifest 0.444.0（code 445，size 11919538，sha256 6be897dc…）；bump。无新真机截图/uismoke。
