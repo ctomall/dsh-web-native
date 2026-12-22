@@ -5819,4 +5819,4 @@
 ### 本轮完成
 
 - SidebarDrawer搜索状态提示后新增条件Row（searchOpen&&query非空&&!searchLoading&&shownSessions空）：「没有匹配的会话」labelTertiary11sp + accent「清除搜索」clickable query=""（保留搜索打开）。可与内容搜索不可用提示共存。
-- 真机安装含改动debug→侧栏搜索icon[483,635]→输入zzzz-no-such-session-xyz等3s→dump内容搜索不可用/没有匹配的会话@[47,765][549,796]/清除搜索CLICK@[549,723][688,796]；截图sidebar-search-no-results-1080.png；tap清除→EditText空、空态消失、工作区列表恢复；重启OK；106单测/assemble/lint；ui-smoke16 PASS。新增SIDEBAR-SEARCH-EMPTY.md+README链接；v0.461.0（versionCode 462）bump。
+- 真机安装含改动debug→侧栏搜索icon[483,635]→输入zzzz-no-such-session-xyz等3s→dump内容搜索不可用/没有匹配的会话@[47,765][549,796]/清除搜索CLICK@[549,723][688,796]；截图sidebar-search-no-results-1080.png；tap清除→EditText空、空态消失、工作区列表恢复；重启OK；106单测/assemble/lint；ui-smoke16 PASS。新增SIDEBAR-SEARCH-EMPTY.md+README链接；v0.461.0（versionCode 462）已发布：workflow run `51000198937` 成功（watch时gh API EOF，后gh run view确认success）；latest manifest 0.461.0（code 462，size 11919542，sha256 8a9f325e…）；bump。
