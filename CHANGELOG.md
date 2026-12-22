@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.502.0 — 2026-12-23
+
+- 权限菜单无障碍：三行clickable→selectable(selected=mode==current,Role.RadioButton)，FullAccess确认分支保留；真机dump仅可查看checkable=true checked=false、工作区内修改checked=true、完全权限checked=false+截图chat-permission-radio-semantics-1080；重启OK/工作区内修改不变；ui-smoke16 PASS，126单测/lint。
+
 ## v0.501.0 — 2026-12-23
 
 - 权限菜单复用既有commandsExecute（移除重复sessionCommand；检查null/kind success，日志带kind/text，再projection对账）；真机read-only/workspace-write切换log+dump正确；UI smoke新增restartReady等待OK(20s)+1.2s替代固定sleep，process summary按当前可见N项动态断言，dialog只断言首屏搜索/复制/关闭；连续两次16 PASS/exit0；126单测/lint。

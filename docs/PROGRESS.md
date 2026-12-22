@@ -6065,3 +6065,9 @@
 
 - DshApiClient早有commandsExecute；删除v0.482冗余sessionCommand，ChatScreen权限菜单调用commandsExecute(sid,permissionLine)，null→IllegalStateException，kind !=success→text错误，成功log带kind/text，随后原projection对账。真机read-only/workspace-write日志kind=success text=preset…+projection ReadOnly/WorkspaceWrite，dump正确；未改协议。
 - OK历史增加命令行使可见摘要变4项，旧smoke固定2项+固定sleep5500早触tap失败。UI smoke新增restartReady（waitForDump OK20000+sleep1200）替换10处restart+sleep5500及末轮；chat-process-summary等待已搜索代码并动态取可见N项，dialog断言动态N+搜索/复制/关闭。连续两次16 PASS行/exit0；126单测/assemble/lint。更新CURRENT-PERMISSION-COMMAND/UI-SMOKE-PLUGIN-WAIT/README/CHANGELOG；v0.501.0（versionCode 502）已发布：workflow run `51130029261` 成功；latest manifest 0.501.0（code 502，size 11952306，sha256 b462354b…）；bump。
+## 2026-12-23 · 第 391 轮（第 504 轮）— 聊天权限菜单单选无障碍语义（v0.502.0）
+
+### 本轮完成
+
+- ChatScreen PermissionMenu三行clickable→selectable(selected=mode==current,Role.RadioButton)，FullAccess风险确认分支保留；加selectable/Role imports。
+- 真机装含改动debug重启OK workspace-write→权限菜单dump仅可查看checkable=true checked=false、工作区内修改checkable=true checked=true、完全权限checked=false（bounds 179..）；截图chat-permission-radio-semantics-1080.png；重启OK工作区内修改不变；ui-smoke16 PASS；126单测/assemble/lint。新增PERMISSION-MENU-A11Y.md+README链接；v0.502.0（versionCode503）bump。

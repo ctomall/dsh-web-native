@@ -37,6 +37,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -76,6 +77,7 @@ import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
@@ -3495,7 +3497,7 @@ private fun PermissionMenu(
                     .fillMaxWidth()
                     .height(34.dp)
                     .clip(RoundedCornerShape(12.dp))
-                    .clickable {
+                    .selectable(selected = mode == current, role = Role.RadioButton) {
                         if (mode == PermissionMode.FullAccess && current != PermissionMode.FullAccess) {
                             pendingFullAccess = true
                         } else {
