@@ -6212,3 +6212,9 @@
 ### 本轮完成
 
 - STATUS-LATEST标题/范围改v0.480–v0.525，新增终端v0.523 CSI宽度与无障碍v0.497–524概要；README接手入口标注v0.505→v0.525基线/128单测/docs-sync；CHANGELOG/PROGRESS。v0.526.0（versionCode 527）已发布：workflow run `51190989701` 成功；latest manifest 0.526.0（code 527，size 11952310，sha256 084c7918…）；无app代码，128单测/assemble/lint。
+## 2026-12-23 · 第 416 轮（第 529 轮）— 终端 ESC7/ESC8 DECSC/DECRC（v0.527.0）
+
+### 本轮完成
+
+- terminalPlainText在ESC分支前处理ESC7保存row/col，ESC8恢复+ensureRow，0..2000；共用savedRow/Col槽，不改CSI s/u/alt主屏槽。
+- 新增decSaveAndRestoreCursorEsc7Esc8测试2断言 total128→129：ab ESC7 cd ESC8 X→abXd；ab ESC7\ncd ESC8 X→abX\ncd。装含改动debug ui-smoke16 PASS（terminal步骤）；129单测/assemble/lint。未真机ANSI注入；新增TERMINAL-CURSOR-SAVE.md+README链接；v0.527.0（versionCode528）bump。

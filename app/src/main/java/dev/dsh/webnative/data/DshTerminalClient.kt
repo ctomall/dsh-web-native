@@ -233,6 +233,18 @@ fun terminalPlainText(raw: String, columns: Int = 0): String {
     var i = 0
     while (i < cleaned.length) {
         val ch = cleaned[i]
+        if (ch == '\u001B' && i + 1 < cleaned.length && (cleaned[i + 1] == '7' || cleaned[i + 1] == '8')) {
+            if (cleaned[i + 1] == '7') {
+                savedRow = row
+                savedCol = col
+            } else {
+                row = savedRow.coerceIn(0, 2000)
+                col = savedCol.coerceIn(0, 2000)
+                ensureRow(row)
+            }
+            i += 2
+            continue
+        }
         if (ch == '\u001B' && i + 1 < cleaned.length && cleaned[i + 1] == '[') {
             var j = i + 2
             while (j < cleaned.length && (cleaned[j].isDigit() || cleaned[j] in ";?!")) j++

@@ -126,6 +126,12 @@ class DshTerminalTextTest {
     }
 
     @Test
+    fun decSaveAndRestoreCursorEsc7Esc8() {
+        assertEquals("abXd", terminalPlainText("ab\u001B7cd\u001B8X"))
+        assertEquals("abX\ncd", terminalPlainText("ab\u001B7\ncd\u001B8X"))
+    }
+
+    @Test
     fun autowrapWrapsAtColumnsForNarrowAndWideCharsAndHonorsMode7() {
         assertEquals("abcde\nf", terminalPlainText("abcdef", columns = 5))
         assertEquals("ab汉\n字", terminalPlainText("ab汉字", columns = 5))

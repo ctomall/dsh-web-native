@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.527.0 — 2026-12-23
+
+- 终端ESC7/ESC8：DECSC保存row/col，DECRC恢复并ensureRow，共用CSI s/u槽；新增decSaveAndRestoreCursorEsc7Esc8 2断言总128→129；装含改动debug ui-smoke16 PASS，无新真机ANSI屏核。
+
 ## v0.526.0 — 2026-12-23
 
 - docs-sync：STATUS-LATEST范围刷新到v0.525（128单测/新页页眉），补终端v0.523与无障碍v0.497–524概要，README接手入口标注docs-sync；无app代码。
