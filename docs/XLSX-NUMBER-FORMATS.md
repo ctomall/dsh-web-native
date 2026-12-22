@@ -1,4 +1,4 @@
-# XLSX 百分比 / 千分位 / 货币简单数字格式（v0.463.0，第 352/465 轮）
+﻿# XLSX 百分比 / 千分位 / 货币简单数字格式（v0.463.0，第 352/465 轮）
 
 - 上一轮 XLSX 日期/时间样式已格式化，但百分比、千分位和货币样式仍显示 raw 数值。本轮扩展 `xl/styles.xml` 样式应用到普通数字。
 - `SpreadsheetRef.kt`：
@@ -51,3 +51,16 @@
   `1234.5 → 1.23E+03 | -1234.5 → -1.23E+03 | 0.001234 → 1.23E-03`
   截图 `docs/reference/android-screens/xlsx-scientific-notation-1080.png`；删 Host probe（exists_after=False）重启OK；121单测、assembleDebug、lintDebug通过；`node tools\ui-smoke.mjs`→16 PASS行/exit0。
 - 限制：指数位数/符号由 DecimalFormat 对合法模式近似；不实现分数 `?/?`、区域小数分隔符、1904 日期系统；畸形科学格式的 IllegalArgumentException 被捕获并回退 raw。
+## v0.483.0 第 372 轮：分数格式（# ?/?、# ??/??、?/?）
+
+- 之前 `?` 占位符格式全部直接返回 raw。本轮在 `xlsxFormatNumberSection` 识别含 `/` 且含 `?` 的分数模式，新增 `xlsxApproxFraction(value, pattern)`：
+  - 取分母 `?` 位数（1..3，最大分母 9/99/999），在分母范围内用 `round(frac*denominator)` 搜索最小误差的分子/分母近似；整数部分为 floor，分子达到分母时进位；
+  - 含整数占位（`#`/`0` 在第一个 `?` 前）且 whole>0 → 带分数 `"1 1/2"`；whole=0 → `"1/2"`；
+  - 无整数占位（`?/?`）→ 假分数 `whole*den+numerator / den`（如 1.5 → `3/2`）；
+  - 自动负号仍由外层分区逻辑处理（`-1 1/2`）；日期/科学计数/百分比/文本等分支未改。
+  - 内置 `numFmtId 12 → # ?/?`、`13 → # ??/??` 加入映射（openpyxl 保存时自动归一为内置12/13）。
+- 单测：新增 `formatsMixedAndImproperFractionNumberStyles`（0.5、1.5、2.25、0.333、假分数、负数）1条，扩展 builtin 映射断言（12/13），**总单测122→123**。
+- 真机：openpyxl `xlsxfracprobe.xlsx`（0.5/# ?/?、1.5/# ?/?、2.25/# ??/??、0.333/# ??/??；保存为内置12/13）→右栏打开 dump：
+  `1/2 | 1 1/2 | 2 1/4 | 1/3`
+  截图 `docs/reference/android-screens/xlsx-fraction-formats-1080.png`；删 Host probe（exists_after=False）重启OK；123单测、assembleDebug、lintDebug通过；`node tools\ui-smoke.mjs`→16 PASS行/exit0。
+- 限制：近似分数按最小误差循环1..最大分母（最多999次），不处理混合文本/带货币前缀的分数模式、区域小数、固定缩放；大分母性能未测。

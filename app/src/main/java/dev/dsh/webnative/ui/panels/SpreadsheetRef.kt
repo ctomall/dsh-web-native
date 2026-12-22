@@ -8,6 +8,8 @@ import java.math.BigDecimal
 import java.math.RoundingMode
 import java.util.Locale
 import kotlin.math.floor
+import kotlin.math.abs
+import kotlin.math.roundToInt
 import kotlin.math.roundToLong
 
 /** Keep workbook-declared sheet order, appending any unlisted extracted files numerically. */
@@ -59,7 +61,8 @@ private val XLSX_BUILTIN_DATE_FORMATS = mapOf(
 private val XLSX_BUILTIN_NUMBER_FORMATS = mapOf(
     0 to "General", 1 to "0", 2 to "0.00", 3 to "#,##0", 4 to "#,##0.00",
     5 to "$#,##0", 6 to "$#,##0", 7 to "$#,##0.00", 8 to "$#,##0.00",
-    9 to "0%", 10 to "0.00%", 11 to "0.00E+00", 48 to "##0.0E+0", 49 to "@",
+    9 to "0%", 10 to "0.00%", 11 to "0.00E+00", 12 to "# ?/?", 13 to "# ??/??",
+    48 to "##0.0E+0", 49 to "@",
 )
 
 private fun xlsxDateFormatLetters(code: String): String {
@@ -199,13 +202,48 @@ private fun xlsxSplitFormatSections(code: String): List<String> {
     return sections
 }
 
+private fun xlsxApproxFraction(value: BigDecimal, pattern: String): String? {
+    val slash = pattern.indexOf('/')
+    if (slash < 0) return null
+    val denominatorDigits = pattern.substring(slash + 1).count { it == '?' }
+    if (denominatorDigits !in 1..3) return null
+    var maxDenominator = 1
+    repeat(denominatorDigits) { maxDenominator *= 10 }
+    maxDenominator -= 1
+    val number = value.toDouble()
+    val whole = floor(number).toInt()
+    val fraction = number - whole
+    if (fraction < 1e-10) return whole.toString()
+    var bestNumerator = 0
+    var bestDenominator = 1
+    var bestError = Double.MAX_VALUE
+    for (denominator in 1..maxDenominator) {
+        val numerator = (fraction * denominator).roundToInt()
+        if (numerator <= 0) continue
+        val error = abs(fraction - numerator.toDouble() / denominator)
+        if (error < bestError - 1e-12) {
+            bestError = error
+            bestNumerator = numerator
+            bestDenominator = denominator
+        }
+    }
+    if (bestNumerator >= bestDenominator) return (whole + 1).toString()
+    val hasWholePlaceholder = pattern.substringBefore('?').any { it == '0' || it == '#' }
+    return when {
+        whole > 0 && hasWholePlaceholder -> "$whole $bestNumerator/$bestDenominator"
+        whole > 0 -> "${whole * bestDenominator + bestNumerator}/$bestDenominator"
+        else -> "$bestNumerator/$bestDenominator"
+    }
+}
+
 private fun xlsxFormatNumberSection(value: BigDecimal, section: String, automaticMinus: Boolean): String? {
     val pattern = xlsxCleanNumberPattern(section).trim()
-    if (pattern.isEmpty() || '?' in pattern || '@' in pattern) return null
+    val fraction = '/' in pattern && '?' in pattern
+    if (pattern.isEmpty() || '@' in pattern || ('?' in pattern && !fraction)) return null
     val scientific = pattern.contains('E') || pattern.contains('e')
     val percent = '%' in pattern
     val symbol = xlsxCurrencySymbol(section)
-    if (!percent && symbol == null && pattern.none { it == '0' || it == '#' }) return null
+    if (!percent && symbol == null && pattern.none { it == '0' || it == '#' || it == '?' }) return null
     val dot = pattern.indexOf('.')
     var decimals = 0
     if (dot >= 0) {
@@ -229,11 +267,15 @@ private fun xlsxFormatNumberSection(value: BigDecimal, section: String, automati
         return null
     }
     formatter.roundingMode = RoundingMode.HALF_UP
-    val number = formatter.format(scaled.abs()).let { text ->
-        if (scientific && pattern.contains("E+", ignoreCase = true)) {
-            Regex("E(\\d)").replace(text) { match -> "E+" + match.groupValues[1] }
-        } else {
-            text
+    val number = if (fraction) {
+        xlsxApproxFraction(scaled.abs(), pattern) ?: return null
+    } else {
+        formatter.format(scaled.abs()).let { text ->
+            if (scientific && pattern.contains("E+", ignoreCase = true)) {
+                Regex("E(\\d)").replace(text) { match -> "E+" + match.groupValues[1] }
+            } else {
+                text
+            }
         }
     }
     val body = when {

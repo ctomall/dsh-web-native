@@ -109,5 +109,17 @@ class SpreadsheetRefTest {
     fun mapsBuiltinScientificNumberFormatIds() {
         assertEquals("0.00E+00", xlsxStyleFormatCode(1, listOf(0, 11), emptyMap()))
         assertEquals("##0.0E+0", xlsxStyleFormatCode(2, listOf(0, 11, 48), emptyMap()))
+        assertEquals("# ?/?", xlsxStyleFormatCode(1, listOf(0, 12), emptyMap()))
+        assertEquals("# ??/??", xlsxStyleFormatCode(1, listOf(0, 13), emptyMap()))
+    }
+
+    @Test
+    fun formatsMixedAndImproperFractionNumberStyles() {
+        assertEquals("1/2", xlsxFormatStyledNumber("0.5", "# ?/?"))
+        assertEquals("1 1/2", xlsxFormatStyledNumber("1.5", "# ?/?"))
+        assertEquals("2 1/4", xlsxFormatStyledNumber("2.25", "# ??/??"))
+        assertEquals("1/3", xlsxFormatStyledNumber("0.333", "# ??/??"))
+        assertEquals("3/2", xlsxFormatStyledNumber("1.5", "?/?"))
+        assertEquals("-1 1/2", xlsxFormatStyledNumber("-1.5", "# ?/?"))
     }
 }

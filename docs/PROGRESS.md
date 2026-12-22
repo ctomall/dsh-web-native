@@ -5949,3 +5949,9 @@
 - 参考PermissionSelect源码+本地认证curl探针确认commands/execute args{agentId,line:'/permission read-only',submittedAttachments:[]}，value.result.kind success/text。新增DshApiClient.sessionCommand：rpc commands/execute，kind非success抛IOException(text)。
 - ChatScreen PermissionMenu onSelect做原乐观selectPermission后，若有connection/selectedSessionId则composerScope.launch sessionCommand('/permission '+permissionModeToWire(mode))，成功Log DshBackend commands/execute ok；失败Log+Toast权限切换失败并仅同session/同mode回滚previous；FullAccess确认仍先。permissionModeToWire internal+1条映射单测总121→122。
 - 真机：装含改动debug；Host OK此前curl置read-only→App dump访问模式仅可查看；点菜单选工作区内修改→log commands/execute ok /permission workspace-write session=session-57eb…；dump当前工作区内修改；Host session/list OK projection permissions.currentValue=workspace-write asOfSeq213。重启OK；122单测/assemble/lint；ui-smoke16 PASS。新增CURRENT-PERMISSION-COMMAND.md+README链接，STATUS-LATEST更新。v0.482.0（versionCode 483）已发布：workflow run `51068497567` 成功；latest manifest 0.482.0（code 483，size 11935922，sha256 8665a995…）；bump。
+## 2026-12-22 · 第 372 轮（第 485 轮）— XLSX 分数格式（v0.483.0）
+
+### 本轮完成
+
+- xlsxFormatNumberSection识别含/?的fraction模式；新增xlsxApproxFraction(value,pattern)分母?位数1..3循环1..maxDen最小误差近似、分子达分母进位、whole+proper或improper(?:无whole占位)输出；外层负号/分区复用，内置12/13映射；其它数字类型路径不变。
+- 新增FractionTest types1条+扩展builtin映射总122→123。openpyxl xlsxfracprobe（0.5/# ?/?、1.5/# ?/?、2.25/# ??/??、0.333/# ??/??，归一内置12/13）→设备dump 1/2 | 1 1/2 | 2 1/4 | 1/3；截图xlsx-fraction-formats-1080.png；删probe重启OK；123单测/assemble/lint；ui-smoke16 PASS。更新XLSX-NUMBER-FORMATS/README/CHANGELOG；v0.483.0（versionCode484）bump。
