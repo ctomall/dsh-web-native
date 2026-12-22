@@ -862,18 +862,42 @@ private fun WorkspaceFilePreview(
                     parser.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, false)
                     parser.setInput(ByteArrayInputStream(data), "UTF-8")
                     var event = parser.eventType
+                    var tableDepth = 0
+                    var rowCells: MutableList<String>? = null
+                    var cellText: StringBuilder? = null
                     while (event != XmlPullParser.END_DOCUMENT) {
                         if (event == XmlPullParser.START_TAG) {
                             when (parser.name.substringAfter(':')) {
+                                "tbl" -> tableDepth += 1
+                                "tr" -> if (tableDepth == 1) rowCells = mutableListOf()
+                                "tc" -> if (tableDepth == 1) cellText = StringBuilder()
                                 "t" -> {
-                                    extracted.append(parser.nextText())
+                                    val text = parser.nextText()
+                                    if (tableDepth == 1 && cellText != null) cellText?.append(text)
+                                    else extracted.append(text)
                                     event = parser.eventType
                                 }
-                                "tab" -> extracted.append('\t')
-                                "br" -> extracted.append('\n')
+                                "tab" -> if (tableDepth == 1 && cellText != null) cellText?.append('\t') else extracted.append('\t')
+                                "br" -> if (tableDepth == 1 && cellText != null) cellText?.append('\n') else extracted.append('\n')
                             }
-                        } else if (event == XmlPullParser.END_TAG && parser.name.substringAfter(':') == "p") {
-                            extracted.append('\n')
+                        } else if (event == XmlPullParser.END_TAG) {
+                            when (parser.name.substringAfter(':')) {
+                                "p" -> if (tableDepth == 1 && cellText != null) {
+                                    if (cellText.isNotEmpty()) cellText?.append(' ')
+                                } else {
+                                    extracted.append('\n')
+                                }
+                                "tc" -> if (tableDepth == 1) {
+                                    rowCells?.add(cellText?.toString().orEmpty().trim().replace('\n', ' '))
+                                    cellText = null
+                                }
+                                "tr" -> if (tableDepth == 1) {
+                                    val line = rowCells.orEmpty().joinToString(" | ").trimEnd(' ', '|')
+                                    if (line.isNotBlank()) extracted.append(line).append('\n')
+                                    rowCells = null
+                                }
+                                "tbl" -> tableDepth = (tableDepth - 1).coerceAtLeast(0)
+                            }
                         }
                         event = parser.next()
                     }

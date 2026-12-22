@@ -5790,3 +5790,9 @@
 
 - RightSidebarContent DOCX解析新增tableDepth/rowCells/cellText：顶层tbl>tr>tc中t/tab/br累积到cellText，单元格p结束空格分隔，tc结束trim加入行，tr结束join「 | 」并换行，tbl结束不额外空行；表格外段落原路径；嵌套表忽略。
 - bundled python-docx生成36747B docxtableprobe.docx（Before段+2×2表A1/B1/A2/B2+After段）→右栏搜索打开→dump A1 | B1 / A2 | B2及前后段（初版多空行已修）→截图docx-table-preview-1080.png；删Host probe exists False重启OK；103单测/assemble/lint；ui-smoke16 PASS。新增DOCX-TABLE-PREVIEW.md+README链接；v0.456.0（versionCode 457）已发布：workflow run `50991324981` 成功；latest manifest 0.456.0（code 457，size 11919542，sha256 6babc697…）；bump。
+## 2026-12-22 · 第 346 轮（第 459 轮）— PPTX 表格行文本预览（v0.457.0）
+
+### 本轮完成
+
+- RightSidebarContent PPTX每slide解析新增tableDepth/rowCells/cellText：a:tbl>a:tr>a:tc内a:t/tab/br累积；格内a:p结束空格；tc结束trim加入行；tr结束join「 | 」换行；tbl结束不额外空行；非表文本/标题按旧路径。
+- bundled python-pptx生成28592B pptxtableprobe.pptx（标题Table Slide、Before table文本框、2×3 A1/B1/C1 A2/line1 line2/C2）→右栏打开→dump —— 幻灯片1 ——/Table Slide/Before table/A1 | B1 | C1/A2 | line1 line2 | C2；截图pptx-table-preview-1080.png；删probe exists False，重启OK；103单测/assemble/lint；ui-smoke16 PASS。新增PPTX-TABLE-PREVIEW.md+README链接；v0.457.0（versionCode 458）bump。

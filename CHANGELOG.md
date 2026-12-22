@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.457.0 — 2026-12-22
+
+- PPTX预览：顶层表格按行提取，单元格「 | 」连接、单元格内多段落以空格合并；真机python-pptx 2×3表（line1 line2）dump匹配+截图；ui-smoke16 PASS。
+
 ## v0.456.0 — 2026-12-22
 
 - DOCX预览：顶层表格按行提取，单元格以「 | 」连接，单元格内段落空格分隔；表格外段落不变；真机python-docx 2×2表→Before/A1|B1/A2|B2/After+截图；ui-smoke16 PASS。
