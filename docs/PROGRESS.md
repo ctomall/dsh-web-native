@@ -5928,4 +5928,4 @@
 ### 本轮完成
 
 - PPTX slide解析先定位根START_TAG读show属性，0/false/no（忽略大小写）则标题「—— 幻灯片 N（隐藏） ——」，内容照常输出；顺序/备注/表格原路径不变。
-- 真机python-pptx三页Visible First/Hidden Second(set show0)/Visible Third→右栏打开dump幻灯片2（隐藏）/Hidden Second，其他无标；截图pptx-hidden-slide-1080.png；删probe重启OK；121单测/assemble/lint；ui-smoke16 PASS。更新PPTX-SLIDE-ORDER/README/CHANGELOG；v0.479.0（versionCode480）bump。
+- 真机python-pptx三页Visible First/Hidden Second(set show0)/Visible Third→右栏打开dump幻灯片2（隐藏）/Hidden Second，其他无标；截图pptx-hidden-slide-1080.png；删probe重启OK；121单测/assemble/lint；ui-smoke16 PASS。更新PPTX-SLIDE-ORDER/README/CHANGELOG；v0.479.0（versionCode 480）已发布：workflow run `51061950283` 成功；latest manifest 0.479.0（code 480，size 11935926，sha256 4698ea97…）；bump。
