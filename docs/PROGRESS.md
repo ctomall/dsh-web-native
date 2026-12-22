@@ -6002,3 +6002,10 @@
 
 - DshHistoryMapper：command/run记录line后若无同id行追加ProcessDone「正在执行 line…」id=history-command-commandId gap12；command/done itemId优先commandId（空回退seq），indexOfFirst同id有则替换为成功「已执行…·text」或Error「命令失败」，否则append。防止同一次重建重复。无新动画/spinner。
 - 真机安装含改动debug重启OK→dump六条已完成/permission各一条无pending无重复；ui-smoke16 PASS；123单测/assemble/lint。未能捕获真机瞬时pending（命令快无慢命令）。更新COMMAND-TIMELINE/README/CHANGELOG；v0.491.0（versionCode 492）已发布：workflow run `51089981820` 成功；latest manifest 0.491.0（code 492，size 11952310，sha256 2313a204…）；bump。
+## 2026-12-22 · 第 381 轮（第 494 轮）— 最新暗色走查 + UI smoke automation 竞态修复（v0.492.0）
+
+### 本轮完成
+
+- cmd uimode night yes：首次dark启动慢，初截图深色空屏15KB→等6s后dump OK+6条已执行/permission+当前工作区内修改，重截dark-chat-command-timeline-1080(328448B)。设置dark-settings-permission-row-1080(171568B)显示默认权限行；默认权限下拉→完全权限→dark-full-access-risk-dialog-1080(232295B) dump title/正文/已了解风险/按钮，未勾选取消未写Host。night no重启14s OK工作区内修改。
+- 恢复后ui-smoke连续两次FAIL automation missing新建/已开启/已暂停，其它PASS；手动重放dump侧栏仍开，补tap220450进入自动化页正常。修改tools/ui-smoke.mjs automation：sleep650→900；waitForDumpAll4needles5000；缺新建重tap200450一次再等10000；之后check。连续两次完整16 PASS/exit0；123单测/assemble/lint不变。
+- 新增DARK-ACCEPTANCE-2026-12-22-LATEST.md+README链接；UI-SMOKE-PLUGIN-WAIT.md追加；v0.492.0（versionCode493）bump。

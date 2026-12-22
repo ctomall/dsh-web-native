@@ -125,10 +125,17 @@ async function main() {
   restart();
   await sleep(5500);
   tap(69, 66);
-  await sleep(650);
+  await sleep(900);
   tap(200, 450);
-  await sleep(1000);
-  check('automation', dump(), ['text="自动化任务"', 'text="新建"', 'text="已开启"', 'text="已暂停"']);
+  const automationNeedles = ['text="自动化任务"', 'text="新建"', 'text="已开启"', 'text="已暂停"'];
+  let automationXml = await waitForDumpAll(automationNeedles, 5000);
+  if (!automationXml.includes('text="新建"')) {
+    // A tap during the sidebar settle animation can be swallowed; retry once
+    // instead of reporting a false page regression.
+    tap(200, 450);
+    automationXml = await waitForDumpAll(automationNeedles, 10000);
+  }
+  check('automation', automationXml, automationNeedles);
   // 7) workspace files list (right sidebar → 工作区文件)
   restart();
   await sleep(5500);
