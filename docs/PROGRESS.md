@@ -6211,4 +6211,4 @@
 
 ### 本轮完成
 
-- STATUS-LATEST标题/范围改v0.480–v0.525，新增终端v0.523 CSI宽度与无障碍v0.497–524概要；README接手入口标注v0.505→v0.525基线/128单测/docs-sync；CHANGELOG/PROGRESS。无app代码；128单测/assemble/lint。
+- STATUS-LATEST标题/范围改v0.480–v0.525，新增终端v0.523 CSI宽度与无障碍v0.497–524概要；README接手入口标注v0.505→v0.525基线/128单测/docs-sync；CHANGELOG/PROGRESS。v0.526.0（versionCode 527）已发布：workflow run `51190989701` 成功；latest manifest 0.526.0（code 527，size 11952310，sha256 084c7918…）；无app代码，128单测/assemble/lint。
