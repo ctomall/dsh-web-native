@@ -1,11 +1,11 @@
-﻿# 最新接手快照（v0.482.0 / 第 371 进度轮 / 2026-12-22）
+﻿# 最新接手快照（v0.483.0 / 第 372 进度轮 / 2026-12-22）
 
 > 本文件是自动长跑后的最短当前事实入口。旧 `ACCEPTANCE-SUMMARY.md` / CLOSEOUT-* 的数字多为历史快照，勿当现状。**目标仍未全部达成，goal 保持 active，8 个 gap 叶子未完成。**
 
 ## 当前版本 / 质量门
 
-- 最新已发布：**v0.482.0 / versionCode 483**（workflow `51068497567` 成功，sha256 `8665a995ec2714b5d162db60ebeec6de7171bb84eafa393da75023ded9da2b14`，size 11935922；latest update.json 确认为 0.482.0）。
-- JVM 单测 **122**；`:app:testDebugUnitTest :app:assembleDebug :app:lintDebug` 通过。
+- 最新已发布：**v0.483.0 / versionCode 484**（workflow `51070988297` 成功，sha256 `522c0def6e13bc705e6ba12eeda0db815e927623a3831c50ecb58371dbc32900`，size 11935926；latest update.json 确认为 0.483.0）。
+- JVM 单测 **123**；`:app:testDebugUnitTest :app:assembleDebug :app:lintDebug` 通过。
 - `node tools\ui-smoke.mjs`：**16 PASS 行 / exit0**（脚本 `waitForDumpAll` 等插件页三要素，修了列表加载快照竞态）。
 - Emulator `emulator-5556`，debug 包 `dev.dsh.webnative.debug`，`adb reverse tcp:53999 tcp:53999`；参考 Host `http://127.0.0.1:53999`，隔离 DSH_HOME `C:\Users\sdkmgj\Documents\deepseek-harness\default-workspace\.tmp\dsh-ref-home`。若 Host 被停，需用 `D:\deepseek\DeepSeek Harness.exe`（ELECTRON_RUN_AS_NODE=1）走 asar 内 bin.js web --no-open --port 53999 + 上述 DSH_HOME 重启；参考 Host 当前 `permission.defaultPreset` 已恢复为 `workspace-write`（显式，等价默认）。
 - 工作区 / 分支：`C:\Users\sdkmgj\Documents\deepseek-harness\default-workspace\dsh-web-android`，main。timeline `tree-23fda552dba66d60`，goal `goal-6616c633-f33d-46c6-9282-cd02a78449bc` active/armed（需要 resume 时 update_goal resume）。
@@ -15,7 +15,7 @@
 - 后台归档：`ChatUiState.afterArchivingSession` 归档当前会话后切下一个非归档会话/无则 Home，重启不再重开归档空白（v0.469）。
 - 设置/权限：**会话默认权限真正可编辑** `permission.defaultPreset`（三内置值，v0.476）；Full access 两入口先弹风险确认须勾选（v0.480）；聊天权限菜单确认后实际调 Host `commands/execute` `/permission <preset>`，失败回滚（v0.482）。
 - 侧栏：点击工作区行按 cwd 过滤会话 + 同时设为新任务工作区 + 常驻筛选条/空态清除 + 搜索无结果空态；已真实创建临时工作区并验证新会话 cwd（v0.469 记录，清理工作区与目录；有归档 probe 会话残留）。
-- XLSX：真实表名 + workbook 标签顺序；列占位；bool；日期/时间 serial；百分比/千分位/货币；负数/零分区/会计括号；第4文本分区与 `@`；跳过空行标记；科学计数。**121 单测**。
+- XLSX：真实表名 + workbook 标签顺序；列占位；bool；日期/时间 serial；百分比/千分位/货币；负数/零分区/会计括号；第4文本分区与 `@`；跳过空行标记；科学计数；分数（v0.483）。**123 单测**。
 - PPTX：顶层表格行；演讲者备注；演示顺序；隐藏页标记。DOCX：顶层表格行。
 - ODS：时间属性回退 `PT12H34M56S`→`12:34:56`、日期 T→空格（v0.464）。
 - TIFF：PlanarConfiguration=2 条带（v0.470）与 tiled（v0.471），含每平面 Predictor2；此前 8/16/float32/tiled/多压缩/alpha/orientation 等既有。
@@ -37,4 +37,5 @@
 - v0.482.0 已补：聊天权限菜单在本地乐观 `selectPermission` 后实际调用 Host `commands/execute` 提交 `/permission <preset>`，失败回滚；真机确认 OK 会话从 read-only 切回 workspace-write 并由 Host projection 读回（见 CURRENT-PERMISSION-COMMAND.md）。仍不支持 auto 等动态 preset。
 - 若干 archive probe 空白会话（`session-8d11a550…`、`session-64dbdf5e…`）为验证残留，归档计数增加但当前 UI 无删除。
 - v0.480 后未人工新建 carry 三种默认权限对实际执行行为的端到端测试；Host 设置读回已确认。
+
 
