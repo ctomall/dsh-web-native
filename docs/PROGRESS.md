@@ -5783,4 +5783,4 @@
 ### 本轮完成
 
 - watchHttpCancellation private→internal；新增DshHttpCancellationTest2条：active60ms不回调→cancel后withTimeout1000回调disconnect并join；normal complete后watcher结束不回调。首次JUnit initializationError：runBlocking表达式返回Unit?→显式:Unit修复。
-- 总101→103；testDebugUnitTest(103)/assembleDebug/lintDebug通过；仅可见性/测试/文档，无应用行为；无新真机/UI smoke；更新PLUGIN-CANCEL/README/CHANGELOG；v0.455.0（versionCode 456）bump。
+- 总101→103；testDebugUnitTest(103)/assembleDebug/lintDebug通过；仅可见性/测试/文档，无应用行为；无新真机/UI smoke；更新PLUGIN-CANCEL/README/CHANGELOG；v0.455.0（versionCode 456）已发布：workflow run `50989413971` 成功；latest manifest 0.455.0（code 456，size 11919538，sha256 2e7b90d8…）；bump。
