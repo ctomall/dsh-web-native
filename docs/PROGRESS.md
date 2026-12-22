@@ -5955,3 +5955,9 @@
 
 - xlsxFormatNumberSection识别含/?的fraction模式；新增xlsxApproxFraction(value,pattern)分母?位数1..3循环1..maxDen最小误差近似、分子达分母进位、whole+proper或improper(?:无whole占位)输出；外层负号/分区复用，内置12/13映射；其它数字类型路径不变。
 - 新增FractionTest types1条+扩展builtin映射总122→123。openpyxl xlsxfracprobe（0.5/# ?/?、1.5/# ?/?、2.25/# ??/??、0.333/# ??/??，归一内置12/13）→设备dump 1/2 | 1 1/2 | 2 1/4 | 1/3；截图xlsx-fraction-formats-1080.png；删probe重启OK；123单测/assemble/lint；ui-smoke16 PASS。更新XLSX-NUMBER-FORMATS/README/CHANGELOG；v0.483.0（versionCode 484）已发布：workflow run `51070988297` 成功；latest manifest 0.483.0（code 484，size 11935926，sha256 522c0def…）；bump。
+## 2026-12-22 · 第 373 轮（第 486 轮）— Host 斜杠命令历史节点显示（v0.484.0）
+
+### 本轮完成
+
+- Host session/page检查OK历史：seq206 command/run permission read-only args、209 command/done success text preset read-only；210/213 workspace-write。DshHistoryMapper新增顶层commandLines map：run记commandId→/name+args，done成功生成ProcessDone「已执行 line · text」gap12；非success生成Error「命令失败」。回合内映射不变。
+- 真机安装含改动debug重启OK→dump「已执行 /permission read-only · preset read-only @[142,1735][978,1798]」「已执行 /permission workspace-write · preset workspace-write @[142,1830][978,1893]」；截图chat-command-timeline-1080.png读图正常>_行；ui-smoke16 PASS；123单测/assemble/lint（DshHistoryMapper+JSON无新增JVM单测）。新增COMMAND-TIMELINE.md+README链接；v0.484.0（versionCode485）bump。

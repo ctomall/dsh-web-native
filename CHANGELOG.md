@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.484.0 — 2026-12-22
+
+- 聊天时间线：DshHistoryMapper支持顶层command/run+command/done（commandId记忆/name+args拼行），成功→ProcessDone「已执行 /permission read-only · preset read-only」，失败→Error命令失败；真机OK历史两命令行dump+截图chat-command-timeline-1080；ui-smoke16 PASS，123单测不变。
+
 ## v0.483.0 — 2026-12-22
 
 - XLSX分数格式：识别# ?/?、# ??/??、?/?，新增xlsxApproxFraction最小误差分母搜索/带分数/假分数/负号；内置numFmtId12/13映射；1新单测+扩展映射断言总122→123；真机0.5/1.5/2.25/0.333→1/2 | 1 1/2 | 2 1/4 | 1/3+截图；ui-smoke16 PASS。

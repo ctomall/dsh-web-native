@@ -25,6 +25,7 @@ private const val INTERRUPTED_MESSAGE =
 fun buildTimelineFromHistory(records: List<DshHistoryRecord>): List<ChatTimelineItem> {
     val sorted = records.sortedBy { it.seq }
     val result = mutableListOf<ChatTimelineItem>()
+    val commandLines = mutableMapOf<String, String>()
     var i = 0
     while (i < sorted.size) {
         if (sorted[i].type == "turn/start") {
@@ -39,6 +40,37 @@ fun buildTimelineFromHistory(records: List<DshHistoryRecord>): List<ChatTimeline
             result += buildTurn(sorted.subList(i + 1, j), turn, sorted[i], end)
             i = j + 1
         } else {
+            when (sorted[i].type) {
+                "command/run" -> {
+                    val data = sorted[i].data
+                    val id = data.optString("commandId")
+                    val name = data.optString("name")
+                    if (id.isNotBlank() && name.isNotBlank()) {
+                        commandLines[id] = "/$name${data.optString("args")}"
+                    }
+                }
+                "command/done" -> {
+                    val data = sorted[i].data
+                    val id = data.optString("commandId")
+                    val line = commandLines.remove(id) ?: "命令"
+                    val text = data.optString("text")
+                    val success = data.optString("kind") == "success"
+                    if (success) {
+                        result += ChatTimelineItem.ProcessDone(
+                            id = "history-command-${sorted[i].seq}",
+                            label = "已执行 $line" + if (text.isNotBlank()) " · $text" else "",
+                            gapBefore = 12.dp,
+                        )
+                    } else {
+                        result += ChatTimelineItem.Error(
+                            id = "history-command-${sorted[i].seq}",
+                            title = "命令失败",
+                            message = text.ifBlank { "$line 执行失败" },
+                            gapBefore = 12.dp,
+                        )
+                    }
+                }
+            }
             i++
         }
     }
