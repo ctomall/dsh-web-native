@@ -5960,4 +5960,4 @@
 ### 本轮完成
 
 - Host session/page检查OK历史：seq206 command/run permission read-only args、209 command/done success text preset read-only；210/213 workspace-write。DshHistoryMapper新增顶层commandLines map：run记commandId→/name+args，done成功生成ProcessDone「已执行 line · text」gap12；非success生成Error「命令失败」。回合内映射不变。
-- 真机安装含改动debug重启OK→dump「已执行 /permission read-only · preset read-only @[142,1735][978,1798]」「已执行 /permission workspace-write · preset workspace-write @[142,1830][978,1893]」；截图chat-command-timeline-1080.png读图正常>_行；ui-smoke16 PASS；123单测/assemble/lint（DshHistoryMapper+JSON无新增JVM单测）。新增COMMAND-TIMELINE.md+README链接；v0.484.0（versionCode485）bump。
+- 真机安装含改动debug重启OK→dump「已执行 /permission read-only · preset read-only @[142,1735][978,1798]」「已执行 /permission workspace-write · preset workspace-write @[142,1830][978,1893]」；截图chat-command-timeline-1080.png读图正常>_行；ui-smoke16 PASS；123单测/assemble/lint（DshHistoryMapper+JSON无新增JVM单测）。新增COMMAND-TIMELINE.md+README链接；v0.484.0（versionCode 485）已发布：workflow run `51073411584` 成功；latest manifest 0.484.0（code 485，size 11935922，sha256 492f142d…）；bump。
