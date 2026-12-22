@@ -207,10 +207,15 @@ fun SidebarDrawer(
         Spacer(Modifier.height(18.dp))
         NewChatButton(onClick = onNewChat)
         Spacer(Modifier.height(18.dp))
-        NavSection(onAutomationClick = onAutomationClick, onPluginsClick = onPluginsClick)
+        NavSection(
+            onAutomationClick = onAutomationClick,
+            onPluginsClick = onPluginsClick,
+            onMoreClick = onMoreClick,
+        )
         Spacer(Modifier.height(10.dp))
         WorkspaceHeader(
             searchOpen = searchOpen,
+            showArchived = showArchived,
             query = query,
             onSearchClick = {
                 searchOpen = !searchOpen
@@ -221,6 +226,7 @@ fun SidebarDrawer(
                 addWorkspaceError = null
                 addWorkspaceOpen = true
             },
+            onViewOptionsClick = { showArchived = !showArchived },
         )
         if (searchOpen && query.isNotBlank() && (searchLoading || searchError != null)) {
             Text(
@@ -841,11 +847,15 @@ private fun NewChatButton(onClick: () -> Unit) {
 }
 
 @Composable
-private fun NavSection(onAutomationClick: () -> Unit = {}, onPluginsClick: () -> Unit = {}) {
+private fun NavSection(
+    onAutomationClick: () -> Unit = {},
+    onPluginsClick: () -> Unit = {},
+    onMoreClick: () -> Unit = {},
+) {
     Column(Modifier.fillMaxWidth().padding(horizontal = 3.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
         NavRow(DshIcons.pluginPinwheelOutlineRegular, "插件", onClick = onPluginsClick)
         NavRow(DshIcons.clockOutlineRegular, "自动化任务", pinned = true, onClick = onAutomationClick)
-        NavRow(DshIcons.appsAddOutlineRegular, "更多")
+        NavRow(DshIcons.appsAddOutlineRegular, "更多", onClick = onMoreClick)
     }
 }
 
@@ -885,10 +895,12 @@ private fun NavRow(icon: ImageVector, label: String, pinned: Boolean = false, on
 @Composable
 private fun WorkspaceHeader(
     searchOpen: Boolean = false,
+    showArchived: Boolean = false,
     query: String = "",
     onSearchClick: () -> Unit = {},
     onQueryChange: (String) -> Unit = {},
     onAddWorkspaceClick: () -> Unit = {},
+    onViewOptionsClick: () -> Unit = {},
 ) {
     Box(Modifier.fillMaxWidth().height(36.dp)) {
         if (searchOpen) {
@@ -932,7 +944,11 @@ private fun WorkspaceHeader(
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             HeaderIcon(DshIcons.searchOutlineRegular, "搜索会话", onClick = onSearchClick)
-            HeaderIcon(DshIcons.slidersTwoOutlineRegular, "视图选项")
+            HeaderIcon(
+                DshIcons.slidersTwoOutlineRegular,
+                if (showArchived) "隐藏已归档会话" else "显示已归档会话",
+                onClick = onViewOptionsClick,
+            )
             HeaderIcon(DshIcons.projectAddOutlineRegular, "添加工作区", onClick = onAddWorkspaceClick)
         }
     }

@@ -5673,3 +5673,9 @@
 
 - SidebarDrawer新增onAddWorkspace、对话框状态，WorkspaceHeader onAddWorkspaceClick接HeaderIcon；Dialog手输Host绝对路径→renameScope onAddWorkspace，busy/error。ChatScreen onAddWorkspace调workspaceCreate(path)→log→refreshWorkspaces→selectedWorkspace=title。
 - 真机：建空目录default-workspace/dsh-workspace-add-probe；侧栏header添加@[653,635]→输入C:/Users/.../dsh-workspace-add-probe→添加；log workspace/create ok title=dsh-workspace-add-probe、follow baseline 8→9；sidebar首行出现。截图sidebar-workspace-add-probe-1080.png。清理：工作区菜单删除确认→workspace/delete ok 88d842be-290c-4f20-9a99-64a2bfc963ca→baseline回8；Remove-Item空目录exists_after=False；重启OK。94单测/assemble/lint通过；ui-smoke16 PASS；更新WORKSPACE-ADD-DIALOG/README/CHANGELOG；v0.437.0（versionCode 438）已发布：workflow run `50960305553` 成功；latest manifest 0.437.0（code 438，size 11903158，sha256 6794d966…）；bump。
+## 2026-12-22 · 第 327 轮（第 440 轮）— 侧栏顶部更多/视图选项接通（v0.438.0）
+
+### 本轮完成
+
+- SidebarDrawer：NavSection新增onMoreClick，Sidebar调用传onMoreClick，顶部NavRow更多onClick=onMoreClick（与底部更多一致）。WorkspaceHeader新增showArchived/onViewOptionsClick，滑杆HeaderIcon改切换showArchived，DESC「显示/隐藏已归档会话」动态。复用现有WorkspaceAndSessions已归档区。
+- 真机：安装含改动debug→侧栏顶部更多@[111,511]→设置/意见反馈/登录菜单出现；tap滑杆@[589,656]→DESC从显示已归档会话变隐藏已归档会话；滚到底未见已归档区（当前live sessions没有匹配归档项，无法验证归档行）；重启回OK。94单测/assemble/lint通过；ui-smoke16 PASS；新增SIDEBAR-TOP-MORE-VIEW.md+README链接；v0.438.0（versionCode 439）bump。
