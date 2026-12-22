@@ -5745,4 +5745,4 @@
 ### 本轮完成
 
 - WorkspaceAndSessions新增workspaceFilteredEmpty；SidebarDrawer传workspaceFilter!=null && workspaceScopedRows.isEmpty() && query.isBlank；显示「该工作区内没有会话。再次点击该工作区可清除筛选。」；query不空时不误示。
-- 真机安装含改动debug→侧栏点Ctomall→dump空态文本，截图sidebar-workspace-filter-empty-1080.png；再点恢复列表提示消失；重启OK；ui-smoke16 PASS。101单测/assemble/lint通过；更新SIDEBAR-WORKSPACE-FILTER/README/CHANGELOG；v0.449.0（versionCode 450）bump。
+- 真机安装含改动debug→侧栏点Ctomall→dump空态文本，截图sidebar-workspace-filter-empty-1080.png；再点恢复列表提示消失；重启OK；ui-smoke16 PASS。101单测/assemble/lint通过；更新SIDEBAR-WORKSPACE-FILTER/README/CHANGELOG；v0.449.0（versionCode 450）已发布：workflow run `50979964363` 成功；latest manifest 0.449.0（code 450，size 11919542，sha256 d21fd0f2…）；bump。
