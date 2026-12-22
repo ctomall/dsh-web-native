@@ -5923,3 +5923,9 @@
 
 - PPTX ZIP新增presentation.xml+presentation.xml.rels；rels Type ends /slide的Id→Target映射去前缀到slideN；presentation sldId取带命名空间r:id（跳过数值id）生成slideOrder；遍历复用xlsxOrderedSheetNumbers(slideOrder,slides.keys)，标题用slideDisplayIndex顺序1..N，notesTargets仍按原number。无元数据回退旧编号升序。
 - 真机python-pptx三页First/Second/Third重排_sldIdLst为Third/First/Second→初版顺序对但标题3/1/2→改顺序标题重装dump幻灯片1 Third、2 First、3 Second；截图pptx-slide-order-1080.png；删probe重启OK；121单测/assemble/lint；ui-smoke16 PASS。更新PPTX-SLIDE-ORDER/README/CHANGELOG；v0.478.0（versionCode 479）已发布：workflow run `51060096062` 成功；latest manifest 0.478.0（code 479，size 11935926，sha256 77e2ecdc…）；bump。
+## 2026-12-22 · 第 368 轮（第 481 轮）— PPTX 隐藏幻灯片标记（v0.479.0）
+
+### 本轮完成
+
+- PPTX slide解析先定位根START_TAG读show属性，0/false/no（忽略大小写）则标题「—— 幻灯片 N（隐藏） ——」，内容照常输出；顺序/备注/表格原路径不变。
+- 真机python-pptx三页Visible First/Hidden Second(set show0)/Visible Third→右栏打开dump幻灯片2（隐藏）/Hidden Second，其他无标；截图pptx-hidden-slide-1080.png；删probe重启OK；121单测/assemble/lint；ui-smoke16 PASS。更新PPTX-SLIDE-ORDER/README/CHANGELOG；v0.479.0（versionCode480）bump。

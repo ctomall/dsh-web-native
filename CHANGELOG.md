@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.479.0 — 2026-12-22
+
+- PPTX预览：读slide根show属性0/false/no时标题标「（隐藏）」，文本仍输出；真机三页中Hidden Second标隐藏/可见页无标记+截图；121单测不变，ui-smoke16 PASS。
+
 ## v0.478.0 — 2026-12-22
 
 - PPTX预览：读presentation.xml+rels的sldIdLst顺序（跳过纯数值id取r:id），按演示顺序输出且标题用顺序序号1..N，file编号只用于取bytes/notes；真机重排Third/First/Second dump1/2/3顺序正确+截图；121单测/lint，ui-smoke16 PASS。

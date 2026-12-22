@@ -933,11 +933,15 @@ private fun WorkspaceFilePreview(
                 for (number in xlsxOrderedSheetNumbers(slideOrder, slides.keys)) {
                     val data = slides[number] ?: continue
                     slideDisplayIndex += 1
-                    extracted.append("—— 幻灯片 $slideDisplayIndex ——\n")
                     val parser = Xml.newPullParser()
                     parser.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, false)
                     parser.setInput(ByteArrayInputStream(data), "UTF-8")
                     var event = parser.eventType
+                    while (event != XmlPullParser.START_TAG && event != XmlPullParser.END_DOCUMENT) {
+                        event = parser.next()
+                    }
+                    val slideHidden = parser.getAttributeValue(null, "show")?.lowercase() in setOf("0", "false", "no")
+                    extracted.append("—— 幻灯片 $slideDisplayIndex${if (slideHidden) "（隐藏）" else ""} ——\n")
                     var tableDepth = 0
                     var rowCells: MutableList<String>? = null
                     var cellText: StringBuilder? = null
