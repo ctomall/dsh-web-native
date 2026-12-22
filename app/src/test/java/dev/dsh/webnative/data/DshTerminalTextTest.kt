@@ -141,4 +141,19 @@ class DshTerminalTextTest {
         assertEquals("a       \nb", terminalPlainText("a\tb", columns = 8))
         assertEquals("12345678        x", terminalPlainText("12345678\tx", columns = 20))
     }
+
+    @Test
+    fun combiningAccentsComposeBeforeCheckingZeroWidthCursorEffects() {
+        assertEquals("\u00e9X", terminalPlainText("e\u0301X"))
+        assertEquals("X", terminalPlainText("e\u0301\bX"))
+        assertEquals("\u00e4X", terminalPlainText("a\u0308X"))
+    }
+
+    @Test
+    fun variationSelectorsAndZeroWidthJoinersDoNotAdvanceColumns() {
+        val emoji = "\uD83D\uDE00"
+        assertEquals("${emoji}X", terminalPlainText("${emoji}\uFE0FX"))
+        assertEquals("X", terminalPlainText("${emoji}\uFE0F\bX"))
+        assertEquals("${emoji}X", terminalPlainText("${emoji}\u200DX"))
+    }
 }

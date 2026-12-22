@@ -44,3 +44,9 @@
 - 与 DECAWM 配合：cols=8 时 `a\tb`→`a`补7空格后填满，b整字换行（`a       \nb`）；20列时 `12345678\tx`→16列处x（8空格）。
 - 新 `DshTerminalTextTest.tabAdvancesToEightColumnStopsAndClipsAtWidth` 4断言；总单测 **84→85**。
 - 仍未做：非8倍数自定义 tab stop（HTS/TBC）、vertical tab/form feed、组合/零宽字宽及完整VT。
+## v0.443.0 第 332 轮：NFC 预组合 + 组合记号/变体选择符/ZWJ 零宽
+
+- `terminalPlainText` 清洗后先 `java.text.Normalizer.normalize(..., NFC)`：可由预组合字符表达的拉丁重音会合成一个码点，避免组合记号额外推进 col（e+◌́→é）。
+- 新增 `isTerminalZeroWidth(codePoint)`：Unicode 类别 NON_SPACING_MARK/ENCLOSING_MARK/COMBINING_SPACING_MARK，以及 U+200B..U+200D、U+2060、U+FEFF、VS U+FE00..FE0F、VS补充 U+E0100..E01EF；打印分支遇到时跳过且不推进 col。不能 NFC 合成的残留重音仍会被忽略（不显示附加符号，但不破坏光标列）。
+- 新 `DshTerminalTextTest` 2 条：`e\u0301X`→`éX`、`e\u0301\bX`→`X`、`a\u0308X`→`äX`；emoji+VS16+X/删/emoji+ZWJ+X 不推进列。总单测 **95→97**。
+- 开发中发现零宽分支误用 `continue` 未推进 i 导致测试挂起；改为 `i += charCount` 后完整单测5秒内通过。复杂 ZWJ emoji 序列仍按多个宽字符计（未实现 grapheme cluster/字体 shaping 宽2整簇）；完整VT/真机ANSI仍未做。

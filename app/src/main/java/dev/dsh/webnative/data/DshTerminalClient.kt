@@ -1,5 +1,7 @@
 package dev.dsh.webnative.data
 
+import java.text.Normalizer
+
 import android.util.Log
 import kotlinx.coroutines.channels.Channel
 import okhttp3.OkHttpClient
@@ -163,12 +165,22 @@ private fun normalizeTerminalWideCells(line: StringBuilder) {
     }
 }
 
+private fun isTerminalZeroWidth(codePoint: Int): Boolean {
+    val type = Character.getType(codePoint)
+    if (type == Character.NON_SPACING_MARK.toInt() ||
+        type == Character.ENCLOSING_MARK.toInt() ||
+        type == Character.COMBINING_SPACING_MARK.toInt()
+    ) return true
+    return codePoint in 0x200B..0x200D || codePoint == 0x2060 || codePoint == 0xFEFF ||
+        codePoint in 0xFE00..0xFE0F || codePoint in 0xE0100..0xE01EF
+}
+
 /** Best-effort plain text for the terminal view (no full VT emulation yet). */
 fun terminalPlainText(raw: String, columns: Int = 0): String {
-    val cleaned = raw.replace(TERMINAL_OSC, "")
+    val cleaned = Normalizer.normalize(raw.replace(TERMINAL_OSC, "")
         .replace(TERMINAL_CHARSET, "")
         .replace(Regex("\\r+\\n"), "\n")
-        .replace("\u0007", "")
+        .replace("\u0007", ""), Normalizer.Form.NFC)
     val rows = mutableListOf(StringBuilder())
     var row = 0
     var col = 0
@@ -402,6 +414,10 @@ fun terminalPlainText(raw: String, columns: Int = 0): String {
             else -> {
                 val codePoint = Character.codePointAt(cleaned, i)
                 val charCount = Character.charCount(codePoint)
+                if (isTerminalZeroWidth(codePoint)) {
+                    i += charCount
+                    continue
+                }
                 val charWidth = if (charCount == 2 || isTerminalWideChar(ch)) 2 else 1
                 if (columns > 0 && autoWrap && col + charWidth > columns && col > 0) {
                     advanceLine()
