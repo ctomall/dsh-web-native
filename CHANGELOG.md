@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.501.0 — 2026-12-23
+
+- 权限菜单复用既有commandsExecute（移除重复sessionCommand；检查null/kind success，日志带kind/text，再projection对账）；真机read-only/workspace-write切换log+dump正确；UI smoke新增restartReady等待OK(20s)+1.2s替代固定sleep，process summary按当前可见N项动态断言，dialog只断言首屏搜索/复制/关闭；连续两次16 PASS/exit0；126单测/lint。
+
 ## v0.500.0 — 2026-12-23
 
 - XLSX inlineStr注音：工作表cell解析新增cellPhoneticDepth，每c重置，rPh深度计数t仅depth0 append；真机openpyxl InlinePhonetic東京/Tokyo/大阪注入rPh→dump東京|Tokyo/大阪无トウキョウ；截图xlsx-inline-phonetic-1080；126单测/lint，ui-smoke16 PASS。

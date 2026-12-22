@@ -6059,3 +6059,9 @@
 
 - 工作表解析新增cellPhoneticDepth（每c重置0），START rPh+1 ENDrPh-1，t仅depth0 append；sharedStrings保留旧fix；富文本普通run不变。
 - openpyxl InlinePhonetic Tokyo/東京/大阪生成inlineStr（无sharedStrings），向sheet1.xml A1 is注入rPhトウキョウ→安装含改动debug右栏dump 東京|Tokyo/大阪，无注音；截图xlsx-inline-phonetic-1080.png；删probe重启OK；126单测/assemble/lint；ui-smoke16 PASS。更新XLSX-PHONETIC-RUNS/README/CHANGELOG；v0.500.0（versionCode 501）已发布：workflow run `51121640137` 成功；latest manifest 0.500.0（code 501，size 11952306，sha256 55ce5f12…）；bump。
+## 2026-12-23 · 第 390 轮（第 503 轮）— 权限API复用 + UI smoke 历史增长稳定化（v0.501.0）
+
+### 本轮完成
+
+- DshApiClient早有commandsExecute；删除v0.482冗余sessionCommand，ChatScreen权限菜单调用commandsExecute(sid,permissionLine)，null→IllegalStateException，kind !=success→text错误，成功log带kind/text，随后原projection对账。真机read-only/workspace-write日志kind=success text=preset…+projection ReadOnly/WorkspaceWrite，dump正确；未改协议。
+- OK历史增加命令行使可见摘要变4项，旧smoke固定2项+固定sleep5500早触tap失败。UI smoke新增restartReady（waitForDump OK20000+sleep1200）替换10处restart+sleep5500及末轮；chat-process-summary等待已搜索代码并动态取可见N项，dialog断言动态N+搜索/复制/关闭。连续两次16 PASS行/exit0；126单测/assemble/lint。更新CURRENT-PERMISSION-COMMAND/UI-SMOKE-PLUGIN-WAIT/README/CHANGELOG；v0.501.0（versionCode502）bump。

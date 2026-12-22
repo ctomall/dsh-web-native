@@ -1,4 +1,4 @@
-// UI smoke automation: adb + uiautomator dump assertions for the fixed emulator.
+﻿// UI smoke automation: adb + uiautomator dump assertions for the fixed emulator.
 // Usage: node tools/ui-smoke.mjs [emulator-5556]
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
@@ -35,6 +35,13 @@ function boundsOfText(xml, text) {
 function restart() {
   sh(['shell', 'am', 'force-stop', pkg]);
   sh(['shell', 'am', 'start', '-W', '-n', activity]);
+}
+async function restartReady() {
+  restart();
+  // The OK history grows over time; wait until the chat is actually restored
+  // before tapping controls, instead of racing a fixed sleep.
+  await waitForDump('text="OK"', 20000);
+  await sleep(1200);
 }
 function check(label, xml, needles) {
   const missing = needles.filter((needle) => !xml.includes(needle));
@@ -78,8 +85,7 @@ async function waitForDumpAll(needles, timeoutMs = 10000) {
 async function main() {
   console.log(`device=${serial} adb=${adb}`);
   // 1) chat after cold restart
-  restart();
-  await sleep(5500);
+  await restartReady();
   const launchChatXml = await waitForDump('text="OK"', 8000);
   check('chat', launchChatXml, ['text="对话"', 'text="轨迹"', 'text="OK"']);
   // Regression for the user-reported launch bug: never show SampleChat's fake
@@ -97,22 +103,19 @@ async function main() {
   await sleep(650);
   check('left-sidebar', dump(), ['text="插件"', 'text="自动化任务"', 'text="新会话"', 'text="工作区"']);
   // 3) right sidebar from fresh chat
-  restart();
-  await sleep(5500);
+  await restartReady();
   tap(1011, 66);
   await sleep(1200);
   check('right-sidebar-start', dump(), ['text="工作区文件"', 'text="新建终端"', 'text="更多工具"']);
   // 4) plugins page (search list summary)
-  restart();
-  await sleep(5500);
+  await restartReady();
   tap(69, 66);
   await sleep(650);
   tap(150, 360);
   const pluginsXml = await waitForDumpAll(['本机插件', '插件包', '已启用'], 10000);
   check('plugins', pluginsXml, ['本机插件', '插件包', '已启用']);
   // 5) settings via left sidebar 更多 menu
-  restart();
-  await sleep(5500);
+  await restartReady();
   tap(69, 66);
   await waitForDump('text="更多"', 3000);
   tap(145, 2332);
@@ -122,8 +125,7 @@ async function main() {
   await sleep(900);
   check('settings', await waitForDump('text="通用设置"', 3000), ['text="设置"', 'text="通用设置"', 'text="模型"', 'text="Agent 预设"', 'text="语言"']);
   // 6) automation page
-  restart();
-  await sleep(5500);
+  await restartReady();
   tap(69, 66);
   await sleep(900);
   tap(200, 450);
@@ -137,16 +139,14 @@ async function main() {
   }
   check('automation', automationXml, automationNeedles);
   // 7) workspace files list (right sidebar → 工作区文件)
-  restart();
-  await sleep(5500);
+  await restartReady();
   tap(1011, 66);
   await sleep(1200);
   tap(500, 930);
   await sleep(1300);
   check('files', dump(), ['text="文件"', 'text="__pycache__"', '搜索文件']);
   // 8) running terminal attach (right sidebar → running e432167d card)
-  restart();
-  await sleep(5500);
+  await restartReady();
   tap(1011, 66);
   await sleep(1200);
   const terminalSidebar = dump();
@@ -162,8 +162,7 @@ async function main() {
   }
   check('terminal', dump(), ['Microsoft Windows', 'Ctrl+C', '关闭终端标签']);
   // 9) trajectory tab → tool call detail dialog (read badge)
-  restart();
-  await sleep(5500);
+  await restartReady();
   await waitForDump('text="OK"', 8000);
   tap(230, 160);
   await sleep(1000);
@@ -171,27 +170,33 @@ async function main() {
   const trajectoryDialog = await waitForDump('工具调用详情', 6000);
   check('trajectory-tool-detail', trajectoryDialog, ['工具调用详情', '读取', '复制', '关闭']);
   // 10) chat process summary → ToolDetailsDialog → 复制/已复制
-  restart();
-  await sleep(5500);
-  const chatXml = dump();
-  check('chat-process-summary', chatXml, ['已搜索代码', '2 项 ›']);
-  // Conversation grew after the read_image test; find the latest 2-item summary
-  // by bounds instead of assuming a fixed vertical offset.
-  const summaryPoint = boundsOfText(chatXml, '2 项 ›');
+  await restartReady();
+  const chatXml = await waitForDumpAll(['已搜索代码'], 12000);
+  const summaryMatch = chatXml.match(/text="(\d+ 项 ›)"/);
+  const summaryLabel = summaryMatch ? summaryMatch[1] : '';
+  if (summaryLabel) {
+    console.log(`PASS chat-process-summary: "已搜索代码", ${JSON.stringify(summaryLabel)}`);
+  } else {
+    console.error('FAIL chat-process-summary: missing "已搜索代码", "<N> 项 ›"');
+    process.exitCode = 1;
+  }
+  // Conversation grew after read_image and permission commands; use whichever
+  // summary count is currently visible instead of a fixed 2-item expectation.
+  const summaryPoint = boundsOfText(chatXml, summaryLabel);
   if (summaryPoint) tap(summaryPoint[0], summaryPoint[1]);
-  else { console.error('FAIL chat-process-summary: no bounds for 2 项 ›'); process.exitCode = 1; }
+  else { console.error(`FAIL chat-process-summary: no bounds for ${summaryLabel}`); process.exitCode = 1; }
   await sleep(700);
   const dialogXml = dump();
-  check('tool-details-dialog', dialogXml, ['工具调用详情', '2 项', '搜索', '读取', '复制', '关闭']);
+  const summaryCount = summaryLabel.replace(' ›', '');
+  check('tool-details-dialog', dialogXml, ['工具调用详情', summaryCount, '搜索', '复制', '关闭']);
   const copyPoint = boundsOfText(dialogXml, '复制');
   if (copyPoint) tap(copyPoint[0], copyPoint[1]);
   else { console.error('FAIL tool-details-dialog: no bounds for 复制'); process.exitCode = 1; }
   await sleep(300);
   check('tool-details-copied', dump(), ['已复制']);
   // 11) read_image tool result → image attachment preview
-  restart();
-  await sleep(5500);
-  const readImageChat = dump();
+  await restartReady();
+  const readImageChat = await waitForDumpAll(['4 项 ›'], 12000);
   const readImagePoint = boundsOfText(readImageChat, '4 项 ›');
   if (readImagePoint) {
     tap(readImagePoint[0], readImagePoint[1]);
@@ -207,8 +212,7 @@ async function main() {
     process.exitCode = 1;
   }
   // leave app on fresh chat
-  restart();
-  await sleep(3000);
+  await restartReady();
   console.log(process.exitCode ? 'UI-SMOKE FAILED' : 'UI-SMOKE PASSED');
 }
 

@@ -1487,8 +1487,11 @@ PermissionMenu(
         if (conn != null && sessionId != null) {
             composerScope.launch {
                 try {
-                    DshApiClient(conn).sessionCommand(sessionId, "/permission ${permissionModeToWire(mode)}")
-                    Log.i("DshBackend", "commands/execute ok: /permission ${permissionModeToWire(mode)} session=$sessionId")
+                    val permissionLine = "/permission ${permissionModeToWire(mode)}"
+                    val outcome = DshApiClient(conn).commandsExecute(sessionId, permissionLine)
+                        ?: throw IllegalStateException("unknown or malformed command: $permissionLine")
+                    if (outcome.kind != "success") throw IllegalStateException(outcome.text.ifBlank { "command failed" })
+                    Log.i("DshBackend", "commands/execute ok: $permissionLine kind=${outcome.kind} text=${outcome.text} session=$sessionId")
                     try {
                         val projection = DshApiClient(conn).sessionProjections(sessionId)
                         val actual = permissionModeFromWire(projection.permission)

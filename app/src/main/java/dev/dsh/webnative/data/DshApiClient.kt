@@ -151,25 +151,6 @@ class DshApiClient(private val connection: DshConnection) {
         value.optBoolean("accepted", false)
     }
 
-    /**
-     * Execute a Host slash command for an existing session (`commands/execute`).
-     * Used by the current-session permission picker with `/permission <preset>`.
-     */
-    suspend fun sessionCommand(sessionId: String, line: String): String = withContext(Dispatchers.IO) {
-        val value = rpc(
-            "commands/execute",
-            JSONObject()
-                .put("agentId", sessionId)
-                .put("line", line)
-                .put("submittedAttachments", JSONArray()),
-        )
-        val result = value.optJSONObject("result") ?: throw IOException("command result missing")
-        val kind = result.optString("kind", "")
-        val text = result.optString("text", "")
-        if (kind != "success") throw IOException(text.ifBlank { "command failed" })
-        text
-    }
-
     /** `fileUploads/upload` — stage canonical base64 bytes (`request.data` + optional `request.name`). */
     suspend fun fileUploadBase64(agentId: String, base64: String, name: String): DshUploadReceipt =
         withContext(Dispatchers.IO) {

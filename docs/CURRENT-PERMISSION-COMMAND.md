@@ -26,3 +26,7 @@
   - 权限菜单→工作区内修改：log 同名命令成功 + `permission projection after command: WorkspaceWrite …`；dump 当前工作区内修改；重启 OK。
   - `node tools\ui-smoke.mjs`→16 PASS行/exit0；123单测、assembleDebug、lintDebug通过（无新增单测）。
 - 限制：对账只处理权限字段，未用 projection 的其它字段刷新；若 projection 读到旧快照可能短暂对账错，下一次刷新/重启纠正；actual null（未知 preset）则保留乐观；失败路径仍只回滚乐观 UI＋Toast，不重新读 Host。
+## v0.501.0 第 390 轮：复用既有 commandsExecute，移除重复 sessionCommand
+
+- 纠正 v0.482 的重复实现：DshApiClient 早已有 `commandsExecute(agentId,line,receipts,images): DshCommandOutcome?`（用于输入的斜杠命令，rpcResult+cancellation watch），v0.482 为权限菜单另加了同协议的 `sessionCommand`。本轮删除后者，权限菜单改用 `commandsExecute(sessionId, permissionLine)`：结果 null→unknown/malformed，kind非success→IOException(text)，成功 log 带 kind/text，再走原 sessionProjections 对账。行为/协议不变，少一份重复错误映射。
+- 真机重装后 OK（workspace-write）→权限菜单仅可查看：log `commands/execute ok: /permission read-only kind=success text=preset read-only …` + `permission projection after command: ReadOnly …`，dump仅可查看；再选工作区修改→同样 kind=success text=preset workspace-write + projection WorkspaceWrite，dump工作区内修改。ui-smoke 后续加固见 UI-SMOKE-PLUGIN-WAIT.md。
