@@ -152,7 +152,6 @@ private fun parseTiff(data: ByteArray): TiffImage {
     val tileOffsets = tags[324]
     val tileCounts = tags[325]
     if (tileOffsets != null || tileCounts != null) {
-        require(planar == 1) { "planar tiled TIFF unsupported" }
         require(
             tileWidth in 1..8192 && tileHeight in 1..8192 &&
                 tileWidth.toLong() * tileHeight <= 16_000_000L &&
@@ -160,21 +159,49 @@ private fun parseTiff(data: ByteArray): TiffImage {
         ) { "bad TIFF tile table" }
         val across = (width + tileWidth - 1) / tileWidth
         val down = (height + tileHeight - 1) / tileHeight
-        require(tileOffsets.size >= across * down) { "TIFF tiles incomplete" }
-        val tileRowBytes = tileWidth * samples * bytesPerSample
-        val tileBytes = tileRowBytes * tileHeight
-        for (ty in 0 until down) {
-            for (tx in 0 until across) {
-                val index = ty * across + tx
-                val tile = decodeChunk(tileOffsets[index].toInt(), tileCounts[index].toInt())
-                require(tile.size >= tileBytes) { "TIFF tile too short" }
-                undoPredictor(tile, tileWidth, tileHeight, tileRowBytes)
-                val copyWidth = minOf(tileWidth, width - tx * tileWidth)
-                val copyRows = minOf(tileHeight, height - ty * tileHeight)
-                val copyBytes = copyWidth * samples * bytesPerSample
-                for (y in 0 until copyRows) {
-                    val dest = ((ty * tileHeight + y) * width + tx * tileWidth) * samples * bytesPerSample
-                    tile.copyInto(raw, dest, y * tileRowBytes, y * tileRowBytes + copyBytes)
+        val tilesPerPlane = across * down
+        if (planar == 1) {
+            require(tileOffsets.size >= tilesPerPlane) { "TIFF tiles incomplete" }
+            val tileRowBytes = tileWidth * samples * bytesPerSample
+            val tileBytes = tileRowBytes * tileHeight
+            for (ty in 0 until down) {
+                for (tx in 0 until across) {
+                    val index = ty * across + tx
+                    val tile = decodeChunk(tileOffsets[index].toInt(), tileCounts[index].toInt())
+                    require(tile.size >= tileBytes) { "TIFF tile too short" }
+                    undoPredictor(tile, tileWidth, tileHeight, tileRowBytes)
+                    val copyWidth = minOf(tileWidth, width - tx * tileWidth)
+                    val copyRows = minOf(tileHeight, height - ty * tileHeight)
+                    val copyBytes = copyWidth * samples * bytesPerSample
+                    for (y in 0 until copyRows) {
+                        val dest = ((ty * tileHeight + y) * width + tx * tileWidth) * samples * bytesPerSample
+                        tile.copyInto(raw, dest, y * tileRowBytes, y * tileRowBytes + copyBytes)
+                    }
+                }
+            }
+        } else {
+            require(tileOffsets.size >= samples * tilesPerPlane) { "planar TIFF tiles incomplete" }
+            val tileRowBytes = tileWidth * bytesPerSample
+            val tileBytes = tileRowBytes * tileHeight
+            for (sample in 0 until samples) {
+                for (ty in 0 until down) {
+                    for (tx in 0 until across) {
+                        val index = sample * tilesPerPlane + ty * across + tx
+                        val tile = decodeChunk(tileOffsets[index].toInt(), tileCounts[index].toInt())
+                        require(tile.size >= tileBytes) { "planar TIFF tile too short" }
+                        undoPredictor(tile, tileWidth, tileHeight, tileRowBytes, channels = 1)
+                        val copyWidth = minOf(tileWidth, width - tx * tileWidth)
+                        val copyRows = minOf(tileHeight, height - ty * tileHeight)
+                        for (y in 0 until copyRows) {
+                            val srcRow = y * tileRowBytes
+                            val destRow = ((ty * tileHeight + y) * width + tx * tileWidth) * samples * bytesPerSample
+                            for (x in 0 until copyWidth) {
+                                val src = srcRow + x * bytesPerSample
+                                val dst = destRow + x * samples * bytesPerSample + sample * bytesPerSample
+                                for (byte in 0 until bytesPerSample) raw[dst + byte] = tile[src + byte]
+                            }
+                        }
+                    }
                 }
             }
         }

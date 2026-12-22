@@ -199,6 +199,85 @@ class TiffCompressionTest {
         assertArrayEquals(expected, image!!.pixels)
     }
 
+    private fun planarTiledRgb(
+        width: Int,
+        height: Int,
+        tileWidth: Int,
+        tileHeight: Int,
+        red: IntArray,
+        green: IntArray,
+        blue: IntArray,
+        predictor: Int = 1,
+    ): ByteArray {
+        val samples = 3
+        val across = (width + tileWidth - 1) / tileWidth
+        val down = (height + tileHeight - 1) / tileHeight
+        val tilesPerPlane = across * down
+        val tileCount = samples * tilesPerPlane
+        val entries = 12 + (if (predictor == 1) 0 else 1)
+        val offsetsAt = 8 + 2 + entries * 12 + 4
+        val countsAt = offsetsAt + tileCount * 4
+        val bitsAt = countsAt + tileCount * 4
+        val dataAt = bitsAt + 6
+        val planes = listOf(red, green, blue)
+        val tileBytes = tileWidth * tileHeight
+        val chunks = mutableListOf<ByteArray>()
+        for (sample in 0 until samples) {
+            for (ty in 0 until down) {
+                for (tx in 0 until across) {
+                    val tile = ByteArray(tileBytes)
+                    var at = 0
+                    for (y in 0 until tileHeight) {
+                        for (x in 0 until tileWidth) {
+                            val px = tx * tileWidth + x
+                            val py = ty * tileHeight + y
+                            val value = if (px < width && py < height) planes[sample][py * width + px] else 0
+                            val previous = if (x > 0 && px - 1 < width && py < height) {
+                                planes[sample][py * width + px - 1]
+                            } else 0
+                            tile[at++] = (if (predictor == 2) (value - previous) and 0xff else value).toByte()
+                        }
+                    }
+                    chunks.add(tile)
+                }
+            }
+        }
+        val b = ByteBuffer.allocate(dataAt + chunks.sumOf { it.size }).order(ByteOrder.LITTLE_ENDIAN)
+        b.put('I'.code.toByte()); b.put('I'.code.toByte()); b.putShort(42); b.putInt(8)
+        b.position(8); b.putShort(entries.toShort())
+        fun shortEntry(tag: Int, value: Int) {
+            b.putShort(tag.toShort()); b.putShort(3); b.putInt(1); b.putShort(value.toShort()); b.putShort(0)
+        }
+        shortEntry(256, width); shortEntry(257, height)
+        b.putShort(258); b.putShort(3); b.putInt(samples); b.putInt(bitsAt)
+        shortEntry(259, 1); shortEntry(262, 2); shortEntry(277, samples); shortEntry(284, 2)
+        if (predictor != 1) shortEntry(317, predictor)
+        shortEntry(322, tileWidth); shortEntry(323, tileHeight)
+        b.putShort(324); b.putShort(4); b.putInt(tileCount); b.putInt(offsetsAt)
+        b.putShort(325); b.putShort(4); b.putInt(tileCount); b.putInt(countsAt)
+        b.putInt(0)
+        b.position(bitsAt); repeat(samples) { b.putShort(8) }
+        b.position(offsetsAt)
+        var cursor = dataAt
+        for (chunk in chunks) { b.putInt(cursor); cursor += chunk.size }
+        b.position(countsAt)
+        for (chunk in chunks) b.putInt(chunk.size)
+        b.position(dataAt)
+        for (chunk in chunks) b.put(chunk)
+        return b.array()
+    }
+
+    @Test
+    fun decodesPlanarSeparateRgbTilesWithPredictorAndEdgePadding() {
+        val red = intArrayOf(10, 30, 35, 20, 45, 50, 70, 80, 90)
+        val green = intArrayOf(100, 120, 125, 110, 130, 140, 150, 160, 170)
+        val blue = intArrayOf(200, 180, 175, 210, 190, 185, 220, 230, 240)
+        val image = decodeTiffArgb(planarTiledRgb(3, 3, 2, 2, red, green, blue, predictor = 2))
+        assertNotNull(image)
+        val expected = IntArray(9) { i -> (0xff shl 24) or (red[i] shl 16) or (green[i] shl 8) or blue[i] }
+        assertArrayEquals(expected, image!!.pixels)
+    }
+
     @Test
     fun decodesPackBitsStrip() {
         // literal 2 pixels = +5 then six bytes

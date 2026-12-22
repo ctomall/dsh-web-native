@@ -5875,3 +5875,9 @@
 
 - TiffDecoder支持planar2条带：RowsPerStrip/stripsPerPlane=sample*stripsPerPlane顺序，decodeChunk（uncompressed/deflate/packbits/LZW）→undoPredictor(channels=1)按平面水平差分→按sample交错写raw；undoPredictor增channels默认samples。planar2 tiled明确unsupported，chunky路径不变。
 - 新增planarRgb测试helper3×3 rowsPerStrip2三通道+2测试（无predictor跨条带；Predictor2每平面每行重置）总115→117。真机Python手造46376B160×96 planar2 predictor2 RGB四象限18条带→右栏打开dump图片预览/46376字节160×96→截图tiff-planar-rgb-predictor-1080读取四色正确；删probe重启OK；117单测/assemble/lint；ui-smoke16 PASS。更新TIFF-PREVIEW/README/CHANGELOG；v0.470.0（versionCode 471）已发布：workflow run `51042476459` 成功；latest manifest 0.470.0（code 471，size 11935926，sha256 0c49f94a…）；bump。
+## 2026-12-22 · 第 360 轮（第 473 轮）— TIFF PlanarConfiguration=2 tiled（v0.471.0）
+
+### 本轮完成
+
+- TiffDecoder tiled分支支持planar2：每样本平面优先，index=sample*tilesPerPlane+ty*across+tx；tileRowBytes=tileWidth*bps；undoPredictor(tile,TW,TH,tileRowBytes,channels=1)；逐像素写回交错raw的sample偏移，copyWidth/copyRows截断忽略padding；planar1原copyInto路径不变，去掉planar tiled unsupported。
+- 新增planarTiledRgb helper3×3/tile2×2/3平面+1测试（Predictor2/padding）总117→118。真机手造55676B160×96 tile64×32 across3×down3×3=27块 planar2 predictor2红绿蓝黄→dump预览/55676/160×96，截图tiff-planar-tiles-1080四色正确；删probe重启OK；118单测/assemble/lint，ui-smoke16 PASS。更新TIFF-PREVIEW/README/CHANGELOG；v0.471.0（versionCode472）bump。

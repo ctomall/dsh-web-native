@@ -136,3 +136,13 @@
   - **总单测115→117**；assembleDebug、lintDebug通过。
 - 真机：Python手造 little-endian `tiffplanarprobe.tif`（46,376B、160×96、Photometric2、SamplesPerPixel3、RowsPerStrip16、6 strips/plane×3=18条带、PlanarConfig2、Predictor2；红/绿/蓝/黄四象限）→安装含改动debug→右栏搜索打开→dump `图片预览：tiffplanarprobe.tif`、`46376 字节 · 160×96`；截图 `docs/reference/android-screens/tiff-planar-rgb-predictor-1080.png`，读取确认四象限颜色正确。删 Host probe（exists_after=False）重启OK；`node tools\ui-smoke.mjs`→16 PASS行/exit0。
 - 限制：planar2仅条带，不支持planar2 tiled；同上无JPEG/CMYK/多页/HDR；条带数不足/太短会require失败；Predictor2 float仍不支持。
+## v0.471.0 第 360 轮：PlanarConfiguration=2 + tiled TIFF
+
+- 上轮已做 planar2 条带；本轮补齐 planar2 分块（tiled）读取，去掉 `planar tiled TIFF unsupported` 限制。
+- Tiled 分支按 planar 区分：
+  - `planar==1`：保持 chunky tileRowBytes=`tileWidth*samples*bytesPerSample`、copyInto 整行路径；要求 tileOffsets.size>=tilesPerPlane。
+  - `planar==2`：tile 数据按样本平面分组（`sample*tilesPerPlane + ty*across + tx`），要求 offsets/counts >= samples*tilesPerPlane；每块 tileRowBytes=`tileWidth*bytesPerSample`，`undoPredictor(tile,tileWidth,tileHeight,tileRowBytes,channels=1)` 做平面内 Predictor2；逐像素写回交错 raw 的 `... + sample*bytesPerSample`，越界 tile 的 padding 不拷入有效区域（copyWidth/copyRows 截断）。
+  - 依然共用 decodeChunk 支持 uncompressed/Deflate/PackBits/LZW 与 8/16-bit/float 现有像素转换。
+- 新增 `TiffCompressionTest.planarTiledRgb` helper（3×3、tile2×2、3平面）与1条测试 `decodesPlanarSeparateRgbTilesWithPredictorAndEdgePadding`（Predictor2、不均匀边缘padding、每tile行重置）**总单测117→118**；assembleDebug、lintDebug通过。
+- 真机：Python手造 little-endian `tiffplanartileprobe.tif`（55,676B、160×96、tile64×32、across3×down3=9块/平面×3=27块、PlanarConfig2、Predictor2、红绿蓝黄四象限+边缘0 padding）→安装含改动debug→右栏搜索打开→dump `图片预览：tiffplanartileprobe.tif`、`55676 字节 · 160×96`；截图 `docs/reference/android-screens/tiff-planar-tiles-1080.png`，确认四色/边缘正确。删 Host probe（exists_after=False）重启OK；`node tools\ui-smoke.mjs`→16 PASS行/exit0。
+- 限制：仍缺 TIFF JPEG/CMYK/多页/HDR、Predictor2 float、奇差异常条带/块等；performance未测。
