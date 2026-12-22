@@ -21,3 +21,17 @@
   `—— 工作表 MacDates ——\n2024-01-01 | 2024-01-01 12:34:56 | 12:00:00`
   截图 `docs/reference/android-screens/xlsx-1904-date-system-1080.png`；删 Host probe（exists_after=False）重启OK；124单测、assembleDebug/lintDebug通过；`node tools\ui-smoke.mjs`→16 PASS行/exit0。
 - 限制：只处理 workbookPr date1904日期系统开关；持续时长（[h]/[m]/[s]）仍由原日期格式逻辑近似，不专门测试；个别日期格式字符/本地化月名/1900闰年 bug 边界未扩展，沿用旧映射。
+## v0.496.0 第 385 轮：累计时长 `[h]` / `[m]` / `[s]`
+
+- 之前日期格式检测跳过方括号里的字母，所以 `[h]:mm:ss` 只按普通时间处理（1.5 会显示 12:00:00 而不是 36:00:00）；bracket-only 的 `[s]` 更因 `xlsxDateFormatLetters` 为空直接回退 raw。
+- 新增 `xlsxFormatElapsedSerial(serial, code, unit)`：totalSeconds=round(serial*86400)，支持：
+  - `[h]`：`总小时:mm[:ss]`（是否含秒看 code 中括号外是否还有 s/ss），超过24h不取模；
+  - `[m]`：`总分钟[:ss]`；
+  - `[s]`：总秒数字。
+  方括号 token 用 `\[\s*([hHmMsS]+)\s*]` 识别，`[Red]` 等颜色不匹配；在 `xlsxFormatSerialDateTime` 进入日期/1904偏移前处理，所以累计时长不受 date1904 +1462 影响。
+- `xlsxDateFormatCode` 接受方括号内纯时长 token 的 format code（即使括号外没有日期字母），否则 `[s]` 不会进入格式化路径。
+- 单测新增 `formatsElapsedDurationStylesWithTotalsBeyondADay`（36:00:00、36:30、90:00、5400、date1904=true仍36h）并扩展 code 检测 `[s]`，**总单测124→125**。
+- 真机：openpyxl Durations 表 A1 1.5 `[h]:mm:ss`（归一内置46）、B1 1.5208333333 `[h]:mm`、C1 0.0625 `[m]:ss`、D1 0.0625 `[s]` 自定义166 →首轮 dump `36:00:00 | 36:30 | 90:00 | 0.0625`（D 因 dateCode 过滤回退），修后重装 dump：
+  `36:00:00 | 36:30 | 90:00 | 5400`
+  截图 `docs/reference/android-screens/xlsx-elapsed-durations-1080.png`；删 Host probe（exists_after=False）重启OK；125单测、assembleDebug/lintDebug通过；`node tools\ui-smoke.mjs`→16 PASS行/exit0。
+- 限制：不含亚秒（`.000` 被舍入到整秒）；只做主流冒号布局，不逐字符复刻 `[h]:mm` 与缺失字段/异常分隔符的组合；负数 elapsed 仍由原 `serial<0` 返回 null；颜色/区域段/本地化标签不专门处理。

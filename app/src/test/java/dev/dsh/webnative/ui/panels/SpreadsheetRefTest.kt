@@ -67,6 +67,16 @@ class SpreadsheetRefTest {
     }
 
     @Test
+    fun formatsElapsedDurationStylesWithTotalsBeyondADay() {
+        assertEquals("[s]", xlsxDateFormatCode(1, listOf(0, 166), mapOf(166 to "[s]")))
+        assertEquals("36:00:00", xlsxFormatSerialDateTime(1.5, "[h]:mm:ss"))
+        assertEquals("36:30", xlsxFormatSerialDateTime(1.5208333333, "[h]:mm"))
+        assertEquals("90:00", xlsxFormatSerialDateTime(0.0625, "[m]:ss"))
+        assertEquals("5400", xlsxFormatSerialDateTime(0.0625, "[s]"))
+        assertEquals("36:00:00", xlsxFormatSerialDateTime(1.5, "[h]:mm:ss", true))
+    }
+
+    @Test
     fun formatsPercentGroupedCurrencyAndPlainDecimals() {
         assertEquals("25.00%", xlsxFormatStyledNumber("0.25", "0.00%"))
         assertEquals("50.0%", xlsxFormatStyledNumber("0.5", "0.0%"))

@@ -113,16 +113,43 @@ internal fun xlsxDateFormatCode(
     customFormats: Map<Int, String>,
 ): String? {
     val code = xlsxStyleFormatCode(styleIndex, xfNumFmtIds, customFormats) ?: return null
-    return code.takeIf { xlsxDateFormatLetters(it).isNotEmpty() }
+    return code.takeIf {
+        xlsxDateFormatLetters(it).isNotEmpty() ||
+            Regex("\\[\\s*[hHmMsS]+\\s*]").containsMatchIn(it)
+    }
 }
 
 /**
  * Format an Excel 1900-system serial without locale-dependent number formats.
  * Date-only styles yield yyyy-MM-dd, time styles HH:mm[:ss], and mixed styles both.
  */
+private fun xlsxFormatElapsedSerial(serial: Double, code: String, unit: Char): String {
+    val totalSeconds = (serial * 86_400.0).roundToLong()
+    val seconds = (totalSeconds % 60).toInt()
+    val totalMinutes = totalSeconds / 60
+    val totalHours = totalSeconds / 3600
+    val hasSeconds = xlsxDateFormatLetters(code).contains('s')
+    return when (unit) {
+        'h' -> {
+            if (hasSeconds) String.format(Locale.US, "%d:%02d:%02d", totalHours, totalMinutes % 60, seconds)
+            else String.format(Locale.US, "%d:%02d", totalHours, totalMinutes % 60)
+        }
+        'm' -> {
+            if (hasSeconds) String.format(Locale.US, "%d:%02d", totalMinutes, seconds)
+            else totalMinutes.toString()
+        }
+        else -> totalSeconds.toString()
+    }
+}
+
 internal fun xlsxFormatSerialDateTime(serial: Double, formatCode: String?, date1904: Boolean = false): String? {
     if (serial.isNaN() || serial < 0.0 || serial >= 2_958_466.0) return null
-    val letters = xlsxDateFormatLetters(formatCode.orEmpty())
+    val code = formatCode.orEmpty()
+    val elapsed = Regex("\\[\\s*([hHmMsS]+)\\s*]").find(code)
+    if (elapsed != null) {
+        return xlsxFormatElapsedSerial(serial, code, elapsed.groupValues[1].lowercase()[0])
+    }
+    val letters = xlsxDateFormatLetters(code)
     val hasDate = letters.any { it == 'y' || it == 'd' }
     val hasTime = letters.any { it == 'h' || it == 's' }
     val hasMonth = letters.contains('m')

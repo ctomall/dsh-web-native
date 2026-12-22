@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.496.0 — 2026-12-23
+
+- XLSX累计时长：[h]/[m]/[s]走xlsxFormatElapsedSerial（总秒round；36:00:00/36:30/90:00/5400），date1904不偏移；xlsxDateFormatCode接受括号内纯时长token（修D1 [s]回退raw）；新增1测试总124→125；真机Durations四格dump正确+截图xlsx-elapsed-durations-1080；ui-smoke16 PASS。
+
 ## v0.495.0 — 2026-12-23
 
 - XLSX 1904日期系统：workbookPr date1904=1/true读入flag，xlsxFormatSerialDateTime加可选date1904（offset+1462）再按旧基底，time-only仍只输出时间；新增1单测总123→124；真机openpyxl epoch MacDates A1/B1/C1→2024-01-01 | 2024-01-01 12:34:56 | 12:00:00+截图xlsx-1904-date-system-1080；ui-smoke16 PASS。
