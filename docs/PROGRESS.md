@@ -6077,3 +6077,9 @@
 
 - ChatScreen ModelMenu非空模型行clickable→selectable(selected=model==current,Role.RadioButton)，空模型提示保持不可点，onSelect/布局不变。
 - 真机含改动debug重启OK→tap650,2260开模型菜单，dump DeepSeek-V4.1-Flash [197,1993][805,2082] checkable=true checked=true enabled=true，DeepSeek-V4-Pro [197,2082][805,2208] checked=false；未切换模型；截图chat-model-radio-semantics-1080.png；重启模型不变；ui-smoke16 PASS；126单测/assemble/lint。新增MODEL-MENU-A11Y.md+README链接；v0.503.0（versionCode 504）已发布：workflow run `51134843425` 成功；latest manifest 0.503.0（code 504，size 11952310，sha256 c98586fa…）；bump。
+## 2026-12-23 · 第 393 轮（第 506 轮）— 工作区/模式菜单RadioButton语义（v0.504.0）
+
+### 本轮完成
+
+- WorkspaceMenu行clickable→selectable(name==current,Role.RadioButton)，ModeMenu HOME_MODES行clickable→selectable(option.title==current,Role.RadioButton)，保留回调/布局。
+- 126单测/assemble/lint；安装含改动debug后尝试侧栏新会话，dump只有新会话标题+composer无Home工作区/模式入口（出现多个新会话空项）；未取得这两菜单a11y直接dump。侧栏点OK恢复原会话（OK/4项摘要/工作区内修改）后ui-smoke16 PASS。更新MODEL-MENU-A11Y/README/CHANGELOG；v0.504.0（versionCode505）bump。

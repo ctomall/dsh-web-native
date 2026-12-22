@@ -3663,7 +3663,7 @@ private fun WorkspaceMenu(
                         .fillMaxWidth()
                         .height(34.dp)
                         .clip(RoundedCornerShape(12.dp))
-                        .clickable { onSelect(name) }
+                        .selectable(selected = name == current, role = Role.RadioButton) { onSelect(name) }
                         .padding(horizontal = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -3803,11 +3803,11 @@ private fun ModeMenu(
         HOME_MODES.forEach { option ->
             Row(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .height(66.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .clickable { onSelect(option.title) }
-                    .padding(horizontal = 8.dp, vertical = 4.dp),
+                        .fillMaxWidth()
+                        .height(66.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .selectable(selected = option.title == current, role = Role.RadioButton) { onSelect(option.title) }
+                        .padding(horizontal = 8.dp, vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(Modifier.weight(1f)) {

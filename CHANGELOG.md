@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.504.0 — 2026-12-23
+
+- 工作区/模式菜单无障碍：WorkspaceMenu按name==current、ModeMenu按option.title==current改selectable(Role.RadioButton)，保留原回调/布局；126单测/lint、新装build ui-smoke16 PASS。真机从新会话未找到Home工作区/模式入口（只有composer），故两菜单无uiautomator checked直接证据，恢复OK后回归通过。
+
 ## v0.503.0 — 2026-12-23
 
 - 模型菜单无障碍：ModelMenu模型行clickable→selectable(model==current,Role.RadioButton)，空提示/回调不变；真机DeepSeek-V4.1-Flash行checkable=true checked=true、V4-Pro checked=false+截图chat-model-radio-semantics-1080；重启模型不变；ui-smoke16 PASS；126单测/lint。
