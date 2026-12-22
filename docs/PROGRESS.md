@@ -6014,4 +6014,4 @@
 ### 本轮完成
 
 - DOCX ZIP扫描新增headerParts/footerParts收集word/headerN.xml、footerN.xml；编号排序修复removePrefix；本地appendHeaderFooter解析w:t/tab/br/cr/p，保留多段，trim空跳过，畸形part catch；正文/批注后脚注前追加——页眉——/——页脚——。
-- 真机python-docx设置header Quarterly report header/footer Confidential footer+正文→右栏打开dump正文+页眉区+页脚区；截图docx-header-footer-preview-1080.png；删probe重启OK；123单测/assemble/lint；ui-smoke16 PASS。新增DOCX-HEADER-FOOTER-PREVIEW.md+README链接；v0.493.0（versionCode494）bump。
+- 真机python-docx设置header Quarterly report header/footer Confidential footer+正文→右栏打开dump正文+页眉区+页脚区；截图docx-header-footer-preview-1080.png；删probe重启OK；123单测/assemble/lint；ui-smoke16 PASS。新增DOCX-HEADER-FOOTER-PREVIEW.md+README链接；v0.493.0（versionCode 494）已发布：workflow run `51097943446` 成功；latest manifest 0.493.0（code 494，size 11952310，sha256 42ec6b5b…）；bump。
