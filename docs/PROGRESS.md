@@ -5616,4 +5616,4 @@
 ### 本轮完成
 
 - TiffDecoder移除16-bit必须predictor1限制；predictor2在bytesPerSample2时按16-bit样本文件字节序读取cur/prev，sum and0xffff写回；每行从x1开始；8-bit byte predictor路径保留。
-- 新decodesDeflateSixteenBitGrayscaleWithHorizontalPredictor（Deflate little-endian first0x0100 delta0x0100→0x0200→ARGB ff010101/ff020202）；总86→87；testDebugUnitTest(87)/assembleDebug/lintDebug通过；更新TIFF-PREVIEW/ACCEPTANCE/README/CHANGELOG；v0.428.0（versionCode 429）bump。无新真机截图/uismoke。
+- 新decodesDeflateSixteenBitGrayscaleWithHorizontalPredictor（Deflate little-endian first0x0100 delta0x0100→0x0200→ARGB ff010101/ff020202）；总86→87；testDebugUnitTest(87)/assembleDebug/lintDebug通过；更新TIFF-PREVIEW/ACCEPTANCE/README/CHANGELOG；v0.428.0（versionCode 429）已发布：workflow run `50931583342` 成功；latest manifest 0.428.0（code 429，size 11886774，sha256 4bcbcbd8…）；bump。无新真机截图/uismoke。
