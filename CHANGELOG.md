@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.430.0 — 2026-12-22
+
+- TIFF：支持tiled分块（TileWidth/TileLength/TileOffsets/TileByteCounts），块解压/predictor2/边缘裁剪；新增1条3×2灰度2×1tile单测（总90）。
+
 ## v0.429.0 — 2026-12-22
 
 - TIFF：16-bit RGB/RGBA/灰度+alpha高8位输出，predictor2按通道重建；新增2条单测（总89）。

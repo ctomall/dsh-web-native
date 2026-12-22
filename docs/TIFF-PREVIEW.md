@@ -85,3 +85,9 @@
 - 16-bit predictor2 改为按每通道 `(cur+prev)&0xffff` 重建（`x*samples+channel` 偏移），支持 samples3/4；8-bit predictor2原路径保留。
 - 新单测 `decodesSixteenBitRgbWithHorizontalPredictor`（Deflate，2像素RGB16重建→ff010203/ff020304）与 `decodesSixteenBitRgbaSamples`（RGBA16→0x55336699）；总 **87→89**。
 - 验证：JVM 89单测/assembleDebug/lintDebug通过；无新真机截图；仍缺16-bit palette/float/JPEG/CMYK/tiled/多页。
+## 第 318 轮：tiled TIFF（TileWidth/TileLength/TileOffsets/TileByteCounts）（v0.430.0）
+
+- `TiffDecoder` 支持经典 TIFF 分块：读取 tag322/323/324/325；无tile时仍走原StripOffsets/ByteCounts路径。tile数量按ceil(width/tileWidth)×ceil(height/tileHeight)，每块解压（未压缩/Deflate/PackBits/LZW）→可选 predictor2（按该tile自己的tileWidth/stride逐通道重建）→裁掉右/下边缘多余padding→拷贝到整图raw对应偏移。
+- tile尺寸限制1..8192且tileWidth*tileHeight≤16,000,000；tile count不足或块解压短返回null（decodeTiffArgb catch）。
+- 新单测 `decodesTiledGrayscaleWithPartialRightAndBottomTiles`：3×2灰度图，2×1 tile（4块），右/下边缘只拷有效像素，验证 ARGB 0a/14/1e/28/32/3c；总单测 **89→90**。
+- 验证：JVM 90单测/assembleDebug/lintDebug通过；无新真机截图；tiled+predictor2未单独单测（复用同一undoPredictor路径）。

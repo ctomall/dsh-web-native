@@ -97,61 +97,96 @@ private fun parseTiff(data: ByteArray): TiffImage {
     val planar = tags[284]?.firstOrNull()?.toInt() ?: 1
     require(planar == 1) { "planar TIFF unsupported" }
     val extraSamples = tags[338]?.firstOrNull()?.toInt() ?: 0
-    val stripOffsets = tags[273] ?: error("missing strips")
-    val stripCounts = tags[279] ?: error("missing strip sizes")
-    require(stripOffsets.size == stripCounts.size) { "strip table mismatch" }
     val rowBytes = width * samples * bytesPerSample
     val total = rowBytes * height
     val raw = ByteArray(total)
-    var copied = 0
-    var strip = 0
-    while (copied < total && strip < stripOffsets.size) {
-        val off = stripOffsets[strip].toInt()
-        val len = stripCounts[strip].toInt()
-        require(off >= 0 && len >= 0 && off + len <= data.size) { "strip outside TIFF" }
-        val decoded = when (compression) {
+    fun decodeChunk(off: Int, len: Int): ByteArray {
+        require(off >= 0 && len >= 0 && off + len <= data.size) { "chunk outside TIFF" }
+        return when (compression) {
             1 -> data.copyOfRange(off, off + len)
             8, 32946 -> InflaterInputStream(ByteArrayInputStream(data, off, len)).use { it.readBytes() }
             32773 -> unpackPackBits(data, off, len)
             else -> unpackTiffLzw(data, off, len)
         }
-        val take = minOf(decoded.size, total - copied)
-        decoded.copyInto(raw, copied, 0, take)
-        copied += take
-        strip++
     }
-    require(copied == total) { "TIFF strips incomplete" }
-    if (predictor == 2) {
+    fun undoPredictor(buffer: ByteArray, blockWidth: Int, blockHeight: Int, stride: Int) {
+        if (predictor != 2) return
         if (bytesPerSample == 2) {
             val little = order == ByteOrder.LITTLE_ENDIAN
             fun readSample(at: Int): Int =
-                if (little) (raw[at].toInt() and 0xff) or ((raw[at + 1].toInt() and 0xff) shl 8)
-                else ((raw[at].toInt() and 0xff) shl 8) or (raw[at + 1].toInt() and 0xff)
-            for (row in 0 until height) {
-                val start = row * rowBytes
-                for (x in 1 until width) {
+                if (little) (buffer[at].toInt() and 0xff) or ((buffer[at + 1].toInt() and 0xff) shl 8)
+                else ((buffer[at].toInt() and 0xff) shl 8) or (buffer[at + 1].toInt() and 0xff)
+            for (row in 0 until blockHeight) {
+                val start = row * stride
+                for (x in 1 until blockWidth) {
                     for (channel in 0 until samples) {
                         val at = start + (x * samples + channel) * 2
                         val value = (readSample(at) + readSample(at - samples * 2)) and 0xffff
                         if (little) {
-                            raw[at] = value.toByte()
-                            raw[at + 1] = (value ushr 8).toByte()
+                            buffer[at] = value.toByte()
+                            buffer[at + 1] = (value ushr 8).toByte()
                         } else {
-                            raw[at] = (value ushr 8).toByte()
-                            raw[at + 1] = value.toByte()
+                            buffer[at] = (value ushr 8).toByte()
+                            buffer[at + 1] = value.toByte()
                         }
                     }
                 }
             }
         } else {
-            for (row in 0 until height) {
-                val start = row * rowBytes
-                for (i in samples until rowBytes) {
-                    raw[start + i] = ((raw[start + i].toInt() and 0xff) +
-                        (raw[start + i - samples].toInt() and 0xff)).toByte()
+            for (row in 0 until blockHeight) {
+                val start = row * stride
+                for (i in samples until stride) {
+                    buffer[start + i] = ((buffer[start + i].toInt() and 0xff) +
+                        (buffer[start + i - samples].toInt() and 0xff)).toByte()
                 }
             }
         }
+    }
+    val tileWidth = tags[322]?.firstOrNull()?.toInt() ?: 0
+    val tileHeight = tags[323]?.firstOrNull()?.toInt() ?: 0
+    val tileOffsets = tags[324]
+    val tileCounts = tags[325]
+    if (tileOffsets != null || tileCounts != null) {
+        require(
+            tileWidth in 1..8192 && tileHeight in 1..8192 &&
+                tileWidth.toLong() * tileHeight <= 16_000_000L &&
+                tileOffsets != null && tileCounts != null && tileOffsets.size == tileCounts.size,
+        ) { "bad TIFF tile table" }
+        val across = (width + tileWidth - 1) / tileWidth
+        val down = (height + tileHeight - 1) / tileHeight
+        require(tileOffsets.size >= across * down) { "TIFF tiles incomplete" }
+        val tileRowBytes = tileWidth * samples * bytesPerSample
+        val tileBytes = tileRowBytes * tileHeight
+        for (ty in 0 until down) {
+            for (tx in 0 until across) {
+                val index = ty * across + tx
+                val tile = decodeChunk(tileOffsets[index].toInt(), tileCounts[index].toInt())
+                require(tile.size >= tileBytes) { "TIFF tile too short" }
+                undoPredictor(tile, tileWidth, tileHeight, tileRowBytes)
+                val copyWidth = minOf(tileWidth, width - tx * tileWidth)
+                val copyRows = minOf(tileHeight, height - ty * tileHeight)
+                val copyBytes = copyWidth * samples * bytesPerSample
+                for (y in 0 until copyRows) {
+                    val dest = ((ty * tileHeight + y) * width + tx * tileWidth) * samples * bytesPerSample
+                    tile.copyInto(raw, dest, y * tileRowBytes, y * tileRowBytes + copyBytes)
+                }
+            }
+        }
+    } else {
+        val stripOffsets = tags[273] ?: error("missing strips")
+        val stripCounts = tags[279] ?: error("missing strip sizes")
+        require(stripOffsets.size == stripCounts.size) { "strip table mismatch" }
+        var copied = 0
+        var strip = 0
+        while (copied < total && strip < stripOffsets.size) {
+            val decoded = decodeChunk(stripOffsets[strip].toInt(), stripCounts[strip].toInt())
+            val take = minOf(decoded.size, total - copied)
+            decoded.copyInto(raw, copied, 0, take)
+            copied += take
+            strip++
+        }
+        require(copied == total) { "TIFF strips incomplete" }
+        undoPredictor(raw, width, height, rowBytes)
     }
 
     fun wideSample(at: Int): Int = if (order == ByteOrder.LITTLE_ENDIAN) {
@@ -300,4 +335,6 @@ private fun unpackTiffLzw(data: ByteArray, offset: Int, length: Int): ByteArray 
     return out.toByteArray()
 }
 
-private val INTERESTING_TAGS = setOf(256, 257, 258, 259, 262, 273, 274, 277, 278, 279, 284, 317, 320, 338)
+private val INTERESTING_TAGS = setOf(
+    256, 257, 258, 259, 262, 273, 274, 277, 278, 279, 284, 317, 320, 322, 323, 324, 325, 338,
+)

@@ -5623,3 +5623,9 @@
 
 - TiffDecoder BitsPerSample改为所有样本统一8/16即可；16-bit允许RGB samples3/RGBA samples4（alpha高8位）、灰度samples2 alpha高8位；16-bit palette拒绝。wideSample按字节序读16bit；RGB分支bps2取各通道>>8；predictor2改为逐通道(x*samples+channel)读取cur/prev重建，支持samples3/4。
 - TiffCompressionTest新增decodesSixteenBitRgbWithHorizontalPredictor（Deflate RGB16两像素 ff010203/ff020304）、decodesSixteenBitRgbaSamples（0x55336699），总87→89；testDebugUnitTest(89)/assembleDebug/lintDebug通过；更新TIFF-PREVIEW/ACCEPTANCE/README/CHANGELOG；v0.429.0（versionCode 430）已发布：workflow run `50932593536` 成功；latest manifest 0.429.0（code 430，size 11886774，sha256 b86fc45d…）；bump。无新真机截图/uismoke。
+## 2026-12-22 · 第 318 轮（第 432 轮）— TIFF tiled 分块预览（v0.430.0）
+
+### 本轮完成
+
+- TiffDecoder重构decodeChunk/undoPredictor，读取322-325 tiles；有tile走tile path，每块解压+可选predictor2按tileWidth stride→裁有效边缘→copyInto整图raw；无tile仍strip path+predictor。tile尺寸上限与count/解压短校验。
+- TiffCompressionTest新增tiledGray辅助（Uncompressed little-endian 8bit gray 10entries，tag324/325 type4 arrays）及decodesTiledGrayscaleWithPartialRightAndBottomTiles（3×2/2×1 tile/4块→灰度10..60），总89→90；testDebugUnitTest(90)/assembleDebug/lintDebug通过；更新TIFF-PREVIEW/ACCEPTANCE/README/CHANGELOG；v0.430.0（versionCode 431）bump。无新真机截图/uismoke；tile+predictor2未单独单测。
