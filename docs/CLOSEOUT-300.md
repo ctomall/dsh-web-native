@@ -1,4 +1,6 @@
-# 第 300 轮收口与恢复记录（2026-12-21）
+﻿# 第 300 轮收口与恢复记录（2026-12-21）
+
+> **最新同步（第 330 轮，v0.441.0 docs-only）：** 最新已发布 **v0.440.0 / versionCode 441**（workflow `50964464359`，size 11,919,538，sha256 `4c16e4f8…`）；最新 app 代码 v0.440.0，emulator-5556 安装 **v0.440.0-debug / code441**；**95 JVM 单测**、assemble/lint 绿，`node tools\ui-smoke.mjs` → **16 PASS 行 / exit0**。goal active revision 24、roundsStarted 330、maxGoalRounds 2147483647；**原始目标未达成，仍 8 pending，勿标 complete**。以下第 300 轮内容为历史写稿；最新变更摘要见 `docs/DOCS-SYNC-330.md`，逐轮记录见 `docs/PROGRESS.md` 末尾。
 
 > 用户已于 2026-12-21 22:42 明确「解除受阻目标任务，轮数不设上限」。goal 已从 blocked(round-limit) 恢复为 active、armed，
 > revision 22，`roundsStarted=300`、`maxGoalRounds=2147483647`；本文件 + `FINAL-HANDOFF-2026-12-21.md` + README/PROGRESS 是最新接手入口。

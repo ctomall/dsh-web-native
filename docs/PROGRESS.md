@@ -5691,3 +5691,9 @@
 
 - TiffDecoder移除16-bit palette拒绝；paletteEntries=16bit65536/8bit256，ColorMap需≥3*entries；索引wideSample按字节序，RGB取三区高8位。8bit原路径不变。
 - 新TiffCompressionTest.decodesSixteenBitPaletteColorMapIndices（ShortArray196608，索引0/1→ffff0000/ff00ff00），总94→95；testDebugUnitTest(95)/assembleDebug/lintDebug通过；更新TIFF-PREVIEW/README/CHANGELOG；v0.440.0（versionCode 441）已发布：workflow run `50964464359` 成功；latest manifest 0.440.0（code 441，size 11919538，sha256 4c16e4f8…）；bump。无新真机截图/uismoke。
+## 2026-12-22 · 第 330 轮（第 443 轮）— 收口文档同步（v0.441.0，docs-only）
+
+### 本轮完成
+
+- 新增 DOCS-SYNC-330.md：最新 v0.440.0/code441 run50964464359 size11919538 sha4c16e4f8…，安装debug v0.440.0-debug/code441（本轮重装确认dumpsys），95单测、assemble/lint全部绿，安装后ui-smoke16 PASS exit0；goal active revision24 roundsStarted330 max2147483647；8 pending；v0.411→v0.440主要变更摘要与仍缺项。
+- CLOSEOUT-300/FINAL-VERIFICATION/FINAL-HANDOFF-2026-12-21各在标题下加最新同步指针，旧第300轮内容标历史；README加链接并更新当前版本v0.441.0/code442；CHANGELOG更新。无应用代码/单测改动（仍95）；v0.441.0（versionCode 442）docs-only bump。
