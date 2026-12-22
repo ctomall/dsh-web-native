@@ -6154,3 +6154,9 @@
 
 - slideNotesRels解析新增slideHyperlinkTargets Type /hyperlink Id→Target；slide主parser新增inRun/runText/runHyperlinkId，START r重置、hlinkClick取r:id、t/br同时写runText，END r匹配target→slideHyperlinks；每slide正文后notes前追加——超链接——text：target。
 - python-pptx run Example PPT link hyperlink.address https://example.org/slides +Normal text→安装含改动debug右栏dump幻灯片1正文+——超链接——Example PPT link：https://example.org/slides；截图pptx-hyperlinks-preview-1080.png；删probe重启OK；126单测/assemble/lint；ui-smoke16 PASS。新增PPTX-HYPERLINKS.md+README链接；v0.516.0（versionCode 517）已发布：workflow run `51166996052` 成功；latest manifest 0.516.0（code 517，size 11952306，sha256 a2642903…）；bump。
+## 2026-12-23 · 第 406 轮（第 519 轮）— XLSX 英文缩写月名日期（v0.517.0）
+
+### 本轮完成
+
+- xlsxFormatSerialDateTime新增monthNamePattern精确匹配三个内置code→Java d-MMM-yy/d-MMM/MMM-yy Locale.ENGLISH；其它不变。新增BuiltinAbbreviatedMonthNames测试3断言总126→127。
+- openpyxl MonthNames三个2024-01-01 numFmtId15/16/17→安装含改动debug右栏dump 1-Jan-24 | 1-Jan | Jan-24；截图xlsx-month-name-dates-1080.png；删probe重启OK；127单测/assemble/lint；ui-smoke16 PASS。更新XLSX-DATE-FORMATTING/README/CHANGELOG；v0.517.0（versionCode518）bump。

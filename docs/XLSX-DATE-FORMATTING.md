@@ -46,3 +46,11 @@
   `12:00 AM | 6:00 AM | 06:00 PM | 3:04:05 PM | 2024-01-01 3:04:05 PM`
   截图 `docs/reference/android-screens/xlsx-ampm-time-styles-1080.png`；删 Host probe（exists_after=False）重启OK；126单测、assembleDebug/lintDebug通过；`node tools\ui-smoke.mjs`→16 PASS行/exit0。
 - 限制：只识别 `AM/PM`，不专门支持 `A/P` 缩写/本地化 上午/下午/`[locale]`；hh检测是对 code 的简单 contains，引号字面量含 hh 的极端格式未处理；月名等其它日期 token 仍非完整 Excel 格式引擎。
+## v0.517.0 第 406 轮：内置英文缩写月名日期
+
+- 之前内置 numFmtId15 `d-mmm-yy`、16 `d-mmm`、17 `mmm-yy` 虽在日期映射中，但 date 输出统一 ISO yyyy-MM-dd，丢月名。本轮对这三个精确格式（忽略大小写）用 `DateTimeFormatter` pattern d-MMM-yy / d-MMM / MMM-yy + Locale.ENGLISH；其它日期/时间/AMPM/1904/累计时长路径不变。原日期输出约定对这三个内置格式例外。
+- 单测新增 `formatsBuiltinAbbreviatedMonthNames`（1-Jan-24、1-Jan、Jan-24），**总单测126→127**。
+- 真机：openpyxl MonthNames 表三个2024-01-01，styles.xml cellXfs numFmtId=15/16/17 →安装 build→右栏 dump：
+  `—— 工作表 MonthNames ——\n1-Jan-24 | 1-Jan | Jan-24`
+  截图 `docs/reference/android-screens/xlsx-month-name-dates-1080.png`；删 Host probe（exists_after=False）重启OK；127单测、assembleDebug/lintDebug通过；`node tools\ui-smoke.mjs`→16 PASS行/exit0。
+- 限制：仅三个精确内置缩写月名格式，不泛化 custom 中的 mmm/ddd、月份全名、大小写/本地化月名、分隔符或 AM/PM 组合；这些仍走原 ISO 日期+时间近似或原路径。

@@ -88,6 +88,13 @@ class SpreadsheetRefTest {
     }
 
     @Test
+    fun formatsBuiltinAbbreviatedMonthNames() {
+        assertEquals("1-Jan-24", xlsxFormatSerialDateTime(45292.0, "d-mmm-yy"))
+        assertEquals("1-Jan", xlsxFormatSerialDateTime(45292.0, "d-mmm"))
+        assertEquals("Jan-24", xlsxFormatSerialDateTime(45292.0, "mmm-yy"))
+    }
+
+    @Test
     fun formatsPercentGroupedCurrencyAndPlainDecimals() {
         assertEquals("25.00%", xlsxFormatStyledNumber("0.25", "0.00%"))
         assertEquals("50.0%", xlsxFormatStyledNumber("0.5", "0.0%"))
