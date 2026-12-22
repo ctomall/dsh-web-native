@@ -3,7 +3,7 @@
 用 Kotlin + Jetpack Compose 原生复刻 DSH 网页手机版（基准版本 0.3.0-rc.4）的全部页面、视觉与交互动效。
 不是 WebView 套壳；不改动 `dsh-mobile-src`（Whaleness）与 DSH 安装目录。
 
-## 当前状态（v0.492.0，第 381 轮）
+## 当前状态（v0.493.0，第 382 轮）
 
 - 独立 Kotlin + Jetpack Compose 原生工程（AGP 8.7.3 / Kotlin 2.0.21 / Compose BOM 2024.12.01 / compileSdk 36 / minSdk 26），不是 WebView；不改 DSH 安装目录或 dsh-mobile-src。
 - 已实现：Chat 真实时间线（session/list→projections→page 分页、手动加载更早）、Markdown、错误块、工具调用详情卡（过程摘要「N 项 ›」→ dialog 看参数/结果/失败，可展开收起）、GoalBar/StatsDock（phase+activation 标签、暂停/恢复、编辑含 maxGoalRounds、清除、防连点）、Composer（发送/Stop/草稿/复制、@ 提及选择器：fileReferences/list + sessionReferenceResolver/candidates、/ 指令选择器 commands/list、附件上传 fileUploads/upload → session/prompt file receipt（图片走 inline image）、commands/execute 发送 / 指令、draft mention/slash 高亮）、权限与模型菜单、更多菜单（Markdown/Session ID 复制、Session 日志导出、fork 分支会话（含完成行「分支」atSeq 精确裁切）、反馈）、session/follow WS 实时事件 + 退避重连、Home 新会话发送、模式→agentPreset、真实工作区 baseline + workspace/follow 持续增量（置顶/归档外部变更实时）与 cwd 选择、本地会话/模式/工作区恢复。
@@ -134,6 +134,7 @@ python .\tools\compare_screens.py `
 - `docs/DOCX-TABLE-PREVIEW.md`：DOCX顶层表格按行输出单元格以「|」连接（v0.456.0 真机2×2表 A1/B1/A2/B2+截图）
 - `docs/DOCX-COMMENTS-PREVIEW.md`：DOCX word/comments.xml 解析作者+评论文本追加「—— 批注 ——」区，commentReference 原位显示 [批注id] 与文末编号对应（v0.486/v0.489 真机+截图）
 - `docs/DOCX-NOTES-PREVIEW.md`：DOCX footnotes/endnotes.xml 可选part提取脚注/尾注文本、跳过separator，正文 footnoteReference/endnoteReference 显示 [id]（v0.487–488 真机+截图）
+- `docs/DOCX-HEADER-FOOTER-PREVIEW.md`：DOCX headerN/footerN 可选part按编号提取页眉/页脚文本追加对应区（v0.493.0 真机+截图）
 - `docs/PPTX-PREVIEW.md`：文件预览 PPTX 幻灯片文本提取（v0.168.0）
 - `docs/PPTX-TABLE-PREVIEW.md`：PPTX顶层表格按行输出单元格以「|」连接、单元格多段落空格合并（v0.457.0 真机2×3表+截图）
 - `docs/PPTX-SPEAKER-NOTES.md`：PPTX经slide rels提取notesSlide文本，body之外的页码占位跳过（v0.467.0 真机两行备注+截图）

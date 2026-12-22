@@ -777,14 +777,23 @@ private fun WorkspaceFilePreview(
                 var commentsBytes: ByteArray? = null
                 var footnotesBytes: ByteArray? = null
                 var endnotesBytes: ByteArray? = null
+                val headerParts = mutableListOf<Pair<String, ByteArray>>()
+                val footerParts = mutableListOf<Pair<String, ByteArray>>()
                 ZipInputStream(ByteArrayInputStream(file.data)).use { zip ->
                     while (true) {
                         val entry = zip.nextEntry ?: break
-                        when (entry.name.replace('\\', '/')) {
+                        val entryName = entry.name.replace('\\', '/')
+                        when (entryName) {
                             "word/document.xml" -> documentBytes = zip.readBytes()
                             "word/comments.xml" -> commentsBytes = zip.readBytes()
                             "word/footnotes.xml" -> footnotesBytes = zip.readBytes()
                             "word/endnotes.xml" -> endnotesBytes = zip.readBytes()
+                            else -> when {
+                                Regex("word/header\\d+\\.xml").matches(entryName) ->
+                                    headerParts.add(entryName to zip.readBytes())
+                                Regex("word/footer\\d+\\.xml").matches(entryName) ->
+                                    footerParts.add(entryName to zip.readBytes())
+                            }
                         }
                     }
                 }
@@ -991,6 +1000,48 @@ private fun WorkspaceFilePreview(
                         // A malformed optional notes part must not hide the document text.
                     }
                 }
+                fun appendHeaderFooter(title: String, parts: List<Pair<String, ByteArray>>) {
+                    val texts = mutableListOf<String>()
+                    for ((_, bytes) in parts.sortedBy {
+                        val file = it.first.substringAfterLast('/')
+                        file.removePrefix("header").removePrefix("footer").substringBefore('.').toIntOrNull() ?: Int.MAX_VALUE
+                    }) {
+                        try {
+                            val partParser = Xml.newPullParser()
+                            partParser.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, false)
+                            partParser.setInput(ByteArrayInputStream(bytes), "UTF-8")
+                            var partEvent = partParser.eventType
+                            val text = StringBuilder()
+                            while (partEvent != XmlPullParser.END_DOCUMENT) {
+                                val localName = partParser.name?.substringAfter(':')
+                                if (partEvent == XmlPullParser.START_TAG) {
+                                    when (localName) {
+                                        "t" -> {
+                                            text.append(partParser.nextText())
+                                            partEvent = partParser.eventType
+                                        }
+                                        "tab" -> text.append('\t')
+                                        "br", "cr" -> text.append('\n')
+                                    }
+                                } else if (partEvent == XmlPullParser.END_TAG && localName == "p" && text.isNotEmpty()) {
+                                    text.append('\n')
+                                }
+                                partEvent = partParser.next()
+                            }
+                            val value = text.toString().trim()
+                            if (value.isNotEmpty()) texts.add(value)
+                        } catch (_: Throwable) {
+                            // Optional header/footer XML must not hide the body.
+                        }
+                    }
+                    if (texts.isNotEmpty()) {
+                        val base = extracted.toString().trimEnd('\n')
+                        extracted.setLength(0)
+                        extracted.append(base).append("\n\n—— $title ——\n").append(texts.joinToString("\n"))
+                    }
+                }
+                appendHeaderFooter("页眉", headerParts)
+                appendHeaderFooter("页脚", footerParts)
                 appendNoteSection("脚注", footnotesBytes, "footnote")
                 appendNoteSection("尾注", endnotesBytes, "endnote")
                 loadedText = extracted.toString().trimEnd('\n')

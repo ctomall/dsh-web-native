@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.493.0 — 2026-12-22
+
+- DOCX页眉页脚：ZIP收集word/headerN.xml/footerN.xml optional parts，编号排序，appendHeaderFooter解析w:t/tab/br/cr/p，正文/批注后脚注前追加——页眉——/——页脚——；空part/畸形catch；真机python-docx设置header/footer→dump正文+两区文本+截图docx-header-footer-preview-1080；123单测/lint，ui-smoke16 PASS。
+
 ## v0.492.0 — 2026-12-22
 
 - 暗色走查+UI smoke稳定性：系统dark走查最新命令时间线/设置权限行/Full access dialog（3截图，首次dark启动空屏等6s后有效）；修复automation首次tap被侧栏动画吞掉：sleep650→900+waitForDumpAll(自动化任务/新建/已开启/已暂停,5s)+缺新建重tap一次等10s，连续两次UI-SMOKE PASSED16行；123单测/lint不变。

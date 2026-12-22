@@ -6009,3 +6009,9 @@
 - cmd uimode night yes：首次dark启动慢，初截图深色空屏15KB→等6s后dump OK+6条已执行/permission+当前工作区内修改，重截dark-chat-command-timeline-1080(328448B)。设置dark-settings-permission-row-1080(171568B)显示默认权限行；默认权限下拉→完全权限→dark-full-access-risk-dialog-1080(232295B) dump title/正文/已了解风险/按钮，未勾选取消未写Host。night no重启14s OK工作区内修改。
 - 恢复后ui-smoke连续两次FAIL automation missing新建/已开启/已暂停，其它PASS；手动重放dump侧栏仍开，补tap220450进入自动化页正常。修改tools/ui-smoke.mjs automation：sleep650→900；waitForDumpAll4needles5000；缺新建重tap200450一次再等10000；之后check。连续两次完整16 PASS/exit0；123单测/assemble/lint不变。
 - 新增DARK-ACCEPTANCE-2026-12-22-LATEST.md+README链接；UI-SMOKE-PLUGIN-WAIT.md追加；v0.492.0（versionCode 493）已发布：workflow run `51095423383` 成功；latest manifest 0.492.0（code 493，size 11952310，sha256 c3fd1450…）；bump。
+## 2026-12-22 · 第 382 轮（第 495 轮）— DOCX 页眉/页脚文本预览（v0.493.0）
+
+### 本轮完成
+
+- DOCX ZIP扫描新增headerParts/footerParts收集word/headerN.xml、footerN.xml；编号排序修复removePrefix；本地appendHeaderFooter解析w:t/tab/br/cr/p，保留多段，trim空跳过，畸形part catch；正文/批注后脚注前追加——页眉——/——页脚——。
+- 真机python-docx设置header Quarterly report header/footer Confidential footer+正文→右栏打开dump正文+页眉区+页脚区；截图docx-header-footer-preview-1080.png；删probe重启OK；123单测/assemble/lint；ui-smoke16 PASS。新增DOCX-HEADER-FOOTER-PREVIEW.md+README链接；v0.493.0（versionCode494）bump。
