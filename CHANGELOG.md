@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.491.0 — 2026-12-22
+
+- Host命令pending行：command/run在commandLines登记后追加ProcessDone「正在执行 /permission …」；done用commandId作为item id，有pending则原地替换成功/Error，无pending才append；历史重建仍每条最终命令一行不重复。真机OK历史6条已完成命令dump各一行无重复；ui-smoke16 PASS，123单测/lint不变。
+
 ## v0.490.0 — 2026-12-22
 
 - 权限切换对账：命令成功后调用sessionProjections读回实际permission并log ReadOnly/WorkspaceWrite/FullAccess，仍同会话同mode且actual不同则更新UI；projection刷新异常独立捕获不误报命令失败；真机workspace-write→read-only→workspace-write log两条命令+两条projection结果、dump正确；ui-smoke16 PASS，123单测/lint不变。

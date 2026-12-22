@@ -5996,3 +5996,9 @@
 
 - ChatScreen权限命令成功后独立try sessionProjections(sessionId)，permissionModeFromWire(actual) log "permission projection after command: ReadOnly/WorkspaceWrite/FullAccess"；若ui仍同session同mode且actual!=mode则selectPermission(actual)对账；projection异常只log不误报command失败。
 - 真机OK workspace-write→菜单仅可查看→log command ok read-only+permission projection ReadOnly，dump当前仅可查看+新增已执行历史；再选工作区内修改→log command ok+projection WorkspaceWrite，dump当前工作区内修改；重启OK；ui-smoke16 PASS；123单测/assemble/lint；更新CURRENT-PERMISSION-COMMAND/README/CHANGELOG；v0.490.0（versionCode 491）已发布：workflow run `51087796473` 成功；latest manifest 0.490.0（code 491，size 11952306，sha256 5166d0e0…）；bump。
+## 2026-12-22 · 第 380 轮（第 493 轮）— Host command/run pending 行与 done 原地替换（v0.491.0）
+
+### 本轮完成
+
+- DshHistoryMapper：command/run记录line后若无同id行追加ProcessDone「正在执行 line…」id=history-command-commandId gap12；command/done itemId优先commandId（空回退seq），indexOfFirst同id有则替换为成功「已执行…·text」或Error「命令失败」，否则append。防止同一次重建重复。无新动画/spinner。
+- 真机安装含改动debug重启OK→dump六条已完成/permission各一条无pending无重复；ui-smoke16 PASS；123单测/assemble/lint。未能捕获真机瞬时pending（命令快无慢命令）。更新COMMAND-TIMELINE/README/CHANGELOG；v0.491.0（versionCode492）bump。

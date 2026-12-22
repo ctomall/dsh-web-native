@@ -46,7 +46,16 @@ fun buildTimelineFromHistory(records: List<DshHistoryRecord>): List<ChatTimeline
                     val id = data.optString("commandId")
                     val name = data.optString("name")
                     if (id.isNotBlank() && name.isNotBlank()) {
-                        commandLines[id] = "/$name${data.optString("args")}"
+                        val line = "/$name${data.optString("args")}"
+                        commandLines[id] = line
+                        val itemId = "history-command-$id"
+                        if (result.none { it.id == itemId }) {
+                            result += ChatTimelineItem.ProcessDone(
+                                id = itemId,
+                                label = "正在执行 $line…",
+                                gapBefore = 12.dp,
+                            )
+                        }
                     }
                 }
                 "command/done" -> {
@@ -55,20 +64,23 @@ fun buildTimelineFromHistory(records: List<DshHistoryRecord>): List<ChatTimeline
                     val line = commandLines.remove(id) ?: "命令"
                     val text = data.optString("text")
                     val success = data.optString("kind") == "success"
-                    if (success) {
-                        result += ChatTimelineItem.ProcessDone(
-                            id = "history-command-${sorted[i].seq}",
+                    val itemId = if (id.isNotBlank()) "history-command-$id" else "history-command-${sorted[i].seq}"
+                    val doneItem: ChatTimelineItem = if (success) {
+                        ChatTimelineItem.ProcessDone(
+                            id = itemId,
                             label = "已执行 $line" + if (text.isNotBlank()) " · $text" else "",
                             gapBefore = 12.dp,
                         )
                     } else {
-                        result += ChatTimelineItem.Error(
-                            id = "history-command-${sorted[i].seq}",
+                        ChatTimelineItem.Error(
+                            id = itemId,
                             title = "命令失败",
                             message = text.ifBlank { "$line 执行失败" },
                             gapBefore = 12.dp,
                         )
                     }
+                    val pendingIndex = result.indexOfFirst { it.id == itemId }
+                    if (pendingIndex >= 0) result[pendingIndex] = doneItem else result += doneItem
                 }
             }
             i++
