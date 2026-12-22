@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.469.0 — 2026-12-22
+
+- 修复归档当前会话后仍停留在归档空白、重启重开：ChatUiState.afterArchivingSession归档成功后选下一个非归档活跃会话/无则清selection回Home；2新单测总113→115；真机归档session-64db…→auto选Imported auto-refresh probe(session591445…)且重启保持；ui-smoke16 PASS。
+
 ## v0.468.0 — 2026-12-22
 
 - XLSX数字格式：按分号拆正/负/零/文本分区，负数用第二分区（-或括号会计如($1,234.50)），零用第三分区字面量（-、Zero），[$$-409]货币前缀/后缀定位修复；1新单测总112→113；真机六格dump正确+截图；ui-smoke16 PASS。

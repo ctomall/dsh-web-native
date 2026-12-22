@@ -1392,9 +1392,8 @@ fun ChatScreen(
                             archivedSessionIds = ids
                             Log.i("DshWorkspace", "workspace/${if (archive) "archiveSession" else "unarchiveSession"} ok: $id archived=${ids.size}")
                             if (archive) {
-                                ui = ui.copy(
-                                    sessions = ui.sessions.map { if (it.sessionId == id) it.copy(running = false) else it },
-                                )
+                                ui = ui.afterArchivingSession(id, ids)
+                                Log.i("DshWorkspace", "archive session selection: ${ui.selectedSessionId ?: "<home>"} screen=${ui.screen}")
                             }
                         } catch (t: Throwable) {
             if (t is kotlinx.coroutines.CancellationException) { throw t }

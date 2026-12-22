@@ -5862,3 +5862,10 @@
 
 - SpreadsheetRef新增xlsxSplitFormatSections（引号/方括号感知拆正负零文本），xlsxFormatNumberSection重写：负数用第二分区/显式-或括号、零用第三分区字面量（"-"→-、"Zero"→Zero）、自动负号仅第一分区且值为负；货币索引在clean pattern定位修复括号会计后缀误判，[$$-409]前缀正常。
 - 新增1条SpreadsheetRefTest（会计正/负/零，百分比负分区，Zero分区）总112→113；首轮会计负值得到(1,234.50 $)，修符号定位后($1,234.50)。真机openpyxl xlsxnegprobe六格→dump $1,234.50 | ($1,234.50) | - | -25.00% | Zero | $12.30；截图xlsx-negative-sections-1080.png；删probe重启OK；113单测/assemble/lint；ui-smoke16 PASS。更新XLSX-NUMBER-FORMATS/README/CHANGELOG；v0.468.0（versionCode 469）已发布：workflow run `51035832280` 成功；latest manifest 0.468.0（code 469，size 11935926，sha256 384cda78…）；bump。
+## 2026-12-22 · 第 358 轮（第 471 轮）— 归档当前会话后自动切换（v0.469.0）
+
+### 本轮完成
+
+- 端到端验证工作区选新任务：新建临时dsh-target-probe dir→侧栏加workspace baseline8→9→选erp再点probe行log sidebar selected→点新会话 log session/create ok session-8d11a550… workspace=dsh-target-probe cwd=C:\…\dsh-target-probe；归档该新会话、delete workspace baseline回8、删空目录exists False。发现归档当前后selected仍归档id，重启打开空白且ui-smoke失败。
+- 修复ChatUiState.afterArchivingSession(id,archivedIds)：标记running false；若选中则选下一个非归档会话selectSession，未选中保持；无候选清selected/title/timeline/history/projection/goal并openHome。ChatScreen onSetArchived改调并log archive session selection。新增2条ChatUiStateTest总113→115。
+- 真机装含改动debug→选可弃空白session-64db…→归档→log archiveSession ok archived10、archive session selection:59144580… screenChat、session/page records13，标题Imported auto-refresh probe；force-stop重启仍591445…不重开归档。手动选OK重启，ui-smoke第一次插件列表瞬时未加载失败→重跑16 PASS exit0。新增ARCHIVE-ACTIVE-SESSION.md+README链接；v0.469.0（versionCode470）bump。

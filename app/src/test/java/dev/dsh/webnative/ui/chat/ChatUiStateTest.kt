@@ -7,6 +7,11 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
+private fun archivedTestSummary(id: String, title: String) = DshSessionSummary(
+    sessionId = id, title = title, cwd = null, updatedAt = 0, running = false,
+    blank = false, agentPreset = null, goalObjective = null,
+)
+
 class ChatUiStateTest {
     @Test
     fun typingEnablesSendAndKeepsText() {
@@ -243,5 +248,31 @@ class ChatUiStateTest {
         assertTrue(adopted.timeline.isEmpty())
         assertEquals(null, adopted.goalObjective)
         assertFalse(adopted.historyLoading)
+    }
+
+    @Test
+    fun archivingSelectedSessionMovesToNextActiveSession() {
+        val sessions = listOf(archivedTestSummary("a", "会话 A"), archivedTestSummary("b", "会话 B"), archivedTestSummary("c", "会话 C"))
+        val state = ChatUiState(sessions = sessions, selectedSessionId = "b", title = "会话 B")
+        val next = state.afterArchivingSession("b", listOf("a", "b"))
+        assertEquals("c", next.selectedSessionId)
+        assertEquals("会话 C", next.title)
+        assertTrue(next.timeline.isEmpty())
+        assertFalse(next.sidebarOpen)
+        assertFalse(next.sessions.first { it.sessionId == "b" }.running)
+    }
+
+    @Test
+    fun archivingNonSelectedSessionKeepsSelectionAndArchivingLastReturnsHome() {
+        val sessions = listOf(archivedTestSummary("a", "会话 A"), archivedTestSummary("b", "会话 B"))
+        val state = ChatUiState(sessions = sessions, selectedSessionId = "a", title = "会话 A")
+        val untouched = state.afterArchivingSession("b", listOf("b"))
+        assertEquals("a", untouched.selectedSessionId)
+        assertEquals("会话 A", untouched.title)
+        val last = state.afterArchivingSession("a", listOf("a", "b"))
+        assertEquals(null, last.selectedSessionId)
+        assertEquals("", last.title)
+        assertTrue(last.timeline.isEmpty())
+        assertFalse(last.historyLoading)
     }
 }

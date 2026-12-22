@@ -214,6 +214,33 @@ data class ChatUiState(
     }
 
     /**
+     * Mark the archived session stopped and, when it was active, move to the
+     * next non-archived session (or Home when none remain). This prevents the
+     * persisted selection from reopening an archived blank conversation.
+     */
+    fun afterArchivingSession(sessionId: String, archivedIds: List<String>): ChatUiState {
+        val updatedSessions = sessions.map {
+            if (it.sessionId == sessionId) it.copy(running = false) else it
+        }
+        val without = copy(sessions = updatedSessions)
+        if (selectedSessionId != sessionId) return without
+        val nextId = updatedSessions.firstOrNull {
+            it.sessionId != sessionId && it.sessionId !in archivedIds
+        }?.sessionId
+        if (nextId != null) return without.selectSession(nextId)
+        return without.copy(
+            selectedSessionId = null,
+            title = "",
+            timeline = emptyList(),
+            historyRecords = emptyList(),
+            historyLoading = false,
+            historyError = null,
+            projection = null,
+            goalObjective = null,
+        ).openHome()
+    }
+
+    /**
      * Adopt a session list fetched by the host. When the selection changes,
      * drop any old (or SampleChat) timeline, projection, model and goal before
      * the selected session's real history is loaded.
