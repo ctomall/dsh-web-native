@@ -6100,4 +6100,4 @@
 ### 本轮完成
 
 - XLSX sheetHyperlinks Triple(ref,target,display)，START hyperlink读display；区块行A1：target若非空加（显示：label），无display原输出不变。
-- openpyxl DisplayLinks A1 hyperlink后手工删cell文本并添display Guide link→装含改动debug右栏dump 工作表行 | Plain + A1：https://example.org/guide（显示：Guide link）；截图xlsx-hyperlink-display-label-1080.png；删probe重启OK；126单测/assemble/lint；ui-smoke16 PASS。更新XLSX-HYPERLINKS/README/CHANGELOG；v0.507.0（versionCode508）bump。
+- openpyxl DisplayLinks A1 hyperlink后手工删cell文本并添display Guide link→装含改动debug右栏dump 工作表行 | Plain + A1：https://example.org/guide（显示：Guide link）；截图xlsx-hyperlink-display-label-1080.png；删probe重启OK；126单测/assemble/lint；ui-smoke16 PASS。更新XLSX-HYPERLINKS/README/CHANGELOG；v0.507.0（versionCode 508）已发布：workflow run `51143445610` 成功；latest manifest 0.507.0（code 508，size 11952306，sha256 744b2707…）；bump。
