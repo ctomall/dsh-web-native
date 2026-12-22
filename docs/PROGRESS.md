@@ -5904,4 +5904,4 @@
 ### 本轮完成
 
 - 新增SpreadsheetRef.xlsxFormatTextSection(text,formatCode)：sections>=4取第4；sections==1且含@取唯一；引号内字面量输出、@替换text、去[]/_/*、反斜线转义；解析对s/inlineStr/str显示应用，numeric仍日期/数字路径。
-- 新增1条SpreadsheetRefTest（N/A四分区、Text:@四分区/单分区、General null、空第四null）总119→120。首轮General预期hello误，实际null不改写修正。真机openpyxl xlsxtextfmtprobe A1四分区N/A B1单分区"Text: "@ C普通 D@→初版B仍hello，发现未支持单分区@，补后重装dump N/A | Text: hello | hello | hello；截图xlsx-text-section-formats-1080.png；删probe重启OK；120单测/assemble/lint；ui-smoke16 PASS。更新XLSX-NUMBER-FORMATS/README/CHANGELOG；v0.475.0（versionCode476）bump。
+- 新增1条SpreadsheetRefTest（N/A四分区、Text:@四分区/单分区、General null、空第四null）总119→120。首轮General预期hello误，实际null不改写修正。真机openpyxl xlsxtextfmtprobe A1四分区N/A B1单分区"Text: "@ C普通 D@→初版B仍hello，发现未支持单分区@，补后重装dump N/A | Text: hello | hello | hello；截图xlsx-text-section-formats-1080.png；删probe重启OK；120单测/assemble/lint；ui-smoke16 PASS。更新XLSX-NUMBER-FORMATS/README/CHANGELOG；v0.475.0（versionCode 476）已发布：workflow run `51052933455` 成功；latest manifest 0.475.0（code 476，size 11935926，sha256 a96e0096…）；bump。
