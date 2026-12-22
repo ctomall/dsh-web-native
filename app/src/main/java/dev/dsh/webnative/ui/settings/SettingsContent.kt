@@ -70,6 +70,8 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -1415,6 +1417,7 @@ private fun PreferenceRow(
                     options.forEach { choice ->
                         DropdownMenuItem(
                             text = { Text(choice.label, color = DshColors.labelPrimary, fontSize = 13.sp) },
+                            modifier = Modifier.semantics { selected = choice.label == value },
                             onClick = {
                                 expanded = false
                                 onOptionSelect(choice.value)

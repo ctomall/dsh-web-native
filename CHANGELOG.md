@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.511.0 — 2026-12-23
+
+- 设置下拉选项语义：DropdownMenuItem modifier semantics { selected = choice.label==value }；真机默认权限下拉父节点仅可查看checkable true/checked false、工作区内修改checked true、完全权限checked false+截图settings-dropdown-checked-semantics-1080；Back未选择；ui-smoke16 PASS，126单测/lint。
+
 ## v0.510.0 — 2026-12-23
 
 - DOCX批注元数据：commentsParser读w:initials/w:date，输出作者后（AL，2026-12-22T19:28:33Z）；无则旧格式；真机python-docx Alice AL date note→dump[批注0] Alice（AL，2026-12-22T19:28:33Z）：note+截图docx-comment-metadata-1080；126单测/lint，ui-smoke16 PASS。

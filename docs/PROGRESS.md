@@ -6119,3 +6119,9 @@
 
 - commentsParser START comment新增commentInitials/commentDate读取（带前缀/无前缀）；输出作者+（initials，date）+：文本，无元数据旧格式。正文锚点[批注id]保持。
 - python-docx add_comment Alice initials AL date2026-12-22T19:28:33Z→含改动debug右栏dump hello[批注0]+——批注——+[批注0] Alice（AL，2026-…Z）：note；截图docx-comment-metadata-1080.png；删probe重启OK；126单测/assemble/lint；ui-smoke16 PASS。更新DOCX-COMMENTS-PREVIEW/README/CHANGELOG；v0.510.0（versionCode 511）已发布：workflow run `51150635026` 成功；latest manifest 0.510.0（code 511，size 11952306，sha256 7552b995…）；bump。
+## 2026-12-23 · 第 400 轮（第 513 轮）— 设置下拉当前选项语义（v0.511.0）
+
+### 本轮完成
+
+- SettingsContent DropdownMenuItem加modifier=Modifier.semantics{selected=choice.label==value}; import semantics/selected。onClick不变。
+- 真机含改动debug重启→设置通用→点默认权限下拉→dump仅可查看parent checkable=true checked=false、工作区内修改checked=true、完全权限checked=false；截图settings-dropdown-checked-semantics-1080.png；Back关闭未选未写Host；重启OK；ui-smoke16 PASS；126单测/assemble/lint。更新SETTINGS-A11Y/README/CHANGELOG；v0.511.0（versionCode512）bump。
