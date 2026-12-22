@@ -86,12 +86,12 @@ private fun parseTiff(data: ByteArray): TiffImage {
     val bytesPerSample = if (bits[0] == 16L) 2 else 1
     val photometric = tags[262]?.firstOrNull()?.toInt() ?: 1
     require(photometric in 0..3) { "unsupported photometric" }
-    if (bytesPerSample == 2) require(photometric != 3) { "16-bit palette TIFF unsupported" }
     if (photometric == 2) require(samples == 3 || samples == 4) { "RGB needs 3/4 samples" }
     if (photometric == 3) require(samples == 1) { "palette TIFF needs one sample" }
+    val paletteEntries = if (bytesPerSample == 2) 65_536 else 256
     val colorMap = if (photometric == 3) {
         val map = tags[320] ?: error("palette TIFF missing ColorMap")
-        require(map.size >= 768) { "palette TIFF ColorMap too short" }
+        require(map.size >= paletteEntries * 3) { "palette TIFF ColorMap too short" }
         map
     } else null
     val planar = tags[284]?.firstOrNull()?.toInt() ?: 1
@@ -214,10 +214,10 @@ private fun parseTiff(data: ByteArray): TiffImage {
                 a = if (samples == 4) raw[o + 3].toInt() and 0xff else 0xff
             }
         } else if (colorMap != null) {
-            val index = raw[o].toInt() and 0xff
+            val index = if (bytesPerSample == 2) wideSample(o) else raw[o].toInt() and 0xff
             r = (colorMap[index].toInt() and 0xffff) ushr 8
-            g = (colorMap[256 + index].toInt() and 0xffff) ushr 8
-            b = (colorMap[512 + index].toInt() and 0xffff) ushr 8
+            g = (colorMap[paletteEntries + index].toInt() and 0xffff) ushr 8
+            b = (colorMap[paletteEntries * 2 + index].toInt() and 0xffff) ushr 8
             a = 0xff
         } else {
             val sample = if (bytesPerSample == 2) wideSample(o) ushr 8 else raw[o].toInt() and 0xff

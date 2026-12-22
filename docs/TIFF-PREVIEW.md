@@ -96,3 +96,9 @@
 - `TiffCompressionTest.tiledGray` 增加可选 predictor；编码每块每行局部左差分（边缘 padding 也按原值0参与差分），IFD追加 tag317。
 - 新 `decodesTiledGrayscaleWithHorizontalPredictorResetPerTileRow`：3×2/2×1 tile共4块，每块行首重置；重建后与未预测的 ARGB 0a/14/1e/28/32/3c 完全一致。总单测 **93→94**。
 - 验证：JVM 94单测/assembleDebug/lintDebug通过；无新真机截图；仍缺 tiled+16bit边缘组合真机、JPEG/CMYK/多页。
+## 第 329 轮：16-bit palette ColorMap（v0.440.0）
+
+- `TiffDecoder` 支持 BitsPerSample=16、photometric=3、samples=1 的 palette TIFF：paletteEntries=65536，ColorMap 需 ≥3×65536 个 16-bit 值；按 wideSample 读 16-bit 索引（文件字节序），RGB 分别取 `[index]`、`[65536+index]`、`[2*65536+index]`，各取高8位。
+- 8-bit palette 保持 256 项/原索引；16-bit RGB/灰度/alpha与原 predictor2路径不变。
+- 新 `TiffCompressionTest.decodesSixteenBitPaletteColorMapIndices`：65536×3 ColorMap，索引0/1→红/绿，总单测 **94→95**。
+- 验证：JVM 95单测/assembleDebug/lintDebug通过；无新真机截图；仍缺 float/JPEG/CMYK/多页。

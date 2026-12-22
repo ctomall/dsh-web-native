@@ -5685,3 +5685,9 @@
 
 - SettingsContent.ModelEntryRow外包Column+expanded remember(name)，chevron clickable{}→切换expanded/旋转/DESC展开收起模型name；展开显示「模型 ID：name · 提供商：deepseek-official · 已启用/停用」；删除按钮/onDelete不变。
 - 真机：安装含改动debug→设置→模型→deepseek-flash chevron@[853,1101]→dump DESC收起模型/模型ID提供商已启用；截图settings-model-row-expanded-1080.png；再点折叠DESC展开模型且详情消失；重启回OK；ui-smoke16 PASS。94单测/assemble/lint；新增MODEL-ROW-DETAILS.md+README链接；v0.439.0（versionCode 440）已发布：workflow run `50963352309` 成功；latest manifest 0.439.0（code 440，size 11919542，sha256 c1789e9f…）；bump。
+## 2026-12-22 · 第 329 轮（第 442 轮）— TIFF 16-bit palette ColorMap（v0.440.0）
+
+### 本轮完成
+
+- TiffDecoder移除16-bit palette拒绝；paletteEntries=16bit65536/8bit256，ColorMap需≥3*entries；索引wideSample按字节序，RGB取三区高8位。8bit原路径不变。
+- 新TiffCompressionTest.decodesSixteenBitPaletteColorMapIndices（ShortArray196608，索引0/1→ffff0000/ff00ff00），总94→95；testDebugUnitTest(95)/assembleDebug/lintDebug通过；更新TIFF-PREVIEW/README/CHANGELOG；v0.440.0（versionCode 441）bump。无新真机截图/uismoke。

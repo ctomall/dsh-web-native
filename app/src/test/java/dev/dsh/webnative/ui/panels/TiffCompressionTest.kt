@@ -175,6 +175,21 @@ class TiffCompressionTest {
     }
 
     @Test
+    fun decodesSixteenBitPaletteColorMapIndices() {
+        val colorMap = ShortArray(65_536 * 3)
+        colorMap[0] = 0xffff.toShort()
+        colorMap[65_536 + 1] = 0xffff.toShort()
+        val image = decodeTiffArgb(
+            tiff(
+                1, byteArrayOf(0, 0, 1, 0), width = 2, photometric = 3, samples = 1,
+                colorMap = colorMap, bitDepth = 16,
+            ),
+        )
+        assertNotNull(image)
+        assertArrayEquals(intArrayOf(0xffff0000.toInt(), 0xff00ff00.toInt()), image!!.pixels)
+    }
+
+    @Test
     fun unpremultipliesAssociatedAlphaButKeepsUnassociatedSamples() {
         // Premultiplied original (51,102,153,85) -> stored (17,34,51,85).
         val premultiplied = byteArrayOf(17, 34, 51, 85)
