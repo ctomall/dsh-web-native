@@ -6035,3 +6035,9 @@
 
 - xlsxFormatSerialDateTime在日期/1904前识别[bracket h/m/s]→xlsxFormatElapsedSerial：totalSeconds round serial*86400，[h]总小时:mm[:ss]、[m]总分钟[:ss]、[s]总秒；hasSeconds取xlsxDateFormatLetters。xlsxDateFormatCode加elapsed token matcher避免[s]被过滤raw。新增累计时长测试1条+code断言总124→125。
 - openpyxl Durations A1 1.5 [h]:mm:ss(builtin46), B1 1.5208333333 [h]:mm, C1 .0625 [m]:ss, D1 .0625 [s]→首轮D raw0.0625；修dateCode后重装dump36:00:00 | 36:30 | 90:00 | 5400；截图xlsx-elapsed-durations-1080.png；删probe重启OK；125单测/lint，ui-smoke16；v0.496.0（versionCode 497）已发布：workflow run `51109403205` 成功；latest manifest 0.496.0（code 497，size 11952310，sha256 18cd5108…）；bump。
+## 2026-12-23 · 第 386 轮（第 499 轮）— Full access 确认框无障碍语义（v0.497.0）
+
+### 本轮完成
+
+- FullAccessConfirmDialog：风险行clickable→toggleable(value, Role.Checkbox)，取消/启用clickable role Button，确认enabled=false/unchecked。
+- 真机dump：未勾选可点击节点bounds[162,1241][918,1367] checkable=true checked=false enabled=true；确认按钮[642,1360][918,1486] enabled=false；取消enabledtrue。tap450,1300→checked=true/确认enabled=true；截图settings-full-access-acknowledged-1080.png；tap558,1423取消未确认，重启OK；125单测/assemble/lint；ui-smoke16 PASS。更新FULL-ACCESS-CONFIRM/README/CHANGELOG；v0.497.0（versionCode498）bump。

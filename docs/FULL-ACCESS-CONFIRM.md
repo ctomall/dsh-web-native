@@ -23,3 +23,13 @@
   - 直接只读查询 Host `session/list`：OK `permissions.currentValue=danger-full-access`、`asOfSeq=219`（确认不是本地假状态）。
   - 再次从权限菜单选「工作区内修改」（无需风险确认）→ log `commands/execute ok: /permission workspace-write session=session-57eb4fe0-…`；dump 当前工作区内修改并出现新命令历史行；Host 读回 `permissions.currentValue=workspace-write`、`asOfSeq=225`，已恢复非高风险权限。
 - `node tools\ui-smoke.mjs`→16 PASS行/exit0；123 单测、app 代码未改（docs-only，versionCode 486）。
+## v0.497.0 第 386 轮：Full access 确认框的无障碍语义
+
+- v0.480 的确认行只是普通 `clickable` 文本，uiautomator/屏幕阅读器只看到可点击，不知道是复选框；禁用按钮也只有文字变灰。本轮给 `FullAccessConfirmDialog` 加显式语义：
+  - 风险确认行用 `Modifier.toggleable(value=acknowledged, role=Role.Checkbox)` 替换普通 clickable，暴露 checkable/checked 状态并支持点击切换；
+  - 「取消」与「启用完全权限」用 `clickable(role=Role.Button)`；确认按钮仍用 enabled=acknowledged，未勾选时语义 enabled=false（不只是视觉灰）。
+- 真机（装含改动 debug，light，OK workspace-write）设置→通用→默认权限下拉→完全权限打开 dialog，原始 uiautomator dump：
+  - 未勾选：可点击节点 `[162,1241][918,1367]` 有 `checkable="true" checked="false" enabled="true"`；确认按钮 `[642,1360][918,1486]` `enabled="false"`；取消 `[491,1360][626,1486]` enabled=true。
+  - 点风险行 `450,1300` 后：checkable 节点 `checked="true"`，确认按钮 `enabled="true"`；截图 `docs/reference/android-screens/settings-full-access-acknowledged-1080.png`。
+  - 点取消 `558,1423`，未确认、不写 Host；重启回 OK；`node tools\ui-smoke.mjs`→16 PASS行/exit0；125 单测、assembleDebug、lintDebug通过（无新增 JVM 单测）。
+- 限制：只补了该共享 dialog 的 checkbox/button 角色与 enabled/checked；未做 TalkBack 全流程朗读、焦点陷阱/初始焦点、其它 dialog/菜单的完整无障碍审计。

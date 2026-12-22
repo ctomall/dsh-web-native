@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.497.0 — 2026-12-23
+
+- 无障碍语义：FullAccessConfirmDialog风险行改toggleable(Role.Checkbox)，取消/启用加Role.Button+确认enabled状态；真机uiautomator未勾选checkable=true checked=false确认按钮enabled=false，点后checked=true确认enabled=true，取消不写Host+截图settings-full-access-acknowledged-1080；125单测/lint，ui-smoke16 PASS。
+
 ## v0.496.0 — 2026-12-23
 
 - XLSX累计时长：[h]/[m]/[s]走xlsxFormatElapsedSerial（总秒round；36:00:00/36:30/90:00/5400），date1904不偏移；xlsxDateFormatCode接受括号内纯时长token（修D1 [s]回退raw）；新增1测试总124→125；真机Durations四格dump正确+截图xlsx-elapsed-durations-1080；ui-smoke16 PASS。

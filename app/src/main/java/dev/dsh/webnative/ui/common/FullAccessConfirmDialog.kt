@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -24,6 +25,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -56,7 +58,9 @@ fun FullAccessConfirmDialog(
             )
             Spacer(Modifier.height(12.dp))
             Row(
-                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable { acknowledged = !acknowledged }.padding(vertical = 6.dp),
+                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp))
+                    .toggleable(value = acknowledged, role = Role.Checkbox) { acknowledged = it }
+                    .padding(vertical = 6.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Box(
@@ -75,7 +79,7 @@ fun FullAccessConfirmDialog(
             Spacer(Modifier.height(12.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                 Box(
-                    modifier = Modifier.height(34.dp).clip(RoundedCornerShape(10.dp)).clickable { onDismiss() }.padding(horizontal = 12.dp),
+                    modifier = Modifier.height(34.dp).clip(RoundedCornerShape(10.dp)).clickable(role = Role.Button) { onDismiss() }.padding(horizontal = 12.dp),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text("取消", color = DshColors.labelSecondary, fontSize = 13.sp, lineHeight = 18.sp)
@@ -86,7 +90,7 @@ fun FullAccessConfirmDialog(
                         .height(34.dp)
                         .clip(RoundedCornerShape(10.dp))
                         .background(if (acknowledged) DshColors.error else DshColors.bgLayer3)
-                        .clickable(enabled = acknowledged) { onConfirm() }
+                        .clickable(enabled = acknowledged, role = Role.Button) { onConfirm() }
                         .padding(horizontal = 12.dp),
                     contentAlignment = Alignment.Center,
                 ) {
