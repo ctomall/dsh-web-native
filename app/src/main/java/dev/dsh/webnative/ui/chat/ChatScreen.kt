@@ -1489,6 +1489,17 @@ PermissionMenu(
                 try {
                     DshApiClient(conn).sessionCommand(sessionId, "/permission ${permissionModeToWire(mode)}")
                     Log.i("DshBackend", "commands/execute ok: /permission ${permissionModeToWire(mode)} session=$sessionId")
+                    try {
+                        val projection = DshApiClient(conn).sessionProjections(sessionId)
+                        val actual = permissionModeFromWire(projection.permission)
+                        Log.i("DshBackend", "permission projection after command: $actual session=$sessionId")
+                        if (actual != null && ui.selectedSessionId == sessionId && ui.permission == mode && actual != mode) {
+                            ui = ui.selectPermission(actual)
+                        }
+                    } catch (t: Throwable) {
+                        if (t is kotlinx.coroutines.CancellationException) { throw t }
+                        Log.w("DshBackend", "permission projection refresh failed: session=$sessionId ${t.message}")
+                    }
                 } catch (t: Throwable) {
                     if (t is kotlinx.coroutines.CancellationException) { throw t }
                     Log.w("DshBackend", "commands/execute failed: /permission ${permissionModeToWire(mode)} session=$sessionId ${t.message}")

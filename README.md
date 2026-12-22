@@ -3,7 +3,7 @@
 用 Kotlin + Jetpack Compose 原生复刻 DSH 网页手机版（基准版本 0.3.0-rc.4）的全部页面、视觉与交互动效。
 不是 WebView 套壳；不改动 `dsh-mobile-src`（Whaleness）与 DSH 安装目录。
 
-## 当前状态（v0.489.0，第 378 轮）
+## 当前状态（v0.490.0，第 379 轮）
 
 - 独立 Kotlin + Jetpack Compose 原生工程（AGP 8.7.3 / Kotlin 2.0.21 / Compose BOM 2024.12.01 / compileSdk 36 / minSdk 26），不是 WebView；不改 DSH 安装目录或 dsh-mobile-src。
 - 已实现：Chat 真实时间线（session/list→projections→page 分页、手动加载更早）、Markdown、错误块、工具调用详情卡（过程摘要「N 项 ›」→ dialog 看参数/结果/失败，可展开收起）、GoalBar/StatsDock（phase+activation 标签、暂停/恢复、编辑含 maxGoalRounds、清除、防连点）、Composer（发送/Stop/草稿/复制、@ 提及选择器：fileReferences/list + sessionReferenceResolver/candidates、/ 指令选择器 commands/list、附件上传 fileUploads/upload → session/prompt file receipt（图片走 inline image）、commands/execute 发送 / 指令、draft mention/slash 高亮）、权限与模型菜单、更多菜单（Markdown/Session ID 复制、Session 日志导出、fork 分支会话（含完成行「分支」atSeq 精确裁切）、反馈）、session/follow WS 实时事件 + 退避重连、Home 新会话发送、模式→agentPreset、真实工作区 baseline + workspace/follow 持续增量（置顶/归档外部变更实时）与 cwd 选择、本地会话/模式/工作区恢复。
@@ -207,7 +207,7 @@ python .\tools\compare_screens.py `
 - `docs/SESSION-DEFAULT-PERMISSION-INFO.md`：设置「会话默认权限」静态行点开只读说明（v0.474.0 真机；未实现默认权限编辑）
 - `docs/DEFAULT-PERMISSION-SETTING.md`：会话默认权限真正可编辑 permission.defaultPreset（read-only/workspace-write/danger-full-access，v0.476.0 真机 Host读写回）+v0.474只读说明已被取代
 - `docs/FULL-ACCESS-CONFIRM.md`：设置默认权限与聊天权限菜单选Full access先弹风险确认（须勾选才启用，v0.480.0 真机两入口+截图）
-- `docs/CURRENT-PERMISSION-COMMAND.md`：聊天权限菜单真正调用 Host commands/execute /permission <preset>，失败回滚；真机OK从read-only切workspace-write且Host projection读回（v0.482.0）
+- `docs/CURRENT-PERMISSION-COMMAND.md`：聊天权限菜单真正调用 Host commands/execute /permission <preset>，失败回滚，成功后读回 projection 对账（v0.482/v0.490）
 - `docs/COMMAND-TIMELINE.md`：Host command/run+command/done 顶层事件映射为时间线「已执行 /permission …」行或错误行（v0.484.0 真机+截图）
 - `docs/PLUGIN-HELP.md`：插件页「插件说明」Dialog（v0.352.0 真机验证）
 - `docs/MODEL-COLLAPSE.md`：设置→模型→DeepSeek API 的模型列表标题可折叠（v0.349.0 真机验证）
