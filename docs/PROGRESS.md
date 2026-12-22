@@ -5916,4 +5916,4 @@
 ### 本轮完成
 
 - XLSX内置格式新增11/48；xlsxFormatNumberSection允许E/e，numberPattern规范E+→E供DecimalFormat，格式化后正指数补E+负指数保持E-；BigDecimal/HALF_UP/分区逻辑复用；?/@仍null。
-- 扩展现有测试科学计数正负并新增mapsBuiltinScientificNumberFormatIds（id11/48）总120→121；初版DecimalFormat Malformed exponent，规范E+后通过。openpyxl xlsxscientificprobe三值number_format归一为内置11→首次设备raw（缺11）→补映射重装dump 1.23E+03 | -1.23E+03 | 1.23E-03；截图xlsx-scientific-notation-1080.png；删probe重启OK；121单测/assemble/lint；ui-smoke16 PASS。更新XLSX-NUMBER-FORMATS/README/CHANGELOG；v0.477.0（versionCode478）bump。
+- 扩展现有测试科学计数正负并新增mapsBuiltinScientificNumberFormatIds（id11/48）总120→121；初版DecimalFormat Malformed exponent，规范E+后通过。openpyxl xlsxscientificprobe三值number_format归一为内置11→首次设备raw（缺11）→补映射重装dump 1.23E+03 | -1.23E+03 | 1.23E-03；截图xlsx-scientific-notation-1080.png；删probe重启OK；121单测/assemble/lint；ui-smoke16 PASS。更新XLSX-NUMBER-FORMATS/README/CHANGELOG；v0.477.0（versionCode 478）已发布：workflow run `51058076198` 成功；latest manifest 0.477.0（code 478，size 11935926，sha256 77edef44…）；bump。
