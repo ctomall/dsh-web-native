@@ -6058,4 +6058,4 @@
 ### 本轮完成
 
 - 工作表解析新增cellPhoneticDepth（每c重置0），START rPh+1 ENDrPh-1，t仅depth0 append；sharedStrings保留旧fix；富文本普通run不变。
-- openpyxl InlinePhonetic Tokyo/東京/大阪生成inlineStr（无sharedStrings），向sheet1.xml A1 is注入rPhトウキョウ→安装含改动debug右栏dump 東京|Tokyo/大阪，无注音；截图xlsx-inline-phonetic-1080.png；删probe重启OK；126单测/assemble/lint；ui-smoke16 PASS。更新XLSX-PHONETIC-RUNS/README/CHANGELOG；v0.500.0（versionCode501）bump。
+- openpyxl InlinePhonetic Tokyo/東京/大阪生成inlineStr（无sharedStrings），向sheet1.xml A1 is注入rPhトウキョウ→安装含改动debug右栏dump 東京|Tokyo/大阪，无注音；截图xlsx-inline-phonetic-1080.png；删probe重启OK；126单测/assemble/lint；ui-smoke16 PASS。更新XLSX-PHONETIC-RUNS/README/CHANGELOG；v0.500.0（versionCode 501）已发布：workflow run `51121640137` 成功；latest manifest 0.500.0（code 501，size 11952306，sha256 55ce5f12…）；bump。
