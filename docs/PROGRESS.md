@@ -6147,4 +6147,4 @@
 ### 本轮完成
 
 - SettingsContent import toggleable；SettingsSwitch clickable→toggleable(value=checked,Role.Switch){onClick()}，颜色/滑块/回调不变。
-- 真机含改动debug重启→设置通用→上滑dump checkable nodes：个性化推荐[886,1531][1012,1657] checked=true；显示代码工作视图[886,1777][1012,1903] true；启用新版文件预览[886,2171][1012,2297] false；截图settings-switch-toggle-semantics-1080.png；未点击不改Host；重启OK；126单测/assemble/lint；ui-smoke16 PASS。更新SETTINGS-A11Y/README/CHANGELOG；v0.515.0（versionCode516）bump。
+- 真机含改动debug重启→设置通用→上滑dump checkable nodes：个性化推荐[886,1531][1012,1657] checked=true；显示代码工作视图[886,1777][1012,1903] true；启用新版文件预览[886,2171][1012,2297] false；截图settings-switch-toggle-semantics-1080.png；未点击不改Host；重启OK；126单测/assemble/lint；ui-smoke16 PASS。更新SETTINGS-A11Y/README/CHANGELOG；v0.515.0（versionCode 516）已发布：首轮 workflow run `51162395086` Build,test and sign 挂起约9分钟，cancel 后 rerun attempt 2 成功；latest manifest 0.515.0（code 516，size 11952306，sha256 299db422…）；bump。
