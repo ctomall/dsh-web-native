@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.530.0 — 2026-12-23
+
+- ODS无text:p回退：value-type百分比BigDecimal*100→25.5%/100%/0%，boolean-value→TRUE/FALSE，普通/日期路径不变；新增percentage测试4断言总131→132；真机Typed一行TRUE | FALSE | 25.5% | 1.5+截图ods-typed-fallback-1080；132单测/lint，ui-smoke16 PASS。
+
 ## v0.529.0 — 2026-12-23
 
 - 终端ESC M RI：row<=scrollTop→scrollRegionDown(1) row=top，否则row--，列不变；新增escReverseIndexMovesUpOrScrollsDownAtTopMargin 2断言总130→131：ab ESC M X→   X；abc\nxyz ESC M X→abcX\nxyz；装含改动debug ui-smoke16 PASS，未真机ANSI。

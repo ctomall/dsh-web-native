@@ -160,4 +160,12 @@ class SpreadsheetRefTest {
         assertEquals("3/2", xlsxFormatStyledNumber("1.5", "?/?"))
         assertEquals("-1 1/2", xlsxFormatStyledNumber("-1.5", "# ?/?"))
     }
+
+    @Test
+    fun formatsOdsPercentageFallbackWithoutLosingWholePercents() {
+        assertEquals("25.5%", formatOdsPercentageFallback("0.255"))
+        assertEquals("100%", formatOdsPercentageFallback("1"))
+        assertEquals("0%", formatOdsPercentageFallback("0"))
+        assertEquals("not-a-number", formatOdsPercentageFallback("not-a-number"))
+    }
 }

@@ -1840,13 +1840,22 @@ private fun WorkspaceFilePreview(
                                 "table-cell", "covered-table-cell" -> {
                                     cell = StringBuilder()
                                     cellFallback = if (localName == "table-cell") {
+                                        val valueType = parser.getAttributeValue(null, "office:value-type")
+                                            ?: parser.getAttributeValue(null, "value-type")
                                         listOf("office:string-value", "office:value", "office:boolean-value", "office:date-value", "office:time-value")
                                             .firstNotNullOfOrNull { key ->
                                                 parser.getAttributeValue(null, key)?.takeIf { v -> v.isNotBlank() }?.let { value ->
-                                                    if (key.endsWith("date-value") || key.endsWith("time-value")) {
-                                                        formatOdsTemporalFallback(value)
-                                                    } else {
-                                                        value
+                                                    when {
+                                                        key.endsWith("date-value") || key.endsWith("time-value") ->
+                                                            formatOdsTemporalFallback(value)
+                                                        key.endsWith("boolean-value") -> when (value.lowercase()) {
+                                                            "true" -> "TRUE"
+                                                            "false" -> "FALSE"
+                                                            else -> value
+                                                        }
+                                                        (key == "value" || key.endsWith(":value")) && valueType == "percentage" ->
+                                                            formatOdsPercentageFallback(value)
+                                                        else -> value
                                                     }
                                                 }
                                             }

@@ -217,6 +217,15 @@ private fun xlsxCleanNumberPattern(section: String): String {
     return out.toString()
 }
 
+/** ODS cells usually carry text:p; when they do not, show a percentage value the way a spreadsheet UI would. */
+internal fun formatOdsPercentageFallback(value: String): String {
+    val number = value.toDoubleOrNull() ?: return value
+    if (!number.isFinite()) return value
+    val pct = BigDecimal.valueOf(number).multiply(BigDecimal(100))
+        .setScale(6, RoundingMode.HALF_UP).stripTrailingZeros()
+    return if (pct.scale() < 0) "${pct.setScale(0).toPlainString()}%" else "${pct.toPlainString()}%"
+}
+
 private fun xlsxCurrencySymbol(section: String): String? =
     section.firstOrNull { it in "$€£¥￥₹₽₩" }?.toString()
 

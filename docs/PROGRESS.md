@@ -6228,3 +6228,9 @@
 ### 本轮完成
 
 - terminalPlainText非CSI ESC条件加M：row<=scrollTop→scrollRegionDown(1);row=top；否则row--；列不变。新增escReverseIndexMovesUpOrScrollsDownAtTopMargin 2断言 total130→131：ab ESC M X→  X；abc\nxyz ESC M X→abcX\nxyz。装含改动debug ui-smoke16 PASS；131单测/assemble/lint；未真机ANSI。更新TERMINAL-ESC-INDEX/README/CHANGELOG；v0.529.0（versionCode 530）已发布：workflow run `51196776603` 成功；latest manifest 0.529.0（code 530，size 11952310，sha256 51f251a6…）；bump。
+## 2026-12-23 · 第 419 轮（第 532 轮）— ODS 类型化回退布尔/百分比（v0.530.0）
+
+### 本轮完成
+
+- ODS cellFallback记录valueType；boolean-value true/false→TRUE/FALSE；value-type percentage数值→BigDecimal*100 setScale6 HALF_UP stripZeros→25.5%/100%/0%；新增formatOdsPercentageFallback及测试formatsOdsPercentageFallbackWithoutLosingWholePercents 4断言 total131→132。
+- 手工ODS Typed一行无text:p boolean true/false percentage0.255 float1.5→install含改动debug右栏dump TRUE | FALSE | 25.5% | 1.5；截图ods-typed-fallback-1080.png；删probe重启OK；132单测/assemble/lint；ui-smoke16 PASS。新增ODS-TYPED-FALLBACK.md+README链接；v0.530.0（versionCode531）bump。
