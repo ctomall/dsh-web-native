@@ -5690,4 +5690,4 @@
 ### 本轮完成
 
 - TiffDecoder移除16-bit palette拒绝；paletteEntries=16bit65536/8bit256，ColorMap需≥3*entries；索引wideSample按字节序，RGB取三区高8位。8bit原路径不变。
-- 新TiffCompressionTest.decodesSixteenBitPaletteColorMapIndices（ShortArray196608，索引0/1→ffff0000/ff00ff00），总94→95；testDebugUnitTest(95)/assembleDebug/lintDebug通过；更新TIFF-PREVIEW/README/CHANGELOG；v0.440.0（versionCode 441）bump。无新真机截图/uismoke。
+- 新TiffCompressionTest.decodesSixteenBitPaletteColorMapIndices（ShortArray196608，索引0/1→ffff0000/ff00ff00），总94→95；testDebugUnitTest(95)/assembleDebug/lintDebug通过；更新TIFF-PREVIEW/README/CHANGELOG；v0.440.0（versionCode 441）已发布：workflow run `50964464359` 成功；latest manifest 0.440.0（code 441，size 11919538，sha256 4c16e4f8…）；bump。无新真机截图/uismoke。
