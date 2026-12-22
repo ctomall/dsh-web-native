@@ -5629,3 +5629,10 @@
 
 - TiffDecoder重构decodeChunk/undoPredictor，读取322-325 tiles；有tile走tile path，每块解压+可选predictor2按tileWidth stride→裁有效边缘→copyInto整图raw；无tile仍strip path+predictor。tile尺寸上限与count/解压短校验。
 - TiffCompressionTest新增tiledGray辅助（Uncompressed little-endian 8bit gray 10entries，tag324/325 type4 arrays）及decodesTiledGrayscaleWithPartialRightAndBottomTiles（3×2/2×1 tile/4块→灰度10..60），总89→90；testDebugUnitTest(90)/assembleDebug/lintDebug通过；更新TIFF-PREVIEW/ACCEPTANCE/README/CHANGELOG；v0.430.0（versionCode 431）已发布：workflow run `50933550708` 成功；latest manifest 0.430.0（code 431，size 11903154，sha256 5e7297d6…）；bump。无新真机截图/uismoke；tile+predictor2未单独单测。
+## 2026-12-22 · 第 319 轮（第 433 轮）— DeepSeek 账号导入客户端（v0.431.0）
+
+### 本轮完成
+
+- DshApiClient.deepseekImportAccount：POST /api/deepseek-chat-import/account JSON workspaceId+client{version=BuildConfig.VERSION_NAME,locale=languageTag,timezoneOffsetSeconds=东区正秒}；读NDJSON export/download/progress/outcome；取消invokeOnCompletion disconnect+ensureActive；DshDeepseekImportOutcome加errorReason。
+- SettingsContent：limits.account时显示「从 DeepSeek 账号导入」按钮+ZIP说明；startAccountImport复用importBusy/importJob，状态请求/等待/下载字节+进度条/导入n/K、成功自动刷新、signed-out/no-chat-account/export-timeout/其他错误映射。取消复用旧机制。
+- 真机：安装含改动v0.430debug/code431→设置导入→蓝色账号按钮显示；点击→红字账号未登录、登录已失效或Host未挂账号服务，按钮恢复；logcat account import start workspace=de6196f9…；account import failed: signed-out no DeepSeek account is signed in…；截图deepseek-import-account-signedout-1080.png；未登录故成功导出未验。新增DEEPSEEK-ACCOUNT-IMPORT.md；更新DEEPSEEK-IMPORT/ACCEPTANCE/README/CHANGELOG；90单测未增；ui-smoke16 PASS。

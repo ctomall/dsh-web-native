@@ -203,6 +203,9 @@ fun SettingsContent(
     var importNotice by remember { mutableStateOf<String?>(null) }
     var importProgress by remember { mutableStateOf<Pair<Int, Int>?>(null) }
     var importUploaded by remember { mutableStateOf(-1L) }
+    var importAccountStage by remember { mutableStateOf<String?>(null) }
+    var importDownloadReceived by remember { mutableStateOf(0L) }
+    var importDownloadTotal by remember { mutableStateOf(-1L) }
     var importJob by remember { mutableStateOf<Job?>(null) }
     val importContext = LocalContext.current
     val importPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -233,6 +236,7 @@ fun SettingsContent(
             importNotice = null
             importProgress = null
             importUploaded = -1L
+            importAccountStage = null
         }
     }
     LaunchedEffect(importOpen, connection) {
@@ -240,6 +244,7 @@ fun SettingsContent(
         importError = null
         importNotice = null
         importProgress = null
+        importAccountStage = null
         if (connection == null) {
             importError = "未连接 DSH"
             return@LaunchedEffect
@@ -499,9 +504,12 @@ fun SettingsContent(
                             importFileSize = -1L
                             importError = null
                             importNotice = null
-                            importProgress = null
-                            importUploaded = -1L
-                            importOpen = true
+            importProgress = null
+            importUploaded = -1L
+            importAccountStage = null
+            importDownloadReceived = 0L
+            importDownloadTotal = -1L
+            importOpen = true
                         })
                         Spacer(Modifier.height(28.dp))
                         SettingsSectionTitle("版本与更新")
@@ -577,12 +585,79 @@ fun SettingsContent(
             }
         }
     }
+    fun startAccountImport(ws: Pair<String, String>) {
+        if (importBusy) return
+        val conn = connection ?: return
+        importBusy = true
+        importError = null
+        importNotice = null
+        importProgress = null
+        importUploaded = -1L
+        importAccountStage = "requesting"
+        importDownloadReceived = 0L
+        importDownloadTotal = -1L
+        Log.i("DshImport", "account import start workspace=${ws.first}")
+        importJob = settingsScope.launch {
+            try {
+                val outcome = DshApiClient(conn).deepseekImportAccount(
+                    ws.first,
+                    onExportState = { state -> importAccountStage = state },
+                    onDownload = { received, total ->
+                        importAccountStage = "download"
+                        importDownloadReceived = received
+                        importDownloadTotal = total ?: -1L
+                    },
+                    onProgress = { done, total -> importProgress = done to total },
+                )
+                if (outcome.ok) {
+                    val refreshed = try {
+                        val latest = DshApiClient(conn).listSessions()
+                        onStateChange(state.adoptSessionList(latest, state.selectedSessionId))
+                        Log.i("DshImport", "session/list refreshed after account import: ${latest.size}")
+                        true
+                    } catch (t: Throwable) {
+                        if (t is kotlinx.coroutines.CancellationException) { throw t }
+                        Log.w("DshImport", "session/list refresh after account import failed: ${t.javaClass.simpleName}: ${t.message}")
+                        false
+                    }
+                    importNotice = buildString {
+                        append("已从 DeepSeek 账号导入 ${outcome.sessionIds.size} 个会话")
+                        if (outcome.conversationCount > 0) append("（共 ${outcome.conversationCount} 个）")
+                        if (outcome.omittedByLimit > 0) append("，超上限 ${outcome.omittedByLimit}")
+                        if (outcome.skippedCount > 0) append("，跳过 ${outcome.skippedCount}")
+                        outcome.workspacePath?.let { append(" → $it") }
+                        append(if (refreshed) "。会话列表已自动刷新。" else "。刷新会话列表失败，返回聊天后重新打开侧栏可重试。")
+                    }
+                    Log.i("DshImport", "account import ok sessions=${outcome.sessionIds.size}")
+                } else {
+                    importError = when (outcome.errorReason) {
+                        "signed-out" -> "DeepSeek 账号未登录、登录已失效，或 Host 未挂载账号服务。请先在 Host 的账号设置中登录后重试。"
+                        "no-chat-account" -> "该 DeepSeek 账号没有可导入的聊天记录。"
+                        "export-timeout" -> "DeepSeek 导出等待超时，请稍后重试。"
+                        else -> "导入失败：${outcome.errorMessage ?: "未知错误"}"
+                    }
+                    Log.w("DshImport", "account import failed: ${outcome.errorReason} ${outcome.errorMessage}")
+                }
+            } catch (t: Throwable) {
+                if (t is kotlinx.coroutines.CancellationException) { throw t }
+                importError = "账号导入失败：${t.message ?: t.javaClass.simpleName}"
+                Log.w("DshImport", "account import threw ${t.javaClass.simpleName}: ${t.message}")
+            } finally {
+                importBusy = false
+                importAccountStage = null
+                importJob = null
+            }
+        }
+    }
     if (importOpen) {
         val selectedWorkspace = importWorkspaces.getOrNull(importWorkspaceIndex)
         val exceedsLimit = importFileSize >= 0 && importLimits != null &&
             importFileSize > importLimits!!.maxUploadBytes
         val canImport = !importBusy && !importLoading && importUri != null &&
             selectedWorkspace != null && !exceedsLimit && connection != null
+        val accountAvailable = importLimits?.account == true
+        val canAccountImport = accountAvailable && !importBusy && !importLoading &&
+            selectedWorkspace != null && connection != null
         Dialog(onDismissRequest = {
             if (importBusy) {
                 importNotice = "已取消导入。"
@@ -653,6 +728,34 @@ fun SettingsContent(
                         Text("没有可用工作区", color = DshColors.error, fontSize = 12.sp, lineHeight = 18.sp)
                     }
                     Spacer(Modifier.height(10.dp))
+                    if (accountAvailable) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(36.dp)
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(if (canAccountImport) DshColors.accent else DshColors.bgLayer3)
+                                .clickable(enabled = canAccountImport) {
+                                    selectedWorkspace?.let(::startAccountImport)
+                                },
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(
+                                "从 DeepSeek 账号导入",
+                                color = if (canAccountImport) DshColors.buttonPrimaryText else DshColors.labelTertiary,
+                                fontSize = 13.sp,
+                                lineHeight = 20.sp,
+                            )
+                        }
+                        Spacer(Modifier.height(6.dp))
+                        Text(
+                            "或上传从 DeepSeek 官网导出的 ZIP 文件",
+                            color = DshColors.labelTertiary,
+                            fontSize = 12.sp,
+                            lineHeight = 18.sp,
+                        )
+                        Spacer(Modifier.height(6.dp))
+                    }
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -686,8 +789,20 @@ fun SettingsContent(
                         Spacer(Modifier.height(6.dp))
                         val uploaded = importUploaded.coerceAtLeast(0L)
                         val sessionProgress = importProgress
-                        val uploadText = when {
+                        val accountStage = importAccountStage
+                        val statusText = when {
                             sessionProgress != null -> "正在导入 ${sessionProgress.first}/${sessionProgress.second}"
+                            accountStage == "requesting" -> "正在向 DeepSeek 请求导出聊天记录…"
+                            accountStage == "waiting" -> "等待 DeepSeek 生成导出 ZIP…"
+                            accountStage == "download" -> {
+                                val total = importDownloadTotal
+                                if (total > 0) {
+                                    val tenths = (importDownloadReceived * 1000 / total).coerceIn(0, 1000)
+                                    "正在下载 DeepSeek 导出 ZIP… ${tenths / 10}.${tenths % 10}%（${importDownloadReceived}/$total 字节）"
+                                } else {
+                                    "正在下载 DeepSeek 导出 ZIP… 已接收 ${importDownloadReceived} 字节"
+                                }
+                            }
                             importFileSize > 0 && uploaded >= importFileSize -> "ZIP 已上传，等待 Host 处理…"
                             importFileSize > 0 -> {
                                 val tenths = (uploaded * 1000 / importFileSize).coerceIn(0, 1000)
@@ -696,11 +811,13 @@ fun SettingsContent(
                             uploaded > 0 -> "正在上传 ZIP… 已发送 $uploaded 字节"
                             else -> "上传并导入中，请保持此对话框打开…"
                         }
-                        Text(uploadText, color = DshColors.labelSecondary, fontSize = 12.sp, lineHeight = 18.sp)
+                        Text(statusText, color = DshColors.labelSecondary, fontSize = 12.sp, lineHeight = 18.sp)
                         val fraction = when {
                             sessionProgress != null -> if (sessionProgress.second > 0) {
                                 (sessionProgress.first.toFloat() / sessionProgress.second).coerceIn(0f, 1f)
                             } else null
+                            accountStage == "download" && importDownloadTotal > 0 ->
+                                (importDownloadReceived.toFloat() / importDownloadTotal).coerceIn(0f, 1f)
                             importFileSize > 0 -> (uploaded.toFloat() / importFileSize).coerceIn(0f, 1f)
                             else -> null
                         }
@@ -757,6 +874,7 @@ fun SettingsContent(
                                     importNotice = null
                                     importProgress = null
                                     importUploaded = 0L
+                                    importAccountStage = null
                                     Log.i("DshImport", "archive upload start workspace=${ws.first} file=$importFileName bytes=$importFileSize")
                                     importJob = settingsScope.launch {
                                         try {

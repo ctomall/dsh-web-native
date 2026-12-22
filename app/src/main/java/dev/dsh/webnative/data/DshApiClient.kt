@@ -919,7 +919,11 @@ class DshApiClient(private val connection: DshConnection) {
                 val err = raw.optJSONObject("error")
                 val reason = err?.optString("reason").orEmpty()
                 val message = err?.optString("message").orEmpty().ifBlank { reason.ifBlank { "导入失败" } }
-                return@withContext DshDeepseekImportOutcome(ok = false, errorMessage = message)
+                return@withContext DshDeepseekImportOutcome(
+                    ok = false,
+                    errorMessage = message,
+                    errorReason = reason.ifBlank { null },
+                )
             }
             val value = raw.optJSONObject("value") ?: JSONObject()
             val ids = mutableListOf<String>()
@@ -936,6 +940,109 @@ class DshApiClient(private val connection: DshConnection) {
         } catch (t: Throwable) {
             // A cancel closes the connection; prefer the cancellation signal
             // over the resulting socket/stream IOException in the UI.
+            currentCoroutineContext().ensureActive()
+            throw t
+        } finally {
+            disconnectOnCancel?.dispose()
+            conn.disconnect()
+        }
+    }
+
+    /**
+     * Ask the Host's DeepSeek account service to export the signed-in
+     * account's chat history and import it through the same NDJSON protocol.
+     */
+    suspend fun deepseekImportAccount(
+        workspaceId: String,
+        onExportState: (String) -> Unit = {},
+        onDownload: (received: Long, total: Long?) -> Unit = { _, _ -> },
+        onProgress: (done: Int, total: Int) -> Unit = { _, _ -> },
+    ): DshDeepseekImportOutcome = withContext(Dispatchers.IO) {
+        val endpoint = URL(connection.baseUrl.trimEnd('/') + "/api/deepseek-chat-import/account")
+        val payload = JSONObject()
+            .put("workspaceId", workspaceId)
+            .put(
+                "client",
+                JSONObject()
+                    .put("version", dev.dsh.webnative.BuildConfig.VERSION_NAME)
+                    .put("locale", java.util.Locale.getDefault().toLanguageTag())
+                    .put(
+                        "timezoneOffsetSeconds",
+                        java.util.TimeZone.getDefault().getOffset(System.currentTimeMillis()) / 1000,
+                    ),
+            )
+        val conn = (endpoint.openConnection() as HttpURLConnection).apply {
+            requestMethod = "POST"
+            connectTimeout = 15_000
+            readTimeout = 600_000
+            doOutput = true
+            setRequestProperty("Content-Type", "application/json")
+            setRequestProperty("Accept", "application/x-ndjson")
+            setRequestProperty("Cookie", connection.cookie)
+        }
+        val disconnectOnCancel = currentCoroutineContext()[kotlinx.coroutines.Job]?.invokeOnCompletion { cause ->
+            if (cause is kotlinx.coroutines.CancellationException) runCatching { conn.disconnect() }
+        }
+        try {
+            conn.outputStream.use { it.write(payload.toString().toByteArray(Charsets.UTF_8)) }
+            val code = conn.responseCode
+            val stream = if (code in 200..299) conn.inputStream else conn.errorStream
+            if (code !in 200..299) {
+                val text = stream?.bufferedReader(Charsets.UTF_8)?.use { it.readText() } ?: ""
+                throw IOException("账号导入请求失败 HTTP $code: ${text.take(300)}")
+            }
+            var outcome: JSONObject? = null
+            stream?.bufferedReader(Charsets.UTF_8)?.use { reader ->
+                while (true) {
+                    currentCoroutineContext().ensureActive()
+                    val line = reader.readLine() ?: break
+                    if (line.isBlank()) continue
+                    val frame = JSONObject(line)
+                    when (frame.optString("type")) {
+                        "export" -> {
+                            val exportState = frame.optString("state")
+                            withContext(Dispatchers.Main) { onExportState(exportState) }
+                        }
+                        "download" -> {
+                            val received = frame.optLong("received", 0L)
+                            val total = if (frame.has("total") && !frame.isNull("total")) {
+                                frame.optLong("total", -1L).takeIf { it >= 0 }
+                            } else null
+                            withContext(Dispatchers.Main) { onDownload(received, total) }
+                        }
+                        "progress" -> {
+                            val done = frame.optInt("done")
+                            val total = frame.optInt("total")
+                            withContext(Dispatchers.Main) { onProgress(done, total) }
+                        }
+                        "outcome" -> outcome = frame.optJSONObject("outcome")
+                    }
+                }
+            }
+            val raw = outcome ?: throw IOException("账号导入被中断：未收到 outcome")
+            if (!raw.optBoolean("ok", false)) {
+                val err = raw.optJSONObject("error")
+                val reason = err?.optString("reason").orEmpty()
+                val message = err?.optString("message").orEmpty().ifBlank { reason.ifBlank { "账号导入失败" } }
+                return@withContext DshDeepseekImportOutcome(
+                    ok = false,
+                    errorMessage = message,
+                    errorReason = reason.ifBlank { null },
+                )
+            }
+            val value = raw.optJSONObject("value") ?: JSONObject()
+            val ids = mutableListOf<String>()
+            val arr = value.optJSONArray("sessionIds")
+            if (arr != null) for (i in 0 until arr.length()) ids += arr.optString(i)
+            DshDeepseekImportOutcome(
+                ok = true,
+                sessionIds = ids,
+                conversationCount = value.optInt("conversationCount", 0),
+                omittedByLimit = value.optInt("omittedByLimit", 0),
+                skippedCount = value.optJSONArray("skipped")?.length() ?: 0,
+                workspacePath = value.optString("workspacePath").takeIf { it.isNotBlank() },
+            )
+        } catch (t: Throwable) {
             currentCoroutineContext().ensureActive()
             throw t
         } finally {
@@ -1285,6 +1392,7 @@ data class DshDeepseekImportOutcome(
     val skippedCount: Int = 0,
     val workspacePath: String? = null,
     val errorMessage: String? = null,
+    val errorReason: String? = null,
 )
 
 data class DshWorkspaceEntry(

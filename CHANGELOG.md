@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.431.0 — 2026-12-22
+
+- DeepSeek 账号导入：新增 POST account 客户端（client metadata、export/download/progress/outcome、取消disconnect）、errorReason；导入对话框按limits.account显示账号按钮+下载/导出进度。参考Host无登录账号真机仅验 signed-out 中文提示+截图；成功导出未验、无登录UI。
+
 ## v0.430.0 — 2026-12-22
 
 - TIFF：支持tiled分块（TileWidth/TileLength/TileOffsets/TileByteCounts），块解压/predictor2/边缘裁剪；新增1条3×2灰度2×1tile单测（总90）。
