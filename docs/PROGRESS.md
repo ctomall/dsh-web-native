@@ -6026,4 +6026,4 @@
 ### 本轮完成
 
 - xlsxFormatSerialDateTime新增可选date1904=false，true时serial+1462后按原1900基底；时间格式仅取time保持。workbook.xml读workbookPr/@date1904 1/true→xlsxDate1904，XLSX日期格式传flag。新增Mac1904测试1条总123→124（serial0/1、2024日期/含时间、纯时间、false对照）。
-- openpyxl epoch=CALENDAR_MAC_1904生成MacDates A1 datetime2024-01-01(s43830) fmt日期、B1含12:34:56 fmt混合、C1 time12(s0.5) fmth:mm:ss；XML确认date1904=1→右栏dump2024-01-01 | 2024-01-01 12:34:56 | 12:00:00；截图xlsx-1904-date-system-1080.png；删probe重启OK；124单测/assemble/lint；ui-smoke16 PASS。更新XLSX-DATE-FORMATTING/README/CHANGELOG；v0.495.0（versionCode496）bump。
+- openpyxl epoch=CALENDAR_MAC_1904生成MacDates A1 datetime2024-01-01(s43830) fmt日期、B1含12:34:56 fmt混合、C1 time12(s0.5) fmth:mm:ss；XML确认date1904=1→右栏dump2024-01-01 | 2024-01-01 12:34:56 | 12:00:00；截图xlsx-1904-date-system-1080.png；删probe重启OK；124单测/assemble/lint；ui-smoke16 PASS。更新XLSX-DATE-FORMATTING/README/CHANGELOG；v0.495.0（versionCode 496）已发布：workflow run `51106523600` 成功；latest manifest 0.495.0（code 496，size 11952310，sha256 209c1e49…）；bump。
