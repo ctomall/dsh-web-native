@@ -1,11 +1,11 @@
-﻿# 最新接手快照（v0.526.0 / 第 415 进度轮 / 2026-12-23）
+﻿# 最新接手快照（v0.527.0 / 第 416 进度轮 / 2026-12-23）
 
 > 最短当前事实入口。旧 `ACCEPTANCE-SUMMARY.md` / CLOSEOUT-* 的数字多为历史快照，勿当现状。**目标未全部达成，goal 保持 active，timeline 8 个 gap 叶子未完成；不要 complete。**
 
 ## 当前版本 / 质量门
 
-- 最新已发布：**v0.526.0 / versionCode 527**（workflow `51190989701` 成功，sha256 `084c7918ab3129ecdd055648c191c47862081de90eeb7fa81f967a2219f228e3`，size 11952310；latest update.json 确认为 0.526.0；相对 v0.525 为 docs-only）。
-- JVM 单测 **128**；`:app:testDebugUnitTest :app:assembleDebug :app:lintDebug` 通过。
+- 最新已发布：**v0.527.0 / versionCode 528**（workflow `51192900017` 成功，sha256 `c891880a8e87ca9a15cae8d77d1ed8429da061ddc6f16bf9fd5508c0590d70c7`，size 11952306；latest update.json 确认为 0.527.0）。
+- JVM 单测 **129**；`:app:testDebugUnitTest :app:assembleDebug :app:lintDebug` 通过。
 - `node tools\ui-smoke.mjs`：**16 PASS 行 / exit0**。脚本现在 `restartReady()` 等 OK（20s）+1.2s；automation 用 waitForDumpAll+缺「新建」重 tap 一次；chat-process-summary 等待可见摘要并动态读 N 项；不假定 2 项摘要永远可见。失败时先看当前 dump/滚动位置。
 - Emulator `emulator-5556`，debug 包 `dev.dsh.webnative.debug`，`adb reverse tcp:53999 tcp:53999`；参考 Host `http://127.0.0.1:53999`，隔离 DSH_HOME `C:\Users\sdkmgj\Documents\deepseek-harness\default-workspace\.tmp\dsh-ref-home`。当前参考 Host `permission.defaultPreset` = `workspace-write`；OK 会话当前 Host projection 权限 = `workspace-write`。
 - 工程 `C:\Users\sdkmgj\Documents\deepseek-harness\default-workspace\dsh-web-android`，main。timeline `tree-23fda552dba66d60`；goal `goal-6616c633-f33d-46c6-9282-cd02a78449bc` active/armed。
@@ -23,7 +23,7 @@
 
 1. `gap-settings`：快捷键真正编辑、账号成功导入/登录 UI、可编辑提供商/高级设置、多语言、完整预设编辑器、auto 权限、账号成功路径未验。
 2. `gap-files`：xls 旧格式；office 样式/图片/合并/嵌套表；XLSX 区域化数字/月名等完整格式；ODS 本地化；TIFF JPEG/CMYK/多页/HDR/异形 predictor；DOCX 批注锚点/注释仅文本展示、无完整版面/可点击。
-3. `gap-terminal`：完整 VT、复杂 ZWJ grapheme 簇宽、pending-wrap 精细光标、设备应答、真机 ANSI；v0.523 已修 CSI C/G/H/f 宽度约束与空格填充（3断言）。
+3. `gap-terminal`：完整 VT、复杂 ZWJ grapheme 簇宽、pending-wrap 精细光标、设备应答、真机 ANSI；v0.523 已修 CSI C/G/H/f 宽度约束与空格填充；v0.527 支持 ESC7/8 DECSC/DECRC（3+2断言）。
 4. `gap-motion`：动效、多尺寸、无障碍/自动化验收；录屏覆盖不全。
 5. `gap-tools`：每类工具专用卡、终端/搜索专用视图、diff 高亮仅 helper 单测。
 6. `accept-screens`：错误态/无障碍/更多 UI 自动化、最新页面暗色/小屏/font1.3 矩阵。
@@ -36,6 +36,7 @@
 - 多个「新会话」空白会话为测试残留（例如 session-8d11a550…、session-64dbdf5e… 及新会话空项），当前 UI 无删除；新会话入口当前只看到 composer，未见 Home 工作区/模式菜单，故 v0.504 两菜单仅编译+ui-smoke 回归。
 - v0.492 暗色走查只过最新3屏，不覆盖全部页面/小屏；v0.480 后未逐一实测三默认权限对执行行为的影响（Host 设置读写回已验）。
 - 发布 workflow 多次出现 GitHub Actions `Build, test and sign` 步挂起十余分钟（v0.494 自动失败后 rerun、v0.497 cancel 后 rerun），遇到时用 REST curl 查 run/job，rerun attempt2 可成功；gh watch 也可能 API 503/TLS timeout，以最终 manifest 为准。
+
 
 
 

@@ -6217,4 +6217,4 @@
 ### 本轮完成
 
 - terminalPlainText在ESC分支前处理ESC7保存row/col，ESC8恢复+ensureRow，0..2000；共用savedRow/Col槽，不改CSI s/u/alt主屏槽。
-- 新增decSaveAndRestoreCursorEsc7Esc8测试2断言 total128→129：ab ESC7 cd ESC8 X→abXd；ab ESC7\ncd ESC8 X→abX\ncd。装含改动debug ui-smoke16 PASS（terminal步骤）；129单测/assemble/lint。未真机ANSI注入；新增TERMINAL-CURSOR-SAVE.md+README链接；v0.527.0（versionCode528）bump。
+- 新增decSaveAndRestoreCursorEsc7Esc8测试2断言 total128→129：ab ESC7 cd ESC8 X→abXd；ab ESC7\ncd ESC8 X→abX\ncd。装含改动debug ui-smoke16 PASS（terminal步骤）；129单测/assemble/lint。未真机ANSI注入；新增TERMINAL-CURSOR-SAVE.md+README链接；v0.527.0（versionCode 528）已发布：workflow run `51192900017` 成功；latest manifest 0.527.0（code 528，size 11952306，sha256 c891880a…）；bump。
