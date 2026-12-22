@@ -64,7 +64,22 @@ private val SIDEBAR_WORKSPACES = listOf(
     "默认工作区",
 )
 
-data class SidebarSessionItem(val id: String, val title: String, val running: Boolean = false)
+data class SidebarSessionItem(val id: String, val title: String, val running: Boolean = false, val cwd: String? = null)
+
+internal fun sameSidebarWorkspacePath(a: String?, b: String?): Boolean {
+    fun normalized(value: String?): String =
+        value.orEmpty().trim().replace('\\', '/').trimEnd('/').lowercase(java.util.Locale.ROOT)
+    val left = normalized(a)
+    val right = normalized(b)
+    return left.isNotEmpty() && right.isNotEmpty() && left == right
+}
+
+internal fun sidebarSessionsForWorkspace(
+    sessions: List<SidebarSessionItem>,
+    workspacePath: String?,
+): List<SidebarSessionItem> =
+    if (workspacePath.isNullOrBlank()) emptyList()
+    else sessions.filter { sameSidebarWorkspacePath(it.cwd, workspacePath) }
 
 /**
  * Sidebar order: pinned sessions first in the Host's pinnedSessionIds order
@@ -128,6 +143,7 @@ fun SidebarDrawer(
     onWorkspaceNewChat: (String) -> Unit = {},
     onMoveWorkspace: suspend (String, String?) -> Unit = { _, _ -> },
     onAddWorkspace: suspend (String) -> String = { _ -> "" },
+    workspacePaths: Map<String, String> = emptyMap(),
 ) {
     val swallowInteraction = remember { MutableInteractionSource() }
     val sessionRows = sessions ?: SIDEBAR_SESSIONS
@@ -157,6 +173,7 @@ fun SidebarDrawer(
     var addWorkspacePath by remember { mutableStateOf("") }
     var addWorkspaceError by remember { mutableStateOf<String?>(null) }
     var addWorkspaceBusy by remember { mutableStateOf(false) }
+    var workspaceFilter by remember { mutableStateOf<String?>(null) }
     val renameScope = rememberCoroutineScope()
     LaunchedEffect(searchOpen, query, connection) {
         val q = query.trim()
@@ -184,9 +201,15 @@ fun SidebarDrawer(
         }
         searchLoading = false
     }
+    LaunchedEffect(workspaceRows) {
+        if (workspaceFilter != null && workspaceFilter !in workspaceRows) workspaceFilter = null
+    }
+    val workspaceScopedRows = workspaceFilter?.let { name ->
+        sidebarSessionsForWorkspace(sessionRows, workspacePaths[name])
+    } ?: sessionRows
     val hitBySession = searchHits.associateBy { it.sessionId }
-    val liveSessions = if (sessions == null) sessionRows else orderSidebarSessions(sessionRows, pinnedSessionIds, archivedSessionIds)
-    val archivedSessions = if (sessions == null) emptyList() else archivedSidebarSessions(sessionRows, archivedSessionIds)
+    val liveSessions = if (sessions == null) workspaceScopedRows else orderSidebarSessions(workspaceScopedRows, pinnedSessionIds, archivedSessionIds)
+    val archivedSessions = if (sessions == null) emptyList() else archivedSidebarSessions(workspaceScopedRows, archivedSessionIds)
     val shownSessions = if (query.isBlank()) liveSessions else {
         val local = liveSessions.filter { it.title.contains(query, ignoreCase = true) }
         val content = liveSessions.filter { hitBySession.containsKey(it.id) }
@@ -252,6 +275,8 @@ fun SidebarDrawer(
             defaultWorkspace = defaultWorkspace,
             onWorkspaceMenu = { name -> workspaceMenuTarget = name; workspaceMoveError = null },
             onWorkspaceNewChat = onWorkspaceNewChat,
+            activeWorkspace = workspaceFilter,
+            onWorkspaceClick = { name -> workspaceFilter = if (workspaceFilter == name) null else name },
         )
         BottomMoreRow(onClick = onMoreClick)
         Spacer(Modifier.height(4.dp))
@@ -980,6 +1005,8 @@ private fun WorkspaceAndSessions(
     defaultWorkspace: String? = null,
     onWorkspaceMenu: (String) -> Unit = {},
     onWorkspaceNewChat: (String) -> Unit = {},
+    activeWorkspace: String? = null,
+    onWorkspaceClick: (String) -> Unit = {},
 ) {
     val pinnedSet = pinnedSessionIds.toSet()
     val defaultName = defaultWorkspace ?: workspaces.lastOrNull()
@@ -989,6 +1016,8 @@ private fun WorkspaceAndSessions(
             WorkspaceRow(
                 name,
                 isDefault = name == defaultName,
+                selected = name == activeWorkspace,
+                onClick = { onWorkspaceClick(name) },
                 onMenu = { onWorkspaceMenu(name) },
                 onNewChat = { onWorkspaceNewChat(name) },
             )
@@ -1042,13 +1071,21 @@ private fun WorkspaceAndSessions(
 }
 
 @Composable
-private fun WorkspaceRow(name: String, isDefault: Boolean, onMenu: () -> Unit = {}, onNewChat: () -> Unit = {}) {
+private fun WorkspaceRow(
+    name: String,
+    isDefault: Boolean,
+    selected: Boolean = false,
+    onClick: () -> Unit = {},
+    onMenu: () -> Unit = {},
+    onNewChat: () -> Unit = {},
+) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .height(32.dp)
             .clip(RoundedCornerShape(12.dp))
-            .clickable {},
+            .background(if (selected) DshColors.bgLayer2 else Color.Transparent)
+            .clickable(onClick = onClick),
     ) {
         Row(
             modifier = Modifier

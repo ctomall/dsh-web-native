@@ -1346,7 +1346,7 @@ fun ChatScreen(
                 onNewChat = { createNewChat(null) },
                 onWorkspaceNewChat = { name -> createNewChat(name) },
                 sessions = ui.sessions.takeIf { it.isNotEmpty() }
-                    ?.map { SidebarSessionItem(it.sessionId, it.displayTitle, it.running) },
+                    ?.map { SidebarSessionItem(it.sessionId, it.displayTitle, it.running, it.cwd) },
                 selectedSessionId = ui.selectedSessionId,
                 onSessionClick = { id -> ui = ui.selectSession(id) },
                 onMoreClick = { ui = ui.openAccountMenu() },
@@ -1437,6 +1437,7 @@ fun ChatScreen(
                     if (accepted.isNotBlank()) ui = ui.copy(selectedWorkspace = accepted)
                     accepted
                 },
+                workspacePaths = workspacePaths,
             )
         }
 
