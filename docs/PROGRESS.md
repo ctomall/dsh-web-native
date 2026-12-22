@@ -5764,4 +5764,4 @@
 ### 本轮完成
 
 - Python手造little-endian TIFF tifffloatprobe.tif 184466B/160×96/Bits32×3/SampleFormat3×3/Photometric2/samples3/RGB float红绿蓝黄四象限；安装内置v0.451.0-debug code452→右栏搜索打开→dump图片预览184466字节160×96；截图tiff-float32-preview-1080.png读取确认四色正确；删Host probe exists False后重启OK；ui-smoke16 PASS；101单测未变；无应用代码。
-- 更新TIFF-PREVIEW/README/CHANGELOG；v0.452.0（versionCode 453）docs-only bump。
+- 更新TIFF-PREVIEW/README/CHANGELOG；v0.452.0（versionCode 453）已发布：workflow run `50984674424` 成功；latest manifest 0.452.0（code 453，size 11919542，sha256 26513a05…）；docs-only bump。
