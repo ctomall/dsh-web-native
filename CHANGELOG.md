@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.467.0 — 2026-12-22
+
+- PPTX预览新增演讲者备注：读取slideN.xml.rels的notesSlide关系与ppt/notesSlides xml，在对应幻灯片后输出「—— 备注 ——」+a:t/a:br，跳过page number等非body占位符；真机python-pptx两行备注+第二页无备注dump正确+截图；ui-smoke16 PASS，112单测不变。
+
 ## v0.466.0 — 2026-12-22
 
 - XLSX预览：按workbook.xml<sheet>声明顺序输出各表（重排标签后Third/First/Second），未声明文件升序追加；xlsxOrderedSheetNumbers+1单测总111→112；真机重排表顺序dump+截图；ui-smoke16 PASS。

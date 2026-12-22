@@ -5850,3 +5850,9 @@
 
 - workbook解析收集sheetOrder（按<sheet>声明经rels映射N）；输出用xlsxOrderedSheetNumbers(sheetOrder, sheets.keys)先声明去重再未声明升序追加distinct。新增xlsxOrderedSheetNumbers纯函数+1条SpreadsheetRefTest（乱序/重复/缺声明）总111→112。
 - 真机openpyxl三表First/Second/Third再重排wb._sheets=[Third,First,Second]→xlsxsheetorderprobe右栏打开dump Third/three→First/one→Second/two；截图xlsx-sheet-order-1080.png；删probe重启OK；112单测/assemble/lint；ui-smoke16 PASS。更新XLSX-SHEET-NAMES/README/CHANGELOG；v0.466.0（versionCode 467）已发布：workflow run `51031880087` 成功；latest manifest 0.466.0（code 467，size 11935922，sha256 d8073577…）；bump。
+## 2026-12-22 · 第 356 轮（第 469 轮）— PPTX 演讲者备注文本（v0.467.0）
+
+### 本轮完成
+
+- PPTX ZIP新增ppt/slides/_rels/slideN.xml.rels与ppt/notesSlides/notesSlide*.xml；按Relationship Type ends /notesSlide取Target归一化ppt/notesSlides路径→slideNumber→notesPath。每slide正文后输出「—— 备注 ——」+备注文本；解析仅a:t/a:br、跳过p:ph type非body（sldNum等）；无备注不输出。
+- 真机python-pptx生成pptxnotesprobe：slide1 Notes Slide备注Speaker note line1\nline2，slide2 Second Slide无备注→右栏打开dump——幻灯片1——/Notes Slide/—— 备注 ——/Speaker note line1/line2/——幻灯片2——/Second Slide；截图pptx-speaker-notes-1080.png；删probe重启OK；112单测/assemble/lint；ui-smoke16 PASS。新增PPTX-SPEAKER-NOTES.md+README链接；v0.467.0（versionCode 468）bump。

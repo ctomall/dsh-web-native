@@ -844,6 +844,8 @@ private fun WorkspaceFilePreview(
             try {
                 val file = DshApiClient(connection).workspaceFilesReadBytes(scopeId, path)
                 val slides = mutableMapOf<Int, ByteArray>()
+                val slideNotesRels = mutableMapOf<Int, ByteArray>()
+                val notesSlides = mutableMapOf<String, ByteArray>()
                 ZipInputStream(ByteArrayInputStream(file.data)).use { zip ->
                     while (true) {
                         val entry = zip.nextEntry ?: break
@@ -851,10 +853,34 @@ private fun WorkspaceFilePreview(
                         if (name.startsWith("ppt/slides/slide") && name.endsWith(".xml")) {
                             val number = name.removePrefix("ppt/slides/slide").removeSuffix(".xml").toIntOrNull()
                             if (number != null) slides[number] = zip.readBytes()
+                        } else if (name.startsWith("ppt/slides/_rels/slide") && name.endsWith(".xml.rels")) {
+                            val number = name.removePrefix("ppt/slides/_rels/slide").removeSuffix(".xml.rels").toIntOrNull()
+                            if (number != null) slideNotesRels[number] = zip.readBytes()
+                        } else if (name.startsWith("ppt/notesSlides/notesSlide") && name.endsWith(".xml")) {
+                            notesSlides[name] = zip.readBytes()
                         }
                     }
                 }
                 if (slides.isEmpty()) throw IllegalStateException("PPTX 缺少幻灯片")
+                val notesTargets = mutableMapOf<Int, String>()
+                for ((slideNumber, relBytes) in slideNotesRels) {
+                    val parser = Xml.newPullParser()
+                    parser.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, false)
+                    parser.setInput(ByteArrayInputStream(relBytes), "UTF-8")
+                    var event = parser.eventType
+                    while (event != XmlPullParser.END_DOCUMENT) {
+                        if (event == XmlPullParser.START_TAG && parser.name?.substringAfter(':') == "Relationship") {
+                            val type = parser.getAttributeValue(null, "Type").orEmpty()
+                            if (type.endsWith("/notesSlide")) {
+                                var target = parser.getAttributeValue(null, "Target").orEmpty().replace('\\', '/').trimStart('/')
+                                while (target.startsWith("../")) target = target.removePrefix("../")
+                                if (!target.startsWith("ppt/")) target = "ppt/$target"
+                                if (target in notesSlides) notesTargets[slideNumber] = target
+                            }
+                        }
+                        event = parser.next()
+                    }
+                }
                 val extracted = StringBuilder()
                 for ((number, data) in slides.toSortedMap()) {
                     extracted.append("—— 幻灯片 $number ——\n")
@@ -902,6 +928,52 @@ private fun WorkspaceFilePreview(
                         event = parser.next()
                     }
                     extracted.append('\n')
+                    val notesPath = notesTargets[number]
+                    if (notesPath != null) {
+                        val notesParser = Xml.newPullParser()
+                        notesParser.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, false)
+                        notesParser.setInput(ByteArrayInputStream(notesSlides.getValue(notesPath)), "UTF-8")
+                        var notesEvent = notesParser.eventType
+                        var noteText: StringBuilder? = null
+                        var noteSkip = false
+                        val notesOut = StringBuilder()
+                        while (notesEvent != XmlPullParser.END_DOCUMENT) {
+                            if (notesEvent == XmlPullParser.START_TAG) {
+                                when (notesParser.name.substringAfter(':')) {
+                                    "sp" -> {
+                                        noteText = StringBuilder()
+                                        noteSkip = false
+                                    }
+                                    "ph" -> {
+                                        val type = notesParser.getAttributeValue(null, "type")
+                                        if (type != null && type != "body") noteSkip = true
+                                    }
+                                    "t" -> {
+                                        val text = notesParser.nextText()
+                                        if (!noteSkip) noteText?.append(text)
+                                        notesEvent = notesParser.eventType
+                                    }
+                                    "br" -> if (!noteSkip) noteText?.append('\n')
+                                }
+                            } else if (notesEvent == XmlPullParser.END_TAG) {
+                                when (notesParser.name.substringAfter(':')) {
+                                    "p" -> if (!noteSkip && noteText?.isNotEmpty() == true) noteText?.append('\n')
+                                    "sp" -> if (!noteSkip) {
+                                        val text = noteText?.toString().orEmpty().trim()
+                                        if (text.isNotEmpty()) {
+                                            if (notesOut.isNotEmpty()) notesOut.append('\n')
+                                            notesOut.append(text)
+                                        }
+                                        noteText = null
+                                    }
+                                }
+                            }
+                            notesEvent = notesParser.next()
+                        }
+                        if (notesOut.isNotEmpty()) {
+                            extracted.append("—— 备注 ——\n").append(notesOut).append('\n')
+                        }
+                    }
                 }
                 loadedText = extracted.toString().trimEnd('\n')
                 eof = true
