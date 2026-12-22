@@ -3568,7 +3568,7 @@ private fun ModelMenu(
                         .fillMaxWidth()
                         .height(34.dp)
                         .clip(RoundedCornerShape(12.dp))
-                        .clickable { onSelect(model) }
+                        .selectable(selected = model == current, role = Role.RadioButton) { onSelect(model) }
                         .padding(horizontal = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {

@@ -6071,3 +6071,9 @@
 
 - ChatScreen PermissionMenu三行clickable→selectable(selected=mode==current,Role.RadioButton)，FullAccess风险确认分支保留；加selectable/Role imports。
 - 真机装含改动debug重启OK workspace-write→权限菜单dump仅可查看checkable=true checked=false、工作区内修改checkable=true checked=true、完全权限checked=false（bounds 179..）；截图chat-permission-radio-semantics-1080.png；重启OK工作区内修改不变；ui-smoke16 PASS；126单测/assemble/lint。新增PERMISSION-MENU-A11Y.md+README链接；v0.502.0（versionCode 503）已发布：workflow run `51132623749` 成功；latest manifest 0.502.0（code 503，size 11952306，sha256 d4bc249d…）；bump。
+## 2026-12-23 · 第 392 轮（第 505 轮）— 聊天模型菜单单选无障碍语义（v0.503.0）
+
+### 本轮完成
+
+- ChatScreen ModelMenu非空模型行clickable→selectable(selected=model==current,Role.RadioButton)，空模型提示保持不可点，onSelect/布局不变。
+- 真机含改动debug重启OK→tap650,2260开模型菜单，dump DeepSeek-V4.1-Flash [197,1993][805,2082] checkable=true checked=true enabled=true，DeepSeek-V4-Pro [197,2082][805,2208] checked=false；未切换模型；截图chat-model-radio-semantics-1080.png；重启模型不变；ui-smoke16 PASS；126单测/assemble/lint。新增MODEL-MENU-A11Y.md+README链接；v0.503.0（versionCode504）bump。
