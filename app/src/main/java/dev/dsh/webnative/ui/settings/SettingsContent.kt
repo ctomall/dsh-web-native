@@ -1099,7 +1099,7 @@ private fun SettingsTabStrip(selectedIndex: Int, scrollState: ScrollState, onSel
                     .height(40.dp)
                     .clip(RoundedCornerShape(12.dp))
                     .background(if (index == selectedIndex) SelectedControl else Color.Transparent)
-                    .clickable { onSelect(index) },
+                    .selectable(selected = index == selectedIndex, role = Role.Tab) { onSelect(index) },
                 contentAlignment = Alignment.Center,
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {

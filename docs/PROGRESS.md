@@ -6166,3 +6166,9 @@
 
 - ODS分支START table读table:name（及name回退），有值→——工作表 销售数据——否则旧序号；其它解析不变。
 - 手工最小ODS（mimetype+content.xml）销售数据表甲/Summary表Total→安装含改动debug右栏dump两真实表名+文本；截图ods-sheet-names-1080.png；删probe重启OK；127单测/assemble/lint；ui-smoke16 PASS。新增ODS-SHEET-NAMES.md+README链接；v0.518.0（versionCode 519）已发布：workflow run `51172061233` 成功；latest manifest 0.518.0（code 519，size 11952306，sha256 19dbf8da…）；bump。
+## 2026-12-23 · 第 408 轮（第 521 轮）— 设置 Tab selected 语义（v0.519.0）
+
+### 本轮完成
+
+- SettingsTabStrip Box clickable→selectable(selected=index==selectedIndex,Role.Tab)，背景/回调/布局不变。
+- 真机设置通用：selected=true节点bounds[42,147][326,273]子文本通用设置；点480,210→selected=true [337,147][621,273]子文本模型；点180,210回通用+截图settings-tab-selected-semantics-1080.png；重启OK；ui-smoke16 PASS；127单测/assemble/lint。更新SETTINGS-A11Y/README/CHANGELOG；v0.519.0（versionCode520）bump。

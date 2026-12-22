@@ -32,3 +32,8 @@
   - `启用新版文件预览` switch `[886,2171][1012,2297]`：`checkable=true checked=false enabled=true`
   截图 `docs/reference/android-screens/settings-switch-toggle-semantics-1080.png`；未点击开关、不改 Host；重启 OK；`node tools\ui-smoke.mjs`→16 PASS行/exit0；126 单测、assembleDebug/lintDebug通过。
 - 限制：只有开关 Box 可点/带 Switch 语义，整行文字区域不切换（沿用原交互）；未验证 TalkBack 朗读/开关动画；外观/dropdown/其他自定义按钮未纳入本轮。
+## v0.519.0 第 408 轮：设置 Tab 的选中语义
+
+- 设置顶部 tab strip 的 `SETTINGS_TABS` Box 之前是普通 clickable，不知当前选中的「通用设置」。本轮把 `.clickable { onSelect(index) }` → `.selectable(selected = index == selectedIndex, role = Role.Tab) { onSelect(index) }`（保留 SelectedControl 背景/回调/布局）。
+- 真机（含改动 debug）：打开设置→通用，uiautomator dump `selected=true` 节点 `[42,147][326,273]` 的子文本为 `通用设置`；其余三个 tab clickable selected=false。点 `480,210` 切到模型 tab → dump `selected=true [337,147][621,273]` 子文本 `模型`；再点 `180,210` 回通用截图 `docs/reference/android-screens/settings-tab-selected-semantics-1080.png`；重启 OK，ui smoke→16 PASS行/exit0。127 单测、assembleDebug/lintDebug通过。
+- 限制：Role.Tab 在 uiautomator 中体现为 `selected=true`（与 RadioButton 的 checked 不同）；未做 TalkBack 翻页/键盘左右键 Tab 导航、焦点管理；设置各页内容语义仍未全部审计。
