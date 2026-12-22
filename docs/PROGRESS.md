@@ -6227,4 +6227,4 @@
 
 ### 本轮完成
 
-- terminalPlainText非CSI ESC条件加M：row<=scrollTop→scrollRegionDown(1);row=top；否则row--；列不变。新增escReverseIndexMovesUpOrScrollsDownAtTopMargin 2断言 total130→131：ab ESC M X→  X；abc\nxyz ESC M X→abcX\nxyz。装含改动debug ui-smoke16 PASS；131单测/assemble/lint；未真机ANSI。更新TERMINAL-ESC-INDEX/README/CHANGELOG；v0.529.0（versionCode530）bump。
+- terminalPlainText非CSI ESC条件加M：row<=scrollTop→scrollRegionDown(1);row=top；否则row--；列不变。新增escReverseIndexMovesUpOrScrollsDownAtTopMargin 2断言 total130→131：ab ESC M X→  X；abc\nxyz ESC M X→abcX\nxyz。装含改动debug ui-smoke16 PASS；131单测/assemble/lint；未真机ANSI。更新TERMINAL-ESC-INDEX/README/CHANGELOG；v0.529.0（versionCode 530）已发布：workflow run `51196776603` 成功；latest manifest 0.529.0（code 530，size 11952310，sha256 51f251a6…）；bump。
