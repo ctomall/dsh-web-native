@@ -5684,4 +5684,4 @@
 ### 本轮完成
 
 - SettingsContent.ModelEntryRow外包Column+expanded remember(name)，chevron clickable{}→切换expanded/旋转/DESC展开收起模型name；展开显示「模型 ID：name · 提供商：deepseek-official · 已启用/停用」；删除按钮/onDelete不变。
-- 真机：安装含改动debug→设置→模型→deepseek-flash chevron@[853,1101]→dump DESC收起模型/模型ID提供商已启用；截图settings-model-row-expanded-1080.png；再点折叠DESC展开模型且详情消失；重启回OK；ui-smoke16 PASS。94单测/assemble/lint；新增MODEL-ROW-DETAILS.md+README链接；v0.439.0（versionCode 440）bump。
+- 真机：安装含改动debug→设置→模型→deepseek-flash chevron@[853,1101]→dump DESC收起模型/模型ID提供商已启用；截图settings-model-row-expanded-1080.png；再点折叠DESC展开模型且详情消失；重启回OK；ui-smoke16 PASS。94单测/assemble/lint；新增MODEL-ROW-DETAILS.md+README链接；v0.439.0（versionCode 440）已发布：workflow run `50963352309` 成功；latest manifest 0.439.0（code 440，size 11919542，sha256 c1789e9f…）；bump。
