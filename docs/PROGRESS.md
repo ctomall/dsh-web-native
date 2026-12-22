@@ -5843,4 +5843,4 @@
 ### 本轮完成
 
 - XLSX ZIP读取workbook.xml+workbook.xml.rels；关系Id→Target归一为xl/worksheets/sheetN.xml编号，sheet name记录sheetNames[N]，输出标题真实名；元数据缺失/name空白回退sheetN。仍按sheetN编号排序。
-- 真机openpyxl xlsxsheetnamesprobe：表1销售数据A1区域B1金额A2华东B2 1234.5；表2Summary A1Total B1 99→右栏dump「—— 工作表 销售数据 ——…」「—— 工作表 Summary ——/Total | 99」；截图xlsx-sheet-names-1080.png；删probe重启OK；111单测/assemble/lint；ui-smoke16 PASS。新增XLSX-SHEET-NAMES.md+README链接；v0.465.0（versionCode 466）bump。
+- 真机openpyxl xlsxsheetnamesprobe：表1销售数据A1区域B1金额A2华东B2 1234.5；表2Summary A1Total B1 99→右栏dump「—— 工作表 销售数据 ——…」「—— 工作表 Summary ——/Total | 99」；截图xlsx-sheet-names-1080.png；删probe重启OK；111单测/assemble/lint；ui-smoke16 PASS。新增XLSX-SHEET-NAMES.md+README链接；v0.465.0（versionCode 466）已发布：workflow run `51029746673` 成功；latest manifest 0.465.0（code 466，size 11935926，sha256 f0653b92…）；bump。
