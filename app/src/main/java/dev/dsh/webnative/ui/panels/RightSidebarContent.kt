@@ -1795,6 +1795,10 @@ private fun WorkspaceFilePreview(
                 var event = parser.eventType
                 if (path.substringAfterLast('.').equals("ods", ignoreCase = true)) {
                     var sheetCount = 0
+                    var currentSheetLabel = ""
+                    val odsHyperlinks = mutableListOf<Triple<String, String, String>>()
+                    var odsLinkHref: String? = null
+                    var odsLinkText: StringBuilder? = null
                     var rowCells: MutableList<String>? = null
                     var cell: StringBuilder? = null
                     var cellFallback: String? = null
@@ -1805,6 +1809,14 @@ private fun WorkspaceFilePreview(
                     while (event != XmlPullParser.END_DOCUMENT) {
                         val localName = parser.name?.substringAfter(':')
                         if (event == XmlPullParser.START_TAG) {
+                            if (localName == "a") {
+                                val href = parser.getAttributeValue(null, "xlink:href")
+                                    ?: parser.getAttributeValue(null, "href")
+                                if (!href.isNullOrBlank()) {
+                                    odsLinkHref = href
+                                    odsLinkText = StringBuilder()
+                                }
+                            }
                             when (localName) {
                                 "table" -> {
                                     sheetCount += 1
@@ -1816,7 +1828,8 @@ private fun WorkspaceFilePreview(
                                         parser.getAttributeValue(null, "table:display"),
                                         parser.getAttributeValue(null, "display"),
                                     ).any { it.equals("false", ignoreCase = true) }
-                                    extracted.append("—— 工作表 ${tableName ?: sheetCount}${if (tableHidden) "（隐藏）" else ""} ——\n")
+                                    currentSheetLabel = tableName ?: sheetCount.toString()
+                                    extracted.append("—— 工作表 $currentSheetLabel${if (tableHidden) "（隐藏）" else ""} ——\n")
                                 }
                                 "table-row" -> {
                                     rowCells = mutableListOf()
@@ -1850,9 +1863,17 @@ private fun WorkspaceFilePreview(
                                 "p", "h" -> if (cell?.isNotEmpty() == true) cell?.append(' ')
                             }
                         } else if (event == XmlPullParser.TEXT) {
-                            cell?.append(parser.text ?: "")
+                            val text = parser.text ?: ""
+                            cell?.append(text)
+                            if (odsLinkHref != null) odsLinkText?.append(text)
                         } else if (event == XmlPullParser.END_TAG) {
                             when (localName) {
+                                "a" -> if (odsLinkHref != null) {
+                                    val linkText = odsLinkText?.toString().orEmpty().trim()
+                                    if (linkText.isNotEmpty()) odsHyperlinks.add(Triple(currentSheetLabel, linkText, odsLinkHref.orEmpty()))
+                                    odsLinkHref = null
+                                    odsLinkText = null
+                                }
                                 "table-cell", "covered-table-cell" -> {
                                     val value = cell?.toString().orEmpty().trim().ifEmpty { cellFallback.orEmpty() }
                                     if (localName == "table-cell") {
@@ -1883,6 +1904,12 @@ private fun WorkspaceFilePreview(
                             }
                         }
                         event = parser.next()
+                    }
+                    if (odsHyperlinks.isNotEmpty()) {
+                        extracted.append("\n—— 超链接 ——\n")
+                        odsHyperlinks.forEach { (sheet, text, href) ->
+                            extracted.append("工作表 $sheet / $text：$href\n")
+                        }
                     }
                 } else {
                     var paragraphDepth = 0

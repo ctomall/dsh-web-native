@@ -6183,3 +6183,9 @@
 
 - ODS table START新增tableHidden读table:display/display=false忽略大小写，标题追（隐藏），文本仍输出。
 - 手工最小ODS Visible Shown/ Secret display=false Hidden value→安装含改动debug右栏dump两标题+值正确；截图ods-hidden-sheet-1080.png；删probe重启OK；127单测/assemble/lint；ui-smoke16 PASS。新增ODS-HIDDEN-SHEETS.md+README链接；v0.521.0（versionCode 522）已发布：workflow run `51178793014` 成功；latest manifest 0.521.0（code 522，size 11952310，sha256 5e6fb4b2…）；bump。
+## 2026-12-23 · 第 411 轮（第 524 轮）— ODS 文本超链接目标预览（v0.522.0）
+
+### 本轮完成
+
+- ODS新增currentSheetLabel/odsHyperlinks/odsLinkHref/odsLinkText；START a读xlink:href/href，TEXT同时写cell与链接文字，END a收集Triple(sheet,text,href)；全部sheet后追加——超链接——工作表name / text：href。
+- 手工ODS Links表 A1 Visit <text:a xlink:href = https://example.org/ods>Example ODS</text:a> end→install含改动debug右栏dump正文Visit Example ODS end+超链接区；截图ods-hyperlinks-preview-1080.png；删probe重启OK；127单测/assemble/lint；ui-smoke16 PASS。新增ODS-HYPERLINKS.md+README链接；v0.522.0（versionCode523）bump。
