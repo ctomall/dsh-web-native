@@ -161,8 +161,15 @@ internal fun xlsxFormatSerialDateTime(serial: Double, formatCode: String?, date1
     val dateTime = base.plusDays(days).atStartOfDay().plusNanos(millis * 1_000_000)
     val date = if (hasDate || (!hasTime && hasMonth)) dateTime.toLocalDate().toString() else null
     val time = if (hasTime) {
-        val pattern = if (letters.contains('s')) "HH:mm:ss" else "HH:mm"
-        DateTimeFormatter.ofPattern(pattern).format(dateTime)
+        val hasSeconds = letters.contains('s')
+        val twelveHour = code.contains("AM/PM", ignoreCase = true)
+        val pattern = when {
+            twelveHour -> (if (code.contains("hh", ignoreCase = true)) "hh" else "h") +
+                (if (hasSeconds) ":mm:ss a" else ":mm a")
+            hasSeconds -> "HH:mm:ss"
+            else -> "HH:mm"
+        }
+        DateTimeFormatter.ofPattern(pattern, Locale.US).format(dateTime)
     } else null
     return when {
         date != null && time != null -> "$date $time"

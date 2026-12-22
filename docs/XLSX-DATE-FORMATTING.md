@@ -35,3 +35,14 @@
   `36:00:00 | 36:30 | 90:00 | 5400`
   截图 `docs/reference/android-screens/xlsx-elapsed-durations-1080.png`；删 Host probe（exists_after=False）重启OK；125单测、assembleDebug/lintDebug通过；`node tools\ui-smoke.mjs`→16 PASS行/exit0。
 - 限制：不含亚秒（`.000` 被舍入到整秒）；只做主流冒号布局，不逐字符复刻 `[h]:mm` 与缺失字段/异常分隔符的组合；负数 elapsed 仍由原 `serial<0` 返回 null；颜色/区域段/本地化标签不专门处理。
+## v0.498.0 第 387 轮：AM/PM 12 小时制时间
+
+- 之前带 `AM/PM` 的格式（内置18/19、custom）统一按24小时 `HH:mm[:ss]` 输出：例如 18:00 显示 18:00 而非 06:00 PM。本轮在 `xlsxFormatSerialDateTime` 的 time 分支检测 code 中 `AM/PM`（忽略大小写）：
+  - 小时使用 `h`（1..12，无前导0）；若 code 含 `hh` 则用两位 `hh`（如 06:00 PM）；
+  - 有 s/ss → `:mm:ss a`，否则 `:mm a`；`DateTimeFormatter` 用 Locale.US 输出 AM/PM；
+  - 纯日期或普通24h格式行为不变；date1904/日期混合仍使用原 dateTime 计算；累计时长 `[h]` 分支优先不受影响。
+- 单测新增 `formatsTwelveHourAmPmDateTimes`：午夜12:00 AM、6:00 AM、正午12:00 PM、6:00 PM、hh 06:00 PM、3:04:05 PM、2024-01-01 3:04:05 PM，**总单测125→126**。
+- 真机：openpyxl TimeStyles A1 00:00 h:mm AM/PM、B1 06:00、C1 18:00 hh:mm AM/PM、D1 15:04:05 h:mm:ss AM/PM、E1 datetime(2024-01-01 15:04:05) yyyy-mm-dd h:mm:ss AM/PM →右栏 dump：
+  `12:00 AM | 6:00 AM | 06:00 PM | 3:04:05 PM | 2024-01-01 3:04:05 PM`
+  截图 `docs/reference/android-screens/xlsx-ampm-time-styles-1080.png`；删 Host probe（exists_after=False）重启OK；126单测、assembleDebug/lintDebug通过；`node tools\ui-smoke.mjs`→16 PASS行/exit0。
+- 限制：只识别 `AM/PM`，不专门支持 `A/P` 缩写/本地化 上午/下午/`[locale]`；hh检测是对 code 的简单 contains，引号字面量含 hh 的极端格式未处理；月名等其它日期 token 仍非完整 Excel 格式引擎。

@@ -77,6 +77,17 @@ class SpreadsheetRefTest {
     }
 
     @Test
+    fun formatsTwelveHourAmPmDateTimes() {
+        assertEquals("12:00 AM", xlsxFormatSerialDateTime(45292.0, "h:mm AM/PM"))
+        assertEquals("6:00 AM", xlsxFormatSerialDateTime(45292.25, "h:mm AM/PM"))
+        assertEquals("12:00 PM", xlsxFormatSerialDateTime(45292.5, "h:mm AM/PM"))
+        assertEquals("6:00 PM", xlsxFormatSerialDateTime(45292.75, "h:mm AM/PM"))
+        assertEquals("06:00 PM", xlsxFormatSerialDateTime(45292.75, "hh:mm AM/PM"))
+        assertEquals("3:04:05 PM", xlsxFormatSerialDateTime(45292.62783564815, "h:mm:ss AM/PM"))
+        assertEquals("2024-01-01 3:04:05 PM", xlsxFormatSerialDateTime(45292.62783564815, "yyyy-mm-dd h:mm:ss AM/PM"))
+    }
+
+    @Test
     fun formatsPercentGroupedCurrencyAndPlainDecimals() {
         assertEquals("25.00%", xlsxFormatStyledNumber("0.25", "0.00%"))
         assertEquals("50.0%", xlsxFormatStyledNumber("0.5", "0.0%"))

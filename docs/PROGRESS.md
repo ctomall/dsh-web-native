@@ -6041,3 +6041,9 @@
 
 - FullAccessConfirmDialog：风险行clickable→toggleable(value, Role.Checkbox)，取消/启用clickable role Button，确认enabled=false/unchecked。
 - 真机dump：未勾选可点击节点bounds[162,1241][918,1367] checkable=true checked=false enabled=true；确认按钮[642,1360][918,1486] enabled=false；取消enabledtrue。tap450,1300→checked=true/确认enabled=true；截图settings-full-access-acknowledged-1080.png；tap558,1423取消未确认，重启OK；125单测/assemble/lint；ui-smoke16 PASS。更新FULL-ACCESS-CONFIRM/README/CHANGELOG；v0.497.0（versionCode 498）已发布：首轮 workflow run `51111597083` 在 Build,test and sign 步挂起约11分钟，手动 cancel 后 rerun attempt 2 成功；latest manifest 0.497.0（code 498，size 11952310，sha256 99879015…）；bump。
+## 2026-12-23 · 第 387 轮（第 500 轮）— XLSX AM/PM 12小时制（v0.498.0）
+
+### 本轮完成
+
+- xlsxFormatSerialDateTime time分支检测code AM/PM不区分大小写：小时h，若contains hh则hh；:mm[:ss] a，DateTimeFormatter.ofPattern(pattern, Locale.US)。普通24h/日期/1904/累计时长路径不变。新增TwelveHourAmPm测试7断言总125→126。
+- 真机openpyxl TimeStyles五格（00:00 h:mm AM/PM、06:00、18:00 hh:mm AM/PM、15:04:05 h:mm:ss AM/PM、2024-01-01 15:04:05混合）→dump12:00 AM | 6:00 AM | 06:00 PM | 3:04:05 PM | 2024-01-01 3:04:05 PM；截图xlsx-ampm-time-styles-1080.png；删probe重启OK；126单测/assemble/lint；ui-smoke16 PASS。更新XLSX-DATE-FORMATTING/README/CHANGELOG；v0.498.0（versionCode499）bump。
