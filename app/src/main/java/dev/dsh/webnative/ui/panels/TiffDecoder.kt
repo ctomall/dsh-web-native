@@ -87,7 +87,6 @@ private fun parseTiff(data: ByteArray): TiffImage {
     val photometric = tags[262]?.firstOrNull()?.toInt() ?: 1
     require(photometric in 0..3) { "unsupported photometric" }
     if (bytesPerSample == 2) require(photometric == 0 || photometric == 1) { "16-bit TIFF supports grayscale only" }
-    if (bytesPerSample == 2) require(predictor == 1) { "16-bit TIFF predictor unsupported" }
     if (photometric == 2) require(samples == 3 || samples == 4) { "RGB needs 3/4 samples" }
     if (photometric == 3) require(samples == 1) { "palette TIFF needs one sample" }
     val colorMap = if (photometric == 3) {
@@ -123,11 +122,32 @@ private fun parseTiff(data: ByteArray): TiffImage {
     }
     require(copied == total) { "TIFF strips incomplete" }
     if (predictor == 2) {
-        for (row in 0 until height) {
-            val start = row * rowBytes
-            for (i in samples until rowBytes) {
-                raw[start + i] = ((raw[start + i].toInt() and 0xff) +
-                    (raw[start + i - samples].toInt() and 0xff)).toByte()
+        if (bytesPerSample == 2) {
+            val little = order == ByteOrder.LITTLE_ENDIAN
+            fun readSample(at: Int): Int =
+                if (little) (raw[at].toInt() and 0xff) or ((raw[at + 1].toInt() and 0xff) shl 8)
+                else ((raw[at].toInt() and 0xff) shl 8) or (raw[at + 1].toInt() and 0xff)
+            for (row in 0 until height) {
+                val start = row * rowBytes
+                for (x in 1 until width) {
+                    val at = start + x * 2
+                    val value = (readSample(at) + readSample(at - 2)) and 0xffff
+                    if (little) {
+                        raw[at] = value.toByte()
+                        raw[at + 1] = (value ushr 8).toByte()
+                    } else {
+                        raw[at] = (value ushr 8).toByte()
+                        raw[at + 1] = value.toByte()
+                    }
+                }
+            }
+        } else {
+            for (row in 0 until height) {
+                val start = row * rowBytes
+                for (i in samples until rowBytes) {
+                    raw[start + i] = ((raw[start + i].toInt() and 0xff) +
+                        (raw[start + i - samples].toInt() and 0xff)).toByte()
+                }
             }
         }
     }

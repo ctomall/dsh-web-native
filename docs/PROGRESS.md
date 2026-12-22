@@ -5611,3 +5611,9 @@
 
 - TiffDecoder BitsPerSample接受 samples1全16；bytesPerSample=if16 then2；16-bit仅photometric0/1、predictor须1；rowBytes=width*samples*bps；读取strip解压同旧；灰度样本按文件字节序取高8位，whiteiszero invert照常；r/g/b/a仍8位输出。
 - TiffCompressionTest helper新增bitDepth（inline tags bits），新单测decodesSixteenBitLittleEndianGrayscale（2×1 0/65535→黑/白），总85→86；testDebugUnitTest(86)/assembleDebug/lintDebug通过；更新TIFF-PREVIEW/ACCEPTANCE/README/CHANGELOG；v0.427.0（versionCode 428）已发布：workflow run `50930557985` 成功；latest manifest 0.427.0（code 428，size 11886774，sha256 9471c65d…）；bump。无新真机截图/uismoke。
+## 2026-12-22 · 第 316 轮（第 430 轮）— TIFF 16-bit 灰度水平预测器2（v0.428.0）
+
+### 本轮完成
+
+- TiffDecoder移除16-bit必须predictor1限制；predictor2在bytesPerSample2时按16-bit样本文件字节序读取cur/prev，sum and0xffff写回；每行从x1开始；8-bit byte predictor路径保留。
+- 新decodesDeflateSixteenBitGrayscaleWithHorizontalPredictor（Deflate little-endian first0x0100 delta0x0100→0x0200→ARGB ff010101/ff020202）；总86→87；testDebugUnitTest(87)/assembleDebug/lintDebug通过；更新TIFF-PREVIEW/ACCEPTANCE/README/CHANGELOG；v0.428.0（versionCode 429）bump。无新真机截图/uismoke。

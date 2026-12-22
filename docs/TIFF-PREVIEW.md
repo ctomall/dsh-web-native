@@ -74,3 +74,8 @@
 - `TiffDecoder` 放宽 BitsPerSample：8-bit 原有路径保留下，新增 samples=1、BitsPerSample=16、photometric=0/1 的灰度；strip 解压/重复逻辑不变，rowBytes 按 `bytesPerSample=2` 计算，样本按文件字节序取高8位转ARGB；16-bit 暂要求 predictor=1（LZW/Deflate/PackBits可走，水平预测器2不适用16-bit）。
 - 新 `TiffCompressionTest.decodesSixteenBitLittleEndianGrayscale`：2×1 little-endian 值0/65535→ARGB ff000000/ffffffff；总单测 **85→86**。
 - 验证：JVM 86单测/assembleDebug/lintDebug通过；无新真机截图；仍缺 16-bit RGB/带alpha/预测器2、JPEG/CMYK/tiled/多页。
+## 第 316 轮：16-bit 灰度 + Deflate + 水平预测器2（v0.428.0）
+
+- `TiffDecoder` predictor2 对 bytesPerSample=2（16-bit灰度）按16-bit样本重建：按文件字节序读取当前/前一样本，`(cur+prev) and 0xffff` 写回原字节序；跨行重置（每行首样本为原始值）。原8-bit predictor2路径保留。
+- 新 `TiffCompressionTest.decodesDeflateSixteenBitGrayscaleWithHorizontalPredictor`：Deflate 压缩 little-endian 原始流 first=0x0100/delta=0x0100 → 重建0x0200，ARGB ff010101/ff020202；总单测 **86→87**。
+- 验证：JVM 87单测/assembleDebug/lintDebug通过；无新真机截图；16-bit RGB/alpha、JPEG/CMYK/tiled/多页仍缺。
