@@ -6053,3 +6053,9 @@
 
 - sharedStrings解析新增phoneticDepth：START si重置0，START rPh+1 END rPh-1，t仅depth0 append；普通富文本runs保留。
 - XlsxWriter生成Phonetic A1東京/A2大阪/B1Tokyo sharedStrings注入rPhトウキョウ→安装含改动debug右栏dump 工作表Phonetic 東京|Tokyo 大阪，无读音；截图xlsx-phonetic-runs-1080.png；删probe重启OK；126单测/assemble/lint；ui-smoke16 PASS。新增XLSX-PHONETIC-RUNS.md+README链接；v0.499.0（versionCode 500）已发布：workflow run `51119174805` 成功；latest manifest 0.499.0（code 500，size 11952310，sha256 855105a9…）；bump。
+## 2026-12-23 · 第 389 轮（第 502 轮）— XLSX inlineStr 内联注音跳过（v0.500.0）
+
+### 本轮完成
+
+- 工作表解析新增cellPhoneticDepth（每c重置0），START rPh+1 ENDrPh-1，t仅depth0 append；sharedStrings保留旧fix；富文本普通run不变。
+- openpyxl InlinePhonetic Tokyo/東京/大阪生成inlineStr（无sharedStrings），向sheet1.xml A1 is注入rPhトウキョウ→安装含改动debug右栏dump 東京|Tokyo/大阪，无注音；截图xlsx-inline-phonetic-1080.png；删probe重启OK；126单测/assemble/lint；ui-smoke16 PASS。更新XLSX-PHONETIC-RUNS/README/CHANGELOG；v0.500.0（versionCode501）bump。

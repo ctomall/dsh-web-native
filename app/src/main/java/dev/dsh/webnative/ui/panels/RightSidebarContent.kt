@@ -1402,6 +1402,7 @@ private fun WorkspaceFilePreview(
                     var cellValue: StringBuilder? = null
                     var cellColumn: Int? = null
                     var cellStyleIndex: Int? = null
+                    var cellPhoneticDepth = 0
                     var rowCount = 0
                     var currentRowNumber = 0
                     var lastEmittedRow = 0
@@ -1419,18 +1420,21 @@ private fun WorkspaceFilePreview(
                                     cellValue = StringBuilder()
                                     cellColumn = xlsxColumnIndex(parser.getAttributeValue(null, "r"))
                                     cellStyleIndex = parser.getAttributeValue(null, "s")?.toIntOrNull()
+                                    cellPhoneticDepth = 0
                                 }
                                 "v" -> {
                                     if (cellValue != null) cellValue.append(parser.nextText())
                                     event = parser.eventType
                                 }
+                                "rPh" -> if (cellValue != null) cellPhoneticDepth += 1
                                 "t" -> {
-                                    if (cellValue != null) cellValue.append(parser.nextText())
+                                    if (cellValue != null && cellPhoneticDepth == 0) cellValue.append(parser.nextText())
                                     event = parser.eventType
                                 }
                             }
                         } else if (event == XmlPullParser.END_TAG) {
                             when (localName) {
+                                "rPh" -> cellPhoneticDepth = (cellPhoneticDepth - 1).coerceAtLeast(0)
                                 "c" -> {
                                     val raw = cellValue?.toString().orEmpty()
                                     var display = xlsxCellDisplay(cellType, raw, sharedStrings)
@@ -1464,6 +1468,7 @@ private fun WorkspaceFilePreview(
                                     cellValue = null
                                     cellColumn = null
                                     cellStyleIndex = null
+                                    cellPhoneticDepth = 0
                                 }
                                 "row" -> {
                                     xlsxSkippedRowsMarker(lastEmittedRow, currentRowNumber)?.let {
