@@ -6118,4 +6118,4 @@
 ### 本轮完成
 
 - commentsParser START comment新增commentInitials/commentDate读取（带前缀/无前缀）；输出作者+（initials，date）+：文本，无元数据旧格式。正文锚点[批注id]保持。
-- python-docx add_comment Alice initials AL date2026-12-22T19:28:33Z→含改动debug右栏dump hello[批注0]+——批注——+[批注0] Alice（AL，2026-…Z）：note；截图docx-comment-metadata-1080.png；删probe重启OK；126单测/assemble/lint；ui-smoke16 PASS。更新DOCX-COMMENTS-PREVIEW/README/CHANGELOG；v0.510.0（versionCode511）bump。
+- python-docx add_comment Alice initials AL date2026-12-22T19:28:33Z→含改动debug右栏dump hello[批注0]+——批注——+[批注0] Alice（AL，2026-…Z）：note；截图docx-comment-metadata-1080.png；删probe重启OK；126单测/assemble/lint；ui-smoke16 PASS。更新DOCX-COMMENTS-PREVIEW/README/CHANGELOG；v0.510.0（versionCode 511）已发布：workflow run `51150635026` 成功；latest manifest 0.510.0（code 511，size 11952306，sha256 7552b995…）；bump。
