@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.442.0 — 2026-12-22
+
+- docs/测试：16-bit palette TIFF 手工真机160×96四色截图（tiff-palette16-preview-1080.png）；ui-smoke在更多菜单步骤前等待侧栏「更多」出现，避免加载慢假失败；重跑16 PASS。
+
 ## v0.441.0 — 2026-12-22
 
 - docs：第330轮收口同步（CLOSEOUT-300/FINAL-VERIFICATION/FINAL-HANDOFF加最新同步指针，新增DOCS-SYNC-330.md：v0.440.0/code441、95单测、ui-smoke16、v0.411→0.440摘要）；无代码改动。

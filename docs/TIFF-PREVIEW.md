@@ -102,3 +102,8 @@
 - 8-bit palette 保持 256 项/原索引；16-bit RGB/灰度/alpha与原 predictor2路径不变。
 - 新 `TiffCompressionTest.decodesSixteenBitPaletteColorMapIndices`：65536×3 ColorMap，索引0/1→红/绿，总单测 **94→95**。
 - 验证：JVM 95单测/assembleDebug/lintDebug通过；无新真机截图；仍缺 float/JPEG/CMYK/多页。
+## 第 331 轮：16-bit palette 真机补验 + ui-smoke 侧栏等待（v0.442.0）
+
+- 手工生成 classic little-endian TIFF `tiffpalette16probe.tif`（424,070B；160×96；BitsPerSample=16、Photometric=3、samples=1；ColorMap 65,536×3 个 ushort），四个索引16bit值0/1/2/3对应红/绿/蓝/黄，四象限。
+- 安装 v0.440.0-debug/code441（含16-bit palette代码）→右栏搜索 tiffpalette16probe→打开→dump「图片预览：tiffpalette16probe.tif」「424070 字节 · 160×96」；截图 `tiff-palette16-preview-1080.png`，读取截图确认四象限红/绿/蓝/黄正确。验证后删 Host probe并重启回 OK。
+- 附：首次本轮 ui-smoke 重跑在 more-menu/settings 失败（侧栏页面加载慢，固定650ms未就绪）；`tools/ui-smoke.mjs` 在该步骤 tap(69,66) 后改为 `await waitForDump('text="更多"',3000)` 再点底部更多；重跑 **16 PASS行/exit0**。单测仍95（本轮无应用代码/测试断言改动，只有 smoke harness 等待修复）。

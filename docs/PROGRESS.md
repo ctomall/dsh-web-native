@@ -5697,3 +5697,10 @@
 
 - 新增 DOCS-SYNC-330.md：最新 v0.440.0/code441 run50964464359 size11919538 sha4c16e4f8…，安装debug v0.440.0-debug/code441（本轮重装确认dumpsys），95单测、assemble/lint全部绿，安装后ui-smoke16 PASS exit0；goal active revision24 roundsStarted330 max2147483647；8 pending；v0.411→v0.440主要变更摘要与仍缺项。
 - CLOSEOUT-300/FINAL-VERIFICATION/FINAL-HANDOFF-2026-12-21各在标题下加最新同步指针，旧第300轮内容标历史；README加链接并更新当前版本v0.441.0/code442；CHANGELOG更新。无应用代码/单测改动（仍95）；v0.441.0（versionCode 442）已发布：workflow run `50965966737` 成功；latest manifest 0.441.0（code 442，size 11919542，sha256 d535f14a…）；docs-only bump。
+## 2026-12-22 · 第 331 轮（第 444 轮）— TIFF 16-bit palette 真机补验 + ui-smoke 侧栏等待（v0.442.0）
+
+### 本轮完成
+
+- Python手工classic TIFF tiffpalette16probe.tif 424070B/160×96/Bits16/Photometric3/samples1/ColorMap65536×3 ushort，索引0/1/2/3四色象限。用安装的v0.440.0-debug/code441右栏搜索打开→dump 图片预览、424070 字节·160×96；截图tiff-palette16-preview-1080.png读取确认四象限红绿蓝黄；删Host probe重启回OK。
+- ui-smoke本轮重跑先失败more-menu/settings（侧栏加载慢），将tap(69,66)后固定650ms改waitForDump('text="更多"',3000)再tap(145,2332)；重跑16PASS exit0。仅tools脚本等待改动；单测仍95；无应用代码改动。
+- TIFF-PREVIEW/README/CHANGELOG更新，v0.442.0（versionCode 443）bump。

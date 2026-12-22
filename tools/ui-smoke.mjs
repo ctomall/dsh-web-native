@@ -105,7 +105,7 @@ async function main() {
   restart();
   await sleep(5500);
   tap(69, 66);
-  await sleep(650);
+  await waitForDump('text="更多"', 3000);
   tap(145, 2332);
   const moreMenuXml = await waitForDump('text="设置"', 3000);
   check('more-menu', moreMenuXml, ['text="设置"']);
