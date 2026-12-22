@@ -5978,3 +5978,9 @@
 
 - DOCX ZIP收集footnotes.xml/endnotes.xml可选bytes；新增本地appendNoteSection(title,bytes,tag)：解析footnote/endnote id/type，跳过type非normal，读w:t/tab/br/p，非空条目按原id文本追加「—— 脚注 ——/—— 尾注 ——」区，畸形part局部catch不影响正文。
 - 真机python-docx正文Main body with note markers.+手工ZIP追加footnotes(separator -1 skip + id1 First footnote text.)/endnotes(continuationSeparator0 skip + id2 Final endnote.)→右栏打开dump正文/脚注1/尾注2，separator文字未出现；截图docx-footnotes-preview-1080.png；删probe重启OK；123单测/assemble/lint；ui-smoke16 PASS。新增DOCX-NOTES-PREVIEW.md+README链接；v0.487.0（versionCode 488）已发布：workflow run `51080704162` 成功；latest manifest 0.487.0（code 488，size 11952310，sha256 1e033b27…）；bump。
+## 2026-12-22 · 第 377 轮（第 490 轮）— DOCX 正文内脚注/尾注引用标记（v0.488.0）
+
+### 本轮完成
+
+- DOCX主文档START映射加footnoteReference/endnoteReference：遍历前缀id属性，向正文/表格cell追加[id]，对应文末原始ids；其它路径不变。
+- 真机python-docx加OxmlElement footnoteReference1/endnoteReference2（Body with footnote/ and endnote/.）并ZIP追加notes parts→右栏dump正文带[1][2]+脚注1 Inline footnote text.+尾注2 Inline endnote text.；截图docx-inline-note-refs-1080.png；删probe重启OK；123单测/assemble/lint；ui-smoke16 PASS。更新DOCX-NOTES-PREVIEW/README/CHANGELOG；v0.488.0（versionCode489）bump。

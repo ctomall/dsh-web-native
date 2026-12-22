@@ -809,6 +809,21 @@ private fun WorkspaceFilePreview(
                                 else extracted.append(text)
                                 event = parser.eventType
                             }
+                            "footnoteReference", "endnoteReference" -> {
+                                var noteRefId = ""
+                                for (index in 0 until parser.attributeCount) {
+                                    val attrName = parser.getAttributeName(index) ?: continue
+                                    if (attrName == "id" || attrName.endsWith(":id")) {
+                                        noteRefId = parser.getAttributeValue(index).orEmpty()
+                                        break
+                                    }
+                                }
+                                if (noteRefId.isNotBlank()) {
+                                    val marker = "[$noteRefId]"
+                                    if (tableDepth == 1 && cellText != null) cellText?.append(marker)
+                                    else extracted.append(marker)
+                                }
+                            }
                             "tab" -> if (tableDepth == 1 && cellText != null) cellText?.append('\t') else extracted.append('\t')
                             "br", "cr" -> if (tableDepth == 1 && cellText != null) cellText?.append('\n') else extracted.append('\n')
                         }
