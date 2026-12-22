@@ -68,11 +68,12 @@ class TiffCompressionTest {
         tileWidth: Int,
         tileHeight: Int,
         pixels: IntArray,
+        predictor: Int = 1,
     ): ByteArray {
         val across = (width + tileWidth - 1) / tileWidth
         val down = (height + tileHeight - 1) / tileHeight
         val tileCount = across * down
-        val entries = 10
+        val entries = 10 + (if (predictor == 1) 0 else 1)
         val offsetsAt = 8 + 2 + entries * 12 + 4
         val countsAt = offsetsAt + tileCount * 4
         val dataAt = countsAt + tileCount * 4
@@ -84,7 +85,9 @@ class TiffCompressionTest {
             b.putShort(tag.toShort()); b.putShort(3); b.putInt(1); b.putShort(value.toShort()); b.putShort(0)
         }
         shortEntry(256, width); shortEntry(257, height); shortEntry(258, 8); shortEntry(259, 1)
-        shortEntry(262, 1); shortEntry(277, 1); shortEntry(322, tileWidth); shortEntry(323, tileHeight)
+        shortEntry(262, 1); shortEntry(277, 1)
+        if (predictor != 1) shortEntry(317, predictor)
+        shortEntry(322, tileWidth); shortEntry(323, tileHeight)
         b.putShort(324); b.putShort(4); b.putInt(tileCount); b.putInt(offsetsAt)
         b.putShort(325); b.putShort(4); b.putInt(tileCount); b.putInt(countsAt)
         b.putInt(0)
@@ -95,7 +98,13 @@ class TiffCompressionTest {
             for (y in 0 until tileHeight) for (x in 0 until tileWidth) {
                 val px = tx * tileWidth + x
                 val py = ty * tileHeight + y
-                b.put((if (px < width && py < height) pixels[py * width + px] else 0).toByte())
+                val value = if (px < width && py < height) pixels[py * width + px] else 0
+                val previous = if (x > 0) {
+                    val prevPx = tx * tileWidth + x - 1
+                    if (prevPx < width) pixels[py * width + prevPx] else 0
+                } else 0
+                val stored = if (predictor == 2) (value - previous) and 0xff else value
+                b.put(stored.toByte())
             }
         }
         return b.array()
@@ -241,6 +250,20 @@ class TiffCompressionTest {
             intArrayOf(0xff0a0a0a.toInt(), 0xff141414.toInt(), 0xff1e1e1e.toInt(),
                 0xff282828.toInt(), 0xff323232.toInt(), 0xff3c3c3c.toInt()),
             image.pixels,
+        )
+    }
+
+    @Test
+    fun decodesTiledGrayscaleWithHorizontalPredictorResetPerTileRow() {
+        val values = intArrayOf(10, 20, 30, 40, 50, 60)
+        val image = decodeTiffArgb(
+            tiledGray(width = 3, height = 2, tileWidth = 2, tileHeight = 1, values, predictor = 2),
+        )
+        assertNotNull(image)
+        assertArrayEquals(
+            intArrayOf(0xff0a0a0a.toInt(), 0xff141414.toInt(), 0xff1e1e1e.toInt(),
+                0xff282828.toInt(), 0xff323232.toInt(), 0xff3c3c3c.toInt()),
+            image!!.pixels,
         )
     }
 }

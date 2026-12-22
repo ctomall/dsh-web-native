@@ -5655,3 +5655,9 @@
 
 - 安装含RRULE预填debug→自动化→每日简报→预填标题/指令与RRULE→tap创建：Dialog关闭，列表显示每日简报+已开启+完整RRULE；logcat DshAutomation schedule/create ok schedule-54418fae-89d2-41e0-9ca1-0bc1f1d60f05 target=default tz=Asia/Shanghai；schedule/list ok after create total=1。证明Host接受UTC DTSTART+WEEKLY BYDAY RRULE。
 - 清理：点任务卡→详情→删除→没有已开启任务；log schedule/edit delete ok schedule-54418fae…；schedule/list ok after delete total=0；重启回OK，无残留。更新AUTOMATION-RECOMMENDATION-PREFILL/README/CHANGELOG；无代码/单测仍93；v0.434.0（versionCode 435）已发布：workflow run `50956045026` 成功；latest manifest 0.434.0（code 435，size 11903158，sha256 f9d46e58…）；docs-only。
+## 2026-12-22 · 第 324 轮（第 437 轮）— TIFF tiled+Predictor2 单测补验（v0.435.0）
+
+### 本轮完成
+
+- TiffCompressionTest.tiledGray加predictor参数，每tile每行左差分编码（padding值0也参与），插tag317；新decodesTiledGrayscaleWithHorizontalPredictorResetPerTileRow（3×2/2×1 4块，重建与未预测一致）。
+- 总单测93→94；testDebugUnitTest(94)/assembleDebug/lintDebug通过；仅测试代码/文档改动，无应用代码；更新TIFF-PREVIEW/README/CHANGELOG；v0.435.0（versionCode 436）bump；无新真机/uismoke。

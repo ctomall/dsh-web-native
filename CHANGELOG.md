@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.435.0 — 2026-12-22
+
+- TIFF测试：补tiled+predictor2（每tile行首重置）单测，3×2/2×1共4块重建一致；总93→94，无应用代码变化。
+
 ## v0.434.0 — 2026-12-22
 
 - docs：自动化推荐预填RRULE真机点创建成功（schedule/create ok、list=1、卡片已开启），随后删除total=0；无代码改动。

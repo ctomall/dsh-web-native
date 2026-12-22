@@ -91,3 +91,8 @@
 - tile尺寸限制1..8192且tileWidth*tileHeight≤16,000,000；tile count不足或块解压短返回null（decodeTiffArgb catch）。
 - 新单测 `decodesTiledGrayscaleWithPartialRightAndBottomTiles`：3×2灰度图，2×1 tile（4块），右/下边缘只拷有效像素，验证 ARGB 0a/14/1e/28/32/3c；总单测 **89→90**。
 - 验证：JVM 90单测/assembleDebug/lintDebug通过；无新真机截图；tiled+predictor2未单独单测（复用同一undoPredictor路径）。
+## 第 324 轮：tiled + Predictor 2 单测补验（v0.435.0）
+
+- `TiffCompressionTest.tiledGray` 增加可选 predictor；编码每块每行局部左差分（边缘 padding 也按原值0参与差分），IFD追加 tag317。
+- 新 `decodesTiledGrayscaleWithHorizontalPredictorResetPerTileRow`：3×2/2×1 tile共4块，每块行首重置；重建后与未预测的 ARGB 0a/14/1e/28/32/3c 完全一致。总单测 **93→94**。
+- 验证：JVM 94单测/assembleDebug/lintDebug通过；无新真机截图；仍缺 tiled+16bit边缘组合真机、JPEG/CMYK/多页。
