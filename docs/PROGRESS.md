@@ -5936,3 +5936,9 @@
 - 新增ui.common.FullAccessConfirmDialog：参考中文文案，checkbox「我已了解风险，并愿意继续」未选禁用按钮，取消/返回关闭；已选红色启用才onConfirm。
 - SettingsContent默认权限选danger-full-access（非当前）先弹dialog，确认才changeOption；ChatScreen PermissionMenu选FullAccess且current非FullAccess先弹同dialog，确认才onSelect，其它直接。无新增单测总121。
 - 真机装含改动debug→设置默认权限选完全权限→dialog出现无settings log；未勾选点启用仍dialog；勾选后启用→log settings/update ok permission.defaultPreset=danger-full-access，Host describe value danger-full-access rev3；再选回workspace-write→log ok workspace-write；重新开dialog截图settings-full-access-risk-dialog-1080后取消；重启OK。聊天OK访问模式点完全权限→同dialog→取消重启仍工作区内修改。121单测/assemble/lint，ui-smoke16 PASS。新增FULL-ACCESS-CONFIRM.md+README链接；v0.480.0（versionCode 481）已发布：workflow run `51064563714` 成功；latest manifest 0.480.0（code 481，size 11935922，sha256 8713ae88…）；bump。
+## 2026-12-22 · 第 370 轮（第 483 轮）— 最新接手快照 docs-sync（v0.481.0）
+
+### 本轮完成
+
+- 新增docs/STATUS-LATEST.md：记录最新已发布v0.480.0/code481/run51064563714/sha8713ae88、121单测、ui-smoke16、emulator/参考Host环境（53999可能需重启、permission.defaultPreset已恢复workspace-write）、最近v0.465–480新增、8 pending逐项、已知残留（archive probe、当前会话权限菜单尚未接Host/permission命令、未逐一验证默认权限执行影响）。
+- ACCEPTANCE-SUMMARY顶部改标旧快照并指向STATUS-LATEST；README最新接手入口与过期说明替换旧ACCEPTANCE链接。CHANGELOG/PROGRESS更新。无app代码改动、121单测；bump v0.481.0（versionCode482）docs-only。

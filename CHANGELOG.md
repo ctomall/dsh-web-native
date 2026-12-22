@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.481.0 — 2026-12-22
+
+- docs-sync：新增STATUS-LATEST.md最新接手快照（v0.480/121单测/ui-smoke16/8pending/环境/最近新增/已知限制），旧ACCEPTANCE-SUMMARY顶部标过期指向新入口，README索引更新；无app代码/单测变化。
+
 ## v0.480.0 — 2026-12-22
 
 - 权限安全：Full access风险确认共享Dialog（标题/参考风险正文/勾选我已了解风险/未勾选禁用/取消）；通用设置默认权限与聊天权限菜单都拦截danger-full-access/FullAccess；真机设置确认→Host permission.defaultPreset=danger-full-access rev3→恢复workspace-write；重新开dialog截图后取消；聊天菜单也弹确认取消后仍工作区内修改；ui-smoke16 PASS。
