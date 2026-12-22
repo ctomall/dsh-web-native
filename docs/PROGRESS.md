@@ -5622,4 +5622,4 @@
 ### 本轮完成
 
 - TiffDecoder BitsPerSample改为所有样本统一8/16即可；16-bit允许RGB samples3/RGBA samples4（alpha高8位）、灰度samples2 alpha高8位；16-bit palette拒绝。wideSample按字节序读16bit；RGB分支bps2取各通道>>8；predictor2改为逐通道(x*samples+channel)读取cur/prev重建，支持samples3/4。
-- TiffCompressionTest新增decodesSixteenBitRgbWithHorizontalPredictor（Deflate RGB16两像素 ff010203/ff020304）、decodesSixteenBitRgbaSamples（0x55336699），总87→89；testDebugUnitTest(89)/assembleDebug/lintDebug通过；更新TIFF-PREVIEW/ACCEPTANCE/README/CHANGELOG；v0.429.0（versionCode 430）bump。无新真机截图/uismoke。
+- TiffCompressionTest新增decodesSixteenBitRgbWithHorizontalPredictor（Deflate RGB16两像素 ff010203/ff020304）、decodesSixteenBitRgbaSamples（0x55336699），总87→89；testDebugUnitTest(89)/assembleDebug/lintDebug通过；更新TIFF-PREVIEW/ACCEPTANCE/README/CHANGELOG；v0.429.0（versionCode 430）已发布：workflow run `50932593536` 成功；latest manifest 0.429.0（code 430，size 11886774，sha256 b86fc45d…）；bump。无新真机截图/uismoke。
