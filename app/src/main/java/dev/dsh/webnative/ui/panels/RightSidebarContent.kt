@@ -1334,6 +1334,7 @@ private fun WorkspaceFilePreview(
                 }
                 val sheetNames = mutableMapOf<Int, String>()
                 val sheetOrder = mutableListOf<Int>()
+                var xlsxDate1904 = false
                 if (workbookBytes != null) {
                     val relTargets = mutableMapOf<String, String>()
                     if (workbookRelsBytes != null) {
@@ -1355,7 +1356,10 @@ private fun WorkspaceFilePreview(
                     parser.setInput(ByteArrayInputStream(workbookBytes), "UTF-8")
                     var event = parser.eventType
                     while (event != XmlPullParser.END_DOCUMENT) {
-                        if (event == XmlPullParser.START_TAG && parser.name?.substringAfter(':') == "sheet") {
+                        val workbookLocalName = parser.name?.substringAfter(':')
+                        if (event == XmlPullParser.START_TAG && workbookLocalName == "workbookPr") {
+                            xlsxDate1904 = parser.getAttributeValue(null, "date1904")?.lowercase() in setOf("1", "true")
+                        } else if (event == XmlPullParser.START_TAG && workbookLocalName == "sheet") {
                             val name = parser.getAttributeValue(null, "name")
                             var relId: String? = null
                             for (index in 0 until parser.attributeCount) {
@@ -1428,7 +1432,7 @@ private fun WorkspaceFilePreview(
                                         val serial = raw.toDoubleOrNull()
                                         if (serial != null) {
                                             val dateFormat = xlsxDateFormatCode(cellStyleIndex, xfNumFmtIds, customFormats)
-                                            val date = dateFormat?.let { xlsxFormatSerialDateTime(serial, it) }
+                                            val date = dateFormat?.let { xlsxFormatSerialDateTime(serial, it, xlsxDate1904) }
                                             if (date != null) {
                                                 display = date
                                             } else {

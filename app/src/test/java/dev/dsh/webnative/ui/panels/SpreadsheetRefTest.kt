@@ -57,6 +57,16 @@ class SpreadsheetRefTest {
     }
 
     @Test
+    fun formatsMac1904DateSystemSerialsWithOffset() {
+        assertEquals("1904-01-01", xlsxFormatSerialDateTime(0.0, "yyyy-mm-dd", true))
+        assertEquals("1904-01-02", xlsxFormatSerialDateTime(1.0, "yyyy-mm-dd", true))
+        assertEquals("2024-01-01", xlsxFormatSerialDateTime(43830.0, "yyyy-mm-dd", true))
+        assertEquals("2024-01-01 12:34:56", xlsxFormatSerialDateTime(43830.52425925926, "yyyy-mm-dd h:mm:ss", true))
+        assertEquals("12:00:00", xlsxFormatSerialDateTime(0.5, "h:mm:ss", true))
+        assertEquals("2024-01-01", xlsxFormatSerialDateTime(45292.0, "yyyy-mm-dd", false))
+    }
+
+    @Test
     fun formatsPercentGroupedCurrencyAndPlainDecimals() {
         assertEquals("25.00%", xlsxFormatStyledNumber("0.25", "0.00%"))
         assertEquals("50.0%", xlsxFormatStyledNumber("0.5", "0.0%"))

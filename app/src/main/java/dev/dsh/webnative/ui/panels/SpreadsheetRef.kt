@@ -120,15 +120,16 @@ internal fun xlsxDateFormatCode(
  * Format an Excel 1900-system serial without locale-dependent number formats.
  * Date-only styles yield yyyy-MM-dd, time styles HH:mm[:ss], and mixed styles both.
  */
-internal fun xlsxFormatSerialDateTime(serial: Double, formatCode: String?): String? {
+internal fun xlsxFormatSerialDateTime(serial: Double, formatCode: String?, date1904: Boolean = false): String? {
     if (serial.isNaN() || serial < 0.0 || serial >= 2_958_466.0) return null
     val letters = xlsxDateFormatLetters(formatCode.orEmpty())
     val hasDate = letters.any { it == 'y' || it == 'd' }
     val hasTime = letters.any { it == 'h' || it == 's' }
     val hasMonth = letters.contains('m')
     if (!hasDate && !hasTime && !hasMonth) return null
-    val days = floor(serial).toLong()
-    val millis = ((serial - days.toDouble()) * 86_400_000.0).roundToLong()
+    val adjusted = if (date1904) serial + 1_462.0 else serial
+    val days = floor(adjusted).toLong()
+    val millis = ((adjusted - days.toDouble()) * 86_400_000.0).roundToLong()
     val base = if (days >= 60) LocalDate.of(1899, 12, 30) else LocalDate.of(1899, 12, 31)
     val dateTime = base.plusDays(days).atStartOfDay().plusNanos(millis * 1_000_000)
     val date = if (hasDate || (!hasTime && hasMonth)) dateTime.toLocalDate().toString() else null

@@ -6021,3 +6021,9 @@
 
 - XLSX ZIP收集xl/comments开头的xml（openpyxl实际xl/comments/comment1.xml）；新增commentParser读authors（TEXT事件），comment ref/authorId及text/t/tab/br，追加「—— 单元格批注 ——」A1（Alice）：…/B2（Bob）：…；畸形局部catch；空文本跳过；多part排序汇总。
 - 真机openpyxl Comment(A1 Alice text, B2 Bob含换行)→首版作者未知→补inAuthors TEXT事件重装→dump工作表Alpha/ |42+批注Alice/Bob正确；截图xlsx-cell-comments-1080.png；删probe重启OK；123单测/assemble/lint；ui-smoke16 PASS。新增XLSX-CELL-COMMENTS.md+README链接；v0.494.0（versionCode 495）已发布：首轮 workflow run `51100701969` 在 Build,test and sign 步挂起约13分钟后超时失败；rerun（attempt 2）成功；latest manifest 0.494.0（code 495，size 11952310，sha256 dc1abdc9…）；bump。
+## 2026-12-23 · 第 384 轮（第 497 轮）— XLSX 1904 日期系统（v0.495.0）
+
+### 本轮完成
+
+- xlsxFormatSerialDateTime新增可选date1904=false，true时serial+1462后按原1900基底；时间格式仅取time保持。workbook.xml读workbookPr/@date1904 1/true→xlsxDate1904，XLSX日期格式传flag。新增Mac1904测试1条总123→124（serial0/1、2024日期/含时间、纯时间、false对照）。
+- openpyxl epoch=CALENDAR_MAC_1904生成MacDates A1 datetime2024-01-01(s43830) fmt日期、B1含12:34:56 fmt混合、C1 time12(s0.5) fmth:mm:ss；XML确认date1904=1→右栏dump2024-01-01 | 2024-01-01 12:34:56 | 12:00:00；截图xlsx-1904-date-system-1080.png；删probe重启OK；124单测/assemble/lint；ui-smoke16 PASS。更新XLSX-DATE-FORMATTING/README/CHANGELOG；v0.495.0（versionCode496）bump。
