@@ -6112,4 +6112,4 @@
 ### 本轮完成
 
 - 复用sheetRels解析：Relationship Type ends /comments Target /xl/comments/comment1.xml或相对，规范化xl路径→commentSheetLabels；commentParts循环保留commentPath，entries前缀工作表 sheetName / ，无映射旧格式。
-- openpyxl First/Second两表分别Alice Alpha note/Bob Beta note→安装含改动debug右栏dump 工作表First/One、Second跳过1空行/ |22、单元格批注 工作表First /A1（Alice）…、工作表Second /B2（Bob）…；截图xlsx-comments-by-sheet-1080.png；删probe重启OK；126单测/assemble/lint；ui-smoke16 PASS。更新XLSX-CELL-COMMENTS/README/CHANGELOG；v0.509.0（versionCode510）bump。
+- openpyxl First/Second两表分别Alice Alpha note/Bob Beta note→安装含改动debug右栏dump 工作表First/One、Second跳过1空行/ |22、单元格批注 工作表First /A1（Alice）…、工作表Second /B2（Bob）…；截图xlsx-comments-by-sheet-1080.png；删probe重启OK；126单测/assemble/lint；ui-smoke16 PASS。更新XLSX-CELL-COMMENTS/README/CHANGELOG；v0.509.0（versionCode 510）已发布：workflow run `51148366353` 成功；latest manifest 0.509.0（code 510，size 11952310，sha256 62a79bf3…）；bump。
