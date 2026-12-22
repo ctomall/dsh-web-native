@@ -6171,4 +6171,4 @@
 ### 本轮完成
 
 - SettingsTabStrip Box clickable→selectable(selected=index==selectedIndex,Role.Tab)，背景/回调/布局不变。
-- 真机设置通用：selected=true节点bounds[42,147][326,273]子文本通用设置；点480,210→selected=true [337,147][621,273]子文本模型；点180,210回通用+截图settings-tab-selected-semantics-1080.png；重启OK；ui-smoke16 PASS；127单测/assemble/lint。更新SETTINGS-A11Y/README/CHANGELOG；v0.519.0（versionCode520）bump。
+- 真机设置通用：selected=true节点bounds[42,147][326,273]子文本通用设置；点480,210→selected=true [337,147][621,273]子文本模型；点180,210回通用+截图settings-tab-selected-semantics-1080.png；重启OK；ui-smoke16 PASS；127单测/assemble/lint。更新SETTINGS-A11Y/README/CHANGELOG；v0.519.0（versionCode 520）已发布：workflow run `51174283201` 成功；latest manifest 0.519.0（code 520，size 11952306，sha256 d96bd547…）；bump。
