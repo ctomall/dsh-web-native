@@ -5966,3 +5966,9 @@
 ### 本轮完成
 
 - OK会话已装含v0.482-484改动debug（当前workspace-write）→权限菜单→完全权限→风险Dialog勾选→启用：log commands/execute ok /permission danger-full-access session=session-57eb…；dump当前完全权限+新增已执行/permission danger-full-access行；Host session/list投影danger-full-access asOfSeq219；截图chat-full-access-mode-1080.png。再选工作区内修改无需确认→log commands/execute ok workspace-write，dump当前工作区内修改+新增命令历史行，Host workspace-write asOfSeq225恢复。ui-smoke16 PASS；123单测/assemble/lint不变；docs-only bump v0.485.0（versionCode 486）已发布：workflow run `51075562352` 成功；latest manifest 0.485.0（code 486，size 11935926，sha256 db0f8c7a…）；docs-only。
+## 2026-12-22 · 第 375 轮（第 488 轮）— DOCX 批注文本预览（v0.486.0）
+
+### 本轮完成
+
+- RightSidebar DOCX ZIP不再早break：收集word/document.xml+可选word/comments.xml；正文表格解析后新增commentsParser读comment（前缀属性author匹配）及w:t/tab/br/段落。每个comment作者：文本追加正文后「—— 批注 ——」区；正文先trimEnd再两份换行避免多余空行；无comments不变。
+- 真机python-docx1.2 add_comment生成docxcommentsprobe：Reviewed sentence/Alice Check this wording、Second paragraph/Bob Second note→首版author缺失→改前缀属性遍历+去多余空行重装dump正文+批注Alice/Bob正确；截图docx-comments-preview-1080.png；删probe重启OK；123单测/assemble/lint；ui-smoke16 PASS。新增DOCX-COMMENTS-PREVIEW.md+README链接；v0.486.0（versionCode487）bump。

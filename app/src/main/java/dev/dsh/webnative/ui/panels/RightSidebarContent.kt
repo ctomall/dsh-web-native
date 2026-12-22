@@ -773,17 +773,18 @@ private fun WorkspaceFilePreview(
         } else if (previewKind == FilePreviewKind.Docx) {
             try {
                 val file = DshApiClient(connection).workspaceFilesReadBytes(scopeId, path)
-                val documentBytes = ZipInputStream(ByteArrayInputStream(file.data)).use { zip ->
-                    var found: ByteArray? = null
+                var documentBytes: ByteArray? = null
+                var commentsBytes: ByteArray? = null
+                ZipInputStream(ByteArrayInputStream(file.data)).use { zip ->
                     while (true) {
                         val entry = zip.nextEntry ?: break
-                        if (entry.name.replace('\\', '/') == "word/document.xml") {
-                            found = zip.readBytes()
-                            break
+                        when (entry.name.replace('\\', '/')) {
+                            "word/document.xml" -> documentBytes = zip.readBytes()
+                            "word/comments.xml" -> commentsBytes = zip.readBytes()
                         }
                     }
-                    found
-                } ?: throw IllegalStateException("DOCX 缺少 word/document.xml")
+                }
+                documentBytes ?: throw IllegalStateException("DOCX 缺少 word/document.xml")
                 val parser = Xml.newPullParser()
                 parser.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, false)
                 parser.setInput(ByteArrayInputStream(documentBytes), "UTF-8")
@@ -829,6 +830,61 @@ private fun WorkspaceFilePreview(
                         }
                     }
                     event = parser.next()
+                }
+                if (commentsBytes != null) {
+                    val mainText = extracted.toString().trimEnd('\n')
+                    val commentsParser = Xml.newPullParser()
+                    commentsParser.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, false)
+                    commentsParser.setInput(ByteArrayInputStream(commentsBytes), "UTF-8")
+                    var commentsEvent = commentsParser.eventType
+                    var inComment = false
+                    var author = ""
+                    var commentText: StringBuilder? = null
+                    val commentsOut = StringBuilder()
+                    while (commentsEvent != XmlPullParser.END_DOCUMENT) {
+                        val localName = commentsParser.name?.substringAfter(':')
+                        if (commentsEvent == XmlPullParser.START_TAG) {
+                            when (localName) {
+                                "comment" -> {
+                                    inComment = true
+                                    author = ""
+                                    for (index in 0 until commentsParser.attributeCount) {
+                                        val attrName = commentsParser.getAttributeName(index) ?: continue
+                                        if (attrName == "author" || attrName.endsWith(":author")) {
+                                            author = commentsParser.getAttributeValue(index).orEmpty()
+                                            break
+                                        }
+                                    }
+                                    commentText = StringBuilder()
+                                }
+                                "t" -> if (inComment) {
+                                    commentText?.append(commentsParser.nextText())
+                                    commentsEvent = commentsParser.eventType
+                                }
+                                "tab" -> if (inComment) commentText?.append('\t')
+                                "br", "cr" -> if (inComment) commentText?.append('\n')
+                            }
+                        } else if (commentsEvent == XmlPullParser.END_TAG) {
+                            when (localName) {
+                                "p" -> if (inComment && commentText?.isNotEmpty() == true) commentText?.append('\n')
+                                "comment" -> {
+                                    val text = commentText?.toString().orEmpty().trim().replace('\n', ' ')
+                                    if (text.isNotEmpty()) {
+                                        if (commentsOut.isNotEmpty()) commentsOut.append('\n')
+                                        if (author.isNotBlank()) commentsOut.append(author).append('：')
+                                        commentsOut.append(text)
+                                    }
+                                    inComment = false
+                                    commentText = null
+                                }
+                            }
+                        }
+                        commentsEvent = commentsParser.next()
+                    }
+                    if (commentsOut.isNotEmpty()) {
+                        extracted.setLength(0)
+                        extracted.append(mainText).append("\n\n—— 批注 ——\n").append(commentsOut)
+                    }
                 }
                 loadedText = extracted.toString().trimEnd('\n')
                 eof = true

@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.486.0 — 2026-12-22
+
+- DOCX批注预览：ZIP不再早break，收集comments.xml；解析comment的w:author（带前缀属性遍历）与w:t/tab/br，正文后追加「—— 批注 ——」+Alice/Bob行；修正空行；真机python-docx两批注dump正确+截图docx-comments-preview-1080；123单测/lint，ui-smoke16 PASS。
+
 ## v0.485.0 — 2026-12-22
 
 - docs-only验证：确认Full access风险→聊天菜单实际提交/permission danger-full-access→Host projection danger-full-access asOfSeq219+时间线新命令+截图chat-full-access-mode-1080；再选回workspace-write→Host workspace-write asOfSeq225；ui-smoke16 PASS，123单测不变。
