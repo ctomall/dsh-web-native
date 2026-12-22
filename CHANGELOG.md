@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.452.0 — 2026-12-22
+
+- docs：32-bit float RGB TIFF手造160×96四象限真机预览截图tiff-float32-preview-1080（184466字节）；删probe、重启回OK、ui-smoke16；无代码改动。
+
 ## v0.451.0 — 2026-12-22
 
 - CI：release workflow的Gradle构建遇到瞬时403/429/下载类错误时最多4次退避重试（20/40/60s），非瞬时失败立即退出；bash -n语法检查；app代码无改动。

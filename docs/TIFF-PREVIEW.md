@@ -118,3 +118,8 @@
 - `TiffCompressionTest.tiledGray` helper 加 `bitDepth`（8/16）；16-bit 时每tile每样本写2字节小端，tileByteCounts按bytes计，predictor2按16-bit差值mod65536编码（边缘padding0参与）。
 - 新 `decodesSixteenBitTiledGrayscaleWithPredictor`：3×2、2×1共4 tile、灰度16bit值0x0a00..0x3c00；解码ARGB高8位为0a/14/1e/28/32/3c，与原8-bit tiled结果一致。总单测 **100→101**。
 - 仅测试代码/文档改动；JVM 101单测/assembleDebug/lintDebug通过；无新真机截图/UI smoke。
+## 第 341 轮：32-bit float TIFF 真机补验（v0.452.0，docs-only）
+
+- Python 手造 little-endian classic TIFF `tifffloatprobe.tif`（184,466B；160×96；BitsPerSample=(32,32,32)、SampleFormat=(3,3,3)、Photometric=2、samples=3；RGB float32 象限红/绿/蓝/黄）。
+- 已安装 emulator-5556 debug **v0.451.0-debug / code452**（含 v0.444 float 解码）→右栏搜索 tifffloatprobe→打开→dump「图片预览：tifffloatprobe.tif」「184466 字节 · 160×96」；截图 `tiff-float32-preview-1080.png`，读取确认四象限红/绿/蓝/黄正确。
+- 验证后删 Host probe（exists_after=False），重启回 OK；`node tools\ui-smoke.mjs` → 16 PASS行/exit0；101单测未变；无应用代码改动。

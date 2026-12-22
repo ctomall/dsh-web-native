@@ -5759,3 +5759,9 @@
 - .github/workflows/release.yml Build step加set -o pipefail；for attempt1..4运行gradle testDebugUnitTest assembleRelease，输出tee gradle-build.log；失败仅当日志含429|403|Could not GET/resolve|Received status code|timed out|Server returned HTTP|Connection reset时sleep attempt*20重试；非瞬时失败立即退出；最多4次失败exit1；成功后原make-release继续。
 - Git for Windows bash -n提取run block通过exit0；workflow缩进人工检查。文档RELEASE-RETRY.md+README链接。app代码未改，101单测/assemble/lint不变；发布实际采用新重试逻辑见本版本run。
 - v0.451.0（versionCode 452）已发布：workflow run 50983154907 首轮成功，日志确认执行 Gradle build attempt 1/4；latest manifest 0.451.0（code 452，size 11919538，sha256 42bcb74d…）。
+## 2026-12-22 · 第 341 轮（第 454 轮）— TIFF float32 真机补验（v0.452.0，docs-only）
+
+### 本轮完成
+
+- Python手造little-endian TIFF tifffloatprobe.tif 184466B/160×96/Bits32×3/SampleFormat3×3/Photometric2/samples3/RGB float红绿蓝黄四象限；安装内置v0.451.0-debug code452→右栏搜索打开→dump图片预览184466字节160×96；截图tiff-float32-preview-1080.png读取确认四色正确；删Host probe exists False后重启OK；ui-smoke16 PASS；101单测未变；无应用代码。
+- 更新TIFF-PREVIEW/README/CHANGELOG；v0.452.0（versionCode 453）docs-only bump。
