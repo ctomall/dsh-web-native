@@ -5983,4 +5983,4 @@
 ### 本轮完成
 
 - DOCX主文档START映射加footnoteReference/endnoteReference：遍历前缀id属性，向正文/表格cell追加[id]，对应文末原始ids；其它路径不变。
-- 真机python-docx加OxmlElement footnoteReference1/endnoteReference2（Body with footnote/ and endnote/.）并ZIP追加notes parts→右栏dump正文带[1][2]+脚注1 Inline footnote text.+尾注2 Inline endnote text.；截图docx-inline-note-refs-1080.png；删probe重启OK；123单测/assemble/lint；ui-smoke16 PASS。更新DOCX-NOTES-PREVIEW/README/CHANGELOG；v0.488.0（versionCode489）bump。
+- 真机python-docx加OxmlElement footnoteReference1/endnoteReference2（Body with footnote/ and endnote/.）并ZIP追加notes parts→右栏dump正文带[1][2]+脚注1 Inline footnote text.+尾注2 Inline endnote text.；截图docx-inline-note-refs-1080.png；删probe重启OK；123单测/assemble/lint；ui-smoke16 PASS。更新DOCX-NOTES-PREVIEW/README/CHANGELOG；v0.488.0（versionCode 489）已发布：workflow run `51083210641` 成功；latest manifest 0.488.0（code 489，size 11952310，sha256 7892620d…）；bump。
