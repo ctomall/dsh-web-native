@@ -5784,3 +5784,9 @@
 
 - watchHttpCancellation private→internal；新增DshHttpCancellationTest2条：active60ms不回调→cancel后withTimeout1000回调disconnect并join；normal complete后watcher结束不回调。首次JUnit initializationError：runBlocking表达式返回Unit?→显式:Unit修复。
 - 总101→103；testDebugUnitTest(103)/assembleDebug/lintDebug通过；仅可见性/测试/文档，无应用行为；无新真机/UI smoke；更新PLUGIN-CANCEL/README/CHANGELOG；v0.455.0（versionCode 456）已发布：workflow run `50989413971` 成功；latest manifest 0.455.0（code 456，size 11919538，sha256 2e7b90d8…）；bump。
+## 2026-12-22 · 第 345 轮（第 458 轮）— DOCX 表格行文本预览（v0.456.0）
+
+### 本轮完成
+
+- RightSidebarContent DOCX解析新增tableDepth/rowCells/cellText：顶层tbl>tr>tc中t/tab/br累积到cellText，单元格p结束空格分隔，tc结束trim加入行，tr结束join「 | 」并换行，tbl结束不额外空行；表格外段落原路径；嵌套表忽略。
+- bundled python-docx生成36747B docxtableprobe.docx（Before段+2×2表A1/B1/A2/B2+After段）→右栏搜索打开→dump A1 | B1 / A2 | B2及前后段（初版多空行已修）→截图docx-table-preview-1080.png；删Host probe exists False重启OK；103单测/assemble/lint；ui-smoke16 PASS。新增DOCX-TABLE-PREVIEW.md+README链接；v0.456.0（versionCode 457）bump。
