@@ -5995,4 +5995,4 @@
 ### 本轮完成
 
 - ChatScreen权限命令成功后独立try sessionProjections(sessionId)，permissionModeFromWire(actual) log "permission projection after command: ReadOnly/WorkspaceWrite/FullAccess"；若ui仍同session同mode且actual!=mode则selectPermission(actual)对账；projection异常只log不误报command失败。
-- 真机OK workspace-write→菜单仅可查看→log command ok read-only+permission projection ReadOnly，dump当前仅可查看+新增已执行历史；再选工作区内修改→log command ok+projection WorkspaceWrite，dump当前工作区内修改；重启OK；ui-smoke16 PASS；123单测/assemble/lint；更新CURRENT-PERMISSION-COMMAND/README/CHANGELOG；v0.490.0（versionCode491）bump。
+- 真机OK workspace-write→菜单仅可查看→log command ok read-only+permission projection ReadOnly，dump当前仅可查看+新增已执行历史；再选工作区内修改→log command ok+projection WorkspaceWrite，dump当前工作区内修改；重启OK；ui-smoke16 PASS；123单测/assemble/lint；更新CURRENT-PERMISSION-COMMAND/README/CHANGELOG；v0.490.0（versionCode 491）已发布：workflow run `51087796473` 成功；latest manifest 0.490.0（code 491，size 11952306，sha256 5166d0e0…）；bump。
