@@ -245,6 +245,17 @@ fun terminalPlainText(raw: String, columns: Int = 0): String {
             i += 2
             continue
         }
+        if (ch == '\u001B' && i + 1 < cleaned.length && (cleaned[i + 1] == 'D' || cleaned[i + 1] == 'E')) {
+            val previousColumn = col
+            advanceLine()
+            if (cleaned[i + 1] == 'D') {
+                col = previousColumn.coerceAtMost(
+                    if (columns > 0) (columns - 1).coerceAtLeast(0) else 2000,
+                )
+            }
+            i += 2
+            continue
+        }
         if (ch == '\u001B' && i + 1 < cleaned.length && cleaned[i + 1] == '[') {
             var j = i + 2
             while (j < cleaned.length && (cleaned[j].isDigit() || cleaned[j] in ";?!")) j++

@@ -6218,3 +6218,8 @@
 
 - terminalPlainText在ESC分支前处理ESC7保存row/col，ESC8恢复+ensureRow，0..2000；共用savedRow/Col槽，不改CSI s/u/alt主屏槽。
 - 新增decSaveAndRestoreCursorEsc7Esc8测试2断言 total128→129：ab ESC7 cd ESC8 X→abXd；ab ESC7\ncd ESC8 X→abX\ncd。装含改动debug ui-smoke16 PASS（terminal步骤）；129单测/assemble/lint。未真机ANSI注入；新增TERMINAL-CURSOR-SAVE.md+README链接；v0.527.0（versionCode 528）已发布：workflow run `51192900017` 成功；latest manifest 0.527.0（code 528，size 11952306，sha256 c891880a…）；bump。
+## 2026-12-23 · 第 417 轮（第 530 轮）— 终端 ESC D/ESC E IND/NEL（v0.528.0）
+
+### 本轮完成
+
+- terminalPlainText非CSI ESC新增D/E：D存旧列→advanceLine→恢复旧列coerceAtMost(columns-1或2000)；E直接advanceLine列0。新增escIndexAndNextLineMoveDownWithColumnRules 3断言 total129→130：ab ESC D X→ab\n  X；ab ESC E X→ab\nX；ab ESC D ESC E X→ab\n\nX。装含改动debug ui-smoke16 PASS；130单测/assemble/lint；未真机ANSI。新增TERMINAL-ESC-INDEX.md+README链接；v0.528.0（versionCode529）bump。

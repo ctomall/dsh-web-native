@@ -132,6 +132,13 @@ class DshTerminalTextTest {
     }
 
     @Test
+    fun escIndexAndNextLineMoveDownWithColumnRules() {
+        assertEquals("ab\n  X", terminalPlainText("ab\u001BDX"))
+        assertEquals("ab\nX", terminalPlainText("ab\u001BEX"))
+        assertEquals("ab\n\nX", terminalPlainText("ab\u001BD\u001BEX"))
+    }
+
+    @Test
     fun autowrapWrapsAtColumnsForNarrowAndWideCharsAndHonorsMode7() {
         assertEquals("abcde\nf", terminalPlainText("abcdef", columns = 5))
         assertEquals("ab汉\n字", terminalPlainText("ab汉字", columns = 5))
