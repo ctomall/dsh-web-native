@@ -5746,3 +5746,9 @@
 
 - WorkspaceAndSessions新增workspaceFilteredEmpty；SidebarDrawer传workspaceFilter!=null && workspaceScopedRows.isEmpty() && query.isBlank；显示「该工作区内没有会话。再次点击该工作区可清除筛选。」；query不空时不误示。
 - 真机安装含改动debug→侧栏点Ctomall→dump空态文本，截图sidebar-workspace-filter-empty-1080.png；再点恢复列表提示消失；重启OK；ui-smoke16 PASS。101单测/assemble/lint通过；更新SIDEBAR-WORKSPACE-FILTER/README/CHANGELOG；v0.449.0（versionCode 450）已发布：workflow run `50979964363` 成功；latest manifest 0.449.0（code 450，size 11919542，sha256 d21fd0f2…）；bump。
+## 2026-12-22 · 第 339 轮（第 452 轮）— 设置语言行只读说明（v0.450.0）
+
+### 本轮完成
+
+- GeneralSettingsCard新增languageDialog状态，语言SettingsDropdown default no-op→onClick true；Dialog标题界面语言，正文当前仅中文/其他未接入/Host语言不改应用内置文案，知道了关闭。未实现多语言。
+- 真机安装含改动debug→设置→通用→中文@[818,602]→dump标题/正文/知道了，截图settings-language-info-1080.png；点知道了关闭→重启OK；ui-smoke16 PASS。101单测/assemble/lint通过；新增LANGUAGE-SETTINGS-INFO.md+README链接；v0.450.0（versionCode 451）bump。

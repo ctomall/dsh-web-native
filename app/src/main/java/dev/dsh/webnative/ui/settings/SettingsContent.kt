@@ -1100,6 +1100,7 @@ private fun GeneralSettingsCard(
     onFontSizeChange: (Int) -> Unit,
 ) {
     val shape = RoundedCornerShape(20.dp)
+    var languageDialog by remember { mutableStateOf(false) }
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -1111,7 +1112,7 @@ private fun GeneralSettingsCard(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text("语言", color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp, modifier = Modifier.weight(1f))
-            SettingsDropdown("中文", 82.dp)
+            SettingsDropdown("中文", 82.dp, onClick = { languageDialog = true })
         }
         SettingsDivider()
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 16.dp)) {
@@ -1144,6 +1145,41 @@ private fun GeneralSettingsCard(
                     tint = DshColors.labelSecondary,
                     modifier = Modifier.size(14.dp),
                 )
+            }
+        }
+    }
+    if (languageDialog) {
+        Dialog(onDismissRequest = { languageDialog = false }) {
+            Column(
+                modifier = Modifier
+                    .width(320.dp)
+                    .clip(RoundedCornerShape(18.dp))
+                    .background(DshColors.bgLayer1)
+                    .border(1.dp, DshColors.borderL3, RoundedCornerShape(18.dp))
+                    .padding(16.dp),
+            ) {
+                Text("界面语言", color = DshColors.labelPrimary, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.Medium)
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    "当前版本仅提供中文界面，英文或其他语言切换尚未接入。修改 Host 的界面语言不会翻译本应用的这些内置文案。",
+                    color = DshColors.labelSecondary,
+                    fontSize = 13.sp,
+                    lineHeight = 20.sp,
+                )
+                Spacer(Modifier.height(12.dp))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                    Box(
+                        modifier = Modifier
+                            .height(32.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(DshColors.bgLayer2)
+                            .clickable { languageDialog = false }
+                            .padding(horizontal = 14.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text("知道了", color = DshColors.labelPrimary, fontSize = 13.sp, lineHeight = 18.sp)
+                    }
+                }
             }
         }
     }

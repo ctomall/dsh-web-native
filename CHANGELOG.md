@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.450.0 — 2026-12-22
+
+- 设置语言行不再no-op：点击「中文」打开只读说明（当前仅中文、Host语言不改本应用内置文案、知道了关闭）；真机dump+截图；ui-smoke16 PASS。
+
 ## v0.449.0 — 2026-12-22
 
 - 侧栏工作区过滤：过滤后无会话时显示「该工作区内没有会话。再次点击该工作区可清除筛选。」空态（搜索query时不显示）；真机Ctomall截图+再点恢复；ui-smoke16 PASS。
