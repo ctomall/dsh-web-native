@@ -918,6 +918,8 @@ private fun WorkspaceFilePreview(
                 val file = DshApiClient(connection).workspaceFilesReadBytes(scopeId, path)
                 var sharedStringsBytes: ByteArray? = null
                 var stylesBytes: ByteArray? = null
+                var workbookBytes: ByteArray? = null
+                var workbookRelsBytes: ByteArray? = null
                 val sheets = mutableMapOf<Int, ByteArray>()
                 ZipInputStream(ByteArrayInputStream(file.data)).use { zip ->
                     while (true) {
@@ -927,6 +929,10 @@ private fun WorkspaceFilePreview(
                             sharedStringsBytes = zip.readBytes()
                         } else if (name == "xl/styles.xml") {
                             stylesBytes = zip.readBytes()
+                        } else if (name == "xl/workbook.xml") {
+                            workbookBytes = zip.readBytes()
+                        } else if (name == "xl/_rels/workbook.xml.rels") {
+                            workbookRelsBytes = zip.readBytes()
                         } else if (name.startsWith("xl/worksheets/sheet") && name.endsWith(".xml")) {
                             val number = name.removePrefix("xl/worksheets/sheet").removeSuffix(".xml").toIntOrNull()
                             if (number != null) sheets[number] = zip.readBytes()
@@ -983,10 +989,52 @@ private fun WorkspaceFilePreview(
                         event = parser.next()
                     }
                 }
+                val sheetNames = mutableMapOf<Int, String>()
+                if (workbookBytes != null) {
+                    val relTargets = mutableMapOf<String, String>()
+                    if (workbookRelsBytes != null) {
+                        val parser = Xml.newPullParser()
+                        parser.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, false)
+                        parser.setInput(ByteArrayInputStream(workbookRelsBytes), "UTF-8")
+                        var event = parser.eventType
+                        while (event != XmlPullParser.END_DOCUMENT) {
+                            if (event == XmlPullParser.START_TAG && parser.name?.substringAfter(':') == "Relationship") {
+                                val id = parser.getAttributeValue(null, "Id")
+                                val target = parser.getAttributeValue(null, "Target")
+                                if (!id.isNullOrBlank() && !target.isNullOrBlank()) relTargets[id] = target
+                            }
+                            event = parser.next()
+                        }
+                    }
+                    val parser = Xml.newPullParser()
+                    parser.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, false)
+                    parser.setInput(ByteArrayInputStream(workbookBytes), "UTF-8")
+                    var event = parser.eventType
+                    while (event != XmlPullParser.END_DOCUMENT) {
+                        if (event == XmlPullParser.START_TAG && parser.name?.substringAfter(':') == "sheet") {
+                            val name = parser.getAttributeValue(null, "name")
+                            var relId: String? = null
+                            for (index in 0 until parser.attributeCount) {
+                                val attrName = parser.getAttributeName(index) ?: continue
+                                if (attrName == "id" || attrName.endsWith(":id")) {
+                                    relId = parser.getAttributeValue(index)
+                                    break
+                                }
+                            }
+                            val target = relId?.let { relTargets[it] }?.replace('\\', '/')?.trimStart('/')
+                            val normalized = target?.let { if (it.startsWith("xl/")) it else "xl/$it" }
+                            val number = normalized?.substringAfterLast('/')
+                                ?.removePrefix("sheet")?.removeSuffix(".xml")?.toIntOrNull()
+                            if (number != null && !name.isNullOrBlank()) sheetNames[number] = name
+                        }
+                        event = parser.next()
+                    }
+                }
                 val extracted = StringBuilder()
                 var totalRows = 0
                 for ((number, data) in sheets.toSortedMap()) {
-                    extracted.append("—— 工作表 sheet$number ——\n")
+                    val sheetLabel = sheetNames[number]?.takeIf { it.isNotBlank() } ?: "sheet$number"
+                    extracted.append("—— 工作表 $sheetLabel ——\n")
                     val parser = Xml.newPullParser()
                     parser.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, false)
                     parser.setInput(ByteArrayInputStream(data), "UTF-8")

@@ -5838,3 +5838,9 @@
 
 - 新增OdsTemporal.formatOdsTemporalFallback：ISO duration PnDTnHnMnS[-]→总小时HH:mm:ss保留小数秒/负号，日期T→空格去尾Z；普通字符串原样。RightSidebar ODS cellFallback仅date-value/time-value路径调用；text:p优先与string-value不变。
 - 新增OdsTemporalTest2条（duration天数/超24小时/小数秒/负；ISO datetime/Z/普通字符串）总109→111。手造最小odstemporalprobe.ods一行4格time/date/time/string无text:p→真机打开dump 12:34:56 | 2024-01-01 12:34:56 | 26:05:09 | PT1H；截图ods-temporal-fallback-1080.png；删probe重启OK；111单测/assemble/lint；ui-smoke16 PASS。新增ODS-TEMPORAL-FALLBACK.md+README链接；v0.464.0（versionCode 465）已发布：workflow run `51027490784` 成功；latest manifest 0.464.0（code 465，size 11935922，sha256 b440920a…）；bump。
+## 2026-12-22 · 第 354 轮（第 467 轮）— XLSX 真实工作表名（v0.465.0）
+
+### 本轮完成
+
+- XLSX ZIP读取workbook.xml+workbook.xml.rels；关系Id→Target归一为xl/worksheets/sheetN.xml编号，sheet name记录sheetNames[N]，输出标题真实名；元数据缺失/name空白回退sheetN。仍按sheetN编号排序。
+- 真机openpyxl xlsxsheetnamesprobe：表1销售数据A1区域B1金额A2华东B2 1234.5；表2Summary A1Total B1 99→右栏dump「—— 工作表 销售数据 ——…」「—— 工作表 Summary ——/Total | 99」；截图xlsx-sheet-names-1080.png；删probe重启OK；111单测/assemble/lint；ui-smoke16 PASS。新增XLSX-SHEET-NAMES.md+README链接；v0.465.0（versionCode 466）bump。

@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.465.0 — 2026-12-22
+
+- XLSX预览：读取xl/workbook.xml与workbook.xml.rels关系，标题用真实工作表名（中文销售数据/Summary），元数据缺失回退sheetN；真机dump两表内容+截图；ui-smoke16 PASS，单测111不变。
+
 ## v0.464.0 — 2026-12-22
 
 - ODS属性回退：新增formatOdsTemporalFallback，office:time-value PT12H34M56S→12:34:56、PT26H5M9S→26:05:09、P2DT1H→49:00:00、负小数秒保留；date-value T→空格、Z去除；string-value不变；2新单测总109→111；真机最小ODS四格→12:34:56 | 2024-01-01 12:34:56 | 26:05:09 | PT1H+截图；ui-smoke16 PASS。
