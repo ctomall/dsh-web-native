@@ -6130,3 +6130,9 @@
 ### 本轮完成
 
 - XLSX hyperlink target=relId→rels target ?: location（无#补#）再display。真机openpyxl两表Start/Target生成后手工删r:id并加location 'Target'!B2 display Jump to target→含改动debug右栏dump Start表Jump/超链接A1：#'Target'!B2（显示：Jump to target）/Target表Land；截图xlsx-internal-hyperlink-location-1080.png；删probe重启OK；126单测/assemble/lint；ui-smoke16 PASS。更新XLSX-HYPERLINKS/README/CHANGELOG；v0.512.0（versionCode 513）已发布：workflow run `51155463367` 成功；latest manifest 0.512.0（code 513，size 11952306，sha256 7778feb5…）；bump。
+## 2026-12-23 · 第 402 轮（第 515 轮）— XLSX 隐藏工作表标记（v0.513.0）
+
+### 本轮完成
+
+- workbook sheet解析加hiddenSheets，state hidden/veryHidden（忽略大小写）→标题——工作表 name（隐藏）——，文本仍输出；其它解析不变。
+- openpyxl Visible/Secret hidden→XML state=hidden确认→安装含改动debug右栏dump Visible Shown + Secret（隐藏） Hidden value；截图xlsx-hidden-sheet-1080.png；删probe重启OK；126单测/assemble/lint；ui-smoke16 PASS。新增XLSX-HIDDEN-SHEETS.md+README链接；v0.513.0（versionCode514）bump。

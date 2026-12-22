@@ -1360,6 +1360,7 @@ private fun WorkspaceFilePreview(
                 }
                 val sheetNames = mutableMapOf<Int, String>()
                 val sheetOrder = mutableListOf<Int>()
+                val hiddenSheets = mutableSetOf<Int>()
                 var xlsxDate1904 = false
                 if (workbookBytes != null) {
                     val relTargets = mutableMapOf<String, String>()
@@ -1402,6 +1403,10 @@ private fun WorkspaceFilePreview(
                             if (number != null && !name.isNullOrBlank()) {
                                 sheetNames[number] = name
                                 sheetOrder.add(number)
+                                val state = parser.getAttributeValue(null, "state").orEmpty()
+                                if (state.equals("hidden", ignoreCase = true) || state.equals("veryHidden", ignoreCase = true)) {
+                                    hiddenSheets.add(number)
+                                }
                             }
                         }
                         event = parser.next()
@@ -1412,7 +1417,7 @@ private fun WorkspaceFilePreview(
                 for (number in xlsxOrderedSheetNumbers(sheetOrder, sheets.keys)) {
                     val data = sheets[number] ?: continue
                     val sheetLabel = sheetNames[number]?.takeIf { it.isNotBlank() } ?: "sheet$number"
-                    extracted.append("—— 工作表 $sheetLabel ——\n")
+                    extracted.append("—— 工作表 $sheetLabel${if (number in hiddenSheets) "（隐藏）" else ""} ——\n")
                     val hyperlinkTargets = mutableMapOf<String, String>()
                     val sheetHyperlinks = mutableListOf<Triple<String, String, String>>()
                     val sheetRelBytes = sheetRels[number]
