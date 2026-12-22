@@ -1,4 +1,4 @@
-﻿package dev.dsh.webnative.ui.sidebar
+package dev.dsh.webnative.ui.sidebar
 
 import android.util.Log
 import androidx.compose.foundation.background
@@ -127,6 +127,7 @@ fun SidebarDrawer(
     onDeleteWorkspace: suspend (String) -> Unit = {},
     onWorkspaceNewChat: (String) -> Unit = {},
     onMoveWorkspace: suspend (String, String?) -> Unit = { _, _ -> },
+    onAddWorkspace: suspend (String) -> String = { _ -> "" },
 ) {
     val swallowInteraction = remember { MutableInteractionSource() }
     val sessionRows = sessions ?: SIDEBAR_SESSIONS
@@ -152,6 +153,10 @@ fun SidebarDrawer(
     var workspaceDeleteError by remember { mutableStateOf<String?>(null) }
     var workspaceMoveError by remember { mutableStateOf<String?>(null) }
     var workspaceBusy by remember { mutableStateOf(false) }
+    var addWorkspaceOpen by remember { mutableStateOf(false) }
+    var addWorkspacePath by remember { mutableStateOf("") }
+    var addWorkspaceError by remember { mutableStateOf<String?>(null) }
+    var addWorkspaceBusy by remember { mutableStateOf(false) }
     val renameScope = rememberCoroutineScope()
     LaunchedEffect(searchOpen, query, connection) {
         val q = query.trim()
@@ -212,6 +217,10 @@ fun SidebarDrawer(
                 if (!searchOpen) query = ""
             },
             onQueryChange = { query = it },
+            onAddWorkspaceClick = {
+                addWorkspaceError = null
+                addWorkspaceOpen = true
+            },
         )
         if (searchOpen && query.isNotBlank() && (searchLoading || searchError != null)) {
             Text(
@@ -632,6 +641,95 @@ fun SidebarDrawer(
             }
         }
     }
+    if (addWorkspaceOpen) {
+        Dialog(onDismissRequest = { if (!addWorkspaceBusy) addWorkspaceOpen = false }) {
+            Column(
+                modifier = Modifier
+                    .width(300.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(DshColors.bgLayer1)
+                    .border(0.5.dp, DshColors.borderL3, RoundedCornerShape(16.dp))
+                    .padding(16.dp),
+            ) {
+                Text("添加工作区", color = DshColors.labelPrimary, fontSize = 15.sp, lineHeight = 21.sp)
+                Spacer(Modifier.height(8.dp))
+                Text("Host 上的文件夹绝对路径", color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 18.sp)
+                Spacer(Modifier.height(4.dp))
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(36.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(DshColors.bgLayer2)
+                        .padding(horizontal = 12.dp),
+                    contentAlignment = Alignment.CenterStart,
+                ) {
+                    BasicTextField(
+                        value = addWorkspacePath,
+                        onValueChange = { addWorkspacePath = it },
+                        singleLine = true,
+                        textStyle = TextStyle(color = DshColors.labelPrimary, fontSize = 13.sp, lineHeight = 20.sp),
+                        cursorBrush = SolidColor(DshColors.accent),
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    "路径需已存在于运行 Host 的机器上；只会注册工作区，不会创建或移动文件夹。",
+                    color = DshColors.labelTertiary,
+                    fontSize = 11.sp,
+                    lineHeight = 16.sp,
+                )
+                if (addWorkspaceError != null) {
+                    Spacer(Modifier.height(6.dp))
+                    Text("添加失败：$addWorkspaceError", color = DshColors.error, fontSize = 11.sp, lineHeight = 16.sp)
+                }
+                Spacer(Modifier.height(12.dp))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                    Box(
+                        modifier = Modifier
+                            .height(32.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .clickable(enabled = !addWorkspaceBusy) { addWorkspaceOpen = false }
+                            .padding(horizontal = 12.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text("取消", color = DshColors.labelSecondary, fontSize = 13.sp, lineHeight = 18.sp)
+                    }
+                    Spacer(Modifier.width(4.dp))
+                    Box(
+                        modifier = Modifier
+                            .height(32.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(if (!addWorkspaceBusy && addWorkspacePath.isNotBlank()) DshColors.accent else DshColors.bgLayer3)
+                            .clickable(enabled = !addWorkspaceBusy && addWorkspacePath.isNotBlank()) {
+                                val path = addWorkspacePath.trim()
+                                addWorkspaceBusy = true
+                                addWorkspaceError = null
+                                Log.i("DshWorkspace", "add workspace dialog submit: path=$path")
+                                renameScope.launch {
+                                    try {
+                                        val title = onAddWorkspace(path)
+                                        Log.i("DshWorkspace", "add workspace ok: title=$title")
+                                        addWorkspacePath = ""
+                                        addWorkspaceOpen = false
+                                    } catch (t: Throwable) {
+                                        if (t is kotlinx.coroutines.CancellationException) { throw t }
+                                        Log.w("DshWorkspace", "workspace/create failed: ${t.javaClass.simpleName}: ${t.message}")
+                                        addWorkspaceError = t.message ?: "添加工作区失败"
+                                    }
+                                    addWorkspaceBusy = false
+                                }
+                            }
+                            .padding(horizontal = 12.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text("添加", color = Color.White, fontSize = 13.sp, lineHeight = 18.sp)
+                    }
+                }
+            }
+        }
+    }
 }
 
 @Composable
@@ -790,6 +888,7 @@ private fun WorkspaceHeader(
     query: String = "",
     onSearchClick: () -> Unit = {},
     onQueryChange: (String) -> Unit = {},
+    onAddWorkspaceClick: () -> Unit = {},
 ) {
     Box(Modifier.fillMaxWidth().height(36.dp)) {
         if (searchOpen) {
@@ -834,7 +933,7 @@ private fun WorkspaceHeader(
         ) {
             HeaderIcon(DshIcons.searchOutlineRegular, "搜索会话", onClick = onSearchClick)
             HeaderIcon(DshIcons.slidersTwoOutlineRegular, "视图选项")
-            HeaderIcon(DshIcons.projectAddOutlineRegular, "添加工作区")
+            HeaderIcon(DshIcons.projectAddOutlineRegular, "添加工作区", onClick = onAddWorkspaceClick)
         }
     }
 }

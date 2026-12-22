@@ -1,4 +1,4 @@
-﻿@file:Suppress("unused")
+@file:Suppress("unused")
 
 package dev.dsh.webnative.ui.chat
 
@@ -1428,6 +1428,14 @@ fun ChatScreen(
                     val ids = DshApiClient(conn).workspaceInsertBefore(id, beforeId)
                     Log.i("DshWorkspace", "workspace/insertBefore ok: $name before=$beforeName order=${ids.size}")
                     refreshWorkspaces(conn)
+                },
+                onAddWorkspace = { path ->
+                    val conn = connection ?: throw IllegalStateException("未连接 DSH")
+                    val accepted = DshApiClient(conn).workspaceCreate(path)
+                    Log.i("DshWorkspace", "workspace/create ok: path=$path title=$accepted")
+                    refreshWorkspaces(conn)
+                    if (accepted.isNotBlank()) ui = ui.copy(selectedWorkspace = accepted)
+                    accepted
                 },
             )
         }
