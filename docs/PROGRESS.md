@@ -5660,4 +5660,4 @@
 ### 本轮完成
 
 - TiffCompressionTest.tiledGray加predictor参数，每tile每行左差分编码（padding值0也参与），插tag317；新decodesTiledGrayscaleWithHorizontalPredictorResetPerTileRow（3×2/2×1 4块，重建与未预测一致）。
-- 总单测93→94；testDebugUnitTest(94)/assembleDebug/lintDebug通过；仅测试代码/文档改动，无应用代码；更新TIFF-PREVIEW/README/CHANGELOG；v0.435.0（versionCode 436）bump；无新真机/uismoke。
+- 总单测93→94；testDebugUnitTest(94)/assembleDebug/lintDebug通过；仅测试代码/文档改动，无应用代码；更新TIFF-PREVIEW/README/CHANGELOG；v0.435.0（versionCode 436）已发布：workflow run `50956949698` 成功；latest manifest 0.435.0（code 436，size 11903158，sha256 07183f3f…）；bump；无新真机/uismoke。
