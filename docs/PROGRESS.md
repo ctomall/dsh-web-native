@@ -6160,3 +6160,9 @@
 
 - xlsxFormatSerialDateTime新增monthNamePattern精确匹配三个内置code→Java d-MMM-yy/d-MMM/MMM-yy Locale.ENGLISH；其它不变。新增BuiltinAbbreviatedMonthNames测试3断言总126→127。
 - openpyxl MonthNames三个2024-01-01 numFmtId15/16/17→安装含改动debug右栏dump 1-Jan-24 | 1-Jan | Jan-24；截图xlsx-month-name-dates-1080.png；删probe重启OK；127单测/assemble/lint；ui-smoke16 PASS。更新XLSX-DATE-FORMATTING/README/CHANGELOG；v0.517.0（versionCode 518）已发布：workflow run `51169461014` 成功；latest manifest 0.517.0（code 518，size 11952306，sha256 263455ed…）；bump。
+## 2026-12-23 · 第 407 轮（第 520 轮）— ODS 真实工作表名（v0.518.0）
+
+### 本轮完成
+
+- ODS分支START table读table:name（及name回退），有值→——工作表 销售数据——否则旧序号；其它解析不变。
+- 手工最小ODS（mimetype+content.xml）销售数据表甲/Summary表Total→安装含改动debug右栏dump两真实表名+文本；截图ods-sheet-names-1080.png；删probe重启OK；127单测/assemble/lint；ui-smoke16 PASS。新增ODS-SHEET-NAMES.md+README链接；v0.518.0（versionCode519）bump。

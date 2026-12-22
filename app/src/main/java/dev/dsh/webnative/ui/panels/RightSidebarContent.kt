@@ -1810,7 +1810,9 @@ private fun WorkspaceFilePreview(
                                     sheetCount += 1
                                     rowsEmitted = 0
                                     if (extracted.isNotEmpty()) extracted.append('\n')
-                                    extracted.append("—— 工作表 $sheetCount ——\n")
+                                    val tableName = (parser.getAttributeValue(null, "table:name")
+                                        ?: parser.getAttributeValue(null, "name"))?.takeIf { it.isNotBlank() }
+                                    extracted.append("—— 工作表 ${tableName ?: sheetCount} ——\n")
                                 }
                                 "table-row" -> {
                                     rowCells = mutableListOf()

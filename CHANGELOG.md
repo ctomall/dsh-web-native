@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.518.0 — 2026-12-23
+
+- ODS真实表名：table START读取table:name/name，非空替代序号，空回退；真机自造ODS销售数据/Summary两表A1甲/Total→dump两真实表名+文本+截图ods-sheet-names-1080；127单测/lint，ui-smoke16 PASS。
+
 ## v0.517.0 — 2026-12-23
 
 - XLSX月名日期：内置15/16/17 d-mmm-yy/d-mmm/mmm-yy用DateTimeFormatter d-MMM-yy等+Locale.ENGLISH；新增1测试总126→127；真机MonthNames三格→1-Jan-24 | 1-Jan | Jan-24+截图xlsx-month-name-dates-1080；ui-smoke16 PASS。
