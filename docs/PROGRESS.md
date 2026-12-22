@@ -6046,4 +6046,4 @@
 ### 本轮完成
 
 - xlsxFormatSerialDateTime time分支检测code AM/PM不区分大小写：小时h，若contains hh则hh；:mm[:ss] a，DateTimeFormatter.ofPattern(pattern, Locale.US)。普通24h/日期/1904/累计时长路径不变。新增TwelveHourAmPm测试7断言总125→126。
-- 真机openpyxl TimeStyles五格（00:00 h:mm AM/PM、06:00、18:00 hh:mm AM/PM、15:04:05 h:mm:ss AM/PM、2024-01-01 15:04:05混合）→dump12:00 AM | 6:00 AM | 06:00 PM | 3:04:05 PM | 2024-01-01 3:04:05 PM；截图xlsx-ampm-time-styles-1080.png；删probe重启OK；126单测/assemble/lint；ui-smoke16 PASS。更新XLSX-DATE-FORMATTING/README/CHANGELOG；v0.498.0（versionCode499）bump。
+- 真机openpyxl TimeStyles五格（00:00 h:mm AM/PM、06:00、18:00 hh:mm AM/PM、15:04:05 h:mm:ss AM/PM、2024-01-01 15:04:05混合）→dump12:00 AM | 6:00 AM | 06:00 PM | 3:04:05 PM | 2024-01-01 3:04:05 PM；截图xlsx-ampm-time-styles-1080.png；删probe重启OK；126单测/assemble/lint；ui-smoke16 PASS。更新XLSX-DATE-FORMATTING/README/CHANGELOG；v0.498.0（versionCode 499）已发布：workflow run `51116612155` 成功；latest manifest 0.498.0（code 499，size 11952310，sha256 7774e58a…）；bump。
