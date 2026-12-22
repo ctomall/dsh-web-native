@@ -6001,4 +6001,4 @@
 ### 本轮完成
 
 - DshHistoryMapper：command/run记录line后若无同id行追加ProcessDone「正在执行 line…」id=history-command-commandId gap12；command/done itemId优先commandId（空回退seq），indexOfFirst同id有则替换为成功「已执行…·text」或Error「命令失败」，否则append。防止同一次重建重复。无新动画/spinner。
-- 真机安装含改动debug重启OK→dump六条已完成/permission各一条无pending无重复；ui-smoke16 PASS；123单测/assemble/lint。未能捕获真机瞬时pending（命令快无慢命令）。更新COMMAND-TIMELINE/README/CHANGELOG；v0.491.0（versionCode492）bump。
+- 真机安装含改动debug重启OK→dump六条已完成/permission各一条无pending无重复；ui-smoke16 PASS；123单测/assemble/lint。未能捕获真机瞬时pending（命令快无慢命令）。更新COMMAND-TIMELINE/README/CHANGELOG；v0.491.0（versionCode 492）已发布：workflow run `51089981820` 成功；latest manifest 0.491.0（code 492，size 11952310，sha256 2313a204…）；bump。
