@@ -6129,4 +6129,4 @@
 
 ### 本轮完成
 
-- XLSX hyperlink target=relId→rels target ?: location（无#补#）再display。真机openpyxl两表Start/Target生成后手工删r:id并加location 'Target'!B2 display Jump to target→含改动debug右栏dump Start表Jump/超链接A1：#'Target'!B2（显示：Jump to target）/Target表Land；截图xlsx-internal-hyperlink-location-1080.png；删probe重启OK；126单测/assemble/lint；ui-smoke16 PASS。更新XLSX-HYPERLINKS/README/CHANGELOG；v0.512.0（versionCode513）bump。
+- XLSX hyperlink target=relId→rels target ?: location（无#补#）再display。真机openpyxl两表Start/Target生成后手工删r:id并加location 'Target'!B2 display Jump to target→含改动debug右栏dump Start表Jump/超链接A1：#'Target'!B2（显示：Jump to target）/Target表Land；截图xlsx-internal-hyperlink-location-1080.png；删probe重启OK；126单测/assemble/lint；ui-smoke16 PASS。更新XLSX-HYPERLINKS/README/CHANGELOG；v0.512.0（versionCode 513）已发布：workflow run `51155463367` 成功；latest manifest 0.512.0（code 513，size 11952306，sha256 7778feb5…）；bump。
