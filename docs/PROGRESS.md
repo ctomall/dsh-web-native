@@ -6020,4 +6020,4 @@
 ### 本轮完成
 
 - XLSX ZIP收集xl/comments开头的xml（openpyxl实际xl/comments/comment1.xml）；新增commentParser读authors（TEXT事件），comment ref/authorId及text/t/tab/br，追加「—— 单元格批注 ——」A1（Alice）：…/B2（Bob）：…；畸形局部catch；空文本跳过；多part排序汇总。
-- 真机openpyxl Comment(A1 Alice text, B2 Bob含换行)→首版作者未知→补inAuthors TEXT事件重装→dump工作表Alpha/ |42+批注Alice/Bob正确；截图xlsx-cell-comments-1080.png；删probe重启OK；123单测/assemble/lint；ui-smoke16 PASS。新增XLSX-CELL-COMMENTS.md+README链接；v0.494.0（versionCode495）bump。
+- 真机openpyxl Comment(A1 Alice text, B2 Bob含换行)→首版作者未知→补inAuthors TEXT事件重装→dump工作表Alpha/ |42+批注Alice/Bob正确；截图xlsx-cell-comments-1080.png；删probe重启OK；123单测/assemble/lint；ui-smoke16 PASS。新增XLSX-CELL-COMMENTS.md+README链接；v0.494.0（versionCode 495）已发布：首轮 workflow run `51100701969` 在 Build,test and sign 步挂起约13分钟后超时失败；rerun（attempt 2）成功；latest manifest 0.494.0（code 495，size 11952310，sha256 dc1abdc9…）；bump。
