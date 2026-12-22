@@ -6034,4 +6034,4 @@
 ### 本轮完成
 
 - xlsxFormatSerialDateTime在日期/1904前识别[bracket h/m/s]→xlsxFormatElapsedSerial：totalSeconds round serial*86400，[h]总小时:mm[:ss]、[m]总分钟[:ss]、[s]总秒；hasSeconds取xlsxDateFormatLetters。xlsxDateFormatCode加elapsed token matcher避免[s]被过滤raw。新增累计时长测试1条+code断言总124→125。
-- openpyxl Durations A1 1.5 [h]:mm:ss(builtin46), B1 1.5208333333 [h]:mm, C1 .0625 [m]:ss, D1 .0625 [s]→首轮D raw0.0625；修dateCode后重装dump36:00:00 | 36:30 | 90:00 | 5400；截图xlsx-elapsed-durations-1080.png；删probe重启OK；125单测/lint，ui-smoke16；v0.496.0（versionCode497）bump。
+- openpyxl Durations A1 1.5 [h]:mm:ss(builtin46), B1 1.5208333333 [h]:mm, C1 .0625 [m]:ss, D1 .0625 [s]→首轮D raw0.0625；修dateCode后重装dump36:00:00 | 36:30 | 90:00 | 5400；截图xlsx-elapsed-durations-1080.png；删probe重启OK；125单测/lint，ui-smoke16；v0.496.0（versionCode 497）已发布：workflow run `51109403205` 成功；latest manifest 0.496.0（code 497，size 11952310，sha256 18cd5108…）；bump。
