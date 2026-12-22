@@ -6165,4 +6165,4 @@
 ### 本轮完成
 
 - ODS分支START table读table:name（及name回退），有值→——工作表 销售数据——否则旧序号；其它解析不变。
-- 手工最小ODS（mimetype+content.xml）销售数据表甲/Summary表Total→安装含改动debug右栏dump两真实表名+文本；截图ods-sheet-names-1080.png；删probe重启OK；127单测/assemble/lint；ui-smoke16 PASS。新增ODS-SHEET-NAMES.md+README链接；v0.518.0（versionCode519）bump。
+- 手工最小ODS（mimetype+content.xml）销售数据表甲/Summary表Total→安装含改动debug右栏dump两真实表名+文本；截图ods-sheet-names-1080.png；删probe重启OK；127单测/assemble/lint；ui-smoke16 PASS。新增ODS-SHEET-NAMES.md+README链接；v0.518.0（versionCode 519）已发布：workflow run `51172061233` 成功；latest manifest 0.518.0（code 519，size 11952306，sha256 19dbf8da…）；bump。
