@@ -883,6 +883,8 @@ private fun WorkspaceFilePreview(
                     var inComment = false
                     var author = ""
                     var commentId = ""
+                    var commentInitials = ""
+                    var commentDate = ""
                     var commentText: StringBuilder? = null
                     val commentsOut = StringBuilder()
                     while (commentsEvent != XmlPullParser.END_DOCUMENT) {
@@ -893,6 +895,8 @@ private fun WorkspaceFilePreview(
                                     inComment = true
                                     author = ""
                                     commentId = ""
+                                    commentInitials = ""
+                                    commentDate = ""
                                     for (index in 0 until commentsParser.attributeCount) {
                                         val attrName = commentsParser.getAttributeName(index) ?: continue
                                         if (attrName == "author" || attrName.endsWith(":author")) {
@@ -900,6 +904,12 @@ private fun WorkspaceFilePreview(
                                         }
                                         if (attrName == "id" || attrName.endsWith(":id")) {
                                             commentId = commentsParser.getAttributeValue(index).orEmpty()
+                                        }
+                                        if (attrName == "initials" || attrName.endsWith(":initials")) {
+                                            commentInitials = commentsParser.getAttributeValue(index).orEmpty()
+                                        }
+                                        if (attrName == "date" || attrName.endsWith(":date")) {
+                                            commentDate = commentsParser.getAttributeValue(index).orEmpty()
                                         }
                                     }
                                     commentText = StringBuilder()
@@ -919,7 +929,12 @@ private fun WorkspaceFilePreview(
                                     if (text.isNotEmpty()) {
                                         if (commentsOut.isNotEmpty()) commentsOut.append('\n')
                                         if (commentId.isNotBlank()) commentsOut.append("[批注").append(commentId).append("] ")
-                                        if (author.isNotBlank()) commentsOut.append(author).append('：')
+                                        if (author.isNotBlank()) {
+                                            commentsOut.append(author)
+                                            val metadata = listOf(commentInitials, commentDate).filter { it.isNotBlank() }
+                                            if (metadata.isNotEmpty()) commentsOut.append('（').append(metadata.joinToString("，")).append('）')
+                                            commentsOut.append('：')
+                                        }
                                         commentsOut.append(text)
                                     }
                                     inComment = false

@@ -21,3 +21,10 @@
   截图 `docs/reference/android-screens/docx-comment-anchors-1080.png`；删 Host probe（exists_after=False）重启OK。
 - 123 单测不变、assembleDebug/lintDebug通过；`node tools\ui-smoke.mjs`→16 PASS行/exit0。
 - 限制：标记为纯文本非上标/可点击；只有 commentReference 位置有标记，不显示覆盖范围；原 id 编号，不重排/不简化解决状态；无批注的 DOCX 输出不变；若评论参考位于正文外（例如页眉/页脚）仍不解析。
+## v0.510.0 第 399 轮：批注 initials / date 元数据
+
+- v0.486 起批注行只有 `[批注id] 作者：文本`；Word comments.xml 的 `w:initials`、`w:date` 被忽略。本轮 commentsParser 在 START comment 同时读取 `initials` 与 `date`（与 author/id 一样兼容带前缀属性名）；输出作者后如元数据非空追加 `（initials，date）`，再 `：` 文本。两项均无时保持旧格式。
+- 真机：python-docx `add_comment(run,text='note',author='Alice',initials='AL')` 生成 `w:comment w:id="0" w:author="Alice" w:initials="AL" w:date="2026-12-22T19:28:33Z"` →安装 build →右栏打开 docxcommentattrs-probe.docx dump：
+  `hello[批注0]\n\n—— 批注 ——\n[批注0] Alice（AL，2026-12-22T19:28:33Z）：note`
+  截图 `docs/reference/android-screens/docx-comment-metadata-1080.png`；删 Host probe（exists_after=False）重启OK；126 单测不变、assembleDebug/lintDebug通过；`node tools\ui-smoke.mjs`→16 PASS行/exit0。
+- 限制：直接显示原始 ISO UTC 时间，不做本地时区/相对时间/日期格式翻译；仅 initials/date；不显示 resolved 状态/回复线程/点赞等扩展属性；只列文本批注，仍不嵌入正文锚点之外的位置（正文锚点见 v0.489）。

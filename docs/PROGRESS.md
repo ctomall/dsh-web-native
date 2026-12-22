@@ -6113,3 +6113,9 @@
 
 - 复用sheetRels解析：Relationship Type ends /comments Target /xl/comments/comment1.xml或相对，规范化xl路径→commentSheetLabels；commentParts循环保留commentPath，entries前缀工作表 sheetName / ，无映射旧格式。
 - openpyxl First/Second两表分别Alice Alpha note/Bob Beta note→安装含改动debug右栏dump 工作表First/One、Second跳过1空行/ |22、单元格批注 工作表First /A1（Alice）…、工作表Second /B2（Bob）…；截图xlsx-comments-by-sheet-1080.png；删probe重启OK；126单测/assemble/lint；ui-smoke16 PASS。更新XLSX-CELL-COMMENTS/README/CHANGELOG；v0.509.0（versionCode 510）已发布：workflow run `51148366353` 成功；latest manifest 0.509.0（code 510，size 11952310，sha256 62a79bf3…）；bump。
+## 2026-12-23 · 第 399 轮（第 512 轮）— DOCX 批注 initials/date 元数据（v0.510.0）
+
+### 本轮完成
+
+- commentsParser START comment新增commentInitials/commentDate读取（带前缀/无前缀）；输出作者+（initials，date）+：文本，无元数据旧格式。正文锚点[批注id]保持。
+- python-docx add_comment Alice initials AL date2026-12-22T19:28:33Z→含改动debug右栏dump hello[批注0]+——批注——+[批注0] Alice（AL，2026-…Z）：note；截图docx-comment-metadata-1080.png；删probe重启OK；126单测/assemble/lint；ui-smoke16 PASS。更新DOCX-COMMENTS-PREVIEW/README/CHANGELOG；v0.510.0（versionCode511）bump。
