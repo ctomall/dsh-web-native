@@ -5641,4 +5641,4 @@
 ### 本轮完成
 
 - AutomationContent：AutomationRecommendationRow新增onClick参数，.clickable{}→clickable(onClick); filtered推荐卡点击设createTitle=item.title、createPrompt=item.description、createNotice=null、createOpen=true，复用新建自动化Dialog；不自动创建，频率默认保持。
-- 真机：安装含改动v0.431debug/code432→左栏自动化任务→tap每日简报推荐卡→Dialog两个EditText分别为「每日简报」「汇总工作区最近的变化和待跟进的事，列出今天先做什么。」、取消/创建；截图automation-recommendation-prefill-1080.png；返回关闭重启回OK，未创建任务；ui-smoke16 PASS。新增AUTOMATION-RECOMMENDATION-PREFILL.md，README链接；90单测/lint；v0.432.0（versionCode 433）bump。
+- 真机：安装含改动v0.431debug/code432→左栏自动化任务→tap每日简报推荐卡→Dialog两个EditText分别为「每日简报」「汇总工作区最近的变化和待跟进的事，列出今天先做什么。」、取消/创建；截图automation-recommendation-prefill-1080.png；返回关闭重启回OK，未创建任务；ui-smoke16 PASS。新增AUTOMATION-RECOMMENDATION-PREFILL.md，README链接；90单测/lint；v0.432.0（versionCode 433）已发布：workflow run `50953465515` 成功；latest manifest 0.432.0（code 433，size 11903158，sha256 cb437c6a…）；bump。
