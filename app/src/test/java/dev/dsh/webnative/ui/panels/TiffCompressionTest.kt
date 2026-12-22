@@ -166,4 +166,28 @@ class TiffCompressionTest {
         assertNotNull(image)
         assertArrayEquals(intArrayOf(0xff010101.toInt(), 0xff020202.toInt()), image!!.pixels)
     }
+
+    @Test
+    fun decodesSixteenBitRgbWithHorizontalPredictor() {
+        val out = ByteArrayOutputStream()
+        DeflaterOutputStream(out).use {
+            // little-endian RGB16: pixel1=(0x0100,0x0200,0x0300), deltas=(0x0100,0x0100,0x0100)
+            it.write(byteArrayOf(0, 1, 0, 2, 0, 3, 0, 1, 0, 1, 0, 1))
+        }
+        val image = decodeTiffArgb(
+            tiff(8, out.toByteArray(), predictor = 2, width = 2, samples = 3, bitDepth = 16),
+        )
+        assertNotNull(image)
+        assertArrayEquals(intArrayOf(0xff010203.toInt(), 0xff020304.toInt()), image!!.pixels)
+    }
+
+    @Test
+    fun decodesSixteenBitRgbaSamples() {
+        val strip = byteArrayOf(0, 0x33, 0, 0x66, 0, 0x99.toByte(), 0, 0x55)
+        val image = decodeTiffArgb(
+            tiff(1, strip, width = 1, samples = 4, bitDepth = 16),
+        )
+        assertNotNull(image)
+        assertEquals(0x55336699, image!!.pixels[0])
+    }
 }

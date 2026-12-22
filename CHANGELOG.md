@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.429.0 — 2026-12-22
+
+- TIFF：16-bit RGB/RGBA/灰度+alpha高8位输出，predictor2按通道重建；新增2条单测（总89）。
+
 ## v0.428.0 — 2026-12-22
 
 - TIFF：16-bit samples1灰度支持水平预测器2（uint16按文件字节序相加mod65536）；新增Deflate+predictor2单测（总87）。

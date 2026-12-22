@@ -79,3 +79,9 @@
 - `TiffDecoder` predictor2 对 bytesPerSample=2（16-bit灰度）按16-bit样本重建：按文件字节序读取当前/前一样本，`(cur+prev) and 0xffff` 写回原字节序；跨行重置（每行首样本为原始值）。原8-bit predictor2路径保留。
 - 新 `TiffCompressionTest.decodesDeflateSixteenBitGrayscaleWithHorizontalPredictor`：Deflate 压缩 little-endian 原始流 first=0x0100/delta=0x0100 → 重建0x0200，ARGB ff010101/ff020202；总单测 **86→87**。
 - 验证：JVM 87单测/assembleDebug/lintDebug通过；无新真机截图；16-bit RGB/alpha、JPEG/CMYK/tiled/多页仍缺。
+## 第 317 轮：16-bit RGB/RGBA 与按通道预测（v0.429.0）
+
+- `TiffDecoder` BitsPerSample 允许所有样本统一为 8 或16；16-bit 现在支持 RGB(samples3)/RGBA(samples4, 第4样本 alpha取高8位)、灰度+alpha(samples2)按高8位转ARGB；16-bit palette仍拒绝。
+- 16-bit predictor2 改为按每通道 `(cur+prev)&0xffff` 重建（`x*samples+channel` 偏移），支持 samples3/4；8-bit predictor2原路径保留。
+- 新单测 `decodesSixteenBitRgbWithHorizontalPredictor`（Deflate，2像素RGB16重建→ff010203/ff020304）与 `decodesSixteenBitRgbaSamples`（RGBA16→0x55336699）；总 **87→89**。
+- 验证：JVM 89单测/assembleDebug/lintDebug通过；无新真机截图；仍缺16-bit palette/float/JPEG/CMYK/tiled/多页。

@@ -81,12 +81,12 @@ private fun parseTiff(data: ByteArray): TiffImage {
     val bits = tags[258]
     require(
         bits != null && bits.size >= samples &&
-            (bits.all { it == 8L } || (samples == 1 && bits.all { it == 16L })),
-    ) { "only 8-bit or grayscale 16-bit TIFF is supported" }
+            bits.all { it == bits[0] } && (bits[0] == 8L || bits[0] == 16L),
+    ) { "only 8-bit or 16-bit TIFF is supported" }
     val bytesPerSample = if (bits[0] == 16L) 2 else 1
     val photometric = tags[262]?.firstOrNull()?.toInt() ?: 1
     require(photometric in 0..3) { "unsupported photometric" }
-    if (bytesPerSample == 2) require(photometric == 0 || photometric == 1) { "16-bit TIFF supports grayscale only" }
+    if (bytesPerSample == 2) require(photometric != 3) { "16-bit palette TIFF unsupported" }
     if (photometric == 2) require(samples == 3 || samples == 4) { "RGB needs 3/4 samples" }
     if (photometric == 3) require(samples == 1) { "palette TIFF needs one sample" }
     val colorMap = if (photometric == 3) {
@@ -130,14 +130,16 @@ private fun parseTiff(data: ByteArray): TiffImage {
             for (row in 0 until height) {
                 val start = row * rowBytes
                 for (x in 1 until width) {
-                    val at = start + x * 2
-                    val value = (readSample(at) + readSample(at - 2)) and 0xffff
-                    if (little) {
-                        raw[at] = value.toByte()
-                        raw[at + 1] = (value ushr 8).toByte()
-                    } else {
-                        raw[at] = (value ushr 8).toByte()
-                        raw[at + 1] = value.toByte()
+                    for (channel in 0 until samples) {
+                        val at = start + (x * samples + channel) * 2
+                        val value = (readSample(at) + readSample(at - samples * 2)) and 0xffff
+                        if (little) {
+                            raw[at] = value.toByte()
+                            raw[at + 1] = (value ushr 8).toByte()
+                        } else {
+                            raw[at] = (value ushr 8).toByte()
+                            raw[at + 1] = value.toByte()
+                        }
                     }
                 }
             }
@@ -152,6 +154,11 @@ private fun parseTiff(data: ByteArray): TiffImage {
         }
     }
 
+    fun wideSample(at: Int): Int = if (order == ByteOrder.LITTLE_ENDIAN) {
+        (raw[at].toInt() and 0xff) or ((raw[at + 1].toInt() and 0xff) shl 8)
+    } else {
+        ((raw[at].toInt() and 0xff) shl 8) or (raw[at + 1].toInt() and 0xff)
+    }
     val pixels = IntArray(width * height)
     for (i in pixels.indices) {
         val o = i * samples * bytesPerSample
@@ -160,10 +167,17 @@ private fun parseTiff(data: ByteArray): TiffImage {
         var g: Int
         var b: Int
         if (photometric == 2) {
-            r = raw[o].toInt() and 0xff
-            g = raw[o + 1].toInt() and 0xff
-            b = raw[o + 2].toInt() and 0xff
-            a = if (samples == 4) raw[o + 3].toInt() and 0xff else 0xff
+            if (bytesPerSample == 2) {
+                r = wideSample(o) ushr 8
+                g = wideSample(o + 2) ushr 8
+                b = wideSample(o + 4) ushr 8
+                a = if (samples == 4) wideSample(o + 6) ushr 8 else 0xff
+            } else {
+                r = raw[o].toInt() and 0xff
+                g = raw[o + 1].toInt() and 0xff
+                b = raw[o + 2].toInt() and 0xff
+                a = if (samples == 4) raw[o + 3].toInt() and 0xff else 0xff
+            }
         } else if (colorMap != null) {
             val index = raw[o].toInt() and 0xff
             r = (colorMap[index].toInt() and 0xffff) ushr 8
@@ -171,18 +185,15 @@ private fun parseTiff(data: ByteArray): TiffImage {
             b = (colorMap[512 + index].toInt() and 0xffff) ushr 8
             a = 0xff
         } else {
-            val sample = if (bytesPerSample == 2) {
-                val first = raw[o].toInt() and 0xff
-                val second = raw[o + 1].toInt() and 0xff
-                val value16 = if (order == ByteOrder.LITTLE_ENDIAN) (second shl 8) or first else (first shl 8) or second
-                value16 ushr 8
-            } else raw[o].toInt() and 0xff
+            val sample = if (bytesPerSample == 2) wideSample(o) ushr 8 else raw[o].toInt() and 0xff
             // PhotometricInterpretation 0 = WhiteIsZero: invert it for ARGB display.
             val gray = if (photometric == 0) 255 - sample else sample
             r = gray
             g = r
             b = r
-            a = if (samples == 2) raw[o + 1].toInt() and 0xff else 0xff
+            a = if (samples == 2) {
+                if (bytesPerSample == 2) wideSample(o + 2) ushr 8 else raw[o + 1].toInt() and 0xff
+            } else 0xff
         }
         if (extraSamples == 1) {
             // ExtraSamples=1 means associated (premultiplied) alpha; Android ARGB is straight.

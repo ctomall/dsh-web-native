@@ -5617,3 +5617,9 @@
 
 - TiffDecoder移除16-bit必须predictor1限制；predictor2在bytesPerSample2时按16-bit样本文件字节序读取cur/prev，sum and0xffff写回；每行从x1开始；8-bit byte predictor路径保留。
 - 新decodesDeflateSixteenBitGrayscaleWithHorizontalPredictor（Deflate little-endian first0x0100 delta0x0100→0x0200→ARGB ff010101/ff020202）；总86→87；testDebugUnitTest(87)/assembleDebug/lintDebug通过；更新TIFF-PREVIEW/ACCEPTANCE/README/CHANGELOG；v0.428.0（versionCode 429）已发布：workflow run `50931583342` 成功；latest manifest 0.428.0（code 429，size 11886774，sha256 4bcbcbd8…）；bump。无新真机截图/uismoke。
+## 2026-12-22 · 第 317 轮（第 431 轮）— TIFF 16-bit RGB/RGBA（v0.429.0）
+
+### 本轮完成
+
+- TiffDecoder BitsPerSample改为所有样本统一8/16即可；16-bit允许RGB samples3/RGBA samples4（alpha高8位）、灰度samples2 alpha高8位；16-bit palette拒绝。wideSample按字节序读16bit；RGB分支bps2取各通道>>8；predictor2改为逐通道(x*samples+channel)读取cur/prev重建，支持samples3/4。
+- TiffCompressionTest新增decodesSixteenBitRgbWithHorizontalPredictor（Deflate RGB16两像素 ff010203/ff020304）、decodesSixteenBitRgbaSamples（0x55336699），总87→89；testDebugUnitTest(89)/assembleDebug/lintDebug通过；更新TIFF-PREVIEW/ACCEPTANCE/README/CHANGELOG；v0.429.0（versionCode 430）bump。无新真机截图/uismoke。
