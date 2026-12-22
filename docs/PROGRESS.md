@@ -6124,4 +6124,4 @@
 ### 本轮完成
 
 - SettingsContent DropdownMenuItem加modifier=Modifier.semantics{selected=choice.label==value}; import semantics/selected。onClick不变。
-- 真机含改动debug重启→设置通用→点默认权限下拉→dump仅可查看parent checkable=true checked=false、工作区内修改checked=true、完全权限checked=false；截图settings-dropdown-checked-semantics-1080.png；Back关闭未选未写Host；重启OK；ui-smoke16 PASS；126单测/assemble/lint。更新SETTINGS-A11Y/README/CHANGELOG；v0.511.0（versionCode512）bump。
+- 真机含改动debug重启→设置通用→点默认权限下拉→dump仅可查看parent checkable=true checked=false、工作区内修改checked=true、完全权限checked=false；截图settings-dropdown-checked-semantics-1080.png；Back关闭未选未写Host；重启OK；ui-smoke16 PASS；126单测/assemble/lint。更新SETTINGS-A11Y/README/CHANGELOG；v0.511.0（versionCode 512）已发布：workflow run `51153081739` 成功；latest manifest 0.511.0（code 512，size 11952306，sha256 cb8a0b02…）；bump。
