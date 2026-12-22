@@ -1963,36 +1963,51 @@ private fun ProviderModelsSection(
 
 @Composable
 private fun ModelEntryRow(name: String, enabled: Boolean = true, onDelete: () -> Unit = {}) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(46.dp)
-            .clip(RoundedCornerShape(16.dp))
-            .border(1.dp, SettingsBorder, RoundedCornerShape(16.dp))
-            .padding(start = 22.dp, end = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            name,
-            color = DshColors.labelPrimary,
-            fontSize = 14.sp,
-            lineHeight = 22.sp,
-            modifier = Modifier.weight(1f),
-        )
-        Box(Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable {}, contentAlignment = Alignment.Center) {
-            Icon(
-                DshIcons.chevronDownOutlineRegular,
-                contentDescription = null,
-                tint = DshColors.labelTertiary,
-                modifier = Modifier.size(16.dp).graphicsLayer { rotationZ = -90f },
+    var expanded by remember(name) { mutableStateOf(false) }
+    Column(Modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(46.dp)
+                .clip(RoundedCornerShape(16.dp))
+                .border(1.dp, SettingsBorder, RoundedCornerShape(16.dp))
+                .padding(start = 22.dp, end = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                name,
+                color = DshColors.labelPrimary,
+                fontSize = 14.sp,
+                lineHeight = 22.sp,
+                modifier = Modifier.weight(1f),
             )
+            Box(
+                Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable { expanded = !expanded },
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    DshIcons.chevronDownOutlineRegular,
+                    contentDescription = if (expanded) "收起模型 $name" else "展开模型 $name",
+                    tint = DshColors.labelTertiary,
+                    modifier = Modifier.size(16.dp).graphicsLayer { rotationZ = if (expanded) 0f else -90f },
+                )
+            }
+            Box(Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable(enabled = enabled, onClick = onDelete), contentAlignment = Alignment.Center) {
+                Icon(
+                    Icons.Outlined.DeleteOutline,
+                    contentDescription = "删除 $name",
+                    tint = DshColors.labelTertiary,
+                    modifier = Modifier.size(16.dp),
+                )
+            }
         }
-        Box(Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable(enabled = enabled, onClick = onDelete), contentAlignment = Alignment.Center) {
-            Icon(
-                Icons.Outlined.DeleteOutline,
-                contentDescription = "删除 $name",
-                tint = DshColors.labelTertiary,
-                modifier = Modifier.size(16.dp),
+        if (expanded) {
+            Text(
+                "模型 ID：$name · 提供商：deepseek-official · ${if (enabled) "已启用" else "已停用"}",
+                color = DshColors.labelTertiary,
+                fontSize = 11.sp,
+                lineHeight = 16.sp,
+                modifier = Modifier.padding(start = 22.dp, end = 4.dp, top = 2.dp, bottom = 6.dp),
             )
         }
     }

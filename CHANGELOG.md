@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.439.0 — 2026-12-22
+
+- 模型条目行chevron从no-op改为展开/收起只读详情（模型ID/提供商deepseek-official/启用状态）；真机展开/折叠+截图；ui-smoke16 PASS。
+
 ## v0.438.0 — 2026-12-22
 
 - 侧栏顶部导航：「更多」接onMoreClick=账号菜单；滑杆HeaderIcon「视图选项」改显示/隐藏已归档（DESC动态）。真机验证更多菜单与DESC切换；当前无归档行故归档区未验；ui-smoke16 PASS。
