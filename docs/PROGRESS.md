@@ -5849,4 +5849,4 @@
 ### 本轮完成
 
 - workbook解析收集sheetOrder（按<sheet>声明经rels映射N）；输出用xlsxOrderedSheetNumbers(sheetOrder, sheets.keys)先声明去重再未声明升序追加distinct。新增xlsxOrderedSheetNumbers纯函数+1条SpreadsheetRefTest（乱序/重复/缺声明）总111→112。
-- 真机openpyxl三表First/Second/Third再重排wb._sheets=[Third,First,Second]→xlsxsheetorderprobe右栏打开dump Third/three→First/one→Second/two；截图xlsx-sheet-order-1080.png；删probe重启OK；112单测/assemble/lint；ui-smoke16 PASS。更新XLSX-SHEET-NAMES/README/CHANGELOG；v0.466.0（versionCode 467）bump。
+- 真机openpyxl三表First/Second/Third再重排wb._sheets=[Third,First,Second]→xlsxsheetorderprobe右栏打开dump Third/three→First/one→Second/two；截图xlsx-sheet-order-1080.png；删probe重启OK；112单测/assemble/lint；ui-smoke16 PASS。更新XLSX-SHEET-NAMES/README/CHANGELOG；v0.466.0（versionCode 467）已发布：workflow run `51031880087` 成功；latest manifest 0.466.0（code 467，size 11935922，sha256 d8073577…）；bump。
