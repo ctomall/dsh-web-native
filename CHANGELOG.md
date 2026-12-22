@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.487.0 — 2026-12-22
+
+- DOCX脚注尾注：ZIP收集footnotes/endnotes可选part，appendNoteSection解析id/type、跳过separator、读w:t/tab/br，正文/批注后追加——脚注——/——尾注——编号文本；畸形notes不影响正文；真机手工可选part的docx→dump1. First footnote text./2. Final endnote.且separator跳过+截图docx-footnotes-preview-1080；123单测/lint，ui-smoke16 PASS。
+
 ## v0.486.0 — 2026-12-22
 
 - DOCX批注预览：ZIP不再早break，收集comments.xml；解析comment的w:author（带前缀属性遍历）与w:t/tab/br，正文后追加「—— 批注 ——」+Alice/Bob行；修正空行；真机python-docx两批注dump正确+截图docx-comments-preview-1080；123单测/lint，ui-smoke16 PASS。

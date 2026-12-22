@@ -775,12 +775,16 @@ private fun WorkspaceFilePreview(
                 val file = DshApiClient(connection).workspaceFilesReadBytes(scopeId, path)
                 var documentBytes: ByteArray? = null
                 var commentsBytes: ByteArray? = null
+                var footnotesBytes: ByteArray? = null
+                var endnotesBytes: ByteArray? = null
                 ZipInputStream(ByteArrayInputStream(file.data)).use { zip ->
                     while (true) {
                         val entry = zip.nextEntry ?: break
                         when (entry.name.replace('\\', '/')) {
                             "word/document.xml" -> documentBytes = zip.readBytes()
                             "word/comments.xml" -> commentsBytes = zip.readBytes()
+                            "word/footnotes.xml" -> footnotesBytes = zip.readBytes()
+                            "word/endnotes.xml" -> endnotesBytes = zip.readBytes()
                         }
                     }
                 }
@@ -886,6 +890,74 @@ private fun WorkspaceFilePreview(
                         extracted.append(mainText).append("\n\n—— 批注 ——\n").append(commentsOut)
                     }
                 }
+                fun appendNoteSection(title: String, bytes: ByteArray?, tag: String) {
+                    if (bytes == null) return
+                    try {
+                        val noteParser = Xml.newPullParser()
+                        noteParser.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, false)
+                        noteParser.setInput(ByteArrayInputStream(bytes), "UTF-8")
+                        var noteEvent = noteParser.eventType
+                        var inNote = false
+                        var noteValid = true
+                        var noteId = ""
+                        var noteText: StringBuilder? = null
+                        val entries = mutableListOf<Pair<String, String>>()
+                        while (noteEvent != XmlPullParser.END_DOCUMENT) {
+                            val localName = noteParser.name?.substringAfter(':')
+                            if (noteEvent == XmlPullParser.START_TAG) {
+                                if (localName == tag) {
+                                    noteValid = true
+                                    noteId = ""
+                                    for (index in 0 until noteParser.attributeCount) {
+                                        val attrName = noteParser.getAttributeName(index) ?: continue
+                                        if (attrName == "type" || attrName.endsWith(":type")) {
+                                            val type = noteParser.getAttributeValue(index).orEmpty()
+                                            if (type.isNotBlank() && type != "normal") noteValid = false
+                                        }
+                                        if (attrName == "id" || attrName.endsWith(":id")) {
+                                            noteId = noteParser.getAttributeValue(index).orEmpty()
+                                        }
+                                    }
+                                    inNote = true
+                                    noteText = StringBuilder()
+                                } else if (inNote) {
+                                    when (localName) {
+                                        "t" -> {
+                                            noteText?.append(noteParser.nextText())
+                                            noteEvent = noteParser.eventType
+                                        }
+                                        "tab" -> noteText?.append('\t')
+                                        "br", "cr" -> noteText?.append('\n')
+                                    }
+                                }
+                            } else if (noteEvent == XmlPullParser.END_TAG) {
+                                if (localName == "p" && inNote && noteText?.isNotEmpty() == true) {
+                                    noteText?.append('\n')
+                                } else if (localName == tag && inNote) {
+                                    val text = noteText?.toString().orEmpty().trim().replace('\n', ' ')
+                                    if (noteValid && text.isNotEmpty()) entries.add(noteId to text)
+                                    inNote = false
+                                    noteText = null
+                                }
+                            }
+                            noteEvent = noteParser.next()
+                        }
+                        if (entries.isNotEmpty()) {
+                            val base = extracted.toString().trimEnd('\n')
+                            extracted.setLength(0)
+                            extracted.append(base).append("\n\n—— $title ——\n")
+                            entries.forEachIndexed { index, (id, text) ->
+                                if (index > 0) extracted.append('\n')
+                                if (id.isNotBlank()) extracted.append(id).append(". ")
+                                extracted.append(text)
+                            }
+                        }
+                    } catch (_: Throwable) {
+                        // A malformed optional notes part must not hide the document text.
+                    }
+                }
+                appendNoteSection("脚注", footnotesBytes, "footnote")
+                appendNoteSection("尾注", endnotesBytes, "endnote")
                 loadedText = extracted.toString().trimEnd('\n')
                 eof = true
                 nextOffset = 1

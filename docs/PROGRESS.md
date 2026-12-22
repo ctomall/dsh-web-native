@@ -5972,3 +5972,9 @@
 
 - RightSidebar DOCX ZIP不再早break：收集word/document.xml+可选word/comments.xml；正文表格解析后新增commentsParser读comment（前缀属性author匹配）及w:t/tab/br/段落。每个comment作者：文本追加正文后「—— 批注 ——」区；正文先trimEnd再两份换行避免多余空行；无comments不变。
 - 真机python-docx1.2 add_comment生成docxcommentsprobe：Reviewed sentence/Alice Check this wording、Second paragraph/Bob Second note→首版author缺失→改前缀属性遍历+去多余空行重装dump正文+批注Alice/Bob正确；截图docx-comments-preview-1080.png；删probe重启OK；123单测/assemble/lint；ui-smoke16 PASS。新增DOCX-COMMENTS-PREVIEW.md+README链接；v0.486.0（versionCode 487）已发布：workflow run `51078093098` 成功；latest manifest 0.486.0（code 487，size 11952310，sha256 5dd2964d…）；bump。
+## 2026-12-22 · 第 376 轮（第 489 轮）— DOCX 脚注/尾注文本预览（v0.487.0）
+
+### 本轮完成
+
+- DOCX ZIP收集footnotes.xml/endnotes.xml可选bytes；新增本地appendNoteSection(title,bytes,tag)：解析footnote/endnote id/type，跳过type非normal，读w:t/tab/br/p，非空条目按原id文本追加「—— 脚注 ——/—— 尾注 ——」区，畸形part局部catch不影响正文。
+- 真机python-docx正文Main body with note markers.+手工ZIP追加footnotes(separator -1 skip + id1 First footnote text.)/endnotes(continuationSeparator0 skip + id2 Final endnote.)→右栏打开dump正文/脚注1/尾注2，separator文字未出现；截图docx-footnotes-preview-1080.png；删probe重启OK；123单测/assemble/lint；ui-smoke16 PASS。新增DOCX-NOTES-PREVIEW.md+README链接；v0.487.0（versionCode488）bump。
