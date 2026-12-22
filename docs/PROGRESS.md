@@ -5666,4 +5666,4 @@
 ### 本轮完成
 
 - SettingsContent：ProviderCard新增onOpenConfig由ModelsSettingsTab回调传入；AdvancedSection(onOpenConfig)去no-op，点击切换expanded，chevron旋转/内容描述展开收起；展开显示deepseek-official说明+「打开配置文档」复用只读settings/describe Dialog；不是可编辑表单。
-- 真机：安装含改动debug→设置→模型→高级设置@[95,1509]→dump说明全文+打开配置文档CLICK+DESC收起；tap文档链接→配置文件/settings/describe只读Dialog出现；返回截图settings-provider-advanced-1080.png（展开态），重启回OK。新PROVIDER-ADVANCED-SECTION.md；README链接；94单测/assemble/lint；ui-smoke16 PASS；v0.436.0（versionCode 437）bump。
+- 真机：安装含改动debug→设置→模型→高级设置@[95,1509]→dump说明全文+打开配置文档CLICK+DESC收起；tap文档链接→配置文件/settings/describe只读Dialog出现；返回截图settings-provider-advanced-1080.png（展开态），重启回OK。新PROVIDER-ADVANCED-SECTION.md；README链接；94单测/assemble/lint；ui-smoke16 PASS；v0.436.0（versionCode 437）已发布：workflow run `50958491847` 成功；latest manifest 0.436.0（code 437，size 11903158，sha256 607e57f9…）；bump。
