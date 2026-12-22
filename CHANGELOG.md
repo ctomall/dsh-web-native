@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.463.0 — 2026-12-22
+
+- XLSX数字格式：百分比×100+%、千分位/小数DecimalFormat、常见货币前缀/后缀、HALF_UP/BigDecimal；日期优先其他raw保留；1新单测总108→109；真机25.00% | 1,234.50 | $12.35 | -$1,234.50 | 50.0% | 45292 | 2024-01-01+截图；ui-smoke16 PASS。
+
 ## v0.462.0 — 2026-12-22
 
 - XLSX预览：解析styles.xml自定义numFmt+cellXfs，日期/时间样式serial显示为yyyy-MM-dd/HH:mm:ss/组合；普通数值不变；2新单测总106→108；真机date/datetime/time→2024-01-01 | 2024-01-01 12:34:56 | 18:00 | 45292 | 2024-01-01+截图；ui-smoke16 PASS。

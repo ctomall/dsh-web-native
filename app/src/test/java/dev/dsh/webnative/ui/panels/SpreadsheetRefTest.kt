@@ -55,4 +55,18 @@ class SpreadsheetRefTest {
         assertNull(xlsxFormatSerialDateTime(45292.0, "0 \"days\""))
         assertNull(xlsxFormatSerialDateTime(-1.0, "yyyy-mm-dd"))
     }
+
+    @Test
+    fun formatsPercentGroupedCurrencyAndPlainDecimals() {
+        assertEquals("25.00%", xlsxFormatStyledNumber("0.25", "0.00%"))
+        assertEquals("50.0%", xlsxFormatStyledNumber("0.5", "0.0%"))
+        assertEquals("1,234.50", xlsxFormatStyledNumber("1234.5", "#,##0.00"))
+        assertEquals("$1,234.50", xlsxFormatStyledNumber("1234.5", "$#,##0.00"))
+        assertEquals("1,234.50 €", xlsxFormatStyledNumber("1234.5", "#,##0.00 €"))
+        assertEquals("-$12.35", xlsxFormatStyledNumber("-12.345", "$#,##0.00"))
+        assertEquals("42", xlsxFormatStyledNumber("42.49", "0"))
+        assertNull(xlsxFormatStyledNumber("1234.5", "General"))
+        assertNull(xlsxFormatStyledNumber("1234.5", "0.00E+00"))
+        assertNull(xlsxFormatStyledNumber("not-a-number", "0.00"))
+    }
 }

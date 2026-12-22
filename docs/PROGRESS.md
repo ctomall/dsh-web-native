@@ -5826,3 +5826,9 @@
 
 - SpreadsheetRef新增xlsxDateFormatCode/xlsxDateFormatLetters/xlsxFormatSerialDateTime：样式索引→cellXfs numFmtId→custom numFmt或内置14–22/45–47；date-only yyyy-MM-dd、time HH:mm[:ss]、mixed yyyy-MM-dd HH:mm:ss；1900日期系统、拒绝负/NaN；不处理elapsed/区域化。XLSX ZIP解析styles.xml(cellXfs/numFmts)，sheet<c>记录s，numeric日期显示替换raw；普通数值/文本/布尔不变。
 - 新增2条SpreadsheetRefTest（日期样式解析/ serial格式化）总106→108；首次返回格式串而非日期值，改DateTimeFormatter后通过。openpyxl生成xlsxdateprobe：A date2024-01-01格式yyyy-mm-dd、B datetime12:34:56、C time18:00、D plain45292、E默认date→真机dump 2024-01-01 | 2024-01-01 12:34:56 | 18:00 | 45292 | 2024-01-01；截图xlsx-date-formatting-1080.png；Host曾停→重启隔离53999；删probe exists False重启OK；108单测/assemble/lint，ui-smoke16 PASS。新增XLSX-DATE-FORMATTING.md+README链接；v0.462.0（versionCode 463）已发布：workflow run `51018691934` 成功；latest manifest 0.462.0（code 463，size 11919542，sha256 63b269f9…）；bump。
+## 2026-12-22 · 第 352 轮（第 465 轮）— XLSX 百分比/千分位/货币数字格式（v0.463.0）
+
+### 本轮完成
+
+- SpreadsheetRef新增xlsxStyleFormatCode统一格式码（自定义+日期14–22/45–47+数字内置0–4/5–10/49），xlsxDateFormatCode委托并按日期字母过滤；新增xlsxFormatStyledNumber：first section、percent×100、DecimalFormat Locale.US HALF_UP+BigDecimal(raw)缩放舍入、千分位/小数位/常见货币符号前后缀/负号；General/E/?/@/非数字null。XLSX numeric解析先日期再数字。
+- 新增1单测总108→109；真机openpyxl xlsxnumprobe A1 0.25 0.00% B1 1234.5 #,##0.00 C1 12.345 $ D1 -1234.5 $ E1 0.5 0.0% F1 plain45292 G1 date→dump 25.00% | 1,234.50 | $12.35 | -$1,234.50 | 50.0% | 45292 | 2024-01-01；首次12.345设备$12.34（HALF_EVEN平台差），改BigDecimal+HALF_UP后$12.35。截图xlsx-number-formats-1080.png；删probe重启OK；109单测/assemble/lint；ui-smoke16 PASS。新增XLSX-NUMBER-FORMATS.md+README链接；v0.463.0（versionCode 464）bump。

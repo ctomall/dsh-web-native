@@ -2,6 +2,11 @@ package dev.dsh.webnative.ui.panels
 
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
+import java.text.DecimalFormat
+import java.text.DecimalFormatSymbols
+import java.math.BigDecimal
+import java.math.RoundingMode
+import java.util.Locale
 import kotlin.math.floor
 import kotlin.math.roundToLong
 
@@ -41,6 +46,12 @@ private val XLSX_BUILTIN_DATE_FORMATS = mapOf(
     22 to "m/d/yy h:mm", 45 to "mm:ss", 46 to "[h]:mm:ss", 47 to "mmss.0",
 )
 
+private val XLSX_BUILTIN_NUMBER_FORMATS = mapOf(
+    0 to "General", 1 to "0", 2 to "0.00", 3 to "#,##0", 4 to "#,##0.00",
+    5 to "$#,##0", 6 to "$#,##0", 7 to "$#,##0.00", 8 to "$#,##0.00",
+    9 to "0%", 10 to "0.00%", 49 to "@",
+)
+
 private fun xlsxDateFormatLetters(code: String): String {
     val letters = StringBuilder()
     var i = 0
@@ -72,14 +83,23 @@ private fun xlsxDateFormatLetters(code: String): String {
 }
 
 /** Return the number-format code when the style index points at a date/time format. */
-internal fun xlsxDateFormatCode(
+internal fun xlsxStyleFormatCode(
     styleIndex: Int?,
     xfNumFmtIds: List<Int>,
     customFormats: Map<Int, String>,
 ): String? {
     val index = styleIndex ?: return null
     val numFmtId = xfNumFmtIds.getOrNull(index) ?: return null
-    val code = customFormats[numFmtId] ?: XLSX_BUILTIN_DATE_FORMATS[numFmtId] ?: return null
+    return customFormats[numFmtId] ?: XLSX_BUILTIN_DATE_FORMATS[numFmtId]
+        ?: XLSX_BUILTIN_NUMBER_FORMATS[numFmtId]
+}
+
+internal fun xlsxDateFormatCode(
+    styleIndex: Int?,
+    xfNumFmtIds: List<Int>,
+    customFormats: Map<Int, String>,
+): String? {
+    val code = xlsxStyleFormatCode(styleIndex, xfNumFmtIds, customFormats) ?: return null
     return code.takeIf { xlsxDateFormatLetters(it).isNotEmpty() }
 }
 
@@ -108,4 +128,92 @@ internal fun xlsxFormatSerialDateTime(serial: Double, formatCode: String?): Stri
         date != null -> date
         else -> time
     }
+}
+
+private fun xlsxCleanNumberPattern(section: String): String {
+    val out = StringBuilder()
+    var i = 0
+    var quoted = false
+    while (i < section.length) {
+        val ch = section[i]
+        if (ch == '"') {
+            quoted = !quoted
+            i++
+            continue
+        }
+        if (quoted) {
+            i++
+            continue
+        }
+        if (ch == '[') {
+            while (i < section.length && section[i] != ']') i++
+            i++
+            continue
+        }
+        if (ch == '\\' || ch == '_' || ch == '*') {
+            i += 2
+            continue
+        }
+        out.append(ch)
+        i++
+    }
+    return out.toString()
+}
+
+private fun xlsxCurrencySymbol(section: String): String? =
+    section.firstOrNull { it in "$€£¥￥₹₽₩" }?.toString()
+
+/**
+ * Apply simple positive-number spreadsheet formats: percent, thousands/decimal
+ * grouping and common currency symbols. Unsupported/exotic formats keep raw.
+ */
+internal fun xlsxFormatStyledNumber(raw: String, formatCode: String?): String? {
+    val code = formatCode?.trim().orEmpty()
+    if (code.isEmpty()) return null
+    val value = raw.toDoubleOrNull() ?: return null
+    if (!value.isFinite()) return null
+    var section = ""
+    var depth = 0
+    var quoted = false
+    for (ch in code) {
+        if (ch == '"') quoted = !quoted
+        if (!quoted) {
+            if (ch == '[') depth++
+            if (ch == ']' && depth > 0) depth--
+            if (ch == ';' && depth == 0) break
+        }
+        section += ch
+    }
+    val pattern = xlsxCleanNumberPattern(section).trim()
+    if (pattern.isEmpty() || '?' in pattern || '@' in pattern || 'E' in pattern || 'e' in pattern) return null
+    val percent = '%' in pattern
+    val symbol = xlsxCurrencySymbol(section)
+    if (!percent && symbol == null && pattern.none { it == '0' || it == '#' }) return null
+    val dot = pattern.indexOf('.')
+    var decimals = 0
+    if (dot >= 0) {
+        var i = dot + 1
+        while (i < pattern.length && pattern[i] in "0#") {
+            decimals++
+            i++
+        }
+    }
+    val grouping = pattern.substringBefore('.').contains(',')
+    val scaled = BigDecimal(raw).let { if (percent) it.movePointRight(2) else it }
+    val negative = scaled.signum() < 0
+    val numberPattern = (if (grouping) "#,##0" else "0") +
+        if (decimals > 0) "." + "0".repeat(decimals) else ""
+    val formatter = DecimalFormat(numberPattern, DecimalFormatSymbols(Locale.US))
+    formatter.roundingMode = RoundingMode.HALF_UP
+    val number = formatter.format(scaled.abs())
+    val body = when {
+        percent -> "$number%"
+        symbol != null -> {
+            val numberCell = pattern.indexOfFirst { it == '0' || it == '#' }
+            val symbolCell = section.indexOf(symbol)
+            if (symbolCell > numberCell) "$number $symbol" else "$symbol$number"
+        }
+        else -> number
+    }
+    return if (negative) "-$body" else body
 }

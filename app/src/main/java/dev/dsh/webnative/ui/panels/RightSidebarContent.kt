@@ -1023,10 +1023,16 @@ private fun WorkspaceFilePreview(
                                     val raw = cellValue?.toString().orEmpty()
                                     var display = xlsxCellDisplay(cellType, raw, sharedStrings)
                                     if (cellType == null || cellType == "n") {
-                                        val dateFormat = xlsxDateFormatCode(cellStyleIndex, xfNumFmtIds, customFormats)
                                         val serial = raw.toDoubleOrNull()
-                                        if (dateFormat != null && serial != null) {
-                                            display = xlsxFormatSerialDateTime(serial, dateFormat) ?: display
+                                        if (serial != null) {
+                                            val dateFormat = xlsxDateFormatCode(cellStyleIndex, xfNumFmtIds, customFormats)
+                                            val date = dateFormat?.let { xlsxFormatSerialDateTime(serial, it) }
+                                            if (date != null) {
+                                                display = date
+                                            } else {
+                                                val numberFormat = xlsxStyleFormatCode(cellStyleIndex, xfNumFmtIds, customFormats)
+                                                display = xlsxFormatStyledNumber(raw, numberFormat) ?: display
+                                            }
                                         }
                                     }
                                     if (display.isNotEmpty()) {
