@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.473.0 — 2026-12-22
+
+- XLSX预览：读row@r并记录lastEmittedRow，缺失空行用「…（跳过 N 个空行）…」标记替代无提示压缩；xlsxSkippedRowsMarker+1单测总118→119；真机A1/A4/A7→标记各2空行+截图；ui-smoke16 PASS。
+
 ## v0.472.0 — 2026-12-22
 
 - UI smoke稳定性：新增waitForDumpAll，插件页等待「本机插件/插件包/已启用」全部出现再断言（修间歇性列表加载快照竞态）；实跑16 PASS exit0；app/单测118不变。

@@ -86,4 +86,12 @@ class SpreadsheetRefTest {
         assertEquals("-25.00%", xlsxFormatStyledNumber("-0.25", "0.00%;-0.00%"))
         assertEquals("Zero", xlsxFormatStyledNumber("0", "0.00;0.00;\"Zero\""))
     }
+
+    @Test
+    fun marksSkippedXlsxRowsWithoutInventingNegativeGaps() {
+        assertEquals("…（跳过 2 个空行）…", xlsxSkippedRowsMarker(1, 4))
+        assertEquals("…（跳过 1 个空行）…", xlsxSkippedRowsMarker(0, 2))
+        assertNull(xlsxSkippedRowsMarker(3, 4))
+        assertNull(xlsxSkippedRowsMarker(7, 4))
+    }
 }

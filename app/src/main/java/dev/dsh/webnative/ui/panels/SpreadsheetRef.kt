@@ -14,6 +14,12 @@ import kotlin.math.roundToLong
 internal fun xlsxOrderedSheetNumbers(workbookOrder: List<Int>, available: Collection<Int>): List<Int> =
     (workbookOrder.distinct().filter { it in available } + available.filter { it !in workbookOrder }.sorted()).distinct()
 
+/** Text marker that makes omitted blank rows between two present rows visible. */
+internal fun xlsxSkippedRowsMarker(previousRow: Int, currentRow: Int): String? {
+    val skipped = currentRow - previousRow - 1
+    return if (skipped > 0) "…（跳过 $skipped 个空行）…" else null
+}
+
 /** Zero-based column index from an XLSX cell reference such as C5 or AB12. */
 internal fun xlsxColumnIndex(cellRef: String?): Int? {
     val ref = cellRef?.trim().orEmpty()

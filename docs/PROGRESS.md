@@ -5887,3 +5887,9 @@
 
 - ui-smoke插件步骤之前waitForDump('插件包')只等一个字符串，check立即要求三项同时存在，曾出现FAIL plugins missing本机插件/插件包/已启用→重跑16 PASS的竞态。新增waitForDumpAll(needles,timeout)：每500ms dump直到全部needle出现；plugins步骤用waitForDumpAll(['本机插件','插件包','已启用'],10000)后再check，其它步骤不变。
 - 实跑node tools\ui-smoke.mjs→UI-SMOKE PASSED 16 PASS行exit0。app代码未改，118单测不变；未人为制造延迟。新增UI-SMOKE-PLUGIN-WAIT.md+README链接；v0.472.0（versionCode 473）已发布：workflow run `51046151428` 成功；latest manifest 0.472.0（code 473，size 11935922，sha256 3606337a…）；bump。
+## 2026-12-22 · 第 362 轮（第 475 轮）— XLSX 跳过空行标记（v0.473.0）
+
+### 本轮完成
+
+- 新增SpreadsheetRef.xlsxSkippedRowsMarker(previous,current)：gap>0返回「…（跳过 N 个空行）…」；XLSX sheet解析记row@r或缺省last+1、lastEmittedRow，在row内容前插入标记行，rowCount/200上限仍按实际row。新1条SpreadsheetRefTest总118→119。
+- 真机openpyxl xlsxrowgapprobe A1=row1/A4=row4/A7=row7→右栏打开dump「row1」「…（跳过 2 个空行）…」「row4」「…（跳过 2 个空行）…」「row7」；截图xlsx-skipped-rows-1080.png；删probe重启OK；119单测/assemble/lint；ui-smoke16 PASS。新增XLSX-ROW-GAPS.md+README链接；v0.473.0（versionCode474）bump。

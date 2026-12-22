@@ -1122,11 +1122,17 @@ private fun WorkspaceFilePreview(
                     var cellColumn: Int? = null
                     var cellStyleIndex: Int? = null
                     var rowCount = 0
+                    var currentRowNumber = 0
+                    var lastEmittedRow = 0
                     while (event != XmlPullParser.END_DOCUMENT) {
                         val localName = parser.name?.substringAfter(':')
                         if (event == XmlPullParser.START_TAG) {
                             when (localName) {
-                                "row" -> rowCells = mutableListOf()
+                                "row" -> {
+                                    rowCells = mutableListOf()
+                                    currentRowNumber = parser.getAttributeValue(null, "r")?.toIntOrNull()
+                                        ?: (lastEmittedRow + 1)
+                                }
                                 "c" -> {
                                     cellType = parser.getAttributeValue(null, "t")
                                     cellValue = StringBuilder()
@@ -1174,7 +1180,11 @@ private fun WorkspaceFilePreview(
                                     cellStyleIndex = null
                                 }
                                 "row" -> {
+                                    xlsxSkippedRowsMarker(lastEmittedRow, currentRowNumber)?.let {
+                                        extracted.append(it).append('\n')
+                                    }
                                     extracted.append(rowCells.orEmpty().joinToString(" | ")).append('\n')
+                                    lastEmittedRow = maxOf(lastEmittedRow, currentRowNumber)
                                     rowCells = null
                                     rowCount += 1
                                     totalRows += 1
