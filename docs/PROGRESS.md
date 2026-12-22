@@ -5832,3 +5832,9 @@
 
 - SpreadsheetRef新增xlsxStyleFormatCode统一格式码（自定义+日期14–22/45–47+数字内置0–4/5–10/49），xlsxDateFormatCode委托并按日期字母过滤；新增xlsxFormatStyledNumber：first section、percent×100、DecimalFormat Locale.US HALF_UP+BigDecimal(raw)缩放舍入、千分位/小数位/常见货币符号前后缀/负号；General/E/?/@/非数字null。XLSX numeric解析先日期再数字。
 - 新增1单测总108→109；真机openpyxl xlsxnumprobe A1 0.25 0.00% B1 1234.5 #,##0.00 C1 12.345 $ D1 -1234.5 $ E1 0.5 0.0% F1 plain45292 G1 date→dump 25.00% | 1,234.50 | $12.35 | -$1,234.50 | 50.0% | 45292 | 2024-01-01；首次12.345设备$12.34（HALF_EVEN平台差），改BigDecimal+HALF_UP后$12.35。截图xlsx-number-formats-1080.png；删probe重启OK；109单测/assemble/lint；ui-smoke16 PASS。新增XLSX-NUMBER-FORMATS.md+README链接；v0.463.0（versionCode 464）已发布：workflow run `51025275322` 成功；latest manifest 0.463.0（code 464，size 11919542，sha256 a006b50e…）；bump。
+## 2026-12-22 · 第 353 轮（第 466 轮）— ODS 时间/日期属性回退可读化（v0.464.0）
+
+### 本轮完成
+
+- 新增OdsTemporal.formatOdsTemporalFallback：ISO duration PnDTnHnMnS[-]→总小时HH:mm:ss保留小数秒/负号，日期T→空格去尾Z；普通字符串原样。RightSidebar ODS cellFallback仅date-value/time-value路径调用；text:p优先与string-value不变。
+- 新增OdsTemporalTest2条（duration天数/超24小时/小数秒/负；ISO datetime/Z/普通字符串）总109→111。手造最小odstemporalprobe.ods一行4格time/date/time/string无text:p→真机打开dump 12:34:56 | 2024-01-01 12:34:56 | 26:05:09 | PT1H；截图ods-temporal-fallback-1080.png；删probe重启OK；111单测/assemble/lint；ui-smoke16 PASS。新增ODS-TEMPORAL-FALLBACK.md+README链接；v0.464.0（versionCode 465）bump。

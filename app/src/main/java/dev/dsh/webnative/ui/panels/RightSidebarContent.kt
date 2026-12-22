@@ -1120,7 +1120,15 @@ private fun WorkspaceFilePreview(
                                     cell = StringBuilder()
                                     cellFallback = if (localName == "table-cell") {
                                         listOf("office:string-value", "office:value", "office:boolean-value", "office:date-value", "office:time-value")
-                                            .firstNotNullOfOrNull { parser.getAttributeValue(null, it)?.takeIf { v -> v.isNotBlank() } }
+                                            .firstNotNullOfOrNull { key ->
+                                                parser.getAttributeValue(null, key)?.takeIf { v -> v.isNotBlank() }?.let { value ->
+                                                    if (key.endsWith("date-value") || key.endsWith("time-value")) {
+                                                        formatOdsTemporalFallback(value)
+                                                    } else {
+                                                        value
+                                                    }
+                                                }
+                                            }
                                     } else null
                                     cellRepeat = (parser.getAttributeValue(null, "number-columns-repeated")
                                         ?: parser.getAttributeValue(null, "table:number-columns-repeated"))
