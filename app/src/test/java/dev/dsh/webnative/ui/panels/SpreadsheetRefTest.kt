@@ -66,7 +66,8 @@ class SpreadsheetRefTest {
         assertEquals("-$12.35", xlsxFormatStyledNumber("-12.345", "$#,##0.00"))
         assertEquals("42", xlsxFormatStyledNumber("42.49", "0"))
         assertNull(xlsxFormatStyledNumber("1234.5", "General"))
-        assertNull(xlsxFormatStyledNumber("1234.5", "0.00E+00"))
+        assertEquals("1.23E+03", xlsxFormatStyledNumber("1234.5", "0.00E+00"))
+        assertEquals("-1.23E+03", xlsxFormatStyledNumber("-1234.5", "0.00E+00"))
         assertNull(xlsxFormatStyledNumber("not-a-number", "0.00"))
     }
 
@@ -102,5 +103,11 @@ class SpreadsheetRefTest {
         assertEquals("Text: hello", xlsxFormatTextSection("hello", "\"Text: \"@"))
         assertNull(xlsxFormatTextSection("hello", "General"))
         assertNull(xlsxFormatTextSection("hello", "0.00;-0.00;0.00;"))
+    }
+
+    @Test
+    fun mapsBuiltinScientificNumberFormatIds() {
+        assertEquals("0.00E+00", xlsxStyleFormatCode(1, listOf(0, 11), emptyMap()))
+        assertEquals("##0.0E+0", xlsxStyleFormatCode(2, listOf(0, 11, 48), emptyMap()))
     }
 }

@@ -5911,3 +5911,9 @@
 
 - 读参考dsh-client-ui-permission-presets源码与Host settings/describe确认permission.defaultPreset：三内置read-only/workspace-write/danger-full-access，只影响之后创建会话。REMOTE_OPTIONS新增绑定permission.defaultPreset default workspace-write，通用设置行改用真实options+onOptionChange（复用现有settings/update乐观回滚）；移除静态info调用，v0.474只读文档标已被取代。
 - 真机装含改动debug→通用设置值工作区内修改@[671,2022]→下拉仅可查看/工作区内修改/完全权限→选仅可查看 log settings/update ok permission.defaultPreset=read-only，UI更新；curl带参考Host本地cookie只读查询settings/describe→permission.value={"defaultPreset":"read-only"} rev1；截图settings-default-permission-readonly-1080.png；再选回workspace-write→Host rev2 value workspace-write（原{}隐含默认，现显式同义）。重启OK；120单测/assemble/lint；ui-smoke16 PASS。新增DEFAULT-PERMISSION-SETTING.md+README链接+旧文档superseded；v0.476.0（versionCode 477）已发布：workflow run `51055513014` 成功；latest manifest 0.476.0（code 477，size 11935926，sha256 a560557d…）；bump。
+## 2026-12-22 · 第 366 轮（第 479 轮）— XLSX 科学计数格式（v0.477.0）
+
+### 本轮完成
+
+- XLSX内置格式新增11/48；xlsxFormatNumberSection允许E/e，numberPattern规范E+→E供DecimalFormat，格式化后正指数补E+负指数保持E-；BigDecimal/HALF_UP/分区逻辑复用；?/@仍null。
+- 扩展现有测试科学计数正负并新增mapsBuiltinScientificNumberFormatIds（id11/48）总120→121；初版DecimalFormat Malformed exponent，规范E+后通过。openpyxl xlsxscientificprobe三值number_format归一为内置11→首次设备raw（缺11）→补映射重装dump 1.23E+03 | -1.23E+03 | 1.23E-03；截图xlsx-scientific-notation-1080.png；删probe重启OK；121单测/assemble/lint；ui-smoke16 PASS。更新XLSX-NUMBER-FORMATS/README/CHANGELOG；v0.477.0（versionCode478）bump。

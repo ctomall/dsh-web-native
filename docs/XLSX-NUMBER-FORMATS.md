@@ -1,4 +1,4 @@
-﻿# XLSX 百分比 / 千分位 / 货币简单数字格式（v0.463.0，第 352/465 轮）
+# XLSX 百分比 / 千分位 / 货币简单数字格式（v0.463.0，第 352/465 轮）
 
 - 上一轮 XLSX 日期/时间样式已格式化，但百分比、千分位和货币样式仍显示 raw 数值。本轮扩展 `xl/styles.xml` 样式应用到普通数字。
 - `SpreadsheetRef.kt`：
@@ -39,3 +39,15 @@
   `—— 工作表 Sheet ——\nN/A | Text: hello | hello | hello`
   截图 `docs/reference/android-screens/xlsx-text-section-formats-1080.png`；删 Host probe（exists_after=False）重启OK；`node tools\ui-smoke.mjs`→16 PASS行/exit0；120单测、assembleDebug、lintDebug通过。
 - 限制：只支持直接字面量与 `@` 占位，不完整支持 Excel文本格式的缩放/颜色/条件；四分区为空或未含`@`不改写文本。
+## v0.477.0 第 366 轮：科学计数格式与内置格式 11/48
+
+- 之前科学计数格式（含 E）在 `xlsxFormatNumberSection` 被直接拒绝，内置 numFmtId 11/48 也不在映射，显示 raw 数值。
+- 本轮：
+  - `XLSX_BUILTIN_NUMBER_FORMATS` 新增 `11 -> 0.00E+00`、`48 -> ##0.0E+0`。
+  - 允许含 E/e 的格式进入数字格式化分支；采用该模式交给 `DecimalFormat`，把 `E+` 规范为 `E` 以符合 Java DecimalFormat 指数语法（否则 Malformed exponential pattern），格式化后再把正指数前的 `E` 补回 `E+`（负指数保持 `E-`）；仍用 `BigDecimal(raw)` 与 `RoundingMode.HALF_UP`。
+  - 百分比/货币包装和 negative/zero section 仍复用：指数文本可作为 number 主体，负号前置于自身；不支持分数 `?`/文本 `@` 仍返回 null。
+- 新增/扩展单测：`formatsPercentGroupedCurrencyAndPlainDecimals` 中 `1234.5`/`-1234.5` 的 `0.00E+00` 期望 `1.23E+03`/`-1.23E+03`；新增 `mapsBuiltinScientificNumberFormatIds` 验证 id11→`0.00E+00`、id48→`##0.0E+0`。**总单测120→121**。
+- 真机：openpyxl `xlsxscientificprobe.xlsx` 的 `1234.5` / `-1234.5` / `0.001234` 指定科学计数被 openpyxl 归一成内置 numFmtId=11。首次设备仍显示 raw（map缺11）；补映射并重装→dump：
+  `1234.5 → 1.23E+03 | -1234.5 → -1.23E+03 | 0.001234 → 1.23E-03`
+  截图 `docs/reference/android-screens/xlsx-scientific-notation-1080.png`；删 Host probe（exists_after=False）重启OK；121单测、assembleDebug、lintDebug通过；`node tools\ui-smoke.mjs`→16 PASS行/exit0。
+- 限制：指数位数/符号由 DecimalFormat 对合法模式近似；不实现分数 `?/?`、区域小数分隔符、1904 日期系统；畸形科学格式的 IllegalArgumentException 被捕获并回退 raw。

@@ -59,7 +59,7 @@ private val XLSX_BUILTIN_DATE_FORMATS = mapOf(
 private val XLSX_BUILTIN_NUMBER_FORMATS = mapOf(
     0 to "General", 1 to "0", 2 to "0.00", 3 to "#,##0", 4 to "#,##0.00",
     5 to "$#,##0", 6 to "$#,##0", 7 to "$#,##0.00", 8 to "$#,##0.00",
-    9 to "0%", 10 to "0.00%", 49 to "@",
+    9 to "0%", 10 to "0.00%", 11 to "0.00E+00", 48 to "##0.0E+0", 49 to "@",
 )
 
 private fun xlsxDateFormatLetters(code: String): String {
@@ -201,7 +201,8 @@ private fun xlsxSplitFormatSections(code: String): List<String> {
 
 private fun xlsxFormatNumberSection(value: BigDecimal, section: String, automaticMinus: Boolean): String? {
     val pattern = xlsxCleanNumberPattern(section).trim()
-    if (pattern.isEmpty() || '?' in pattern || '@' in pattern || 'E' in pattern || 'e' in pattern) return null
+    if (pattern.isEmpty() || '?' in pattern || '@' in pattern) return null
+    val scientific = pattern.contains('E') || pattern.contains('e')
     val percent = '%' in pattern
     val symbol = xlsxCurrencySymbol(section)
     if (!percent && symbol == null && pattern.none { it == '0' || it == '#' }) return null
@@ -216,11 +217,25 @@ private fun xlsxFormatNumberSection(value: BigDecimal, section: String, automati
     }
     val grouping = pattern.substringBefore('.').contains(',')
     val scaled = if (percent) value.movePointRight(2) else value
-    val numberPattern = (if (grouping) "#,##0" else "0") +
-        if (decimals > 0) "." + "0".repeat(decimals) else ""
-    val formatter = DecimalFormat(numberPattern, DecimalFormatSymbols(Locale.US))
+    val numberPattern = if (scientific) {
+        pattern.replace('e', 'E').replace("E+", "E")
+    } else {
+        (if (grouping) "#,##0" else "0") +
+            if (decimals > 0) "." + "0".repeat(decimals) else ""
+    }
+    val formatter = try {
+        DecimalFormat(numberPattern, DecimalFormatSymbols(Locale.US))
+    } catch (_: IllegalArgumentException) {
+        return null
+    }
     formatter.roundingMode = RoundingMode.HALF_UP
-    val number = formatter.format(scaled.abs())
+    val number = formatter.format(scaled.abs()).let { text ->
+        if (scientific && pattern.contains("E+", ignoreCase = true)) {
+            Regex("E(\\d)").replace(text) { match -> "E+" + match.groupValues[1] }
+        } else {
+            text
+        }
+    }
     val body = when {
         percent -> "$number%"
         symbol != null -> {

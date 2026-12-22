@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.477.0 — 2026-12-22
+
+- XLSX科学计数：内置numFmtId11/48映射，DecimalFormat支持E并恢复E+格式；1新单测+扩展旧断言总120→121；真机1234.5/-1234.5/0.001234→1.23E+03 | -1.23E+03 | 1.23E-03+截图；ui-smoke16 PASS。
+
 ## v0.476.0 — 2026-12-22
 
 - 设置会话默认权限真正可编辑：REMOTE_OPTIONS接permission.defaultPreset三内置值（仅可查看/工作区内修改/完全权限），复用settings/update乐观更新失败回滚；settings/describe回填；真机改read-only→Host describe value read-only rev1→改回workspace-write→Host确认 rev2+截图；不影响当前会话；ui-smoke16 PASS。
