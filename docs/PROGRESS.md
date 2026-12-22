@@ -6200,4 +6200,4 @@
 ### 本轮完成
 
 - SwitchPreferenceRow整行fillMaxWidth.toggleable(checked,Role.Switch){onClick()}.padding；SettingsSwitch改纯视觉无clickable/toggleable/onClick；避免嵌套。
-- 真机设置通用上滑dump个性化推荐节点[42,1570][1038,1813]等整行；tap300,1670→log settings/update ok action-cards.enabled=false，checked true→false；再tap→enabled=true restored checked true；截图settings-switch-whole-row-toggle-1080.png；重启OK ui-smoke16 PASS；128单测/assemble/lint。更新SETTINGS-A11Y/README/CHANGELOG；v0.524.0（versionCode525）bump。
+- 真机设置通用上滑dump个性化推荐节点[42,1570][1038,1813]等整行；tap300,1670→log settings/update ok action-cards.enabled=false，checked true→false；再tap→enabled=true restored checked true；截图settings-switch-whole-row-toggle-1080.png；重启OK ui-smoke16 PASS；128单测/assemble/lint。更新SETTINGS-A11Y/README/CHANGELOG；v0.524.0（versionCode 525）已发布：首轮 workflow run `51185712106` Build,test and sign 挂起约9分钟，cancel 后 rerun attempt 2 成功；latest manifest 0.524.0（code 525，size 11952310，sha256 27fcca41…）；bump。
