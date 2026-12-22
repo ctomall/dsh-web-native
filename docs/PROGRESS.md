@@ -5892,4 +5892,4 @@
 ### 本轮完成
 
 - 新增SpreadsheetRef.xlsxSkippedRowsMarker(previous,current)：gap>0返回「…（跳过 N 个空行）…」；XLSX sheet解析记row@r或缺省last+1、lastEmittedRow，在row内容前插入标记行，rowCount/200上限仍按实际row。新1条SpreadsheetRefTest总118→119。
-- 真机openpyxl xlsxrowgapprobe A1=row1/A4=row4/A7=row7→右栏打开dump「row1」「…（跳过 2 个空行）…」「row4」「…（跳过 2 个空行）…」「row7」；截图xlsx-skipped-rows-1080.png；删probe重启OK；119单测/assemble/lint；ui-smoke16 PASS。新增XLSX-ROW-GAPS.md+README链接；v0.473.0（versionCode474）bump。
+- 真机openpyxl xlsxrowgapprobe A1=row1/A4=row4/A7=row7→右栏打开dump「row1」「…（跳过 2 个空行）…」「row4」「…（跳过 2 个空行）…」「row7」；截图xlsx-skipped-rows-1080.png；删probe重启OK；119单测/assemble/lint；ui-smoke16 PASS。新增XLSX-ROW-GAPS.md+README链接；v0.473.0（versionCode 474）已发布：workflow run `51048409479` 成功；latest manifest 0.473.0（code 474，size 11935926，sha256 8e538b1a…）；bump。
