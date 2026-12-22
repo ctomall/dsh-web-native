@@ -1,4 +1,4 @@
-# XLSX 外部超链接目标预览（v0.505.0，第 394/507 轮）
+﻿# XLSX 外部超链接目标预览（v0.505.0，第 394/507 轮）
 
 - 之前 XLSX 只显示单元格文字（链接显示文字），不显示链接目标；工作表 `<hyperlinks>` 与 `xl/worksheets/_rels/sheetN.xml.rels` 被忽略。
 - `RightSidebarContent` XLSX 分支：
@@ -10,3 +10,10 @@
   `—— 工作表 Links ——\nExample site | Plain\nMail\n—— 超链接 ——\nA1：https://example.com/docs\nA2：mailto:test@example.com`
   截图 `docs/reference/android-screens/xlsx-hyperlinks-1080.png`；删 Host probe（exists_after=False）重启OK；126 单测不变、assembleDebug/lintDebug通过；`node tools\ui-smoke.mjs`→16 PASS行/exit0。
 - 限制：不把链接转换为可点击/复制按钮，仅文本目标；不解析超链接 tooltip/内嵌图片链接/内部 `#Sheet!A1` 目标解析；关系 type 必须 `/hyperlink`；若 hyperlink 用 `display` 属性而 cell 无文本，未显示 display 属性；只处理工作表 hyperlinks，文档级其它链接未覆盖。
+## v0.507.0 第 396 轮：hyperlink display 属性回退
+
+- v0.505 只收集 ref+target；有些 XLSX 的 `<hyperlink display="…">` 给出显示标签而 cell 没有文本，之前完全丢弃。本轮 `sheetHyperlinks` 改存 `Triple(ref,target,display)`：START `hyperlink` 额外读 `display` 属性（可空）；输出行改为 `A1：https://…`，若 display 非空则再加 `（显示：…）`。原无 display 输出逐字不变。
+- 真机：openpyxl 生成 DisplayLinks 表 A1 hyperlink `https://example.org/guide`（最初自动把 URL 写入 cell），再对 ZIP sheet1.xml 手工删除 A1 的 cell 文本 `<c r="A1"/>` 并给 `hyperlink ref="A1" r:id="rId1"` 加 `display="Guide link"`；安装 build 后右栏 dump：
+  `—— 工作表 DisplayLinks ——\n | Plain\n—— 超链接 ——\nA1：https://example.org/guide（显示：Guide link）`
+  截图 `docs/reference/android-screens/xlsx-hyperlink-display-label-1080.png`；删 Host probe（exists_after=False）重启OK；126 单测不变、assembleDebug/lintDebug通过；`node tools\ui-smoke.mjs`→16 PASS行/exit0。
+- 限制：display 仅用于链接区补充标签，不把空单元格补回表格行（行仍显示空列占位/空字符串）；不处理 tooltip、内部目标、可点击动作；display 中 HTML/转义由 XML parser 解码，无额外清洗。

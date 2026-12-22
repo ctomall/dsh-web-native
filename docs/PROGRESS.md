@@ -6095,3 +6095,9 @@
 
 - 重写docs/STATUS-LATEST.md：清除大量尾部空行，更新v0.480–505权限/命令时间线/XLSX（分数、批注、1904、累计时长、AMPM、rPh、超链接）/DOCX/PPTX/TIFF/无障碍/暗色与UI smoke稳定性；emulator/Host状态、8pending真实剩余、残留（空白新会话、Home入口未见、auto、命令pending非专用卡、发布Actions挂起重试经验）。
 - README最新接手入口由v0.484/123改为v0.505基线/126/ui-smoke16/8pending；CHANGELOG/PROGRESS。无app代码；126单测/assemble/lint；bump v0.506.0（versionCode 507）已发布：workflow run `51141110038` 成功；latest manifest 0.506.0（code 507，size 11952306，sha256 5d0dd5c3…）；docs-only。
+## 2026-12-23 · 第 396 轮（第 509 轮）— XLSX 超链接 display 标签（v0.507.0）
+
+### 本轮完成
+
+- XLSX sheetHyperlinks Triple(ref,target,display)，START hyperlink读display；区块行A1：target若非空加（显示：label），无display原输出不变。
+- openpyxl DisplayLinks A1 hyperlink后手工删cell文本并添display Guide link→装含改动debug右栏dump 工作表行 | Plain + A1：https://example.org/guide（显示：Guide link）；截图xlsx-hyperlink-display-label-1080.png；删probe重启OK；126单测/assemble/lint；ui-smoke16 PASS。更新XLSX-HYPERLINKS/README/CHANGELOG；v0.507.0（versionCode508）bump。

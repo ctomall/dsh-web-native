@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.507.0 — 2026-12-23
+
+- XLSX超链接display：hyperlink display属性随ref/target收集，链接区`A1：target（显示：label）`；无display输出不变；真机DisplayLinks A1空cell+display Guide link→dump A1：https://example.org/guide（显示：Guide link）+截图xlsx-hyperlink-display-label-1080；126单测/lint，ui-smoke16 PASS。
+
 ## v0.506.0 — 2026-12-23
 
 - docs-sync：重写STATUS-LATEST到v0.505基线（126单测/ui-smoke restartReady+动态摘要/权限Host/命令pending/文件预览/8pending/残留与workflow挂起重试经验）；README接手入口从v0.484/123刷新到v0.505/126；无app代码改动。

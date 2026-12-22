@@ -1398,7 +1398,7 @@ private fun WorkspaceFilePreview(
                     val sheetLabel = sheetNames[number]?.takeIf { it.isNotBlank() } ?: "sheet$number"
                     extracted.append("—— 工作表 $sheetLabel ——\n")
                     val hyperlinkTargets = mutableMapOf<String, String>()
-                    val sheetHyperlinks = mutableListOf<Pair<String, String>>()
+                    val sheetHyperlinks = mutableListOf<Triple<String, String, String>>()
                     val sheetRelBytes = sheetRels[number]
                     if (sheetRelBytes != null) {
                         try {
@@ -1470,7 +1470,10 @@ private fun WorkspaceFilePreview(
                                         }
                                     }
                                     val target = relId?.let { hyperlinkTargets[it] }
-                                    if (ref.isNotBlank() && !target.isNullOrBlank()) sheetHyperlinks.add(ref to target)
+                                    val display = parser.getAttributeValue(null, "display").orEmpty()
+                                    if (ref.isNotBlank() && !target.isNullOrBlank()) {
+                                        sheetHyperlinks.add(Triple(ref, target, display))
+                                    }
                                 }
                             }
                         } else if (event == XmlPullParser.END_TAG) {
@@ -1529,7 +1532,11 @@ private fun WorkspaceFilePreview(
                     }
                     if (sheetHyperlinks.isNotEmpty()) {
                         extracted.append("—— 超链接 ——\n")
-                        sheetHyperlinks.forEach { (ref, target) -> extracted.append("$ref：$target\n") }
+                        sheetHyperlinks.forEach { (ref, target, display) ->
+                            extracted.append("$ref：$target")
+                            if (display.isNotBlank()) extracted.append("（显示：$display）")
+                            extracted.append('\n')
+                        }
                     }
                     extracted.append('\n')
                 }
