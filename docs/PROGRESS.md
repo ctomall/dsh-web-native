@@ -6106,4 +6106,4 @@
 ### 本轮完成
 
 - SettingsContent加selectable/Role imports；AppearanceOption外层clickable→selectable(selected,Role.RadioButton)，SettingsDropdown.clickable加Role.DropdownList（布局/回调不变）。
-- 真机含改动debug重启→设置通用dump：浅色[84,844][996,1065] checkable=true checked=false；深色[84,1086][996,1307] false；跟随系统[84,1328][996,1549] checked=true（当前）；会话默认权限仍工作区内修改；截图settings-appearance-radio-semantics-1080.png。DropdownList角色uiautomator无单独可证状态。重启后ui-smoke16 PASS；126单测/assemble/lint。新增SETTINGS-A11Y.md+README链接；v0.508.0（versionCode509）bump。
+- 真机含改动debug重启→设置通用dump：浅色[84,844][996,1065] checkable=true checked=false；深色[84,1086][996,1307] false；跟随系统[84,1328][996,1549] checked=true（当前）；会话默认权限仍工作区内修改；截图settings-appearance-radio-semantics-1080.png。DropdownList角色uiautomator无单独可证状态。重启后ui-smoke16 PASS；126单测/assemble/lint。新增SETTINGS-A11Y.md+README链接；v0.508.0（versionCode 509）已发布：workflow run `51145827015` 成功；latest manifest 0.508.0（code 509，size 11952310，sha256 dd994d34…）；bump。
