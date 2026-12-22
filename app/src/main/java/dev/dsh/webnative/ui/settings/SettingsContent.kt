@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -68,6 +69,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -1225,7 +1227,7 @@ private fun SettingsDropdown(label: String, width: Dp, onClick: () -> Unit = {})
             .height(36.dp)
             .clip(RoundedCornerShape(12.dp))
             .background(FieldBackground)
-            .clickable(onClick = onClick)
+            .clickable(role = Role.DropdownList, onClick = onClick)
             .padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -1250,7 +1252,7 @@ private fun AppearanceOption(label: String, icon: ImageVector, selected: Boolean
             .clip(shape)
             .background(if (selected) SelectedControl else FieldBackground)
             .then(if (selected) Modifier.border(1.dp, DshColors.labelTertiary, shape) else Modifier)
-            .clickable(onClick = onClick),
+            .selectable(selected = selected, role = Role.RadioButton, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {

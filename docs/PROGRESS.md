@@ -6101,3 +6101,9 @@
 
 - XLSX sheetHyperlinks Triple(ref,target,display)，START hyperlink读display；区块行A1：target若非空加（显示：label），无display原输出不变。
 - openpyxl DisplayLinks A1 hyperlink后手工删cell文本并添display Guide link→装含改动debug右栏dump 工作表行 | Plain + A1：https://example.org/guide（显示：Guide link）；截图xlsx-hyperlink-display-label-1080.png；删probe重启OK；126单测/assemble/lint；ui-smoke16 PASS。更新XLSX-HYPERLINKS/README/CHANGELOG；v0.507.0（versionCode 508）已发布：workflow run `51143445610` 成功；latest manifest 0.507.0（code 508，size 11952306，sha256 744b2707…）；bump。
+## 2026-12-23 · 第 397 轮（第 510 轮）— 设置外观/下拉无障碍语义（v0.508.0）
+
+### 本轮完成
+
+- SettingsContent加selectable/Role imports；AppearanceOption外层clickable→selectable(selected,Role.RadioButton)，SettingsDropdown.clickable加Role.DropdownList（布局/回调不变）。
+- 真机含改动debug重启→设置通用dump：浅色[84,844][996,1065] checkable=true checked=false；深色[84,1086][996,1307] false；跟随系统[84,1328][996,1549] checked=true（当前）；会话默认权限仍工作区内修改；截图settings-appearance-radio-semantics-1080.png。DropdownList角色uiautomator无单独可证状态。重启后ui-smoke16 PASS；126单测/assemble/lint。新增SETTINGS-A11Y.md+README链接；v0.508.0（versionCode509）bump。
