@@ -5861,4 +5861,4 @@
 ### 本轮完成
 
 - SpreadsheetRef新增xlsxSplitFormatSections（引号/方括号感知拆正负零文本），xlsxFormatNumberSection重写：负数用第二分区/显式-或括号、零用第三分区字面量（"-"→-、"Zero"→Zero）、自动负号仅第一分区且值为负；货币索引在clean pattern定位修复括号会计后缀误判，[$$-409]前缀正常。
-- 新增1条SpreadsheetRefTest（会计正/负/零，百分比负分区，Zero分区）总112→113；首轮会计负值得到(1,234.50 $)，修符号定位后($1,234.50)。真机openpyxl xlsxnegprobe六格→dump $1,234.50 | ($1,234.50) | - | -25.00% | Zero | $12.30；截图xlsx-negative-sections-1080.png；删probe重启OK；113单测/assemble/lint；ui-smoke16 PASS。更新XLSX-NUMBER-FORMATS/README/CHANGELOG；v0.468.0（versionCode 469）bump。
+- 新增1条SpreadsheetRefTest（会计正/负/零，百分比负分区，Zero分区）总112→113；首轮会计负值得到(1,234.50 $)，修符号定位后($1,234.50)。真机openpyxl xlsxnegprobe六格→dump $1,234.50 | ($1,234.50) | - | -25.00% | Zero | $12.30；截图xlsx-negative-sections-1080.png；删probe重启OK；113单测/assemble/lint；ui-smoke16 PASS。更新XLSX-NUMBER-FORMATS/README/CHANGELOG；v0.468.0（versionCode 469）已发布：workflow run `51035832280` 成功；latest manifest 0.468.0（code 469，size 11935926，sha256 384cda78…）；bump。
