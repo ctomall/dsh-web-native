@@ -5971,4 +5971,4 @@
 ### 本轮完成
 
 - RightSidebar DOCX ZIP不再早break：收集word/document.xml+可选word/comments.xml；正文表格解析后新增commentsParser读comment（前缀属性author匹配）及w:t/tab/br/段落。每个comment作者：文本追加正文后「—— 批注 ——」区；正文先trimEnd再两份换行避免多余空行；无comments不变。
-- 真机python-docx1.2 add_comment生成docxcommentsprobe：Reviewed sentence/Alice Check this wording、Second paragraph/Bob Second note→首版author缺失→改前缀属性遍历+去多余空行重装dump正文+批注Alice/Bob正确；截图docx-comments-preview-1080.png；删probe重启OK；123单测/assemble/lint；ui-smoke16 PASS。新增DOCX-COMMENTS-PREVIEW.md+README链接；v0.486.0（versionCode487）bump。
+- 真机python-docx1.2 add_comment生成docxcommentsprobe：Reviewed sentence/Alice Check this wording、Second paragraph/Bob Second note→首版author缺失→改前缀属性遍历+去多余空行重装dump正文+批注Alice/Bob正确；截图docx-comments-preview-1080.png；删probe重启OK；123单测/assemble/lint；ui-smoke16 PASS。新增DOCX-COMMENTS-PREVIEW.md+README链接；v0.486.0（versionCode 487）已发布：workflow run `51078093098` 成功；latest manifest 0.486.0（code 487，size 11952310，sha256 5dd2964d…）；bump。
