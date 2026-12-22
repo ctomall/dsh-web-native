@@ -6176,4 +6176,4 @@
 
 ### 本轮完成
 
-- ChatScreen ChatTab Box clickable→selectable(selected=active,Role.Tab,onClick)。真机OK聊天初始selected=true [24,88][150,200]子文本对话；tap230,160→selected=true[177,88][303,214]子文本轨迹；tap85,160回对话+截图chat-top-tab-selected-semantics-1080.png；重启OK；ui-smoke16 PASS；127单测/assemble/lint。新增CHAT-TABS-A11Y.md+README链接；v0.520.0（versionCode521）bump。
+- ChatScreen ChatTab Box clickable→selectable(selected=active,Role.Tab,onClick)。真机OK聊天初始selected=true [24,88][150,200]子文本对话；tap230,160→selected=true[177,88][303,214]子文本轨迹；tap85,160回对话+截图chat-top-tab-selected-semantics-1080.png；重启OK；ui-smoke16 PASS；127单测/assemble/lint。新增CHAT-TABS-A11Y.md+README链接；v0.520.0（versionCode 521）已发布：workflow run `51176639909` 成功；latest manifest 0.520.0（code 521，size 11952306，sha256 8f9b0bec…）；bump。
