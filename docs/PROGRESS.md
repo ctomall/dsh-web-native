@@ -5886,4 +5886,4 @@
 ### 本轮完成
 
 - ui-smoke插件步骤之前waitForDump('插件包')只等一个字符串，check立即要求三项同时存在，曾出现FAIL plugins missing本机插件/插件包/已启用→重跑16 PASS的竞态。新增waitForDumpAll(needles,timeout)：每500ms dump直到全部needle出现；plugins步骤用waitForDumpAll(['本机插件','插件包','已启用'],10000)后再check，其它步骤不变。
-- 实跑node tools\ui-smoke.mjs→UI-SMOKE PASSED 16 PASS行exit0。app代码未改，118单测不变；未人为制造延迟。新增UI-SMOKE-PLUGIN-WAIT.md+README链接；v0.472.0（versionCode473）bump。
+- 实跑node tools\ui-smoke.mjs→UI-SMOKE PASSED 16 PASS行exit0。app代码未改，118单测不变；未人为制造延迟。新增UI-SMOKE-PLUGIN-WAIT.md+README链接；v0.472.0（versionCode 473）已发布：workflow run `51046151428` 成功；latest manifest 0.472.0（code 473，size 11935922，sha256 3606337a…）；bump。
