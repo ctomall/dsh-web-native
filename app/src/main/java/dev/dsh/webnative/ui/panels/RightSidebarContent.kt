@@ -1263,6 +1263,7 @@ private fun WorkspaceFilePreview(
                 val sheets = mutableMapOf<Int, ByteArray>()
                 val commentParts = mutableListOf<Pair<String, ByteArray>>()
                 val sheetRels = mutableMapOf<Int, ByteArray>()
+                val commentSheetLabels = mutableMapOf<String, String>()
                 ZipInputStream(ByteArrayInputStream(file.data)).use { zip ->
                     while (true) {
                         val entry = zip.nextEntry ?: break
@@ -1414,6 +1415,21 @@ private fun WorkspaceFilePreview(
                                     if (type.endsWith("/hyperlink") && !id.isNullOrBlank() && !target.isNullOrBlank()) {
                                         hyperlinkTargets[id] = target
                                     }
+                                    if (type.endsWith("/comments") && !target.isNullOrBlank()) {
+                                        val raw = target.replace('\\', '/').trimStart('/')
+                                        val full = if (raw.startsWith("xl/")) raw else "xl/worksheets/$raw"
+                                        val parts = mutableListOf<String>()
+                                        for (part in full.split('/')) {
+                                            when (part) {
+                                                "", "." -> {}
+                                                ".." -> {
+                                                    if (parts.isNotEmpty()) parts.removeAt(parts.lastIndex)
+                                                }
+                                                else -> parts.add(part)
+                                            }
+                                        }
+                                        commentSheetLabels[parts.joinToString("/")] = sheetLabel
+                                    }
                                 }
                                 relEvent = relParser.next()
                             }
@@ -1541,7 +1557,7 @@ private fun WorkspaceFilePreview(
                     extracted.append('\n')
                 }
                 val commentLines = mutableListOf<String>()
-                for ((_, commentBytes) in commentParts.sortedBy { it.first.substringAfterLast('/') }) {
+                for ((commentPath, commentBytes) in commentParts.sortedBy { it.first.substringAfterLast('/') }) {
                     try {
                         val commentParser = Xml.newPullParser()
                         commentParser.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, false)
@@ -1592,7 +1608,8 @@ private fun WorkspaceFilePreview(
                                         val text = noteText?.toString().orEmpty().trim().replace('\n', ' ')
                                         if (text.isNotEmpty()) {
                                             val author = authors.getOrNull(authorId)?.takeIf { it.isNotBlank() } ?: "未知作者"
-                                            entries.add("$cellRef（$author）：$text")
+                                            val prefix = commentSheetLabels[commentPath]?.let { "工作表 $it / " }.orEmpty()
+                                            entries.add("$prefix$cellRef（$author）：$text")
                                         }
                                         inComment = false
                                         noteText = null
