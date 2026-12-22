@@ -5758,3 +5758,4 @@
 
 - .github/workflows/release.yml Build step加set -o pipefail；for attempt1..4运行gradle testDebugUnitTest assembleRelease，输出tee gradle-build.log；失败仅当日志含429|403|Could not GET/resolve|Received status code|timed out|Server returned HTTP|Connection reset时sleep attempt*20重试；非瞬时失败立即退出；最多4次失败exit1；成功后原make-release继续。
 - Git for Windows bash -n提取run block通过exit0；workflow缩进人工检查。文档RELEASE-RETRY.md+README链接。app代码未改，101单测/assemble/lint不变；发布实际采用新重试逻辑见本版本run。
+- v0.451.0（versionCode 452）已发布：workflow run 50983154907 首轮成功，日志确认执行 Gradle build attempt 1/4；latest manifest 0.451.0（code 452，size 11919538，sha256 42bcb74d…）。
