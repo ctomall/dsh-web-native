@@ -5648,4 +5648,4 @@
 
 - 新AutomationRecommendationRule.kt：automationRecommendationRrule解析每天/工作日/周X HH:mm，下一匹配本地时刻转UTC DTSTART+RRULE（DAILY/WEEKLY BYDAY），非法null。AutomationContent推荐点击增设createEvery=6/createRrule=rule。
 - 新AutomationRecommendationRuleTest 3条（工作日上海9→UTC01；每天9已过→次日；周五16→08Z、周日20→12Z；非法文本/24时），总90→93；testDebugUnitTest(93)/assembleDebug/lintDebug通过。
-- 真机安装含改动debug→自动化→每日简报→EditText3=DTSTART:20261223T010000Z\nRRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR（已过9点所以12/23），截图automation-recommendation-rrule-1080.png；返回关闭重启回OK，未创建任务。未真机点创建验证Host调度；README/CHANGELOG更新，安装含改动debug后 `node tools\ui-smoke.mjs`→16 PASS行/exit0；v0.433.0（versionCode 434）bump。
+- 真机安装含改动debug→自动化→每日简报→EditText3=DTSTART:20261223T010000Z\nRRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR（已过9点所以12/23），截图automation-recommendation-rrule-1080.png；返回关闭重启回OK，未创建任务。未真机点创建验证Host调度；README/CHANGELOG更新，安装含改动debug后 `node tools\ui-smoke.mjs`→16 PASS行/exit0；v0.433.0（versionCode 434）已发布：workflow run `50955015336` 成功；latest manifest 0.433.0（code 434，size 11903158，sha256 b482a0e2…）；bump。
