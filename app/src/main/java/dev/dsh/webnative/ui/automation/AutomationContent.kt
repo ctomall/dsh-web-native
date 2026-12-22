@@ -1,4 +1,4 @@
-﻿package dev.dsh.webnative.ui.automation
+package dev.dsh.webnative.ui.automation
 
 import android.util.Log
 import androidx.compose.foundation.Canvas
@@ -315,7 +315,14 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
             )
             Spacer(Modifier.height(6.dp))
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                filtered.forEach { item -> AutomationRecommendationRow(item) }
+                filtered.forEach { item ->
+                    AutomationRecommendationRow(item) {
+                        createTitle = item.title
+                        createPrompt = item.description
+                        createNotice = null
+                        createOpen = true
+                    }
+                }
             }
             Spacer(Modifier.height(48.dp))
         }
@@ -1226,13 +1233,13 @@ private fun AutomationTaskCard(item: DshScheduleItem, onClick: () -> Unit = {}) 
 }
 
 @Composable
-private fun AutomationRecommendationRow(item: AutomationRecommendation) {
+private fun AutomationRecommendationRow(item: AutomationRecommendation, onClick: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .height(114.dp)
             .clip(RoundedCornerShape(16.dp))
-            .clickable {}
+            .clickable(onClick = onClick)
             .padding(12.dp),
         verticalAlignment = Alignment.Top,
     ) {

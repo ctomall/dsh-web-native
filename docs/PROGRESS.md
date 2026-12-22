@@ -5636,3 +5636,9 @@
 - DshApiClient.deepseekImportAccount：POST /api/deepseek-chat-import/account JSON workspaceId+client{version=BuildConfig.VERSION_NAME,locale=languageTag,timezoneOffsetSeconds=东区正秒}；读NDJSON export/download/progress/outcome；取消invokeOnCompletion disconnect+ensureActive；DshDeepseekImportOutcome加errorReason。
 - SettingsContent：limits.account时显示「从 DeepSeek 账号导入」按钮+ZIP说明；startAccountImport复用importBusy/importJob，状态请求/等待/下载字节+进度条/导入n/K、成功自动刷新、signed-out/no-chat-account/export-timeout/其他错误映射。取消复用旧机制。
 - 真机：安装含改动v0.430debug/code431→设置导入→蓝色账号按钮显示；点击→红字账号未登录、登录已失效或Host未挂账号服务，按钮恢复；logcat account import start workspace=de6196f9…；account import failed: signed-out no DeepSeek account is signed in…；截图deepseek-import-account-signedout-1080.png；未登录故成功导出未验。新增DEEPSEEK-ACCOUNT-IMPORT.md；更新DEEPSEEK-IMPORT/ACCEPTANCE/README/CHANGELOG；90单测未增；ui-smoke16 PASS。 v0.431.0（versionCode 432）已发布：workflow run `50951958668` 成功；latest manifest 0.431.0（code 432，size 11903154，sha256 8b18506d…）。
+## 2026-12-22 · 第 321 轮（第 434 轮）— 自动化推荐卡点击预填（v0.432.0）
+
+### 本轮完成
+
+- AutomationContent：AutomationRecommendationRow新增onClick参数，.clickable{}→clickable(onClick); filtered推荐卡点击设createTitle=item.title、createPrompt=item.description、createNotice=null、createOpen=true，复用新建自动化Dialog；不自动创建，频率默认保持。
+- 真机：安装含改动v0.431debug/code432→左栏自动化任务→tap每日简报推荐卡→Dialog两个EditText分别为「每日简报」「汇总工作区最近的变化和待跟进的事，列出今天先做什么。」、取消/创建；截图automation-recommendation-prefill-1080.png；返回关闭重启回OK，未创建任务；ui-smoke16 PASS。新增AUTOMATION-RECOMMENDATION-PREFILL.md，README链接；90单测/lint；v0.432.0（versionCode 433）bump。
