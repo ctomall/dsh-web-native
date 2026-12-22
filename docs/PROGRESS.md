@@ -5813,4 +5813,4 @@
 ### 本轮完成
 
 - SidebarDrawer WorkspaceHeader下新增 workspaceFilter!=null 时Row：labelTertiary 11sp「工作区筛选：name」maxLines1 weight1 + accent「清除」clickable设workspaceFilter=null；空态清除仍保留；不清selectedWorkspace不调Host。
-- 真机装含改动debug→点default-workspace→dump筛选条@[47,713][585,744]/清除CLICK@[585,671][711,744]，下方子集；截图sidebar-workspace-filter-chip-1080.png；tap清除→条消失，会话行回到OK@[110,1651]；重启OK；106单测/assemble/lint；ui-smoke16 PASS。更新SIDEBAR-WORKSPACE-FILTER/README/CHANGELOG；v0.460.0（versionCode 461）bump。
+- 真机装含改动debug→点default-workspace→dump筛选条@[47,713][585,744]/清除CLICK@[585,671][711,744]，下方子集；截图sidebar-workspace-filter-chip-1080.png；tap清除→条消失，会话行回到OK@[110,1651]；重启OK；106单测/assemble/lint；ui-smoke16 PASS。更新SIDEBAR-WORKSPACE-FILTER/README/CHANGELOG；v0.460.0（versionCode 461）已发布：workflow run `50998618259` 成功；latest manifest 0.460.0（code 461，size 11919538，sha256 eb9cf09a…）；bump。
