@@ -5654,4 +5654,4 @@
 ### 本轮完成
 
 - 安装含RRULE预填debug→自动化→每日简报→预填标题/指令与RRULE→tap创建：Dialog关闭，列表显示每日简报+已开启+完整RRULE；logcat DshAutomation schedule/create ok schedule-54418fae-89d2-41e0-9ca1-0bc1f1d60f05 target=default tz=Asia/Shanghai；schedule/list ok after create total=1。证明Host接受UTC DTSTART+WEEKLY BYDAY RRULE。
-- 清理：点任务卡→详情→删除→没有已开启任务；log schedule/edit delete ok schedule-54418fae…；schedule/list ok after delete total=0；重启回OK，无残留。更新AUTOMATION-RECOMMENDATION-PREFILL/README/CHANGELOG；无代码/单测仍93；v0.434.0（versionCode 435）docs-only。
+- 清理：点任务卡→详情→删除→没有已开启任务；log schedule/edit delete ok schedule-54418fae…；schedule/list ok after delete total=0；重启回OK，无残留。更新AUTOMATION-RECOMMENDATION-PREFILL/README/CHANGELOG；无代码/单测仍93；v0.434.0（versionCode 435）已发布：workflow run `50956045026` 成功；latest manifest 0.434.0（code 435，size 11903158，sha256 f9d46e58…）；docs-only。
