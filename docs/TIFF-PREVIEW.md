@@ -113,3 +113,8 @@
 - RGB float 3/4样本分别取 o/o+4/o+8/alpha o+12；灰度alpha取o+4。关联alpha ExtraSamples=1 仍对转8位后的ARGB去预乘。
 - 新 `TiffCompressionTest.decodesThirtyTwoBitFloatGrayscaleAndRgb`：little-endian float 灰度0/1→黑/白；RGB(1,0.5,0)→0xffff8000。总单测 **97→98**。
 - 验证：JVM 98单测/assembleDebug/lintDebug通过；无新真机截图；float仅做0..1范围，未做 HDR tone-mapping/多页、JPEG/CMYK。
+## 第 337 轮：16-bit + tiled + Predictor2 组合单测（v0.448.0）
+
+- `TiffCompressionTest.tiledGray` helper 加 `bitDepth`（8/16）；16-bit 时每tile每样本写2字节小端，tileByteCounts按bytes计，predictor2按16-bit差值mod65536编码（边缘padding0参与）。
+- 新 `decodesSixteenBitTiledGrayscaleWithPredictor`：3×2、2×1共4 tile、灰度16bit值0x0a00..0x3c00；解码ARGB高8位为0a/14/1e/28/32/3c，与原8-bit tiled结果一致。总单测 **100→101**。
+- 仅测试代码/文档改动；JVM 101单测/assembleDebug/lintDebug通过；无新真机截图/UI smoke。

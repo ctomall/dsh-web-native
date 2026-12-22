@@ -5734,3 +5734,9 @@
 
 - SidebarDrawer新增onWorkspaceSelected参数，onWorkspaceClick启用过滤时调用；ChatScreen传ui.selectWorkspace(name)+Log。再次点同一行只清filter保留selected。新会话沿用ui.selectedWorkspace。
 - 真机安装含改动debug→侧栏点Ctomall→列表空+logcat sidebar workspace selected: Ctomall；再点恢复列表；重启回默认OK。100单测/assemble/lint；ui-smoke16 PASS。未实际创建新会话验证cwd，无新单测/截图。更新SIDEBAR-WORKSPACE-FILTER/README/CHANGELOG；v0.447.0（versionCode 448）已发布：workflow run `50977499437` 成功；latest manifest 0.447.0（code 448，size 11919542，sha256 3a66994b…）；bump。
+## 2026-12-22 · 第 337 轮（第 450 轮）— TIFF 16-bit+tiled+Predictor2 组合单测（v0.448.0）
+
+### 本轮完成
+
+- tiledGray helper新增bitDepth8/16：16-bit每tile每样本2字节小端、tileByteCounts*2、predictor2 16-bit差值mod65536编码（padding0参与）。
+- 新decodesSixteenBitTiledGrayscaleWithPredictor（3×2/2×1 4块，值0x0a00..0x3c00→ARGB高8位0a..3c），总100→101；仅测试代码/文档；testDebugUnitTest(101)/assembleDebug/lintDebug通过；更新TIFF-PREVIEW/README/CHANGELOG；v0.448.0（versionCode 449）bump。无新真机/UI smoke。
