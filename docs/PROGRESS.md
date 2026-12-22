@@ -5855,4 +5855,4 @@
 ### 本轮完成
 
 - PPTX ZIP新增ppt/slides/_rels/slideN.xml.rels与ppt/notesSlides/notesSlide*.xml；按Relationship Type ends /notesSlide取Target归一化ppt/notesSlides路径→slideNumber→notesPath。每slide正文后输出「—— 备注 ——」+备注文本；解析仅a:t/a:br、跳过p:ph type非body（sldNum等）；无备注不输出。
-- 真机python-pptx生成pptxnotesprobe：slide1 Notes Slide备注Speaker note line1\nline2，slide2 Second Slide无备注→右栏打开dump——幻灯片1——/Notes Slide/—— 备注 ——/Speaker note line1/line2/——幻灯片2——/Second Slide；截图pptx-speaker-notes-1080.png；删probe重启OK；112单测/assemble/lint；ui-smoke16 PASS。新增PPTX-SPEAKER-NOTES.md+README链接；v0.467.0（versionCode 468）bump。
+- 真机python-pptx生成pptxnotesprobe：slide1 Notes Slide备注Speaker note line1\nline2，slide2 Second Slide无备注→右栏打开dump——幻灯片1——/Notes Slide/—— 备注 ——/Speaker note line1/line2/——幻灯片2——/Second Slide；截图pptx-speaker-notes-1080.png；删probe重启OK；112单测/assemble/lint；ui-smoke16 PASS。新增PPTX-SPEAKER-NOTES.md+README链接；v0.467.0（versionCode 468）已发布：workflow run `51033798517` 成功；latest manifest 0.467.0（code 468，size 11935926，sha256 c71a8a8c…）；bump。
