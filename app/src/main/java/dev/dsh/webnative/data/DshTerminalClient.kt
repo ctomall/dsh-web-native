@@ -252,8 +252,13 @@ fun terminalPlainText(raw: String, columns: Int = 0): String {
                             col = 0
                         }
                     }
-                    'G' -> col = ((arg ?: 1) - 1).coerceIn(0, 2000)
-                    'C' -> col = (col + (arg ?: 1)).coerceAtMost(rows[row].length)
+                    'G' -> col = ((arg ?: 1) - 1).coerceIn(
+                        0,
+                        if (columns > 0) (columns - 1).coerceAtLeast(0) else 2000,
+                    )
+                    'C' -> col = (col + (arg ?: 1)).coerceAtMost(
+                        if (columns > 0) (columns - 1).coerceAtLeast(0) else 2000,
+                    )
                     'D' -> col = (col - (arg ?: 1)).coerceAtLeast(0)
                     'J' -> when (arg ?: 0) {
                         0 -> {
@@ -289,7 +294,10 @@ fun terminalPlainText(raw: String, columns: Int = 0): String {
                     'H', 'f' -> {
                         val parts = params.split(';')
                         row = ((parts.getOrNull(0)?.toIntOrNull() ?: 1) - 1).coerceIn(0, 2000)
-                        col = ((parts.getOrNull(1)?.toIntOrNull() ?: 1) - 1).coerceIn(0, 2000)
+                        col = ((parts.getOrNull(1)?.toIntOrNull() ?: 1) - 1).coerceIn(
+                            0,
+                            if (columns > 0) (columns - 1).coerceAtLeast(0) else 2000,
+                        )
                         ensureRow(row)
                     }
                     'd' -> {

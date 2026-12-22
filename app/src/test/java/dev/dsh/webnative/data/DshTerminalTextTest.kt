@@ -143,6 +143,13 @@ class DshTerminalTextTest {
     }
 
     @Test
+    fun horizontalCursorMovesPadBlanksAndClampToTerminalWidth() {
+        assertEquals("abc     X", terminalPlainText("abc\u001B[5CX", columns = 10))
+        assertEquals("abc    X", terminalPlainText("abc\u001B[9GX", columns = 8))
+        assertEquals("abc  X", terminalPlainText("abc\u001B[1;20HX", columns = 6))
+    }
+
+    @Test
     fun combiningAccentsComposeBeforeCheckingZeroWidthCursorEffects() {
         assertEquals("\u00e9X", terminalPlainText("e\u0301X"))
         assertEquals("X", terminalPlainText("e\u0301\bX"))

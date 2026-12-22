@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.523.0 — 2026-12-23
+
+- 终端光标宽度：CSI C/G/H/f列上限按columns-1，C不再被已有文本长度截住，写字符补空格；新增1测试3断言总127→128；真机ui-smoke16 PASS（terminal步骤通过），无新ANSI真机截图。
+
 ## v0.522.0 — 2026-12-23
 
 - ODS文本超链接：text:a xlink:href记录href/linkText，结束按当前表名收集，末尾追加——超链接——工作表 Links / Example ODS：https://example.org/ods；真机最小ODS dump正文含链接文字+目标区+截图ods-hyperlinks-preview-1080；127单测/lint，ui-smoke16 PASS。
