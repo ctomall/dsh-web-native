@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.459.0 — 2026-12-22
+
+- XLSX预览：新增xlsxCellDisplay，布尔t=b的1/0显示TRUE/FALSE，共享字符串越界空，内联/错误/数值保留；新1单测总105→106；真机A1 True/B1 False/C1 Text→TRUE | FALSE | Text+截图；ui-smoke16 PASS。
+
 ## v0.458.0 — 2026-12-22
 
 - XLSX预览：读取单元格r属性列号并用空串占位补齐跳过的列；新增xlsxColumnIndex纯函数+2单测总103→105；真机稀疏A1/C1/E1、B2、D3=123→A1 |  | C1 |  | E1等+截图；ui-smoke16 PASS。

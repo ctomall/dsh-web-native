@@ -22,4 +22,16 @@ class SpreadsheetRefTest {
         assertNull(xlsxColumnIndex("12"))
         assertNull(xlsxColumnIndex("ABCD1"))
     }
+
+    @Test
+    fun convertsSharedStringsAndBooleanCellsToDisplayText() {
+        val shared = listOf("Header", "正文", "")
+        assertEquals("正文", xlsxCellDisplay("s", "1", shared))
+        assertEquals("", xlsxCellDisplay("s", "99", shared))
+        assertEquals("TRUE", xlsxCellDisplay("b", "1", shared))
+        assertEquals("FALSE", xlsxCellDisplay("b", "false", shared))
+        assertEquals("A1", xlsxCellDisplay("inlineStr", "A1", shared))
+        assertEquals("12.5", xlsxCellDisplay(null, "12.5", shared))
+        assertEquals("#DIV/0!", xlsxCellDisplay("e", "#DIV/0!", shared))
+    }
 }

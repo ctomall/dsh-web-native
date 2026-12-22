@@ -988,11 +988,7 @@ private fun WorkspaceFilePreview(
                             when (localName) {
                                 "c" -> {
                                     val raw = cellValue?.toString().orEmpty()
-                                    val display = if (cellType == "s") {
-                                        sharedStrings.getOrNull(raw.toIntOrNull() ?: -1).orEmpty()
-                                    } else {
-                                        raw
-                                    }
+                                    val display = xlsxCellDisplay(cellType, raw, sharedStrings)
                                     if (display.isNotEmpty()) {
                                         val cells = rowCells
                                         if (cells != null) {

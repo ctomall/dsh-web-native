@@ -5802,3 +5802,9 @@
 
 - 新增SpreadsheetRef.xlsxColumnIndex internal纯函数（A→0 AA→26 AAA→702，大小写不敏感≤3字母，null/空/无字母/4字母null）；XLSX解析读<c r>列号，display非空扩展rowCells空串再按索引放入，重复替换，行结束join「 | 」；无r回退顺序；尾随空列不补。
 - 新增SpreadsheetRefTest2条，总103→105（先AAA预期701误写，修正702）。真机openpyxl生成4872B xlsxcolumnprobe：A1/C1/E1、B2、D3=123→右栏打开dump「A1 |  | C1 |  | E1」「 | B2」「 |  |  | D3 | 123」；首轮安装旧APK无占位→重跑assembleDebug安装复验通过；截图xlsx-column-gaps-1080.png；删probe重启OK；105单测/assemble/lint；ui-smoke16 PASS。新增XLSX-COLUMN-ALIGNMENT.md+README链接；v0.458.0（versionCode 459）已发布：workflow run `50994924709` 成功；latest manifest 0.458.0（code 459，size 11919542，sha256 7c98754d…）；bump。
+## 2026-12-22 · 第 348 轮（第 461 轮）— XLSX 布尔/共享字符串显示（v0.459.0）
+
+### 本轮完成
+
+- 新增SpreadsheetRef.xlsxCellDisplay(cellType,raw,sharedStrings)纯函数：s取共享字符串（越界/非数字空串），b的1/true→TRUE、0/false→FALSE，else原样（inlineStr/e/数值）。XLSX解析<c>结束改用helper，列对齐不变。
+- 新1条SpreadsheetRefTest（shared/越界/bool1/false/inlineStr/number/error）总105→106；真机openpyxl生成xlsxboolprobe A1 True B1 False C1 Text→右栏打开dump「—— 工作表 sheet1 ——/TRUE | FALSE | Text」；截图xlsx-boolean-values-1080.png；删probe exists False重启OK；106单测/assemble/lint；ui-smoke16 PASS。新增XLSX-SCALAR-DISPLAY.md+README链接；v0.459.0（versionCode 460）bump。

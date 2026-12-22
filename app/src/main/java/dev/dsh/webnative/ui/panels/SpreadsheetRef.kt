@@ -17,3 +17,15 @@ internal fun xlsxColumnIndex(cellRef: String?): Int? {
     }
     return if (letters == 0) null else value - 1
 }
+
+/** Convert the raw cell payload to the text Excel shows for simple scalar types. */
+internal fun xlsxCellDisplay(cellType: String?, raw: String, sharedStrings: List<String>): String =
+    when (cellType) {
+        "s" -> sharedStrings.getOrNull(raw.toIntOrNull() ?: -1).orEmpty()
+        "b" -> when (raw.trim().lowercase()) {
+            "1", "true" -> "TRUE"
+            "0", "false" -> "FALSE"
+            else -> raw
+        }
+        else -> raw
+    }
