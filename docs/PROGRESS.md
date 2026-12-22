@@ -6206,4 +6206,4 @@
 ### 本轮完成
 
 - ODF非spreadsheet分支新增odfHyperlinks/odfLinkHref/odfLinkText；START a读xlink:href，TEXT同步链接文字，END a收集，段落后追加——超链接——Example ODT：https://example.org/odt。
-- 手工最小ODT Visit <text:a xlink:href = https://example.org/odt>Example ODT</text:a> end. +Normal line.→install含改动debug右栏dump正文+超链接目标；截图odt-hyperlinks-preview-1080.png；删probe重启OK；128单测/assemble/lint；ui-smoke16 PASS。新增ODT-HYPERLINKS.md+README链接；v0.525.0（versionCode526）bump。
+- 手工最小ODT Visit <text:a xlink:href = https://example.org/odt>Example ODT</text:a> end. +Normal line.→install含改动debug右栏dump正文+超链接目标；截图odt-hyperlinks-preview-1080.png；删probe重启OK；128单测/assemble/lint；ui-smoke16 PASS。新增ODT-HYPERLINKS.md+README链接；v0.525.0（versionCode 526）已发布：workflow run `51189855462` 成功；latest manifest 0.525.0（code 526，size 11952306，sha256 034cd19a…）；bump。
