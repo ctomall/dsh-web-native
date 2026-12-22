@@ -73,6 +73,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import dev.dsh.webnative.ui.chat.ChatUiState
+import dev.dsh.webnative.ui.common.FullAccessConfirmDialog
 import dev.dsh.webnative.ui.icons.DshIcons
 import dev.dsh.webnative.ui.theme.DshColors
 import dev.dsh.webnative.ui.theme.DshThemePreference
@@ -198,6 +199,7 @@ fun SettingsContent(
     var configError by remember { mutableStateOf<String?>(null) }
     var configLoading by remember { mutableStateOf(false) }
     var shortcutsDialogOpen by remember { mutableStateOf(false) }
+    var fullAccessRiskDialogOpen by remember { mutableStateOf(false) }
     var importOpen by remember { mutableStateOf(false) }
     var importWorkspaces by remember { mutableStateOf<List<Pair<String, String>>>(emptyList()) }
     var importWorkspaceIndex by remember { mutableStateOf(0) }
@@ -498,7 +500,15 @@ fun SettingsContent(
                         Spacer(Modifier.height(28.dp))
                         SettingsSectionTitle("会话偏好")
                         Spacer(Modifier.height(10.dp))
-                        PreferencesCard(switches, ::toggleSwitch, optionValues, ::changeOption)
+                        PreferencesCard(switches, ::toggleSwitch, optionValues) { title, value ->
+                            if (title == "会话默认权限" && value == "danger-full-access" &&
+                                optionValues[title] != value
+                            ) {
+                                fullAccessRiskDialogOpen = true
+                            } else {
+                                changeOption(title, value)
+                            }
+                        }
                         Spacer(Modifier.height(28.dp))
                         SettingsSectionTitle("交互与快捷键")
                         Spacer(Modifier.height(10.dp))
@@ -542,6 +552,15 @@ fun SettingsContent(
                 }
             }
         }
+    }
+    if (fullAccessRiskDialogOpen) {
+        FullAccessConfirmDialog(
+            onDismiss = { fullAccessRiskDialogOpen = false },
+            onConfirm = {
+                fullAccessRiskDialogOpen = false
+                changeOption("会话默认权限", "danger-full-access")
+            },
+        )
     }
     if (shortcutsDialogOpen) {
         Dialog(onDismissRequest = { shortcutsDialogOpen = false }) {

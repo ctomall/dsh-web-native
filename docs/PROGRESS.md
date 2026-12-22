@@ -5929,3 +5929,10 @@
 
 - PPTX slide解析先定位根START_TAG读show属性，0/false/no（忽略大小写）则标题「—— 幻灯片 N（隐藏） ——」，内容照常输出；顺序/备注/表格原路径不变。
 - 真机python-pptx三页Visible First/Hidden Second(set show0)/Visible Third→右栏打开dump幻灯片2（隐藏）/Hidden Second，其他无标；截图pptx-hidden-slide-1080.png；删probe重启OK；121单测/assemble/lint；ui-smoke16 PASS。更新PPTX-SLIDE-ORDER/README/CHANGELOG；v0.479.0（versionCode 480）已发布：workflow run `51061950283` 成功；latest manifest 0.479.0（code 480，size 11935926，sha256 4698ea97…）；bump。
+## 2026-12-22 · 第 369 轮（第 482 轮）— Full access 风险确认（v0.480.0）
+
+### 本轮完成
+
+- 新增ui.common.FullAccessConfirmDialog：参考中文文案，checkbox「我已了解风险，并愿意继续」未选禁用按钮，取消/返回关闭；已选红色启用才onConfirm。
+- SettingsContent默认权限选danger-full-access（非当前）先弹dialog，确认才changeOption；ChatScreen PermissionMenu选FullAccess且current非FullAccess先弹同dialog，确认才onSelect，其它直接。无新增单测总121。
+- 真机装含改动debug→设置默认权限选完全权限→dialog出现无settings log；未勾选点启用仍dialog；勾选后启用→log settings/update ok permission.defaultPreset=danger-full-access，Host describe value danger-full-access rev3；再选回workspace-write→log ok workspace-write；重新开dialog截图settings-full-access-risk-dialog-1080后取消；重启OK。聊天OK访问模式点完全权限→同dialog→取消重启仍工作区内修改。121单测/assemble/lint，ui-smoke16 PASS。新增FULL-ACCESS-CONFIRM.md+README链接；v0.480.0（versionCode481）bump。

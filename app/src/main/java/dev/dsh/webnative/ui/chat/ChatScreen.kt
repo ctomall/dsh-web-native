@@ -121,6 +121,7 @@ import dev.dsh.webnative.data.dshHistoryRecordFromRealtimeEvent
 import dev.dsh.webnative.data.assistantStreamTextChunk
 import dev.dsh.webnative.data.realtimeReconnectDelayMs
 import dev.dsh.webnative.ui.automation.AutomationContent
+import dev.dsh.webnative.ui.common.FullAccessConfirmDialog
 import dev.dsh.webnative.ui.icons.DshIcons
 import dev.dsh.webnative.ui.icons.DshBrand
 import dev.dsh.webnative.ui.icons.DshPermissionIcons
@@ -3439,6 +3440,7 @@ private fun PermissionMenu(
     modifier: Modifier = Modifier,
 ) {
     val shape = RoundedCornerShape(16.dp)
+    var pendingFullAccess by remember { mutableStateOf(false) }
     Column(
         modifier = modifier
             .width(144.dp)
@@ -3453,7 +3455,13 @@ private fun PermissionMenu(
                     .fillMaxWidth()
                     .height(34.dp)
                     .clip(RoundedCornerShape(12.dp))
-                    .clickable { onSelect(mode) }
+                    .clickable {
+                        if (mode == PermissionMode.FullAccess && current != PermissionMode.FullAccess) {
+                            pendingFullAccess = true
+                        } else {
+                            onSelect(mode)
+                        }
+                    }
                     .padding(horizontal = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -3471,6 +3479,15 @@ private fun PermissionMenu(
                 }
             }
         }
+    }
+    if (pendingFullAccess) {
+        FullAccessConfirmDialog(
+            onDismiss = { pendingFullAccess = false },
+            onConfirm = {
+                pendingFullAccess = false
+                onSelect(PermissionMode.FullAccess)
+            },
+        )
     }
 }
 
