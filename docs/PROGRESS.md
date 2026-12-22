@@ -6153,4 +6153,4 @@
 ### 本轮完成
 
 - slideNotesRels解析新增slideHyperlinkTargets Type /hyperlink Id→Target；slide主parser新增inRun/runText/runHyperlinkId，START r重置、hlinkClick取r:id、t/br同时写runText，END r匹配target→slideHyperlinks；每slide正文后notes前追加——超链接——text：target。
-- python-pptx run Example PPT link hyperlink.address https://example.org/slides +Normal text→安装含改动debug右栏dump幻灯片1正文+——超链接——Example PPT link：https://example.org/slides；截图pptx-hyperlinks-preview-1080.png；删probe重启OK；126单测/assemble/lint；ui-smoke16 PASS。新增PPTX-HYPERLINKS.md+README链接；v0.516.0（versionCode517）bump。
+- python-pptx run Example PPT link hyperlink.address https://example.org/slides +Normal text→安装含改动debug右栏dump幻灯片1正文+——超链接——Example PPT link：https://example.org/slides；截图pptx-hyperlinks-preview-1080.png；删probe重启OK；126单测/assemble/lint；ui-smoke16 PASS。新增PPTX-HYPERLINKS.md+README链接；v0.516.0（versionCode 517）已发布：workflow run `51166996052` 成功；latest manifest 0.516.0（code 517，size 11952306，sha256 a2642903…）；bump。

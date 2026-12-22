@@ -1,10 +1,10 @@
-﻿# 最新接手快照（v0.515.0 / 第 404 进度轮 / 2026-12-23）
+﻿# 最新接手快照（v0.516.0 / 第 405 进度轮 / 2026-12-23）
 
 > 最短当前事实入口。旧 `ACCEPTANCE-SUMMARY.md` / CLOSEOUT-* 的数字多为历史快照，勿当现状。**目标未全部达成，goal 保持 active，timeline 8 个 gap 叶子未完成；不要 complete。**
 
 ## 当前版本 / 质量门
 
-- 最新已发布：**v0.515.0 / versionCode 516**（workflow run `51162395086` 首轮 Build挂起约9min，cancel后rerun attempt2成功；sha256 `299db4222d0272897f71846041f129358b1a4c567c52e712d35a048e0a7bc4fe`，size 11952306；latest update.json 确认为 0.515.0）。
+- 最新已发布：**v0.516.0 / versionCode 517**（workflow `51166996052` 成功，sha256 `a264290334de481fea37b5f0555844dc2b5769af4ebe561f810963ad3d89c0ec`，size 11952306；latest update.json 确认为 0.516.0）。
 - JVM 单测 **126**；`:app:testDebugUnitTest :app:assembleDebug :app:lintDebug` 通过。
 - `node tools\ui-smoke.mjs`：**16 PASS 行 / exit0**。脚本现在 `restartReady()` 等 OK（20s）+1.2s；automation 用 waitForDumpAll+缺「新建」重 tap 一次；chat-process-summary 等待可见摘要并动态读 N 项；不假定 2 项摘要永远可见。失败时先看当前 dump/滚动位置。
 - Emulator `emulator-5556`，debug 包 `dev.dsh.webnative.debug`，`adb reverse tcp:53999 tcp:53999`；参考 Host `http://127.0.0.1:53999`，隔离 DSH_HOME `C:\Users\sdkmgj\Documents\deepseek-harness\default-workspace\.tmp\dsh-ref-home`。当前参考 Host `permission.defaultPreset` = `workspace-write`；OK 会话当前 Host projection 权限 = `workspace-write`。
@@ -16,7 +16,7 @@
 - Host 命令时间线：`command/run` 显示「正在执行…」pending，`command/done` 原地替换「已执行 … · text」或 Error（v0.484/v0.491）；OK 历史已有多次 permission 命令，底部可见摘要从 2 项变为 4 项。
 - XLSX：分数格式（v0.483 内置12/13）；单元格批注按sheet归属（v0.494/v0.509）；1904 日期系统（v0.495）；累计时长 `[h]/[m]/[s]`（v0.496）；AM/PM 12 小时制（v0.498）；sharedStrings rPh 注音跳过（v0.499）、inlineStr rPh 跳过（v0.500）；外部超链接目标区（v0.505）+ display 标签（v0.507）+ 内部 location（v0.512）+ 隐藏 sheet 标记（v0.513）。此前 col对齐/bool/日期时间/数字格式/负数会计/文本第4分区/科学计数/真实表名顺序/空行标记仍在。
 - DOCX：批注作者+文本（v0.486），批注正文 `[批注id]` 锚点（v0.489）；脚注/尾注文本（v0.487）与正文 `[id]` 引用（v0.488）；页眉/页脚文本（v0.493）；主文档超链接外链/锚点目标区（v0.514）。
-- PPTX：顶层表格行、演讲者备注、演示顺序、隐藏页标记。ODS：时间回退。TIFF：planar 条带/tiled+每平面 Predictor2。
+- PPTX：顶层表格行、演讲者备注、演示顺序、隐藏页标记、文本run超链接目标（v0.516）。ODS：时间回退。TIFF：planar 条带/tiled+每平面 Predictor2。
 - 暗色走查最新三屏（v0.492）；UI smoke 历史增长/侧栏动画/启动慢竞态连续修复（v0.472/v0.492/v0.501）。
 
 ## 仍缺（timeline 8 pending）
@@ -36,6 +36,7 @@
 - 多个「新会话」空白会话为测试残留（例如 session-8d11a550…、session-64dbdf5e… 及新会话空项），当前 UI 无删除；新会话入口当前只看到 composer，未见 Home 工作区/模式菜单，故 v0.504 两菜单仅编译+ui-smoke 回归。
 - v0.492 暗色走查只过最新3屏，不覆盖全部页面/小屏；v0.480 后未逐一实测三默认权限对执行行为的影响（Host 设置读写回已验）。
 - 发布 workflow 多次出现 GitHub Actions `Build, test and sign` 步挂起十余分钟（v0.494 自动失败后 rerun、v0.497 cancel 后 rerun），遇到时用 REST curl 查 run/job，rerun attempt2 可成功；gh watch 也可能 API 503/TLS timeout，以最终 manifest 为准。
+
 
 
 
