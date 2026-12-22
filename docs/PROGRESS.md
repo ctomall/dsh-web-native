@@ -5751,4 +5751,4 @@
 ### 本轮完成
 
 - GeneralSettingsCard新增languageDialog状态，语言SettingsDropdown default no-op→onClick true；Dialog标题界面语言，正文当前仅中文/其他未接入/Host语言不改应用内置文案，知道了关闭。未实现多语言。
-- 真机安装含改动debug→设置→通用→中文@[818,602]→dump标题/正文/知道了，截图settings-language-info-1080.png；点知道了关闭→重启OK；ui-smoke16 PASS。101单测/assemble/lint通过；新增LANGUAGE-SETTINGS-INFO.md+README链接；v0.450.0（versionCode 451）bump。
+- 真机安装含改动debug→设置→通用→中文@[818,602]→dump标题/正文/知道了，截图settings-language-info-1080.png；点知道了关闭→重启OK；ui-smoke16 PASS。101单测/assemble/lint通过；新增LANGUAGE-SETTINGS-INFO.md+README链接；v0.450.0（versionCode 451）已发布：workflow run `50981342093` 前两轮因Gradle分发403/Maven429失败，`gh run rerun --failed`后成功；latest manifest 0.450.0（code 451，size 11919538，sha256 a93f18b2…）；bump。
