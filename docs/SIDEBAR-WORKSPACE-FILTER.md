@@ -23,3 +23,8 @@
 - 搜索有 query 时不显示该提示（避免把搜索无结果误称工作区为空）；非空工作区仍正常显示子集。
 - 真机：安装含改动 debug→侧栏点 Ctomall @[103,1289]→dump 空态提示文本；截图 `docs/reference/android-screens/sidebar-workspace-filter-empty-1080.png`；再次点 Ctomall→提示消失、会话列表恢复；重启回 OK。
 - 101 单测、assembleDebug、lintDebug 通过；`node tools\ui-smoke.mjs` → 16 PASS行/exit0；无新增单测/应用数据变更。
+## v0.453.0 第 342 轮：空态里的「清除筛选」按钮
+
+- 工作区过滤空态下在提示文字下新增 accent 色「清除筛选」文本按钮（padding/圆角/clickable），点击调用 `activeWorkspace?.let(onWorkspaceClick)`，复用与再次点同一工作区相同的清除路径；不清除 workspace 选择本身。
+- 真机：安装含改动 debug→侧栏点 Ctomall → dump 提示+`清除筛选 CLICK @[42,1563][193,1689]`；点它→提示消失、会话列表恢复（OK/Imported/…）；截图 `docs/reference/android-screens/sidebar-workspace-filter-clear-1080.png`（空态含按钮）；重启回 OK；`node tools\ui-smoke.mjs`→16 PASS行/exit0；101 单测不变。
+- 仍局限：按钮只在「过滤后无会话且无搜索 query」空态显示；有匹配子集时清过滤仍靠再次点击工作区行。

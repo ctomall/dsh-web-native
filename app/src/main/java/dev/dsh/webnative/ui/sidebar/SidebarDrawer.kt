@@ -1037,6 +1037,17 @@ private fun WorkspaceAndSessions(
                 lineHeight = 18.sp,
                 modifier = Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = 4.dp),
             )
+            Text(
+                "清除筛选",
+                color = DshColors.accent,
+                fontSize = 12.sp,
+                lineHeight = 18.sp,
+                modifier = Modifier
+                    .padding(start = 8.dp)
+                    .clip(RoundedCornerShape(8.dp))
+                    .clickable { activeWorkspace?.let(onWorkspaceClick) }
+                    .padding(horizontal = 4.dp, vertical = 4.dp),
+            )
         }
         sessions.forEach { item ->
             Spacer(Modifier.height(2.dp))

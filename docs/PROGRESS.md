@@ -5765,3 +5765,9 @@
 
 - Python手造little-endian TIFF tifffloatprobe.tif 184466B/160×96/Bits32×3/SampleFormat3×3/Photometric2/samples3/RGB float红绿蓝黄四象限；安装内置v0.451.0-debug code452→右栏搜索打开→dump图片预览184466字节160×96；截图tiff-float32-preview-1080.png读取确认四色正确；删Host probe exists False后重启OK；ui-smoke16 PASS；101单测未变；无应用代码。
 - 更新TIFF-PREVIEW/README/CHANGELOG；v0.452.0（versionCode 453）已发布：workflow run `50984674424` 成功；latest manifest 0.452.0（code 453，size 11919542，sha256 26513a05…）；docs-only bump。
+## 2026-12-22 · 第 342 轮（第 455 轮）— 工作区过滤空态清除按钮（v0.453.0）
+
+### 本轮完成
+
+- WorkspaceAndSessions空态加accent「清除筛选」Text按钮，clickable activeWorkspace?.let(onWorkspaceClick)；仅过滤后无会话且query blank时显示，不清workspace选择。
+- 真机安装含改动debug→侧栏点Ctomall→dump提示+清除筛选CLICK@[42,1563][193,1689]；tap→提示消失列表恢复OK等；截图sidebar-workspace-filter-clear-1080.png；重启OK；ui-smoke16 PASS。101单测/assemble/lint；更新SIDEBAR-WORKSPACE-FILTER/README/CHANGELOG；v0.453.0（versionCode 454）bump。

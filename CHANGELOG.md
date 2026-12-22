@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.453.0 — 2026-12-22
+
+- 工作区过滤空态增加「清除筛选」按钮；点击恢复完整会话列表且不清新任务工作区选择；真机Ctomall空态→点按钮恢复+截图；ui-smoke16 PASS。
+
 ## v0.452.0 — 2026-12-22
 
 - docs：32-bit float RGB TIFF手造160×96四象限真机预览截图tiff-float32-preview-1080（184466字节）；删probe、重启回OK、ui-smoke16；无代码改动。
