@@ -6089,3 +6089,9 @@
 
 - XLSX ZIP新增sheetRels收集；每个sheet解析rels Relationship Type ends /hyperlink Id→Target；主parser START hyperlink读ref+带前缀r:id映射sheetHyperlinks，在sheet行后追加——超链接——A1：target。rels畸形catch，无links不变。
 - openpyxl Links A1 Example site hyperlink https://example.com/docs、A2 Mail mailto:test@example.com、B1 Plain→install含改动debug右栏dump工作表行+超链接A1/A2正确；截图xlsx-hyperlinks-1080.png；删probe重启OK；126单测/assemble/lint；ui-smoke16 PASS。新增XLSX-HYPERLINKS.md+README链接；v0.505.0（versionCode 506）已发布：workflow run `51139662585` 成功；latest manifest 0.505.0（code 506，size 11952310，sha256 c0d8eb09…）；bump。
+## 2026-12-23 · 第 395 轮（第 508 轮）— STATUS-LATEST 刷新到 v0.505 基线 docs-sync（v0.506.0）
+
+### 本轮完成
+
+- 重写docs/STATUS-LATEST.md：清除大量尾部空行，更新v0.480–505权限/命令时间线/XLSX（分数、批注、1904、累计时长、AMPM、rPh、超链接）/DOCX/PPTX/TIFF/无障碍/暗色与UI smoke稳定性；emulator/Host状态、8pending真实剩余、残留（空白新会话、Home入口未见、auto、命令pending非专用卡、发布Actions挂起重试经验）。
+- README最新接手入口由v0.484/123改为v0.505基线/126/ui-smoke16/8pending；CHANGELOG/PROGRESS。无app代码；126单测/assemble/lint；bump v0.506.0（versionCode507）docs-only。
