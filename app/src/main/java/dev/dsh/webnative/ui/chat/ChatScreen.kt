@@ -2144,7 +2144,10 @@ private fun ChatHeader(
 
 @Composable
 private fun ChatTab(label: String, active: Boolean, onClick: () -> Unit = {}) {
-    Box(Modifier.width(46.dp).height(35.dp).clip(RoundedCornerShape(8.dp)).clickable(onClick = onClick)) {
+    Box(
+        Modifier.width(46.dp).height(35.dp).clip(RoundedCornerShape(8.dp))
+            .selectable(selected = active, role = Role.Tab, onClick = onClick),
+    ) {
         Text(
             text = label,
             color = if (active) DshColors.accent else DshColors.labelTertiary,

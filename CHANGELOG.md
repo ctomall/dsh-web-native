@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.520.0 — 2026-12-23
+
+- 聊天页Tab语义：ChatTab Box clickable→selectable(selected=active,Role.Tab)；真机初始selected=true[24,88][150,200]子文本对话，点230,160→selected=true[177,88][303,214]子文本轨迹，回对话+截图chat-top-tab-selected-semantics-1080；重启ui-smoke16 PASS；127单测/lint。
+
 ## v0.519.0 — 2026-12-23
 
 - 设置Tab语义：SettingsTabStrip Box clickable→selectable(selected=index==selectedIndex,Role.Tab)；真机通用设置选中selected=true bounds[42,147][326,273]，点模型tab→selected=true[337,147][621,273] 子文本模型，回通用+截图settings-tab-selected-semantics-1080；重启ui-smoke16 PASS；127单测/lint。

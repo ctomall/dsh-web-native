@@ -6172,3 +6172,8 @@
 
 - SettingsTabStrip Box clickable→selectable(selected=index==selectedIndex,Role.Tab)，背景/回调/布局不变。
 - 真机设置通用：selected=true节点bounds[42,147][326,273]子文本通用设置；点480,210→selected=true [337,147][621,273]子文本模型；点180,210回通用+截图settings-tab-selected-semantics-1080.png；重启OK；ui-smoke16 PASS；127单测/assemble/lint。更新SETTINGS-A11Y/README/CHANGELOG；v0.519.0（versionCode 520）已发布：workflow run `51174283201` 成功；latest manifest 0.519.0（code 520，size 11952306，sha256 d96bd547…）；bump。
+## 2026-12-23 · 第 409 轮（第 522 轮）— 会话页顶部 Tab selected 语义（v0.520.0）
+
+### 本轮完成
+
+- ChatScreen ChatTab Box clickable→selectable(selected=active,Role.Tab,onClick)。真机OK聊天初始selected=true [24,88][150,200]子文本对话；tap230,160→selected=true[177,88][303,214]子文本轨迹；tap85,160回对话+截图chat-top-tab-selected-semantics-1080.png；重启OK；ui-smoke16 PASS；127单测/assemble/lint。新增CHAT-TABS-A11Y.md+README链接；v0.520.0（versionCode521）bump。
