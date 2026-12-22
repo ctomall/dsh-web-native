@@ -846,6 +846,8 @@ private fun WorkspaceFilePreview(
                 val slides = mutableMapOf<Int, ByteArray>()
                 val slideNotesRels = mutableMapOf<Int, ByteArray>()
                 val notesSlides = mutableMapOf<String, ByteArray>()
+                var presentationBytes: ByteArray? = null
+                var presentationRelsBytes: ByteArray? = null
                 ZipInputStream(ByteArrayInputStream(file.data)).use { zip ->
                     while (true) {
                         val entry = zip.nextEntry ?: break
@@ -858,6 +860,10 @@ private fun WorkspaceFilePreview(
                             if (number != null) slideNotesRels[number] = zip.readBytes()
                         } else if (name.startsWith("ppt/notesSlides/notesSlide") && name.endsWith(".xml")) {
                             notesSlides[name] = zip.readBytes()
+                        } else if (name == "ppt/presentation.xml") {
+                            presentationBytes = zip.readBytes()
+                        } else if (name == "ppt/_rels/presentation.xml.rels") {
+                            presentationRelsBytes = zip.readBytes()
                         }
                     }
                 }
@@ -881,9 +887,53 @@ private fun WorkspaceFilePreview(
                         event = parser.next()
                     }
                 }
+                val slideOrder = mutableListOf<Int>()
+                if (presentationBytes != null) {
+                    val slideTargets = mutableMapOf<String, Int>()
+                    if (presentationRelsBytes != null) {
+                        val parser = Xml.newPullParser()
+                        parser.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, false)
+                        parser.setInput(ByteArrayInputStream(presentationRelsBytes), "UTF-8")
+                        var event = parser.eventType
+                        while (event != XmlPullParser.END_DOCUMENT) {
+                            if (event == XmlPullParser.START_TAG && parser.name?.substringAfter(':') == "Relationship") {
+                                val type = parser.getAttributeValue(null, "Type").orEmpty()
+                                val id = parser.getAttributeValue(null, "Id")
+                                val target = parser.getAttributeValue(null, "Target").orEmpty().replace('\\', '/').trimStart('/')
+                                if (type.endsWith("/slide") && !id.isNullOrBlank()) {
+                                    val path = if (target.startsWith("ppt/")) target else "ppt/$target"
+                                    val number = path.substringAfterLast('/').removePrefix("slide").removeSuffix(".xml").toIntOrNull()
+                                    if (number != null) slideTargets[id] = number
+                                }
+                            }
+                            event = parser.next()
+                        }
+                    }
+                    val parser = Xml.newPullParser()
+                    parser.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, false)
+                    parser.setInput(ByteArrayInputStream(presentationBytes), "UTF-8")
+                    var event = parser.eventType
+                    while (event != XmlPullParser.END_DOCUMENT) {
+                        if (event == XmlPullParser.START_TAG && parser.name?.substringAfter(':') == "sldId") {
+                            var relId: String? = null
+                            for (index in 0 until parser.attributeCount) {
+                                val attrName = parser.getAttributeName(index) ?: continue
+                                if (attrName != "id" && (attrName.endsWith(":id") || attrName.equals("r:id", ignoreCase = true))) {
+                                    relId = parser.getAttributeValue(index)
+                                    break
+                                }
+                            }
+                            relId?.let { slideTargets[it] }?.let { slideOrder.add(it) }
+                        }
+                        event = parser.next()
+                    }
+                }
                 val extracted = StringBuilder()
-                for ((number, data) in slides.toSortedMap()) {
-                    extracted.append("—— 幻灯片 $number ——\n")
+                var slideDisplayIndex = 0
+                for (number in xlsxOrderedSheetNumbers(slideOrder, slides.keys)) {
+                    val data = slides[number] ?: continue
+                    slideDisplayIndex += 1
+                    extracted.append("—— 幻灯片 $slideDisplayIndex ——\n")
                     val parser = Xml.newPullParser()
                     parser.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, false)
                     parser.setInput(ByteArrayInputStream(data), "UTF-8")

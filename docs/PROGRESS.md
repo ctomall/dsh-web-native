@@ -5917,3 +5917,9 @@
 
 - XLSX内置格式新增11/48；xlsxFormatNumberSection允许E/e，numberPattern规范E+→E供DecimalFormat，格式化后正指数补E+负指数保持E-；BigDecimal/HALF_UP/分区逻辑复用；?/@仍null。
 - 扩展现有测试科学计数正负并新增mapsBuiltinScientificNumberFormatIds（id11/48）总120→121；初版DecimalFormat Malformed exponent，规范E+后通过。openpyxl xlsxscientificprobe三值number_format归一为内置11→首次设备raw（缺11）→补映射重装dump 1.23E+03 | -1.23E+03 | 1.23E-03；截图xlsx-scientific-notation-1080.png；删probe重启OK；121单测/assemble/lint；ui-smoke16 PASS。更新XLSX-NUMBER-FORMATS/README/CHANGELOG；v0.477.0（versionCode 478）已发布：workflow run `51058076198` 成功；latest manifest 0.477.0（code 478，size 11935926，sha256 77edef44…）；bump。
+## 2026-12-22 · 第 367 轮（第 480 轮）— PPTX 演示顺序输出（v0.478.0）
+
+### 本轮完成
+
+- PPTX ZIP新增presentation.xml+presentation.xml.rels；rels Type ends /slide的Id→Target映射去前缀到slideN；presentation sldId取带命名空间r:id（跳过数值id）生成slideOrder；遍历复用xlsxOrderedSheetNumbers(slideOrder,slides.keys)，标题用slideDisplayIndex顺序1..N，notesTargets仍按原number。无元数据回退旧编号升序。
+- 真机python-pptx三页First/Second/Third重排_sldIdLst为Third/First/Second→初版顺序对但标题3/1/2→改顺序标题重装dump幻灯片1 Third、2 First、3 Second；截图pptx-slide-order-1080.png；删probe重启OK；121单测/assemble/lint；ui-smoke16 PASS。更新PPTX-SLIDE-ORDER/README/CHANGELOG；v0.478.0（versionCode479）bump。
