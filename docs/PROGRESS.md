@@ -5721,4 +5721,4 @@
 ### 本轮完成
 
 - RightSidebarContent ODS：cellFallback记录office:string-value/value/boolean-value/date-value/time-value首个非空；cell END value=text.trim().ifEmpty{fallback}，显式text优先；covered cell不回退；原repeat/span逻辑不变。
-- Python最小ODS592B（属性only数值/布尔/字符串/日期+有text的数值/常规显式text+第二行99）→右栏搜索打开→dump 工作表1、12.5|显示42|true|fallback string|2026-12-22T10:30:00|explicit text、99；截图ods-value-fallbacks-1080.png；删probe重启OK；ui-smoke16 PASS；98单测/assemble/lint；新增ODS-VALUE-FALLBACK.md+README链接；v0.445.0（versionCode 446）bump。
+- Python最小ODS592B（属性only数值/布尔/字符串/日期+有text的数值/常规显式text+第二行99）→右栏搜索打开→dump 工作表1、12.5|显示42|true|fallback string|2026-12-22T10:30:00|explicit text、99；截图ods-value-fallbacks-1080.png；删probe重启OK；ui-smoke16 PASS；98单测/assemble/lint；新增ODS-VALUE-FALLBACK.md+README链接；v0.445.0（versionCode 446）已发布：workflow run `50974187933` 成功；latest manifest 0.445.0（code 446，size 11919542，sha256 092cd99d…）；bump。
