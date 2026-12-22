@@ -1166,6 +1166,7 @@ private fun WorkspaceFilePreview(
                 }
                 if (slides.isEmpty()) throw IllegalStateException("PPTX 缺少幻灯片")
                 val notesTargets = mutableMapOf<Int, String>()
+                val slideHyperlinkTargets = mutableMapOf<Int, MutableMap<String, String>>()
                 for ((slideNumber, relBytes) in slideNotesRels) {
                     val parser = Xml.newPullParser()
                     parser.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, false)
@@ -1179,6 +1180,12 @@ private fun WorkspaceFilePreview(
                                 while (target.startsWith("../")) target = target.removePrefix("../")
                                 if (!target.startsWith("ppt/")) target = "ppt/$target"
                                 if (target in notesSlides) notesTargets[slideNumber] = target
+                            } else if (type.endsWith("/hyperlink")) {
+                                val id = parser.getAttributeValue(null, "Id")
+                                val target = parser.getAttributeValue(null, "Target")
+                                if (!id.isNullOrBlank() && !target.isNullOrBlank()) {
+                                    slideHyperlinkTargets.getOrPut(slideNumber) { mutableMapOf() }[id] = target
+                                }
                             }
                         }
                         event = parser.next()
@@ -1242,20 +1249,42 @@ private fun WorkspaceFilePreview(
                     var tableDepth = 0
                     var rowCells: MutableList<String>? = null
                     var cellText: StringBuilder? = null
+                    val slideHyperlinks = mutableListOf<Pair<String, String>>()
+                    var inRun = false
+                    var runText: StringBuilder? = null
+                    var runHyperlinkId: String? = null
                     while (event != XmlPullParser.END_DOCUMENT) {
                         if (event == XmlPullParser.START_TAG) {
                             when (parser.name.substringAfter(':')) {
                                 "tbl" -> tableDepth += 1
                                 "tr" -> if (tableDepth == 1) rowCells = mutableListOf()
                                 "tc" -> if (tableDepth == 1) cellText = StringBuilder()
+                                "r" -> {
+                                    inRun = true
+                                    runText = StringBuilder()
+                                    runHyperlinkId = null
+                                }
+                                "hlinkClick" -> if (inRun) {
+                                    for (index in 0 until parser.attributeCount) {
+                                        val attrName = parser.getAttributeName(index) ?: continue
+                                        if (attrName == "r:id" || (attrName != "id" && attrName.endsWith(":id"))) {
+                                            runHyperlinkId = parser.getAttributeValue(index)
+                                            break
+                                        }
+                                    }
+                                }
                                 "t" -> {
                                     val text = parser.nextText()
                                     if (tableDepth == 1 && cellText != null) cellText?.append(text)
                                     else extracted.append(text)
+                                    runText?.append(text)
                                     event = parser.eventType
                                 }
                                 "tab" -> if (tableDepth == 1 && cellText != null) cellText?.append('\t') else extracted.append('\t')
-                                "br" -> if (tableDepth == 1 && cellText != null) cellText?.append('\n') else extracted.append('\n')
+                                "br" -> {
+                                    if (tableDepth == 1 && cellText != null) cellText?.append('\n') else extracted.append('\n')
+                                    runText?.append('\n')
+                                }
                             }
                         } else if (event == XmlPullParser.END_TAG) {
                             when (parser.name.substringAfter(':')) {
@@ -1274,11 +1303,28 @@ private fun WorkspaceFilePreview(
                                     rowCells = null
                                 }
                                 "tbl" -> tableDepth = (tableDepth - 1).coerceAtLeast(0)
+                                "r" -> {
+                                    val linkText = runText?.toString().orEmpty().trim()
+                                    val target = runHyperlinkId?.let { slideHyperlinkTargets[number]?.get(it) }
+                                    if (linkText.isNotBlank() && !target.isNullOrBlank()) {
+                                        slideHyperlinks.add(linkText to target)
+                                    }
+                                    inRun = false
+                                    runText = null
+                                    runHyperlinkId = null
+                                }
                             }
                         }
                         event = parser.next()
                     }
                     extracted.append('\n')
+                    if (slideHyperlinks.isNotEmpty()) {
+                        extracted.append("—— 超链接 ——\n")
+                        slideHyperlinks.forEach { (text, target) ->
+                            extracted.append(text).append("：").append(target).append('\n')
+                        }
+                        extracted.append('\n')
+                    }
                     val notesPath = notesTargets[number]
                     if (notesPath != null) {
                         val notesParser = Xml.newPullParser()

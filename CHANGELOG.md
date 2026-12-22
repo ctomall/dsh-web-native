@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.516.0 — 2026-12-23
+
+- PPTX超链接：slide rels /hyperlink Id→Target；slide parser run/hlinkClick/r:id，runText与t/br，END r收集，每张slide追加——超链接——Example PPT link：https://example.org/slides；真机python-pptx dump正确+截图pptx-hyperlinks-preview-1080；126单测/lint，ui-smoke16 PASS。
+
 ## v0.515.0 — 2026-12-23
 
 - 设置开关语义：SettingsSwitch Box clickable→toggleable(value=checked,Role.Switch){onClick()}；真机滚动通用设置dump个性化推荐checked=true、显示代码工作视图true、启用新版文件预览false；未点击不改Host+截图settings-switch-toggle-semantics-1080；重启ui-smoke16 PASS；126单测/lint。
