@@ -6088,4 +6088,4 @@
 ### 本轮完成
 
 - XLSX ZIP新增sheetRels收集；每个sheet解析rels Relationship Type ends /hyperlink Id→Target；主parser START hyperlink读ref+带前缀r:id映射sheetHyperlinks，在sheet行后追加——超链接——A1：target。rels畸形catch，无links不变。
-- openpyxl Links A1 Example site hyperlink https://example.com/docs、A2 Mail mailto:test@example.com、B1 Plain→install含改动debug右栏dump工作表行+超链接A1/A2正确；截图xlsx-hyperlinks-1080.png；删probe重启OK；126单测/assemble/lint；ui-smoke16 PASS。新增XLSX-HYPERLINKS.md+README链接；v0.505.0（versionCode506）bump。
+- openpyxl Links A1 Example site hyperlink https://example.com/docs、A2 Mail mailto:test@example.com、B1 Plain→install含改动debug右栏dump工作表行+超链接A1/A2正确；截图xlsx-hyperlinks-1080.png；删probe重启OK；126单测/assemble/lint；ui-smoke16 PASS。新增XLSX-HYPERLINKS.md+README链接；v0.505.0（versionCode 506）已发布：workflow run `51139662585` 成功；latest manifest 0.505.0（code 506，size 11952310，sha256 c0d8eb09…）；bump。
