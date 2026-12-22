@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.451.0 — 2026-12-22
+
+- CI：release workflow的Gradle构建遇到瞬时403/429/下载类错误时最多4次退避重试（20/40/60s），非瞬时失败立即退出；bash -n语法检查；app代码无改动。
+
 ## v0.450.0 — 2026-12-22
 
 - 设置语言行不再no-op：点击「中文」打开只读说明（当前仅中文、Host语言不改本应用内置文案、知道了关闭）；真机dump+截图；ui-smoke16 PASS。

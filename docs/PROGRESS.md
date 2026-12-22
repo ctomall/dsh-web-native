@@ -5752,3 +5752,9 @@
 
 - GeneralSettingsCard新增languageDialog状态，语言SettingsDropdown default no-op→onClick true；Dialog标题界面语言，正文当前仅中文/其他未接入/Host语言不改应用内置文案，知道了关闭。未实现多语言。
 - 真机安装含改动debug→设置→通用→中文@[818,602]→dump标题/正文/知道了，截图settings-language-info-1080.png；点知道了关闭→重启OK；ui-smoke16 PASS。101单测/assemble/lint通过；新增LANGUAGE-SETTINGS-INFO.md+README链接；v0.450.0（versionCode 451）已发布：workflow run `50981342093` 前两轮因Gradle分发403/Maven429失败，`gh run rerun --failed`后成功；latest manifest 0.450.0（code 451，size 11919538，sha256 a93f18b2…）；bump。
+## 2026-12-22 · 第 340 轮（第 453 轮）— Release workflow 瞬时403/429自动重试（v0.451.0）
+
+### 本轮完成
+
+- .github/workflows/release.yml Build step加set -o pipefail；for attempt1..4运行gradle testDebugUnitTest assembleRelease，输出tee gradle-build.log；失败仅当日志含429|403|Could not GET/resolve|Received status code|timed out|Server returned HTTP|Connection reset时sleep attempt*20重试；非瞬时失败立即退出；最多4次失败exit1；成功后原make-release继续。
+- Git for Windows bash -n提取run block通过exit0；workflow缩进人工检查。文档RELEASE-RETRY.md+README链接。app代码未改，101单测/assemble/lint不变；发布实际采用新重试逻辑见本版本run。
