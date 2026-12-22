@@ -1,4 +1,4 @@
-# Full access 权限风险确认（v0.480.0，第 369/482 轮）
+﻿# Full access 权限风险确认（v0.480.0，第 369/482 轮）
 
 - 参考 `dsh-client-ui-permission-presets` README/locales：可见的 Full access 选择需要独立风险确认；此前本 App 的聊天输入框权限菜单直接选择，v0.476 新增的通用设置默认权限下拉也能一键设 `danger-full-access`，缺少确认。
 - 新增共享 `ui/common/FullAccessConfirmDialog.kt`：
@@ -14,3 +14,12 @@
   - 聊天 OK 会话→点访问模式→点「完全权限」@[330,2155]→同样出现「确认启用完全权限？」dialog；点取消→重启后访问模式仍 `工作区内修改`（未确认不切换）。
   - `node tools\ui-smoke.mjs`→16 PASS行/exit0；121单测、assembleDebug、lintDebug通过（纯 UI 确认，无新增单测）。
 - 限制：仅 Full access 确认；auto 实验模式本 App 未支持；确认后是否立即修改会话由原权限菜单逻辑决定（未新增 Host 权限协议）；未保存「本次不再提醒」。
+## v0.485.0 第 374 轮：确认后实际切换 Host `danger-full-access` 端到端验证（docs-only）
+
+- v0.480 真机验证了风险确认 UI 与设置默认权限写入，v0.482 接了聊天权限菜单到 `commands/execute`；本轮补验证两者组合：在 OK 会话（Host 当前 workspace-write）点权限菜单→完全权限→确认 Dialog 勾选风险→启用。
+- 结果：
+  - logcat `DshBackend: commands/execute ok: /permission danger-full-access session=session-57eb4fe0-4b00-49a2-97c4-68f220559daf`；
+  - dump 访问模式 `当前：完全权限`，时间线新增 `已执行 /permission danger-full-access · preset danger-full-access @[142,1830][978,1893]`；截图 `docs/reference/android-screens/chat-full-access-mode-1080.png`；
+  - 直接只读查询 Host `session/list`：OK `permissions.currentValue=danger-full-access`、`asOfSeq=219`（确认不是本地假状态）。
+  - 再次从权限菜单选「工作区内修改」（无需风险确认）→ log `commands/execute ok: /permission workspace-write session=session-57eb4fe0-…`；dump 当前工作区内修改并出现新命令历史行；Host 读回 `permissions.currentValue=workspace-write`、`asOfSeq=225`，已恢复非高风险权限。
+- `node tools\ui-smoke.mjs`→16 PASS行/exit0；123 单测、app 代码未改（docs-only，versionCode 486）。

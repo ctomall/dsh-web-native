@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.485.0 — 2026-12-22
+
+- docs-only验证：确认Full access风险→聊天菜单实际提交/permission danger-full-access→Host projection danger-full-access asOfSeq219+时间线新命令+截图chat-full-access-mode-1080；再选回workspace-write→Host workspace-write asOfSeq225；ui-smoke16 PASS，123单测不变。
+
 ## v0.484.0 — 2026-12-22
 
 - 聊天时间线：DshHistoryMapper支持顶层command/run+command/done（commandId记忆/name+args拼行），成功→ProcessDone「已执行 /permission read-only · preset read-only」，失败→Error命令失败；真机OK历史两命令行dump+截图chat-command-timeline-1080；ui-smoke16 PASS，123单测不变。

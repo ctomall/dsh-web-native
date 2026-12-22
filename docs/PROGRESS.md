@@ -5961,3 +5961,8 @@
 
 - Host session/page检查OK历史：seq206 command/run permission read-only args、209 command/done success text preset read-only；210/213 workspace-write。DshHistoryMapper新增顶层commandLines map：run记commandId→/name+args，done成功生成ProcessDone「已执行 line · text」gap12；非success生成Error「命令失败」。回合内映射不变。
 - 真机安装含改动debug重启OK→dump「已执行 /permission read-only · preset read-only @[142,1735][978,1798]」「已执行 /permission workspace-write · preset workspace-write @[142,1830][978,1893]」；截图chat-command-timeline-1080.png读图正常>_行；ui-smoke16 PASS；123单测/assemble/lint（DshHistoryMapper+JSON无新增JVM单测）。新增COMMAND-TIMELINE.md+README链接；v0.484.0（versionCode 485）已发布：workflow run `51073411584` 成功；latest manifest 0.484.0（code 485，size 11935922，sha256 492f142d…）；bump。
+## 2026-12-22 · 第 374 轮（第 487 轮）— Full access 确认+Host命令端到端验证（v0.485.0 docs-only）
+
+### 本轮完成
+
+- OK会话已装含v0.482-484改动debug（当前workspace-write）→权限菜单→完全权限→风险Dialog勾选→启用：log commands/execute ok /permission danger-full-access session=session-57eb…；dump当前完全权限+新增已执行/permission danger-full-access行；Host session/list投影danger-full-access asOfSeq219；截图chat-full-access-mode-1080.png。再选工作区内修改无需确认→log commands/execute ok workspace-write，dump当前工作区内修改+新增命令历史行，Host workspace-write asOfSeq225恢复。ui-smoke16 PASS；123单测/assemble/lint不变；docs-only bump v0.485.0（versionCode486）。
