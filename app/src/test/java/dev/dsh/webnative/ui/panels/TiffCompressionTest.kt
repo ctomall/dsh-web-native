@@ -117,6 +117,88 @@ class TiffCompressionTest {
         return b.array()
     }
 
+    private fun planarRgb(
+        width: Int,
+        height: Int,
+        rowsPerStrip: Int,
+        red: IntArray,
+        green: IntArray,
+        blue: IntArray,
+        predictor: Int = 1,
+    ): ByteArray {
+        val samples = 3
+        val stripsPerPlane = (height + rowsPerStrip - 1) / rowsPerStrip
+        val stripCount = samples * stripsPerPlane
+        val entries = 10 + (if (predictor == 1) 0 else 1)
+        val offsetsAt = 8 + 2 + entries * 12 + 4
+        val countsAt = offsetsAt + stripCount * 4
+        val bitsAt = countsAt + stripCount * 4
+        val dataAt = bitsAt + 6
+        val planes = listOf(red, green, blue)
+        val chunks = mutableListOf<ByteArray>()
+        for (sample in 0 until samples) {
+            for (strip in 0 until stripsPerPlane) {
+                val out = ByteArrayOutputStream()
+                val yStart = strip * rowsPerStrip
+                val yEnd = minOf(height, yStart + rowsPerStrip)
+                for (y in yStart until yEnd) {
+                    for (x in 0 until width) {
+                        val value = planes[sample][y * width + x]
+                        val previous = if (x > 0) planes[sample][y * width + x - 1] else 0
+                        out.write(if (predictor == 2) (value - previous) and 0xff else value)
+                    }
+                }
+                chunks.add(out.toByteArray())
+            }
+        }
+        val b = ByteBuffer.allocate(dataAt + chunks.sumOf { it.size }).order(ByteOrder.LITTLE_ENDIAN)
+        b.put('I'.code.toByte()); b.put('I'.code.toByte()); b.putShort(42); b.putInt(8)
+        b.position(8); b.putShort(entries.toShort())
+        fun shortEntry(tag: Int, value: Int) {
+            b.putShort(tag.toShort()); b.putShort(3); b.putInt(1); b.putShort(value.toShort()); b.putShort(0)
+        }
+        shortEntry(256, width); shortEntry(257, height)
+        b.putShort(258); b.putShort(3); b.putInt(samples); b.putInt(bitsAt)
+        shortEntry(259, 1); shortEntry(262, 2)
+        b.putShort(273); b.putShort(4); b.putInt(stripCount); b.putInt(offsetsAt)
+        shortEntry(277, samples); shortEntry(278, rowsPerStrip)
+        b.putShort(279); b.putShort(4); b.putInt(stripCount); b.putInt(countsAt)
+        shortEntry(284, 2)
+        if (predictor != 1) shortEntry(317, predictor)
+        b.putInt(0)
+        b.position(bitsAt); repeat(samples) { b.putShort(8) }
+        b.position(offsetsAt)
+        var cursor = dataAt
+        for (chunk in chunks) { b.putInt(cursor); cursor += chunk.size }
+        b.position(countsAt)
+        for (chunk in chunks) b.putInt(chunk.size)
+        b.position(dataAt)
+        for (chunk in chunks) b.put(chunk)
+        return b.array()
+    }
+
+    @Test
+    fun decodesPlanarSeparateRgbStripsAcrossRows() {
+        val red = intArrayOf(10, 20, 30, 40, 50, 60, 70, 80, 90)
+        val green = intArrayOf(15, 25, 35, 45, 55, 65, 75, 85, 95)
+        val blue = intArrayOf(105, 115, 125, 135, 145, 155, 165, 175, 185)
+        val image = decodeTiffArgb(planarRgb(3, 3, 2, red, green, blue))
+        assertNotNull(image)
+        val expected = IntArray(9) { i -> (0xff shl 24) or (red[i] shl 16) or (green[i] shl 8) or blue[i] }
+        assertArrayEquals(expected, image!!.pixels)
+    }
+
+    @Test
+    fun decodesPlanarSeparateRgbWithPredictorResetPerStripRow() {
+        val red = intArrayOf(10, 12, 15, 20, 25, 31, 44, 40, 45)
+        val green = intArrayOf(100, 103, 107, 111, 116, 122, 200, 201, 203)
+        val blue = intArrayOf(250, 240, 230, 220, 210, 200, 180, 170, 160)
+        val image = decodeTiffArgb(planarRgb(3, 3, 2, red, green, blue, predictor = 2))
+        assertNotNull(image)
+        val expected = IntArray(9) { i -> (0xff shl 24) or (red[i] shl 16) or (green[i] shl 8) or blue[i] }
+        assertArrayEquals(expected, image!!.pixels)
+    }
+
     @Test
     fun decodesPackBitsStrip() {
         // literal 2 pixels = +5 then six bytes

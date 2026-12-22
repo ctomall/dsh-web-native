@@ -5869,3 +5869,9 @@
 - 端到端验证工作区选新任务：新建临时dsh-target-probe dir→侧栏加workspace baseline8→9→选erp再点probe行log sidebar selected→点新会话 log session/create ok session-8d11a550… workspace=dsh-target-probe cwd=C:\…\dsh-target-probe；归档该新会话、delete workspace baseline回8、删空目录exists False。发现归档当前后selected仍归档id，重启打开空白且ui-smoke失败。
 - 修复ChatUiState.afterArchivingSession(id,archivedIds)：标记running false；若选中则选下一个非归档会话selectSession，未选中保持；无候选清selected/title/timeline/history/projection/goal并openHome。ChatScreen onSetArchived改调并log archive session selection。新增2条ChatUiStateTest总113→115。
 - 真机装含改动debug→选可弃空白session-64db…→归档→log archiveSession ok archived10、archive session selection:59144580… screenChat、session/page records13，标题Imported auto-refresh probe；force-stop重启仍591445…不重开归档。手动选OK重启，ui-smoke第一次插件列表瞬时未加载失败→重跑16 PASS exit0。新增ARCHIVE-ACTIVE-SESSION.md+README链接；v0.469.0（versionCode 470）已发布：workflow run `51040553724` 成功；latest manifest 0.469.0（code 470，size 11935926，sha256 17317f2c…）；bump。
+## 2026-12-22 · 第 359 轮（第 472 轮）— TIFF PlanarConfiguration=2 条带分离通道（v0.470.0）
+
+### 本轮完成
+
+- TiffDecoder支持planar2条带：RowsPerStrip/stripsPerPlane=sample*stripsPerPlane顺序，decodeChunk（uncompressed/deflate/packbits/LZW）→undoPredictor(channels=1)按平面水平差分→按sample交错写raw；undoPredictor增channels默认samples。planar2 tiled明确unsupported，chunky路径不变。
+- 新增planarRgb测试helper3×3 rowsPerStrip2三通道+2测试（无predictor跨条带；Predictor2每平面每行重置）总115→117。真机Python手造46376B160×96 planar2 predictor2 RGB四象限18条带→右栏打开dump图片预览/46376字节160×96→截图tiff-planar-rgb-predictor-1080读取四色正确；删probe重启OK；117单测/assemble/lint；ui-smoke16 PASS。更新TIFF-PREVIEW/README/CHANGELOG；v0.470.0（versionCode471）bump。

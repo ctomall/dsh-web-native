@@ -123,3 +123,16 @@
 - Python 手造 little-endian classic TIFF `tifffloatprobe.tif`（184,466B；160×96；BitsPerSample=(32,32,32)、SampleFormat=(3,3,3)、Photometric=2、samples=3；RGB float32 象限红/绿/蓝/黄）。
 - 已安装 emulator-5556 debug **v0.451.0-debug / code452**（含 v0.444 float 解码）→右栏搜索 tifffloatprobe→打开→dump「图片预览：tifffloatprobe.tif」「184466 字节 · 160×96」；截图 `tiff-float32-preview-1080.png`，读取确认四象限红/绿/蓝/黄正确。
 - 验证后删 Host probe（exists_after=False），重启回 OK；`node tools\ui-smoke.mjs` → 16 PASS行/exit0；101单测未变；无应用代码改动。
+## v0.470.0 第 359 轮：PlanarConfiguration=2 分离通道 RGB TIFF（条带）
+
+- 之前 `TiffDecoder` 要求 `PlanarConfiguration=1`（chunky），分离通道文件报 `planar TIFF unsupported`。现在支持 `planar==2` 的条带式 TIFF（uncompressed/deflate/packbits/LZW 共用 decodeChunk），混合 RGB/RGBA、灰度、16-bit、float 均复用现有几何/像素转换。
+- 条带（无 tiled）分支：
+  - `RowsPerStrip`（tag278）默认 height；`stripsPerPlane=ceil(height/rowsPerStrip)`；要求 `stripOffsets.size==stripCounts.size` 且不少于 `samples*stripsPerPlane`；按 TIFF 规范条带按样本平面顺序存放（sample0 all strips，再 sample1…），第 `sample*stripsPerPlane+strip` 条带解压后写回交错 raw 的对应 sample 字节。
+  - `undoPredictor` 新增 channels 参数（默认 samples）；平面条带调用 `undoPredictor(decoded,width,rows,width*bytesPerSample,channels=1)`，Predictor2 的水平差分与每行重置在每通道平面内生效（16-bit 与8-bit均支持）。
+  - 暂不支持 `tiled + PlanarConfiguration=2`，显式报 `planar tiled TIFF unsupported`；其余原 chunky 路径不变。
+- 新增 `TiffCompressionTest` helper `planarRgb`（3×3、rowsPerStrip2、3平面）与2条测试：
+  - `decodesPlanarSeparateRgbStripsAcrossRows`：无 predictor，跨两条带拼回9像素 RGB（红绿蓝数组各自不同）。
+  - `decodesPlanarSeparateRgbWithPredictorResetPerStripRow`：Predictor2，每平面每行重置、跨条带位置仍正确。
+  - **总单测115→117**；assembleDebug、lintDebug通过。
+- 真机：Python手造 little-endian `tiffplanarprobe.tif`（46,376B、160×96、Photometric2、SamplesPerPixel3、RowsPerStrip16、6 strips/plane×3=18条带、PlanarConfig2、Predictor2；红/绿/蓝/黄四象限）→安装含改动debug→右栏搜索打开→dump `图片预览：tiffplanarprobe.tif`、`46376 字节 · 160×96`；截图 `docs/reference/android-screens/tiff-planar-rgb-predictor-1080.png`，读取确认四象限颜色正确。删 Host probe（exists_after=False）重启OK；`node tools\ui-smoke.mjs`→16 PASS行/exit0。
+- 限制：planar2仅条带，不支持planar2 tiled；同上无JPEG/CMYK/多页/HDR；条带数不足/太短会require失败；Predictor2 float仍不支持。

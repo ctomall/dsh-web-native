@@ -1,6 +1,10 @@
-﻿# Changelog
+# Changelog
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
+
+## v0.470.0 — 2026-12-22
+
+- TIFF预览：支持PlanarConfiguration=2条带（sample-major）RGB/RGBA等，按stripsPerPlane解析18条带并写回交错raw；undoPredictor加channels支持每平面Predictor2；2新单测总115→117；真机160×96、46376B planar RGB predictor2四色→截图tiff-planar-rgb-predictor-1080；ui-smoke16 PASS。
 
 ## v0.469.0 — 2026-12-22
 

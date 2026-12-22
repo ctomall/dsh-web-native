@@ -100,7 +100,7 @@ private fun parseTiff(data: ByteArray): TiffImage {
         map
     } else null
     val planar = tags[284]?.firstOrNull()?.toInt() ?: 1
-    require(planar == 1) { "planar TIFF unsupported" }
+    require(planar in 1..2) { "unsupported planar configuration" }
     val extraSamples = tags[338]?.firstOrNull()?.toInt() ?: 0
     val rowBytes = width * samples * bytesPerSample
     val total = rowBytes * height
@@ -114,7 +114,7 @@ private fun parseTiff(data: ByteArray): TiffImage {
             else -> unpackTiffLzw(data, off, len)
         }
     }
-    fun undoPredictor(buffer: ByteArray, blockWidth: Int, blockHeight: Int, stride: Int) {
+    fun undoPredictor(buffer: ByteArray, blockWidth: Int, blockHeight: Int, stride: Int, channels: Int = samples) {
         if (predictor != 2) return
         if (bytesPerSample == 2) {
             val little = order == ByteOrder.LITTLE_ENDIAN
@@ -124,9 +124,9 @@ private fun parseTiff(data: ByteArray): TiffImage {
             for (row in 0 until blockHeight) {
                 val start = row * stride
                 for (x in 1 until blockWidth) {
-                    for (channel in 0 until samples) {
-                        val at = start + (x * samples + channel) * 2
-                        val value = (readSample(at) + readSample(at - samples * 2)) and 0xffff
+                    for (channel in 0 until channels) {
+                        val at = start + (x * channels + channel) * 2
+                        val value = (readSample(at) + readSample(at - channels * 2)) and 0xffff
                         if (little) {
                             buffer[at] = value.toByte()
                             buffer[at + 1] = (value ushr 8).toByte()
@@ -140,9 +140,9 @@ private fun parseTiff(data: ByteArray): TiffImage {
         } else {
             for (row in 0 until blockHeight) {
                 val start = row * stride
-                for (i in samples until stride) {
+                for (i in channels until stride) {
                     buffer[start + i] = ((buffer[start + i].toInt() and 0xff) +
-                        (buffer[start + i - samples].toInt() and 0xff)).toByte()
+                        (buffer[start + i - channels].toInt() and 0xff)).toByte()
                 }
             }
         }
@@ -152,6 +152,7 @@ private fun parseTiff(data: ByteArray): TiffImage {
     val tileOffsets = tags[324]
     val tileCounts = tags[325]
     if (tileOffsets != null || tileCounts != null) {
+        require(planar == 1) { "planar tiled TIFF unsupported" }
         require(
             tileWidth in 1..8192 && tileHeight in 1..8192 &&
                 tileWidth.toLong() * tileHeight <= 16_000_000L &&
@@ -174,6 +175,32 @@ private fun parseTiff(data: ByteArray): TiffImage {
                 for (y in 0 until copyRows) {
                     val dest = ((ty * tileHeight + y) * width + tx * tileWidth) * samples * bytesPerSample
                     tile.copyInto(raw, dest, y * tileRowBytes, y * tileRowBytes + copyBytes)
+                }
+            }
+        }
+    } else if (planar == 2) {
+        val stripOffsets = tags[273] ?: error("missing strips")
+        val stripCounts = tags[279] ?: error("missing strip sizes")
+        require(stripOffsets.size == stripCounts.size) { "strip table mismatch" }
+        val rowsPerStrip = (tags[278]?.firstOrNull()?.toInt() ?: height).takeIf { it > 0 } ?: height
+        val stripsPerPlane = (height + rowsPerStrip - 1) / rowsPerStrip
+        require(stripOffsets.size >= samples * stripsPerPlane) { "planar TIFF strips incomplete" }
+        val planeRowBytes = width * bytesPerSample
+        for (sample in 0 until samples) {
+            for (planeStrip in 0 until stripsPerPlane) {
+                val index = sample * stripsPerPlane + planeStrip
+                val decoded = decodeChunk(stripOffsets[index].toInt(), stripCounts[index].toInt())
+                val rowStart = planeStrip * rowsPerStrip
+                val rows = minOf(rowsPerStrip, height - rowStart)
+                val needed = rows * planeRowBytes
+                require(decoded.size >= needed) { "planar TIFF strip too short" }
+                undoPredictor(decoded, width, rows, planeRowBytes, channels = 1)
+                for (row in 0 until rows) {
+                    for (x in 0 until width) {
+                        val src = (row * width + x) * bytesPerSample
+                        val dst = (((rowStart + row) * width + x) * samples + sample) * bytesPerSample
+                        for (byte in 0 until bytesPerSample) raw[dst + byte] = decoded[src + byte]
+                    }
                 }
             }
         }
