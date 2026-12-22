@@ -127,6 +127,14 @@ private const val DEEPSEEK_OFFICIAL_KEY_REF = "DEEPSEEK_OFFICIAL_API_KEY"
 
 private val REMOTE_OPTIONS = listOf(
     DshOptionBinding(
+        "会话默认权限", "permission", "defaultPreset", "workspace-write",
+        listOf(
+            DshOptionChoice("read-only", "仅可查看"),
+            DshOptionChoice("workspace-write", "工作区内修改"),
+            DshOptionChoice("danger-full-access", "完全权限"),
+        ),
+    ),
+    DshOptionBinding(
         "工作步骤展示", "ui-chat", "transcriptView", "detailed",
         listOf(
             DshOptionChoice("compact", "紧凑"),
@@ -1289,10 +1297,10 @@ private fun PreferencesCard(
         PreferenceRow(
             "会话默认权限",
             "选择新会话的默认权限模式",
-            "工作区内修改",
+            optionLabelFor("会话默认权限", optionValues),
             138.dp,
-            infoTitle = "会话默认权限",
-            infoMessage = "这一行目前是固定展示，尚未绑定 Host 的默认权限设置，不能在这个下拉框中修改。新建会话的实际权限请在聊天输入框旁的权限菜单选择。",
+            optionsFor("会话默认权限"),
+            { onOptionChange("会话默认权限", it) },
         )
         SettingsDivider()
         PreferenceRow(
