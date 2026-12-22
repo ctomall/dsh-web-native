@@ -6040,4 +6040,4 @@
 ### 本轮完成
 
 - FullAccessConfirmDialog：风险行clickable→toggleable(value, Role.Checkbox)，取消/启用clickable role Button，确认enabled=false/unchecked。
-- 真机dump：未勾选可点击节点bounds[162,1241][918,1367] checkable=true checked=false enabled=true；确认按钮[642,1360][918,1486] enabled=false；取消enabledtrue。tap450,1300→checked=true/确认enabled=true；截图settings-full-access-acknowledged-1080.png；tap558,1423取消未确认，重启OK；125单测/assemble/lint；ui-smoke16 PASS。更新FULL-ACCESS-CONFIRM/README/CHANGELOG；v0.497.0（versionCode498）bump。
+- 真机dump：未勾选可点击节点bounds[162,1241][918,1367] checkable=true checked=false enabled=true；确认按钮[642,1360][918,1486] enabled=false；取消enabledtrue。tap450,1300→checked=true/确认enabled=true；截图settings-full-access-acknowledged-1080.png；tap558,1423取消未确认，重启OK；125单测/assemble/lint；ui-smoke16 PASS。更新FULL-ACCESS-CONFIRM/README/CHANGELOG；v0.497.0（versionCode 498）已发布：首轮 workflow run `51111597083` 在 Build,test and sign 步挂起约11分钟，手动 cancel 后 rerun attempt 2 成功；latest manifest 0.497.0（code 498，size 11952310，sha256 99879015…）；bump。
