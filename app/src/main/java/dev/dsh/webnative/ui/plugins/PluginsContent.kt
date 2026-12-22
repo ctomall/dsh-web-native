@@ -38,6 +38,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import android.util.Log
 import dev.dsh.webnative.data.DshApiClient
@@ -162,11 +163,13 @@ fun PluginsContent(
     var addExact by remember { mutableStateOf(false) }
     var addRegistry by remember { mutableStateOf("") }
     var addApproved by remember { mutableStateOf("") }
-    var addBusy by remember { mutableStateOf(false) }
-    var addMessage by remember { mutableStateOf<String?>(null) }
+var addBusy by remember { mutableStateOf(false) }
+var addMessage by remember { mutableStateOf<String?>(null) }
+var addJob by remember { mutableStateOf<Job?>(null) }
     var removeTarget by remember { mutableStateOf<DshPluginBundle?>(null) }
-    var removeBusy by remember { mutableStateOf(false) }
-    var removeMessage by remember { mutableStateOf<String?>(null) }
+var removeBusy by remember { mutableStateOf(false) }
+var removeMessage by remember { mutableStateOf<String?>(null) }
+var removeJob by remember { mutableStateOf<Job?>(null) }
     var helpOpen by remember { mutableStateOf(false) }
     val pluginScope = rememberCoroutineScope()
     if (helpOpen) {
@@ -332,7 +335,7 @@ fun PluginsContent(
         if (addBusy) return
         addBusy = true
         addMessage = null
-        pluginScope.launch {
+        addJob = pluginScope.launch {
             try {
                 val result = DshApiClient(conn).pluginInstallBundle(
                     spec,
@@ -361,6 +364,7 @@ fun PluginsContent(
                 Log.w("DshPlugins", "installBundle failed: ${t.javaClass.simpleName}: ${t.message}")
             } finally {
                 addBusy = false
+                addJob = null
             }
         }
     }
@@ -373,7 +377,7 @@ fun PluginsContent(
         if (removeBusy) return
         removeBusy = true
         removeMessage = null
-        pluginScope.launch {
+        removeJob = pluginScope.launch {
             try {
                 val result = DshApiClient(conn).pluginRemoveBundle(bundle.name)
                 Log.i("DshPlugins", "removeBundle returned name=${bundle.name} value=${result.toString().take(1200)}")
@@ -395,6 +399,7 @@ fun PluginsContent(
                 Log.w("DshPlugins", "removeBundle failed: ${t.javaClass.simpleName}: ${t.message}")
             } finally {
                 removeBusy = false
+                removeJob = null
             }
         }
     }
@@ -579,13 +584,27 @@ fun PluginsContent(
             onApprovedBuildsChange = { addApproved = it },
             busy = addBusy,
             message = addMessage,
-            onDismiss = { if (!addBusy) addOpen = false },
+            onDismiss = {
+                if (addBusy) {
+                    addMessage = "已取消安装。"
+                    addJob?.cancel()
+                } else {
+                    addOpen = false
+                }
+            },
             onConfirm = { installBundle() },
         )
     }
     val removing = removeTarget
     if (removing != null) {
-        Dialog(onDismissRequest = { if (!removeBusy) removeTarget = null }) {
+        Dialog(onDismissRequest = {
+            if (removeBusy) {
+                removeMessage = "已取消移除。"
+                removeJob?.cancel()
+            } else {
+                removeTarget = null
+            }
+        }) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -605,8 +624,17 @@ fun PluginsContent(
                 }
                 Spacer(Modifier.height(12.dp))
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                    Box(Modifier.clip(RoundedCornerShape(10.dp)).clickable(enabled = !removeBusy) { removeTarget = null }.padding(10.dp)) {
-                        Text(if (removeBusy) "移除中…" else "取消", color = DshColors.labelSecondary, fontSize = 13.sp, lineHeight = 20.sp)
+                    Box(
+                        Modifier.clip(RoundedCornerShape(10.dp)).clickable {
+                            if (removeBusy) {
+                                removeMessage = "已取消移除。"
+                                removeJob?.cancel()
+                            } else {
+                                removeTarget = null
+                            }
+                        }.padding(10.dp),
+                    ) {
+                        Text(if (removeBusy) "取消移除" else "取消", color = DshColors.labelSecondary, fontSize = 13.sp, lineHeight = 20.sp)
                     }
                     Spacer(Modifier.width(8.dp))
                     Box(
@@ -641,7 +669,7 @@ private fun PluginInstallDialog(
     onDismiss: () -> Unit,
     onConfirm: () -> Unit,
 ) {
-    Dialog(onDismissRequest = { if (!busy) onDismiss() }) {
+    Dialog(onDismissRequest = { onDismiss() }) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -792,8 +820,8 @@ private fun PluginInstallDialog(
             }
             Spacer(Modifier.height(4.dp))
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                Box(Modifier.clip(RoundedCornerShape(10.dp)).clickable(enabled = !busy, onClick = onDismiss).padding(10.dp)) {
-                    Text(if (busy) "安装中…" else "取消", color = DshColors.labelSecondary, fontSize = 13.sp, lineHeight = 20.sp)
+                Box(Modifier.clip(RoundedCornerShape(10.dp)).clickable(onClick = onDismiss).padding(10.dp)) {
+                    Text(if (busy) "取消安装" else "取消", color = DshColors.labelSecondary, fontSize = 13.sp, lineHeight = 20.sp)
                 }
                 Spacer(Modifier.width(8.dp))
                 Box(

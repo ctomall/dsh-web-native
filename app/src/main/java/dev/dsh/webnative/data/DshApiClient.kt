@@ -2,8 +2,12 @@ package dev.dsh.webnative.data
 
 import android.util.Base64
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
@@ -13,6 +17,19 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.net.URLEncoder
 import java.util.UUID
+
+/**
+ * HttpURLConnection's blocking reads ignore coroutine cancellation. Watch the
+ * calling Job's cancelling state on an independent scope so we can disconnect
+ * the socket promptly, not only after the blocked call eventually returns.
+ */
+private fun watchHttpCancellation(job: kotlinx.coroutines.Job?, disconnect: () -> Unit): kotlinx.coroutines.Job? {
+    if (job == null) return null
+    return CoroutineScope(Dispatchers.IO + SupervisorJob()).launch {
+        while (job.isActive) delay(25)
+        if (job.isCancelled) runCatching { disconnect() }
+    }
+}
 
 /**
  * Minimal native client for the DSH Web host.
@@ -204,7 +221,7 @@ class DshApiClient(private val connection: DshConnection) {
             Base64.decode(encoded, Base64.DEFAULT)
         }
 
-    private fun rpc(method: String, args: JSONObject, readTimeoutMs: Int = 15_000): JSONObject {
+    private suspend fun rpc(method: String, args: JSONObject, readTimeoutMs: Int = 15_000): JSONObject {
         val result = rpcResult(method, args, readTimeoutMs)
         if (!result.optBoolean("ok", false)) {
             throw IOException("DSH error: ${result.opt("error")?.toString() ?: result.toString().take(200)}")
@@ -213,7 +230,7 @@ class DshApiClient(private val connection: DshConnection) {
     }
 
     /** Same as rpc, but returns the whole `result` object so array-valued results can be read. */
-    private fun rpcResult(method: String, args: JSONObject, readTimeoutMs: Int = 15_000): JSONObject {
+    private suspend fun rpcResult(method: String, args: JSONObject, readTimeoutMs: Int = 15_000): JSONObject {
         val endpoint = URL(connection.baseUrl.trimEnd('/') + "/api/" + method)
         val conn = (endpoint.openConnection() as HttpURLConnection).apply {
             requestMethod = "POST"
@@ -224,6 +241,7 @@ class DshApiClient(private val connection: DshConnection) {
             setRequestProperty("Accept", "application/json")
             setRequestProperty("Cookie", connection.cookie)
         }
+        val cancelWatcher = watchHttpCancellation(currentCoroutineContext()[kotlinx.coroutines.Job]) { conn.disconnect() }
         try {
             val request = JSONObject()
                 .put("type", "client-request")
@@ -244,7 +262,11 @@ class DshApiClient(private val connection: DshConnection) {
             val envelope = JSONObject(text)
             val result = envelope.optJSONObject("result") ?: throw IOException("DSH response missing result")
             return result
+        } catch (t: Throwable) {
+            currentCoroutineContext().ensureActive()
+            throw t
         } finally {
+            cancelWatcher?.cancel()
             conn.disconnect()
         }
     }
@@ -869,9 +891,7 @@ class DshApiClient(private val connection: DshConnection) {
             setRequestProperty("Cookie", connection.cookie)
             if (contentLength >= 0) setFixedLengthStreamingMode(contentLength) else setChunkedStreamingMode(65_536)
         }
-        val disconnectOnCancel = currentCoroutineContext()[kotlinx.coroutines.Job]?.invokeOnCompletion { cause ->
-            if (cause is kotlinx.coroutines.CancellationException) runCatching { conn.disconnect() }
-        }
+        val cancelWatcher = watchHttpCancellation(currentCoroutineContext()[kotlinx.coroutines.Job]) { conn.disconnect() }
         try {
             conn.outputStream.use { out ->
                 val buffer = ByteArray(65_536)
@@ -943,7 +963,7 @@ class DshApiClient(private val connection: DshConnection) {
             currentCoroutineContext().ensureActive()
             throw t
         } finally {
-            disconnectOnCancel?.dispose()
+            cancelWatcher?.cancel()
             conn.disconnect()
         }
     }
@@ -980,9 +1000,7 @@ class DshApiClient(private val connection: DshConnection) {
             setRequestProperty("Accept", "application/x-ndjson")
             setRequestProperty("Cookie", connection.cookie)
         }
-        val disconnectOnCancel = currentCoroutineContext()[kotlinx.coroutines.Job]?.invokeOnCompletion { cause ->
-            if (cause is kotlinx.coroutines.CancellationException) runCatching { conn.disconnect() }
-        }
+        val cancelWatcher = watchHttpCancellation(currentCoroutineContext()[kotlinx.coroutines.Job]) { conn.disconnect() }
         try {
             conn.outputStream.use { it.write(payload.toString().toByteArray(Charsets.UTF_8)) }
             val code = conn.responseCode
@@ -1046,7 +1064,7 @@ class DshApiClient(private val connection: DshConnection) {
             currentCoroutineContext().ensureActive()
             throw t
         } finally {
-            disconnectOnCancel?.dispose()
+            cancelWatcher?.cancel()
             conn.disconnect()
         }
     }

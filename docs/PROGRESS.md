@@ -5771,3 +5771,10 @@
 
 - WorkspaceAndSessions空态加accent「清除筛选」Text按钮，clickable activeWorkspace?.let(onWorkspaceClick)；仅过滤后无会话且query blank时显示，不清workspace选择。
 - 真机安装含改动debug→侧栏点Ctomall→dump提示+清除筛选CLICK@[42,1563][193,1689]；tap→提示消失列表恢复OK等；截图sidebar-workspace-filter-clear-1080.png；重启OK；ui-smoke16 PASS。101单测/assemble/lint；更新SIDEBAR-WORKSPACE-FILTER/README/CHANGELOG；v0.453.0（versionCode 454）已发布：workflow run `50986155347` 成功；latest manifest 0.453.0（code 454，size 11919542，sha256 808a02f6…）；bump。
+## 2026-12-22 · 第 343 轮（第 456 轮）— 插件安装/移除等待中取消（v0.454.0）
+
+### 本轮完成
+
+- DshApiClient：rpc/rpcResult改suspend；新增watchHttpCancellation独立IO+SupervisorJob每25ms检查job.isActive，isCancelled则disconnect；catch ensureActive。3处HTTP（archive/account/rpc）改用watcher；原import设备取消测试此前通过。
+- PluginsContent：addJob/removeJob持有launch；busy时安装对话框「取消安装」可点，Dialog onDismiss busy取消并设addMessage已取消安装；移除对话框busy「取消移除」/遮罩同cancel；CancellationException原样rethrow，finally清busy/job。
+- 真机：不存在包dsh-cancel-probe…→同一device shell input tap安装＋sleep0.7＋tap取消→0.45s后dump已取消安装。按钮恢复取消/安装；logcat无installBundle returned（晚到结果未处理）；截图plugin-install-cancelled-1080.png；重启OK；101单测/assemble/lint；ui-smoke16 PASS。未验证移除中途取消；不保证Host pnpm停止；新增PLUGIN-CANCEL.md+README链接；v0.454.0（versionCode 455）bump。
