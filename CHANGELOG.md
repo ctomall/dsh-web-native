@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.461.0 — 2026-12-22
+
+- 侧栏搜索：query非空、加载结束且shownSessions为空时显示「没有匹配的会话」+「清除搜索」；真机无匹配zzzz查询dump空态、点清除输入清空/列表恢复+截图；ui-smoke16 PASS。
+
 ## v0.460.0 — 2026-12-22
 
 - 侧栏工作区筛选：选中工作区后常驻显示「工作区筛选：name」+可点「清除」，即使有匹配子集也可一键清过滤且保留新任务工作区；真机default-workspace chip/清除+截图；ui-smoke16 PASS。

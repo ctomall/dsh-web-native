@@ -5814,3 +5814,9 @@
 
 - SidebarDrawer WorkspaceHeader下新增 workspaceFilter!=null 时Row：labelTertiary 11sp「工作区筛选：name」maxLines1 weight1 + accent「清除」clickable设workspaceFilter=null；空态清除仍保留；不清selectedWorkspace不调Host。
 - 真机装含改动debug→点default-workspace→dump筛选条@[47,713][585,744]/清除CLICK@[585,671][711,744]，下方子集；截图sidebar-workspace-filter-chip-1080.png；tap清除→条消失，会话行回到OK@[110,1651]；重启OK；106单测/assemble/lint；ui-smoke16 PASS。更新SIDEBAR-WORKSPACE-FILTER/README/CHANGELOG；v0.460.0（versionCode 461）已发布：workflow run `50998618259` 成功；latest manifest 0.460.0（code 461，size 11919538，sha256 eb9cf09a…）；bump。
+## 2026-12-22 · 第 350 轮（第 463 轮）— 侧栏搜索无结果空态（v0.461.0）
+
+### 本轮完成
+
+- SidebarDrawer搜索状态提示后新增条件Row（searchOpen&&query非空&&!searchLoading&&shownSessions空）：「没有匹配的会话」labelTertiary11sp + accent「清除搜索」clickable query=""（保留搜索打开）。可与内容搜索不可用提示共存。
+- 真机安装含改动debug→侧栏搜索icon[483,635]→输入zzzz-no-such-session-xyz等3s→dump内容搜索不可用/没有匹配的会话@[47,765][549,796]/清除搜索CLICK@[549,723][688,796]；截图sidebar-search-no-results-1080.png；tap清除→EditText空、空态消失、工作区列表恢复；重启OK；106单测/assemble/lint；ui-smoke16 PASS。新增SIDEBAR-SEARCH-EMPTY.md+README链接；v0.461.0（versionCode 462）bump。

@@ -286,6 +286,30 @@ fun SidebarDrawer(
                 modifier = Modifier.padding(start = 10.dp, end = 10.dp, top = 2.dp, bottom = 2.dp),
             )
         }
+        if (searchOpen && query.isNotBlank() && !searchLoading && shownSessions.isEmpty()) {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(start = 10.dp, end = 10.dp, top = 2.dp, bottom = 2.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    "没有匹配的会话",
+                    color = DshColors.labelTertiary,
+                    fontSize = 11.sp,
+                    lineHeight = 16.sp,
+                    modifier = Modifier.weight(1f),
+                )
+                Text(
+                    "清除搜索",
+                    color = DshColors.accent,
+                    fontSize = 11.sp,
+                    lineHeight = 16.sp,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(6.dp))
+                        .clickable { query = "" }
+                        .padding(horizontal = 4.dp, vertical = 2.dp),
+                )
+            }
+        }
         WorkspaceAndSessions(
             modifier = Modifier.weight(1f).fillMaxWidth(),
             sessions = shownSessions,
