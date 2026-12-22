@@ -5893,3 +5893,9 @@
 
 - 新增SpreadsheetRef.xlsxSkippedRowsMarker(previous,current)：gap>0返回「…（跳过 N 个空行）…」；XLSX sheet解析记row@r或缺省last+1、lastEmittedRow，在row内容前插入标记行，rowCount/200上限仍按实际row。新1条SpreadsheetRefTest总118→119。
 - 真机openpyxl xlsxrowgapprobe A1=row1/A4=row4/A7=row7→右栏打开dump「row1」「…（跳过 2 个空行）…」「row4」「…（跳过 2 个空行）…」「row7」；截图xlsx-skipped-rows-1080.png；删probe重启OK；119单测/assemble/lint；ui-smoke16 PASS。新增XLSX-ROW-GAPS.md+README链接；v0.473.0（versionCode 474）已发布：workflow run `51048409479` 成功；latest manifest 0.473.0（code 474，size 11935926，sha256 8e538b1a…）；bump。
+## 2026-12-22 · 第 363 轮（第 476 轮）— 会话默认权限静态说明 Dialog（v0.474.0）
+
+### 本轮完成
+
+- 会话默认权限PreferenceRow原无options→SettingsDropdown默认空onClick；新增infoTitle/infoMessage无options分支Dialog，正文固定展示尚未绑定Host默认权限不可在此修改+新会话实际权限用聊天输入框权限菜单+知道了关闭。其它选项菜单不变；未实现真正默认权限编辑。
+- 真机安装含改动debug→设置通用→dump会话偏好/会话默认权限@[84,1995]工作区内修改@[671,2022]→tap[780,2050]→dump标题/正文/知道了@[762,1340]；截图settings-session-default-permission-info-1080.png；点知道了重启OK；119单测/assemble/lint；ui-smoke16 PASS。新增SESSION-DEFAULT-PERMISSION-INFO.md+README链接；v0.474.0（versionCode475）bump。

@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.474.0 — 2026-12-22
+
+- 设置会话默认权限行不再no-op：点击「工作区内修改」打开只读说明（固定展示未绑定Host默认权限，不能在此修改，实际权限用输入框旁菜单），知道了关闭；真机dump文案+截图；119单测不变，ui-smoke16 PASS。
+
 ## v0.473.0 — 2026-12-22
 
 - XLSX预览：读row@r并记录lastEmittedRow，缺失空行用「…（跳过 N 个空行）…」标记替代无提示压缩；xlsxSkippedRowsMarker+1单测总118→119；真机A1/A4/A7→标记各2空行+截图；ui-smoke16 PASS。

@@ -1291,6 +1291,8 @@ private fun PreferencesCard(
             "选择新会话的默认权限模式",
             "工作区内修改",
             138.dp,
+            infoTitle = "会话默认权限",
+            infoMessage = "这一行目前是固定展示，尚未绑定 Host 的默认权限设置，不能在这个下拉框中修改。新建会话的实际权限请在聊天输入框旁的权限菜单选择。",
         )
         SettingsDivider()
         PreferenceRow(
@@ -1360,6 +1362,8 @@ private fun PreferenceRow(
     valueWidth: Dp,
     options: List<DshOptionChoice>? = null,
     onOptionSelect: ((String) -> Unit)? = null,
+    infoTitle: String? = null,
+    infoMessage: String? = null,
 ) {
     Row(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 16.dp),
@@ -1391,7 +1395,40 @@ private fun PreferenceRow(
                 }
             }
         } else {
-            SettingsDropdown(value, valueWidth)
+            var infoOpen by remember { mutableStateOf(false) }
+            Box {
+                SettingsDropdown(value, valueWidth, onClick = { if (infoMessage != null) infoOpen = true })
+                if (infoOpen && infoMessage != null) {
+                    Dialog(onDismissRequest = { infoOpen = false }) {
+                        Column(
+                            modifier = Modifier
+                                .width(310.dp)
+                                .clip(RoundedCornerShape(18.dp))
+                                .background(DshColors.bgLayer1)
+                                .border(1.dp, DshColors.borderL3, RoundedCornerShape(18.dp))
+                                .padding(16.dp),
+                        ) {
+                            Text(infoTitle.orEmpty(), color = DshColors.labelPrimary, fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.Medium)
+                            Spacer(Modifier.height(8.dp))
+                            Text(infoMessage, color = DshColors.labelSecondary, fontSize = 13.sp, lineHeight = 20.sp)
+                            Spacer(Modifier.height(12.dp))
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                                Box(
+                                    modifier = Modifier
+                                        .height(32.dp)
+                                        .clip(RoundedCornerShape(10.dp))
+                                        .background(DshColors.bgLayer2)
+                                        .clickable { infoOpen = false }
+                                        .padding(horizontal = 14.dp),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    Text("知道了", color = DshColors.labelPrimary, fontSize = 13.sp, lineHeight = 18.sp)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }
