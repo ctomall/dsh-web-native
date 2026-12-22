@@ -5740,3 +5740,9 @@
 
 - tiledGray helper新增bitDepth8/16：16-bit每tile每样本2字节小端、tileByteCounts*2、predictor2 16-bit差值mod65536编码（padding0参与）。
 - 新decodesSixteenBitTiledGrayscaleWithPredictor（3×2/2×1 4块，值0x0a00..0x3c00→ARGB高8位0a..3c），总100→101；仅测试代码/文档；testDebugUnitTest(101)/assembleDebug/lintDebug通过；更新TIFF-PREVIEW/README/CHANGELOG；v0.448.0（versionCode 449）已发布：workflow run `50978319867` 成功；latest manifest 0.448.0（code 449，size 11919542，sha256 c30443d8…）；bump。无新真机/UI smoke。
+## 2026-12-22 · 第 338 轮（第 451 轮）— 工作区过滤空态提示（v0.449.0）
+
+### 本轮完成
+
+- WorkspaceAndSessions新增workspaceFilteredEmpty；SidebarDrawer传workspaceFilter!=null && workspaceScopedRows.isEmpty() && query.isBlank；显示「该工作区内没有会话。再次点击该工作区可清除筛选。」；query不空时不误示。
+- 真机安装含改动debug→侧栏点Ctomall→dump空态文本，截图sidebar-workspace-filter-empty-1080.png；再点恢复列表提示消失；重启OK；ui-smoke16 PASS。101单测/assemble/lint通过；更新SIDEBAR-WORKSPACE-FILTER/README/CHANGELOG；v0.449.0（versionCode 450）bump。

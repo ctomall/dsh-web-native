@@ -16,3 +16,10 @@
 - 再次点击同一行仅清除过滤，不改变当前新任务工作区（保留已选目标）；`createNewChat(null)` 仍按 `workspaceTitle ?: ui.selectedWorkspace` → workspacePaths → cwd 发送，因此下一次点「新会话」会尝试用该工作区路径。
 - 真机：安装含改动 debug→侧栏点 Ctomall @[103,1289]→会话列表为空（过滤生效），logcat `sidebar workspace selected: Ctomall`；再次点同一行过滤清除，列表恢复；重启后回默认 OK。未实际点新会话创建（避免留下合成会话），所以新任务是按代码路径与已选状态/日志验证，未做实际 cwd 真机创建。
 - 100 单测、assembleDebug、lintDebug 通过；`node tools\ui-smoke.mjs` → 16 PASS行/exit0；无新增单测/截图。
+## v0.449.0 第 338 轮：空工作区过滤空态提示
+
+- 之前过滤到无会话时工作区下方完全空白；现在 `WorkspaceAndSessions` 新增 `workspaceFilteredEmpty`；SidebarDrawer 传 `workspaceFilter != null && workspaceScopedRows.isEmpty() && query.isBlank()` 时显示：
+  `该工作区内没有会话。再次点击该工作区可清除筛选。`（12sp labelTertiary，padding start/end12 top12 bottom4）。
+- 搜索有 query 时不显示该提示（避免把搜索无结果误称工作区为空）；非空工作区仍正常显示子集。
+- 真机：安装含改动 debug→侧栏点 Ctomall @[103,1289]→dump 空态提示文本；截图 `docs/reference/android-screens/sidebar-workspace-filter-empty-1080.png`；再次点 Ctomall→提示消失、会话列表恢复；重启回 OK。
+- 101 单测、assembleDebug、lintDebug 通过；`node tools\ui-smoke.mjs` → 16 PASS行/exit0；无新增单测/应用数据变更。

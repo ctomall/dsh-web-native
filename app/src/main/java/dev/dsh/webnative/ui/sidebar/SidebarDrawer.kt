@@ -277,6 +277,7 @@ fun SidebarDrawer(
             onWorkspaceMenu = { name -> workspaceMenuTarget = name; workspaceMoveError = null },
             onWorkspaceNewChat = onWorkspaceNewChat,
             activeWorkspace = workspaceFilter,
+            workspaceFilteredEmpty = workspaceFilter != null && workspaceScopedRows.isEmpty() && query.isBlank(),
             onWorkspaceClick = { name ->
                 val next = if (workspaceFilter == name) null else name
                 workspaceFilter = next
@@ -1011,6 +1012,7 @@ private fun WorkspaceAndSessions(
     onWorkspaceMenu: (String) -> Unit = {},
     onWorkspaceNewChat: (String) -> Unit = {},
     activeWorkspace: String? = null,
+    workspaceFilteredEmpty: Boolean = false,
     onWorkspaceClick: (String) -> Unit = {},
 ) {
     val pinnedSet = pinnedSessionIds.toSet()
@@ -1025,6 +1027,15 @@ private fun WorkspaceAndSessions(
                 onClick = { onWorkspaceClick(name) },
                 onMenu = { onWorkspaceMenu(name) },
                 onNewChat = { onWorkspaceNewChat(name) },
+            )
+        }
+        if (workspaceFilteredEmpty) {
+            Text(
+                "该工作区内没有会话。再次点击该工作区可清除筛选。",
+                color = DshColors.labelTertiary,
+                fontSize = 12.sp,
+                lineHeight = 18.sp,
+                modifier = Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = 4.dp),
             )
         }
         sessions.forEach { item ->
