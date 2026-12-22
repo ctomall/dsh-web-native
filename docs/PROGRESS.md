@@ -5778,3 +5778,9 @@
 - DshApiClient：rpc/rpcResult改suspend；新增watchHttpCancellation独立IO+SupervisorJob每25ms检查job.isActive，isCancelled则disconnect；catch ensureActive。3处HTTP（archive/account/rpc）改用watcher；原import设备取消测试此前通过。
 - PluginsContent：addJob/removeJob持有launch；busy时安装对话框「取消安装」可点，Dialog onDismiss busy取消并设addMessage已取消安装；移除对话框busy「取消移除」/遮罩同cancel；CancellationException原样rethrow，finally清busy/job。
 - 真机：不存在包dsh-cancel-probe…→同一device shell input tap安装＋sleep0.7＋tap取消→0.45s后dump已取消安装。按钮恢复取消/安装；logcat无installBundle returned（晚到结果未处理）；截图plugin-install-cancelled-1080.png；重启OK；101单测/assemble/lint；ui-smoke16 PASS。未验证移除中途取消；不保证Host pnpm停止；新增PLUGIN-CANCEL.md+README链接；v0.454.0（versionCode 455）已发布：workflow run `50988219510` 成功；latest manifest 0.454.0（code 455，size 11919542，sha256 c8af087f…）；bump。
+## 2026-12-22 · 第 344 轮（第 457 轮）— HTTP取消监控器单测（v0.455.0）
+
+### 本轮完成
+
+- watchHttpCancellation private→internal；新增DshHttpCancellationTest2条：active60ms不回调→cancel后withTimeout1000回调disconnect并join；normal complete后watcher结束不回调。首次JUnit initializationError：runBlocking表达式返回Unit?→显式:Unit修复。
+- 总101→103；testDebugUnitTest(103)/assembleDebug/lintDebug通过；仅可见性/测试/文档，无应用行为；无新真机/UI smoke；更新PLUGIN-CANCEL/README/CHANGELOG；v0.455.0（versionCode 456）bump。

@@ -23,7 +23,7 @@ import java.util.UUID
  * calling Job's cancelling state on an independent scope so we can disconnect
  * the socket promptly, not only after the blocked call eventually returns.
  */
-private fun watchHttpCancellation(job: kotlinx.coroutines.Job?, disconnect: () -> Unit): kotlinx.coroutines.Job? {
+internal fun watchHttpCancellation(job: kotlinx.coroutines.Job?, disconnect: () -> Unit): kotlinx.coroutines.Job? {
     if (job == null) return null
     return CoroutineScope(Dispatchers.IO + SupervisorJob()).launch {
         while (job.isActive) delay(25)

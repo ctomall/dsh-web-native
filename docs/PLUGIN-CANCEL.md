@@ -1,4 +1,4 @@
-# 插件安装/移除等待中取消（v0.454.0，第 343/456 轮）
+﻿# 插件安装/移除等待中取消（v0.454.0，第 343/456 轮）
 
 ## 改动
 
@@ -17,3 +17,9 @@
 - 约 0.45s 后 dump：`已取消安装。`，按钮已恢复为「取消 / 安装」（busy已清）；logcat 没有 `installBundle returned` 行（该结果未被处理，RPC阻塞被断开后走取消）。截图 `docs/reference/android-screens/plugin-install-cancelled-1080.png`。
 - 重启回 OK；`node tools\ui-smoke.mjs` →16 PASS行/exit0；101单测、assembleDebug、lintDebug通过（无新增单测，纯 socket/协程集成用真机验证）。
 - 未验证移除中途取消的同样时序（UI/缓存路径复用安装 Job 模式）；未重测本次 watcher 改动后的 ZIP/账号导入取消（此前 v0.417 已用旧机制真机验证上传取消）。
+## v0.455.0 第 344 轮：取消监控器单元测试
+
+- `watchHttpCancellation` 从 private 改 internal（仅测试可见）；新增 `DshHttpCancellationTest`（JUnit4，方法显式 `: Unit` 避免 Kotlin `runBlocking` 表达式返回类型不是 void 导致 initializationError）：
+  1. `watcherDisconnectsPromptlyWhenTheCallingJobIsCancelled`：Job 先保持 active 60ms 时未回调；cancel 后 `withTimeout(1000)` 等待 disconnect 回调并 join watcher 成功；验证取消状态（isActive false）即触发、不是最终 completion 才触发。
+  2. `watcherDoesNotDisconnectAfterNormalCompletion`：Job.complete() 后 watcher结束且等待60ms回调计数仍0。
+- 总单测 **101→103**；首次运行因测试方法返回 Unit? 初始化失败，显式声明返回类型后通过。testDebugUnitTest(103)/assembleDebug/lintDebug通过；无应用行为改动/无新真机截图（上轮 watcher 在 v0.454.0 构建中已真机验证安装途中取消）。
