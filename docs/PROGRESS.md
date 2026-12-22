@@ -6136,3 +6136,9 @@
 
 - workbook sheet解析加hiddenSheets，state hidden/veryHidden（忽略大小写）→标题——工作表 name（隐藏）——，文本仍输出；其它解析不变。
 - openpyxl Visible/Secret hidden→XML state=hidden确认→安装含改动debug右栏dump Visible Shown + Secret（隐藏） Hidden value；截图xlsx-hidden-sheet-1080.png；删probe重启OK；126单测/assemble/lint；ui-smoke16 PASS。新增XLSX-HIDDEN-SHEETS.md+README链接；v0.513.0（versionCode 514）已发布：workflow run `51157970741` 成功；latest manifest 0.513.0（code 514，size 11952306，sha256 221e6a85…）；bump。
+## 2026-12-23 · 第 403 轮（第 516 轮）— DOCX 超链接目标预览（v0.514.0）
+
+### 本轮完成
+
+- DOCX ZIP收集word/_rels/document.xml.rels，/hyperlink Id→Target；主parser hyperlink START取r:id+anchor并记hyperlinkText跟随t/tab/br，END映射target/回退#anchor加入documentHyperlinks，正文后追加——超链接——文本：target；无链接不变；异常rels忽略。
+- python-docx/ OxmlElement+part.relate_to构造Example docs外链与Jump to section anchor bookmark1→安装含改动debug右栏dump正文+——超链接——两行正确；截图docx-hyperlinks-preview-1080.png；删probe重启OK；126单测/assemble/lint；ui-smoke16 PASS。新增DOCX-HYPERLINKS.md+README链接；v0.514.0（versionCode515）bump。

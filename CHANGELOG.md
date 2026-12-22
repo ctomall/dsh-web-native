@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.514.0 — 2026-12-23
+
+- DOCX超链接：ZIP收集document rels，解析/hyperlink Id→Target；主文档hyperlink取r:id/w:anchor与内文text，正文后追加「—— 超链接 ——」Example docs：https://example.org/docs / Jump to section：#bookmark1；真机Oxml构造外链/内链dump正确+截图docx-hyperlinks-preview-1080；126单测/lint，ui-smoke16 PASS。
+
 ## v0.513.0 — 2026-12-23
 
 - XLSX隐藏工作表：workbook sheet/@state hidden/veryHidden计入hiddenSheets，标题追「（隐藏）」，文本仍输出；真机openpyxl Visible/Secret hidden→dump Secret（隐藏）+Hidden value+截图xlsx-hidden-sheet-1080；126单测/lint，ui-smoke16 PASS。

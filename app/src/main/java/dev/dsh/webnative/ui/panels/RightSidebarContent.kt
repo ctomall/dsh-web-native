@@ -777,6 +777,7 @@ private fun WorkspaceFilePreview(
                 var commentsBytes: ByteArray? = null
                 var footnotesBytes: ByteArray? = null
                 var endnotesBytes: ByteArray? = null
+                var documentRelsBytes: ByteArray? = null
                 val headerParts = mutableListOf<Pair<String, ByteArray>>()
                 val footerParts = mutableListOf<Pair<String, ByteArray>>()
                 ZipInputStream(ByteArrayInputStream(file.data)).use { zip ->
@@ -788,6 +789,7 @@ private fun WorkspaceFilePreview(
                             "word/comments.xml" -> commentsBytes = zip.readBytes()
                             "word/footnotes.xml" -> footnotesBytes = zip.readBytes()
                             "word/endnotes.xml" -> endnotesBytes = zip.readBytes()
+                            "word/_rels/document.xml.rels" -> documentRelsBytes = zip.readBytes()
                             else -> when {
                                 Regex("word/header\\d+\\.xml").matches(entryName) ->
                                     headerParts.add(entryName to zip.readBytes())
@@ -802,6 +804,32 @@ private fun WorkspaceFilePreview(
                 parser.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, false)
                 parser.setInput(ByteArrayInputStream(documentBytes), "UTF-8")
                 val extracted = StringBuilder()
+                val documentHyperlinks = mutableListOf<Pair<String, String>>()
+                val documentHyperlinkTargets = mutableMapOf<String, String>()
+                if (documentRelsBytes != null) {
+                    try {
+                        val relParser = Xml.newPullParser()
+                        relParser.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, false)
+                        relParser.setInput(ByteArrayInputStream(documentRelsBytes), "UTF-8")
+                        var relEvent = relParser.eventType
+                        while (relEvent != XmlPullParser.END_DOCUMENT) {
+                            if (relEvent == XmlPullParser.START_TAG && relParser.name?.substringAfter(':') == "Relationship") {
+                                val type = relParser.getAttributeValue(null, "Type").orEmpty()
+                                val id = relParser.getAttributeValue(null, "Id")
+                                val target = relParser.getAttributeValue(null, "Target")
+                                if (type.endsWith("/hyperlink") && !id.isNullOrBlank() && !target.isNullOrBlank()) {
+                                    documentHyperlinkTargets[id] = target
+                                }
+                            }
+                            relEvent = relParser.next()
+                        }
+                    } catch (_: Throwable) {
+                        // Broken optional document relationships only omit link targets.
+                    }
+                }
+                var activeHyperlinkId = ""
+                var activeHyperlinkAnchor = ""
+                var hyperlinkText: StringBuilder? = null
                 var event = parser.eventType
                 var tableDepth = 0
                 var rowCells: MutableList<String>? = null
@@ -816,7 +844,22 @@ private fun WorkspaceFilePreview(
                                 val text = parser.nextText()
                                 if (tableDepth == 1 && cellText != null) cellText?.append(text)
                                 else extracted.append(text)
+                                hyperlinkText?.append(text)
                                 event = parser.eventType
+                            }
+                            "hyperlink" -> {
+                                activeHyperlinkId = ""
+                                activeHyperlinkAnchor = ""
+                                for (index in 0 until parser.attributeCount) {
+                                    val attrName = parser.getAttributeName(index) ?: continue
+                                    if (attrName == "r:id" || (attrName != "id" && attrName.endsWith(":id"))) {
+                                        activeHyperlinkId = parser.getAttributeValue(index).orEmpty()
+                                    }
+                                    if (attrName == "anchor" || attrName.endsWith(":anchor")) {
+                                        activeHyperlinkAnchor = parser.getAttributeValue(index).orEmpty()
+                                    }
+                                }
+                                hyperlinkText = StringBuilder()
                             }
                             "footnoteReference", "endnoteReference" -> {
                                 var noteRefId = ""
@@ -848,8 +891,14 @@ private fun WorkspaceFilePreview(
                                     else extracted.append(marker)
                                 }
                             }
-                            "tab" -> if (tableDepth == 1 && cellText != null) cellText?.append('\t') else extracted.append('\t')
-                            "br", "cr" -> if (tableDepth == 1 && cellText != null) cellText?.append('\n') else extracted.append('\n')
+                            "tab" -> {
+                                if (tableDepth == 1 && cellText != null) cellText?.append('\t') else extracted.append('\t')
+                                hyperlinkText?.append('\t')
+                            }
+                            "br", "cr" -> {
+                                if (tableDepth == 1 && cellText != null) cellText?.append('\n') else extracted.append('\n')
+                                hyperlinkText?.append('\n')
+                            }
                         }
                     } else if (event == XmlPullParser.END_TAG) {
                         when (parser.name.substringAfter(':')) {
@@ -870,9 +919,28 @@ private fun WorkspaceFilePreview(
                             "tbl" -> {
                                 tableDepth = (tableDepth - 1).coerceAtLeast(0)
                             }
+                            "hyperlink" -> {
+                                val text = hyperlinkText?.toString().orEmpty().trim()
+                                val target = documentHyperlinkTargets[activeHyperlinkId]
+                                    ?: activeHyperlinkAnchor.takeIf { it.isNotBlank() }?.let { if (it.startsWith("#")) it else "#$it" }
+                                if (text.isNotBlank() && !target.isNullOrBlank()) {
+                                    documentHyperlinks.add(text to target)
+                                }
+                                hyperlinkText = null
+                                activeHyperlinkId = ""
+                                activeHyperlinkAnchor = ""
+                            }
                         }
                     }
                     event = parser.next()
+                }
+                if (documentHyperlinks.isNotEmpty()) {
+                    val base = extracted.toString().trimEnd('\n')
+                    extracted.setLength(0)
+                    extracted.append(base).append("\n\n—— 超链接 ——\n")
+                    documentHyperlinks.forEach { (text, target) ->
+                        extracted.append(text).append("：").append(target).append('\n')
+                    }
                 }
                 if (commentsBytes != null) {
                     val mainText = extracted.toString().trimEnd('\n')
