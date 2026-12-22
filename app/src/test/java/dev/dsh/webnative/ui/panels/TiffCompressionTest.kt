@@ -23,9 +23,11 @@ class TiffCompressionTest {
         colorMap: ShortArray? = null,
         extraSamples: Int? = null,
         bitDepth: Int = 8,
+        sampleFormat: Int? = null,
     ): ByteArray {
         val entries = 9 + (if (predictor == 1) 0 else 1) + (if (orientation == null) 0 else 1) +
-            (if (colorMap == null) 0 else 1) + (if (extraSamples == null) 0 else 1)
+            (if (colorMap == null) 0 else 1) + (if (extraSamples == null) 0 else 1) +
+            (if (sampleFormat == null) 0 else 1)
         val bitsOffset = 8 + 2 + entries * 12 + 4
         val colorMapOffset = bitsOffset + samples * 2
         val stripOffset = if (colorMap == null) bitsOffset + 8 else colorMapOffset + colorMap.size * 2
@@ -52,6 +54,7 @@ class TiffCompressionTest {
         if (predictor != 1) shortEntry(317, predictor)
         if (orientation != null) shortEntry(274, orientation)
         if (extraSamples != null) shortEntry(338, extraSamples)
+        if (sampleFormat != null) shortEntry(339, sampleFormat)
         b.putInt(0)
         b.position(bitsOffset); repeat(samples) { b.putShort(bitDepth.toShort()) }
         if (colorMap != null) {
@@ -266,6 +269,23 @@ class TiffCompressionTest {
                 0xff282828.toInt(), 0xff323232.toInt(), 0xff3c3c3c.toInt()),
             image.pixels,
         )
+    }
+
+    @Test
+    fun decodesThirtyTwoBitFloatGrayscaleAndRgb() {
+        val gray = ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putFloat(0f).putFloat(1f).array()
+        val grayImage = decodeTiffArgb(
+            tiff(1, gray, width = 2, samples = 1, photometric = 1, bitDepth = 32, sampleFormat = 3),
+        )
+        assertNotNull(grayImage)
+        assertArrayEquals(intArrayOf(0xff000000.toInt(), 0xffffffff.toInt()), grayImage!!.pixels)
+
+        val rgb = ByteBuffer.allocate(12).order(ByteOrder.LITTLE_ENDIAN).putFloat(1f).putFloat(0.5f).putFloat(0f).array()
+        val rgbImage = decodeTiffArgb(
+            tiff(1, rgb, width = 1, samples = 3, bitDepth = 32, sampleFormat = 3),
+        )
+        assertNotNull(rgbImage)
+        assertEquals(0xffff8000.toInt(), rgbImage!!.pixels[0])
     }
 
     @Test

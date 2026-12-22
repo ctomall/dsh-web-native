@@ -79,13 +79,18 @@ private fun parseTiff(data: ByteArray): TiffImage {
     val samples = tags[277]?.firstOrNull()?.toInt() ?: 1
     require(samples in 1..4) { "unsupported sample count" }
     val bits = tags[258]
+    val sampleFormat = tags[339]?.firstOrNull()?.toInt() ?: 1
     require(
         bits != null && bits.size >= samples &&
-            bits.all { it == bits[0] } && (bits[0] == 8L || bits[0] == 16L),
-    ) { "only 8-bit or 16-bit TIFF is supported" }
-    val bytesPerSample = if (bits[0] == 16L) 2 else 1
+            bits.all { it == bits[0] } &&
+            (bits[0] == 8L || bits[0] == 16L || (bits[0] == 32L && sampleFormat == 3)),
+    ) { "only 8/16-bit integer or 32-bit float TIFF is supported" }
+    val bytesPerSample = (bits[0] / 8L).toInt()
+    val isFloat = bytesPerSample == 4
+    if (isFloat) require(predictor == 1) { "float TIFF predictor unsupported" }
     val photometric = tags[262]?.firstOrNull()?.toInt() ?: 1
     require(photometric in 0..3) { "unsupported photometric" }
+    if (isFloat) require(photometric != 3) { "float palette TIFF unsupported" }
     if (photometric == 2) require(samples == 3 || samples == 4) { "RGB needs 3/4 samples" }
     if (photometric == 3) require(samples == 1) { "palette TIFF needs one sample" }
     val paletteEntries = if (bytesPerSample == 2) 65_536 else 256
@@ -194,6 +199,9 @@ private fun parseTiff(data: ByteArray): TiffImage {
     } else {
         ((raw[at].toInt() and 0xff) shl 8) or (raw[at + 1].toInt() and 0xff)
     }
+    val rawView = ByteBuffer.wrap(raw).order(order)
+    fun unitByte(value: Float): Int =
+        if (value.isNaN()) 0 else (value.coerceIn(0f, 1f) * 255f + 0.5f).toInt().coerceIn(0, 255)
     val pixels = IntArray(width * height)
     for (i in pixels.indices) {
         val o = i * samples * bytesPerSample
@@ -202,7 +210,12 @@ private fun parseTiff(data: ByteArray): TiffImage {
         var g: Int
         var b: Int
         if (photometric == 2) {
-            if (bytesPerSample == 2) {
+            if (isFloat) {
+                r = unitByte(rawView.getFloat(o))
+                g = unitByte(rawView.getFloat(o + 4))
+                b = unitByte(rawView.getFloat(o + 8))
+                a = if (samples == 4) unitByte(rawView.getFloat(o + 12)) else 0xff
+            } else if (bytesPerSample == 2) {
                 r = wideSample(o) ushr 8
                 g = wideSample(o + 2) ushr 8
                 b = wideSample(o + 4) ushr 8
@@ -220,14 +233,20 @@ private fun parseTiff(data: ByteArray): TiffImage {
             b = (colorMap[paletteEntries * 2 + index].toInt() and 0xffff) ushr 8
             a = 0xff
         } else {
-            val sample = if (bytesPerSample == 2) wideSample(o) ushr 8 else raw[o].toInt() and 0xff
-            // PhotometricInterpretation 0 = WhiteIsZero: invert it for ARGB display.
-            val gray = if (photometric == 0) 255 - sample else sample
+            val gray = if (isFloat) {
+                val value = rawView.getFloat(o)
+                unitByte(if (photometric == 0) 1f - value else value)
+            } else {
+                val rawGray = if (bytesPerSample == 2) wideSample(o) ushr 8 else raw[o].toInt() and 0xff
+                // PhotometricInterpretation 0 = WhiteIsZero: invert it for ARGB display.
+                if (photometric == 0) 255 - rawGray else rawGray
+            }
             r = gray
             g = r
             b = r
             a = if (samples == 2) {
-                if (bytesPerSample == 2) wideSample(o + 2) ushr 8 else raw[o + 1].toInt() and 0xff
+                if (isFloat) unitByte(rawView.getFloat(o + 4))
+                else if (bytesPerSample == 2) wideSample(o + 2) ushr 8 else raw[o + 1].toInt() and 0xff
             } else 0xff
         }
         if (extraSamples == 1) {
@@ -336,5 +355,5 @@ private fun unpackTiffLzw(data: ByteArray, offset: Int, length: Int): ByteArray 
 }
 
 private val INTERESTING_TAGS = setOf(
-    256, 257, 258, 259, 262, 273, 274, 277, 278, 279, 284, 317, 320, 322, 323, 324, 325, 338,
+    256, 257, 258, 259, 262, 273, 274, 277, 278, 279, 284, 317, 320, 322, 323, 324, 325, 338, 339,
 )

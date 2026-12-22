@@ -107,3 +107,9 @@
 - 手工生成 classic little-endian TIFF `tiffpalette16probe.tif`（424,070B；160×96；BitsPerSample=16、Photometric=3、samples=1；ColorMap 65,536×3 个 ushort），四个索引16bit值0/1/2/3对应红/绿/蓝/黄，四象限。
 - 安装 v0.440.0-debug/code441（含16-bit palette代码）→右栏搜索 tiffpalette16probe→打开→dump「图片预览：tiffpalette16probe.tif」「424070 字节 · 160×96」；截图 `tiff-palette16-preview-1080.png`，读取截图确认四象限红/绿/蓝/黄正确。验证后删 Host probe并重启回 OK。
 - 附：首次本轮 ui-smoke 重跑在 more-menu/settings 失败（侧栏页面加载慢，固定650ms未就绪）；`tools/ui-smoke.mjs` 在该步骤 tap(69,66) 后改为 `await waitForDump('text="更多"',3000)` 再点底部更多；重跑 **16 PASS行/exit0**。单测仍95（本轮无应用代码/测试断言改动，只有 smoke harness 等待修复）。
+## 第 333 轮：32-bit IEEE float TIFF 灰度/RGB（v0.444.0）
+
+- `TiffDecoder` 读取 SampleFormat tag339；BitsPerSample=32 且 SampleFormat=3 时按 float32（文件字节序）读取：灰度 photometric0/1、RGB/RGBA（samples3/4，alpha也取float），支持 samples2 灰度+alpha。值按0..1 clamp后 `round(v*255)` 转8-bit ARGB；NaN→0；WhiteIsZero0 则用 1-v 反相。predictor2禁止用于float；float palette拒绝；32-bit非SampleFormat3拒绝。
+- RGB float 3/4样本分别取 o/o+4/o+8/alpha o+12；灰度alpha取o+4。关联alpha ExtraSamples=1 仍对转8位后的ARGB去预乘。
+- 新 `TiffCompressionTest.decodesThirtyTwoBitFloatGrayscaleAndRgb`：little-endian float 灰度0/1→黑/白；RGB(1,0.5,0)→0xffff8000。总单测 **97→98**。
+- 验证：JVM 98单测/assembleDebug/lintDebug通过；无新真机截图；float仅做0..1范围，未做 HDR tone-mapping/多页、JPEG/CMYK。

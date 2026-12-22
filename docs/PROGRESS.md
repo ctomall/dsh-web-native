@@ -5710,3 +5710,9 @@
 
 - DshTerminalClient清洗后Normalizer NFC；isTerminalZeroWidth：组合类/包围/间距组合记号及200B..200D/2060/FEFF/VS FE00..FE0F/E0100..E01EF；打印分支零宽跳过不推进col。首次测试因continue未i+=导致挂起，已改为i+=charCount后5秒内通过。
 - DshTerminalTextTest新增combiningAccentsCompose...与variationSelectors...：éX、é\bX→X、äX；emoji+VS+X/删/emoji+ZWJ+X列正确。总95→97；testDebugUnitTest(97)/assembleDebug/lintDebug通过；更新TERMINAL-WIDE-CHARS/README/CHANGELOG；安装v0.443.0-debug/code444后 `node tools\ui-smoke.mjs`→16 PASS行/exit0；v0.443.0（versionCode 444）已发布：workflow run `50970601447` 首轮Maven 429失败→`gh run rerun --failed`重跑成功；latest manifest 0.443.0（code 444，size 11919542，sha256 4142d5d7…）；bump。复杂ZWJ emoji簇仍按多宽字符；无新真机ANSI。
+## 2026-12-22 · 第 333 轮（第 446 轮）— TIFF 32-bit float 灰度/RGB（v0.444.0）
+
+### 本轮完成
+
+- TiffDecoder读tag339 SampleFormat；bits32&fmt3允许float32灰度/RGB/RGBA/灰度alpha；bytesPerSample=bits/8；禁float predictor2/palette；rawView ByteBuffer.getFloat按字节序；unitByte clamp0..1 round，NaN0，WhiteIsZero float用1-v；RGB o/o+4/o+8 alpha o+12；关联alpha沿用8位去预乘。
+- helper加sampleFormat tag339；新decodesThirtyTwoBitFloatGrayscaleAndRgb（小端float灰度0/1→黑/白，RGB1/0.5/0→ffff8000），总97→98；testDebugUnitTest(98)/assembleDebug/lintDebug通过；更新TIFF-PREVIEW/README/CHANGELOG；安装v0.444.0-debug/code445后 `node tools\ui-smoke.mjs`→16 PASS行/exit0；v0.444.0（versionCode 445）bump。无新真机截图/uismoke。
