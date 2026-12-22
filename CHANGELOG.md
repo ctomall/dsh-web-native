@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.521.0 — 2026-12-23
+
+- ODS隐藏表：table START读table:display/display=false（忽略大小写），标题——工作表 Secret（隐藏）——，文本仍输出；真机ODS Visible Shown + Secret hidden Hidden value dump+截图ods-hidden-sheet-1080；127单测/lint，ui-smoke16 PASS。
+
 ## v0.520.0 — 2026-12-23
 
 - 聊天页Tab语义：ChatTab Box clickable→selectable(selected=active,Role.Tab)；真机初始selected=true[24,88][150,200]子文本对话，点230,160→selected=true[177,88][303,214]子文本轨迹，回对话+截图chat-top-tab-selected-semantics-1080；重启ui-smoke16 PASS；127单测/lint。

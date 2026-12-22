@@ -6177,3 +6177,9 @@
 ### 本轮完成
 
 - ChatScreen ChatTab Box clickable→selectable(selected=active,Role.Tab,onClick)。真机OK聊天初始selected=true [24,88][150,200]子文本对话；tap230,160→selected=true[177,88][303,214]子文本轨迹；tap85,160回对话+截图chat-top-tab-selected-semantics-1080.png；重启OK；ui-smoke16 PASS；127单测/assemble/lint。新增CHAT-TABS-A11Y.md+README链接；v0.520.0（versionCode 521）已发布：workflow run `51176639909` 成功；latest manifest 0.520.0（code 521，size 11952306，sha256 8f9b0bec…）；bump。
+## 2026-12-23 · 第 410 轮（第 523 轮）— ODS 隐藏工作表标记（v0.521.0）
+
+### 本轮完成
+
+- ODS table START新增tableHidden读table:display/display=false忽略大小写，标题追（隐藏），文本仍输出。
+- 手工最小ODS Visible Shown/ Secret display=false Hidden value→安装含改动debug右栏dump两标题+值正确；截图ods-hidden-sheet-1080.png；删probe重启OK；127单测/assemble/lint；ui-smoke16 PASS。新增ODS-HIDDEN-SHEETS.md+README链接；v0.521.0（versionCode522）bump。

@@ -1812,7 +1812,11 @@ private fun WorkspaceFilePreview(
                                     if (extracted.isNotEmpty()) extracted.append('\n')
                                     val tableName = (parser.getAttributeValue(null, "table:name")
                                         ?: parser.getAttributeValue(null, "name"))?.takeIf { it.isNotBlank() }
-                                    extracted.append("—— 工作表 ${tableName ?: sheetCount} ——\n")
+                                    val tableHidden = listOf(
+                                        parser.getAttributeValue(null, "table:display"),
+                                        parser.getAttributeValue(null, "display"),
+                                    ).any { it.equals("false", ignoreCase = true) }
+                                    extracted.append("—— 工作表 ${tableName ?: sheetCount}${if (tableHidden) "（隐藏）" else ""} ——\n")
                                 }
                                 "table-row" -> {
                                     rowCells = mutableListOf()
