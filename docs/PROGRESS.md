@@ -5728,3 +5728,9 @@
 
 - SidebarSessionItem加cwd(null)+sameSidebarWorkspacePath/sidebarSessionsForWorkspace归一化路径匹配；ChatScreen映射cwd并传workspacePaths。SidebarDrawer workspaceFilter状态、LaunchedEffect清失效；点击WorkspaceRow切换过滤，选中背景bgLayer2；会话/置顶/归档/搜索基于过滤后集合。仅本地视图，不改新任务选择或Host。
 - 新SidebarWorkspaceFilterTest2条（斜杠/大小写/尾斜杠；null/blank/无cwd不匹配），总98→100；testDebugUnitTest(100)/assembleDebug/lintDebug通过。真机安装含改动debug→侧栏点Ctomall →无会话；截图sidebar-workspace-filter-1080.png；再点恢复完整列表；default workspace显示子集；重启OK；ui-smoke16 PASS。新增SIDEBAR-WORKSPACE-FILTER.md+README链接；v0.446.0（versionCode 447）已发布：workflow run `50975891501` 成功；latest manifest 0.446.0（code 447，size 11919542，sha256 6df6e267…）；bump。
+## 2026-12-22 · 第 336 轮（第 449 轮）— 点击工作区同时设为新任务目标（v0.447.0）
+
+### 本轮完成
+
+- SidebarDrawer新增onWorkspaceSelected参数，onWorkspaceClick启用过滤时调用；ChatScreen传ui.selectWorkspace(name)+Log。再次点同一行只清filter保留selected。新会话沿用ui.selectedWorkspace。
+- 真机安装含改动debug→侧栏点Ctomall→列表空+logcat sidebar workspace selected: Ctomall；再点恢复列表；重启回默认OK。100单测/assemble/lint；ui-smoke16 PASS。未实际创建新会话验证cwd，无新单测/截图。更新SIDEBAR-WORKSPACE-FILTER/README/CHANGELOG；v0.447.0（versionCode 448）bump。

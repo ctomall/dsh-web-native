@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.447.0 — 2026-12-22
+
+- 侧栏点击工作区行时同时onWorkspaceSelected→ui.selectWorkspace(name)，使下一次新会话沿用该工作区；再点仅清过滤不清选择；真机log sidebar workspace selected: Ctomall；ui-smoke16 PASS。
+
 ## v0.446.0 — 2026-12-22
 
 - 侧栏WorkspaceRow点击不再no-op：按workspace path/cwd（斜杠大小写尾斜杠归一化）本地过滤会话，再点清除；新2条纯函数单测总100；真机Ctomall过滤为空再点恢复+截图；ui-smoke16 PASS。

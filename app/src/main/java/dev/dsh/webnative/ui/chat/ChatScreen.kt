@@ -1438,6 +1438,10 @@ fun ChatScreen(
                     accepted
                 },
                 workspacePaths = workspacePaths,
+                onWorkspaceSelected = { name ->
+                    ui = ui.selectWorkspace(name)
+                    Log.i("DshWorkspace", "sidebar workspace selected: $name")
+                },
             )
         }
 

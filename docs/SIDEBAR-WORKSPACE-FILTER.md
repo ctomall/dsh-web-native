@@ -1,4 +1,4 @@
-# 侧栏点击工作区按 cwd 过滤会话（v0.446.0，第 335/448 轮）
+﻿# 侧栏点击工作区按 cwd 过滤会话（v0.446.0，第 335/448 轮）
 
 - 之前 `SidebarDrawer.WorkspaceRow` 整行 `.clickable {}` 是 no-op；现在：
   - `SidebarSessionItem` 新增可选 `cwd`；ChatScreen 映射真实 `DshSessionSummary.cwd`，并把 `workspacePaths` 传给侧栏。
@@ -9,3 +9,10 @@
 - 真机：安装含改动 debug（当时 v0.445.0/code446 源码）→侧栏点 `Ctomall` 行 @[103,1289]→会话列表为空（该工作区无匹配 cwd）；截图 `sidebar-workspace-filter-1080.png`；再次点同一行过滤清除、会话列表恢复（OK/Imported…）；点 `default-workspace` 也显示其匹配子集。重启回 OK，无 Host 写入。
 - `node tools\ui-smoke.mjs` → 16 PASS 行 / exit0；100 单测、assembleDebug、lintDebug 通过。
 - 限制：按 cwd 字符串匹配，若 Host 路径别名/符号链接不同可能不匹配；没有过滤标签可清空的单独按钮（再点同一行）；搜索内容命中来自 Host 全量，列表仍限制在过滤后的会话上。
+## v0.447.0 第 336 轮：点击工作区同时设为新任务工作区
+
+- 上轮点击工作区只做本地会话过滤，未改 `ChatUiState.selectedWorkspace`；新任务（`createNewChat(null)`）仍会沿用旧选择。
+- 本轮 `SidebarDrawer` 新增 `onWorkspaceSelected: (String)->Unit`；点击工作区行并启用过滤时调用它，ChatScreen 接 `ui = ui.selectWorkspace(name)` 并记录 `DshWorkspace: sidebar workspace selected: <name>`。
+- 再次点击同一行仅清除过滤，不改变当前新任务工作区（保留已选目标）；`createNewChat(null)` 仍按 `workspaceTitle ?: ui.selectedWorkspace` → workspacePaths → cwd 发送，因此下一次点「新会话」会尝试用该工作区路径。
+- 真机：安装含改动 debug→侧栏点 Ctomall @[103,1289]→会话列表为空（过滤生效），logcat `sidebar workspace selected: Ctomall`；再次点同一行过滤清除，列表恢复；重启后回默认 OK。未实际点新会话创建（避免留下合成会话），所以新任务是按代码路径与已选状态/日志验证，未做实际 cwd 真机创建。
+- 100 单测、assembleDebug、lintDebug 通过；`node tools\ui-smoke.mjs` → 16 PASS行/exit0；无新增单测/截图。

@@ -144,6 +144,7 @@ fun SidebarDrawer(
     onMoveWorkspace: suspend (String, String?) -> Unit = { _, _ -> },
     onAddWorkspace: suspend (String) -> String = { _ -> "" },
     workspacePaths: Map<String, String> = emptyMap(),
+    onWorkspaceSelected: (String) -> Unit = {},
 ) {
     val swallowInteraction = remember { MutableInteractionSource() }
     val sessionRows = sessions ?: SIDEBAR_SESSIONS
@@ -276,7 +277,11 @@ fun SidebarDrawer(
             onWorkspaceMenu = { name -> workspaceMenuTarget = name; workspaceMoveError = null },
             onWorkspaceNewChat = onWorkspaceNewChat,
             activeWorkspace = workspaceFilter,
-            onWorkspaceClick = { name -> workspaceFilter = if (workspaceFilter == name) null else name },
+            onWorkspaceClick = { name ->
+                val next = if (workspaceFilter == name) null else name
+                workspaceFilter = next
+                if (next != null) onWorkspaceSelected(name)
+            },
         )
         BottomMoreRow(onClick = onMoreClick)
         Spacer(Modifier.height(4.dp))
