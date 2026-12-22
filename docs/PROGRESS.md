@@ -5881,3 +5881,9 @@
 
 - TiffDecoder tiled分支支持planar2：每样本平面优先，index=sample*tilesPerPlane+ty*across+tx；tileRowBytes=tileWidth*bps；undoPredictor(tile,TW,TH,tileRowBytes,channels=1)；逐像素写回交错raw的sample偏移，copyWidth/copyRows截断忽略padding；planar1原copyInto路径不变，去掉planar tiled unsupported。
 - 新增planarTiledRgb helper3×3/tile2×2/3平面+1测试（Predictor2/padding）总117→118。真机手造55676B160×96 tile64×32 across3×down3×3=27块 planar2 predictor2红绿蓝黄→dump预览/55676/160×96，截图tiff-planar-tiles-1080四色正确；删probe重启OK；118单测/assemble/lint，ui-smoke16 PASS。更新TIFF-PREVIEW/README/CHANGELOG；v0.471.0（versionCode 472）已发布：workflow run `51044434922` 成功；latest manifest 0.471.0（code 472，size 11935922，sha256 401c5d1c…）；bump。
+## 2026-12-22 · 第 361 轮（第 474 轮）— UI smoke 插件列表加载等待（v0.472.0）
+
+### 本轮完成
+
+- ui-smoke插件步骤之前waitForDump('插件包')只等一个字符串，check立即要求三项同时存在，曾出现FAIL plugins missing本机插件/插件包/已启用→重跑16 PASS的竞态。新增waitForDumpAll(needles,timeout)：每500ms dump直到全部needle出现；plugins步骤用waitForDumpAll(['本机插件','插件包','已启用'],10000)后再check，其它步骤不变。
+- 实跑node tools\ui-smoke.mjs→UI-SMOKE PASSED 16 PASS行exit0。app代码未改，118单测不变；未人为制造延迟。新增UI-SMOKE-PLUGIN-WAIT.md+README链接；v0.472.0（versionCode473）bump。

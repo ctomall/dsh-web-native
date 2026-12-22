@@ -65,6 +65,15 @@ async function waitForDump(needle, timeoutMs = 10000) {
   }
   return xml;
 }
+async function waitForDumpAll(needles, timeoutMs = 10000) {
+  const deadline = Date.now() + timeoutMs;
+  let xml = dump();
+  while (!needles.every((needle) => xml.includes(needle)) && Date.now() < deadline) {
+    await sleep(500);
+    xml = dump();
+  }
+  return xml;
+}
 
 async function main() {
   console.log(`device=${serial} adb=${adb}`);
@@ -99,7 +108,7 @@ async function main() {
   tap(69, 66);
   await sleep(650);
   tap(150, 360);
-  const pluginsXml = await waitForDump('插件包', 10000);
+  const pluginsXml = await waitForDumpAll(['本机插件', '插件包', '已启用'], 10000);
   check('plugins', pluginsXml, ['本机插件', '插件包', '已启用']);
   // 5) settings via left sidebar 更多 menu
   restart();
