@@ -5770,4 +5770,4 @@
 ### 本轮完成
 
 - WorkspaceAndSessions空态加accent「清除筛选」Text按钮，clickable activeWorkspace?.let(onWorkspaceClick)；仅过滤后无会话且query blank时显示，不清workspace选择。
-- 真机安装含改动debug→侧栏点Ctomall→dump提示+清除筛选CLICK@[42,1563][193,1689]；tap→提示消失列表恢复OK等；截图sidebar-workspace-filter-clear-1080.png；重启OK；ui-smoke16 PASS。101单测/assemble/lint；更新SIDEBAR-WORKSPACE-FILTER/README/CHANGELOG；v0.453.0（versionCode 454）bump。
+- 真机安装含改动debug→侧栏点Ctomall→dump提示+清除筛选CLICK@[42,1563][193,1689]；tap→提示消失列表恢复OK等；截图sidebar-workspace-filter-clear-1080.png；重启OK；ui-smoke16 PASS。101单测/assemble/lint；更新SIDEBAR-WORKSPACE-FILTER/README/CHANGELOG；v0.453.0（versionCode 454）已发布：workflow run `50986155347` 成功；latest manifest 0.453.0（code 454，size 11919542，sha256 808a02f6…）；bump。
