@@ -5703,4 +5703,4 @@
 
 - Python手工classic TIFF tiffpalette16probe.tif 424070B/160×96/Bits16/Photometric3/samples1/ColorMap65536×3 ushort，索引0/1/2/3四色象限。用安装的v0.440.0-debug/code441右栏搜索打开→dump 图片预览、424070 字节·160×96；截图tiff-palette16-preview-1080.png读取确认四象限红绿蓝黄；删Host probe重启回OK。
 - ui-smoke本轮重跑先失败more-menu/settings（侧栏加载慢），将tap(69,66)后固定650ms改waitForDump('text="更多"',3000)再tap(145,2332)；重跑16PASS exit0。仅tools脚本等待改动；单测仍95；无应用代码改动。
-- TIFF-PREVIEW/README/CHANGELOG更新，v0.442.0（versionCode 443）bump。
+- TIFF-PREVIEW/README/CHANGELOG更新，v0.442.0（versionCode 443）已发布：workflow run `50967789208` 成功；latest manifest 0.442.0（code 443，size 11919542，sha256 0f233c85…）；bump。
