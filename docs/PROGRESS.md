@@ -5777,4 +5777,4 @@
 
 - DshApiClient：rpc/rpcResult改suspend；新增watchHttpCancellation独立IO+SupervisorJob每25ms检查job.isActive，isCancelled则disconnect；catch ensureActive。3处HTTP（archive/account/rpc）改用watcher；原import设备取消测试此前通过。
 - PluginsContent：addJob/removeJob持有launch；busy时安装对话框「取消安装」可点，Dialog onDismiss busy取消并设addMessage已取消安装；移除对话框busy「取消移除」/遮罩同cancel；CancellationException原样rethrow，finally清busy/job。
-- 真机：不存在包dsh-cancel-probe…→同一device shell input tap安装＋sleep0.7＋tap取消→0.45s后dump已取消安装。按钮恢复取消/安装；logcat无installBundle returned（晚到结果未处理）；截图plugin-install-cancelled-1080.png；重启OK；101单测/assemble/lint；ui-smoke16 PASS。未验证移除中途取消；不保证Host pnpm停止；新增PLUGIN-CANCEL.md+README链接；v0.454.0（versionCode 455）bump。
+- 真机：不存在包dsh-cancel-probe…→同一device shell input tap安装＋sleep0.7＋tap取消→0.45s后dump已取消安装。按钮恢复取消/安装；logcat无installBundle returned（晚到结果未处理）；截图plugin-install-cancelled-1080.png；重启OK；101单测/assemble/lint；ui-smoke16 PASS。未验证移除中途取消；不保证Host pnpm停止；新增PLUGIN-CANCEL.md+README链接；v0.454.0（versionCode 455）已发布：workflow run `50988219510` 成功；latest manifest 0.454.0（code 455，size 11919542，sha256 c8af087f…）；bump。
