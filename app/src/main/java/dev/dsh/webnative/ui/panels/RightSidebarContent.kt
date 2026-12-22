@@ -824,6 +824,21 @@ private fun WorkspaceFilePreview(
                                     else extracted.append(marker)
                                 }
                             }
+                            "commentReference" -> {
+                                var commentRefId = ""
+                                for (index in 0 until parser.attributeCount) {
+                                    val attrName = parser.getAttributeName(index) ?: continue
+                                    if (attrName == "id" || attrName.endsWith(":id")) {
+                                        commentRefId = parser.getAttributeValue(index).orEmpty()
+                                        break
+                                    }
+                                }
+                                if (commentRefId.isNotBlank()) {
+                                    val marker = "[批注$commentRefId]"
+                                    if (tableDepth == 1 && cellText != null) cellText?.append(marker)
+                                    else extracted.append(marker)
+                                }
+                            }
                             "tab" -> if (tableDepth == 1 && cellText != null) cellText?.append('\t') else extracted.append('\t')
                             "br", "cr" -> if (tableDepth == 1 && cellText != null) cellText?.append('\n') else extracted.append('\n')
                         }
@@ -858,6 +873,7 @@ private fun WorkspaceFilePreview(
                     var commentsEvent = commentsParser.eventType
                     var inComment = false
                     var author = ""
+                    var commentId = ""
                     var commentText: StringBuilder? = null
                     val commentsOut = StringBuilder()
                     while (commentsEvent != XmlPullParser.END_DOCUMENT) {
@@ -867,11 +883,14 @@ private fun WorkspaceFilePreview(
                                 "comment" -> {
                                     inComment = true
                                     author = ""
+                                    commentId = ""
                                     for (index in 0 until commentsParser.attributeCount) {
                                         val attrName = commentsParser.getAttributeName(index) ?: continue
                                         if (attrName == "author" || attrName.endsWith(":author")) {
                                             author = commentsParser.getAttributeValue(index).orEmpty()
-                                            break
+                                        }
+                                        if (attrName == "id" || attrName.endsWith(":id")) {
+                                            commentId = commentsParser.getAttributeValue(index).orEmpty()
                                         }
                                     }
                                     commentText = StringBuilder()
@@ -890,6 +909,7 @@ private fun WorkspaceFilePreview(
                                     val text = commentText?.toString().orEmpty().trim().replace('\n', ' ')
                                     if (text.isNotEmpty()) {
                                         if (commentsOut.isNotEmpty()) commentsOut.append('\n')
+                                        if (commentId.isNotBlank()) commentsOut.append("[批注").append(commentId).append("] ")
                                         if (author.isNotBlank()) commentsOut.append(author).append('：')
                                         commentsOut.append(text)
                                     }

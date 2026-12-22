@@ -1,4 +1,4 @@
-# DOCX 批注文本预览（v0.486.0，第 375/488 轮）
+﻿# DOCX 批注文本预览（v0.486.0，第 375/488 轮）
 
 - 之前 DOCX 只读 `word/document.xml`（且在 Zip 扫描找到它后立即 break），`word/comments.xml` 的批注完全忽略。
 - `RightSidebarContent` DOCX 路径：
@@ -12,3 +12,12 @@
   首版 author 字段为空（带前缀属性名未匹配），修正属性遍历及批注前空行后重装复验。截图 `docs/reference/android-screens/docx-comments-preview-1080.png`；删 Host probe（exists_after=False）重启OK。
 - 123 单测不变（XML集成无新增 JVM 单测）、assembleDebug、lintDebug通过；`node tools\ui-smoke.mjs`→16 PASS行/exit0。
 - 限制：批注追加到末尾按文件 XML 顺序，不嵌入评论锚点行内；不显示解决状态/日期/回复线程/作者缩写/批注编号；`w:commentReference` 文本仍不显示编号；脚注/尾注仍未支持。
+## v0.489.0 第 378 轮：批注正文锚点 [批注id]
+
+- v0.486 批注仅在文末列作者+文本，正文的 `w:commentReference` 被忽略，无法对应哪句。本轮主文档 START_TAG 新增 `commentReference`：读 `w:id`，在当前正文或表格单元后追加 `[批注<id>]`（`commentRangeStart/End` 不输出，避免重复）。
+- comments.xml 解析同时读取 `w:comment w:id`（不再在找到 author 后提前 break，id/author 均按带前缀属性匹配），文末每条改为：`[批注0] Alice：…`，与正文标记用同一原始 id。
+- 真机：python-docx `add_comment` 生成两条批注 `docxcommentrefsprobe.docx` →右栏打开 dump：
+  `Reviewed sentence.[批注0]\nSecond paragraph.[批注1]\n\n—— 批注 ——\n[批注0] Alice：Check this wording\n[批注1] Bob：Second note`
+  截图 `docs/reference/android-screens/docx-comment-anchors-1080.png`；删 Host probe（exists_after=False）重启OK。
+- 123 单测不变、assembleDebug/lintDebug通过；`node tools\ui-smoke.mjs`→16 PASS行/exit0。
+- 限制：标记为纯文本非上标/可点击；只有 commentReference 位置有标记，不显示覆盖范围；原 id 编号，不重排/不简化解决状态；无批注的 DOCX 输出不变；若评论参考位于正文外（例如页眉/页脚）仍不解析。

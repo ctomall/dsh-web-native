@@ -5984,3 +5984,9 @@
 
 - DOCX主文档START映射加footnoteReference/endnoteReference：遍历前缀id属性，向正文/表格cell追加[id]，对应文末原始ids；其它路径不变。
 - 真机python-docx加OxmlElement footnoteReference1/endnoteReference2（Body with footnote/ and endnote/.）并ZIP追加notes parts→右栏dump正文带[1][2]+脚注1 Inline footnote text.+尾注2 Inline endnote text.；截图docx-inline-note-refs-1080.png；删probe重启OK；123单测/assemble/lint；ui-smoke16 PASS。更新DOCX-NOTES-PREVIEW/README/CHANGELOG；v0.488.0（versionCode 489）已发布：workflow run `51083210641` 成功；latest manifest 0.488.0（code 489，size 11952310，sha256 7892620d…）；bump。
+## 2026-12-22 · 第 378 轮（第 491 轮）— DOCX 批注正文锚点 [批注id]（v0.489.0）
+
+### 本轮完成
+
+- DOCX主文档START映射加commentReference取id→正文/表格cell追加[批注id]；commentsParser同时读取comment w:id（author/id不提前break），文末每条前缀[批注id]与正文对应。
+- 真机python-docx add_comment两条→install重启→右栏打开docxcommentrefsprobe.docx dump Reviewed sentence.[批注0]/Second paragraph.[批注1]/——批注——/[批注0] Alice：Check this wording/[批注1] Bob：Second note；截图docx-comment-anchors-1080.png；删probe重启OK；123单测/assemble/lint；ui-smoke16 PASS。更新DOCX-COMMENTS-PREVIEW/README/CHANGELOG；v0.489.0（versionCode490）bump。
