@@ -5965,4 +5965,4 @@
 
 ### 本轮完成
 
-- OK会话已装含v0.482-484改动debug（当前workspace-write）→权限菜单→完全权限→风险Dialog勾选→启用：log commands/execute ok /permission danger-full-access session=session-57eb…；dump当前完全权限+新增已执行/permission danger-full-access行；Host session/list投影danger-full-access asOfSeq219；截图chat-full-access-mode-1080.png。再选工作区内修改无需确认→log commands/execute ok workspace-write，dump当前工作区内修改+新增命令历史行，Host workspace-write asOfSeq225恢复。ui-smoke16 PASS；123单测/assemble/lint不变；docs-only bump v0.485.0（versionCode486）。
+- OK会话已装含v0.482-484改动debug（当前workspace-write）→权限菜单→完全权限→风险Dialog勾选→启用：log commands/execute ok /permission danger-full-access session=session-57eb…；dump当前完全权限+新增已执行/permission danger-full-access行；Host session/list投影danger-full-access asOfSeq219；截图chat-full-access-mode-1080.png。再选工作区内修改无需确认→log commands/execute ok workspace-write，dump当前工作区内修改+新增命令历史行，Host workspace-write asOfSeq225恢复。ui-smoke16 PASS；123单测/assemble/lint不变；docs-only bump v0.485.0（versionCode 486）已发布：workflow run `51075562352` 成功；latest manifest 0.485.0（code 486，size 11935926，sha256 db0f8c7a…）；docs-only。
