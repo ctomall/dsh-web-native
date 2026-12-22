@@ -6070,4 +6070,4 @@
 ### 本轮完成
 
 - ChatScreen PermissionMenu三行clickable→selectable(selected=mode==current,Role.RadioButton)，FullAccess风险确认分支保留；加selectable/Role imports。
-- 真机装含改动debug重启OK workspace-write→权限菜单dump仅可查看checkable=true checked=false、工作区内修改checkable=true checked=true、完全权限checked=false（bounds 179..）；截图chat-permission-radio-semantics-1080.png；重启OK工作区内修改不变；ui-smoke16 PASS；126单测/assemble/lint。新增PERMISSION-MENU-A11Y.md+README链接；v0.502.0（versionCode503）bump。
+- 真机装含改动debug重启OK workspace-write→权限菜单dump仅可查看checkable=true checked=false、工作区内修改checkable=true checked=true、完全权限checked=false（bounds 179..）；截图chat-permission-radio-semantics-1080.png；重启OK工作区内修改不变；ui-smoke16 PASS；126单测/assemble/lint。新增PERMISSION-MENU-A11Y.md+README链接；v0.502.0（versionCode 503）已发布：workflow run `51132623749` 成功；latest manifest 0.502.0（code 503，size 11952306，sha256 d4bc249d…）；bump。
