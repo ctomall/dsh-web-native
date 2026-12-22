@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.515.0 — 2026-12-23
+
+- 设置开关语义：SettingsSwitch Box clickable→toggleable(value=checked,Role.Switch){onClick()}；真机滚动通用设置dump个性化推荐checked=true、显示代码工作视图true、启用新版文件预览false；未点击不改Host+截图settings-switch-toggle-semantics-1080；重启ui-smoke16 PASS；126单测/lint。
+
 ## v0.514.0 — 2026-12-23
 
 - DOCX超链接：ZIP收集document rels，解析/hyperlink Id→Target；主文档hyperlink取r:id/w:anchor与内文text，正文后追加「—— 超链接 ——」Example docs：https://example.org/docs / Jump to section：#bookmark1；真机Oxml构造外链/内链dump正确+截图docx-hyperlinks-preview-1080；126单测/lint，ui-smoke16 PASS。

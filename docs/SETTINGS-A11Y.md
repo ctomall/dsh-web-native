@@ -21,3 +21,14 @@
   Compose 的 `selected` semantics 在此 DropdownMenuItem 上体现为 checkable/checked；当前选项正确。
   截图 `docs/reference/android-screens/settings-dropdown-checked-semantics-1080.png`；Back 关闭下拉，未选择/未写 Host；重启 OK；`node tools\ui-smoke.mjs`→16 PASS行/exit0；126 单测、assembleDebug、lintDebug通过。
 - 限制：selected 通过 label==value 匹配，若两个 choice label 相同/缺失则可能误标；只验证默认权限下拉，其它下拉同样代码应生效但未逐一 dump；不改展开焦点/TalkBack 朗读顺序。
+## v0.515.0 第 404 轮：设置开关 toggle 语义
+
+- 通用设置里的自定义 `SettingsSwitch` 只是 36×20 的 clickable Box，读屏只能看到可点击，不知道它是开关/当前开/关。本轮：
+  - import `androidx.compose.foundation.selection.toggleable`；
+  - `SettingsSwitch` 的 Box `.clickable(onClick=onClick)` → `.toggleable(value=checked, role=Role.Switch) { onClick() }`；颜色、滑块位置、点击行为不变（父层仍将 checked 反转/写 Host）。
+- 真机（含改动 debug，light）：设置→通用→上滑到开关区，dump checkable nodes：
+  - `个性化推荐` switch `[886,1531][1012,1657]`：`checkable=true checked=true enabled=true`
+  - `显示代码工作视图` switch `[886,1777][1012,1903]`：`checkable=true checked=true enabled=true`
+  - `启用新版文件预览` switch `[886,2171][1012,2297]`：`checkable=true checked=false enabled=true`
+  截图 `docs/reference/android-screens/settings-switch-toggle-semantics-1080.png`；未点击开关、不改 Host；重启 OK；`node tools\ui-smoke.mjs`→16 PASS行/exit0；126 单测、assembleDebug/lintDebug通过。
+- 限制：只有开关 Box 可点/带 Switch 语义，整行文字区域不切换（沿用原交互）；未验证 TalkBack 朗读/开关动画；外观/dropdown/其他自定义按钮未纳入本轮。

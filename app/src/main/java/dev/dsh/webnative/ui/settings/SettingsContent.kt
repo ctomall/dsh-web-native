@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -1491,7 +1492,7 @@ private fun SettingsSwitch(checked: Boolean, onClick: () -> Unit) {
             .height(20.dp)
             .clip(RoundedCornerShape(999.dp))
             .background(if (checked) DshColors.buttonPrimaryFill else DshColors.borderL3)
-            .clickable(onClick = onClick),
+            .toggleable(value = checked, role = Role.Switch) { onClick() },
         contentAlignment = if (checked) Alignment.CenterEnd else Alignment.CenterStart,
     ) {
         Box(
