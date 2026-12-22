@@ -6015,3 +6015,9 @@
 
 - DOCX ZIP扫描新增headerParts/footerParts收集word/headerN.xml、footerN.xml；编号排序修复removePrefix；本地appendHeaderFooter解析w:t/tab/br/cr/p，保留多段，trim空跳过，畸形part catch；正文/批注后脚注前追加——页眉——/——页脚——。
 - 真机python-docx设置header Quarterly report header/footer Confidential footer+正文→右栏打开dump正文+页眉区+页脚区；截图docx-header-footer-preview-1080.png；删probe重启OK；123单测/assemble/lint；ui-smoke16 PASS。新增DOCX-HEADER-FOOTER-PREVIEW.md+README链接；v0.493.0（versionCode 494）已发布：workflow run `51097943446` 成功；latest manifest 0.493.0（code 494，size 11952310，sha256 42ec6b5b…）；bump。
+## 2026-12-22 · 第 383 轮（第 496 轮）— XLSX 单元格批注预览（v0.494.0）
+
+### 本轮完成
+
+- XLSX ZIP收集xl/comments开头的xml（openpyxl实际xl/comments/comment1.xml）；新增commentParser读authors（TEXT事件），comment ref/authorId及text/t/tab/br，追加「—— 单元格批注 ——」A1（Alice）：…/B2（Bob）：…；畸形局部catch；空文本跳过；多part排序汇总。
+- 真机openpyxl Comment(A1 Alice text, B2 Bob含换行)→首版作者未知→补inAuthors TEXT事件重装→dump工作表Alpha/ |42+批注Alice/Bob正确；截图xlsx-cell-comments-1080.png；删probe重启OK；123单测/assemble/lint；ui-smoke16 PASS。新增XLSX-CELL-COMMENTS.md+README链接；v0.494.0（versionCode495）bump。

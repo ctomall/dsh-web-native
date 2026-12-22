@@ -1261,6 +1261,7 @@ private fun WorkspaceFilePreview(
                 var workbookBytes: ByteArray? = null
                 var workbookRelsBytes: ByteArray? = null
                 val sheets = mutableMapOf<Int, ByteArray>()
+                val commentParts = mutableListOf<Pair<String, ByteArray>>()
                 ZipInputStream(ByteArrayInputStream(file.data)).use { zip ->
                     while (true) {
                         val entry = zip.nextEntry ?: break
@@ -1276,6 +1277,8 @@ private fun WorkspaceFilePreview(
                         } else if (name.startsWith("xl/worksheets/sheet") && name.endsWith(".xml")) {
                             val number = name.removePrefix("xl/worksheets/sheet").removeSuffix(".xml").toIntOrNull()
                             if (number != null) sheets[number] = zip.readBytes()
+                        } else if (name.startsWith("xl/comments") && name.endsWith(".xml")) {
+                            commentParts.add(name to zip.readBytes())
                         }
                     }
                 }
@@ -1469,6 +1472,76 @@ private fun WorkspaceFilePreview(
                         event = parser.next()
                     }
                     extracted.append('\n')
+                }
+                val commentLines = mutableListOf<String>()
+                for ((_, commentBytes) in commentParts.sortedBy { it.first.substringAfterLast('/') }) {
+                    try {
+                        val commentParser = Xml.newPullParser()
+                        commentParser.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, false)
+                        commentParser.setInput(ByteArrayInputStream(commentBytes), "UTF-8")
+                        var commentEvent = commentParser.eventType
+                        val authors = mutableListOf<String>()
+                        val entries = mutableListOf<String>()
+                        var inAuthors = false
+                        var authorText: StringBuilder? = null
+                        var inComment = false
+                        var cellRef = ""
+                        var authorId = -1
+                        var noteText: StringBuilder? = null
+                        while (commentEvent != XmlPullParser.END_DOCUMENT) {
+                            val localName = commentParser.name?.substringAfter(':')
+                            if (commentEvent == XmlPullParser.TEXT && inAuthors) {
+                                authorText?.append(commentParser.text)
+                            } else if (commentEvent == XmlPullParser.START_TAG) {
+                                when (localName) {
+                                    "authors" -> inAuthors = true
+                                    "author" -> if (inAuthors) authorText = StringBuilder()
+                                    "comment" -> {
+                                        inComment = true
+                                        cellRef = commentParser.getAttributeValue(null, "ref").orEmpty()
+                                        authorId = commentParser.getAttributeValue(null, "authorId")?.toIntOrNull() ?: -1
+                                        noteText = StringBuilder()
+                                    }
+                                    "t" -> {
+                                        val value = commentParser.nextText()
+                                        if (inAuthors) authorText?.append(value)
+                                        else if (inComment) noteText?.append(value)
+                                        commentEvent = commentParser.eventType
+                                    }
+                                    "tab" -> if (inComment) noteText?.append('\t')
+                                    "br", "cr" -> if (inComment) noteText?.append('\n')
+                                }
+                            } else if (commentEvent == XmlPullParser.END_TAG) {
+                                when (localName) {
+                                    "author" -> if (inAuthors) {
+                                        authors.add(authorText?.toString().orEmpty())
+                                        authorText = null
+                                    }
+                                    "authors" -> {
+                                        inAuthors = false
+                                        authorText = null
+                                    }
+                                    "comment" -> {
+                                        val text = noteText?.toString().orEmpty().trim().replace('\n', ' ')
+                                        if (text.isNotEmpty()) {
+                                            val author = authors.getOrNull(authorId)?.takeIf { it.isNotBlank() } ?: "未知作者"
+                                            entries.add("$cellRef（$author）：$text")
+                                        }
+                                        inComment = false
+                                        noteText = null
+                                    }
+                                }
+                            }
+                            commentEvent = commentParser.next()
+                        }
+                        commentLines.addAll(entries)
+                    } catch (_: Throwable) {
+                        // A malformed legacy comment part must not hide cell values.
+                    }
+                }
+                if (commentLines.isNotEmpty()) {
+                    extracted.append("—— 单元格批注 ——\n")
+                    commentLines.forEach { extracted.append(it).append('\n') }
                 }
                 loadedText = extracted.toString().trimEnd('\n')
                 eof = true

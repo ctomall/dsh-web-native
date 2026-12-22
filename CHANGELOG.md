@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.494.0 — 2026-12-22
+
+- XLSX单元格批注：ZIP收集xl/comments*/…xml（openpyxl路径xl/comments/comment1.xml）作者/commentList解析，先补authors的TEXT事件（初版未知作者），输出A1（Alice）：Check this label / B2（Bob）：Verify total second line；真机dump+截图xlsx-cell-comments-1080；123单测/lint，ui-smoke16 PASS。
+
 ## v0.493.0 — 2026-12-22
 
 - DOCX页眉页脚：ZIP收集word/headerN.xml/footerN.xml optional parts，编号排序，appendHeaderFooter解析w:t/tab/br/cr/p，正文/批注后脚注前追加——页眉——/——页脚——；空part/畸形catch；真机python-docx设置header/footer→dump正文+两区文本+截图docx-header-footer-preview-1080；123单测/lint，ui-smoke16 PASS。
