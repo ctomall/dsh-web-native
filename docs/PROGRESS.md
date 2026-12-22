@@ -5661,3 +5661,9 @@
 
 - TiffCompressionTest.tiledGray加predictor参数，每tile每行左差分编码（padding值0也参与），插tag317；新decodesTiledGrayscaleWithHorizontalPredictorResetPerTileRow（3×2/2×1 4块，重建与未预测一致）。
 - 总单测93→94；testDebugUnitTest(94)/assembleDebug/lintDebug通过；仅测试代码/文档改动，无应用代码；更新TIFF-PREVIEW/README/CHANGELOG；v0.435.0（versionCode 436）已发布：workflow run `50956949698` 成功；latest manifest 0.435.0（code 436，size 11903158，sha256 07183f3f…）；bump；无新真机/uismoke。
+## 2026-12-22 · 第 325 轮（第 438 轮）— 模型提供商高级设置展开说明（v0.436.0）
+
+### 本轮完成
+
+- SettingsContent：ProviderCard新增onOpenConfig由ModelsSettingsTab回调传入；AdvancedSection(onOpenConfig)去no-op，点击切换expanded，chevron旋转/内容描述展开收起；展开显示deepseek-official说明+「打开配置文档」复用只读settings/describe Dialog；不是可编辑表单。
+- 真机：安装含改动debug→设置→模型→高级设置@[95,1509]→dump说明全文+打开配置文档CLICK+DESC收起；tap文档链接→配置文件/settings/describe只读Dialog出现；返回截图settings-provider-advanced-1080.png（展开态），重启回OK。新PROVIDER-ADVANCED-SECTION.md；README链接；94单测/assemble/lint；ui-smoke16 PASS；v0.436.0（versionCode 437）bump。

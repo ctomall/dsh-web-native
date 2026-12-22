@@ -1643,6 +1643,7 @@ private fun ModelsSettingsTab(connection: DshConnection?, onOpenConfig: () -> Un
                 }
             },
             onAddModel = { addModelOpen = true; addModelNotice = null },
+            onOpenConfig = onOpenConfig,
         )
         Spacer(Modifier.height(24.dp))
         AddProviderButton(onClick = onOpenConfig)
@@ -1772,6 +1773,7 @@ private fun ProviderCard(
     onCancel: () -> Unit,
     onRemove: () -> Unit,
     onSave: () -> Unit,
+    onOpenConfig: () -> Unit = {},
 ) {
     val shape = RoundedCornerShape(20.dp)
     Column(
@@ -1829,7 +1831,7 @@ private fun ProviderCard(
         Spacer(Modifier.height(14.dp))
         ProviderModelsSection(models, modelBusy, modelNotice, onDeleteModel, onAddModel)
         Spacer(Modifier.height(14.dp))
-        AdvancedSection()
+        AdvancedSection(onOpenConfig = onOpenConfig)
         Spacer(Modifier.height(14.dp))
         SettingsDivider()
         Row(
@@ -1997,19 +1999,40 @@ private fun ModelEntryRow(name: String, enabled: Boolean = true, onDelete: () ->
 }
 
 @Composable
-private fun AdvancedSection() {
-    Row(
-        modifier = Modifier.fillMaxWidth().height(28.dp).clip(RoundedCornerShape(8.dp)).clickable {}.padding(start = 4.dp, end = 2.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text("高级设置", color = DshColors.labelPrimary, fontSize = 13.sp, lineHeight = 20.sp, fontWeight = FontWeight.Medium)
-        Spacer(Modifier.width(2.dp))
-        Icon(
-            DshIcons.chevronDownOutlineRegular,
-            contentDescription = null,
-            tint = DshColors.labelPrimary,
-            modifier = Modifier.size(14.dp).graphicsLayer { rotationZ = -90f },
-        )
+private fun AdvancedSection(onOpenConfig: () -> Unit = {}) {
+    var expanded by remember { mutableStateOf(false) }
+    Column(Modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier.fillMaxWidth().height(28.dp).clip(RoundedCornerShape(8.dp))
+                .clickable { expanded = !expanded }.padding(start = 4.dp, end = 2.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text("高级设置", color = DshColors.labelPrimary, fontSize = 13.sp, lineHeight = 20.sp, fontWeight = FontWeight.Medium)
+            Spacer(Modifier.width(2.dp))
+            Icon(
+                DshIcons.chevronDownOutlineRegular,
+                contentDescription = if (expanded) "收起高级设置" else "展开高级设置",
+                tint = DshColors.labelPrimary,
+                modifier = Modifier.size(14.dp).graphicsLayer { rotationZ = if (expanded) 0f else -90f },
+            )
+        }
+        if (expanded) {
+            Spacer(Modifier.height(4.dp))
+            Text(
+                "提供商 ID：deepseek-official。API 密钥和模型列表可在此页管理；Base URL、默认模型等高级选项由 Host 的 settings 配置管理。",
+                color = DshColors.labelTertiary,
+                fontSize = 12.sp,
+                lineHeight = 18.sp,
+            )
+            Spacer(Modifier.height(4.dp))
+            Text(
+                "打开配置文档",
+                color = DshColors.accent,
+                fontSize = 12.sp,
+                lineHeight = 18.sp,
+                modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable(onClick = onOpenConfig).padding(vertical = 4.dp, horizontal = 2.dp),
+            )
+        }
     }
 }
 

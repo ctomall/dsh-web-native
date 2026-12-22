@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.436.0 — 2026-12-22
+
+- 模型提供商卡：高级设置从no-op改为可展开说明（chevron/DESC）与「打开配置文档」复用settings/describe只读Dialog；真机展开/跳转/截图；非可编辑高级设置。
+
 ## v0.435.0 — 2026-12-22
 
 - TIFF测试：补tiled+predictor2（每tile行首重置）单测，3×2/2×1共4块重建一致；总93→94，无应用代码变化。
