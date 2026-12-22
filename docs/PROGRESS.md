@@ -6223,3 +6223,8 @@
 ### 本轮完成
 
 - terminalPlainText非CSI ESC新增D/E：D存旧列→advanceLine→恢复旧列coerceAtMost(columns-1或2000)；E直接advanceLine列0。新增escIndexAndNextLineMoveDownWithColumnRules 3断言 total129→130：ab ESC D X→ab\n  X；ab ESC E X→ab\nX；ab ESC D ESC E X→ab\n\nX。装含改动debug ui-smoke16 PASS；130单测/assemble/lint；未真机ANSI。新增TERMINAL-ESC-INDEX.md+README链接；v0.528.0（versionCode 529）已发布：workflow run `51194880266` 成功；latest manifest 0.528.0（code 529，size 11952310，sha256 13da45b8…）；bump。
+## 2026-12-23 · 第 418 轮（第 531 轮）— 终端 ESC M reverse index（v0.529.0）
+
+### 本轮完成
+
+- terminalPlainText非CSI ESC条件加M：row<=scrollTop→scrollRegionDown(1);row=top；否则row--；列不变。新增escReverseIndexMovesUpOrScrollsDownAtTopMargin 2断言 total130→131：ab ESC M X→  X；abc\nxyz ESC M X→abcX\nxyz。装含改动debug ui-smoke16 PASS；131单测/assemble/lint；未真机ANSI。更新TERMINAL-ESC-INDEX/README/CHANGELOG；v0.529.0（versionCode530）bump。

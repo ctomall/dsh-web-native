@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.529.0 — 2026-12-23
+
+- 终端ESC M RI：row<=scrollTop→scrollRegionDown(1) row=top，否则row--，列不变；新增escReverseIndexMovesUpOrScrollsDownAtTopMargin 2断言总130→131：ab ESC M X→   X；abc\nxyz ESC M X→abcX\nxyz；装含改动debug ui-smoke16 PASS，未真机ANSI。
+
 ## v0.528.0 — 2026-12-23
 
 - 终端ESC D/E：IND下移复用advanceLine并保留列（clamp columns-1），NEL下移列0；新增escIndexAndNextLineMoveDownWithColumnRules 3断言总129→130；装含改动debug ui-smoke16 PASS，未真机ANSI屏核。

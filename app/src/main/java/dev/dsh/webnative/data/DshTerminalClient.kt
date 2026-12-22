@@ -245,13 +245,24 @@ fun terminalPlainText(raw: String, columns: Int = 0): String {
             i += 2
             continue
         }
-        if (ch == '\u001B' && i + 1 < cleaned.length && (cleaned[i + 1] == 'D' || cleaned[i + 1] == 'E')) {
+        if (ch == '\u001B' && i + 1 < cleaned.length &&
+            (cleaned[i + 1] == 'D' || cleaned[i + 1] == 'E' || cleaned[i + 1] == 'M')) {
             val previousColumn = col
-            advanceLine()
-            if (cleaned[i + 1] == 'D') {
-                col = previousColumn.coerceAtMost(
-                    if (columns > 0) (columns - 1).coerceAtLeast(0) else 2000,
-                )
+            if (cleaned[i + 1] == 'M') {
+                val (top, _) = regionBounds()
+                if (row <= top) {
+                    scrollRegionDown(1)
+                    row = top
+                } else {
+                    row -= 1
+                }
+            } else {
+                advanceLine()
+                if (cleaned[i + 1] == 'D') {
+                    col = previousColumn.coerceAtMost(
+                        if (columns > 0) (columns - 1).coerceAtLeast(0) else 2000,
+                    )
+                }
             }
             i += 2
             continue

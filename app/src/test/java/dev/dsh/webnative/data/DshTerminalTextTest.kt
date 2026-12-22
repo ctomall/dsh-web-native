@@ -139,6 +139,12 @@ class DshTerminalTextTest {
     }
 
     @Test
+    fun escReverseIndexMovesUpOrScrollsDownAtTopMargin() {
+        assertEquals("  X", terminalPlainText("ab\u001BMX"))
+        assertEquals("abcX\nxyz", terminalPlainText("abc\nxyz\u001BMX"))
+    }
+
+    @Test
     fun autowrapWrapsAtColumnsForNarrowAndWideCharsAndHonorsMode7() {
         assertEquals("abcde\nf", terminalPlainText("abcdef", columns = 5))
         assertEquals("ab汉\n字", terminalPlainText("ab汉字", columns = 5))
