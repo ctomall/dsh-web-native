@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.499.0 — 2026-12-23
+
+- XLSX sharedStrings跳过rPh注音：phoneticDepth计数，仅depth0的t append，保留富文本普通runs；真机XlsxWriter Tokyo/東京/大阪共享字符串注入トウキョウ rPh→dump只显示東京大阪Tokyo无读音；截图xlsx-phonetic-runs-1080；126单测/lint，ui-smoke16 PASS。
+
 ## v0.498.0 — 2026-12-23
 
 - XLSX AM/PM时间：检测code AM/PM后使用h/hh（含hh保留两位）、mm[:ss] a Locale.US，12:00 AM/6:00 AM/12:00 PM/06:00 PM/3:04:05 PM+日期混合；新增1测试总125→126；真机TimeStyles五格dump正确+截图xlsx-ampm-time-styles-1080；ui-smoke16 PASS。

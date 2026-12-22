@@ -1290,13 +1290,19 @@ private fun WorkspaceFilePreview(
                     parser.setInput(ByteArrayInputStream(sharedStringsBytes), "UTF-8")
                     var event = parser.eventType
                     var current: StringBuilder? = null
+                    var phoneticDepth = 0
                     while (event != XmlPullParser.END_DOCUMENT) {
                         val localName = parser.name?.substringAfter(':')
                         if (event == XmlPullParser.START_TAG && localName == "si") {
                             current = StringBuilder()
+                            phoneticDepth = 0
+                        } else if (event == XmlPullParser.START_TAG && localName == "rPh") {
+                            phoneticDepth += 1
                         } else if (event == XmlPullParser.START_TAG && localName == "t") {
-                            if (current != null) current.append(parser.nextText())
+                            if (current != null && phoneticDepth == 0) current.append(parser.nextText())
                             event = parser.eventType
+                        } else if (event == XmlPullParser.END_TAG && localName == "rPh") {
+                            phoneticDepth = (phoneticDepth - 1).coerceAtLeast(0)
                         } else if (event == XmlPullParser.END_TAG && localName == "si") {
                             sharedStrings.add(current?.toString().orEmpty())
                             current = null
