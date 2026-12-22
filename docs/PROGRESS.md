@@ -6182,4 +6182,4 @@
 ### 本轮完成
 
 - ODS table START新增tableHidden读table:display/display=false忽略大小写，标题追（隐藏），文本仍输出。
-- 手工最小ODS Visible Shown/ Secret display=false Hidden value→安装含改动debug右栏dump两标题+值正确；截图ods-hidden-sheet-1080.png；删probe重启OK；127单测/assemble/lint；ui-smoke16 PASS。新增ODS-HIDDEN-SHEETS.md+README链接；v0.521.0（versionCode522）bump。
+- 手工最小ODS Visible Shown/ Secret display=false Hidden value→安装含改动debug右栏dump两标题+值正确；截图ods-hidden-sheet-1080.png；删probe重启OK；127单测/assemble/lint；ui-smoke16 PASS。新增ODS-HIDDEN-SHEETS.md+README链接；v0.521.0（versionCode 522）已发布：workflow run `51178793014` 成功；latest manifest 0.521.0（code 522，size 11952310，sha256 5e6fb4b2…）；bump。
