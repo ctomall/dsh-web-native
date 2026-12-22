@@ -28,3 +28,9 @@
 - 工作区过滤空态下在提示文字下新增 accent 色「清除筛选」文本按钮（padding/圆角/clickable），点击调用 `activeWorkspace?.let(onWorkspaceClick)`，复用与再次点同一工作区相同的清除路径；不清除 workspace 选择本身。
 - 真机：安装含改动 debug→侧栏点 Ctomall → dump 提示+`清除筛选 CLICK @[42,1563][193,1689]`；点它→提示消失、会话列表恢复（OK/Imported/…）；截图 `docs/reference/android-screens/sidebar-workspace-filter-clear-1080.png`（空态含按钮）；重启回 OK；`node tools\ui-smoke.mjs`→16 PASS行/exit0；101 单测不变。
 - 仍局限：按钮只在「过滤后无会话且无搜索 query」空态显示；有匹配子集时清过滤仍靠再次点击工作区行。
+## v0.460.0 第 349 轮：常驻工作区筛选条与「清除」
+
+- 之前有匹配子集时没有可见的清除入口，只能再次点同一工作区行；空态清除按钮也仅在无会话时出现。
+- `SidebarDrawer` 在 `WorkspaceHeader` 与搜索状态之间增加 `workspaceFilter != null` 时显示的常驻行：左侧 labelTertiary 11sp `工作区筛选：<name>`（maxLines1/weight1），右侧 accent 11sp「清除」可点；点击直接 `workspaceFilter = null`（不改变已选的新任务工作区，不调用 Host）。空态下原「清除筛选」按钮仍保留，两条路径都可清。
+- 真机：安装含改动 debug→侧栏点 default-workspace @[103,1384]→dump `工作区筛选：default-workspace @[47,713][585,744]`、`清除 CLICK @[585,671][711,744]`，下方显示过滤子集（新会话/Imported/OK…）；截图 `docs/reference/android-screens/sidebar-workspace-filter-chip-1080.png`；点「清除」后筛选条消失，会话行位置恢复（OK @[110,1651]），重启回 OK；`node tools\ui-smoke.mjs`→16 PASS行/exit0；106单测/assembleDebug/lintDebug通过。
+- 说明：有一次点击行后出现的是工作区菜单而非筛选（可能命中了菜单/瞬时状态），关闭菜单重试后选中/清除均正常；最终以上述dump为准。

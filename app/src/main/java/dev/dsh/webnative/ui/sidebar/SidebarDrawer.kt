@@ -252,6 +252,31 @@ fun SidebarDrawer(
             },
             onViewOptionsClick = { showArchived = !showArchived },
         )
+        if (workspaceFilter != null) {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(start = 10.dp, end = 10.dp, top = 2.dp, bottom = 2.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    "工作区筛选：$workspaceFilter",
+                    color = DshColors.labelTertiary,
+                    fontSize = 11.sp,
+                    lineHeight = 16.sp,
+                    maxLines = 1,
+                    modifier = Modifier.weight(1f),
+                )
+                Text(
+                    "清除",
+                    color = DshColors.accent,
+                    fontSize = 11.sp,
+                    lineHeight = 16.sp,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(6.dp))
+                        .clickable { workspaceFilter = null }
+                        .padding(horizontal = 4.dp, vertical = 2.dp),
+                )
+            }
+        }
         if (searchOpen && query.isNotBlank() && (searchLoading || searchError != null)) {
             Text(
                 text = if (searchLoading) "正在搜索会话内容…" else "内容搜索不可用，仅按标题筛选",

@@ -5808,3 +5808,9 @@
 
 - 新增SpreadsheetRef.xlsxCellDisplay(cellType,raw,sharedStrings)纯函数：s取共享字符串（越界/非数字空串），b的1/true→TRUE、0/false→FALSE，else原样（inlineStr/e/数值）。XLSX解析<c>结束改用helper，列对齐不变。
 - 新1条SpreadsheetRefTest（shared/越界/bool1/false/inlineStr/number/error）总105→106；真机openpyxl生成xlsxboolprobe A1 True B1 False C1 Text→右栏打开dump「—— 工作表 sheet1 ——/TRUE | FALSE | Text」；截图xlsx-boolean-values-1080.png；删probe exists False重启OK；106单测/assemble/lint；ui-smoke16 PASS。新增XLSX-SCALAR-DISPLAY.md+README链接；v0.459.0（versionCode 460）已发布：workflow run `50996671997` 成功；latest manifest 0.459.0（code 460，size 11919542，sha256 3b121130…）；bump。
+## 2026-12-22 · 第 349 轮（第 462 轮）— 工作区筛选常驻条（v0.460.0）
+
+### 本轮完成
+
+- SidebarDrawer WorkspaceHeader下新增 workspaceFilter!=null 时Row：labelTertiary 11sp「工作区筛选：name」maxLines1 weight1 + accent「清除」clickable设workspaceFilter=null；空态清除仍保留；不清selectedWorkspace不调Host。
+- 真机装含改动debug→点default-workspace→dump筛选条@[47,713][585,744]/清除CLICK@[585,671][711,744]，下方子集；截图sidebar-workspace-filter-chip-1080.png；tap清除→条消失，会话行回到OK@[110,1651]；重启OK；106单测/assemble/lint；ui-smoke16 PASS。更新SIDEBAR-WORKSPACE-FILTER/README/CHANGELOG；v0.460.0（versionCode 461）bump。
