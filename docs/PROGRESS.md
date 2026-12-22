@@ -6125,3 +6125,8 @@
 
 - SettingsContent DropdownMenuItem加modifier=Modifier.semantics{selected=choice.label==value}; import semantics/selected。onClick不变。
 - 真机含改动debug重启→设置通用→点默认权限下拉→dump仅可查看parent checkable=true checked=false、工作区内修改checked=true、完全权限checked=false；截图settings-dropdown-checked-semantics-1080.png；Back关闭未选未写Host；重启OK；ui-smoke16 PASS；126单测/assemble/lint。更新SETTINGS-A11Y/README/CHANGELOG；v0.511.0（versionCode 512）已发布：workflow run `51153081739` 成功；latest manifest 0.511.0（code 512，size 11952306，sha256 cb8a0b02…）；bump。
+## 2026-12-23 · 第 401 轮（第 514 轮）— XLSX 内部超链接 location 回退（v0.512.0）
+
+### 本轮完成
+
+- XLSX hyperlink target=relId→rels target ?: location（无#补#）再display。真机openpyxl两表Start/Target生成后手工删r:id并加location 'Target'!B2 display Jump to target→含改动debug右栏dump Start表Jump/超链接A1：#'Target'!B2（显示：Jump to target）/Target表Land；截图xlsx-internal-hyperlink-location-1080.png；删probe重启OK；126单测/assemble/lint；ui-smoke16 PASS。更新XLSX-HYPERLINKS/README/CHANGELOG；v0.512.0（versionCode513）bump。

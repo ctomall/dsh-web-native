@@ -1501,6 +1501,9 @@ private fun WorkspaceFilePreview(
                                         }
                                     }
                                     val target = relId?.let { hyperlinkTargets[it] }
+                                        ?: parser.getAttributeValue(null, "location").orEmpty()
+                                            .takeIf { it.isNotBlank() }
+                                            ?.let { if (it.startsWith("#")) it else "#$it" }
                                     val display = parser.getAttributeValue(null, "display").orEmpty()
                                     if (ref.isNotBlank() && !target.isNullOrBlank()) {
                                         sheetHyperlinks.add(Triple(ref, target, display))

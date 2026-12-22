@@ -17,3 +17,10 @@
   `—— 工作表 DisplayLinks ——\n | Plain\n—— 超链接 ——\nA1：https://example.org/guide（显示：Guide link）`
   截图 `docs/reference/android-screens/xlsx-hyperlink-display-label-1080.png`；删 Host probe（exists_after=False）重启OK；126 单测不变、assembleDebug/lintDebug通过；`node tools\ui-smoke.mjs`→16 PASS行/exit0。
 - 限制：display 仅用于链接区补充标签，不把空单元格补回表格行（行仍显示空列占位/空字符串）；不处理 tooltip、内部目标、可点击动作；display 中 HTML/转义由 XML parser 解码，无额外清洗。
+## v0.512.0 第 401 轮：无关系的内部超链接 location 回退
+
+- v0.505/v0.507 仅从 `r:id` + sheet rels 映射 Target；真正的工作簿内部链接常为 `<hyperlink ref="A1" location="'Target'!B2" display="Jump to target"/>`（无 r:id），之前丢失。本轮 `target = relId→rels Target ?: location`（location 已带 # 保留，否则前加 #）再收集 display。
+- 真机：openpyxl 两表 Start/Target 先写 `ws['A1'].hyperlink="#'Target'!B2"`（openpyxl 实际保存成 rel Target `#'Target'!B2`），再手工把 sheet1 的 hyperlink 改为 `ref="A1" location="'Target'!B2" display="Jump to target"`（移除 r:id），安装 build→右栏 dump：
+  `—— 工作表 Start ——\nJump\n—— 超链接 ——\nA1：#'Target'!B2（显示：Jump to target）\n\n—— 工作表 Target ——\n…（跳过 1 个空行）…\n | Land`
+  截图 `docs/reference/android-screens/xlsx-internal-hyperlink-location-1080.png`；删 Host probe（exists_after=False）重启OK；126 单测不变、assembleDebug/lintDebug通过；`node tools\ui-smoke.mjs`→16 PASS行/exit0。
+- 限制：只把 location 当作文本 `#…` 展示，不解析/跳转内部目标、不验证 sheet 存在；`r:id` 优先于 location；不处理 tooltip；display 仍只是在链接区附注。
