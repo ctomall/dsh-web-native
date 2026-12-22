@@ -94,4 +94,13 @@ class SpreadsheetRefTest {
         assertNull(xlsxSkippedRowsMarker(3, 4))
         assertNull(xlsxSkippedRowsMarker(7, 4))
     }
+
+    @Test
+    fun formatsFourthTextSectionWithAtPlaceholderAndQuotedLiterals() {
+        assertEquals("N/A", xlsxFormatTextSection("hello", "0.00;[Red]-0.00;\"-\";\"N/A\""))
+        assertEquals("Text: hello", xlsxFormatTextSection("hello", "0.00;-0.00;\"-\";\"Text: \"@"))
+        assertEquals("Text: hello", xlsxFormatTextSection("hello", "\"Text: \"@"))
+        assertNull(xlsxFormatTextSection("hello", "General"))
+        assertNull(xlsxFormatTextSection("hello", "0.00;-0.00;0.00;"))
+    }
 }

@@ -5899,3 +5899,9 @@
 
 - 会话默认权限PreferenceRow原无options→SettingsDropdown默认空onClick；新增infoTitle/infoMessage无options分支Dialog，正文固定展示尚未绑定Host默认权限不可在此修改+新会话实际权限用聊天输入框权限菜单+知道了关闭。其它选项菜单不变；未实现真正默认权限编辑。
 - 真机安装含改动debug→设置通用→dump会话偏好/会话默认权限@[84,1995]工作区内修改@[671,2022]→tap[780,2050]→dump标题/正文/知道了@[762,1340]；截图settings-session-default-permission-info-1080.png；点知道了重启OK；119单测/assemble/lint；ui-smoke16 PASS。新增SESSION-DEFAULT-PERMISSION-INFO.md+README链接；v0.474.0（versionCode 475）已发布：workflow run `51050582581` 成功；latest manifest 0.474.0（code 475，size 11935926，sha256 91f094ac…）；bump。
+## 2026-12-22 · 第 364 轮（第 477 轮）— XLSX 文本第4分区与@格式（v0.475.0）
+
+### 本轮完成
+
+- 新增SpreadsheetRef.xlsxFormatTextSection(text,formatCode)：sections>=4取第4；sections==1且含@取唯一；引号内字面量输出、@替换text、去[]/_/*、反斜线转义；解析对s/inlineStr/str显示应用，numeric仍日期/数字路径。
+- 新增1条SpreadsheetRefTest（N/A四分区、Text:@四分区/单分区、General null、空第四null）总119→120。首轮General预期hello误，实际null不改写修正。真机openpyxl xlsxtextfmtprobe A1四分区N/A B1单分区"Text: "@ C普通 D@→初版B仍hello，发现未支持单分区@，补后重装dump N/A | Text: hello | hello | hello；截图xlsx-text-section-formats-1080.png；删probe重启OK；120单测/assemble/lint；ui-smoke16 PASS。更新XLSX-NUMBER-FORMATS/README/CHANGELOG；v0.475.0（versionCode476）bump。

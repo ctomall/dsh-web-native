@@ -27,3 +27,15 @@
   `$1,234.50 | ($1,234.50) | - | -25.00% | Zero | $12.30`
   截图 `docs/reference/android-screens/xlsx-negative-sections-1080.png`；删 Host probe（exists_after=False）重启OK；`node tools\ui-smoke.mjs`→16 PASS行/exit0；113单测、assembleDebug、lintDebug通过。
 - 限制：仍是简化文本预览，不是完整 Excel 数字格式引擎；分区条件 `[<100]`、颜色、文本第4分区、科学/分数、缩放/日期1904、区域小数点/分组未完整实现。
+## v0.475.0 第 364 轮：第4文本分区与单分区 @ 文本格式
+
+- 之前自定义数字格式只处理正/负/零数值分区；第4个文本分区（如 `0.00;[Red]-0.00;"-";"N/A"`）和单分区文本格式（如 `"Text: "@`）对字符串单元格不生效。
+- 新增 `xlsxFormatTextSection(text, formatCode)`：
+  - 分区数≥4 时取第4分区；仅1个分区且含 `@` 时也用该分区；其他返回 null（普通 General/数字格式字符串保持原样）。
+  - 解析去掉方括号颜色/条件与 `_`/`*` 占位，反斜线保留转义字面量，双引号内文字原样保留到输出；未加引号的 `@` 替换为当前文本，其他字符原样。
+  - XLSX 解析对 `t=s/inlineStr/str` 的显示文本应用该样式；数值单元格仍走日期/数字格式化，不受影响。
+- 新增 `SpreadsheetRefTest.formatsFourthTextSectionWithAtPlaceholderAndQuotedLiterals` 1条（N/A字面量、`"Text: "@`、单分区、General、空第四分区）；**总单测119→120**。首轮测试把General预期写成hello（实际helper返回null表示不覆盖），修正后通过。
+- 真机：openpyxl `xlsxtextfmtprobe.xlsx`（A1 hello 四分区以`"N/A"`结尾；B1 hello 单分区 `"Text: "@`；C1 hello 普通；D1 hello 格式`@`）。首次B1输出仍hello：发现helper只支持四分区而B1是单分区；补单分区含`@`处理后重装→dump：
+  `—— 工作表 Sheet ——\nN/A | Text: hello | hello | hello`
+  截图 `docs/reference/android-screens/xlsx-text-section-formats-1080.png`；删 Host probe（exists_after=False）重启OK；`node tools\ui-smoke.mjs`→16 PASS行/exit0；120单测、assembleDebug、lintDebug通过。
+- 限制：只支持直接字面量与 `@` 占位，不完整支持 Excel文本格式的缩放/颜色/条件；四分区为空或未含`@`不改写文本。

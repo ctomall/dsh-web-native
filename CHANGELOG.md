@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.475.0 — 2026-12-22
+
+- XLSX文本格式：新增xlsxFormatTextSection，第4分区字面量/N/A、`@`替换（四分区与单分区含@均支持），保留引号字面量/转义；真机hello格式→N/A | Text: hello | hello | hello+截图；1新单测总119→120；ui-smoke16 PASS。
+
 ## v0.474.0 — 2026-12-22
 
 - 设置会话默认权限行不再no-op：点击「工作区内修改」打开只读说明（固定展示未绑定Host默认权限，不能在此修改，实际权限用输入框旁菜单），知道了关闭；真机dump文案+截图；119单测不变，ui-smoke16 PASS。

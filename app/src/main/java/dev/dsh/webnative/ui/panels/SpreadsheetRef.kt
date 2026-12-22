@@ -261,3 +261,49 @@ internal fun xlsxFormatStyledNumber(raw: String, formatCode: String?): String? {
     }
     return null
 }
+
+/** Apply the optional fourth (text) section of a custom number format. */
+internal fun xlsxFormatTextSection(text: String, formatCode: String?): String? {
+    val code = formatCode?.trim().orEmpty()
+    if (code.isEmpty()) return null
+    val sections = xlsxSplitFormatSections(code)
+    val section = when {
+        sections.size >= 4 -> sections[3]
+        sections.size == 1 && '@' in sections[0] -> sections[0]
+        else -> return null
+    }
+    if (section.isEmpty()) return null
+    val out = StringBuilder()
+    var i = 0
+    var quoted = false
+    while (i < section.length) {
+        val ch = section[i]
+        if (ch == '"') {
+            quoted = !quoted
+            i++
+            continue
+        }
+        if (quoted) {
+            out.append(ch)
+            i++
+            continue
+        }
+        if (ch == '[') {
+            while (i < section.length && section[i] != ']') i++
+            i++
+            continue
+        }
+        if (ch == '\\' || ch == '_') {
+            if (ch == '\\' && i + 1 < section.length) out.append(section[i + 1])
+            i += 2
+            continue
+        }
+        if (ch == '*') {
+            i += 2
+            continue
+        }
+        out.append(if (ch == '@') text else ch)
+        i++
+    }
+    return out.toString()
+}

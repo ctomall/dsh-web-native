@@ -1166,6 +1166,11 @@ private fun WorkspaceFilePreview(
                                             }
                                         }
                                     }
+                                    if (cellType == "s" || cellType == "inlineStr" || cellType == "str") {
+                                        val textFormat = xlsxStyleFormatCode(cellStyleIndex, xfNumFmtIds, customFormats)
+                                        val formattedText = xlsxFormatTextSection(display, textFormat)
+                                        if (formattedText != null) display = formattedText
+                                    }
                                     if (display.isNotEmpty()) {
                                         val cells = rowCells
                                         if (cells != null) {
