@@ -1913,19 +1913,42 @@ private fun WorkspaceFilePreview(
                     }
                 } else {
                     var paragraphDepth = 0
+                    val odfHyperlinks = mutableListOf<Pair<String, String>>()
+                    var odfLinkHref: String? = null
+                    var odfLinkText: StringBuilder? = null
                     while (event != XmlPullParser.END_DOCUMENT) {
                         val localName = parser.name?.substringAfter(':')
                         if (event == XmlPullParser.START_TAG) {
                             if (localName == "p" || localName == "h") paragraphDepth += 1
+                            if (localName == "a") {
+                                val href = parser.getAttributeValue(null, "xlink:href")
+                                    ?: parser.getAttributeValue(null, "href")
+                                if (!href.isNullOrBlank()) {
+                                    odfLinkHref = href
+                                    odfLinkText = StringBuilder()
+                                }
+                            }
                         } else if (event == XmlPullParser.TEXT) {
-                            if (paragraphDepth > 0) extracted.append(parser.text ?: "")
+                            val text = parser.text ?: ""
+                            if (paragraphDepth > 0) extracted.append(text)
+                            if (odfLinkHref != null) odfLinkText?.append(text)
                         } else if (event == XmlPullParser.END_TAG) {
+                            if (localName == "a" && odfLinkHref != null) {
+                                val linkText = odfLinkText?.toString().orEmpty().trim()
+                                if (linkText.isNotEmpty()) odfHyperlinks.add(linkText to odfLinkHref.orEmpty())
+                                odfLinkHref = null
+                                odfLinkText = null
+                            }
                             if (localName == "p" || localName == "h") {
                                 paragraphDepth = (paragraphDepth - 1).coerceAtLeast(0)
                                 extracted.append('\n')
                             }
                         }
                         event = parser.next()
+                    }
+                    if (odfHyperlinks.isNotEmpty()) {
+                        extracted.append("\n—— 超链接 ——\n")
+                        odfHyperlinks.forEach { (text, href) -> extracted.append("$text：$href\n") }
                     }
                 }
                 loadedText = extracted.toString().trimEnd('\n')

@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.525.0 — 2026-12-23
+
+- ODT/ODP超链接：非spreadsheet ODF分支记录text:a xlink:href和链接文字，段落结束后追加——超链接——Example ODT：https://example.org/odt；真机最小ODT dump正文+目标区+截图odt-hyperlinks-preview-1080；128单测/lint，ui-smoke16 PASS。
+
 ## v0.524.0 — 2026-12-23
 
 - 设置开关整行可点：toggleable/Role.Switch从右侧小SettingsSwitch移到SwitchPreferenceRow整行，SettingsSwitch纯视觉；真机个性化推荐节点bounds[42,1570][1038,1813]、点左侧300,1670→settings update action-cards.enabled=false/true(checked true→false→true)已还原+截图settings-switch-whole-row-toggle-1080；重启ui-smoke16 PASS；128单测/lint。
