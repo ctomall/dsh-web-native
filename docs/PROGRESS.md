@@ -5989,4 +5989,4 @@
 ### 本轮完成
 
 - DOCX主文档START映射加commentReference取id→正文/表格cell追加[批注id]；commentsParser同时读取comment w:id（author/id不提前break），文末每条前缀[批注id]与正文对应。
-- 真机python-docx add_comment两条→install重启→右栏打开docxcommentrefsprobe.docx dump Reviewed sentence.[批注0]/Second paragraph.[批注1]/——批注——/[批注0] Alice：Check this wording/[批注1] Bob：Second note；截图docx-comment-anchors-1080.png；删probe重启OK；123单测/assemble/lint；ui-smoke16 PASS。更新DOCX-COMMENTS-PREVIEW/README/CHANGELOG；v0.489.0（versionCode490）bump。
+- 真机python-docx add_comment两条→install重启→右栏打开docxcommentrefsprobe.docx dump Reviewed sentence.[批注0]/Second paragraph.[批注1]/——批注——/[批注0] Alice：Check this wording/[批注1] Bob：Second note；截图docx-comment-anchors-1080.png；删probe重启OK；123单测/assemble/lint；ui-smoke16 PASS。更新DOCX-COMMENTS-PREVIEW/README/CHANGELOG；v0.489.0（versionCode 490）已发布：workflow run `51085422740` 成功；latest manifest 0.489.0（code 490，size 11952310，sha256 6b648e56…）；bump。
