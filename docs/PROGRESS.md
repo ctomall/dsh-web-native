@@ -6135,4 +6135,4 @@
 ### 本轮完成
 
 - workbook sheet解析加hiddenSheets，state hidden/veryHidden（忽略大小写）→标题——工作表 name（隐藏）——，文本仍输出；其它解析不变。
-- openpyxl Visible/Secret hidden→XML state=hidden确认→安装含改动debug右栏dump Visible Shown + Secret（隐藏） Hidden value；截图xlsx-hidden-sheet-1080.png；删probe重启OK；126单测/assemble/lint；ui-smoke16 PASS。新增XLSX-HIDDEN-SHEETS.md+README链接；v0.513.0（versionCode514）bump。
+- openpyxl Visible/Secret hidden→XML state=hidden确认→安装含改动debug右栏dump Visible Shown + Secret（隐藏） Hidden value；截图xlsx-hidden-sheet-1080.png；删probe重启OK；126单测/assemble/lint；ui-smoke16 PASS。新增XLSX-HIDDEN-SHEETS.md+README链接；v0.513.0（versionCode 514）已发布：workflow run `51157970741` 成功；latest manifest 0.513.0（code 514，size 11952306，sha256 221e6a85…）；bump。
