@@ -6195,3 +6195,9 @@
 
 - terminalPlainText：CSI C上限从line.length改columns-1（columns>0，否则2000）；G/H/f列clamp0..columns-1或2000。写字符补空格路径沿用。新增HorizontalCursorMovesPadBlanksAndClampToTerminalWidth测试3断言总127→128。
 - 安装含改动debug后ui-smoke16 PASS（terminal步骤Microsoft Windows/Ctrl+C/关闭终端标签）；128单测/assemble/lint。未真机注入ANSI单独核屏；新增TERMINAL-CURSOR-WIDTH.md+README链接；v0.523.0（versionCode 524）已发布：workflow run `51183323574` 成功；latest manifest 0.523.0（code 524，size 11952310，sha256 7b9e44f3…）；bump。
+## 2026-12-23 · 第 413 轮（第 526 轮）— 设置开关整行可点扩大触控目标（v0.524.0）
+
+### 本轮完成
+
+- SwitchPreferenceRow整行fillMaxWidth.toggleable(checked,Role.Switch){onClick()}.padding；SettingsSwitch改纯视觉无clickable/toggleable/onClick；避免嵌套。
+- 真机设置通用上滑dump个性化推荐节点[42,1570][1038,1813]等整行；tap300,1670→log settings/update ok action-cards.enabled=false，checked true→false；再tap→enabled=true restored checked true；截图settings-switch-whole-row-toggle-1080.png；重启OK ui-smoke16 PASS；128单测/assemble/lint。更新SETTINGS-A11Y/README/CHANGELOG；v0.524.0（versionCode525）bump。

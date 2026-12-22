@@ -37,3 +37,11 @@
 - 设置顶部 tab strip 的 `SETTINGS_TABS` Box 之前是普通 clickable，不知当前选中的「通用设置」。本轮把 `.clickable { onSelect(index) }` → `.selectable(selected = index == selectedIndex, role = Role.Tab) { onSelect(index) }`（保留 SelectedControl 背景/回调/布局）。
 - 真机（含改动 debug）：打开设置→通用，uiautomator dump `selected=true` 节点 `[42,147][326,273]` 的子文本为 `通用设置`；其余三个 tab clickable selected=false。点 `480,210` 切到模型 tab → dump `selected=true [337,147][621,273]` 子文本 `模型`；再点 `180,210` 回通用截图 `docs/reference/android-screens/settings-tab-selected-semantics-1080.png`；重启 OK，ui smoke→16 PASS行/exit0。127 单测、assembleDebug/lintDebug通过。
 - 限制：Role.Tab 在 uiautomator 中体现为 `selected=true`（与 RadioButton 的 checked 不同）；未做 TalkBack 翻页/键盘左右键 Tab 导航、焦点管理；设置各页内容语义仍未全部审计。
+## v0.524.0 第 413 轮：开关整行可点（扩大触控目标）
+
+- v0.515 只给 36×20 的 `SettingsSwitch` Box 加了 toggleable/ Switch 语义，整行标题/描述区域点不动，手机触控目标太小。本轮：
+  - `SwitchPreferenceRow` 的外层 Row 加 `.toggleable(value=checked, role=Role.Switch) { onClick() }`，保留 horizontal16/vertical16 padding；整行成为开关点击/语义节点；
+  - `SettingsSwitch(checked)` 改为纯视觉 Box（移除内部 clickable/toggleable/onClick 参数），避免嵌套两个可切换节点；颜色/滑块/布局不变。
+- 真机（含改动 debug、light）：设置→通用→上滑，checkable=true 的个性化推荐节点 bounds `[42,1570][1038,1813]`（原先只覆盖右侧约 126×126 的开关），显示代码工作视图 `[42,1816][1038,2059]`，启用新版文件预览 `[42,2260][1038,2400]`。点击左侧标签 `300,1670` → log `settings/update ok: action-cards.enabled=false`，节点 checked 由 true→false；再点同处 → `settings/update ok: action-cards.enabled=true`，checked 恢复 true（已还原原设置）。截图 `docs/reference/android-screens/settings-switch-whole-row-toggle-1080.png`。
+- 重启后 `node tools\ui-smoke.mjs`→16 PASS行/exit0；128 单测、assembleDebug/lintDebug通过。
+- 限制：只改 SwitchPreferenceRow 通用行；真机只点测了个性化推荐，其它开关共用代码但未逐项点击；整行 toggle 不改变原 onToggle/Host 保存逻辑；未做 TalkBack 朗读顺序。

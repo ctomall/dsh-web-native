@@ -1469,7 +1469,10 @@ private fun PreferenceRow(
 @Composable
 private fun SwitchPreferenceRow(title: String, description: String?, checked: Boolean, onClick: () -> Unit) {
     Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 16.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .toggleable(value = checked, role = Role.Switch) { onClick() }
+            .padding(horizontal = 16.dp, vertical = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
@@ -1480,19 +1483,18 @@ private fun SwitchPreferenceRow(title: String, description: String?, checked: Bo
             }
         }
         Spacer(Modifier.width(12.dp))
-        SettingsSwitch(checked, onClick)
+        SettingsSwitch(checked)
     }
 }
 
 @Composable
-private fun SettingsSwitch(checked: Boolean, onClick: () -> Unit) {
+private fun SettingsSwitch(checked: Boolean) {
     Box(
         modifier = Modifier
             .width(36.dp)
             .height(20.dp)
             .clip(RoundedCornerShape(999.dp))
-            .background(if (checked) DshColors.buttonPrimaryFill else DshColors.borderL3)
-            .toggleable(value = checked, role = Role.Switch) { onClick() },
+            .background(if (checked) DshColors.buttonPrimaryFill else DshColors.borderL3),
         contentAlignment = if (checked) Alignment.CenterEnd else Alignment.CenterStart,
     ) {
         Box(

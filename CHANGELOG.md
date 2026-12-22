@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.524.0 — 2026-12-23
+
+- 设置开关整行可点：toggleable/Role.Switch从右侧小SettingsSwitch移到SwitchPreferenceRow整行，SettingsSwitch纯视觉；真机个性化推荐节点bounds[42,1570][1038,1813]、点左侧300,1670→settings update action-cards.enabled=false/true(checked true→false→true)已还原+截图settings-switch-whole-row-toggle-1080；重启ui-smoke16 PASS；128单测/lint。
+
 ## v0.523.0 — 2026-12-23
 
 - 终端光标宽度：CSI C/G/H/f列上限按columns-1，C不再被已有文本长度截住，写字符补空格；新增1测试3断言总127→128；真机ui-smoke16 PASS（terminal步骤通过），无新ANSI真机截图。
