@@ -76,4 +76,14 @@ class SpreadsheetRefTest {
         assertEquals(listOf(2, 1, 3, 4), xlsxOrderedSheetNumbers(listOf(2, 1, 2), setOf(1, 2, 3, 4)))
         assertEquals(listOf(1, 2), xlsxOrderedSheetNumbers(emptyList(), setOf(2, 1)))
     }
+
+    @Test
+    fun appliesExplicitNegativeAndZeroSections() {
+        val accounting = "$#,##0.00;[Red]($#,##0.00);\"-\""
+        assertEquals("$1,234.50", xlsxFormatStyledNumber("1234.5", accounting))
+        assertEquals("($1,234.50)", xlsxFormatStyledNumber("-1234.5", accounting))
+        assertEquals("-", xlsxFormatStyledNumber("0", accounting))
+        assertEquals("-25.00%", xlsxFormatStyledNumber("-0.25", "0.00%;-0.00%"))
+        assertEquals("Zero", xlsxFormatStyledNumber("0", "0.00;0.00;\"Zero\""))
+    }
 }

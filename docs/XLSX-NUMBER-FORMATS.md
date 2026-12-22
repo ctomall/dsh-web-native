@@ -1,4 +1,4 @@
-# XLSX 百分比 / 千分位 / 货币简单数字格式（v0.463.0，第 352/465 轮）
+﻿# XLSX 百分比 / 千分位 / 货币简单数字格式（v0.463.0，第 352/465 轮）
 
 - 上一轮 XLSX 日期/时间样式已格式化，但百分比、千分位和货币样式仍显示 raw 数值。本轮扩展 `xl/styles.xml` 样式应用到普通数字。
 - `SpreadsheetRef.kt`：
@@ -14,3 +14,16 @@
   首次设备对12.345显示 `$12.34`（DecimalFormat HALF_EVEN与JVM不同），改 BigDecimal + HALF_UP 重装复验 `$12.35`。
   截图 `docs/reference/android-screens/xlsx-number-formats-1080.png`；删 Host probe（exists_after=False）重启OK；`node tools\ui-smoke.mjs`→16 PASS行/exit0；109单测、assembleDebug、lintDebug通过。
 - 限制：仅常见正数格式的简化预览；负数分区/括号会计格式、区域货币 locale、颜色条件格式、科学计数、分数、缩放比例、显式千分位省略、日期系统1904未做。
+## v0.468.0 第 357 轮：负数/零分区、括号会计与本地货币标记
+
+- 之前 `xlsxFormatStyledNumber` 只取第一个格式分区，负数一律加 `-`；会计括号/红色负数分区、零值文字（`"-"`/`"Zero"`）不生效。
+- 本轮新增 `xlsxSplitFormatSections`（尊重引号/方括号，按分号拆分，支持正;负;零;文本四分区）：
+  - value<0 且存在第2分区→用第二分区，按绝对值格式化，不再自动加 `-`；分区内显式 `-` 或 `(...)`（如 `[Red]($#,##0.00)`）分别产生 `-body` / `(body)`。
+  - value==0 且存在第3分区→用第三分区；纯字面量零格式（`"-"`、`"Zero"`）经去引号/转义/颜色后返回字面量；含数字占位则正常格式化。
+  - value>0 或无对应分区→原第一分区/自动负号逻辑。
+  - 货币符号定位改在清理后的 pattern 内查索引（修复 `($#,##0.00)` 被误判为后缀 `$`）；`[$$-409]` 等方括号本地货币标记由 section 提取 `$`、pattern 内没有则按前缀处理。
+- 新增1条 `SpreadsheetRefTest.appliesExplicitNegativeAndZeroSections`：会计 `$#,##0.00;[Red]($#,##0.00);"-"` 正/负/零，`0.00%;-0.00%`，零分区 `"Zero"`。首轮会计负值实际为 `($1,234.50)`预期，但初始实现得到 `(1,234.50 $)`，修正符号索引后通过。**总单测112→113**。
+- 真机：openpyxl `xlsxnegprobe.xlsx`：A1=1234.5 会计→`$1,234.50`；B1=-1234.5→`($1,234.50)`；C1=0→`-`；D1=-0.25 `0.00%;-0.00%`→`-25.00%`；E1=0 `0.00;0.00;"Zero"`→`Zero`；F1=12.3 `[$$-409]#,##0.00`→`$12.30`。右栏打开 dump：
+  `$1,234.50 | ($1,234.50) | - | -25.00% | Zero | $12.30`
+  截图 `docs/reference/android-screens/xlsx-negative-sections-1080.png`；删 Host probe（exists_after=False）重启OK；`node tools\ui-smoke.mjs`→16 PASS行/exit0；113单测、assembleDebug、lintDebug通过。
+- 限制：仍是简化文本预览，不是完整 Excel 数字格式引擎；分区条件 `[<100]`、颜色、文本第4分区、科学/分数、缩放/日期1904、区域小数点/分组未完整实现。

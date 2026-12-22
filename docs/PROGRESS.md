@@ -5856,3 +5856,9 @@
 
 - PPTX ZIP新增ppt/slides/_rels/slideN.xml.rels与ppt/notesSlides/notesSlide*.xml；按Relationship Type ends /notesSlide取Target归一化ppt/notesSlides路径→slideNumber→notesPath。每slide正文后输出「—— 备注 ——」+备注文本；解析仅a:t/a:br、跳过p:ph type非body（sldNum等）；无备注不输出。
 - 真机python-pptx生成pptxnotesprobe：slide1 Notes Slide备注Speaker note line1\nline2，slide2 Second Slide无备注→右栏打开dump——幻灯片1——/Notes Slide/—— 备注 ——/Speaker note line1/line2/——幻灯片2——/Second Slide；截图pptx-speaker-notes-1080.png；删probe重启OK；112单测/assemble/lint；ui-smoke16 PASS。新增PPTX-SPEAKER-NOTES.md+README链接；v0.467.0（versionCode 468）已发布：workflow run `51033798517` 成功；latest manifest 0.467.0（code 468，size 11935926，sha256 c71a8a8c…）；bump。
+## 2026-12-22 · 第 357 轮（第 470 轮）— XLSX 负数/零分区与会计括号（v0.468.0）
+
+### 本轮完成
+
+- SpreadsheetRef新增xlsxSplitFormatSections（引号/方括号感知拆正负零文本），xlsxFormatNumberSection重写：负数用第二分区/显式-或括号、零用第三分区字面量（"-"→-、"Zero"→Zero）、自动负号仅第一分区且值为负；货币索引在clean pattern定位修复括号会计后缀误判，[$$-409]前缀正常。
+- 新增1条SpreadsheetRefTest（会计正/负/零，百分比负分区，Zero分区）总112→113；首轮会计负值得到(1,234.50 $)，修符号定位后($1,234.50)。真机openpyxl xlsxnegprobe六格→dump $1,234.50 | ($1,234.50) | - | -25.00% | Zero | $12.30；截图xlsx-negative-sections-1080.png；删probe重启OK；113单测/assemble/lint；ui-smoke16 PASS。更新XLSX-NUMBER-FORMATS/README/CHANGELOG；v0.468.0（versionCode 469）bump。

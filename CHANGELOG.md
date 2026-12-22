@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.468.0 — 2026-12-22
+
+- XLSX数字格式：按分号拆正/负/零/文本分区，负数用第二分区（-或括号会计如($1,234.50)），零用第三分区字面量（-、Zero），[$$-409]货币前缀/后缀定位修复；1新单测总112→113；真机六格dump正确+截图；ui-smoke16 PASS。
+
 ## v0.467.0 — 2026-12-22
 
 - PPTX预览新增演讲者备注：读取slideN.xml.rels的notesSlide关系与ppt/notesSlides xml，在对应幻灯片后输出「—— 备注 ——」+a:t/a:br，跳过page number等非body占位符；真机python-pptx两行备注+第二页无备注dump正确+截图；ui-smoke16 PASS，112单测不变。

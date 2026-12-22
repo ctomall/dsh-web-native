@@ -171,12 +171,9 @@ private fun xlsxCurrencySymbol(section: String): String? =
  * Apply simple positive-number spreadsheet formats: percent, thousands/decimal
  * grouping and common currency symbols. Unsupported/exotic formats keep raw.
  */
-internal fun xlsxFormatStyledNumber(raw: String, formatCode: String?): String? {
-    val code = formatCode?.trim().orEmpty()
-    if (code.isEmpty()) return null
-    val value = raw.toDoubleOrNull() ?: return null
-    if (!value.isFinite()) return null
-    var section = ""
+private fun xlsxSplitFormatSections(code: String): List<String> {
+    val sections = mutableListOf<String>()
+    val current = StringBuilder()
     var depth = 0
     var quoted = false
     for (ch in code) {
@@ -184,10 +181,19 @@ internal fun xlsxFormatStyledNumber(raw: String, formatCode: String?): String? {
         if (!quoted) {
             if (ch == '[') depth++
             if (ch == ']' && depth > 0) depth--
-            if (ch == ';' && depth == 0) break
+            if (ch == ';' && depth == 0) {
+                sections.add(current.toString())
+                current.setLength(0)
+                continue
+            }
         }
-        section += ch
+        current.append(ch)
     }
+    sections.add(current.toString())
+    return sections
+}
+
+private fun xlsxFormatNumberSection(value: BigDecimal, section: String, automaticMinus: Boolean): String? {
     val pattern = xlsxCleanNumberPattern(section).trim()
     if (pattern.isEmpty() || '?' in pattern || '@' in pattern || 'E' in pattern || 'e' in pattern) return null
     val percent = '%' in pattern
@@ -203,8 +209,7 @@ internal fun xlsxFormatStyledNumber(raw: String, formatCode: String?): String? {
         }
     }
     val grouping = pattern.substringBefore('.').contains(',')
-    val scaled = BigDecimal(raw).let { if (percent) it.movePointRight(2) else it }
-    val negative = scaled.signum() < 0
+    val scaled = if (percent) value.movePointRight(2) else value
     val numberPattern = (if (grouping) "#,##0" else "0") +
         if (decimals > 0) "." + "0".repeat(decimals) else ""
     val formatter = DecimalFormat(numberPattern, DecimalFormatSymbols(Locale.US))
@@ -214,10 +219,39 @@ internal fun xlsxFormatStyledNumber(raw: String, formatCode: String?): String? {
         percent -> "$number%"
         symbol != null -> {
             val numberCell = pattern.indexOfFirst { it == '0' || it == '#' }
-            val symbolCell = section.indexOf(symbol)
-            if (symbolCell > numberCell) "$number $symbol" else "$symbol$number"
+            val symbolCell = pattern.indexOf(symbol)
+            if (symbolCell >= 0 && symbolCell > numberCell) "$number $symbol" else "$symbol$number"
         }
         else -> number
     }
-    return if (negative) "-$body" else body
+    val wrapped = pattern.contains('(') && pattern.contains(')')
+    val explicitMinus = pattern.contains('-')
+    val shaped = if (wrapped) "($body)" else if (explicitMinus) "-$body" else body
+    return if (automaticMinus) "-$shaped" else shaped
+}
+
+internal fun xlsxFormatStyledNumber(raw: String, formatCode: String?): String? {
+    val code = formatCode?.trim().orEmpty()
+    if (code.isEmpty()) return null
+    val numeric = raw.toDoubleOrNull() ?: return null
+    if (!numeric.isFinite()) return null
+    val value = BigDecimal(raw)
+    val sections = xlsxSplitFormatSections(code)
+    val negative = value.signum() < 0
+    val zero = value.signum() == 0
+    val useNegative = negative && sections.size >= 2 && sections[1].isNotBlank()
+    val useZero = zero && sections.size >= 3 && sections[2].isNotBlank()
+    val section = when {
+        useZero -> sections[2]
+        useNegative -> sections[1]
+        else -> sections[0]
+    }
+    val result = xlsxFormatNumberSection(value.abs(), section, negative && !useNegative)
+    if (result != null) return result
+    if (useZero) {
+        val literal = section.replace("\"", "").replace("\\", "").replace("_", "")
+            .replace(Regex("\\[[^]]*]"), "").replace("*", "").trim()
+        if (literal.isNotEmpty()) return literal
+    }
+    return null
 }
