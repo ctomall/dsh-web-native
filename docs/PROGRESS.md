@@ -6188,4 +6188,4 @@
 ### 本轮完成
 
 - ODS新增currentSheetLabel/odsHyperlinks/odsLinkHref/odsLinkText；START a读xlink:href/href，TEXT同时写cell与链接文字，END a收集Triple(sheet,text,href)；全部sheet后追加——超链接——工作表name / text：href。
-- 手工ODS Links表 A1 Visit <text:a xlink:href = https://example.org/ods>Example ODS</text:a> end→install含改动debug右栏dump正文Visit Example ODS end+超链接区；截图ods-hyperlinks-preview-1080.png；删probe重启OK；127单测/assemble/lint；ui-smoke16 PASS。新增ODS-HYPERLINKS.md+README链接；v0.522.0（versionCode523）bump。
+- 手工ODS Links表 A1 Visit <text:a xlink:href = https://example.org/ods>Example ODS</text:a> end→install含改动debug右栏dump正文Visit Example ODS end+超链接区；截图ods-hyperlinks-preview-1080.png；删probe重启OK；127单测/assemble/lint；ui-smoke16 PASS。新增ODS-HYPERLINKS.md+README链接；v0.522.0（versionCode 523）已发布：workflow run `51180999940` 成功；latest manifest 0.522.0（code 523，size 11952306，sha256 d4439cb4…）；bump。
