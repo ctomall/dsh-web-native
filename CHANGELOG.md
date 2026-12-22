@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.482.0 — 2026-12-22
+
+- 当前会话权限真正切Host：新增DshApiClient.sessionCommand调commands/execute（agentId,line,submittedAttachments），PermissionMenu本地乐观后提交/permission wire值，成功log，失败Toast+回滚；permissionModeToWire internal+1新单测总121→122；真机OK从Host read-only（curl预置）→选工作区内修改→log commands/execute ok→Host session/list projection读回workspace-write；ui-smoke16 PASS。
+
 ## v0.481.0 — 2026-12-22
 
 - docs-sync：新增STATUS-LATEST.md最新接手快照（v0.480/121单测/ui-smoke16/8pending/环境/最近新增/已知限制），旧ACCEPTANCE-SUMMARY顶部标过期指向新入口，README索引更新；无app代码/单测变化。

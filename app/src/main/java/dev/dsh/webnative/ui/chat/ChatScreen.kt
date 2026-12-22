@@ -1477,10 +1477,30 @@ fun ChatScreen(
                     bottom = if (ui.screen == AppScreen.Home) 356.dp else 72.dp,
                 ),
         ) {
-            PermissionMenu(
-                current = ui.permission,
-                onSelect = { ui = ui.selectPermission(it) },
-            )
+PermissionMenu(
+    current = ui.permission,
+    onSelect = { mode ->
+        val previous = ui.permission
+        val sessionId = ui.selectedSessionId
+        val conn = connection
+        ui = ui.selectPermission(mode)
+        if (conn != null && sessionId != null) {
+            composerScope.launch {
+                try {
+                    DshApiClient(conn).sessionCommand(sessionId, "/permission ${permissionModeToWire(mode)}")
+                    Log.i("DshBackend", "commands/execute ok: /permission ${permissionModeToWire(mode)} session=$sessionId")
+                } catch (t: Throwable) {
+                    if (t is kotlinx.coroutines.CancellationException) { throw t }
+                    Log.w("DshBackend", "commands/execute failed: /permission ${permissionModeToWire(mode)} session=$sessionId ${t.message}")
+                    if (ui.selectedSessionId == sessionId && ui.permission == mode) {
+                        ui = ui.selectPermission(previous)
+                    }
+                    Toast.makeText(context, "权限切换失败：" + (t.message ?: "").take(120), Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+    },
+)
         }
         FadeMenuSlot(
             visible = ui.modelMenuOpen,
@@ -1646,6 +1666,12 @@ private fun permissionModeFromWire(value: String?): PermissionMode? = when (valu
     "workspace-write" -> PermissionMode.WorkspaceWrite
     "danger-full-access" -> PermissionMode.FullAccess
     else -> null
+}
+
+internal fun permissionModeToWire(mode: PermissionMode): String = when (mode) {
+    PermissionMode.ReadOnly -> "read-only"
+    PermissionMode.WorkspaceWrite -> "workspace-write"
+    PermissionMode.FullAccess -> "danger-full-access"
 }
 
 private fun compactTokens(value: Long): String = when {

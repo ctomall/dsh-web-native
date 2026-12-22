@@ -34,6 +34,6 @@
 
 ## 本轮已知限制/残留
 
-- 当前 Full access 确认只覆盖本机 UI，确认成功后聊天权限菜单仍走原有本地 `selectPermission`（参考实现通过 `/permission <preset>` 命令提交 Host；本 App 尚未接该 Host 命令路径，是下轮候选缺口）。
+- v0.482.0 已补：聊天权限菜单在本地乐观 `selectPermission` 后实际调用 Host `commands/execute` 提交 `/permission <preset>`，失败回滚；真机确认 OK 会话从 read-only 切回 workspace-write 并由 Host projection 读回（见 CURRENT-PERMISSION-COMMAND.md）。仍不支持 auto 等动态 preset。
 - 若干 archive probe 空白会话（`session-8d11a550…`、`session-64dbdf5e…`）为验证残留，归档计数增加但当前 UI 无删除。
 - v0.480 后未人工新建 carry 三种默认权限对实际执行行为的端到端测试；Host 设置读回已确认。

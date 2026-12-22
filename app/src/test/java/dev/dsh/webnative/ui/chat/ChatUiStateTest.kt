@@ -275,4 +275,11 @@ class ChatUiStateTest {
         assertTrue(last.timeline.isEmpty())
         assertFalse(last.historyLoading)
     }
+
+    @Test
+    fun mapsPermissionModesToHostCommandArgumentValues() {
+        assertEquals("read-only", permissionModeToWire(PermissionMode.ReadOnly))
+        assertEquals("workspace-write", permissionModeToWire(PermissionMode.WorkspaceWrite))
+        assertEquals("danger-full-access", permissionModeToWire(PermissionMode.FullAccess))
+    }
 }
