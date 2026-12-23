@@ -6558,3 +6558,8 @@
 
 - Automation筛选/RightSidebar终端筛选/文件预览tab改selectable(selected=…,Role.Tab)；Trajectory只看工具改toggleable(value=toolsOnly,Role.Checkbox)；新增selectable/toggleable import。仅状态语义不改行为。
 - 真机dump：automation selected=true节点bounds[53,321][217,447]；trajectory checkable=true clickable=true checked=false bounds[42,279][236,405]。146单测/assemble/lint；ROLE-AUDIT PASSED。隔夜Host53999消失导致EOF/smoke失败，重启隔离Host(DSH_HOME ref-home,web --no-open --port53999,pid36988)+force-stop app后ui-smoke16 PASS。新增SELECTED-STATE-SEMANTICS.md+README链接；v0.584.0（versionCode 585）已发布：workflow run `51466127454` 成功；latest manifest 0.584.0（code 585，size 11968694，sha256 f4a32a5c…）；bump。
+## 2026-12-24 · 第 474 轮（第 587 轮）— STATUS/README同步到v0.584（v0.585.0 docs-only）
+
+### 本轮完成
+
+- STATUS范围v0.480–v0.584，新增状态语义/JSON测试摘要：v0.582 real org.json mapper +3 tests总146；v0.583 Plugins toggleable真机checkable8；v0.584 Automation/终端/文件tab selectable selected + Trajectory toolsOnly toggleable checkable；ROLE-AUDIT 176/168/8；当前无pointerInput/draggable未审计手势。无app代码，146单测/assemble/lint。

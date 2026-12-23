@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.585.0 — 2026-12-24
+
+- 文档同步：STATUS范围v0.480–v0.584，补真实org.json mapper测试（146）、插件checked状态、选中态selectable与轨迹checkbox摘要；无app代码，146单测/assemble/lint。
+
 ## v0.584.0 — 2026-12-24
 
 - selected/checked语义：Automation筛选、RightSidebar终端筛选、文件预览tab从clickable(Role.Tab)改为selectable(selected=... Role.Tab)；Trajectory只看工具改toggleable(value=toolsOnly,Role.Checkbox)。新增相应import。真机dump automation selected=true节点；trajectory checkable=true checked=false clickable=true。146单测/assemble/lint；ROLE-AUDIT PASSED；隔夜Host停掉，重启隔离参考Host后ui-smoke16 PASS。
