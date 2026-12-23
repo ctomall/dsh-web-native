@@ -6252,3 +6252,8 @@
 
 - DOCX主parser新增documentImageDescriptions；START docPr取descr空白回退title；正文/超链接后追加——图片说明——逐行，后接原批注/页眉/脚注。
 - Pillow24x24 PNG+python-docx add_picture docPr.set descr Example image description→install含改动debug右栏dump Image below./After image./——图片说明——Example image description；截图docx-image-descriptions-1080.png；删probe/临时png重启OK；ui-smoke16 PASS；133单测/assemble/lint。新增DOCX-IMAGE-DESCRIPTIONS.md+README链接；v0.533.0（versionCode 534）已发布：workflow run `51209766825` 成功；latest manifest 0.533.0（code 534，size 11952310，sha256 e4c443a5…）；bump。
+## 2026-12-23 · 第 423 轮（第 536 轮）— PPTX 图片替代文字预览（v0.534.0）
+
+### 本轮完成
+
+- PPTX slide parser新增slideImageDescriptions/pictureDepth；start pic++，depth>0的cNvPr取descr空白回退title，end pic--；正文/超链接后notes前追加——图片说明——每条。Pillow PNG+python-pptx add_picture set descr Example slide image→install含改动debug右栏dump Text+——图片说明——；截图pptx-image-descriptions-1080.png；删probe/临时png重启OK；ui-smoke16 PASS；133单测/assemble/lint。新增PPTX-IMAGE-DESCRIPTIONS.md+README链接；v0.534.0（versionCode535）bump。

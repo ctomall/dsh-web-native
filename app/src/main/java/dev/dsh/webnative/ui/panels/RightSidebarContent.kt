@@ -1265,6 +1265,8 @@ private fun WorkspaceFilePreview(
                     var rowCells: MutableList<String>? = null
                     var cellText: StringBuilder? = null
                     val slideHyperlinks = mutableListOf<Pair<String, String>>()
+                    val slideImageDescriptions = mutableListOf<String>()
+                    var pictureDepth = 0
                     var inRun = false
                     var runText: StringBuilder? = null
                     var runHyperlinkId: String? = null
@@ -1274,6 +1276,13 @@ private fun WorkspaceFilePreview(
                                 "tbl" -> tableDepth += 1
                                 "tr" -> if (tableDepth == 1) rowCells = mutableListOf()
                                 "tc" -> if (tableDepth == 1) cellText = StringBuilder()
+                                "pic" -> pictureDepth += 1
+                                "cNvPr" -> if (pictureDepth > 0) {
+                                    val description = parser.getAttributeValue(null, "descr")
+                                        ?.takeIf { it.isNotBlank() }
+                                        ?: parser.getAttributeValue(null, "title")?.takeIf { it.isNotBlank() }
+                                    if (description != null) slideImageDescriptions.add(description)
+                                }
                                 "r" -> {
                                     inRun = true
                                     runText = StringBuilder()
@@ -1318,6 +1327,7 @@ private fun WorkspaceFilePreview(
                                     rowCells = null
                                 }
                                 "tbl" -> tableDepth = (tableDepth - 1).coerceAtLeast(0)
+                                "pic" -> pictureDepth = (pictureDepth - 1).coerceAtLeast(0)
                                 "r" -> {
                                     val linkText = runText?.toString().orEmpty().trim()
                                     val target = runHyperlinkId?.let { slideHyperlinkTargets[number]?.get(it) }
@@ -1337,6 +1347,13 @@ private fun WorkspaceFilePreview(
                         extracted.append("—— 超链接 ——\n")
                         slideHyperlinks.forEach { (text, target) ->
                             extracted.append(text).append("：").append(target).append('\n')
+                        }
+                        extracted.append('\n')
+                    }
+                    if (slideImageDescriptions.isNotEmpty()) {
+                        extracted.append("—— 图片说明 ——\n")
+                        slideImageDescriptions.forEach { description ->
+                            extracted.append(description).append('\n')
                         }
                         extracted.append('\n')
                     }
