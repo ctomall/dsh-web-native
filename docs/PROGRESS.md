@@ -6389,4 +6389,4 @@
 ### 本轮完成
 
 - xlsxSimpleDatePattern重写循环解析双引号字面量→Java单引号（内部单引号双写），未闭合/未知字符/无token回null；ymd转换、ddd→EEE同前。新增formatsQuotedDateLiteralsIncludingCjkAndLetters 4断言 total138→139。
-- openpyxl QuotedDates custom165 yyyy"年"m"月"d"日"、166 "日期："yyyy-mm-dd、167 "Day "dd、168 yyyy"年"m"月"d"日" h:mm→install含改动debug右栏dump 2024年1月1日 | 日期：2024-01-01 | Day 01 | 2024年1月1日 15:04；截图xlsx-quoted-date-patterns-1080.png；删probe重启OK；ui-smoke16 PASS；139单测/assemble/lint。更新XLSX-DATE-FORMATTING/README/CHANGELOG；v0.556.0（versionCode557）bump。
+- openpyxl QuotedDates custom165 yyyy"年"m"月"d"日"、166 "日期："yyyy-mm-dd、167 "Day "dd、168 yyyy"年"m"月"d"日" h:mm→install含改动debug右栏dump 2024年1月1日 | 日期：2024-01-01 | Day 01 | 2024年1月1日 15:04；截图xlsx-quoted-date-patterns-1080.png；删probe重启OK；ui-smoke16 PASS；139单测/assemble/lint。更新XLSX-DATE-FORMATTING/README/CHANGELOG；v0.556.0（versionCode 557）已发布：workflow run `51255023932` 成功；latest manifest 0.556.0（code 557，size 11968690，sha256 2adf6305…）；bump。
