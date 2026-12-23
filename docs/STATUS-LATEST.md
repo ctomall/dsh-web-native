@@ -1,4 +1,4 @@
-﻿# 最新接手快照（v0.580.0 / 第 469 进度轮 / 2026-12-23）
+﻿# 最新接手快照（v0.581.0 / 第 470 进度轮 / 2026-12-23）
 
 > 最短当前事实入口。旧 `ACCEPTANCE-SUMMARY.md` / CLOSEOUT-* 的数字多为历史快照，勿当现状。**目标未全部达成，goal 保持 active，timeline 8 个 gap 叶子未完成；不要 complete。**
 
@@ -10,7 +10,7 @@
 - Emulator `emulator-5556`，debug 包 `dev.dsh.webnative.debug`，`adb reverse tcp:53999 tcp:53999`；参考 Host `http://127.0.0.1:53999`，隔离 DSH_HOME `C:\Users\sdkmgj\Documents\deepseek-harness\default-workspace\.tmp\dsh-ref-home`。当前参考 Host `permission.defaultPreset` = `workspace-write`；OK 会话当前 Host projection 权限 = `workspace-write`。模拟器曾在 v0.531 轮 UiAutomation timeout，重启并临时 disable 一批非必要 Google 背景包后恢复；若再 Timeout 可先等系统稳定/重启 SystemUI；v0.532 ui-smoke 已加3次 `dump()` 重试，首错自动 force-stop SystemUI+等12s（DSH_SMOKE_NO_UIAUTO_HEAL=1可禁）。
 - 工程 `C:\Users\sdkmgj\Documents\deepseek-harness\default-workspace\dsh-web-android`，main。timeline `tree-23fda552dba66d60`；goal `goal-6616c633-f33d-46c6-9282-cd02a78449bc` active/armed。
 
-## v0.480–v0.552 关键新增（详见 README 文档索引 / PROGRESS）
+## v0.480–v0.580 关键新增（详见 README 文档索引 / PROGRESS）
 
 - 权限/安全：默认权限可编辑（v0.476）；Full access 风险确认 Dialog 勾选才启用（v0.480），确认框 checkbox/button 无障碍语义（v0.497）；聊天权限菜单本地乐观→Host `commands/execute /permission <preset>`→失败回滚→成功后 `sessionProjections` 对账（v0.482/v0.490），后改为复用既有 `commandsExecute`（v0.501）；Full access 确认后真机 Host projection danger-full-access，再恢复 workspace-write（v0.485）；权限/模型/工作区/模式菜单 RadioButton 语义（v0.502–504）；设置外观三选 RadioButton+checked、设置下拉 Role.DropdownList + 下拉项 selected→checked、设置 Tab selected、聊天页对话/轨迹 Tab selected（v0.508–520 真机）。
 - Host 命令时间线：`command/run` 显示「正在执行…」pending，`command/done` 原地替换「已执行 … · text」或 Error（v0.484/v0.491）；OK 历史已有多次 permission 命令，底部可见摘要从 2 项变为 4 项。
@@ -22,6 +22,7 @@
 - 终端实屏验收：v0.538 真机 ANSI 验证 ESC c/ESC E/CSI C/ESC7-8/ESC D；v0.539 ESC M 顶行保留旧行修正且真机 TOP/R0/R1/R2/MREADY；截图 terminal-ansi-real-device-1080.png、terminal-ansi-reverse-index-1080.png。
 - 权限 auto 能力：v0.549 RPC catalog仅3项无auto→v0.562 菜单改按Host catalog显示并内置AutoReview(auto)+EXP确认→v0.563 移植auto medium图标/forced-debug验UI+失败回滚→v0.565 在隔离参考Host App插件页临时启用随附 experimental-auto-review bundle，真实catalog4项含auto、/permission auto success、projection AutoReview、UI访问模式自动审查（real截图）；切回workspace-write后禁用bundle恢复3项/基线16 PASS；v0.566 打开权限菜单时刷新Host catalog，插件页启停auto bundle无需重启即反映（日志refresh on open 4项/回3项）；详见 PERMISSION-AUTO-GATED.md。
 - 暗色走查最新三屏（v0.492）；UI smoke 历史增长/侧栏动画/启动慢竞态连续修复（v0.472/v0.492/v0.501）；v0.532 增加 dump 3次重试及 SystemUI 自愈。
+- 无障碍角色与守卫（v0.571–0.580）：ChatScreen 35/37、RightSidebar 22/22、SidebarDrawer 25/26、Automation 22/22、Plugins 18/18、Trajectory 4/4、Settings 28/33 个 clickable 带 Role；“其余”仅弹层 scrim/无动作装饰。ROLE-AUDIT 扩到 clickable/selectable/toggleable/combinedClickable，当前176 total/168 withRole/8 intentional/PASSED；已接 release.yml（Audit interactive role semantics 步骤 success）。仅源码+编译+uismoke 回归，未 TalkBack/AccessibilityScanner。
 
 ## 仍缺（timeline 8 pending）
 
@@ -40,6 +41,8 @@
 - 多个「新会话」空白会话为测试残留（例如 session-8d11a550…、session-64dbdf5e… 及新会话空项），当前 UI 无删除；新会话入口当前只看到 composer，未见 Home 工作区/模式菜单，故 v0.504 两菜单仅编译+ui-smoke 回归。
 - v0.492 暗色走查只过最新3屏，不覆盖全部页面/小屏；v0.480 后未逐一实测三默认权限对执行行为的影响（Host 设置读写回已验）。
 - 发布 workflow 多次出现 GitHub Actions `Build, test and sign` 步挂起十余分钟（v0.494 自动失败后 rerun、v0.497 cancel 后 rerun），遇到时用 REST curl 查 run/job，rerun attempt2 可成功；gh watch 也可能 API 503/TLS timeout，以最终 manifest 为准。
+
+
 
 
 
