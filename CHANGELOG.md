@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.539.0 — 2026-12-23
+
+- 终端ESC M顶行RI：scrollBottom==null且top0时rows.add(0,空行)保留原行，不再scrollRegionDown删底行；显式滚动区不变。单测ab ESC M X→  X\\nab，加TOP/R0/R1/R2断言。真机探针纠正为ESC M（曾误发CSI M）→dump TOP/R0/R1/R2/MREADY+截图terminal-ansi-reverse-index-1080；原始诊断日志回滚；最终build ui-smoke16 PASS；133单测/lint。
+
 ## v0.538.0 — 2026-12-23
 
 - 真机ANSI验收：终端执行临时PS脚本，dump RISOK/NELab→X/ANSIPROBEabc 5空格XEND/ESC7abXd/INDEXab→缩进X/READY，实屏验证ESC c/E、CSI C、ESC7-8、ESC D；截图terminal-ansi-real-device-1080；脚本删除、旧终端关闭、新终端ui-smoke16 PASS；无app代码/133单测不变。

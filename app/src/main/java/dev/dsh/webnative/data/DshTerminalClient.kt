@@ -270,8 +270,16 @@ fun terminalPlainText(raw: String, columns: Int = 0): String {
             if (cleaned[i + 1] == 'M') {
                 val (top, _) = regionBounds()
                 if (row <= top) {
-                    scrollRegionDown(1)
-                    row = top
+                    if (scrollBottom == null && top == 0) {
+                        // With no explicit scrolling region the terminal has
+                        // screen rows below the last used one; reverse index at
+                        // the top shifts content down instead of discarding it.
+                        rows.add(0, StringBuilder())
+                        row = 0
+                    } else {
+                        scrollRegionDown(1)
+                        row = top
+                    }
                 } else {
                     row -= 1
                 }

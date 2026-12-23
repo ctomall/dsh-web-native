@@ -140,8 +140,9 @@ class DshTerminalTextTest {
 
     @Test
     fun escReverseIndexMovesUpOrScrollsDownAtTopMargin() {
-        assertEquals("  X", terminalPlainText("ab\u001BMX"))
+        assertEquals("  X\nab", terminalPlainText("ab\u001BMX"))
         assertEquals("abcX\nxyz", terminalPlainText("abc\nxyz\u001BMX"))
+        assertEquals("TOP\nR0\nR1\nR2", terminalPlainText("R0\nR1\nR2\u001B[1;1H\u001BMTOP"))
     }
 
     @Test
