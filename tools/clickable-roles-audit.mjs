@@ -1,6 +1,7 @@
-// Source-level regression guard for Compose clickable role semantics.
-// Every clickable in the main UI tree must either carry a Role or be one of
-// the intentional, explicitly listed dismiss/no-op surfaces below.
+// Source-level regression guard for Compose interactive role semantics.
+// Every clickable/selectable/toggleable/combinedClickable in the main UI tree
+// must either carry a Role or be one of the intentional, explicitly listed
+// dismiss/no-op surfaces below.
 import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
@@ -39,7 +40,7 @@ for (const file of files) {
   const lines = fs.readFileSync(file, 'utf8').split(/\r?\n/);
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
-    if (!/\.clickable\b/.test(line) || /^\s*import\b/.test(line)) continue;
+    if (!/\.(clickable|selectable|toggleable|combinedClickable)\b/.test(line) || /^\s*import\b/.test(line)) continue;
     total++;
     const window = lines.slice(i, i + 6).join('\n');
     if (window.includes('Role.')) {
@@ -52,11 +53,11 @@ for (const file of files) {
   }
 }
 
-console.log(`CLICKABLE-ROLES total=${total} withRole=${withRole} intentional=${intentionalHits.length}`);
+console.log(`ROLE-AUDIT total=${total} withRole=${withRole} intentional=${intentionalHits.length}`);
 for (const hit of intentionalHits) console.log(`ALLOWED no-role ${hit}`);
 if (violations.length) {
   for (const hit of violations) console.error(`FAIL unroled clickable ${hit}`);
   process.exitCode = 1;
 } else {
-  console.log('CLICKABLE-ROLES PASSED');
+  console.log('ROLE-AUDIT PASSED');
 }

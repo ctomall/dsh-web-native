@@ -25,7 +25,7 @@ jobs:
           fi
           echo "Releasing DSH Web Native v${VERSION}"
 
-      - name: Audit clickable role semantics
+      - name: Audit interactive role semantics
         shell: bash
         run: node tools/clickable-roles-audit.mjs
 

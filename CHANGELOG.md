@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.580.0 — 2026-12-23
+
+- Role审计扩到selectable/toggleable/combinedClickable：脚本regex扩范围、输出ROLE-AUDIT；实跑176 total/168 withRole/8 intentional/PASSED exit0（新增10个手势修饰符均有Role：7 selectable +3 toggleable）；workflow step改名Audit interactive role semantics；纯工具/CI/文档，无app代码143单测/lint不变。
+
 ## v0.579.0 — 2026-12-23
 
 - Clickable role审计守卫：新增tools/clickable-roles-audit.mjs扫描app ui所有.clickable（排除import，向后看6行找Role.），只允许8个明确scrim/noop例外；输出166 total/158 withRole/8 intentional，PASSED exit0。加入.github/workflows/release.yml tag检查后、JDK前的Audit clickable role semantics步骤；纯工具/CI/文档，无app代码；143单测/assemble/lint不变。

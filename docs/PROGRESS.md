@@ -6529,3 +6529,9 @@
 
 - 新增tools/clickable-roles-audit.mjs：扫ui/**/*.kt所有.clickable（非import）看6行窗口是否Role.；明确允许8个scrim/noop（Chat2 scrim、Sidebar swallow、Settings4遮罩close+1.noop）。实际输出CLICKABLE-ROLES total=166 withRole=158 intentional=8 PASSED exit0。
 - 加入.github/workflows/release.yml在tag check后/JDK前运行node audit；本次tag发布CI验证该步骤。无app代码/UI行为变化；143单测/assemble/lint。更新CLICKABLE-ROLES-AUDIT/README/CHANGELOG；v0.579.0（versionCode 580）已发布：workflow run `51312742771` 成功，新增 `Audit clickable role semantics` 步骤 conclusion=success（Build/test/sign、Publish 均 success）；latest manifest 0.579.0（code 580，size 11968694，sha256 c612cd9b…）；bump。
+## 2026-12-23 · 第 469 轮（第 582 轮）— Role审计扩到 selectable/toggleable/combinedClickable（v0.580.0）
+
+### 本轮完成
+
+- tools/clickable-roles-audit.mjs regex扩为clickable|selectable|toggleable|combinedClickable，输出ROLE-AUDIT；实跑total176 withRole168 intentional8 PASSED exit0（新增10个手势全部有Role：7 selectable+3 toggleable）。workflow step改名Audit interactive role semantics；无新增违规，8允许项同前。
+- 纯工具/CI/文档，无app代码；143单测/assemble/lint。更新CLICKABLE-ROLES-AUDIT/README/CHANGELOG；v0.580.0（versionCode581）bump。tag CI将实跑确认新step。
