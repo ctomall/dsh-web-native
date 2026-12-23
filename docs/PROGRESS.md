@@ -6322,4 +6322,4 @@
 ### 本轮完成
 
 - WorkspaceFilePreview error态改居中Column+点此重试Text clickable(role=Button){watchReload+=1}；有效连接时 LaunchedEffect 开头 loading=true/error=null（未连接分支直接error）。
-- 真机搜索临时previewretryprobe.txt→Host删文件→点开→error node读取文件失败 DSH workspace-file/not-found JSON，重试[449,1319][632,1445] clickable；截图file-preview-error-retry-1080.png；重建同内容文件点540,1382→4s dump PREVIEW RETRY CONTENT+复制文本，错误消失；删probe重启OK；ui-smoke16 PASS；134单测/assemble/lint。新增FILE-PREVIEW-RETRY.md+README链接；v0.545.0（versionCode546）bump。
+- 真机搜索临时previewretryprobe.txt→Host删文件→点开→error node读取文件失败 DSH workspace-file/not-found JSON，重试[449,1319][632,1445] clickable；截图file-preview-error-retry-1080.png；重建同内容文件点540,1382→4s dump PREVIEW RETRY CONTENT+复制文本，错误消失；删probe重启OK；ui-smoke16 PASS；134单测/assemble/lint。新增FILE-PREVIEW-RETRY.md+README链接；v0.545.0（versionCode 546）已发布：workflow run `51234333755` 成功；latest manifest 0.545.0（code 546，size 11968694，sha256 768627c6…）；bump。
