@@ -6275,3 +6275,9 @@
 ### 本轮完成
 
 - STATUS标题范围v0.480–v0.536；补DOCX/PPTX/ODT图片说明、ODS typed fallback、旧式.xls XML Spreadsheet2003/OLE回退提示、终端ESC控制与ui-smoke重试概要；README接手入口标v0.536基线/docs-sync；CHANGELOG/PROGRESS。v0.537.0（versionCode 538）已发布：workflow run `51216839256` 成功；latest manifest 0.537.0（code 538，size 11952306，sha256 e5738b0e…）；无app代码，133单测/assemble/lint。
+## 2026-12-23 · 第 427 轮（第 540 轮）— 真机终端 ANSI 屏幕验收（v0.538.0 docs/evidence-only）
+
+### 本轮完成
+
+- emulator终端附参考Host cmd，app输入框跑临时PS脚本，[Console]::Write: BEFORE ESCc RISOK→只显示RISOK；NELab ESC E X→下一行X；ANSIPROBEabc ESC[5C XEND→5空格；ESC7ab ESC7 cd ESC8 X→ESC7abXd；INDEXab ESC D X→下一行7空格X；READY。dump与真机截图terminal-ansi-real-device-1080.png一致。
+- 输入注意adb% s空格、长命令被输入法截断改a.ps1、ExecutionPolicy Bypass；脚本全删、旧终端标签关闭；重建后ui-smoke16 PASS（Microsoft Windows等）。无app代码；133单测/assemble/lint。新增TERMINAL-REAL-ANSI.md+README链接；v0.538.0（versionCode539）bump。

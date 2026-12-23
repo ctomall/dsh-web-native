@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.538.0 — 2026-12-23
+
+- 真机ANSI验收：终端执行临时PS脚本，dump RISOK/NELab→X/ANSIPROBEabc 5空格XEND/ESC7abXd/INDEXab→缩进X/READY，实屏验证ESC c/E、CSI C、ESC7-8、ESC D；截图terminal-ansi-real-device-1080；脚本删除、旧终端关闭、新终端ui-smoke16 PASS；无app代码/133单测不变。
+
 ## v0.537.0 — 2026-12-23
 
 - docs-sync：STATUS-LATEST范围至v0.536并补DOCX/PPTX/ODT图片说明、旧式.xls、终端ESC控制与ui-smoke自愈概要；README接手入口标基线/docs-sync；无app代码。
