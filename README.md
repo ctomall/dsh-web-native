@@ -277,7 +277,7 @@ python .\tools\compare_screens.py `
 - `docs/ACCEPT-ERROR-PROBE.md`：错误态验收尝试（airplane/wifi 未切断 emulator→host，v0.185.0）
 - `docs/HANDOFF-2026-12-20.md`：交接快照：环境/发布流程/验收配方/剩余 8 个 pending（v0.259.0 刷新）
 - `docs/STATUS-140.md`：接近自动轮上限时的最短接手清单：现状 / 质量门 / 注意点（v0.247.0）
-- **最新接手入口：`docs/STATUS-LATEST.md`（v0.567.0 / 141 单测 / ui-smoke16 / 8 pending 当前事实）**
+- **最新接手入口：`docs/STATUS-LATEST.md`（v0.568.0 / 143 单测 / ui-smoke16 / 8 pending 当前事实）**
 - `docs/ACCEPTANCE-SUMMARY.md`：旧验收总览（v0.410旧快照，顶部已标过期并指向STATUS-LATEST）
 - `docs/FINAL-VERIFICATION.md`：收口前复验 UI 冒烟 14 PASS / emulator 状态 / git 干净（v0.245.0 刷新）
 - `docs/CLOSEOUT-120.md`：第 120 轮自动轮上限收口快照：目标未全达 / 8 pending 保留（v0.229.0）

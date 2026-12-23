@@ -6462,4 +6462,4 @@
 
 - 参考tool.ts确认durable tool/result error在record.data.error {name:AutoReviewDeniedError,code:AUTO_REVIEW_DENIED,reason?}，非message.error。ToolCallDetail新增autoReviewDenied/autoReviewReason；DshHistoryMapper用isAutoReviewDenied(name,code)并as?String reason；ChatScreen normalizeAutoReviewReason（trim、CR/LF/U+2028/U+2029→space、空白回退）和autoReviewDenialOutput中文文案；toolDetailsAsText与ToolCallDetailCard替换失败徽标/结果标签/输出，普通isError保持。
 - 新增AutoReviewDenialTest 2测试函数（总141→143）。首版JSON记录测试因Android org.json JVM stub失败，改纯helper+synthetic ToolCallDetail测试无依赖。143单测/assemble/lint通过。
-- Harness重启后emulator-5556消失，重启pocket AVD -port5556 -no-snapshot-save并恢复adb reverse、安装debug→ui-smoke16 PASS。Host auto bundle仍禁用；未制造真实denial记录/截图；PTC inner拒绝未映射。新增AUTO-REVIEW-DENIAL.md+README链接；v0.568.0（versionCode569）bump。
+- Harness重启后emulator-5556消失，重启pocket AVD -port5556 -no-snapshot-save并恢复adb reverse、安装debug→ui-smoke16 PASS。Host auto bundle仍禁用；未制造真实denial记录/截图；PTC inner拒绝未映射。新增AUTO-REVIEW-DENIAL.md+README链接；v0.568.0（versionCode 569）已发布：workflow run `51291654439` 成功；latest manifest 0.568.0（code 569，size 11968694，sha256 5f138244…）；bump。
