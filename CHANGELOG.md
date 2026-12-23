@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.555.0 — 2026-12-23
+
+- XLSX带颜色/区域标记日期：xlsxSimpleDatePattern剥离[...],允许逗号，ddd→EEE、dddd→EEEE，mmmm完整月名；[Red]d/m/yyyy→1/1/2024、[Red]d/m/yyyy h:mm→1/1/2024 15:04、[$-409]mmmm d, yyyy→January 1, 2024、[$-409]ddd, mmm d, yyyy→Mon, Jan 1, 2024；新增1测试4断言总137→138；真机LocalizedDates四格dump正确+截图xlsx-localized-date-patterns-1080；删probe重启ui-smoke16 PASS；138单测/lint。
+
 ## v0.554.0 — 2026-12-23
 
 - 网络/鉴权错误文案扩展：unauthorized/HTTP401/invalid token→连接凭证无效或已过期，请重新连接 DSH；unable resolve host/connection refused/network unreachable也归无法连接DSH；ChatScreen connectionStatusText Failed与ConnectionDialog error复用helper；新增3断言语义仍137单测；真机离线回归友好文本[116,410][947,468]→恢复reverse retry OK；ui-smoke16 PASS；137单测/lint。

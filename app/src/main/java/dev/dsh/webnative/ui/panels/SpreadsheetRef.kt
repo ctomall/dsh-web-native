@@ -143,17 +143,32 @@ private fun xlsxFormatElapsedSerial(serial: Double, code: String, unit: Char): S
 }
 
 private fun xlsxSimpleDatePattern(code: String): String? {
-    if (code.isEmpty() || code.any { it !in "yYmMdD/.- " }) return null
+    val cleaned = code.replace(Regex("\\[[^\\]]*\\]"), "").trim()
+    if (cleaned.isEmpty() || cleaned.any { it !in "yYmMdD/.-, " }) return null
     val out = StringBuilder()
-    for (ch in code) {
-        out.append(
-            when (ch) {
-                'y', 'Y' -> 'y'
-                'm', 'M' -> 'M'
-                'd', 'D' -> 'd'
-                else -> ch
-            },
-        )
+    var i = 0
+    while (i < cleaned.length) {
+        val ch = cleaned[i]
+        if (ch == 'd' || ch == 'D') {
+            var end = i + 1
+            while (end < cleaned.length && (cleaned[end] == 'd' || cleaned[end] == 'D')) end++
+            when (end - i) {
+                1 -> out.append('d')
+                2 -> out.append("dd")
+                3 -> out.append("EEE")
+                else -> out.append("EEEE")
+            }
+            i = end
+        } else {
+            out.append(
+                when (ch) {
+                    'y', 'Y' -> 'y'
+                    'm', 'M' -> 'M'
+                    else -> ch
+                },
+            )
+            i++
+        }
     }
     return out.toString()
 }

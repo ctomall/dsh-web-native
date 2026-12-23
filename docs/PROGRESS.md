@@ -6378,3 +6378,9 @@
 - FilePreviewErrors helper新增HTTP401/unauthorized/invalid token→连接凭证无效或已过期，请重新连接 DSH；Unable resolve host/connection refused/network unreachable→无法连接DSH，请检查连接后重试；原not-found/permission保留。
 - ChatScreen connectionStatusText Failed和ConnectionDialog error都经helper；FilePreviewErrorsTest同函数加3断言，测试函数数137不变。
 - 真机离线回归dump友好文本[116,410][947,468]+点此重试[440,454][623,580]；恢复reverse tap531,517→5s OK；ui-smoke16 PASS；137单测/assemble/lint。新增CONNECTION-ERROR-MESSAGES.md+README链接；v0.554.0（versionCode 555）已发布：workflow run `51251323883` 成功；latest manifest 0.554.0（code 555，size 11968694，sha256 6007ffb7…）；bump。
+## 2026-12-23 · 第 444 轮（第 557 轮）— XLSX 带颜色/区域标记的日期、完整月名/周几（v0.555.0）
+
+### 本轮完成
+
+- xlsxSimpleDatePattern strip所有[...]再trim，允许逗号；d-run3→EEE、4+→EEEE（修复Too many pattern letters:d），1/2仍d/dd；m→M保留位数、y保留。新增formatsColorAndLocaleBracketedDatePatterns4断言 total137→138。
+- openpyxl LocalizedDates custom165 [Red]d/m/yyyy、166 [Red]d/m/yyyy h:mm、167 [$-409]mmmm d, yyyy、168 [$-409]ddd, mmm d, yyyy→install含改动debug右栏dump 1/1/2024 | 1/1/2024 15:04 | January 1, 2024 | Mon, Jan 1, 2024；截图xlsx-localized-date-patterns-1080.png；删probe重启OK；ui-smoke16 PASS；138单测/assemble/lint。更新XLSX-DATE-FORMATTING/README/CHANGELOG；v0.555.0（versionCode556）bump。

@@ -87,3 +87,14 @@
   `—— 工作表 DateTimes ——\n1/1/2024 15:04 | 01.01.24 15:04:05 | 1/1/2024 3:04 PM`
   截图 `docs/reference/android-screens/xlsx-date-time-patterns-1080.png`；删 Host probe（exists_after=False）重启OK；137单测/assembleDebug/lintDebug通过；`node tools\\ui-smoke.mjs`→16 PASS行/exit0。
 - 限制：日期部分仍仅 ymd 与 `/ . - space` 的简单字符集；带时间但日期含引号/区域标记/星期等仍近似；时间精度到秒，亚秒舍入沿用既有 roundToLong millis 行为；仍无完整格式引擎。
+## v0.555.0 第 444 轮：带颜色/区域标记的日期、完整月名与周几（ddd/dddd）
+
+- `xlsxSimpleDatePattern` 增强：
+  - 输入先剥离方括号段落（`[Red]`、`[$-409]` 等颜色/区域标记）再 trim；允许字符集新增逗号 `,`（用于 `mmmm d, yyyy` 等月日逗号格式）；elapsed `[h]/[m]/[s]` 仍在更早分支处理。
+  - d 连续 3 个映射 Java `EEE`（英文缩写周几如 Mon），4 个或更多映射 `EEEE`（完整周几如 Monday）；1/2 个仍 `d/dd` 日期数字；这修复了之前直接把 `ddd` 交 Java DateTimeFormatter 抛 `Too many pattern letters: d` 的问题。
+  - m 连续映射到 `M…`：`mmmm`=完整英文月名，`mmm`=缩写；y 保留位数。颜色/区域方括号不参与日期 letter 检测已有 `xlsxDateFormatLetters` 行为。
+- 单测新增 `formatsColorAndLocaleBracketedDatePatterns`：`[Red]d/m/yyyy`→1/1/2024；`[Red]d/m/yyyy h:mm`→1/1/2024 15:04；`[$-409]mmmm d, yyyy`→January 1, 2024；`[$-409]ddd, mmm d, yyyy`→Mon, Jan 1, 2024。**总测试函数137→138**（首轮 ddd 抛异常已修后通过）。
+- 真机：openpyxl LocalizedDates 一行四格 custom165..168 设置上述四格式（含 `[Red]` / `[$-409]`）→安装 build→右栏 dump：
+  `—— 工作表 LocalizedDates ——\n1/1/2024 | 1/1/2024 15:04 | January 1, 2024 | Mon, Jan 1, 2024`
+  截图 `docs/reference/android-screens/xlsx-localized-date-patterns-1080.png`；删 Host probe（exists_after=False）重启OK；138单测/assembleDebug/lintDebug通过；`node tools\\ui-smoke.mjs`→16 PASS行/exit0。
+- 限制：只支持颜色/区域类方括号（全部剥离，不渲染颜色/不按区域改月份语言，仍英文）；仍不支持引号字面量、转义、斜杠区域代码里含字母的其他字段（如 `e/g/b1`）；`dddd`=完整英文 weekday、更多 d 当作完整 weekday；带时间且日期含逗号通用路径可用，但仍只到秒近似。

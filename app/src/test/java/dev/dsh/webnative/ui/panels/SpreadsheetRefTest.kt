@@ -116,6 +116,14 @@ class SpreadsheetRefTest {
     }
 
     @Test
+    fun formatsColorAndLocaleBracketedDatePatterns() {
+        assertEquals("1/1/2024", xlsxFormatSerialDateTime(45292.0, "[Red]d/m/yyyy"))
+        assertEquals("1/1/2024 15:04", xlsxFormatSerialDateTime(45292.62783564815, "[Red]d/m/yyyy h:mm"))
+        assertEquals("January 1, 2024", xlsxFormatSerialDateTime(45292.0, "[$-409]mmmm d, yyyy"))
+        assertEquals("Mon, Jan 1, 2024", xlsxFormatSerialDateTime(45292.0, "[$-409]ddd, mmm d, yyyy"))
+    }
+
+    @Test
     fun formatsPercentGroupedCurrencyAndPlainDecimals() {
         assertEquals("25.00%", xlsxFormatStyledNumber("0.25", "0.00%"))
         assertEquals("50.0%", xlsxFormatStyledNumber("0.5", "0.0%"))
