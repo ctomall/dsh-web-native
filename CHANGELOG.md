@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.561.0 — 2026-12-23
+
+- XLSX时间字面量：新增xlsxSimpleTimePattern仅在有双引号/反斜杠literal时使用，支持h/H 12/24小时、mm分钟、ss秒、AM/PM、literal与转义/填充跳过；无日期时纯时间带字面量取完整code修正前缀丢失；新增1测试4断言总140→141；真机TimeLiterals四格dump 时间 15:04 | 15时04分05秒 | 15:04 hours | 3 o'clock 04 PM+截图xlsx-time-pattern-literals-1080；删probe重启ui-smoke16 PASS；141单测/lint。
+
 ## v0.560.0 — 2026-12-23
 
 - 验收记录：v0.559 的 restartReady 击稳版本连续两次完整 ui-smoke 均16 PASS/exit0（不改代码/不重启 SystemUI）；写入 UI-SMOKE-RETRY；无app代码，140单测/lint不变。

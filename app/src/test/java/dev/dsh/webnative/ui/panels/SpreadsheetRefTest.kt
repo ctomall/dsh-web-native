@@ -139,6 +139,14 @@ class SpreadsheetRefTest {
     }
 
     @Test
+    fun formatsTimePatternLiteralsAndHourTokens() {
+        assertEquals("时间 15:04", xlsxFormatSerialDateTime(45292.62783564815, "\"时间 \"hh:mm"))
+        assertEquals("15时04分05秒", xlsxFormatSerialDateTime(45292.62783564815, "hh\"时\"mm\"分\"ss\"秒\""))
+        assertEquals("15:04 hours", xlsxFormatSerialDateTime(45292.62783564815, "h:mm\" hours\""))
+        assertEquals("3 o'clock 04 PM", xlsxFormatSerialDateTime(45292.62783564815, "h\" o'clock \"mm AM/PM"))
+    }
+
+    @Test
     fun formatsPercentGroupedCurrencyAndPlainDecimals() {
         assertEquals("25.00%", xlsxFormatStyledNumber("0.25", "0.00%"))
         assertEquals("50.0%", xlsxFormatStyledNumber("0.5", "0.0%"))

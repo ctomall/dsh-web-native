@@ -133,3 +133,22 @@
   `—— 工作表 EscapedDates ——\n2024-01-01 | 2024-01-01 | Date's 2024-01-01 15:04`
   截图 `docs/reference/android-screens/xlsx-escaped-date-literals-1080.png`；删 Host probe（exists_after=False）重启OK；140单测/assembleDebug/lintDebug通过；`node tools\ui-smoke.mjs`→16 PASS行/exit0。
 - 限制：时间部分的字面量/填充仍不支持（只优化了定位时间起点）；`AM/PM` 之外的时段文字、亚秒、区域日期字母仍未做；\\x 仅按字面量，不扩展格式 token；把 `*`/`_` 简单忽略而非实现列宽填充语义。
+
+## v0.561.0 第 450 轮：时间格式里的字面量、中文时分秒、12/24 小时 token
+
+- 上轮限制「时间部分的字面量仍不支持」本轮补上：新增 `xlsxSimpleTimePattern(code)`，仅当时间片段含双引号 literal 或反斜杠转义时使用（普通时间路径完全不变，避免回归）。
+  - 小时：`h/H` 连续 1个输出 `h`（有 AM/PM 时12小时）或 `H`（24小时）；连续≥2 输出两位；AM/PM 转 Java `a`；
+  - 分钟：m/M 连续1或≥2输出一/两位 `m`；秒：s/S 同理；
+  - 双引号/反斜杠字面量改写为 Java 单引号 literal（内部 `'` 双写）；`_x`/`*x` 跳过；允许 `:` `.` `,` `/` `-` 空格分隔；
+  - 未识别 token/未闭合引号返回 null，回退既有简单时间模式。
+- 同时修正日期/时间切分：若 `hasDate == false`（纯时间但带前缀字面量，如 `"时间 "hh:mm`），时间片段取完整 code 而不是 timeMarker 之后，否则前缀字面量会丢。
+- 单测新增 `formatsTimePatternLiteralsAndHourTokens` 4断言：
+  - `"时间 "hh:mm` → `时间 15:04`
+  - `hh"时"mm"分"ss"秒"` → `15时04分05秒`
+  - `h:mm" hours"` → `15:04 hours`
+  - `h" o'clock "mm AM/PM` → `3 o'clock 04 PM`
+  **总测试函数140→141**。
+- 真机：openpyxl TimeLiterals 一行四格 custom165..168 上述格式，值15:04:05 →安装 build→右栏 dump：
+  `—— 工作表 TimeLiterals ——\n时间 15:04 | 15时04分05秒 | 15:04 hours | 3 o'clock 04 PM`
+  截图 `docs/reference/android-screens/xlsx-time-pattern-literals-1080.png`；删 Host probe（exists_after=False）重启OK；141单测/assembleDebug/lintDebug通过；`node tools\ui-smoke.mjs`→16 PASS行/exit0。
+- 限制：仍不支持亚秒（`.000`）、`AM/PM` 之外的时段、区域代码 e/g/b1；时间字面量只在有双引号/反斜杠时走新解析；纯时间带字面量现在支持，带日期+时间时日期前的字面量仍由日期 helper 处理，时间前的日期字面量不受影响；`h` run≥3 当两位，不区分 Excel 支持的更长 run。

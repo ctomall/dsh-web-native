@@ -180,6 +180,65 @@ private fun xlsxTimeMarkerIndex(code: String): Int {
     return code.length
 }
 
+private fun xlsxSimpleTimePattern(code: String): String? {
+    if ('"' !in code && '\\' !in code) return null
+    val cleaned = code.replace(Regex("\\[[^\\]]*\\]"), "").trim()
+    if (cleaned.isEmpty()) return null
+    val twelveHour = cleaned.contains("AM/PM", ignoreCase = true)
+    val out = StringBuilder()
+    var hasTime = false
+    var i = 0
+    while (i < cleaned.length) {
+        val ch = cleaned[i]
+        if (ch == '"') {
+            val literal = StringBuilder()
+            var end = i + 1
+            while (end < cleaned.length && cleaned[end] != '"') {
+                literal.append(cleaned[end])
+                end++
+            }
+            if (end >= cleaned.length) return null
+            out.appendXlsxDateLiteral(literal.toString())
+            i = end + 1
+        } else if (ch == '\\') {
+            if (i + 1 >= cleaned.length) return null
+            out.appendXlsxDateLiteral(cleaned[i + 1].toString())
+            i += 2
+        } else if (ch == '_' || ch == '*') {
+            if (i + 1 >= cleaned.length) return null
+            i += 2
+        } else if (ch == 'h' || ch == 'H') {
+            var end = i + 1
+            while (end < cleaned.length && (cleaned[end] == 'h' || cleaned[end] == 'H')) end++
+            val hourLetter = if (twelveHour) 'h' else 'H'
+            repeat((end - i).coerceAtMost(2)) { out.append(hourLetter) }
+            hasTime = true
+            i = end
+        } else if (ch == 'm' || ch == 'M') {
+            var end = i + 1
+            while (end < cleaned.length && (cleaned[end] == 'm' || cleaned[end] == 'M')) end++
+            repeat((end - i).coerceAtMost(2)) { out.append('m') }
+            hasTime = true
+            i = end
+        } else if (ch == 's' || ch == 'S') {
+            var end = i + 1
+            while (end < cleaned.length && (cleaned[end] == 's' || cleaned[end] == 'S')) end++
+            repeat((end - i).coerceAtMost(2)) { out.append('s') }
+            hasTime = true
+            i = end
+        } else if ((ch == 'A' || ch == 'a') && cleaned.regionMatches(i, "AM/PM", 0, 5, ignoreCase = true)) {
+            out.append('a')
+            i += 5
+        } else if (ch in ":.,/- ") {
+            out.append(ch)
+            i++
+        } else {
+            return null
+        }
+    }
+    return out.toString().takeIf { hasTime }
+}
+
 private fun xlsxSimpleDatePattern(code: String): String? {
     val cleaned = code.replace(Regex("\\[[^\\]]*\\]"), "").trim()
     if (cleaned.isEmpty()) return null
@@ -259,7 +318,9 @@ internal fun xlsxFormatSerialDateTime(serial: Double, formatCode: String?, date1
     val time = if (hasTime) {
         val hasSeconds = letters.contains('s')
         val twelveHour = code.contains("AM/PM", ignoreCase = true)
-        val pattern = when {
+        val timeCode = if (hasDate) code.substring(timeMarker) else code
+        val literalTimePattern = xlsxSimpleTimePattern(timeCode)
+        val pattern = literalTimePattern ?: when {
             twelveHour -> (if (code.contains("hh", ignoreCase = true)) "hh" else "h") +
                 (if (hasSeconds) ":mm:ss a" else ":mm a")
             hasSeconds -> "HH:mm:ss"
