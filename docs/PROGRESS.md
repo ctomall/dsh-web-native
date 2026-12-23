@@ -6400,4 +6400,4 @@
 
 ### 本轮完成
 
-- WorkspaceFilePreview复制按钮/Toast按eof区分：eof true复制文本/已复制文件文本；eof false复制已加载/已复制已加载文本（还有更多未加载）。真机250行临时bigcopypreviewprobe首屏200行，dump按钮文本复制已加载+截图file-preview-copy-partial-1080.png；删probe重启；ui-smoke中间多次断言时序失败（read-image、left/right等），force-stop SystemUI等20s后最终16 PASS；140单测/assemble/lint。未在250行用例重复粘贴clipboard验证。更新FILE-PREVIEW-COPY/README/CHANGELOG；v0.558.0（versionCode559）bump。
+- WorkspaceFilePreview复制按钮/Toast按eof区分：eof true复制文本/已复制文件文本；eof false复制已加载/已复制已加载文本（还有更多未加载）。真机250行临时bigcopypreviewprobe首屏200行，dump按钮文本复制已加载+截图file-preview-copy-partial-1080.png；删probe重启；ui-smoke中间多次断言时序失败（read-image、left/right等），force-stop SystemUI等20s后最终16 PASS；140单测/assemble/lint。未在250行用例重复粘贴clipboard验证。更新FILE-PREVIEW-COPY/README/CHANGELOG；v0.558.0（versionCode 559）已发布：workflow run `51263904375` 成功；latest manifest 0.558.0（code 559，size 11968694，sha256 a293095a…）；bump。
