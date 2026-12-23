@@ -1,4 +1,4 @@
-﻿// UI smoke automation: adb + uiautomator dump assertions for the fixed emulator.
+// UI smoke automation: adb + uiautomator dump assertions for the fixed emulator.
 // Usage: node tools/ui-smoke.mjs [emulator-5556]
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
@@ -11,14 +11,36 @@ const pkg = 'dev.dsh.webnative.debug';
 const activity = 'dev.dsh.webnative.debug/dev.dsh.webnative.MainActivity';
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const sleepSync = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 function sh(args) {
   return execFileSync(adb, ['-s', serial, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 }
 function dump() {
-  sh(['shell', 'uiautomator', 'dump', '/sdcard/dsh-ui-smoke.xml']);
-  const xml = sh(['exec-out', 'cat', '/sdcard/dsh-ui-smoke.xml']);
-  if (!xml.includes('<hierarchy')) throw new Error('uiautomator dump did not return a hierarchy');
-  return xml;
+  let lastError;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      sh(['shell', 'uiautomator', 'dump', '/sdcard/dsh-ui-smoke.xml']);
+      const xml = sh(['exec-out', 'cat', '/sdcard/dsh-ui-smoke.xml']);
+      if (!xml.includes('<hierarchy')) throw new Error('uiautomator dump did not return a hierarchy');
+      return xml;
+    } catch (error) {
+      lastError = error;
+      if (attempt < 2) {
+        if (attempt === 0 && process.env.DSH_SMOKE_NO_UIAUTO_HEAL !== '1') {
+          // The emulator can wedge UiAutomation behind a busy SystemUI process
+          // (uiautomator exits 137 with TimeoutException). Restarting only
+          // SystemUI clears the provider without touching app or Host state.
+          try {
+            execFileSync(adb, ['-s', serial, 'shell', 'am', 'force-stop', 'com.android.systemui'], { stdio: 'ignore' });
+            sleepSync(12000);
+          } catch {}
+        } else {
+          sleepSync(1200 * (attempt + 1));
+        }
+      }
+    }
+  }
+  throw lastError;
 }
 function tap(x, y) {
   sh(['shell', 'input', 'tap', String(x), String(y)]);

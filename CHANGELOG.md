@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.532.0 — 2026-12-23
+
+- UI smoke UiAutomation瞬态重试：dump()最多3次，首错可force-stop SystemUI+等12s，可DSH_SMOKE_NO_UIAUTO_HEAL=1禁用；node --check过；稳定模拟器ui-smoke16 PASS，正常路径无额外等待；133单测不变。
+
 ## v0.531.0 — 2026-12-23
 
 - 终端ESC c RIS：清rows为单空行/row=col=0/saved=0/退出alt屏清保存主屏/scrollTop=0 scrollBottom=null autoWrap=true；新增escFullResetClearsTextModesAndAlternateScreen 3断言总132→133；真机重启恢复UiAutomation并已disable非必要Google背景包后ui-smoke16 PASS；133单测/lint。

@@ -6240,3 +6240,9 @@
 
 - terminalPlainText ESC c：清rows→单个空行，row/col/saved=0，alt=false+savedMainRows.clear+savedMain*复位，scrollTop0/scrollBottomnull/autoWraptrue。新增escFullResetClearsTextModesAndAlternateScreen3断言 total132→133：abc\nxyz ESCc X→X；abcde ESC[?7l ESCc ABCDEF width5→ABCDE\nF；main alt ALT ESCc X→X。
 - 模拟器uiautomator反复Timeout connecting，logcat SystemUI ANR/高负载→adb reboot、重设reverse/anim scale、等稳定并临时disable非必要Google包后恢复，最终装含改动debug ui-smoke16 PASS；133单测/assemble/lint。新增TERMINAL-RIS.md+README链接；v0.531.0（versionCode 532）已发布：workflow run `51206242410` 成功；latest manifest 0.531.0（code 532，size 11952306，sha256 208bafdc…）；bump。
+## 2026-12-23 · 第 421 轮（第 534 轮）— ui-smoke UiAutomation 瞬态重试（v0.532.0）
+
+### 本轮完成
+
+- tools/ui-smoke.mjs新增sleepSync；dump()改为最多3次尝试：首错未设DSH_SMOKE_NO_UIAUTO_HEAL=1则adb shell am force-stop com.android.systemui并同步等12s；第二错等2.4s；三错再throw。正常路径无额外等待/16断言不变。
+- node --check exit0；稳定模拟器运行ui-smoke→16 PASS行/exit0；133单测/assemble/lint本轮未变更。未故意模拟失败验证heal分支。新增UI-SMOKE-RETRY.md+README链接；v0.532.0（versionCode533）bump。
