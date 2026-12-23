@@ -6444,3 +6444,9 @@
 - 只读asar清单/auto-review README确认实验bundle默认关闭、需插件页启用。用App插件页点右侧动作启用@deepseek-ai/dsh-experimental-auto-review：bundle29 enabled3 installed0，显示已启用可选；未编辑Host文件。
 - 重启App日志permissionPresets/catalog ok read-only,workspace-write,danger-full-access,auto visible4；真实菜单4项+EXP截图permission-auto-real-menu-1080；点auto→真实风险Dialog(real-confirm)→勾选确认→logcat commands/execute ok /permission auto kind success text preset auto→projection AutoReview→UI访问模式自动审查；截图real-enabled/real-selected。
 - 菜单切回工作区内修改→logcat success+projection WorkspaceWrite→UI确认；App插件页禁用bundle→snackbar已禁用applied/bundle enabled2→状态未启用可选；重启log catalog回3项/projection workspace-write/ui-smoke16 PASS。无app代码，141单测/assemble/lint。更新PERMISSION-AUTO-GATED/README/CHANGELOG；v0.565.0（versionCode 566）已发布：workflow run `51283014363` 成功；latest manifest 0.565.0（code 566，size 11968690，sha256 ff6bd984…）；docs-only，141单测/assemble/lint。未在auto下跑工具，未验review allow/deny/token。
+## 2026-12-23 · 第 455 轮（第 568 轮）— 权限菜单打开时刷新Host catalog（v0.566.0）
+
+### 本轮完成
+
+- ChatScreen加LaunchedEffect(ui.permissionMenuOpen,connection)：菜单打开且connection非空时重新DshApiClient.permissionPresetValues；成功映射distinct更新permissionChoices，失败保留旧列表并日志；不常驻监听catalog-changed。
+- 真机不重启进程：初始重启日志catalog3；插件页启用auto bundle(enabled2→3)后返回聊天打开菜单→log refresh on open含auto visible4→dump四项+EXP；插件页禁用applied/enabled2后返回聊天打开菜单→log refresh on open3→dump3项无auto。恢复后重启ui-smoke16 PASS；141单测/assemble/lint。更新PERMISSION-AUTO-GATED/README/CHANGELOG；v0.566.0（versionCode567）bump。

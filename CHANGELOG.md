@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.566.0 — 2026-12-23
+
+- 权限目录打开时刷新：ChatScreen新增LaunchedEffect(ui.permissionMenuOpen,connection)，每次打开菜单重新读permissionPresets/catalog，成功更新permissionChoices、失败保留旧列表；插件页启用auto bundle后不重启进程/App打开菜单日志refresh on open 4项+UI自动审查/EXP；禁用后仍不重启打开菜单回3项无auto；重启后Host baseline3项/ui-smoke16 PASS；141单测/lint。
+
 ## v0.565.0 — 2026-12-23
 
 - auto真机端到端验收（docs-only，无app代码）：在隔离参考Host App插件页临时启用随附实验bundle dsh-experimental-auto-review（bundle enabled 2→3）；重启后catalog真实4项含auto；真实auto菜单+EXP/确认框；确认后Host /permission auto success→projection AutoReview→UI访问模式自动审查（4张real截图）；切回workspace-write后Host success+projection WorkspaceWrite，插件页禁用bundle（已禁用applied，enabled回到2），重启catalog回3项/projection workspace-write，ui-smoke16 PASS。未在auto下执行工具/未验审查allow-deny token；141单测/lint。

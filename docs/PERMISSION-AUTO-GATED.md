@@ -53,3 +53,17 @@
 - 再从 App 插件页点该 bundle 动作禁用：页面 snackbar `已禁用插件包 @deepseek-ai/dsh-experimental-auto-review（applied）`；顶部 `插件包 29 项 · 已启用 2 · 已安装 0`，该项 `未启用 · 可选`。重启 App 后日志回到 `permissionPresets/catalog ok: read-only,workspace-write,danger-full-access visible=ReadOnly,WorkspaceWrite,FullAccess`，projection 仍 workspace-write；`node tools\\ui-smoke.mjs`→**16 PASS行/exit0**。
 - 本轮无 app 代码改动（v0.564 docs baseline），141单测/assembleDebug/lintDebug仍通过；新增4张 real 截图；Host 实验 bundle 已恢复未启用，原会话权限恢复 workspace-write，无 auto 存活 Session。
 - 仍未验证：真正让 auto 审查一次原生/PTC 工具调用的 allow/deny/审批行为与 token 消耗（本轮只切换模式/读回 projection，未在 auto 下执行工具）；卸载/重载时 Auto→FullAccess 迁移行为未主动触发（已先切回）；自动审查专用 regular(1px)图标未移植。
+
+## v0.566.0 第 455 轮：打开权限菜单时刷新 Host catalog——插件页启停 auto 无需重启 app
+
+- 之前 `permissionChoices` 只在会话列表加载时读取一次；在 App 插件页启用/禁用 experimental-auto-review 后需重启 App 才反映到权限菜单。本轮在 ChatScreen 增加 `LaunchedEffect(ui.permissionMenuOpen, connection)`：
+  - 仅当 `permissionMenuOpen == true` 且 connection 非空时调用 `DshApiClient.permissionPresetValues()`；
+  - 成功时映射已知模式并 distinct，非空则更新 `permissionChoices`；失败只记录日志保留旧菜单，不阻塞打开；
+  - 起始/重启的会话列表加载仍原有读取一次；打开时刷新只是补充，避免监听 catalog-changed 的常驻连接和频繁请求。
+- 真机（App 本身不重启，Host 保持运行）：
+  1. 重启新 build 后初始日志仍 `catalog ok: read-only,workspace-write,danger-full-access visible=...3`；
+  2. 插件页点 `dsh-experimental-auto-review`（未启用·可选）→`插件包 29 项 · 已启用 3`；按系统返回键回聊天（未重启进程），打开权限菜单→日志 `permissionPresets/catalog refresh on open: read-only,workspace-write,danger-full-access,auto visible=ReadOnly,WorkspaceWrite,FullAccess,AutoReview`，dump 真实显示 `自动审查`+`EXP` 共4项；
+  3. 再进插件页点同一 action→snackbar `已禁用插件包 ...（applied）`、`已启用 2`；返回聊天（仍未重启进程）打开菜单→日志 `refresh on open: read-only,workspace-write,danger-full-access visible=ReadOnly,WorkspaceWrite,FullAccess`，dump 仅3项、无 auto/EXP（坐标因界面状态为仅可查看 y1951/工作区 y2040/完全 y2129）。
+  4. 恢复后重启 App、`node tools\\ui-smoke.mjs`→16 PASS行/exit0；Host catalog 回3项、projection仍workspace-write，bundle enabled2。
+- 141单测、assembleDebug/lintDebug通过；本轮只改 ChatScreen 刷新逻辑，无新增截图（真实 auto 菜单截图沿用 v0.565 的 permission-auto-real-*）。
+- 限制：只在下一次打开权限菜单时刷新，菜单已打开时插件变化不会即时更新；没有常驻监听 catalog-changed；失败保留旧列表；不在 auto 下触发工具审查/allow-deny/token 验证。

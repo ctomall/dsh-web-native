@@ -502,6 +502,22 @@ fun ChatScreen(
         }
     }
 
+    // Plugin bundles can add/remove experimental presets while the app stays
+    // open. Refresh the Host catalog whenever the permission picker opens so
+    // the menu reflects the current Host without a process restart.
+    LaunchedEffect(ui.permissionMenuOpen, connection) {
+        if (!ui.permissionMenuOpen) return@LaunchedEffect
+        val conn = connection ?: return@LaunchedEffect
+        runCatching { DshApiClient(conn).permissionPresetValues() }.onSuccess { values ->
+            val modes = values.mapNotNull(::permissionModeFromWire).distinct()
+            if (modes.isNotEmpty()) permissionChoices = modes
+            Log.i("DshBackend", "permissionPresets/catalog refresh on open: ${values.joinToString(",")} visible=${modes.joinToString(",")}")
+        }.onFailure { t ->
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
+            Log.w("DshBackend", "permissionPresets/catalog refresh failed: ${t.javaClass.simpleName}: ${t.message}")
+        }
+    }
+
     fun stringIds(arr: JSONArray?): List<String> {
         if (arr == null) return emptyList()
         return buildList {
