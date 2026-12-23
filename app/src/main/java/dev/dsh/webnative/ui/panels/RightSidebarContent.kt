@@ -266,7 +266,7 @@ fun RightSidebarContent(
                                     .height(26.dp)
                                     .clip(RoundedCornerShape(8.dp))
                                     .background(if (terminalFilter == index) DshColors.accent else DshColors.bgLayer3)
-                                    .clickable { terminalFilter = index }
+                                    .clickable(role = Role.Tab) { terminalFilter = index }
                                     .padding(horizontal = 8.dp),
                                 contentAlignment = Alignment.Center,
                             ) {
@@ -360,7 +360,7 @@ private fun MoreToolsRow(label: String, icon: ImageVector, onClick: () -> Unit) 
             .fillMaxWidth()
             .height(34.dp)
             .clip(RoundedCornerShape(12.dp))
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -517,7 +517,7 @@ private fun WorkspaceFilesPanel(
                     Spacer(Modifier.width(5.dp))
                     Text("文件", color = DshColors.labelPrimary, fontSize = 13.sp, lineHeight = 18.2.sp)
                     Spacer(Modifier.weight(1f))
-                    Box(Modifier.size(14.dp).clickable(onClick = onCloseTab), contentAlignment = Alignment.Center) {
+                    Box(Modifier.size(14.dp).clickable(role = Role.Button, onClick = onCloseTab), contentAlignment = Alignment.Center) {
                         Icon(
                             DshIcons.plusOutlineMedium,
                             contentDescription = "关闭文件标签",
@@ -527,7 +527,7 @@ private fun WorkspaceFilesPanel(
                     }
                 }
                 Spacer(Modifier.width(4.dp))
-                Box(Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable(onClick = onNewTab), contentAlignment = Alignment.Center) {
+                Box(Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable(role = Role.Button, onClick = onNewTab), contentAlignment = Alignment.Center) {
                     Icon(DshIcons.plusOutlineMedium, contentDescription = "新建标签页", tint = DshColors.labelSecondary, modifier = Modifier.size(16.dp))
                 }
             }
@@ -553,7 +553,7 @@ private fun WorkspaceFilesPanel(
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier
                     .weight(1f)
-                    .clickable(enabled = path.isNotBlank()) {
+                    .clickable(role = Role.Button, enabled = path.isNotBlank()) {
                         val i = path.lastIndexOf('/')
                         path = if (i >= 0) path.substring(0, i) else ""
                     },
@@ -589,7 +589,7 @@ private fun WorkspaceFilesPanel(
                 }
                 if (searchQuery.isNotEmpty()) {
                     Box(
-                        modifier = Modifier.size(20.dp).clickable { searchQuery = "" },
+                        modifier = Modifier.size(20.dp).clickable(role = Role.Button) { searchQuery = "" },
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(
@@ -2298,7 +2298,7 @@ private fun WorkspaceFilePreview(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
-                modifier = Modifier.height(28.dp).clip(RoundedCornerShape(8.dp)).clickable(onClick = onBack).padding(horizontal = 10.dp),
+                modifier = Modifier.height(28.dp).clip(RoundedCornerShape(8.dp)).clickable(role = Role.Button, onClick = onBack).padding(horizontal = 10.dp),
                 contentAlignment = Alignment.Center,
             ) {
                 Text("‹ 返回文件列表", color = DshColors.labelSecondary, fontSize = 13.sp, lineHeight = 18.2.sp)
@@ -2356,7 +2356,7 @@ private fun WorkspaceFilePreview(
                             .height(28.dp)
                             .clip(RoundedCornerShape(8.dp))
                             .background(if (active) DshColors.bgLayer2 else Color.Transparent)
-                            .clickable { onSelectTab(tab) }
+                            .clickable(role = Role.Tab) { onSelectTab(tab) }
                             .padding(start = 8.dp, end = 4.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
@@ -2369,7 +2369,7 @@ private fun WorkspaceFilePreview(
                         )
                         Spacer(Modifier.width(4.dp))
                         Box(
-                            modifier = Modifier.size(20.dp).clip(RoundedCornerShape(6.dp)).clickable { onCloseTab(tab) },
+                            modifier = Modifier.size(20.dp).clip(RoundedCornerShape(6.dp)).clickable(role = Role.Button) { onCloseTab(tab) },
                             contentAlignment = Alignment.Center,
                         ) {
                             Text("×", color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 14.sp)
@@ -2518,7 +2518,7 @@ private fun WorkspaceFilePreview(
                                 .height(32.dp)
                                 .clip(RoundedCornerShape(12.dp))
                                 .background(DshColors.bgLayer3)
-                                .clickable(enabled = !moreLoading) {
+                                .clickable(role = Role.Button, enabled = !moreLoading) {
                                     moreLoading = true
                                     moreError = null
                                     scope.launch {
@@ -2562,7 +2562,7 @@ private fun WorkspaceFilePreview(
 @Composable
 private fun WorkspaceFileIcon(icon: ImageVector, description: String, onClick: () -> Unit) {
     Box(
-        modifier = Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable(onClick = onClick),
+        modifier = Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         Icon(icon, contentDescription = description, tint = DshColors.labelSecondary, modifier = Modifier.size(16.dp))
@@ -2576,7 +2576,7 @@ private fun WorkspaceEntryRow(entry: DshWorkspaceEntry, onClick: () -> Unit) {
             .fillMaxWidth()
             .height(29.5.dp)
             .clip(RoundedCornerShape(12.dp))
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -2850,7 +2850,7 @@ private fun TerminalPanel(
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f),
                     )
-                    Box(Modifier.size(14.dp).clickable(onClick = closeTerminalTab), contentAlignment = Alignment.Center) {
+                    Box(Modifier.size(14.dp).clickable(role = Role.Button, onClick = closeTerminalTab), contentAlignment = Alignment.Center) {
                         Icon(
                             DshIcons.plusOutlineMedium,
                             contentDescription = "关闭终端标签",
@@ -2860,7 +2860,7 @@ private fun TerminalPanel(
                     }
                 }
                 Spacer(Modifier.width(4.dp))
-                Box(Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable(onClick = onNewTab), contentAlignment = Alignment.Center) {
+                Box(Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable(role = Role.Button, onClick = onNewTab), contentAlignment = Alignment.Center) {
                     Icon(DshIcons.plusOutlineMedium, contentDescription = "新建标签页", tint = DshColors.labelSecondary, modifier = Modifier.size(16.dp))
                 }
             }
@@ -2972,7 +2972,7 @@ private fun TerminalPanel(
                     .width(54.dp)
                     .clip(RoundedCornerShape(12.dp))
                     .background(if (terminalClient != null && command.isNotEmpty()) DshColors.accent else DshColors.bgLayer3)
-                    .clickable(enabled = terminalClient != null && command.isNotEmpty(), onClick = { sendTerminalCommand() }),
+                    .clickable(role = Role.Button, enabled = terminalClient != null && command.isNotEmpty(), onClick = { sendTerminalCommand() }),
                 contentAlignment = Alignment.Center,
             ) {
                 Text("发送", color = Color.White, fontSize = 13.sp, lineHeight = 18.sp)
@@ -2988,7 +2988,7 @@ private fun TerminalKeyButton(label: String, enabled: Boolean, onClick: () -> Un
             .height(28.dp)
             .clip(RoundedCornerShape(8.dp))
             .background(DshColors.bgLayer2)
-            .clickable(enabled = enabled, onClick = onClick)
+            .clickable(role = Role.Button, enabled = enabled, onClick = onClick)
             .padding(horizontal = 10.dp),
         contentAlignment = Alignment.Center,
     ) {
@@ -3005,7 +3005,7 @@ private fun TerminalKeyButton(label: String, enabled: Boolean, onClick: () -> Un
 @Composable
 private fun RightTopButton(icon: ImageVector, description: String, onClick: () -> Unit) {
     Box(
-        modifier = Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable(onClick = onClick),
+        modifier = Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         Icon(icon, contentDescription = description, tint = DshColors.labelSecondary, modifier = Modifier.size(16.dp))
@@ -3030,7 +3030,7 @@ private fun RightToolCard(
             .clip(shape)
             .background(RightCardBackground)
             .border(1.dp, RightCardBorder, shape)
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 20.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

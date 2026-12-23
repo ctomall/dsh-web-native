@@ -6481,3 +6481,9 @@
 
 - ChatScreen 7个.clickable(onClick=onClick)统一改clickable(role=Role.Button,onClick=onClick)：HeroSelect/HeaderAction/SidebarOpener/PermissionTrigger/ModelTrigger/MoreMenuRow/AccountMenuRow；ToolCallDetailCard展开/收起补Role.Button；行为/坐标/视觉不变。
 - 143单测/assemble/lint；安装debug重启ui-smoke16 PASS；dump确认访问模式/右侧边栏content-desc父节点clickable=true（bounds…），uiautomator未暴露Role枚举，未TalkBack验证。新增CHAT-BUTTON-SEMANTICS.md+README链接；v0.571.0（versionCode 572）已发布：workflow run `51298017028` 成功；latest manifest 0.571.0（code 572，size 11968694，sha256 ef511d9d…）；bump。
+## 2026-12-23 · 第 461 轮（第 574 轮）— 右侧边栏全部clickable补角色语义（v0.572.0）
+
+### 本轮完成
+
+- RightSidebarContent所有22个非import clickable都有role：终端状态筛选/文件预览标签Role.Tab；其余包含MoreToolsRow/WorkspaceFileIcon/WorkspaceEntryRow/RightTopButton/RightToolCard、文件tab关闭新建/路径面包屑/搜索清空/返回/关闭tab/加载更多/终端tab关闭新建/TerminalKeyButton/终端发送等Role.Button。仅语义不改行为坐标视觉。
+- 143单测/assemble/lint；安装debug重启ui-smoke16 PASS。uiautomator不暴露Role，未TalkBack。新增RIGHT-SIDEBAR-SEMANTICS.md+README链接；v0.572.0（versionCode573）bump。

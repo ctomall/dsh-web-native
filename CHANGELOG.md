@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.572.0 — 2026-12-23
+
+- 右侧边栏语义补齐：RightSidebarContent全部22个非import .clickable都有role（终端状态筛选/文件预览标签Role.Tab；其余Role.Button含工作区文件/目录行、刷新、top按钮、文件/终端的关闭新建、路径面包屑、搜索清空、返回、加载更多、终端键/发送等）；行为/坐标/视觉不变。143单测/assemble/lint；安装重启ui-smoke16 PASS；Role本身未TalkBack验证。
+
 ## v0.571.0 — 2026-12-23
 
 - 聊天页按钮语义：ChatScreen 7个.clickable(onClick=onClick)改.clickable(role=Role.Button,...)（HeroSelect/HeaderAction/SidebarOpener/PermissionTrigger/ModelTrigger/MoreMenuRow/AccountMenuRow）；ToolCallDetailCard展开/收起补Role.Button；行为坐标视觉不变。143单测/assemble/lint；安装重启ui-smoke16 PASS；uiautomator确认content-desc父节点clickable=true，Role本身未TalkBack验证。
