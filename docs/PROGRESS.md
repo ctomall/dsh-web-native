@@ -6353,4 +6353,4 @@
 ### 本轮完成
 
 - ChatScreen import describeFilePreviewError；historyError Text改加载会话失败：${describeFilePreviewError(ui.historyError.orEmpty())}，不匹配错误原样；连接失败映射为无法连接 DSH，请检查连接后重试。
-- remove adb reverse→install/重启15s→dump友好错误[116,410][947,468]+点此重试[440,454][623,580] clickable true enabled；截图offline-session-error-friendly-1080.png；恢复reverse tap531,517→5s TEXT=OK错误消失；ui-smoke16 PASS；137单测/assemble/lint。更新OFFLINE-ERROR-RECOVERY/README/CHANGELOG；v0.550.0（versionCode551）bump。
+- remove adb reverse→install/重启15s→dump友好错误[116,410][947,468]+点此重试[440,454][623,580] clickable true enabled；截图offline-session-error-friendly-1080.png；恢复reverse tap531,517→5s TEXT=OK错误消失；ui-smoke16 PASS；137单测/assemble/lint。更新OFFLINE-ERROR-RECOVERY/README/CHANGELOG；v0.550.0（versionCode 551）已发布：workflow run `51243471767` 成功；latest manifest 0.550.0（code 551，size 11968690，sha256 32f37080…）；bump。
