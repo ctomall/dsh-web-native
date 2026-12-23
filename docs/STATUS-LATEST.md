@@ -1,10 +1,10 @@
-﻿# 最新接手快照（v0.553.0 / 第 442 进度轮 / 2026-12-23）
+﻿# 最新接手快照（v0.554.0 / 第 443 进度轮 / 2026-12-23）
 
 > 最短当前事实入口。旧 `ACCEPTANCE-SUMMARY.md` / CLOSEOUT-* 的数字多为历史快照，勿当现状。**目标未全部达成，goal 保持 active，timeline 8 个 gap 叶子未完成；不要 complete。**
 
 ## 当前版本 / 质量门
 
-- 最新已发布：**v0.553.0 / versionCode 554**（workflow `51249722591` 成功，sha256 `844dc7f7cbb1010d7bf4e0fc3ab74de687c589aff384185da25ba314d0ae4a35`，size 11968694；latest update.json 确认为 0.553.0；相对 v0.552 为 docs-only）。
+- 最新已发布：**v0.554.0 / versionCode 555**（workflow `51251323883` 成功，sha256 `6007ffb7dd6344f72be6fe2580371a987b640dbab0ec8eb55edd053affbae686`，size 11968694；latest update.json 确认为 0.554.0）。
 - JVM 单测 **137**；`:app:testDebugUnitTest :app:assembleDebug :app:lintDebug` 通过。
 - 
 ode tools\ui-smoke.mjs`：**16 PASS 行 / exit0**。脚本现在 `restartReady()` 等 OK（20s）+1.2s；automation 用 waitForDumpAll+缺「新建」重 tap 一次；chat-process-summary 等待可见摘要并动态读 N 项；不假定 2 项摘要永远可见。失败时先看当前 dump/滚动位置。
@@ -19,7 +19,7 @@ ode tools\ui-smoke.mjs`：**16 PASS 行 / exit0**。脚本现在 `restartReady()
 - DOCX：批注作者+文本（v0.486），批注正文 `[批注id]` 锚点（v0.489）；脚注/尾注文本（v0.487）与正文 `[id]` 引用（v0.488）；页眉/页脚文本（v0.493）；主文档超链接外链/锚点目标区（v0.514）；主文档图片 wp:docPr descr/title 图片说明区（v0.533）。
 - PPTX：顶层表格行、演讲者备注、演示顺序、隐藏页标记、文本run超链接目标（v0.516）、p:pic 图片替代文字（v0.534）。ODS：时间回退、真实工作表名（v0.518）、隐藏表标记（v0.521）、text:a 超链接目标（v0.522）、draw:frame 图片替代文字（v0.540）；ODT/ODP 文本超链接目标（v0.525）、draw:frame 图片替代文字（v0.535）；无 text:p 时 boolean TRUE/FALSE + percentage 25.5%（v0.530）。TIFF：planar 条带/tiled+每平面 Predictor2。
 - 终端：v0.523 修 CSI C/G/H/f 宽度约束/空格填充（128单测）。设置/聊天/对话框无障碍：Role.RadioButton/Switch/Tab/Checkbox、整行开关、设置下拉 selected（v0.497–524）；仅部分真机 dump，不等于完整无障碍。
-- 文件预览体验：顶栏「复制文本」Role.Button（v0.542，真机 PASTE 读回两行）；文件预览/文件列表/搜索错误友好中文文案（v0.545–552）；重试按钮只在 connection 非空且 scopeId 非空时显示（v0.552）；真机验证文件 not-found、目录 not-found、离线 connection failed 的错误态与恢复（docs/FILE-PREVIEW-RETRY.md, FILE-LIST-RETRY.md, OFFLINE-ERROR-RECOVERY.md）。
+- 文件预览体验：顶栏「复制文本」Role.Button（v0.542，真机 PASTE 读回两行）；文件预览/文件列表/搜索错误友好中文文案（v0.545–552），并扩展401/DNS/connection refused映射、聊天状态和ConnectionDialog共用（v0.554）；重试按钮只在 connection 非空且 scopeId 非空时显示（v0.552）；真机验证文件 not-found、目录 not-found、离线 connection failed 的错误态与恢复（docs/FILE-PREVIEW-RETRY.md, FILE-LIST-RETRY.md, OFFLINE-ERROR-RECOVERY.md）。
 - 终端实屏验收：v0.538 真机 ANSI 验证 ESC c/ESC E/CSI C/ESC7-8/ESC D；v0.539 ESC M 顶行保留旧行修正且真机 TOP/R0/R1/R2/MREADY；截图 terminal-ansi-real-device-1080.png、terminal-ansi-reverse-index-1080.png。
 - 权限 auto 能力：v0.549 只读 RPC permissionPresets/catalog 仅3内置项无auto（docs/PERMISSION-AUTO-CAPABILITY.md），不硬加按钮。
 - 暗色走查最新三屏（v0.492）；UI smoke 历史增长/侧栏动画/启动慢竞态连续修复（v0.472/v0.492/v0.501）；v0.532 增加 dump 3次重试及 SystemUI 自愈。
@@ -41,6 +41,7 @@ ode tools\ui-smoke.mjs`：**16 PASS 行 / exit0**。脚本现在 `restartReady()
 - 多个「新会话」空白会话为测试残留（例如 session-8d11a550…、session-64dbdf5e… 及新会话空项），当前 UI 无删除；新会话入口当前只看到 composer，未见 Home 工作区/模式菜单，故 v0.504 两菜单仅编译+ui-smoke 回归。
 - v0.492 暗色走查只过最新3屏，不覆盖全部页面/小屏；v0.480 后未逐一实测三默认权限对执行行为的影响（Host 设置读写回已验）。
 - 发布 workflow 多次出现 GitHub Actions `Build, test and sign` 步挂起十余分钟（v0.494 自动失败后 rerun、v0.497 cancel 后 rerun），遇到时用 REST curl 查 run/job，rerun attempt2 可成功；gh watch 也可能 API 503/TLS timeout，以最终 manifest 为准。
+
 
 
 
