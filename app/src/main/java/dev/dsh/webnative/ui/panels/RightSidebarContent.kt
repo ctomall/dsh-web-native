@@ -640,12 +640,27 @@ private fun WorkspaceFilesPanel(
             loading -> Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
                 Text("正在加载文件…", color = DshColors.labelTertiary, fontSize = 13.sp, lineHeight = 20.sp)
             }
-            error != null -> Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
+            error != null -> Column(
+                modifier = Modifier.fillMaxWidth().weight(1f),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center,
+            ) {
                 Text(
-                    "加载文件失败：${error}",
+                    "加载文件失败：${describeFilePreviewError(error.orEmpty())}",
                     color = DshColors.labelTertiary,
                     fontSize = 13.sp,
                     lineHeight = 20.sp,
+                )
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    "点此重试",
+                    color = DshColors.accent,
+                    fontSize = 13.sp,
+                    lineHeight = 20.sp,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(6.dp))
+                        .clickable(role = Role.Button) { refreshKey += 1 }
+                        .padding(horizontal = 8.dp, vertical = 4.dp),
                 )
             }
             entries.isNullOrEmpty() -> Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {

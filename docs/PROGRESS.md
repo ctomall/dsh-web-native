@@ -6354,3 +6354,9 @@
 
 - ChatScreen import describeFilePreviewError；historyError Text改加载会话失败：${describeFilePreviewError(ui.historyError.orEmpty())}，不匹配错误原样；连接失败映射为无法连接 DSH，请检查连接后重试。
 - remove adb reverse→install/重启15s→dump友好错误[116,410][947,468]+点此重试[440,454][623,580] clickable true enabled；截图offline-session-error-friendly-1080.png；恢复reverse tap531,517→5s TEXT=OK错误消失；ui-smoke16 PASS；137单测/assemble/lint。更新OFFLINE-ERROR-RECOVERY/README/CHANGELOG；v0.550.0（versionCode 551）已发布：workflow run `51243471767` 成功；latest manifest 0.550.0（code 551，size 11968690，sha256 32f37080…）；bump。
+## 2026-12-23 · 第 440 轮（第 553 轮）— 文件列表错误重试（v0.551.0）
+
+### 本轮完成
+
+- WorkspaceSidebarContent列表error态改居中Column：加载文件失败：describeFilePreviewError(error.orEmpty())+点此重试Text clickable(role=Button){refreshKey+=1}；头部刷新不变。
+- 真机Host建retrydirprobe/inside.txt→右栏搜索进入→Host删目录→tap刷新948,150→dump加载文件失败：文件不存在或已被移动[240,1231][840,1284]+点此重试[449,1270][632,1396] clickable+截图file-list-error-retry-1080.png；重建目录点540,1333→3s inside.txt回来；删目录重启OK；ui-smoke16 PASS；137单测/assemble/lint。新增FILE-LIST-RETRY.md+README链接；v0.551.0（versionCode552）bump。
