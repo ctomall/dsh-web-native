@@ -1,10 +1,10 @@
-﻿# 最新接手快照（v0.552.0 / 第 441 进度轮 / 2026-12-23）
+﻿# 最新接手快照（v0.553.0 / 第 442 进度轮 / 2026-12-23）
 
 > 最短当前事实入口。旧 `ACCEPTANCE-SUMMARY.md` / CLOSEOUT-* 的数字多为历史快照，勿当现状。**目标未全部达成，goal 保持 active，timeline 8 个 gap 叶子未完成；不要 complete。**
 
 ## 当前版本 / 质量门
 
-- 最新已发布：**v0.552.0 / versionCode 553**（workflow `51248641524` 成功，sha256 `b294f4558a3768f5da0234075e46b05b9227918365da7d2b3b64ba5ff1dd9713`，size 11968690；latest update.json 确认为 0.552.0）。
+- 最新已发布：**v0.553.0 / versionCode 554**（workflow `51249722591` 成功，sha256 `844dc7f7cbb1010d7bf4e0fc3ab74de687c589aff384185da25ba314d0ae4a35`，size 11968694；latest update.json 确认为 0.553.0；相对 v0.552 为 docs-only）。
 - JVM 单测 **137**；`:app:testDebugUnitTest :app:assembleDebug :app:lintDebug` 通过。
 - 
 ode tools\ui-smoke.mjs`：**16 PASS 行 / exit0**。脚本现在 `restartReady()` 等 OK（20s）+1.2s；automation 用 waitForDumpAll+缺「新建」重 tap 一次；chat-process-summary 等待可见摘要并动态读 N 项；不假定 2 项摘要永远可见。失败时先看当前 dump/滚动位置。
@@ -41,6 +41,7 @@ ode tools\ui-smoke.mjs`：**16 PASS 行 / exit0**。脚本现在 `restartReady()
 - 多个「新会话」空白会话为测试残留（例如 session-8d11a550…、session-64dbdf5e… 及新会话空项），当前 UI 无删除；新会话入口当前只看到 composer，未见 Home 工作区/模式菜单，故 v0.504 两菜单仅编译+ui-smoke 回归。
 - v0.492 暗色走查只过最新3屏，不覆盖全部页面/小屏；v0.480 后未逐一实测三默认权限对执行行为的影响（Host 设置读写回已验）。
 - 发布 workflow 多次出现 GitHub Actions `Build, test and sign` 步挂起十余分钟（v0.494 自动失败后 rerun、v0.497 cancel 后 rerun），遇到时用 REST curl 查 run/job，rerun attempt2 可成功；gh watch 也可能 API 503/TLS timeout，以最终 manifest 为准。
+
 
 
 

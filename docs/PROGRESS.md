@@ -6370,4 +6370,4 @@
 
 ### 本轮完成
 
-- STATUS标题范围v0.480–v0.552；补文件预览体验(复制文本/错误文案/有效连接重试守卫)、终端实屏ANSI(v0.538–539)、权限auto能力v0.549；修复历史literal `n与重复bullet；README接手入口标v0.552基线/v0.553 docs-sync；CHANGELOG/PROGRESS。无app代码；137单测/assemble/lint。
+- STATUS标题范围v0.480–v0.552；补文件预览体验(复制文本/错误文案/有效连接重试守卫)、终端实屏ANSI(v0.538–539)、权限auto能力v0.549；修复历史literal `n与重复bullet；README接手入口标v0.552基线/v0.553 docs-sync；CHANGELOG/PROGRESS。v0.553.0（versionCode 554）已发布：workflow run `51249722591` 成功；latest manifest 0.553.0（code 554，size 11968694，sha256 844dc7f7…）；无app代码，137单测/assemble/lint。
