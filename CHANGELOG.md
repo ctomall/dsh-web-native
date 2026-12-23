@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.557.0 — 2026-12-23
+
+- XLSX日期字面量增强：反斜杠转义字符→literal，_x/*x填充占位跳过；xlsxTimeMarkerIndex跳过引号内/转义/方括号后定位h/s/AM-PM，修复 "Date's " 中s误判；新增1测试3断言总139→140；真机EscapedDates三格 dump 2024-01-01 | 2024-01-01 | Date's 2024-01-01 15:04+截图xlsx-escaped-date-literals-1080；删probe重启ui-smoke16 PASS；140单测/lint。
+
 ## v0.556.0 — 2026-12-23
 
 - XLSX日期字面量：xlsxSimpleDatePattern解析双引号段转Java单引号字面量（内部单引号双写），未闭合/未知字符/无日期token回退；中文年月日、日期前缀、Day前缀、中文年月日+时间均正确；新增1测试4断言总138→139；真机QuotedDates四格dump一致+截图xlsx-quoted-date-patterns-1080；删probe重启ui-smoke16 PASS；139单测/lint。

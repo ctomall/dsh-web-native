@@ -6390,3 +6390,9 @@
 
 - xlsxSimpleDatePattern重写循环解析双引号字面量→Java单引号（内部单引号双写），未闭合/未知字符/无token回null；ymd转换、ddd→EEE同前。新增formatsQuotedDateLiteralsIncludingCjkAndLetters 4断言 total138→139。
 - openpyxl QuotedDates custom165 yyyy"年"m"月"d"日"、166 "日期："yyyy-mm-dd、167 "Day "dd、168 yyyy"年"m"月"d"日" h:mm→install含改动debug右栏dump 2024年1月1日 | 日期：2024-01-01 | Day 01 | 2024年1月1日 15:04；截图xlsx-quoted-date-patterns-1080.png；删probe重启OK；ui-smoke16 PASS；139单测/assemble/lint。更新XLSX-DATE-FORMATTING/README/CHANGELOG；v0.556.0（versionCode 557）已发布：workflow run `51255023932` 成功；latest manifest 0.556.0（code 557，size 11968690，sha256 2adf6305…）；bump。
+## 2026-12-23 · 第 446 轮（第 559 轮）— XLSX 反斜杠/填充字面量与时间标记扫描（v0.557.0）
+
+### 本轮完成
+
+- xlsxSimpleDatePattern支持\x literal、_x/*x跳过；新增appendXlsxDateLiteral统一单引号双写；新增xlsxTimeMarkerIndex跳过引号/转义/方括号定位时间标记，时间字面量中s不再误判。
+- 新增formatsEscapedDateLiteralsAndIgnoresQuotedTimeLetters 3断言 total139→140。真机openpyxl EscapedDates三格custom165 yyyy\\-mm\\-dd、166 yyyy-mm-dd_(、167 "Date's "yyyy-mm-dd h:mm→dump 2024-01-01 | 2024-01-01 | Date's 2024-01-01 15:04+截图xlsx-escaped-date-literals-1080；删probe重启ui-smoke16 PASS；140单测/assemble/lint。更新XLSX-DATE-FORMATTING/README/CHANGELOG；v0.557.0（versionCode558）bump。

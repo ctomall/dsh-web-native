@@ -142,6 +142,44 @@ private fun xlsxFormatElapsedSerial(serial: Double, code: String, unit: Char): S
     }
 }
 
+private fun StringBuilder.appendXlsxDateLiteral(text: String): StringBuilder {
+    append('\'')
+    for (ch in text) {
+        if (ch == '\'') append("''") else append(ch)
+    }
+    return append('\'')
+}
+
+private fun xlsxTimeMarkerIndex(code: String): Int {
+    var quoted = false
+    var i = 0
+    while (i < code.length) {
+        val ch = code[i]
+        if (ch == '"') {
+            quoted = !quoted
+            i++
+            continue
+        }
+        if (quoted) {
+            i++
+            continue
+        }
+        if (ch == '\\') {
+            i += 2
+            continue
+        }
+        if (ch == '[') {
+            while (i < code.length && code[i] != ']') i++
+            i++
+            continue
+        }
+        if (ch == 'h' || ch == 'H' || ch == 's' || ch == 'S') return i
+        if ((ch == 'A' || ch == 'a') && code.regionMatches(i, "AM/PM", 0, 5, ignoreCase = true)) return i
+        i++
+    }
+    return code.length
+}
+
 private fun xlsxSimpleDatePattern(code: String): String? {
     val cleaned = code.replace(Regex("\\[[^\\]]*\\]"), "").trim()
     if (cleaned.isEmpty()) return null
@@ -150,7 +188,11 @@ private fun xlsxSimpleDatePattern(code: String): String? {
     var i = 0
     while (i < cleaned.length) {
         val ch = cleaned[i]
-        if (ch == '"') {
+        if (ch == '\\' || ch == '_' || ch == '*') {
+            if (i + 1 >= cleaned.length) return null
+            if (ch == '\\') out.appendXlsxDateLiteral(cleaned[i + 1].toString())
+            i += 2
+        } else if (ch == '"') {
             val literal = StringBuilder()
             var end = i + 1
             while (end < cleaned.length && cleaned[end] != '"') {
@@ -158,7 +200,7 @@ private fun xlsxSimpleDatePattern(code: String): String? {
                 end++
             }
             if (end >= cleaned.length) return null
-            out.append('\'').append(literal.toString().replace("'", "''")).append('\'')
+            out.appendXlsxDateLiteral(literal.toString())
             i = end + 1
         } else if (ch == 'd' || ch == 'D') {
             var end = i + 1
@@ -207,7 +249,7 @@ internal fun xlsxFormatSerialDateTime(serial: Double, formatCode: String?, date1
     val millis = ((adjusted - days.toDouble()) * 86_400_000.0).roundToLong()
     val base = if (days >= 60) LocalDate.of(1899, 12, 30) else LocalDate.of(1899, 12, 31)
     val dateTime = base.plusDays(days).atStartOfDay().plusNanos(millis * 1_000_000)
-    val timeMarker = Regex("[hHsS]|AM/PM", RegexOption.IGNORE_CASE).find(code)?.range?.first ?: code.length
+    val timeMarker = if (hasTime) xlsxTimeMarkerIndex(code) else code.length
     val datePartCode = if (hasTime) code.substring(0, timeMarker).trim() else code.trim()
     val monthNamePattern = xlsxSimpleDatePattern(datePartCode)
     val date = if (hasDate || (!hasTime && hasMonth)) {

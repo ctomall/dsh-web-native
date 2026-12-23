@@ -116,3 +116,20 @@
   `—— 工作表 QuotedDates ——\n2024年1月1日 | 日期：2024-01-01 | Day 01 | 2024年1月1日 15:04`
   截图 `docs/reference/android-screens/xlsx-quoted-date-patterns-1080.png`；删 Host probe（exists_after=False）重启OK；139单测/assembleDebug/lintDebug通过；`node tools\ui-smoke.mjs`→16 PASS行/exit0。
 - 限制：字面量内的 `h/s` 字母可能被时间标记检测误识；仍不支持单引号 Excel 字面量、反斜杠转义、下划线/星号填充、区域日期字母（e/g/b1）；不支持颜色渲染；时间仍到秒近似。
+
+## v0.557.0 第 446 轮：反斜杠转义、_/星号填充忽略与引号内 h/s 不再误判时间
+
+- `xlsxSimpleDatePattern`：
+  - 新增 `\x` 转义：把后一字符作为字面量（如 `yyyy\-mm\-dd` → `2024-01-01`）；
+  - `_x`（宽度占位）和 `*x`（填充占位）跳过两个字符不输出；末尾缺下一字符则返回 null；
+  - 新增 `StringBuilder.appendXlsxDateLiteral`，统一将字面量转 Java 单引号并双写内部 `'`；双引号 literal 复用。
+- 新增 `xlsxTimeMarkerIndex`：扫描时跳过双引号内文字、反斜杠转义和方括号段，只有引号外的 h/H/s/S 或 AM/PM 才作为时间部分起点。之前用整串正则导致 `"Date's "yyyy-mm-dd h:mm` 把字面量里的 `s` 当秒标志。`xlsxFormatSerialDateTime` 改为仅 hasTime 时调用它。
+- 单测新增 `formatsEscapedDateLiteralsAndIgnoresQuotedTimeLetters`（3断言）：
+  - `yyyy\-mm\-dd` → `2024-01-01`
+  - `yyyy-mm-dd_(` → `2024-01-01`
+  - `"Date's "yyyy-mm-dd h:mm` → `Date's 2024-01-01 15:04`
+  **总测试函数139→140**。
+- 真机：openpyxl EscapedDates 一行三格 custom165 `yyyy\-mm\-dd`、166 `yyyy-mm-dd_(`、167 `"Date's "yyyy-mm-dd h:mm`（XML `&quot;Date's ...`）→安装 build→右栏 dump：
+  `—— 工作表 EscapedDates ——\n2024-01-01 | 2024-01-01 | Date's 2024-01-01 15:04`
+  截图 `docs/reference/android-screens/xlsx-escaped-date-literals-1080.png`；删 Host probe（exists_after=False）重启OK；140单测/assembleDebug/lintDebug通过；`node tools\ui-smoke.mjs`→16 PASS行/exit0。
+- 限制：时间部分的字面量/填充仍不支持（只优化了定位时间起点）；`AM/PM` 之外的时段文字、亚秒、区域日期字母仍未做；\\x 仅按字面量，不扩展格式 token；把 `*`/`_` 简单忽略而非实现列宽填充语义。

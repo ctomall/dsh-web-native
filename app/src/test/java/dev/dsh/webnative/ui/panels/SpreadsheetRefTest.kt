@@ -132,6 +132,13 @@ class SpreadsheetRefTest {
     }
 
     @Test
+    fun formatsEscapedDateLiteralsAndIgnoresQuotedTimeLetters() {
+        assertEquals("2024-01-01", xlsxFormatSerialDateTime(45292.0, """yyyy\-mm\-dd"""))
+        assertEquals("2024-01-01", xlsxFormatSerialDateTime(45292.0, "yyyy-mm-dd_("))
+        assertEquals("Date's 2024-01-01 15:04", xlsxFormatSerialDateTime(45292.62783564815, "\"Date's \"yyyy-mm-dd h:mm"))
+    }
+
+    @Test
     fun formatsPercentGroupedCurrencyAndPlainDecimals() {
         assertEquals("25.00%", xlsxFormatStyledNumber("0.25", "0.00%"))
         assertEquals("50.0%", xlsxFormatStyledNumber("0.5", "0.0%"))
