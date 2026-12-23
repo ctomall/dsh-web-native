@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.540.0 — 2026-12-23
+
+- ODS图片说明：spreadsheet分支frame内title/desc记录，alt文字不再混入cell，desc优先title回退，超链接后追加——图片说明——；真机ODS Drawings Image below./After frame.→dump单元格正文+Example ODS image description，无Fallback title混入+截图ods-image-descriptions-1080；删probe重启ui-smoke16 PASS；133单测/lint。
+
 ## v0.539.0 — 2026-12-23
 
 - 终端ESC M顶行RI：scrollBottom==null且top0时rows.add(0,空行)保留原行，不再scrollRegionDown删底行；显式滚动区不变。单测ab ESC M X→  X\\nab，加TOP/R0/R1/R2断言。真机探针纠正为ESC M（曾误发CSI M）→dump TOP/R0/R1/R2/MREADY+截图terminal-ansi-reverse-index-1080；原始诊断日志回滚；最终build ui-smoke16 PASS；133单测/lint。

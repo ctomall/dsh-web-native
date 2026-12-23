@@ -6287,3 +6287,9 @@
 
 - terminalPlainText ESC M：row<=top且scrollBottom==null&&top==0→rows.add(0,StringBuilder()) row=0保留旧行；有显式滚动区仍scrollRegionDown。单测ab ESC M X→  X\nab、TOP/R0/R1/R2不变。
 - 真机脚本（临时m.ps1已删）清屏R0/R1/R2→home→ESC MTOP→CSI5;1H MREADY→dump TOP/R0/R1/R2/MREADY+截图terminal-ansi-reverse-index-1080。误发CSI M曾TOP/R2，经DshTerminalRaw诊断日志确认后纠正并回滚日志(grep0)；关闭旧终端后最终build ui-smoke16 PASS；133单测/assemble/lint。新增TERMINAL-REVERSE-INDEX.md+README链接；v0.539.0（versionCode 540）已发布：workflow run `51221811231` 成功；latest manifest 0.539.0（code 540，size 11952310，sha256 2a7e76c6…）；bump。
+## 2026-12-23 · 第 429 轮（第 542 轮）— ODS 图片替代文字预览（v0.540.0）
+
+### 本轮完成
+
+- ODS分支新增odsImageDescriptions/frameDepth/frameTitle/frameDescription/altKind/altText；frame内title/desc收集，TEXT在altKind!=null时只写altText不写cell/link，END frame desc优先title回退；links后追加——图片说明——。
+- 手工ODS Drawings A1 text:p Image below.+frame(desc+title)+text:p After frame.→install含改动debug右栏dump工作表Drawings Image below. After frame.+图片说明Example ODS image description（无Fallback title混入）；截图ods-image-descriptions-1080.png；删probe重启OK；133单测/assemble/lint；ui-smoke16 PASS。新增ODS-IMAGE-DESCRIPTIONS.md+README链接；v0.540.0（versionCode541）bump。

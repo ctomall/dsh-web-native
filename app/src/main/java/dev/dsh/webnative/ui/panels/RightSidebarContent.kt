@@ -1918,6 +1918,12 @@ private fun WorkspaceFilePreview(
                     val odsHyperlinks = mutableListOf<Triple<String, String, String>>()
                     var odsLinkHref: String? = null
                     var odsLinkText: StringBuilder? = null
+                    val odsImageDescriptions = mutableListOf<String>()
+                    var odsFrameDepth = 0
+                    var odsFrameTitle = ""
+                    var odsFrameDescription = ""
+                    var odsAltKind: String? = null
+                    var odsAltText: StringBuilder? = null
                     var rowCells: MutableList<String>? = null
                     var cell: StringBuilder? = null
                     var cellFallback: String? = null
@@ -1928,6 +1934,14 @@ private fun WorkspaceFilePreview(
                     while (event != XmlPullParser.END_DOCUMENT) {
                         val localName = parser.name?.substringAfter(':')
                         if (event == XmlPullParser.START_TAG) {
+                            if (localName == "frame") {
+                                odsFrameDepth += 1
+                                odsFrameTitle = ""
+                                odsFrameDescription = ""
+                            } else if (odsFrameDepth > 0 && (localName == "title" || localName == "desc")) {
+                                odsAltKind = localName
+                                odsAltText = StringBuilder()
+                            }
                             if (localName == "a") {
                                 val href = parser.getAttributeValue(null, "xlink:href")
                                     ?: parser.getAttributeValue(null, "href")
@@ -1992,9 +2006,26 @@ private fun WorkspaceFilePreview(
                             }
                         } else if (event == XmlPullParser.TEXT) {
                             val text = parser.text ?: ""
-                            cell?.append(text)
-                            if (odsLinkHref != null) odsLinkText?.append(text)
+                            if (odsAltKind != null) {
+                                odsAltText?.append(text)
+                            } else {
+                                cell?.append(text)
+                                if (odsLinkHref != null) odsLinkText?.append(text)
+                            }
                         } else if (event == XmlPullParser.END_TAG) {
+                            if ((localName == "title" || localName == "desc") && odsAltText != null) {
+                                val value = odsAltText.toString().trim()
+                                if (localName == "title") odsFrameTitle = value else odsFrameDescription = value
+                                odsAltKind = null
+                                odsAltText = null
+                            }
+                            if (localName == "frame" && odsFrameDepth > 0) {
+                                val description = odsFrameDescription.ifBlank { odsFrameTitle }
+                                if (description.isNotBlank()) odsImageDescriptions.add(description)
+                                odsFrameDepth = (odsFrameDepth - 1).coerceAtLeast(0)
+                                odsFrameTitle = ""
+                                odsFrameDescription = ""
+                            }
                             when (localName) {
                                 "a" -> if (odsLinkHref != null) {
                                     val linkText = odsLinkText?.toString().orEmpty().trim()
@@ -2037,6 +2068,12 @@ private fun WorkspaceFilePreview(
                         extracted.append("\n—— 超链接 ——\n")
                         odsHyperlinks.forEach { (sheet, text, href) ->
                             extracted.append("工作表 $sheet / $text：$href\n")
+                        }
+                    }
+                    if (odsImageDescriptions.isNotEmpty()) {
+                        extracted.append("\n—— 图片说明 ——\n")
+                        odsImageDescriptions.forEach { description ->
+                            extracted.append(description).append('\n')
                         }
                     }
                 } else {
