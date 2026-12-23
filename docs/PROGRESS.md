@@ -6557,4 +6557,4 @@
 ### 本轮完成
 
 - Automation筛选/RightSidebar终端筛选/文件预览tab改selectable(selected=…,Role.Tab)；Trajectory只看工具改toggleable(value=toolsOnly,Role.Checkbox)；新增selectable/toggleable import。仅状态语义不改行为。
-- 真机dump：automation selected=true节点bounds[53,321][217,447]；trajectory checkable=true clickable=true checked=false bounds[42,279][236,405]。146单测/assemble/lint；ROLE-AUDIT PASSED。隔夜Host53999消失导致EOF/smoke失败，重启隔离Host(DSH_HOME ref-home,web --no-open --port53999,pid36988)+force-stop app后ui-smoke16 PASS。新增SELECTED-STATE-SEMANTICS.md+README链接；v0.584.0（versionCode585）bump。
+- 真机dump：automation selected=true节点bounds[53,321][217,447]；trajectory checkable=true clickable=true checked=false bounds[42,279][236,405]。146单测/assemble/lint；ROLE-AUDIT PASSED。隔夜Host53999消失导致EOF/smoke失败，重启隔离Host(DSH_HOME ref-home,web --no-open --port53999,pid36988)+force-stop app后ui-smoke16 PASS。新增SELECTED-STATE-SEMANTICS.md+README链接；v0.584.0（versionCode 585）已发布：workflow run `51466127454` 成功；latest manifest 0.584.0（code 585，size 11968694，sha256 f4a32a5c…）；bump。
