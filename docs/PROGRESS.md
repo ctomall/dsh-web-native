@@ -6365,4 +6365,4 @@
 ### 本轮完成
 
 - 搜索错误分支改Column：搜索失败：describeFilePreviewError(searchError.orEmpty())+有效连接时点此重试Role.Button{refreshKey+=1}；列表、搜索、预览的retry均新增if(connection!=null && !scopeId.isNullOrBlank())守卫，未连接仅说明。
-- 真机离线remove reverse重启15s：右栏文件→加载文件失败：未连接 DSH[324,1274][756,1327]无重试；搜索retry→搜索失败：未连接 DSH[359,915][721,968]无重试。恢复reverse重启ui-smoke首次多项时序失败重跑16 PASS；137单测/assemble/lint。未取得connected搜索RPC失败/恢复真机路径。更新FILE-LIST-RETRY/README/CHANGELOG；v0.552.0（versionCode553）bump。
+- 真机离线remove reverse重启15s：右栏文件→加载文件失败：未连接 DSH[324,1274][756,1327]无重试；搜索retry→搜索失败：未连接 DSH[359,915][721,968]无重试。恢复reverse重启ui-smoke首次多项时序失败重跑16 PASS；137单测/assemble/lint。未取得connected搜索RPC失败/恢复真机路径。更新FILE-LIST-RETRY/README/CHANGELOG；v0.552.0（versionCode 553）已发布：workflow run `51248641524` 成功；latest manifest 0.552.0（code 553，size 11968690，sha256 b294f455…）；bump。
