@@ -6347,4 +6347,4 @@
 ### 本轮完成
 
 - 只读保存连接信息（cookie未输出）用curl POST /api/permissionPresets/catalog args{}；HTTP200 ok，options/defaultOptions仅read-only/workspace-write/danger-full-access，defaultPreset workspace-write，无auto。错method/多_request的错误响应也记录。
-- 对照参考client源码AUTO_REVIEW_PRESET有EXP/risk confirm，但需Host catalog提供；当前Host此配置不提供，故不硬加按钮、不调用/permission auto；不改app/settings；137单测不变。临时rpc文件删除。新增PERMISSION-AUTO-CAPABILITY.md+README链接、STATUS gap-settings注明；v0.549.0（versionCode550）docs-only bump。
+- 对照参考client源码AUTO_REVIEW_PRESET有EXP/risk confirm，但需Host catalog提供；当前Host此配置不提供，故不硬加按钮、不调用/permission auto；不改app/settings；137单测不变。临时rpc文件删除。新增PERMISSION-AUTO-CAPABILITY.md+README链接、STATUS gap-settings注明；v0.549.0（versionCode 550）已发布：workflow run `51241399469` 成功；latest manifest 0.549.0（code 550，size 11968694，sha256 50c4418c…）；docs-only，137单测/assemble/lint。
