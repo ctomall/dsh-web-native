@@ -6474,4 +6474,4 @@
 ### 本轮完成
 
 - 复查enum扩展：permissionChoices初值PermissionMode.entries.toList()含AutoReview，首次catalog前/失败fallback错误泄露auto。ChatUiState新增defaultPermissionModes明确三内置项；ChatScreen初始值改它；只有Host catalog成功返回且含auto才加入。
-- mapsPermissionModes测试函数加defaultPermissionModes三内置断言，函数数143不变。143单测/assemble/lint；安装重启ui-smoke16 PASS。当前Host auto禁用3项，projection workspace-write。更新PERMISSION-AUTO-GATED/README/CHANGELOG；v0.570.0（versionCode571）bump。
+- mapsPermissionModes测试函数加defaultPermissionModes三内置断言，函数数143不变。143单测/assemble/lint；安装重启ui-smoke16 PASS。当前Host auto禁用3项，projection workspace-write。更新PERMISSION-AUTO-GATED/README/CHANGELOG；v0.570.0（versionCode 571）已发布：workflow run `51295947944` 成功；latest manifest 0.570.0（code 571，size 11968690，sha256 8abc4b9b…）；bump。
