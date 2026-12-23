@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.535.0 — 2026-12-23
+
+- ODT/ODP图片说明：frame内svg title/desc收集，desc优先title空回退；正文/超链接后追加——图片说明——；真机手工ODT两个frame（desc+title与仅title）→dump正确正文+两条说明+截图odt-image-descriptions-1080；删probe重启ui-smoke16 PASS；133单测/lint。
+
 ## v0.534.0 — 2026-12-23
 
 - PPTX图片说明：slide parser pic深度内的cNvPr取descr/title，正文超链接后notes前追加——图片说明——Example slide image；真机python-pptx add_picture descr→dump正确+截图pptx-image-descriptions-1080；删probe重启ui-smoke16 PASS；133单测/lint。

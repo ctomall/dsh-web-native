@@ -6257,3 +6257,9 @@
 ### 本轮完成
 
 - PPTX slide parser新增slideImageDescriptions/pictureDepth；start pic++，depth>0的cNvPr取descr空白回退title，end pic--；正文/超链接后notes前追加——图片说明——每条。Pillow PNG+python-pptx add_picture set descr Example slide image→install含改动debug右栏dump Text+——图片说明——；截图pptx-image-descriptions-1080.png；删probe/临时png重启OK；ui-smoke16 PASS；133单测/assemble/lint。新增PPTX-IMAGE-DESCRIPTIONS.md+README链接；v0.534.0（versionCode 535）已发布：workflow run `51211719752` 成功；latest manifest 0.534.0（code 535，size 11952310，sha256 4c6ac782…）；bump。
+## 2026-12-23 · 第 424 轮（第 537 轮）— ODT/ODP 图片替代文字预览（v0.535.0）
+
+### 本轮完成
+
+- ODF非spreadsheet分支新增frameDepth/frameTitle/frameDescription/altText；START frame清状态，frame内title/desc TEXT收集，END保存，END frame desc优先title空回退并加入odfImageDescriptions；超链接后追加——图片说明——。
+- 手工最小ODT Image below./After image.+两个frame（desc+title、仅title）→install含改动debug右栏dump正文+两条说明（Example ODF image description、Fallback only title）；截图odt-image-descriptions-1080.png；删probe重启OK；133单测/assemble/lint；ui-smoke16 PASS。新增ODT-IMAGE-DESCRIPTIONS.md+README链接；v0.535.0（versionCode536）bump。

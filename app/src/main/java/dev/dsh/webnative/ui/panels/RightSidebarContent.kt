@@ -1957,10 +1957,24 @@ private fun WorkspaceFilePreview(
                     val odfHyperlinks = mutableListOf<Pair<String, String>>()
                     var odfLinkHref: String? = null
                     var odfLinkText: StringBuilder? = null
+                    val odfImageDescriptions = mutableListOf<String>()
+                    var odfFrameDepth = 0
+                    var odfFrameTitle = ""
+                    var odfFrameDescription = ""
+                    var odfAltKind: String? = null
+                    var odfAltText: StringBuilder? = null
                     while (event != XmlPullParser.END_DOCUMENT) {
                         val localName = parser.name?.substringAfter(':')
                         if (event == XmlPullParser.START_TAG) {
                             if (localName == "p" || localName == "h") paragraphDepth += 1
+                            if (localName == "frame") {
+                                odfFrameDepth += 1
+                                odfFrameTitle = ""
+                                odfFrameDescription = ""
+                            } else if (odfFrameDepth > 0 && (localName == "title" || localName == "desc")) {
+                                odfAltKind = localName
+                                odfAltText = StringBuilder()
+                            }
                             if (localName == "a") {
                                 val href = parser.getAttributeValue(null, "xlink:href")
                                     ?: parser.getAttributeValue(null, "href")
@@ -1973,7 +1987,21 @@ private fun WorkspaceFilePreview(
                             val text = parser.text ?: ""
                             if (paragraphDepth > 0) extracted.append(text)
                             if (odfLinkHref != null) odfLinkText?.append(text)
+                            if (odfAltKind != null) odfAltText?.append(text)
                         } else if (event == XmlPullParser.END_TAG) {
+                            if ((localName == "title" || localName == "desc") && odfAltText != null) {
+                                val value = odfAltText.toString().trim()
+                                if (localName == "title") odfFrameTitle = value else odfFrameDescription = value
+                                odfAltKind = null
+                                odfAltText = null
+                            }
+                            if (localName == "frame" && odfFrameDepth > 0) {
+                                val description = odfFrameDescription.ifBlank { odfFrameTitle }
+                                if (description.isNotBlank()) odfImageDescriptions.add(description)
+                                odfFrameDepth = (odfFrameDepth - 1).coerceAtLeast(0)
+                                odfFrameTitle = ""
+                                odfFrameDescription = ""
+                            }
                             if (localName == "a" && odfLinkHref != null) {
                                 val linkText = odfLinkText?.toString().orEmpty().trim()
                                 if (linkText.isNotEmpty()) odfHyperlinks.add(linkText to odfLinkHref.orEmpty())
@@ -1990,6 +2018,12 @@ private fun WorkspaceFilePreview(
                     if (odfHyperlinks.isNotEmpty()) {
                         extracted.append("\n—— 超链接 ——\n")
                         odfHyperlinks.forEach { (text, href) -> extracted.append("$text：$href\n") }
+                    }
+                    if (odfImageDescriptions.isNotEmpty()) {
+                        extracted.append("\n—— 图片说明 ——\n")
+                        odfImageDescriptions.forEach { description ->
+                            extracted.append(description).append('\n')
+                        }
                     }
                 }
                 loadedText = extracted.toString().trimEnd('\n')
