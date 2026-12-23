@@ -6534,4 +6534,4 @@
 ### 本轮完成
 
 - tools/clickable-roles-audit.mjs regex扩为clickable|selectable|toggleable|combinedClickable，输出ROLE-AUDIT；实跑total176 withRole168 intentional8 PASSED exit0（新增10个手势全部有Role：7 selectable+3 toggleable）。workflow step改名Audit interactive role semantics；无新增违规，8允许项同前。
-- 纯工具/CI/文档，无app代码；143单测/assemble/lint。更新CLICKABLE-ROLES-AUDIT/README/CHANGELOG；v0.580.0（versionCode581）bump。tag CI将实跑确认新step。
+- 纯工具/CI/文档，无app代码；143单测/assemble/lint。更新CLICKABLE-ROLES-AUDIT/README/CHANGELOG；v0.580.0（versionCode 581）已发布：workflow run `51314097048` 成功；新步骤 `Audit interactive role semantics => success`，Build/test/sign与Publish均success；latest manifest 0.580.0（code 581，size 11968690，sha256 c7f0aafa…）；bump。
