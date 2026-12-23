@@ -6504,4 +6504,4 @@
 ### 本轮完成
 
 - AutomationContent全部22个非import clickable：filter标签1个Role.Tab；其余21个Role.Button覆盖新建/任务卡/推荐卡/任务操作与菜单/跳转会话/历史加载更多关闭/新建编辑取消保存/频率时区等。新增Role import。
-- 143单测/assemble/lint；安装debug重启ui-smoke16 PASS（automation断言）。uiautomator不暴露Role，未TalkBack。新增AUTOMATION-SEMANTICS.md+README链接；v0.575.0（versionCode576）bump。
+- 143单测/assemble/lint；安装debug重启ui-smoke16 PASS（automation断言）。uiautomator不暴露Role，未TalkBack。新增AUTOMATION-SEMANTICS.md+README链接；v0.575.0（versionCode 576）已发布：workflow run `51306216894` 成功；latest manifest 0.575.0（code 576，size 11968690，sha256 dcd61d90…）；bump。
