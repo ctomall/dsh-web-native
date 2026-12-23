@@ -52,6 +52,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -242,7 +243,7 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                             .background(
                                 if (index == filterIndex) Color.White.copy(alpha = 0.08f) else Color.Transparent,
                             )
-                            .clickable { filterIndex = index }
+                            .clickable(role = Role.Tab) { filterIndex = index }
                             .padding(horizontal = 10.dp),
                         contentAlignment = Alignment.Center,
                     ) {
@@ -292,7 +293,7 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                             .height(36.dp)
                             .clip(RoundedCornerShape(12.dp))
                             .border(1.dp, DshColors.borderL3, RoundedCornerShape(12.dp))
-                            .clickable { createOpen = true; createNotice = null }
+                            .clickable(role = Role.Button) { createOpen = true; createNotice = null }
                             .padding(horizontal = 14.dp),
                         contentAlignment = Alignment.Center,
                     ) {
@@ -402,7 +403,7 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                             .height(32.dp)
                             .clip(RoundedCornerShape(10.dp))
                             .border(1.dp, DshColors.borderL3, RoundedCornerShape(10.dp))
-                            .clickable(enabled = !taskBusy) {
+                            .clickable(role = Role.Button, enabled = !taskBusy) {
                                 val conn = connection
                                 if (conn != null) {
                                     taskBusy = true
@@ -432,7 +433,7 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                             .height(32.dp)
                             .clip(RoundedCornerShape(10.dp))
                             .border(1.dp, DshColors.borderL3, RoundedCornerShape(10.dp))
-                            .clickable(enabled = !taskBusy) {
+                            .clickable(role = Role.Button, enabled = !taskBusy) {
                                 historyTaskId = dialogTask.id
                                 historyTaskTitle = dialogTask.title
                                 historyRecords = emptyList()
@@ -486,7 +487,7 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                             .height(32.dp)
                             .clip(RoundedCornerShape(10.dp))
                             .border(1.dp, DshColors.borderL3, RoundedCornerShape(10.dp))
-                            .clickable(enabled = !taskBusy) {
+                            .clickable(role = Role.Button, enabled = !taskBusy) {
                                 editTask = dialogTask
                                 editTitle = dialogTask.title
                                 editPrompt = dialogTask.prompt
@@ -504,7 +505,7 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                             .height(32.dp)
                             .clip(RoundedCornerShape(10.dp))
                             .background(DshColors.error)
-                            .clickable(enabled = !taskBusy) {
+                            .clickable(role = Role.Button, enabled = !taskBusy) {
                                 val conn = connection
                                 if (conn != null) {
                                     taskBusy = true
@@ -536,7 +537,7 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                         modifier = Modifier
                             .height(32.dp)
                             .clip(RoundedCornerShape(10.dp))
-                            .clickable(enabled = !taskBusy) { selectedTask = null }
+                            .clickable(role = Role.Button, enabled = !taskBusy) { selectedTask = null }
                             .padding(horizontal = 8.dp),
                         contentAlignment = Alignment.Center,
                     ) {
@@ -586,7 +587,7 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                                     .fillMaxWidth()
                                     .clip(RoundedCornerShape(10.dp))
                                     .background(DshColors.bgLayer2)
-                                    .clickable(enabled = jumpTo.isNotBlank()) {
+                                    .clickable(role = Role.Button, enabled = jumpTo.isNotBlank()) {
                                         historyTaskId = null
                                         Log.i("DshAutomation", "history open target session: $jumpTo")
                                         onStateChange(state.selectSession(jumpTo))
@@ -647,7 +648,7 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                                 .height(30.dp)
                                 .clip(RoundedCornerShape(10.dp))
                                 .border(1.dp, DshColors.borderL3, RoundedCornerShape(10.dp))
-                                .clickable {
+                                .clickable(role = Role.Button) {
                                     val conn = connection
                                     val last = historyRecords.lastOrNull()?.messageId
                                     if (conn != null && !last.isNullOrBlank() && !historyMoreBusy) {
@@ -690,7 +691,7 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Spacer(Modifier.weight(1f))
                     Box(
-                        modifier = Modifier.height(32.dp).clip(RoundedCornerShape(10.dp)).clickable { historyTaskId = null }.padding(horizontal = 12.dp),
+                        modifier = Modifier.height(32.dp).clip(RoundedCornerShape(10.dp)).clickable(role = Role.Button) { historyTaskId = null }.padding(horizontal = 12.dp),
                         contentAlignment = Alignment.Center,
                     ) {
                         Text("关闭", color = DshColors.labelSecondary, fontSize = 13.sp, lineHeight = 18.sp)
@@ -751,7 +752,7 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                                 .height(30.dp)
                                 .clip(RoundedCornerShape(10.dp))
                                 .background(if (createEvery == index) DshColors.accent else DshColors.bgLayer2)
-                                .clickable(enabled = !createBusy) { createEvery = index }
+                                .clickable(role = Role.Button, enabled = !createBusy) { createEvery = index }
                                 .padding(horizontal = 10.dp),
                             contentAlignment = Alignment.Center,
                         ) {
@@ -772,7 +773,7 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                                 .height(30.dp)
                                 .clip(RoundedCornerShape(10.dp))
                                 .background(if (createEvery == index) DshColors.accent else DshColors.bgLayer2)
-                                .clickable(enabled = !createBusy) { createEvery = index }
+                                .clickable(role = Role.Button, enabled = !createBusy) { createEvery = index }
                                 .padding(horizontal = 10.dp),
                             contentAlignment = Alignment.Center,
                         ) {
@@ -814,7 +815,7 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                                     .height(30.dp)
                                     .clip(RoundedCornerShape(10.dp))
                                     .background(if (createTimeZone == zone) DshColors.accent else DshColors.bgLayer2)
-                                    .clickable(enabled = !createBusy) { createTimeZone = zone }
+                                    .clickable(role = Role.Button, enabled = !createBusy) { createTimeZone = zone }
                                     .padding(horizontal = 10.dp),
                                 contentAlignment = Alignment.Center,
                             ) {
@@ -893,7 +894,7 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                                     .height(30.dp)
                                     .clip(RoundedCornerShape(10.dp))
                                     .background(if (createToCurrent == toCurrent) DshColors.accent else DshColors.bgLayer2)
-                                    .clickable(enabled = !createBusy) { createToCurrent = toCurrent }
+                                    .clickable(role = Role.Button, enabled = !createBusy) { createToCurrent = toCurrent }
                                     .padding(horizontal = 10.dp),
                                 contentAlignment = Alignment.Center,
                             ) {
@@ -926,7 +927,7 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Spacer(Modifier.weight(1f))
                     Box(
-                        modifier = Modifier.height(32.dp).clip(RoundedCornerShape(10.dp)).clickable(enabled = !createBusy) { createOpen = false }.padding(horizontal = 12.dp),
+                        modifier = Modifier.height(32.dp).clip(RoundedCornerShape(10.dp)).clickable(role = Role.Button, enabled = !createBusy) { createOpen = false }.padding(horizontal = 12.dp),
                         contentAlignment = Alignment.Center,
                     ) {
                         Text("取消", color = DshColors.labelSecondary, fontSize = 13.sp, lineHeight = 18.sp)
@@ -937,7 +938,7 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                             .height(32.dp)
                             .clip(RoundedCornerShape(10.dp))
                             .background(if (!createBusy && createTitle.isNotBlank() && createPrompt.isNotBlank() && (createEvery != 3 || createCron.isNotBlank()) && (createEvery != 4 || ((createAfterSeconds.trim().toLongOrNull() ?: 0L) > 0L)) && (createEvery != 5 || createAt.isNotBlank()) && (createEvery != 6 || createRrule.isNotBlank())) DshColors.accent else DshColors.bgLayer3)
-                            .clickable(enabled = !createBusy && createTitle.isNotBlank() && createPrompt.isNotBlank() && (createEvery != 3 || createCron.isNotBlank()) && (createEvery != 4 || ((createAfterSeconds.trim().toLongOrNull() ?: 0L) > 0L)) && (createEvery != 5 || createAt.isNotBlank()) && (createEvery != 6 || createRrule.isNotBlank())) {
+                            .clickable(role = Role.Button, enabled = !createBusy && createTitle.isNotBlank() && createPrompt.isNotBlank() && (createEvery != 3 || createCron.isNotBlank()) && (createEvery != 4 || ((createAfterSeconds.trim().toLongOrNull() ?: 0L) > 0L)) && (createEvery != 5 || createAt.isNotBlank()) && (createEvery != 6 || createRrule.isNotBlank())) {
                                 val conn = connection
                                 if (conn != null) {
                                     createBusy = true
@@ -1056,7 +1057,7 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Spacer(Modifier.weight(1f))
                     Box(
-                        modifier = Modifier.height(32.dp).clip(RoundedCornerShape(10.dp)).clickable(enabled = !editBusy) { editTask = null }.padding(horizontal = 12.dp),
+                        modifier = Modifier.height(32.dp).clip(RoundedCornerShape(10.dp)).clickable(role = Role.Button, enabled = !editBusy) { editTask = null }.padding(horizontal = 12.dp),
                         contentAlignment = Alignment.Center,
                     ) {
                         Text("取消", color = DshColors.labelSecondary, fontSize = 13.sp, lineHeight = 18.sp)
@@ -1067,7 +1068,7 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                             .height(32.dp)
                             .clip(RoundedCornerShape(10.dp))
                             .background(if (!editBusy && editTitle.isNotBlank() && editPrompt.isNotBlank()) DshColors.accent else DshColors.bgLayer3)
-                            .clickable(enabled = !editBusy && editTitle.isNotBlank() && editPrompt.isNotBlank()) {
+                            .clickable(role = Role.Button, enabled = !editBusy && editTitle.isNotBlank() && editPrompt.isNotBlank()) {
                                 val conn = connection
                                 if (conn != null) {
                                     editBusy = true
@@ -1107,7 +1108,7 @@ private fun NewAutomationActions(onNew: () -> Unit = {}) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Row(
-            modifier = Modifier.height(32.dp).clickable(onClick = onNew).padding(horizontal = 12.dp),
+            modifier = Modifier.height(32.dp).clickable(role = Role.Button, onClick = onNew).padding(horizontal = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
@@ -1119,7 +1120,7 @@ private fun NewAutomationActions(onNew: () -> Unit = {}) {
             Spacer(Modifier.width(4.dp))
             Text("新建", color = DshColors.buttonPrimaryText, fontSize = 13.sp, lineHeight = 20.sp)
         }
-        Box(modifier = Modifier.size(32.dp).clickable(onClick = onNew), contentAlignment = Alignment.Center) {
+        Box(modifier = Modifier.size(32.dp).clickable(role = Role.Button, onClick = onNew), contentAlignment = Alignment.Center) {
             Icon(
                 DshIcons.chevronDownOutlineRegular,
                 contentDescription = "选择创建方式",
@@ -1196,7 +1197,7 @@ private fun AutomationTaskCard(item: DshScheduleItem, onClick: () -> Unit = {}) 
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
             .border(1.dp, DshColors.borderL3, RoundedCornerShape(16.dp))
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(14.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -1244,7 +1245,7 @@ private fun AutomationRecommendationRow(item: AutomationRecommendation, onClick:
             .fillMaxWidth()
             .height(114.dp)
             .clip(RoundedCornerShape(16.dp))
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(12.dp),
         verticalAlignment = Alignment.Top,
     ) {

@@ -6499,3 +6499,9 @@
 
 - SidebarDrawer 26个非import clickable中25个补Role.Button：清空筛选/搜索、重命名归档删除添加工作区取消确认、新会话/关闭/导航/header icon、工作区切换/归档展开、WorkspaceRow与菜单、SessionRow与菜单、BottomMoreRow等；仅抽屉背景swallowInteraction无role。首次编译缺Role import已补。
 - 143单测/assemble/lint；安装debug重启ui-smoke16 PASS；uiautomator不暴露Role，未TalkBack。新增SIDEBAR-DRAWER-SEMANTICS.md+README链接；v0.574.0（versionCode 575）已发布：workflow run `51304209292` 成功；latest manifest 0.574.0（code 575，size 11968694，sha256 0c38e381…）；bump。
+## 2026-12-23 · 第 464 轮（第 577 轮）— 自动化任务页补角色语义（v0.575.0）
+
+### 本轮完成
+
+- AutomationContent全部22个非import clickable：filter标签1个Role.Tab；其余21个Role.Button覆盖新建/任务卡/推荐卡/任务操作与菜单/跳转会话/历史加载更多关闭/新建编辑取消保存/频率时区等。新增Role import。
+- 143单测/assemble/lint；安装debug重启ui-smoke16 PASS（automation断言）。uiautomator不暴露Role，未TalkBack。新增AUTOMATION-SEMANTICS.md+README链接；v0.575.0（versionCode576）bump。
