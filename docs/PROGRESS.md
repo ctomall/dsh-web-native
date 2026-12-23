@@ -6540,3 +6540,9 @@
 ### 本轮完成
 
 - STATUS范围改v0.480–v0.580；新增无障碍角色与ROLE-AUDIT守卫摘要（各屏clickable/Role数、176 total/168 withRole/8 intentional、release.yml step success、未TalkBack）；README测试数48→143。v0.581.0（versionCode 582）已发布：workflow run `51315228159` 成功；latest manifest 0.581.0（code 582，size 11968694，sha256 42bfe74b…）；docs-only，143单测/assemble/lint。
+## 2026-12-23 · 第 471 轮（第 584 轮）— 真实JVM org.json补structured denial/PTC mapper单测（v0.582.0）
+
+### 本轮完成
+
+- app build.gradle.kts testImplementation("org.json:json:20231013")（仅JVM测试，不进APK）；AutoReviewDenialTest新增3测试函数总143→146：root tool/result message isError+data.error reason换行/raw不泄漏、错code与number42 reason降级、PTC tool/ptc-dispatch inner args/content/error映射及root/inner顺序。Gradle解析依赖成功，mvn真实JSON无stub异常。
+- 仅测试依赖/测试代码；146单测/assemble/lint。Host auto bundle仍禁用，无真实denial/截图。更新AUTO-REVIEW-DENIAL/README/CHANGELOG；v0.582.0（versionCode583）bump。

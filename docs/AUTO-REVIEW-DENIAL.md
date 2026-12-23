@@ -26,3 +26,13 @@
 - 本轮只有编译/代码路径推断，没有新增单测（Android org.json JVM stub 不适合直接构造记录；现有143个测试函数不变）；143单测、assembleDebug/lintDebug通过。
 - 真机回归：安装新 build→重启→`node tools\\ui-smoke.mjs`→**16 PASS行/exit0**；现有参考会话中没有 `tool/ptc-dispatch` 记录（扫描 0 条），也未重新启用 Host auto-review bundle，因此 PTC inner 结果/嵌套拒绝的 UI 仍未真机触发验证。
 - 限制：无 parent/child 关系或嵌套 UI（扁平列在根调用之后，按事件出现顺序）；`tool/ptc-dispatch-start` 不显示进行中项；非 String arguments 转 JSONObject.toString 的排版可能不如参考 jsonArguments；此轮仍无真实 PTC 记录/截图。
+
+## v0.582.0 第 471 轮：用真实 JVM org.json 补根结果/PTC 结构化拒绝的 mapper 单测
+
+- 问题：此前 Android JVM stub 的 `org.json.JSONObject` 直接抛 `not mocked`，v0.568/v0.569 的真实 JSON 映射分支只能靠编译+自造 DTO 测试。本轮在 `app/build.gradle.kts` 的 `testImplementation` 新增 `org.json:json:20231013`（仅 JVM 测试解析，不进 APK）；Gradle 成功解析且现有测试通过。
+- 新增 3 个测试函数（总数 **143→146**），在 `AutoReviewDenialTest` 构造真实 `DshHistoryRecord` + JSON：
+  - `readsStructuredDenialFromRootToolResultRecord`：turn/start→tool/call→tool/result(message isError，content raw)→mapper 读 `data.error`；断言 autoReviewDenied=true/reason=`unsafe\nwrite`，导出文本不包含 raw host denial，包含本地化输出；
+  - `deniesOnlyMatchingStructuredCodeAndDegradesNonStringReason`：同 name/code 但 reason=number 42 → denied=true、autoReviewReason=null（显示 fallback）；name 匹配但 code 换成 SOMETHING_ELSE → denied=false/reason=null（按普通错误）；
+  - `mapsPtcInnerResultAndItsStructuredDenial`：root tool/call→tool/ptc-dispatch(inner subCallId/name/arguments对象/content/error)/root tool/result→mapper details 依次含 root-1、inner-1；inner name=bash、arguments 含 echo inner、result raw、isError=true、autoReviewDenied=true、reason=high risk；工具详情导出显示 `bash（Auto review 已拒绝）`。
+- 仅测试依赖/测试代码，不改 app 行为；真实 Host auto-review bundle 仍禁用，未制造实际 AutoReviewDenied 记录或设备截图；这些是 mapper/导出格式的 JVM 真 JSON 单元验收。
+- 限制：测试使用手写 synthetic records，不代表 Host 真实 dump；非 String arguments 的 toString 排版、PTC dispatch-start/subCalls 嵌套、AutoReviewFailedError、设备 TalkBack 等仍未覆盖。
