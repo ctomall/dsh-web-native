@@ -6449,4 +6449,4 @@
 ### 本轮完成
 
 - ChatScreen加LaunchedEffect(ui.permissionMenuOpen,connection)：菜单打开且connection非空时重新DshApiClient.permissionPresetValues；成功映射distinct更新permissionChoices，失败保留旧列表并日志；不常驻监听catalog-changed。
-- 真机不重启进程：初始重启日志catalog3；插件页启用auto bundle(enabled2→3)后返回聊天打开菜单→log refresh on open含auto visible4→dump四项+EXP；插件页禁用applied/enabled2后返回聊天打开菜单→log refresh on open3→dump3项无auto。恢复后重启ui-smoke16 PASS；141单测/assemble/lint。更新PERMISSION-AUTO-GATED/README/CHANGELOG；v0.566.0（versionCode567）bump。
+- 真机不重启进程：初始重启日志catalog3；插件页启用auto bundle(enabled2→3)后返回聊天打开菜单→log refresh on open含auto visible4→dump四项+EXP；插件页禁用applied/enabled2后返回聊天打开菜单→log refresh on open3→dump3项无auto。恢复后重启ui-smoke16 PASS；141单测/assemble/lint。更新PERMISSION-AUTO-GATED/README/CHANGELOG；v0.566.0（versionCode 567）已发布：workflow run `51285673296` 成功；latest manifest 0.566.0（code 567，size 11968690，sha256 83231cf2…）；bump。
