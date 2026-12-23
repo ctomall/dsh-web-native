@@ -6304,4 +6304,4 @@
 ### 本轮完成
 
 - WorkspaceFilePreview顶栏新增复制文本按钮（条件!loading/error==null/loadedText非空）；ClipboardManager.setPrimaryClip(ClipData.newPlainText("dsh-file-preview",loadedText))+Toast已复制文件文本；clickable(role=Button)；新增ClipData/ClipboardManager/Context/Toast/Role imports。
-- 真机临时copypreviewprobe.txt两行→右栏预览按钮bounds[554,26][683,74]+截图file-preview-copy-text-1080.png；点击618,50后重启→终端输入框PASTE→EditText读回COPY PREVIEW ALPHA\n第二行 content（保留换行）；删probe/重启ui-smoke16 PASS；134单测/assemble/lint。新增FILE-PREVIEW-COPY.md+README链接；v0.542.0（versionCode543）bump。
+- 真机临时copypreviewprobe.txt两行→右栏预览按钮bounds[554,26][683,74]+截图file-preview-copy-text-1080.png；点击618,50后重启→终端输入框PASTE→EditText读回COPY PREVIEW ALPHA\n第二行 content（保留换行）；删probe/重启ui-smoke16 PASS；134单测/assemble/lint。新增FILE-PREVIEW-COPY.md+README链接；v0.542.0（versionCode 543）已发布：workflow run `51228289959` 成功；latest manifest 0.542.0（code 543，size 11952310，sha256 d6b5a5ea…）；bump。
