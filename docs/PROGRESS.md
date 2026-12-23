@@ -6431,4 +6431,4 @@
 
 - DshPermissionIcons.autoReviewMedium按参考AutoReviewArtwork移16x16 1.3stroke；permissionIconFor AutoReview改此图标（regular变体仍未移植）。
 - 只在测试机临时permissionChoices=PermissionMode.entries构建debug（未提交）：四菜单+EXP截图permission-auto-menu-forced-debug-1080；点auto→确认对话框完整参考文案+未勾选确认仍停留(disabled true via dialog_still)+勾选✓，截图unacked/checked-forced-debug；确认→Host unknown preset "auto"(available3)命令失败→dump访问模式工作区内修改回滚。已还原真实catalog过滤并重新构建安装。
-- 最终build141单测/assemble/lint；ui-smoke第一次settings/automation时序失败重跑16 PASS。新增强制debug截图3；更新PERMISSION-AUTO-GATED/README/CHANGELOG；v0.563.0（versionCode564）bump。
+- 最终build141单测/assemble/lint；ui-smoke第一次settings/automation时序失败重跑16 PASS。新增强制debug截图3；更新PERMISSION-AUTO-GATED/README/CHANGELOG；v0.563.0（versionCode 564）已发布：workflow run `51278982439` 成功；latest manifest 0.563.0（code 564，size 11968694，sha256 5a944d4b…）；bump。
