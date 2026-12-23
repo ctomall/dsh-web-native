@@ -6360,3 +6360,9 @@
 
 - WorkspaceSidebarContent列表error态改居中Column：加载文件失败：describeFilePreviewError(error.orEmpty())+点此重试Text clickable(role=Button){refreshKey+=1}；头部刷新不变。
 - 真机Host建retrydirprobe/inside.txt→右栏搜索进入→Host删目录→tap刷新948,150→dump加载文件失败：文件不存在或已被移动[240,1231][840,1284]+点此重试[449,1270][632,1396] clickable+截图file-list-error-retry-1080.png；重建目录点540,1333→3s inside.txt回来；删目录重启OK；ui-smoke16 PASS；137单测/assemble/lint。新增FILE-LIST-RETRY.md+README链接；v0.551.0（versionCode 552）已发布：workflow run `51245627131` 成功；latest manifest 0.551.0（code 552，size 11968690，sha256 350e7c19…）；bump。
+## 2026-12-23 · 第 441 轮（第 554 轮）— 搜索错误重试+离线无效重试守卫（v0.552.0）
+
+### 本轮完成
+
+- 搜索错误分支改Column：搜索失败：describeFilePreviewError(searchError.orEmpty())+有效连接时点此重试Role.Button{refreshKey+=1}；列表、搜索、预览的retry均新增if(connection!=null && !scopeId.isNullOrBlank())守卫，未连接仅说明。
+- 真机离线remove reverse重启15s：右栏文件→加载文件失败：未连接 DSH[324,1274][756,1327]无重试；搜索retry→搜索失败：未连接 DSH[359,915][721,968]无重试。恢复reverse重启ui-smoke首次多项时序失败重跑16 PASS；137单测/assemble/lint。未取得connected搜索RPC失败/恢复真机路径。更新FILE-LIST-RETRY/README/CHANGELOG；v0.552.0（versionCode553）bump。

@@ -607,8 +607,30 @@ private fun WorkspaceFilesPanel(
             searchOpen && searchQuery.isNotBlank() && searchLoading -> Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
                 Text("正在搜索文件…", color = DshColors.labelTertiary, fontSize = 13.sp, lineHeight = 20.sp)
             }
-            searchOpen && searchQuery.isNotBlank() && searchError != null -> Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
-                Text("搜索失败：$searchError", color = DshColors.labelTertiary, fontSize = 13.sp, lineHeight = 20.sp)
+            searchOpen && searchQuery.isNotBlank() && searchError != null -> Column(
+                modifier = Modifier.fillMaxWidth().weight(1f),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center,
+            ) {
+                Text(
+                    "搜索失败：${describeFilePreviewError(searchError.orEmpty())}",
+                    color = DshColors.labelTertiary,
+                    fontSize = 13.sp,
+                    lineHeight = 20.sp,
+                )
+                if (connection != null && !scopeId.isNullOrBlank()) {
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        "点此重试",
+                        color = DshColors.accent,
+                        fontSize = 13.sp,
+                        lineHeight = 20.sp,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(6.dp))
+                            .clickable(role = Role.Button) { refreshKey += 1 }
+                            .padding(horizontal = 8.dp, vertical = 4.dp),
+                    )
+                }
             }
             searchOpen && searchQuery.isNotBlank() && searchResult == null -> Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
                 Text("正在搜索文件…", color = DshColors.labelTertiary, fontSize = 13.sp, lineHeight = 20.sp)
@@ -651,17 +673,19 @@ private fun WorkspaceFilesPanel(
                     fontSize = 13.sp,
                     lineHeight = 20.sp,
                 )
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    "点此重试",
-                    color = DshColors.accent,
-                    fontSize = 13.sp,
-                    lineHeight = 20.sp,
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(6.dp))
-                        .clickable(role = Role.Button) { refreshKey += 1 }
-                        .padding(horizontal = 8.dp, vertical = 4.dp),
-                )
+                if (connection != null && !scopeId.isNullOrBlank()) {
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        "点此重试",
+                        color = DshColors.accent,
+                        fontSize = 13.sp,
+                        lineHeight = 20.sp,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(6.dp))
+                            .clickable(role = Role.Button) { refreshKey += 1 }
+                            .padding(horizontal = 8.dp, vertical = 4.dp),
+                    )
+                }
             }
             entries.isNullOrEmpty() -> Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
                 Text("这个目录是空的", color = DshColors.labelTertiary, fontSize = 13.sp, lineHeight = 20.sp)
@@ -2361,17 +2385,19 @@ private fun WorkspaceFilePreview(
                     fontSize = 13.sp,
                     lineHeight = 20.sp,
                 )
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    "点此重试",
-                    color = DshColors.accent,
-                    fontSize = 13.sp,
-                    lineHeight = 20.sp,
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(6.dp))
-                        .clickable(role = Role.Button) { watchReload += 1 }
-                        .padding(horizontal = 8.dp, vertical = 4.dp),
-                )
+                if (connection != null && !scopeId.isNullOrBlank()) {
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        "点此重试",
+                        color = DshColors.accent,
+                        fontSize = 13.sp,
+                        lineHeight = 20.sp,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(6.dp))
+                            .clickable(role = Role.Button) { watchReload += 1 }
+                            .padding(horizontal = 8.dp, vertical = 4.dp),
+                    )
+                }
             }
             else -> Column(
                 modifier = Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp),

@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.552.0 — 2026-12-23
+
+- 搜索错误重试+离线重试守卫：搜索失败文本用describeFilePreviewError并加Role.Button refreshKey++（仅有效连接）；列表/搜索/预览的重试都在connection!=null且scopeId非空才显示，未连接只错误。真机离线dump加载文件失败：未连接 DSH无重试，搜索失败：未连接 DSH无重试[359,915][721,968]；恢复reverse重启ui-smoke一次多断言时序失败重跑16 PASS；137单测/lint。
+
 ## v0.551.0 — 2026-12-23
 
 - 文件列表错误重试：error分支Column显示加载文件失败：describeFilePreviewError(error.orEmpty()) +点此重试Role.Button{refreshKey++}；真机进临时retrydirprobe/dir→Host删目录→tap刷新→dump文件不存在或已被移动[240,1231][840,1284]+点此重试[449,1270][632,1396] clickable，截图file-list-error-retry-1080；重建目录点540,1333→inside.txt回来；删probe重启ui-smoke16 PASS；137单测/lint。
