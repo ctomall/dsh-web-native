@@ -6359,4 +6359,4 @@
 ### 本轮完成
 
 - WorkspaceSidebarContent列表error态改居中Column：加载文件失败：describeFilePreviewError(error.orEmpty())+点此重试Text clickable(role=Button){refreshKey+=1}；头部刷新不变。
-- 真机Host建retrydirprobe/inside.txt→右栏搜索进入→Host删目录→tap刷新948,150→dump加载文件失败：文件不存在或已被移动[240,1231][840,1284]+点此重试[449,1270][632,1396] clickable+截图file-list-error-retry-1080.png；重建目录点540,1333→3s inside.txt回来；删目录重启OK；ui-smoke16 PASS；137单测/assemble/lint。新增FILE-LIST-RETRY.md+README链接；v0.551.0（versionCode552）bump。
+- 真机Host建retrydirprobe/inside.txt→右栏搜索进入→Host删目录→tap刷新948,150→dump加载文件失败：文件不存在或已被移动[240,1231][840,1284]+点此重试[449,1270][632,1396] clickable+截图file-list-error-retry-1080.png；重建目录点540,1333→3s inside.txt回来；删目录重启OK；ui-smoke16 PASS；137单测/assemble/lint。新增FILE-LIST-RETRY.md+README链接；v0.551.0（versionCode 552）已发布：workflow run `51245627131` 成功；latest manifest 0.551.0（code 552，size 11968690，sha256 350e7c19…）；bump。
