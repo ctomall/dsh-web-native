@@ -6436,4 +6436,4 @@
 
 ### 本轮完成
 
-- 只读隔离参考Host profile cordis.patch.yml：dsh-permission-presets config.presets仅read-only(sandbox read-only/approval ask)、workspace-write(workspace-write/ask)、danger-full-access(danger-full-access/never)，defaultPreset workspace-write，无auto。和v0.549 RPC catalog3项/v0.562日志visible3一一对应，确认非app漏显。未改Host/未猜schema/未读credentials。无app代码，141单测/assemble/lint；README/CHANGELOG；v0.564.0（versionCode565）docs-only bump。
+- 只读隔离参考Host profile cordis.patch.yml：dsh-permission-presets config.presets仅read-only(sandbox read-only/approval ask)、workspace-write(workspace-write/ask)、danger-full-access(danger-full-access/never)，defaultPreset workspace-write，无auto。和v0.549 RPC catalog3项/v0.562日志visible3一一对应，确认非app漏显。未改Host/未猜schema/未读credentials。无app代码，141单测/assemble/lint；README/CHANGELOG；v0.564.0（versionCode 565）已发布：workflow run `51280163634` 成功；latest manifest 0.564.0（code 565，size 11968694，sha256 1e98b28d…）；docs-only，141单测/assemble/lint。
