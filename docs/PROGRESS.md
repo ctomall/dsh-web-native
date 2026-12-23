@@ -6305,3 +6305,9 @@
 
 - WorkspaceFilePreview顶栏新增复制文本按钮（条件!loading/error==null/loadedText非空）；ClipboardManager.setPrimaryClip(ClipData.newPlainText("dsh-file-preview",loadedText))+Toast已复制文件文本；clickable(role=Button)；新增ClipData/ClipboardManager/Context/Toast/Role imports。
 - 真机临时copypreviewprobe.txt两行→右栏预览按钮bounds[554,26][683,74]+截图file-preview-copy-text-1080.png；点击618,50后重启→终端输入框PASTE→EditText读回COPY PREVIEW ALPHA\n第二行 content（保留换行）；删probe/重启ui-smoke16 PASS；134单测/assemble/lint。新增FILE-PREVIEW-COPY.md+README链接；v0.542.0（versionCode 543）已发布：workflow run `51228289959` 成功；latest manifest 0.542.0（code 543，size 11952310，sha256 d6b5a5ea…）；bump。
+## 2026-12-23 · 第 432 轮（第 545 轮）— XLSX 图片替代文字预览（v0.543.0）
+
+### 本轮完成
+
+- XLSX ZIP新增drawingParts收集xl/drawings/drawing*.xml；逐个XmlPullParser，pic深度内cNvPr取descr空白回退title；坏drawing局部catch；批注后loadedText前追加——图片说明——。
+- 真机openpyxl图片到Drawings A3/A1 text → drawing1 default ns cNvPr descr Picture，重写zip改Example XLSX image→install含改动debug右栏dump工作表Drawings Picture below.+——图片说明——Example XLSX image，复制文本按钮仍在；截图xlsx-image-descriptions-1080.png；删probe/临时png重启OK；134单测/assemble/lint；ui-smoke16 PASS。新增XLSX-IMAGE-DESCRIPTIONS.md+README链接；v0.543.0（versionCode544）bump。

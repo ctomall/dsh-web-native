@@ -1430,6 +1430,7 @@ private fun WorkspaceFilePreview(
                 val commentParts = mutableListOf<Pair<String, ByteArray>>()
                 val sheetRels = mutableMapOf<Int, ByteArray>()
                 val commentSheetLabels = mutableMapOf<String, String>()
+                val drawingParts = mutableListOf<ByteArray>()
                 ZipInputStream(ByteArrayInputStream(file.data)).use { zip ->
                     while (true) {
                         val entry = zip.nextEntry ?: break
@@ -1450,6 +1451,8 @@ private fun WorkspaceFilePreview(
                             if (number != null) sheets[number] = zip.readBytes()
                         } else if (name.startsWith("xl/comments") && name.endsWith(".xml")) {
                             commentParts.add(name to zip.readBytes())
+                        } else if (name.startsWith("xl/drawings/drawing") && name.endsWith(".xml")) {
+                            drawingParts.add(zip.readBytes())
                         }
                     }
                 }
@@ -1800,6 +1803,41 @@ private fun WorkspaceFilePreview(
                 if (commentLines.isNotEmpty()) {
                     extracted.append("—— 单元格批注 ——\n")
                     commentLines.forEach { extracted.append(it).append('\n') }
+                }
+                val xlsxImageDescriptions = mutableListOf<String>()
+                for (drawingBytes in drawingParts) {
+                    try {
+                        val parser = Xml.newPullParser()
+                        parser.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, false)
+                        parser.setInput(ByteArrayInputStream(drawingBytes), "UTF-8")
+                        var event = parser.eventType
+                        var pictureDepth = 0
+                        while (event != XmlPullParser.END_DOCUMENT) {
+                            val localName = parser.name?.substringAfter(':')
+                            if (event == XmlPullParser.START_TAG) {
+                                if (localName == "pic") pictureDepth += 1
+                                if (localName == "cNvPr" && pictureDepth > 0) {
+                                    val description = parser.getAttributeValue(null, "descr")
+                                        ?.takeIf { it.isNotBlank() }
+                                        ?: parser.getAttributeValue(null, "title")?.takeIf { it.isNotBlank() }
+                                    if (description != null) xlsxImageDescriptions.add(description)
+                                }
+                            } else if (event == XmlPullParser.END_TAG && localName == "pic") {
+                                pictureDepth = (pictureDepth - 1).coerceAtLeast(0)
+                            }
+                            event = parser.next()
+                        }
+                    } catch (_: Throwable) {
+                        // Broken optional drawing metadata must not hide worksheet text.
+                    }
+                }
+                if (xlsxImageDescriptions.isNotEmpty()) {
+                    val base = extracted.toString().trimEnd('\n')
+                    extracted.setLength(0)
+                    extracted.append(base).append("\n\n—— 图片说明 ——\n")
+                    xlsxImageDescriptions.forEach { description ->
+                        extracted.append(description).append('\n')
+                    }
                 }
                 loadedText = extracted.toString().trimEnd('\n')
                 eof = true

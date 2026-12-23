@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.543.0 — 2026-12-23
+
+- XLSX图片说明：ZIP收集xl/drawings/drawing*.xml，pic深度内cNvPr取descr/title，批注后loadedText前追加——图片说明——Example XLSX image；真机openpyxl图片并patch drawing1 cNvPr descr→dump正确+截图xlsx-image-descriptions-1080，复制文本按钮仍在；删probe重启ui-smoke16 PASS；134单测/lint。
+
 ## v0.542.0 — 2026-12-23
 
 - 文件预览复制文本：顶栏新增复制文本按钮(copy Role.Button)，条件!loading/error==null/loadedText非空，写ClipData+dsh-file-preview到系统剪贴板+Toast；真机copypreviewprobe.txt→按钮+截图file-preview-copy-text-1080，终端输入KEYCODE_PASTE读回COPY PREVIEW ALPHA\\n第二行 content；删probe重启ui-smoke16 PASS；134单测/lint。
