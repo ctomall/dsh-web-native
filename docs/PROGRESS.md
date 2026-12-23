@@ -6424,4 +6424,4 @@
 
 - DshApiClient.permissionPresetValues()读permissionPresets/catalog options.value；ChatScreen permissionChoices默认三项，会话列表fetch后catalog映射distinct，失败保留并日志；PermissionMenu接modes。
 - PermissionMode.AutoReview(自动审查)映射auto；新增AutoReviewConfirmDialog(参考实验风险文案/checkbox/启用自动审查未勾选禁用)；menu auto EXP小字/专用确认；图标复用fullAccessMedium。
-- ChatUiStateTest同函数加auto toWire/fromWire等断言总141。真机logcat catalog ok read-only,workspace-write,danger-full-access visible3项；权限菜单dump仅3项无auto/EXP，截图permission-catalog-gated-three-1080；ui-smoke16 PASS；141单测/assemble/lint。auto显示/确认/permission auto成功未真机验（Host不提供auto）。新增PERMISSION-AUTO-GATED.md+README链接；v0.562.0（versionCode563）bump。
+- ChatUiStateTest同函数加auto toWire/fromWire等断言总141。真机logcat catalog ok read-only,workspace-write,danger-full-access visible3项；权限菜单dump仅3项无auto/EXP，截图permission-catalog-gated-three-1080；ui-smoke16 PASS；141单测/assemble/lint。auto显示/确认/permission auto成功未真机验（Host不提供auto）。新增PERMISSION-AUTO-GATED.md+README链接；v0.562.0（versionCode 563）已发布：workflow run `51274570517` 成功；latest manifest 0.562.0（code 563，size 11968690，sha256 705c472a…）；bump。
