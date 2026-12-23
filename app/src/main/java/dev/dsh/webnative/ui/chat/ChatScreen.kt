@@ -128,6 +128,7 @@ import dev.dsh.webnative.ui.icons.DshIcons
 import dev.dsh.webnative.ui.icons.DshBrand
 import dev.dsh.webnative.ui.icons.DshPermissionIcons
 import dev.dsh.webnative.ui.panels.RightSidebarContent
+import dev.dsh.webnative.ui.panels.describeFilePreviewError
 import dev.dsh.webnative.ui.plugins.PluginsContent
 import dev.dsh.webnative.ui.settings.SettingsContent
 import dev.dsh.webnative.ui.sidebar.SidebarDrawer
@@ -1069,7 +1070,7 @@ fun ChatScreen(
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
                             Text(
-                                "加载会话失败：${ui.historyError}",
+                                "加载会话失败：${describeFilePreviewError(ui.historyError.orEmpty())}",
                                 color = DshColors.labelTertiary,
                                 fontSize = 14.sp,
                                 lineHeight = 22.sp,

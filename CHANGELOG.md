@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.550.0 — 2026-12-23
+
+- 会话连接错误文案：ChatScreen historyError显示改用describeFilePreviewError，Failed to connect→无法连接 DSH，请检查连接后重试；remove reverse重启dump友好文字bounds[116,410][947,468]+重试[440,454][623,580] clickable，截图offline-session-error-friendly-1080；恢复reverse点531,517→5s OK+ui-smoke16 PASS；137单测/lint。
+
 ## v0.549.0 — 2026-12-23
 
 - 权限auto Host能力核对：认证RPC permissionPresets/catalog(args{}) HTTP200返回3内置项read-only/workspace-write/danger-full-access+default workspace-write，无auto；暂不加未提供选项；不改app/权限；137单测不变。

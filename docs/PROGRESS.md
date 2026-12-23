@@ -6348,3 +6348,9 @@
 
 - 只读保存连接信息（cookie未输出）用curl POST /api/permissionPresets/catalog args{}；HTTP200 ok，options/defaultOptions仅read-only/workspace-write/danger-full-access，defaultPreset workspace-write，无auto。错method/多_request的错误响应也记录。
 - 对照参考client源码AUTO_REVIEW_PRESET有EXP/risk confirm，但需Host catalog提供；当前Host此配置不提供，故不硬加按钮、不调用/permission auto；不改app/settings；137单测不变。临时rpc文件删除。新增PERMISSION-AUTO-CAPABILITY.md+README链接、STATUS gap-settings注明；v0.549.0（versionCode 550）已发布：workflow run `51241399469` 成功；latest manifest 0.549.0（code 550，size 11968694，sha256 50c4418c…）；docs-only，137单测/assemble/lint。
+## 2026-12-23 · 第 439 轮（第 552 轮）— 会话连接错误文案友好化（v0.550.0）
+
+### 本轮完成
+
+- ChatScreen import describeFilePreviewError；historyError Text改加载会话失败：${describeFilePreviewError(ui.historyError.orEmpty())}，不匹配错误原样；连接失败映射为无法连接 DSH，请检查连接后重试。
+- remove adb reverse→install/重启15s→dump友好错误[116,410][947,468]+点此重试[440,454][623,580] clickable true enabled；截图offline-session-error-friendly-1080.png；恢复reverse tap531,517→5s TEXT=OK错误消失；ui-smoke16 PASS；137单测/assemble/lint。更新OFFLINE-ERROR-RECOVERY/README/CHANGELOG；v0.550.0（versionCode551）bump。
