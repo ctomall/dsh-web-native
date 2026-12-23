@@ -6486,4 +6486,4 @@
 ### 本轮完成
 
 - RightSidebarContent所有22个非import clickable都有role：终端状态筛选/文件预览标签Role.Tab；其余包含MoreToolsRow/WorkspaceFileIcon/WorkspaceEntryRow/RightTopButton/RightToolCard、文件tab关闭新建/路径面包屑/搜索清空/返回/关闭tab/加载更多/终端tab关闭新建/TerminalKeyButton/终端发送等Role.Button。仅语义不改行为坐标视觉。
-- 143单测/assemble/lint；安装debug重启ui-smoke16 PASS。uiautomator不暴露Role，未TalkBack。新增RIGHT-SIDEBAR-SEMANTICS.md+README链接；v0.572.0（versionCode573）bump。
+- 143单测/assemble/lint；安装debug重启ui-smoke16 PASS。uiautomator不暴露Role，未TalkBack。新增RIGHT-SIDEBAR-SEMANTICS.md+README链接；v0.572.0（versionCode 573）已发布：workflow run `51300103029` 成功；latest manifest 0.572.0（code 573，size 11968694，sha256 2fdb7e60…）；bump。
