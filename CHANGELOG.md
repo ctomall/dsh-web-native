@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.564.0 — 2026-12-23
+
+- 权限auto能力再核对（docs-only）：只读隔离参考Host cordis.patch.yml，dsh-permission-presets config.presets只配read-only/workspace-write/danger-full-access（sandbox+approval ask/never），defaultPreset workspace-write，无auto配置；与catalog日志3项一致，不猜schema强开、不读credential、不改Host；无app代码，141单测/lint。
+
 ## v0.563.0 — 2026-12-23
 
 - 权限auto专用图标：DshPermissionIcons.autoReviewMedium按参考AutoReviewArtwork路径移植16x16 1.3stroke（盾+A横线），permissionIconFor(AutoReview)不再复用fullAccess。临时强制debug菜单验：四菜单+EXP/确认框完整参考文案/未勾选点确认仍dialog/勾选后确认→Host unknown preset auto→回滚工作区内修改；强制改动已还原最终build。141单测/lint，最终ui-smoke重跑16 PASS。

@@ -25,3 +25,14 @@
   - 勾选确认→既有乐观/命令路径发出 `/permission auto`→Host 返回失败：logcat `commands/execute failed: /permission auto session=... unknown preset "auto" (available: read-only, workspace-write, danger-full-access)`；随后 dump `访问模式，当前：工作区内修改`，确认失败回滚未留下 auto。
 - 还原强制改动后：141单测、assembleDebug/lintDebug通过；安装最终 build，ui-smoke 第一次出现 settings/automation 两项瞬时时序失败，立即重跑→**16 PASS行/exit0**。最终真实代码仍按 Host catalog 过滤（三项目前）。
 - 限制：参考 regular 1px auto 图标未单独移植；forced-debug 截图只证明 UI/失败回滚，不等于 Host 支持 auto；Host 接受 `/permission auto` 的成功切换/projection=auto/实际自动审查行为仍未验收；catalog-changed 监听、未知项策略同前。
+
+## v0.564.0 第 453 轮：只读核对参考 Host 配置，确认缺 auto 是 Host 配置未提供而非 app 漏显
+
+- 读取隔离参考 Host profile 的 `cordis.patch.yml`（不含凭据，只读）：插件 `@deepseek-ai/dsh-permission-presets` 的 `config.presets` 实际只配置了：
+  - `read-only`: sandbox `read-only`, approval `ask`
+  - `workspace-write`: sandbox `workspace-write`, approval `ask`
+  - `danger-full-access`: sandbox `danger-full-access`, approval `never`
+  - `defaultPreset: workspace-write`
+- 与 v0.549 RPC catalog 只返回这3项、v0.562 日志 visible3 对应；配置里没有 auto preset，所以 app 不显示 auto/EXP 是预期的 Host-gated 行为，不是菜单过滤误杀。app 的 Dynamic catalog 后续若 Host 配置新增 auto 且 catalog 返回，会自动显示。
+- 未修改参考 Host 配置（未尝试猜 approval/autoReview 字段来强行打开 auto）；未读 `.credentials.yaml`。无 app 代码变更；141单测/assembleDebug/lintDebug仍通过。
+- 限制：这是隔离参考 Host 的 profile patch；别的 Host 可能用 bundle 默认/别的实验配置提供 auto；不证明 auto preset 的 schema 应如何书写，也不验证启用后的端到端成功路径。
