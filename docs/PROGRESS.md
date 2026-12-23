@@ -6498,4 +6498,4 @@
 ### 本轮完成
 
 - SidebarDrawer 26个非import clickable中25个补Role.Button：清空筛选/搜索、重命名归档删除添加工作区取消确认、新会话/关闭/导航/header icon、工作区切换/归档展开、WorkspaceRow与菜单、SessionRow与菜单、BottomMoreRow等；仅抽屉背景swallowInteraction无role。首次编译缺Role import已补。
-- 143单测/assemble/lint；安装debug重启ui-smoke16 PASS；uiautomator不暴露Role，未TalkBack。新增SIDEBAR-DRAWER-SEMANTICS.md+README链接；v0.574.0（versionCode575）bump。
+- 143单测/assemble/lint；安装debug重启ui-smoke16 PASS；uiautomator不暴露Role，未TalkBack。新增SIDEBAR-DRAWER-SEMANTICS.md+README链接；v0.574.0（versionCode 575）已发布：workflow run `51304209292` 成功；latest manifest 0.574.0（code 575，size 11968694，sha256 0c38e381…）；bump。
