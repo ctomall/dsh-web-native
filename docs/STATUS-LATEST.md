@@ -21,7 +21,7 @@
 
 ## 仍缺（timeline 8 pending）
 
-1. `gap-settings`：快捷键真正编辑、账号成功导入/登录 UI、可编辑提供商/高级设置、多语言、完整预设编辑器、auto 权限、账号成功路径未验。
+1. `gap-settings`：快捷键真正编辑、账号成功导入/登录 UI、可编辑提供商/高级设置、多语言、完整预设编辑器、账号成功路径未验；v0.549 只读核对参考 Host `permissionPresets/catalog` 仅返回3内置项、无 auto，故暂不硬加未提供选项（详见 PERMISSION-AUTO-CAPABILITY.md）。
 2. `gap-files`：xls 旧格式（v0.536 已支持 XML Spreadsheet 2003 文本并给 OLE/BIFF 回退提示，真BIFF仍未解析）；office 样式/图片/合并/嵌套表；XLSX 区域化数字/月名等完整格式；ODS 本地化；TIFF JPEG/CMYK/多页/HDR/异形 predictor；DOCX 批注锚点/注释仅文本展示、无完整版面/可点击。
 3. `gap-terminal`：完整 VT、复杂 ZWJ grapheme 簇宽、pending-wrap 精细光标、设备应答、真机 ANSI；v0.523 已修 CSI C/G/H/f 宽度约束与空格填充；v0.527 支持 ESC7/8 DECSC/DECRC、v0.528 支持 ESC D/E IND/NEL、v0.529 ESC M RI、v0.531 ESC c RIS（终端相关测试共13断言）；v0.538 已真机实屏验证 ESC c/E、CSI C、ESC7/8、ESC D；v0.539 修 ESC M 顶行 RI 保留旧行并真机实屏验 TOP/R0/R1/R2/MREADY（截图terminal-ansi-reverse-index-1080）。
 4. `gap-motion`：动效、多尺寸、无障碍/自动化验收；录屏覆盖不全。
@@ -36,6 +36,7 @@
 - 多个「新会话」空白会话为测试残留（例如 session-8d11a550…、session-64dbdf5e… 及新会话空项），当前 UI 无删除；新会话入口当前只看到 composer，未见 Home 工作区/模式菜单，故 v0.504 两菜单仅编译+ui-smoke 回归。
 - v0.492 暗色走查只过最新3屏，不覆盖全部页面/小屏；v0.480 后未逐一实测三默认权限对执行行为的影响（Host 设置读写回已验）。
 - 发布 workflow 多次出现 GitHub Actions `Build, test and sign` 步挂起十余分钟（v0.494 自动失败后 rerun、v0.497 cancel 后 rerun），遇到时用 REST curl 查 run/job，rerun attempt2 可成功；gh watch 也可能 API 503/TLS timeout，以最终 manifest 为准。
+
 
 
 
