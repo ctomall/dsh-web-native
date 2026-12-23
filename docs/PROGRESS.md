@@ -6463,3 +6463,9 @@
 - 参考tool.ts确认durable tool/result error在record.data.error {name:AutoReviewDeniedError,code:AUTO_REVIEW_DENIED,reason?}，非message.error。ToolCallDetail新增autoReviewDenied/autoReviewReason；DshHistoryMapper用isAutoReviewDenied(name,code)并as?String reason；ChatScreen normalizeAutoReviewReason（trim、CR/LF/U+2028/U+2029→space、空白回退）和autoReviewDenialOutput中文文案；toolDetailsAsText与ToolCallDetailCard替换失败徽标/结果标签/输出，普通isError保持。
 - 新增AutoReviewDenialTest 2测试函数（总141→143）。首版JSON记录测试因Android org.json JVM stub失败，改纯helper+synthetic ToolCallDetail测试无依赖。143单测/assemble/lint通过。
 - Harness重启后emulator-5556消失，重启pocket AVD -port5556 -no-snapshot-save并恢复adb reverse、安装debug→ui-smoke16 PASS。Host auto bundle仍禁用；未制造真实denial记录/截图；PTC inner拒绝未映射。新增AUTO-REVIEW-DENIAL.md+README链接；v0.568.0（versionCode 569）已发布：workflow run `51291654439` 成功；latest manifest 0.568.0（code 569，size 11968694，sha256 5f138244…）；bump。
+## 2026-12-23 · 第 458 轮（第 571 轮）— PTC inner tool/ptc-dispatch 详情/拒绝映射（v0.569.0）
+
+### 本轮完成
+
+- 参考tool.ts childResult确认tool/ptc-dispatch字段subCallId/parentCallId/name/arguments/content/isError/error/meta。DshHistoryMapper新增分支：subCallId/name非空登记到当前turn tools map，arguments String或toString，contentText/contentImages，isError+data.error经isAutoReviewDenied/reason as?String，从而inner拒绝在详情本地化。不处理dispatch-start/无父子树/扁平。
+- 无新增测试总143；143单测/assemble/lint；安装debug重启ui-smoke16 PASS。参考会话扫描ptc-dispatch0条，未重新启用Host auto-review，inner结果/拒绝未真机触发。更新AUTO-REVIEW-DENIAL/README/CHANGELOG；v0.569.0（versionCode570）bump。

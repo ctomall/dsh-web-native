@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.569.0 — 2026-12-23
+
+- PTC内层工具详情/拒绝映射：DshHistoryMapper新增tool/ptc-dispatch分支，按subCallId/name登记到当前turn的tools（arguments String或toString，contentText/contentImages，isError+data.error经isAutoReviewDenied/reason as?String）。inner AutoReviewDeniedError可本地化为Auto review已拒绝/工具未执行原因；不处理dispatch-start，不建父子树，扁平列在ProcessSummary details。无新增测试总143；143单测/assemble/lint；真机ui-smoke16 PASS；参考会话无ptc-dispatch记录，未真机触发inner结果/拒绝。
+
 ## v0.568.0 — 2026-12-23
 
 - Auto review拒绝本地化：ToolCallDetail加autoReviewDenied/autoReviewReason，DshHistoryMapper读tool/result data.error按AutoReviewDeniedError+AUTO_REVIEW_DENIED识别并仅接受string reason；normalize换行/trim/fallback；工具详情卡与导出文本显示红色Auto review已拒绝+工具未执行。原因本地化，普通错误保留。新增AutoReviewDenialTest 2函数总141→143；143单测/assemble/lint；Harness重启后重启pocket AVD并恢复reverse+安装最终debug，ui-smoke16 PASS。无真机实际denial（Host实验bundle disabled）。

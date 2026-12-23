@@ -170,6 +170,40 @@ private fun buildTurn(
                 }
             }
 
+            "tool/ptc-dispatch" -> {
+                val data = record.data
+                val subCallId = data.optString("subCallId")
+                val name = data.optString("name")
+                if (subCallId.isNotBlank() && name.isNotBlank()) {
+                    val content = data.optJSONArray("content")
+                    val resultText = contentText(content)
+                    val structuredError = data.optJSONObject("error")
+                    val autoReviewDenied = isAutoReviewDenied(
+                        structuredError?.optString("name"),
+                        structuredError?.optString("code"),
+                    )
+                    val arguments = when (val raw = data.opt("arguments")) {
+                        null -> ""
+                        is String -> raw
+                        else -> raw.toString()
+                    }
+                    tools[subCallId] = ToolCallDetail(
+                        callId = subCallId,
+                        name = name,
+                        arguments = arguments,
+                        resultText = resultText,
+                        isError = data.optBoolean("isError", false),
+                        images = contentImages(content, resultText),
+                        autoReviewDenied = autoReviewDenied,
+                        autoReviewReason = if (autoReviewDenied) {
+                            structuredError.opt("reason") as? String
+                        } else {
+                            null
+                        },
+                    )
+                }
+            }
+
             "tool/result" -> {
                 val message = record.data.optJSONObject("message") ?: continue@recordLoop
                 val callId = message.optString("toolCallId")

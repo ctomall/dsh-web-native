@@ -14,3 +14,15 @@
   - 尝试构造 JSON 记录单测时发现 JVM 的 org.json 是 Android stub（not mocked），已改为纯身份 helper 与 synthetic ToolCallDetail 单测，没有新增测试依赖。
 - 验证：143 单测、assembleDebug/lintDebug通过。Harness 重启导致 emulator-5556 消失，重新启动 pocket AVD（-port 5556 -no-snapshot-save）并恢复 `adb reverse tcp:53999 tcp:53999`、安装最终 debug；`node tools\\ui-smoke.mjs`→**16 PASS行/exit0**。
 - 限制：本轮 Host experimental auto-review bundle 仍禁用，未实际制造/读取 AutoReviewDenied 真机记录，也没有拒绝截图；设备端只验证无回归。真实 JSON 映射依赖参考源码的 `event.data.error` 形状与本轮 helper；嵌套 PTC inner result 的拒绝（tool/ptc-dispatch）尚未映射。当前 app 的呈现位于「工具调用详情」Dialog 与导出文本，不从主时间线单工具行直接显示；参考的每工具专用行尚未实现。`AutoReviewFailedError`（reviewer 技术失败）仍按普通错误原文显示。复制详情文本使用同一本地化版本。
+
+## v0.569.0 第 458 轮：补上 PTC inner `tool/ptc-dispatch` 的工具详情/拒绝映射
+
+- 参考 `dsh-client-ui-chat/conversation-nodes/tool.ts` 的 `childResult`：PTC 内层工具结果事件类型为 `tool/ptc-dispatch`，data 带 `subCallId`、`parentCallId`、`name`、`arguments`、`content`、`isError`、`error?`（与根 tool/result 的 error 同结构）和 `meta`。
+- DshHistoryMapper 新增 `"tool/ptc-dispatch"` 分支：
+  - 仅当 `subCallId`/`name` 非空；把 inner result 直接登记到当前 turn 的 `tools` map（以 `subCallId` 为键）；
+  - `arguments` 若已是 String 用原文，否则 `toString()`（对象格式）；contentText/contentImages 复用根结果解析；
+  - isError 用 data.isError；结构化 error 同样经 `isAutoReviewDenied(name,code)` 与 `reason as? String`，因此 inner AutoReviewDeniedError 会在工具详情 Dialog/导出文本本地化显示「Auto review 已拒绝」+「工具未执行。原因：…」；
+  - 不处理 `tool/ptc-dispatch-start`（尚无结果），也不建父子树/嵌套缩进；当前呈现是把 inner result 作为同一 ProcessSummary details 的额外扁平项（callId=subCallId）。
+- 本轮只有编译/代码路径推断，没有新增单测（Android org.json JVM stub 不适合直接构造记录；现有143个测试函数不变）；143单测、assembleDebug/lintDebug通过。
+- 真机回归：安装新 build→重启→`node tools\\ui-smoke.mjs`→**16 PASS行/exit0**；现有参考会话中没有 `tool/ptc-dispatch` 记录（扫描 0 条），也未重新启用 Host auto-review bundle，因此 PTC inner 结果/嵌套拒绝的 UI 仍未真机触发验证。
+- 限制：无 parent/child 关系或嵌套 UI（扁平列在根调用之后，按事件出现顺序）；`tool/ptc-dispatch-start` 不显示进行中项；非 String arguments 转 JSONObject.toString 的排版可能不如参考 jsonArguments；此轮仍无真实 PTC 记录/截图。
