@@ -6493,3 +6493,9 @@
 
 - SettingsContent 33个clickable中28个带Role.Button，新增覆盖配置打开关闭、账号/ZIP导入确认取消切换、字体加减、ActionPreferenceRow、模型添加关闭确认、提供商移除取消保存、模型展开添加删除、高级区展开配置、AddProviderButton、连接地址复制、Agent预设协助/选择/页脚等；4个遮罩close +1个无动作装饰.clickable{}刻意无role。仅语义不改行为。
 - 143单测/assemble/lint；安装debug重启ui-smoke16 PASS。uiautomator不暴露Role，未TalkBack。新增SETTINGS-BUTTON-SEMANTICS.md+README链接；v0.573.0（versionCode 574）已发布：workflow run `51302231188` 成功；latest manifest 0.573.0（code 574，size 11968694，sha256 11dccbce…）；bump。
+## 2026-12-23 · 第 463 轮（第 576 轮）— 左侧抽屉交互控件补Button语义（v0.574.0）
+
+### 本轮完成
+
+- SidebarDrawer 26个非import clickable中25个补Role.Button：清空筛选/搜索、重命名归档删除添加工作区取消确认、新会话/关闭/导航/header icon、工作区切换/归档展开、WorkspaceRow与菜单、SessionRow与菜单、BottomMoreRow等；仅抽屉背景swallowInteraction无role。首次编译缺Role import已补。
+- 143单测/assemble/lint；安装debug重启ui-smoke16 PASS；uiautomator不暴露Role，未TalkBack。新增SIDEBAR-DRAWER-SEMANTICS.md+README链接；v0.574.0（versionCode575）bump。

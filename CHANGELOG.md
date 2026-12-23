@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.574.0 — 2026-12-23
+
+- 左侧抽屉按钮语义：SidebarDrawer 26个clickable中25个补Role.Button，覆盖清空筛选/搜索、重命名归档删除添加工作区的取消确认、新会话/关闭/导航/header icon、工作区切换/归档展开、WorkspaceRow容器与菜单、SessionRow本体与菜单、BottomMoreRow等；仅抽屉背景吞点击无role。新增Role import；行为视觉不变。143单测/assemble/lint；安装重启ui-smoke16 PASS。
+
 ## v0.573.0 — 2026-12-23
 
 - 设置页按钮语义：SettingsContent 33个clickable中28个带Role.Button，补配置打开/关闭、账号或ZIP导入/确认/关闭/切换工作区、字体加减、ActionPreferenceRow、添加模型/关闭/确认、提供商移除取消保存、模型列表展开/添加/删除、高级区展开/配置、AddProviderButton、连接地址复制、Agent预设协助/选择/页脚按钮；4个遮罩及1个无动作装饰点击保留无role。行为视觉不变。143单测/assemble/lint；安装重启ui-smoke16 PASS；Role未TalkBack验证。

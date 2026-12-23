@@ -35,6 +35,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -272,7 +273,7 @@ fun SidebarDrawer(
                     lineHeight = 16.sp,
                     modifier = Modifier
                         .clip(RoundedCornerShape(6.dp))
-                        .clickable { workspaceFilter = null }
+                        .clickable(role = Role.Button) { workspaceFilter = null }
                         .padding(horizontal = 4.dp, vertical = 2.dp),
                 )
             }
@@ -305,7 +306,7 @@ fun SidebarDrawer(
                     lineHeight = 16.sp,
                     modifier = Modifier
                         .clip(RoundedCornerShape(6.dp))
-                        .clickable { query = "" }
+                        .clickable(role = Role.Button) { query = "" }
                         .padding(horizontal = 4.dp, vertical = 2.dp),
                 )
             }
@@ -377,7 +378,7 @@ fun SidebarDrawer(
                         modifier = Modifier
                             .height(32.dp)
                             .clip(RoundedCornerShape(10.dp))
-                            .clickable(enabled = !renameBusy) { renameTarget = null }
+                            .clickable(role = Role.Button, enabled = !renameBusy) { renameTarget = null }
                             .padding(horizontal = 12.dp),
                         contentAlignment = Alignment.Center,
                     ) {
@@ -389,7 +390,7 @@ fun SidebarDrawer(
                             .height(32.dp)
                             .clip(RoundedCornerShape(10.dp))
                             .background(if (!renameBusy && renameText.isNotBlank()) DshColors.accent else DshColors.bgLayer3)
-                            .clickable(enabled = !renameBusy && renameText.isNotBlank()) {
+                            .clickable(role = Role.Button, enabled = !renameBusy && renameText.isNotBlank()) {
                                 renameBusy = true
                                 renameError = null
                                 renameScope.launch {
@@ -493,7 +494,7 @@ fun SidebarDrawer(
                         modifier = Modifier
                             .height(32.dp)
                             .clip(RoundedCornerShape(10.dp))
-                            .clickable { archiveTarget = null }
+                            .clickable(role = Role.Button) { archiveTarget = null }
                             .padding(horizontal = 12.dp),
                         contentAlignment = Alignment.Center,
                     ) { Text("取消", color = DshColors.labelSecondary, fontSize = 13.sp, lineHeight = 18.sp) }
@@ -503,7 +504,7 @@ fun SidebarDrawer(
                             .height(32.dp)
                             .clip(RoundedCornerShape(10.dp))
                             .background(DshColors.error)
-                            .clickable {
+                            .clickable(role = Role.Button) {
                                 val target = archiving
                                 archiveTarget = null
                                 onSetArchived(target.id, true)
@@ -626,7 +627,7 @@ fun SidebarDrawer(
                         modifier = Modifier
                             .height(32.dp)
                             .clip(RoundedCornerShape(10.dp))
-                            .clickable(enabled = !workspaceBusy) { workspaceRenameTarget = null }
+                            .clickable(role = Role.Button, enabled = !workspaceBusy) { workspaceRenameTarget = null }
                             .padding(horizontal = 12.dp),
                         contentAlignment = Alignment.Center,
                     ) {
@@ -638,7 +639,7 @@ fun SidebarDrawer(
                             .height(32.dp)
                             .clip(RoundedCornerShape(10.dp))
                             .background(if (!workspaceBusy && workspaceRenameText.isNotBlank()) DshColors.accent else DshColors.bgLayer3)
-                            .clickable(enabled = !workspaceBusy && workspaceRenameText.isNotBlank()) {
+                            .clickable(role = Role.Button, enabled = !workspaceBusy && workspaceRenameText.isNotBlank()) {
                                 Log.i("DshWorkspace", "rename dialog save click: name=$wsRename new=${workspaceRenameText.trim()}")
                                 workspaceBusy = true
                                 workspaceRenameError = null
@@ -692,7 +693,7 @@ fun SidebarDrawer(
                         modifier = Modifier
                             .height(32.dp)
                             .clip(RoundedCornerShape(10.dp))
-                            .clickable(enabled = !workspaceBusy) { workspaceDeleteTarget = null }
+                            .clickable(role = Role.Button, enabled = !workspaceBusy) { workspaceDeleteTarget = null }
                             .padding(horizontal = 12.dp),
                         contentAlignment = Alignment.Center,
                     ) {
@@ -704,7 +705,7 @@ fun SidebarDrawer(
                             .height(32.dp)
                             .clip(RoundedCornerShape(10.dp))
                             .background(DshColors.error)
-                            .clickable(enabled = !workspaceBusy) {
+                            .clickable(role = Role.Button, enabled = !workspaceBusy) {
                                 workspaceBusy = true
                                 workspaceDeleteError = null
                                 renameScope.launch {
@@ -776,7 +777,7 @@ fun SidebarDrawer(
                         modifier = Modifier
                             .height(32.dp)
                             .clip(RoundedCornerShape(10.dp))
-                            .clickable(enabled = !addWorkspaceBusy) { addWorkspaceOpen = false }
+                            .clickable(role = Role.Button, enabled = !addWorkspaceBusy) { addWorkspaceOpen = false }
                             .padding(horizontal = 12.dp),
                         contentAlignment = Alignment.Center,
                     ) {
@@ -788,7 +789,7 @@ fun SidebarDrawer(
                             .height(32.dp)
                             .clip(RoundedCornerShape(10.dp))
                             .background(if (!addWorkspaceBusy && addWorkspacePath.isNotBlank()) DshColors.accent else DshColors.bgLayer3)
-                            .clickable(enabled = !addWorkspaceBusy && addWorkspacePath.isNotBlank()) {
+                            .clickable(role = Role.Button, enabled = !addWorkspaceBusy && addWorkspacePath.isNotBlank()) {
                                 val path = addWorkspacePath.trim()
                                 addWorkspaceBusy = true
                                 addWorkspaceError = null
@@ -825,7 +826,7 @@ private fun SessionMenuRow(label: String, onClick: () -> Unit) {
             .fillMaxWidth()
             .height(38.dp)
             .clip(RoundedCornerShape(10.dp))
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 10.dp),
         contentAlignment = Alignment.CenterStart,
     ) {
@@ -841,7 +842,7 @@ private fun BrandHeader(onClose: () -> Unit, onNewChat: () -> Unit) {
                 .align(Alignment.CenterStart)
                 .padding(start = 8.dp)
                 .clip(RoundedCornerShape(8.dp))
-                .clickable(onClick = onNewChat),
+                .clickable(role = Role.Button, onClick = onNewChat),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
@@ -880,7 +881,7 @@ private fun BrandHeader(onClose: () -> Unit, onNewChat: () -> Unit) {
                 .align(Alignment.CenterEnd)
                 .size(28.dp)
                 .clip(RoundedCornerShape(8.dp))
-                .clickable(onClick = onClose),
+                .clickable(role = Role.Button, onClick = onClose),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
@@ -904,7 +905,7 @@ private fun NewChatButton(onClick: () -> Unit) {
             .clip(shape)
             .background(NewSessionFill)
             .border(1.dp, DshColors.borderL3, shape)
-            .clickable(onClick = onClick),
+            .clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -946,7 +947,7 @@ private fun NavRow(icon: ImageVector, label: String, pinned: Boolean = false, on
             .fillMaxWidth()
             .height(32.dp)
             .clip(RoundedCornerShape(12.dp))
-            .clickable(onClick = onClick),
+            .clickable(role = Role.Button, onClick = onClick),
     ) {
         Row(
             modifier = Modifier.align(Alignment.CenterStart).padding(start = 9.dp, end = 38.dp),
@@ -1037,7 +1038,7 @@ private fun WorkspaceHeader(
 @Composable
 private fun HeaderIcon(icon: ImageVector, description: String, onClick: () -> Unit = {}) {
     Box(
-        modifier = Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable(onClick = onClick),
+        modifier = Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         Icon(icon, contentDescription = description, tint = DshColors.labelSecondary, modifier = Modifier.size(16.dp))
@@ -1094,7 +1095,7 @@ private fun WorkspaceAndSessions(
                 modifier = Modifier
                     .padding(start = 8.dp)
                     .clip(RoundedCornerShape(8.dp))
-                    .clickable { activeWorkspace?.let(onWorkspaceClick) }
+                    .clickable(role = Role.Button) { activeWorkspace?.let(onWorkspaceClick) }
                     .padding(horizontal = 4.dp, vertical = 4.dp),
             )
         }
@@ -1116,7 +1117,7 @@ private fun WorkspaceAndSessions(
                     .fillMaxWidth()
                     .height(32.dp)
                     .clip(RoundedCornerShape(12.dp))
-                    .clickable(onClick = onToggleArchived),
+                    .clickable(role = Role.Button, onClick = onToggleArchived),
                 contentAlignment = Alignment.CenterStart,
             ) {
                 Text(
@@ -1161,7 +1162,7 @@ private fun WorkspaceRow(
             .height(32.dp)
             .clip(RoundedCornerShape(12.dp))
             .background(if (selected) DshColors.bgLayer2 else Color.Transparent)
-            .clickable(onClick = onClick),
+            .clickable(role = Role.Button, onClick = onClick),
     ) {
         Row(
             modifier = Modifier
@@ -1199,7 +1200,7 @@ private fun WorkspaceRow(
 
 @Composable
 private fun RowIcon(icon: ImageVector, description: String, onClick: () -> Unit = {}) {
-    Box(Modifier.size(24.dp).clip(RoundedCornerShape(4.dp)).clickable(onClick = onClick), contentAlignment = Alignment.Center) {
+    Box(Modifier.size(24.dp).clip(RoundedCornerShape(4.dp)).clickable(role = Role.Button, onClick = onClick), contentAlignment = Alignment.Center) {
         Icon(icon, contentDescription = description, tint = DshColors.labelTertiary, modifier = Modifier.size(16.dp))
     }
 }
@@ -1220,7 +1221,7 @@ private fun SessionRow(
             .height(if (snippet == null) 32.dp else 46.dp)
             .clip(RoundedCornerShape(12.dp))
             .background(if (selected) DshColors.interactiveHover else Color.Transparent)
-            .clickable(onClick = onClick),
+            .clickable(role = Role.Button, onClick = onClick),
     ) {
         if (pinned) {
             Icon(
@@ -1267,7 +1268,7 @@ private fun SessionRow(
                 .align(Alignment.CenterEnd)
                 .padding(end = 7.dp)
                 .size(24.dp)
-                .clickable(enabled = onOpenMenu != null) { onOpenMenu?.invoke() },
+                .clickable(role = Role.Button, enabled = onOpenMenu != null) { onOpenMenu?.invoke() },
             contentAlignment = Alignment.Center,
         ) {
             Icon(
@@ -1287,7 +1288,7 @@ private fun BottomMoreRow(onClick: () -> Unit = {}) {
             .fillMaxWidth()
             .height(32.dp)
             .clip(RoundedCornerShape(12.dp))
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
