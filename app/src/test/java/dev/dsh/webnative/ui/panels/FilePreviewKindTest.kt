@@ -41,6 +41,8 @@ class FilePreviewKindTest {
         assertEquals(FilePreviewKind.Pptx, filePreviewKind("A.PPTX"))
         assertEquals(FilePreviewKind.Xlsx, filePreviewKind("book.xlsx"))
         assertEquals(FilePreviewKind.Xlsx, filePreviewKind("A.XLSX"))
+        assertEquals(FilePreviewKind.Xls, filePreviewKind("legacy.xls"))
+        assertEquals(FilePreviewKind.Xls, filePreviewKind("LEGACY.XLS"))
         assertEquals(FilePreviewKind.Odf, filePreviewKind("letter.odt"))
         assertEquals(FilePreviewKind.Odf, filePreviewKind("sheet.ods"))
         assertEquals(FilePreviewKind.Odf, filePreviewKind("slides.odp"))

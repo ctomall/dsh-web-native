@@ -6263,3 +6263,10 @@
 
 - ODF非spreadsheet分支新增frameDepth/frameTitle/frameDescription/altText；START frame清状态，frame内title/desc TEXT收集，END保存，END frame desc优先title空回退并加入odfImageDescriptions；超链接后追加——图片说明——。
 - 手工最小ODT Image below./After image.+两个frame（desc+title、仅title）→install含改动debug右栏dump正文+两条说明（Example ODF image description、Fallback only title）；截图odt-image-descriptions-1080.png；删probe重启OK；133单测/assemble/lint；ui-smoke16 PASS。新增ODT-IMAGE-DESCRIPTIONS.md+README链接；v0.535.0（versionCode 536）已发布：workflow run `51213485926` 成功；latest manifest 0.535.0（code 536，size 11952306，sha256 d1dbf425…）；bump。
+## 2026-12-23 · 第 425 轮（第 538 轮）— 旧式 .xls XML Spreadsheet 2003 预览与 BIFF 回退（v0.536.0）
+
+### 本轮完成
+
+- FilePreviewKind加Xls并把ext xls路由Xls；FilePreviewKindTest.pdfAndDocxHaveDedicatedPreviewKinds加legacy.xls/LEGACY.XLS断言（测试函数总数133）。
+- RightSidebarContent Xls分支读bytes：OLE头D0CF11E0→提示旧式二进制不支持；非XML→不是XML Spreadsheet2003；XML解析Worksheet ss:Name、Table/Row/Cell/Data、ss:Index补空列≤64、行「 | 」、每表200非空行；UI head Excel2003 XML。
+- 真机手工XML .xls Legacy( Name|Value, Alpha|12, ss:Index3 C3 )+Summary Total|42→右栏dump两表行正确；截图xls-spreadsheetml-preview-1080.png；40字节OLE probe→提示旧式二进制暂不支持无崩溃；删两probe重启OK；133单测/assemble/lint；ui-smoke16 PASS。新增XLS-SPREADSHEETML.md+README链接；v0.536.0（versionCode537）bump。

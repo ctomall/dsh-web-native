@@ -1806,6 +1806,93 @@ private fun WorkspaceFilePreview(
                 Log.w("DshFiles", "xlsx preview failed: ${t.javaClass.simpleName}: ${t.message}")
             }
             loading = false
+        } else if (previewKind == FilePreviewKind.Xls) {
+            try {
+                val file = DshApiClient(connection).workspaceFilesReadBytes(scopeId, path)
+                val previewBytes = file.data
+                val probe = previewBytes.decodeToString(0, minOf(previewBytes.size, 512))
+                    .removePrefix("\uFEFF").trimStart()
+                val looksLikeSpreadsheetMl = previewBytes.size >= 4 &&
+                    previewBytes[0] == 0xD0.toByte() && previewBytes[1] == 0xCF.toByte() &&
+                    previewBytes[2] == 0x11.toByte() && previewBytes[3] == 0xE0.toByte()
+                if (looksLikeSpreadsheetMl) {
+                    loadedText = "此 .xls 为旧式二进制工作簿（OLE/BIFF），暂不支持文本预览。"
+                } else if (!probe.startsWith("<?xml") && !probe.startsWith("<Workbook")) {
+                    loadedText = "此 .xls 不是 XML Spreadsheet 2003 文本，暂不支持预览。"
+                } else {
+                    val parser = Xml.newPullParser()
+                    parser.setFeature(XmlPullParser.FEATURE_PROCESS_NAMESPACES, false)
+                    parser.setInput(ByteArrayInputStream(previewBytes), "UTF-8")
+                    val extracted = StringBuilder()
+                    var sheetOrdinal = 0
+                    var tableDepth = 0
+                    var rowCells: MutableList<String>? = null
+                    var cellText: StringBuilder? = null
+                    var rowsEmitted = 0
+                    var event = parser.eventType
+                    while (event != XmlPullParser.END_DOCUMENT) {
+                        val localName = parser.name?.substringAfter(':')
+                        if (event == XmlPullParser.START_TAG) {
+                            when (localName) {
+                                "Worksheet" -> {
+                                    sheetOrdinal += 1
+                                    val sheetName = (parser.getAttributeValue(null, "ss:Name")
+                                        ?: parser.getAttributeValue(null, "Name"))?.takeIf { it.isNotBlank() }
+                                    if (extracted.isNotEmpty()) extracted.append('\n')
+                                    extracted.append("—— 工作表 ${sheetName ?: sheetOrdinal} ——\n")
+                                    rowsEmitted = 0
+                                }
+                                "Table" -> tableDepth += 1
+                                "Row" -> if (tableDepth == 1) {
+                                    rowCells = mutableListOf()
+                                    cellText = null
+                                }
+                                "Cell" -> if (tableDepth == 1 && rowCells != null) {
+                                    val cellIndexText = parser.getAttributeValue(null, "ss:Index")
+                                        ?: parser.getAttributeValue(null, "Index")
+                                    val cellIndex = cellIndexText?.toIntOrNull()
+                                    if (cellIndex != null) {
+                                        while (rowCells.size < cellIndex - 1 && rowCells.size < 64) rowCells.add("")
+                                    }
+                                    cellText = StringBuilder()
+                                }
+                            }
+                        } else if (event == XmlPullParser.TEXT) {
+                            if (cellText != null) cellText?.append(parser.text ?: "")
+                        } else if (event == XmlPullParser.END_TAG) {
+                            when (localName) {
+                                "Cell" -> if (rowCells != null) {
+                                    rowCells.add(cellText?.toString().orEmpty().trim().replace('\n', ' '))
+                                    cellText = null
+                                }
+                                "Row" -> if (rowCells != null) {
+                                    val line = rowCells.joinToString(" | ").trimEnd(' ', '|')
+                                    if (line.isNotBlank() && rowsEmitted < 200) {
+                                        extracted.append(line).append('\n')
+                                        rowsEmitted += 1
+                                    }
+                                    rowCells = null
+                                }
+                                "Table" -> {
+                                    tableDepth = (tableDepth - 1).coerceAtLeast(0)
+                                    rowCells = null
+                                    cellText = null
+                                }
+                            }
+                        }
+                        event = parser.next()
+                    }
+                    loadedText = extracted.toString().trimEnd('\n')
+                }
+                eof = true
+                nextOffset = 1
+                Log.i("DshFiles", "workspaceFiles/xls preview ok: $path bytes=${file.data.size} chars=${loadedText.length}")
+            } catch (t: Throwable) {
+            if (t is kotlinx.coroutines.CancellationException) { throw t }
+                error = t.message ?: "读取旧式 Excel 工作簿失败"
+                Log.w("DshFiles", "xls preview failed: ${t.javaClass.simpleName}: ${t.message}")
+            }
+            loading = false
         } else if (previewKind == FilePreviewKind.Odf) {
             try {
                 val file = DshApiClient(connection).workspaceFilesReadBytes(scopeId, path)
@@ -2212,13 +2299,22 @@ private fun WorkspaceFilePreview(
                 } else if (previewKind == FilePreviewKind.Xlsx) {
                     Text("Excel 工作簿 · 提取文本（每表前 200 行）", color = DshColors.labelTertiary, fontSize = 11.sp, lineHeight = 16.sp)
                     Spacer(Modifier.height(8.dp))
-                    Text(
-                        loadedText.ifEmpty { "(空工作簿)" },
-                        color = DshColors.labelSecondary,
-                        fontSize = 12.sp,
-                        lineHeight = 18.sp,
-                    )
-                } else if (previewKind == FilePreviewKind.Odf) {
+            Text(
+                loadedText.ifEmpty { "(空工作簿)" },
+                color = DshColors.labelSecondary,
+                fontSize = 12.sp,
+                lineHeight = 18.sp,
+            )
+        } else if (previewKind == FilePreviewKind.Xls) {
+            Text("Excel 2003 XML · 提取文本（每表前 200 行）", color = DshColors.labelTertiary, fontSize = 11.sp, lineHeight = 16.sp)
+            Spacer(Modifier.height(8.dp))
+            Text(
+                loadedText.ifEmpty { "(空工作簿)" },
+                color = DshColors.labelSecondary,
+                fontSize = 12.sp,
+                lineHeight = 18.sp,
+            )
+        } else if (previewKind == FilePreviewKind.Odf) {
                     Text("OpenDocument · 提取文本（段落）", color = DshColors.labelTertiary, fontSize = 11.sp, lineHeight = 16.sp)
                     Spacer(Modifier.height(8.dp))
                     Text(
