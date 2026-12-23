@@ -6545,4 +6545,4 @@
 ### 本轮完成
 
 - app build.gradle.kts testImplementation("org.json:json:20231013")（仅JVM测试，不进APK）；AutoReviewDenialTest新增3测试函数总143→146：root tool/result message isError+data.error reason换行/raw不泄漏、错code与number42 reason降级、PTC tool/ptc-dispatch inner args/content/error映射及root/inner顺序。Gradle解析依赖成功，mvn真实JSON无stub异常。
-- 仅测试依赖/测试代码；146单测/assemble/lint。Host auto bundle仍禁用，无真实denial/截图。更新AUTO-REVIEW-DENIAL/README/CHANGELOG；v0.582.0（versionCode583）bump。
+- 仅测试依赖/测试代码；146单测/assemble/lint。Host auto bundle仍禁用，无真实denial/截图。更新AUTO-REVIEW-DENIAL/README/CHANGELOG；v0.582.0（versionCode 583）已发布：workflow run `51316498011` 成功；latest manifest 0.582.0（code 583，size 11968694，sha256 5c14d1d5…）；bump。
