@@ -124,6 +124,14 @@ class SpreadsheetRefTest {
     }
 
     @Test
+    fun formatsQuotedDateLiteralsIncludingCjkAndLetters() {
+        assertEquals("2024年1月1日", xlsxFormatSerialDateTime(45292.0, "yyyy\"年\"m\"月\"d\"日\""))
+        assertEquals("日期：2024-01-01", xlsxFormatSerialDateTime(45292.0, "\"日期：\"yyyy-mm-dd"))
+        assertEquals("Day 01", xlsxFormatSerialDateTime(45292.0, "\"Day \"dd"))
+        assertEquals("2024年1月1日 15:04", xlsxFormatSerialDateTime(45292.62783564815, "yyyy\"年\"m\"月\"d\"日\" h:mm"))
+    }
+
+    @Test
     fun formatsPercentGroupedCurrencyAndPlainDecimals() {
         assertEquals("25.00%", xlsxFormatStyledNumber("0.25", "0.00%"))
         assertEquals("50.0%", xlsxFormatStyledNumber("0.5", "0.0%"))

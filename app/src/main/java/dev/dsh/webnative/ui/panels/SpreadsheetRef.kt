@@ -144,12 +144,23 @@ private fun xlsxFormatElapsedSerial(serial: Double, code: String, unit: Char): S
 
 private fun xlsxSimpleDatePattern(code: String): String? {
     val cleaned = code.replace(Regex("\\[[^\\]]*\\]"), "").trim()
-    if (cleaned.isEmpty() || cleaned.any { it !in "yYmMdD/.-, " }) return null
+    if (cleaned.isEmpty()) return null
     val out = StringBuilder()
+    var hasDateToken = false
     var i = 0
     while (i < cleaned.length) {
         val ch = cleaned[i]
-        if (ch == 'd' || ch == 'D') {
+        if (ch == '"') {
+            val literal = StringBuilder()
+            var end = i + 1
+            while (end < cleaned.length && cleaned[end] != '"') {
+                literal.append(cleaned[end])
+                end++
+            }
+            if (end >= cleaned.length) return null
+            out.append('\'').append(literal.toString().replace("'", "''")).append('\'')
+            i = end + 1
+        } else if (ch == 'd' || ch == 'D') {
             var end = i + 1
             while (end < cleaned.length && (cleaned[end] == 'd' || cleaned[end] == 'D')) end++
             when (end - i) {
@@ -158,19 +169,25 @@ private fun xlsxSimpleDatePattern(code: String): String? {
                 3 -> out.append("EEE")
                 else -> out.append("EEEE")
             }
+            hasDateToken = true
             i = end
         } else {
-            out.append(
-                when (ch) {
-                    'y', 'Y' -> 'y'
-                    'm', 'M' -> 'M'
-                    else -> ch
-                },
-            )
+            when {
+                ch == 'y' || ch == 'Y' -> {
+                    out.append('y')
+                    hasDateToken = true
+                }
+                ch == 'm' || ch == 'M' -> {
+                    out.append('M')
+                    hasDateToken = true
+                }
+                ch in "/.-, " -> out.append(ch)
+                else -> return null
+            }
             i++
         }
     }
-    return out.toString()
+    return out.toString().takeIf { hasDateToken }
 }
 
 internal fun xlsxFormatSerialDateTime(serial: Double, formatCode: String?, date1904: Boolean = false): String? {

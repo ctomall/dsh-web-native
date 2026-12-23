@@ -1,4 +1,4 @@
-﻿# XLSX 日期/时间样式数字格式（v0.462.0，第 351/464 轮）
+# XLSX 日期/时间样式数字格式（v0.462.0，第 351/464 轮）
 
 - 之前 XLSX 数值单元格原样显示 serial（如 2024-01-01 显示 `45292`，带时间显示 `45292.524…`）。本轮在文本预览中识别日期/时间样式并格式化为可读日期/时间。
 - `SpreadsheetRef.kt` 新纯函数：
@@ -98,3 +98,21 @@
   `—— 工作表 LocalizedDates ——\n1/1/2024 | 1/1/2024 15:04 | January 1, 2024 | Mon, Jan 1, 2024`
   截图 `docs/reference/android-screens/xlsx-localized-date-patterns-1080.png`；删 Host probe（exists_after=False）重启OK；138单测/assembleDebug/lintDebug通过；`node tools\\ui-smoke.mjs`→16 PASS行/exit0。
 - 限制：只支持颜色/区域类方括号（全部剥离，不渲染颜色/不按区域改月份语言，仍英文）；仍不支持引号字面量、转义、斜杠区域代码里含字母的其他字段（如 `e/g/b1`）；`dddd`=完整英文 weekday、更多 d 当作完整 weekday；带时间且日期含逗号通用路径可用，但仍只到秒近似。
+
+## v0.556.0 第 445 轮：日期格式中的双引号字面量（中文年月日、前缀、英文固定词）
+
+- `xlsxSimpleDatePattern` 之前只接受 ymd+分隔符，遇到 `"` 返回 null 回退 ISO。本轮改为小型解析器：
+  - 双引号包裹的片段作为字面量，转换为 Java DateTimeFormatter 的单引号字面量（内部单引号双写转义），可含中文、英文、冒号、空格等任意文本；
+  - 未闭合引号或未识别字符返回 null（回退 ISO），没有任何日期 token 也返回 null；
+  - 非引号的 y→y、m→M；d run→d/dd/EEE/EEEE 同 v0.555；允许 `/ . - , space`；颜色/区域 `[...]` 仍先剥离，elapsed 仍先处理。
+  - 时间标记查找仍在整串 code 上（因此字面量内若含 h/s 字母可能误判为时间——限制，常见中文/前缀无此问题）。
+- 单测新增 `formatsQuotedDateLiteralsIncludingCjkAndLetters` 4断言：
+  - `yyyy"年"m"月"d"日"` → `2024年1月1日`
+  - `"日期："yyyy-mm-dd` → `日期：2024-01-01`
+  - `"Day "dd` → `Day 01`
+  - `yyyy"年"m"月"d"日" h:mm` → `2024年1月1日 15:04`
+  **总测试函数138→139**。
+- 真机：openpyxl QuotedDates 一行四格 custom formats 设置为上述串（含中文，ZIP内 `&quot;` 转义）→安装 build→右栏 dump：
+  `—— 工作表 QuotedDates ——\n2024年1月1日 | 日期：2024-01-01 | Day 01 | 2024年1月1日 15:04`
+  截图 `docs/reference/android-screens/xlsx-quoted-date-patterns-1080.png`；删 Host probe（exists_after=False）重启OK；139单测/assembleDebug/lintDebug通过；`node tools\ui-smoke.mjs`→16 PASS行/exit0。
+- 限制：字面量内的 `h/s` 字母可能被时间标记检测误识；仍不支持单引号 Excel 字面量、反斜杠转义、下划线/星号填充、区域日期字母（e/g/b1）；不支持颜色渲染；时间仍到秒近似。
