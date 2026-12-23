@@ -6562,4 +6562,4 @@
 
 ### 本轮完成
 
-- STATUS范围v0.480–v0.584，新增状态语义/JSON测试摘要：v0.582 real org.json mapper +3 tests总146；v0.583 Plugins toggleable真机checkable8；v0.584 Automation/终端/文件tab selectable selected + Trajectory toolsOnly toggleable checkable；ROLE-AUDIT 176/168/8；当前无pointerInput/draggable未审计手势。无app代码，146单测/assemble/lint。
+- STATUS范围v0.480–v0.584，新增状态语义/JSON测试摘要：v0.582 real org.json mapper +3 tests总146；v0.583 Plugins toggleable真机checkable8；v0.584 Automation/终端/文件tab selectable selected + Trajectory toolsOnly toggleable checkable；ROLE-AUDIT 176/168/8；当前无pointerInput/draggable未审计手势。v0.585.0（versionCode 586）已发布：workflow run `51467107094` 成功；latest manifest 0.585.0（code 586，size 11968690，sha256 6311eb3e…）；docs-only，146单测/assemble/lint。
