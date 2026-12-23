@@ -6411,4 +6411,4 @@
 
 ### 本轮完成
 
-- v0.559.0 restartReady击稳构建上不改代码/不重启SystemUI连续运行两次node tools\ui-smoke.mjs，均16 PASS行/exit0（第一次v0.559轮，本轮第二次完整通过）；记录在UI-SMOKE-RETRY.md。无app代码，140单测/assemble/lint。README/CHANGELOG；v0.560.0（versionCode561）docs-only bump。
+- v0.559.0 restartReady击稳构建上不改代码/不重启SystemUI连续运行两次node tools\ui-smoke.mjs，均16 PASS行/exit0（第一次v0.559轮，本轮第二次完整通过）；记录在UI-SMOKE-RETRY.md。无app代码，140单测/assemble/lint。README/CHANGELOG；v0.560.0（versionCode 561）已发布：workflow run `51268500563` 成功；latest manifest 0.560.0（code 561，size 11968690，sha256 99c4951e…）；docs-only，140单测/assemble/lint。
