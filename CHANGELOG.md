@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.545.0 — 2026-12-23
+
+- 文件预览错误重试：error态Column显示错误+点此重试Text Role.Button{watchReload+=1}；有效连接时effect开头loading=true,error=null。真机删Host文件后读→workspace-file/not-found错误node，点此重试[449,1319][632,1445]→重建同内容文件点540,1382→PREVIEW RETRY CONTENT+复制文本回来+截图file-preview-error-retry-1080；删probe重启ui-smoke16 PASS；134单测/lint。
+
 ## v0.544.0 — 2026-12-23
 
 - 离线错误态验收：remove adb reverse→重启dump 加载会话失败：Failed to connect to /127.0.0.1:53999 +点此重试[440,512][623,638] clickable；截图offline-session-error-retry-1080；重试Text clickable加Role.Button；恢复reverse点531,575→OK+ui-smoke16 PASS；134单测/lint。

@@ -716,6 +716,12 @@ private fun WorkspaceFilePreview(
         if (connection == null || scopeId.isNullOrBlank()) {
             loading = false
             error = "未连接 DSH"
+        } else {
+            loading = true
+            error = null
+        }
+        if (connection == null || scopeId.isNullOrBlank()) {
+            // The disconnected state above is already terminal.
         } else if (previewKind == FilePreviewKind.Image || previewKind == FilePreviewKind.Svg) {
             try {
                 val file = DshApiClient(connection).workspaceFilesReadBytes(scopeId, path)
@@ -2329,8 +2335,23 @@ private fun WorkspaceFilePreview(
             loading -> Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
                 Text("正在读取文件…", color = DshColors.labelTertiary, fontSize = 13.sp, lineHeight = 20.sp)
             }
-            error != null -> Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
+            error != null -> Column(
+                modifier = Modifier.fillMaxWidth().weight(1f),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center,
+            ) {
                 Text("读取文件失败：$error", color = DshColors.labelTertiary, fontSize = 13.sp, lineHeight = 20.sp)
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    "点此重试",
+                    color = DshColors.accent,
+                    fontSize = 13.sp,
+                    lineHeight = 20.sp,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(6.dp))
+                        .clickable(role = Role.Button) { watchReload += 1 }
+                        .padding(horizontal = 8.dp, vertical = 4.dp),
+                )
             }
             else -> Column(
                 modifier = Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp),
