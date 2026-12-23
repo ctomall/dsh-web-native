@@ -6516,4 +6516,4 @@
 ### 本轮完成
 
 - TrajectoryContent全部4个非import clickable改Role.Button；新增Role import：toolsOnly筛选、轨迹行onClick、复制detail、关闭detail；仅语义不改行为。
-- 143单测/assemble/lint；安装debug重启ui-smoke16 PASS（轨迹/详情断言）。uiautomator不暴露Role，未TalkBack。新增TRAJECTORY-SEMANTICS.md+README链接；v0.577.0（versionCode578）bump。
+- 143单测/assemble/lint；安装debug重启ui-smoke16 PASS（轨迹/详情断言）。uiautomator不暴露Role，未TalkBack。新增TRAJECTORY-SEMANTICS.md+README链接；v0.577.0（versionCode 578）已发布：workflow run `51309818258` 成功；latest manifest 0.577.0（code 578，size 11968690，sha256 40f93971…）；bump。
