@@ -145,6 +145,13 @@ class DshTerminalTextTest {
     }
 
     @Test
+    fun escFullResetClearsTextModesAndAlternateScreen() {
+        assertEquals("X", terminalPlainText("abc\nxyz\u001BcX"))
+        assertEquals("ABCDE\nF", terminalPlainText("abcde\u001B[?7l\u001BcABCDEF", columns = 5))
+        assertEquals("X", terminalPlainText("main\u001B[?1049hALT\u001BcX"))
+    }
+
+    @Test
     fun autowrapWrapsAtColumnsForNarrowAndWideCharsAndHonorsMode7() {
         assertEquals("abcde\nf", terminalPlainText("abcdef", columns = 5))
         assertEquals("ab汉\n字", terminalPlainText("ab汉字", columns = 5))

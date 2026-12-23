@@ -245,6 +245,25 @@ fun terminalPlainText(raw: String, columns: Int = 0): String {
             i += 2
             continue
         }
+        if (ch == '\u001B' && i + 1 < cleaned.length && cleaned[i + 1] == 'c') {
+            rows.clear()
+            rows.add(StringBuilder())
+            row = 0
+            col = 0
+            savedRow = 0
+            savedCol = 0
+            alternateScreen = false
+            savedMainRows.clear()
+            savedMainRow = 0
+            savedMainCol = 0
+            scrollTop = 0
+            scrollBottom = null
+            savedMainScrollTop = 0
+            savedMainScrollBottom = null
+            autoWrap = true
+            i += 2
+            continue
+        }
         if (ch == '\u001B' && i + 1 < cleaned.length &&
             (cleaned[i + 1] == 'D' || cleaned[i + 1] == 'E' || cleaned[i + 1] == 'M')) {
             val previousColumn = col

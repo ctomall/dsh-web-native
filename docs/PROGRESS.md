@@ -6234,3 +6234,9 @@
 
 - ODS cellFallback记录valueType；boolean-value true/false→TRUE/FALSE；value-type percentage数值→BigDecimal*100 setScale6 HALF_UP stripZeros→25.5%/100%/0%；新增formatOdsPercentageFallback及测试formatsOdsPercentageFallbackWithoutLosingWholePercents 4断言 total131→132。
 - 手工ODS Typed一行无text:p boolean true/false percentage0.255 float1.5→install含改动debug右栏dump TRUE | FALSE | 25.5% | 1.5；截图ods-typed-fallback-1080.png；删probe重启OK；132单测/assemble/lint；ui-smoke16 PASS。新增ODS-TYPED-FALLBACK.md+README链接；v0.530.0（versionCode 531）已发布：workflow run `51198936267` 成功；latest manifest 0.530.0（code 531，size 11952306，sha256 9b4ca6aa…）；bump。
+## 2026-12-23 · 第 420 轮（第 533 轮）— 终端 ESC c RIS 全重置（v0.531.0）
+
+### 本轮完成
+
+- terminalPlainText ESC c：清rows→单个空行，row/col/saved=0，alt=false+savedMainRows.clear+savedMain*复位，scrollTop0/scrollBottomnull/autoWraptrue。新增escFullResetClearsTextModesAndAlternateScreen3断言 total132→133：abc\nxyz ESCc X→X；abcde ESC[?7l ESCc ABCDEF width5→ABCDE\nF；main alt ALT ESCc X→X。
+- 模拟器uiautomator反复Timeout connecting，logcat SystemUI ANR/高负载→adb reboot、重设reverse/anim scale、等稳定并临时disable非必要Google包后恢复，最终装含改动debug ui-smoke16 PASS；133单测/assemble/lint。新增TERMINAL-RIS.md+README链接；v0.531.0（versionCode532）bump。
