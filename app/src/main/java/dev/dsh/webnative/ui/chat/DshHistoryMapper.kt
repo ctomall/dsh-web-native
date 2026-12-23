@@ -178,7 +178,8 @@ private fun buildTurn(
                     val content = data.optJSONArray("content")
                     val resultText = contentText(content)
                     val structuredError = data.optJSONObject("error")
-                    val autoReviewDenied = isAutoReviewDenied(
+                    val isError = data.optBoolean("isError", false)
+                    val autoReviewDenied = isError && isAutoReviewDenied(
                         structuredError?.optString("name"),
                         structuredError?.optString("code"),
                     )
@@ -192,7 +193,7 @@ private fun buildTurn(
                         name = name,
                         arguments = arguments,
                         resultText = resultText,
-                        isError = data.optBoolean("isError", false),
+                        isError = isError,
                         images = contentImages(content, resultText),
                         autoReviewDenied = autoReviewDenied,
                         autoReviewReason = if (autoReviewDenied) {
@@ -214,13 +215,14 @@ private fun buildTurn(
                         val content = message.optJSONArray("content")
                         val resultText = contentText(content)
                         val structuredError = record.data.optJSONObject("error")
-                        val autoReviewDenied = isAutoReviewDenied(
+                        val isError = message.optBoolean("isError", false)
+                        val autoReviewDenied = isError && isAutoReviewDenied(
                             structuredError?.optString("name"),
                             structuredError?.optString("code"),
                         )
                         tools[callId] = existing.copy(
                             resultText = resultText,
-                            isError = message.optBoolean("isError", false),
+                            isError = isError,
                             images = contentImages(content, resultText),
                             autoReviewDenied = autoReviewDenied,
                             autoReviewReason = if (autoReviewDenied) {

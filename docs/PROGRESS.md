@@ -6563,3 +6563,9 @@
 ### 本轮完成
 
 - STATUS范围v0.480–v0.584，新增状态语义/JSON测试摘要：v0.582 real org.json mapper +3 tests总146；v0.583 Plugins toggleable真机checkable8；v0.584 Automation/终端/文件tab selectable selected + Trajectory toolsOnly toggleable checkable；ROLE-AUDIT 176/168/8；当前无pointerInput/draggable未审计手势。v0.585.0（versionCode 586）已发布：workflow run `51467107094` 成功；latest manifest 0.585.0（code 586，size 11968690，sha256 6311eb3e…）；docs-only，146单测/assemble/lint。
+## 2026-12-24 · 第 475 轮（第 588 轮）— AutoReview拒绝识别补isError gate（v0.586.0）
+
+### 本轮完成
+
+- 参考deriveAutoReviewDenial要求block.isError；修DshHistoryMapper root tool/result与PTC dispatch：isError=message/data.optBoolean并令autoReviewDenied=isError&&isAutoReviewDenied。正常isError=false带同名error不会误判。
+- AutoReviewDenialTest新增1真JSON测试requiresIsErrorFlagBeforeLocalizingStructuredDenial总146→147（root/PTC各验证）。147单测/assemble/lint；ROLE-AUDIT PASSED；安装debug重启ui-smoke16 PASS。Host auto bundle仍禁/无真实denial截图。更新AUTO-REVIEW-DENIAL/README/CHANGELOG；v0.586.0（versionCode587）bump。

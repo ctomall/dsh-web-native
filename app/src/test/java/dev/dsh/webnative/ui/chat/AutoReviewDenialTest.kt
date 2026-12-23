@@ -141,6 +141,47 @@ class AutoReviewDenialTest {
         assertTrue(toolDetailsAsText(listOf(innerDetail)).contains("bash（Auto review 已拒绝）"))
     }
 
+    @Test
+    fun requiresIsErrorFlagBeforeLocalizingStructuredDenial() {
+        val error = JSONObject()
+            .put("name", "AutoReviewDeniedError")
+            .put("code", "AUTO_REVIEW_DENIED")
+            .put("reason", "should not claim denial")
+        val rootMessage = JSONObject()
+            .put("toolCallId", "call-1")
+            .put("content", JSONArray().put(JSONObject().put("type", "text").put("text", "normal output")))
+            .put("isError", false)
+        val root = submitTurn(
+            toolCall("call-1", "bash", "{}"),
+            DshHistoryRecord(
+                3,
+                1100,
+                "tool/result",
+                JSONObject().put("message", rootMessage).put("error", error),
+            ),
+        ).single()
+        assertFalse(root.isError)
+        assertFalse(root.autoReviewDenied)
+        assertNull(root.autoReviewReason)
+        assertEquals("normal output", root.resultText)
+
+        val innerData = JSONObject()
+            .put("parentCallId", "root-1")
+            .put("subCallId", "inner-1")
+            .put("name", "bash")
+            .put("arguments", "{}")
+            .put("content", JSONArray().put(JSONObject().put("type", "text").put("text", "inner normal output")))
+            .put("isError", false)
+            .put("error", error)
+        val inner = submitTurn(
+            toolCall("root-1", "run_code", "{}"),
+            DshHistoryRecord(3, 1050, "tool/ptc-dispatch", innerData),
+        ).single { it.callId == "inner-1" }
+        assertFalse(inner.isError)
+        assertFalse(inner.autoReviewDenied)
+        assertNull(inner.autoReviewReason)
+    }
+
     private fun toolCall(callId: String, name: String, arguments: String) = DshHistoryRecord(
         2,
         1000,

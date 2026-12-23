@@ -36,3 +36,15 @@
   - `mapsPtcInnerResultAndItsStructuredDenial`：root tool/call→tool/ptc-dispatch(inner subCallId/name/arguments对象/content/error)/root tool/result→mapper details 依次含 root-1、inner-1；inner name=bash、arguments 含 echo inner、result raw、isError=true、autoReviewDenied=true、reason=high risk；工具详情导出显示 `bash（Auto review 已拒绝）`。
 - 仅测试依赖/测试代码，不改 app 行为；真实 Host auto-review bundle 仍禁用，未制造实际 AutoReviewDenied 记录或设备截图；这些是 mapper/导出格式的 JVM 真 JSON 单元验收。
 - 限制：测试使用手写 synthetic records，不代表 Host 真实 dump；非 String arguments 的 toString 排版、PTC dispatch-start/subCalls 嵌套、AutoReviewFailedError、设备 TalkBack 等仍未覆盖。
+
+## v0.586.0 第 475 轮：按参考要求把拒绝识别限制在 isError=true，补真 JSON 回归
+
+- 复核参考 `deriveAutoReviewDenial(block)`：先要求 `block.isError` 为真，再检查 error.name/code。此前 native mapper 仅按 `data.error` 的 name/code 匹配，若某条正常 `isError=false` 的记录带同名 error 对象会被误判成 Auto review 拒绝。本轮修正。
+- `DshHistoryMapper` 两处：
+  - root `tool/result`：先 `val isError = message.optBoolean("isError", false)`，`autoReviewDenied = isError && isAutoReviewDenied(name,code)`；detail.isError 复用该变量；
+  - PTC inner `tool/ptc-dispatch`：`val isError = data.optBoolean("isError", false)` 同样 gate，detail.isError 复用。
+- 新增 JVM 真 JSON 测试 `requiresIsErrorFlagBeforeLocalizingStructuredDenial`（`AutoReviewDenialTest`，**总测试146→147**）：
+  - root 正常结果 message.isError=false + 带 AutoReviewDeniedError/AUTO_REVIEW_DENIED 的 data.error → isError=false、autoReviewDenied=false、reason=null、resultText 仍 normal output；
+  - PTC inner isError=false + error 同结构 → 同样不识别拒绝；确保只有真正错误结果才本地化成「Auto review 已拒绝」。
+- 验证：147 单测、assembleDebug/lintDebug通过；ROLE-AUDIT PASSED；安装 build→重启→`node tools\\ui-smoke.mjs`→16 PASS行/exit0。未新增截图；Host auto-review bundle仍禁用，没有真实 denial 记录；此前3个真JSON测试继续通过。
+- 限制同前：synthetic records 真 JSON 单测不等于 Host 真实拒绝；AutoReviewFailedError 仍普通错误原文；PTC dispatch-start/嵌套树未实现。
