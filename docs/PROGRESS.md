@@ -6539,4 +6539,4 @@
 
 ### 本轮完成
 
-- STATUS范围改v0.480–v0.580；新增无障碍角色与ROLE-AUDIT守卫摘要（各屏clickable/Role数、176 total/168 withRole/8 intentional、release.yml step success、未TalkBack）；README测试数48→143。无app代码，143单测/assemble/lint。
+- STATUS范围改v0.480–v0.580；新增无障碍角色与ROLE-AUDIT守卫摘要（各屏clickable/Role数、176 total/168 withRole/8 intentional、release.yml step success、未TalkBack）；README测试数48→143。v0.581.0（versionCode 582）已发布：workflow run `51315228159` 成功；latest manifest 0.581.0（code 582，size 11968694，sha256 42bfe74b…）；docs-only，143单测/assemble/lint。
