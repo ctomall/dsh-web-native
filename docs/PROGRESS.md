@@ -6256,4 +6256,4 @@
 
 ### 本轮完成
 
-- PPTX slide parser新增slideImageDescriptions/pictureDepth；start pic++，depth>0的cNvPr取descr空白回退title，end pic--；正文/超链接后notes前追加——图片说明——每条。Pillow PNG+python-pptx add_picture set descr Example slide image→install含改动debug右栏dump Text+——图片说明——；截图pptx-image-descriptions-1080.png；删probe/临时png重启OK；ui-smoke16 PASS；133单测/assemble/lint。新增PPTX-IMAGE-DESCRIPTIONS.md+README链接；v0.534.0（versionCode535）bump。
+- PPTX slide parser新增slideImageDescriptions/pictureDepth；start pic++，depth>0的cNvPr取descr空白回退title，end pic--；正文/超链接后notes前追加——图片说明——每条。Pillow PNG+python-pptx add_picture set descr Example slide image→install含改动debug右栏dump Text+——图片说明——；截图pptx-image-descriptions-1080.png；删probe/临时png重启OK；ui-smoke16 PASS；133单测/assemble/lint。新增PPTX-IMAGE-DESCRIPTIONS.md+README链接；v0.534.0（versionCode 535）已发布：workflow run `51211719752` 成功；latest manifest 0.534.0（code 535，size 11952310，sha256 4c6ac782…）；bump。
