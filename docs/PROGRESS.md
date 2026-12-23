@@ -6274,4 +6274,4 @@
 
 ### 本轮完成
 
-- STATUS标题范围v0.480–v0.536；补DOCX/PPTX/ODT图片说明、ODS typed fallback、旧式.xls XML Spreadsheet2003/OLE回退提示、终端ESC控制与ui-smoke重试概要；README接手入口标v0.536基线/docs-sync；CHANGELOG/PROGRESS。无app代码；133单测/assemble/lint。
+- STATUS标题范围v0.480–v0.536；补DOCX/PPTX/ODT图片说明、ODS typed fallback、旧式.xls XML Spreadsheet2003/OLE回退提示、终端ESC控制与ui-smoke重试概要；README接手入口标v0.536基线/docs-sync；CHANGELOG/PROGRESS。v0.537.0（versionCode 538）已发布：workflow run `51216839256` 成功；latest manifest 0.537.0（code 538，size 11952306，sha256 e5738b0e…）；无app代码，133单测/assemble/lint。
