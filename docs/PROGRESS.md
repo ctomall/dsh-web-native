@@ -6269,4 +6269,4 @@
 
 - FilePreviewKind加Xls并把ext xls路由Xls；FilePreviewKindTest.pdfAndDocxHaveDedicatedPreviewKinds加legacy.xls/LEGACY.XLS断言（测试函数总数133）。
 - RightSidebarContent Xls分支读bytes：OLE头D0CF11E0→提示旧式二进制不支持；非XML→不是XML Spreadsheet2003；XML解析Worksheet ss:Name、Table/Row/Cell/Data、ss:Index补空列≤64、行「 | 」、每表200非空行；UI head Excel2003 XML。
-- 真机手工XML .xls Legacy( Name|Value, Alpha|12, ss:Index3 C3 )+Summary Total|42→右栏dump两表行正确；截图xls-spreadsheetml-preview-1080.png；40字节OLE probe→提示旧式二进制暂不支持无崩溃；删两probe重启OK；133单测/assemble/lint；ui-smoke16 PASS。新增XLS-SPREADSHEETML.md+README链接；v0.536.0（versionCode537）bump。
+- 真机手工XML .xls Legacy( Name|Value, Alpha|12, ss:Index3 C3 )+Summary Total|42→右栏dump两表行正确；截图xls-spreadsheetml-preview-1080.png；40字节OLE probe→提示旧式二进制暂不支持无崩溃；删两probe重启OK；133单测/assemble/lint；ui-smoke16 PASS。新增XLS-SPREADSHEETML.md+README链接；v0.536.0（versionCode 537）已发布：workflow run `51215746103` 成功；latest manifest 0.536.0（code 537，size 11952310，sha256 85475003…）；bump。
