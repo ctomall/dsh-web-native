@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.577.0 — 2026-12-23
+
+- 轨迹页语义：TrajectoryContent全部4个非import clickable→Role.Button（toolsOnly筛选/轨迹行onClick/复制detail/关闭detail），新增Role import；行为视觉不动。143单测/assemble/lint；安装重启ui-smoke16 PASS（轨迹点击/详情断言）。
+
 ## v0.576.0 — 2026-12-23
 
 - 插件页按钮语义：PluginsContent全部18个非import clickable→Role.Button（帮助关闭、加载更多、移除取消/确认、安装取消/安装、包启用/停用与精确版本开关、顶栏帮助刷新添加、卸载、bundle/row toggle、示例更多/row toggle）；新增Role import；行为视觉不变。143单测/assemble/lint；安装重启ui-smoke16 PASS（plugins断言）。

@@ -39,6 +39,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
@@ -177,7 +178,7 @@ fun TrajectoryContent(state: ChatUiState, modifier: Modifier = Modifier) {
                 modifier = Modifier
                     .height(28.dp)
                     .clip(RoundedCornerShape(8.dp))
-                    .clickable { toolsOnly = !toolsOnly }
+                    .clickable(role = Role.Button) { toolsOnly = !toolsOnly }
                     .padding(horizontal = 6.dp),
                 contentAlignment = Alignment.Center,
             ) {
@@ -264,7 +265,7 @@ private fun TrajectoryRow(entry: TrajectoryEntry, onClick: () -> Unit = {}) {
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(10.dp))
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 5.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -342,8 +343,8 @@ private fun TrajectoryDetailDialog(entry: TrajectoryEntry, onDismiss: () -> Unit
                     modifier = Modifier
                         .height(28.dp)
                         .clip(RoundedCornerShape(8.dp))
-                        .clickable {
-                            clipboard.setText(AnnotatedString(entry.detail))
+                            .clickable(role = Role.Button) {
+                                clipboard.setText(AnnotatedString(entry.detail))
                             copied = true
                         }
                         .padding(horizontal = 8.dp),
@@ -360,7 +361,7 @@ private fun TrajectoryDetailDialog(entry: TrajectoryEntry, onDismiss: () -> Unit
                     modifier = Modifier
                         .height(28.dp)
                         .clip(RoundedCornerShape(8.dp))
-                        .clickable(onClick = onDismiss)
+            .clickable(role = Role.Button, onClick = onDismiss)
                         .padding(horizontal = 8.dp),
                     contentAlignment = Alignment.Center,
                 ) {

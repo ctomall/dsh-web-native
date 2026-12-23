@@ -6511,3 +6511,9 @@
 
 - PluginsContent所有18个非import clickable改成Role.Button，新增Role import：帮助关闭/加载更多/移除取消确认/安装取消安装/包启用停用与saveExact开关/顶栏帮助刷新添加/卸载/toggle/示例更多等；仅语义不改行为。
 - 143单测/assemble/lint；安装debug重启ui-smoke16 PASS（plugins断言）。uiautomator不暴露Role，未TalkBack。新增PLUGINS-SEMANTICS.md+README链接；v0.576.0（versionCode 577）已发布：workflow run `51308064114` 成功；latest manifest 0.576.0（code 577，size 11968694，sha256 05ad5279…）；bump。
+## 2026-12-23 · 第 466 轮（第 579 轮）— 轨迹页 clickable 补 Button 语义（v0.577.0）
+
+### 本轮完成
+
+- TrajectoryContent全部4个非import clickable改Role.Button；新增Role import：toolsOnly筛选、轨迹行onClick、复制detail、关闭detail；仅语义不改行为。
+- 143单测/assemble/lint；安装debug重启ui-smoke16 PASS（轨迹/详情断言）。uiautomator不暴露Role，未TalkBack。新增TRAJECTORY-SEMANTICS.md+README链接；v0.577.0（versionCode578）bump。
