@@ -6292,4 +6292,4 @@
 ### 本轮完成
 
 - ODS分支新增odsImageDescriptions/frameDepth/frameTitle/frameDescription/altKind/altText；frame内title/desc收集，TEXT在altKind!=null时只写altText不写cell/link，END frame desc优先title回退；links后追加——图片说明——。
-- 手工ODS Drawings A1 text:p Image below.+frame(desc+title)+text:p After frame.→install含改动debug右栏dump工作表Drawings Image below. After frame.+图片说明Example ODS image description（无Fallback title混入）；截图ods-image-descriptions-1080.png；删probe重启OK；133单测/assemble/lint；ui-smoke16 PASS。新增ODS-IMAGE-DESCRIPTIONS.md+README链接；v0.540.0（versionCode541）bump。
+- 手工ODS Drawings A1 text:p Image below.+frame(desc+title)+text:p After frame.→install含改动debug右栏dump工作表Drawings Image below. After frame.+图片说明Example ODS image description（无Fallback title混入）；截图ods-image-descriptions-1080.png；删probe重启OK；133单测/assemble/lint；ui-smoke16 PASS。新增ODS-IMAGE-DESCRIPTIONS.md+README链接；v0.540.0（versionCode 541）已发布：workflow run `51223647817` 成功；latest manifest 0.540.0（code 541，size 11952306，sha256 15e76c55…）；bump。

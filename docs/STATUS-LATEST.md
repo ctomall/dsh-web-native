@@ -1,10 +1,10 @@
-﻿# 最新接手快照（v0.539.0 / 第 428 进度轮 / 2026-12-23）
+﻿# 最新接手快照（v0.540.0 / 第 429 进度轮 / 2026-12-23）
 
 > 最短当前事实入口。旧 `ACCEPTANCE-SUMMARY.md` / CLOSEOUT-* 的数字多为历史快照，勿当现状。**目标未全部达成，goal 保持 active，timeline 8 个 gap 叶子未完成；不要 complete。**
 
 ## 当前版本 / 质量门
 
-- 最新已发布：**v0.539.0 / versionCode 540**（workflow `51221811231` 成功，sha256 `2a7e76c63fdfbc0049c9c1e9e3e6a2877a18602bad698127082284bd1c7a0218`，size 11952310；latest update.json 确认为 0.539.0）。
+- 最新已发布：**v0.540.0 / versionCode 541**（workflow `51223647817` 成功，sha256 `15e76c559e18f97d44b1fb034744aa537ea96099202811e67eeac1b78833bfa7`，size 11952306；latest update.json 确认为 0.540.0）。
 - JVM 单测 **133**；`:app:testDebugUnitTest :app:assembleDebug :app:lintDebug` 通过。
 - `node tools\ui-smoke.mjs`：**16 PASS 行 / exit0**。脚本现在 `restartReady()` 等 OK（20s）+1.2s；automation 用 waitForDumpAll+缺「新建」重 tap 一次；chat-process-summary 等待可见摘要并动态读 N 项；不假定 2 项摘要永远可见。失败时先看当前 dump/滚动位置。
 - Emulator `emulator-5556`，debug 包 `dev.dsh.webnative.debug`，`adb reverse tcp:53999 tcp:53999`；参考 Host `http://127.0.0.1:53999`，隔离 DSH_HOME `C:\Users\sdkmgj\Documents\deepseek-harness\default-workspace\.tmp\dsh-ref-home`。当前参考 Host `permission.defaultPreset` = `workspace-write`；OK 会话当前 Host projection 权限 = `workspace-write`。模拟器曾在 v0.531 轮 UiAutomation timeout，重启并临时 disable 一批非必要 Google 背景包后恢复；若再 Timeout 可先等系统稳定/重启 SystemUI；v0.532 ui-smoke 已加3次 `dump()` 重试，首错自动 force-stop SystemUI+等12s（DSH_SMOKE_NO_UIAUTO_HEAL=1可禁）。
@@ -16,14 +16,14 @@
 - Host 命令时间线：`command/run` 显示「正在执行…」pending，`command/done` 原地替换「已执行 … · text」或 Error（v0.484/v0.491）；OK 历史已有多次 permission 命令，底部可见摘要从 2 项变为 4 项。
 - XLSX：分数格式（v0.483 内置12/13）；单元格批注按sheet归属（v0.494/v0.509）；1904 日期系统（v0.495）；累计时长 `[h]/[m]/[s]`（v0.496）；AM/PM 12 小时制（v0.498）；内置英文缩写月名（v0.517）；sharedStrings rPh 注音跳过（v0.499）、inlineStr rPh 跳过（v0.500）；外部超链接目标区（v0.505）+ display 标签（v0.507）+ 内部 location（v0.512）+ 隐藏 sheet 标记（v0.513）。此前 col对齐/bool/日期时间/数字格式/负数会计/文本第4分区/科学计数/真实表名顺序/空行标记仍在。
 - DOCX：批注作者+文本（v0.486），批注正文 `[批注id]` 锚点（v0.489）；脚注/尾注文本（v0.487）与正文 `[id]` 引用（v0.488）；页眉/页脚文本（v0.493）；主文档超链接外链/锚点目标区（v0.514）；主文档图片 wp:docPr descr/title 图片说明区（v0.533）。
-- PPTX：顶层表格行、演讲者备注、演示顺序、隐藏页标记、文本run超链接目标（v0.516）、p:pic 图片替代文字（v0.534）。ODS：时间回退、真实工作表名（v0.518）、隐藏表标记（v0.521）、text:a 超链接目标（v0.522）；ODT/ODP 文本超链接目标（v0.525）、draw:frame 图片替代文字（v0.535）；无 text:p 时 boolean TRUE/FALSE + percentage 25.5%（v0.530）。TIFF：planar 条带/tiled+每平面 Predictor2。
+- PPTX：顶层表格行、演讲者备注、演示顺序、隐藏页标记、文本run超链接目标（v0.516）、p:pic 图片替代文字（v0.534）。ODS：时间回退、真实工作表名（v0.518）、隐藏表标记（v0.521）、text:a 超链接目标（v0.522）、draw:frame 图片替代文字（v0.540）；ODT/ODP 文本超链接目标（v0.525）、draw:frame 图片替代文字（v0.535）；无 text:p 时 boolean TRUE/FALSE + percentage 25.5%（v0.530）。TIFF：planar 条带/tiled+每平面 Predictor2。
 - 终端：v0.523 修 CSI C/G/H/f 宽度约束/空格填充（128单测）。设置/聊天/对话框无障碍：Role.RadioButton/Switch/Tab/Checkbox、整行开关、设置下拉 selected（v0.497–524）；仅部分真机 dump，不等于完整无障碍。`n- 暗色走查最新三屏（v0.492）；UI smoke 历史增长/侧栏动画/启动慢竞态连续修复（v0.472/v0.492/v0.501）。
 
 ## 仍缺（timeline 8 pending）
 
 1. `gap-settings`：快捷键真正编辑、账号成功导入/登录 UI、可编辑提供商/高级设置、多语言、完整预设编辑器、auto 权限、账号成功路径未验。
 2. `gap-files`：xls 旧格式（v0.536 已支持 XML Spreadsheet 2003 文本并给 OLE/BIFF 回退提示，真BIFF仍未解析）；office 样式/图片/合并/嵌套表；XLSX 区域化数字/月名等完整格式；ODS 本地化；TIFF JPEG/CMYK/多页/HDR/异形 predictor；DOCX 批注锚点/注释仅文本展示、无完整版面/可点击。
-3. `gap-terminal`：完整 VT、复杂 ZWJ grapheme 簇宽、pending-wrap 精细光标、设备应答、真机 ANSI；v0.523 已修 CSI C/G/H/f 宽度约束与空格填充；v0.527 支持 ESC7/8 DECSC/DECRC、v0.528 支持 ESC D/E IND/NEL、v0.527 ESC7/8 DECSC/DECRC、v0.528 ESC D/E IND/NEL、v0.529 ESC M RI、v0.531 ESC c RIS（终端相关测试共13断言）；v0.538 已真机实屏验证 ESC c/E、CSI C、ESC7/8、ESC D；v0.539 修 ESC M 顶行 RI 保留旧行并真机 dump TOP/R0/R1/R2/MREADY（截图terminal-ansi-reverse-index-1080）。
+3. `gap-terminal`：完整 VT、复杂 ZWJ grapheme 簇宽、pending-wrap 精细光标、设备应答、真机 ANSI；v0.523 已修 CSI C/G/H/f 宽度约束与空格填充；v0.527 支持 ESC7/8 DECSC/DECRC、v0.528 支持 ESC D/E IND/NEL、v0.527 ESC7/8 DECSC/DECRC、v0.528 ESC D/E IND/NEL、v0.529 ESC M RI、v0.531 ESC c RIS（终端相关测试共13断言）；v0.538 已真机实屏验证 ESC c/E、CSI C、ESC7/8、ESC D；v0.539 修 ESC M 顶行 RI 保留旧行并真机实屏验 TOP/R0/R1/R2/MREADY（截图terminal-ansi-reverse-index-1080）。
 4. `gap-motion`：动效、多尺寸、无障碍/自动化验收；录屏覆盖不全。
 5. `gap-tools`：每类工具专用卡、终端/搜索专用视图、diff 高亮仅 helper 单测。
 6. `accept-screens`：错误态/无障碍/更多 UI 自动化、最新页面暗色/小屏/font1.3 矩阵。
@@ -36,6 +36,7 @@
 - 多个「新会话」空白会话为测试残留（例如 session-8d11a550…、session-64dbdf5e… 及新会话空项），当前 UI 无删除；新会话入口当前只看到 composer，未见 Home 工作区/模式菜单，故 v0.504 两菜单仅编译+ui-smoke 回归。
 - v0.492 暗色走查只过最新3屏，不覆盖全部页面/小屏；v0.480 后未逐一实测三默认权限对执行行为的影响（Host 设置读写回已验）。
 - 发布 workflow 多次出现 GitHub Actions `Build, test and sign` 步挂起十余分钟（v0.494 自动失败后 rerun、v0.497 cancel 后 rerun），遇到时用 REST curl 查 run/job，rerun attempt2 可成功；gh watch 也可能 API 503/TLS timeout，以最终 manifest 为准。
+
 
 
 
