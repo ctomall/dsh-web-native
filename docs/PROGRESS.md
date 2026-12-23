@@ -6480,4 +6480,4 @@
 ### 本轮完成
 
 - ChatScreen 7个.clickable(onClick=onClick)统一改clickable(role=Role.Button,onClick=onClick)：HeroSelect/HeaderAction/SidebarOpener/PermissionTrigger/ModelTrigger/MoreMenuRow/AccountMenuRow；ToolCallDetailCard展开/收起补Role.Button；行为/坐标/视觉不变。
-- 143单测/assemble/lint；安装debug重启ui-smoke16 PASS；dump确认访问模式/右侧边栏content-desc父节点clickable=true（bounds…），uiautomator未暴露Role枚举，未TalkBack验证。新增CHAT-BUTTON-SEMANTICS.md+README链接；v0.571.0（versionCode572）bump。
+- 143单测/assemble/lint；安装debug重启ui-smoke16 PASS；dump确认访问模式/右侧边栏content-desc父节点clickable=true（bounds…），uiautomator未暴露Role枚举，未TalkBack验证。新增CHAT-BUTTON-SEMANTICS.md+README链接；v0.571.0（versionCode 572）已发布：workflow run `51298017028` 成功；latest manifest 0.571.0（code 572，size 11968694，sha256 ef511d9d…）；bump。
