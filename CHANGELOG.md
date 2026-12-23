@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.560.0 — 2026-12-23
+
+- 验收记录：v0.559 的 restartReady 击稳版本连续两次完整 ui-smoke 均16 PASS/exit0（不改代码/不重启 SystemUI）；写入 UI-SMOKE-RETRY；无app代码，140单测/lint不变。
+
 ## v0.559.0 — 2026-12-23
 
 - UI smoke重启击稳：restart() force-stop后sleepSync500再start-W；restartReady()首次OK后sleep500+第二次OK再sleep1500（原1200）；减少快速连续重启后的tap时序失败；node --check exit0，完整ui-smoke16 PASS；140单测/assemble/lint；无app代码。

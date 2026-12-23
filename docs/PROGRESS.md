@@ -6407,3 +6407,8 @@
 
 - tools/ui-smoke.mjs restart() force-stop后sleepSync500再am start -W；restartReady首次OK20s后sleep500+第二次OK10s+sleep1500（原1200），避免快速重启旧task/首帧未稳吞tap；dump自愈和16断言/坐标不变。
 - node --check exit0；稳定模拟器运行完整ui-smoke→16 PASS行/exit0；140单测/assemble/lint无app代码变化。更新UI-SMOKE-RETRY/README/CHANGELOG；v0.559.0（versionCode 560）已发布：workflow run `51266260660` 成功；latest manifest 0.559.0（code 560，size 11968690，sha256 a33381e8…）；bump。
+## 2026-12-23 · 第 449 轮（第 562 轮）— 连续两次ui-smoke通过验证记录（v0.560.0 docs-only）
+
+### 本轮完成
+
+- v0.559.0 restartReady击稳构建上不改代码/不重启SystemUI连续运行两次node tools\ui-smoke.mjs，均16 PASS行/exit0（第一次v0.559轮，本轮第二次完整通过）；记录在UI-SMOKE-RETRY.md。无app代码，140单测/assemble/lint。README/CHANGELOG；v0.560.0（versionCode561）docs-only bump。

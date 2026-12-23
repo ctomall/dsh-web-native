@@ -18,3 +18,10 @@
   - 16个断言语义与坐标不变，dump() 的 3次/SystemUI 自愈逻辑未改。
 - 验证：`node --check tools\\ui-smoke.mjs` exit0；在刚通过的稳定模拟器上运行 `node tools\\ui-smoke.mjs`→**16 PASS行/exit0**（chat 到 read-image-preview 全通过）；140单测、assembleDebug/lintDebug本轮无 app 代码变化仍通过。
 - 限制：本轮只在当前稳定模拟器跑了一次完整通过；未故意制造冷启动慢/旧任务竞态来验证概率下降；该修复仅测试脚本，不改变 app；显示驱动/系统整体卡住仍可能失败（可再试 dump 自愈或重启 SystemUI）。
+
+## v0.560.0 第 449 轮：加固后连续两次完整 16 PASS 记录
+
+- 在 v0.559.0 的 restartReady 击稳版本上，不改代码、不重启 SystemUI/模拟器，连续运行两次 `node tools\\ui-smoke.mjs`：
+  - 第一次：16 PASS行 / exit0（见 v0.559 轮记录）
+  - 第二次：16 PASS行 / exit0（同一构建，紧接上一轮；chat → left-sidebar → right-sidebar → plugins/settings/automation/files/terminal → trajectory → details/copy → read_image preview 全部通过）
+- 这是 v0.558 轮发现多次偶发失败后的连续两次通过证据；仍不能证明以后绝不抖（测试机资源/系统UI状态会变化）。140单测、assembleDebug/lintDebug仍通过，app代码无变化。
