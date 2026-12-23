@@ -1,5 +1,8 @@
 package dev.dsh.webnative.ui.panels
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.pdf.PdfRenderer
@@ -7,6 +10,7 @@ import android.os.ParcelFileDescriptor
 import android.util.Xml
 import android.graphics.Canvas
 import android.util.Log
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -59,6 +63,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.input.ImeAction
@@ -2216,6 +2221,23 @@ private fun WorkspaceFilePreview(
                 Text("‹ 返回文件列表", color = DshColors.labelSecondary, fontSize = 13.sp, lineHeight = 18.2.sp)
             }
             Spacer(Modifier.weight(1f))
+            if (!loading && error == null && loadedText.isNotEmpty()) {
+                Box(
+                    modifier = Modifier
+                        .height(28.dp)
+                        .clip(RoundedCornerShape(8.dp))
+                        .clickable(role = Role.Button) {
+                            val clipboard = previewContext.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                            clipboard.setPrimaryClip(ClipData.newPlainText("dsh-file-preview", loadedText))
+                            Toast.makeText(previewContext, "已复制文件文本", Toast.LENGTH_SHORT).show()
+                        }
+                        .padding(horizontal = 8.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text("复制文本", color = DshColors.labelSecondary, fontSize = 12.sp, lineHeight = 18.sp)
+                }
+                Spacer(Modifier.width(4.dp))
+            }
             Text(
                 path.substringAfterLast('/'),
                 color = DshColors.labelPrimary,
