@@ -1667,7 +1667,7 @@ private fun connectionStatusText(status: BackendStatus): String = when (status) 
     BackendStatus.NotConfigured -> "尚未连接 DSH"
     BackendStatus.Loading -> "正在连接…"
     is BackendStatus.Ready -> "已连接 · ${status.count} 个会话"
-    is BackendStatus.Failed -> "连接失败：${status.message}"
+    is BackendStatus.Failed -> "连接失败：${describeFilePreviewError(status.message)}"
 }
 
 private fun agentPresetIdFor(label: String): String = when (label) {
@@ -1779,7 +1779,7 @@ private fun ConnectionDialog(
             )
             if (error != null) {
                 Spacer(Modifier.height(4.dp))
-                Text(error!!, color = DshColors.error, fontSize = 12.sp, lineHeight = 18.sp)
+                Text(describeFilePreviewError(error!!), color = DshColors.error, fontSize = 12.sp, lineHeight = 18.sp)
             }
             Spacer(Modifier.height(16.dp))
             Row(

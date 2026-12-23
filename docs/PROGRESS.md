@@ -6371,3 +6371,10 @@
 ### 本轮完成
 
 - STATUS标题范围v0.480–v0.552；补文件预览体验(复制文本/错误文案/有效连接重试守卫)、终端实屏ANSI(v0.538–539)、权限auto能力v0.549；修复历史literal `n与重复bullet；README接手入口标v0.552基线/v0.553 docs-sync；CHANGELOG/PROGRESS。v0.553.0（versionCode 554）已发布：workflow run `51249722591` 成功；latest manifest 0.553.0（code 554，size 11968694，sha256 844dc7f7…）；无app代码，137单测/assemble/lint。
+## 2026-12-23 · 第 443 轮（第 556 轮）— 网络/鉴权错误文案扩展（v0.554.0）
+
+### 本轮完成
+
+- FilePreviewErrors helper新增HTTP401/unauthorized/invalid token→连接凭证无效或已过期，请重新连接 DSH；Unable resolve host/connection refused/network unreachable→无法连接DSH，请检查连接后重试；原not-found/permission保留。
+- ChatScreen connectionStatusText Failed和ConnectionDialog error都经helper；FilePreviewErrorsTest同函数加3断言，测试函数数137不变。
+- 真机离线回归dump友好文本[116,410][947,468]+点此重试[440,454][623,580]；恢复reverse tap531,517→5s OK；ui-smoke16 PASS；137单测/assemble/lint。新增CONNECTION-ERROR-MESSAGES.md+README链接；v0.554.0（versionCode555）bump。
