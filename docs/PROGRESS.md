@@ -6468,4 +6468,4 @@
 ### 本轮完成
 
 - 参考tool.ts childResult确认tool/ptc-dispatch字段subCallId/parentCallId/name/arguments/content/isError/error/meta。DshHistoryMapper新增分支：subCallId/name非空登记到当前turn tools map，arguments String或toString，contentText/contentImages，isError+data.error经isAutoReviewDenied/reason as?String，从而inner拒绝在详情本地化。不处理dispatch-start/无父子树/扁平。
-- 无新增测试总143；143单测/assemble/lint；安装debug重启ui-smoke16 PASS。参考会话扫描ptc-dispatch0条，未重新启用Host auto-review，inner结果/拒绝未真机触发。更新AUTO-REVIEW-DENIAL/README/CHANGELOG；v0.569.0（versionCode570）bump。
+- 无新增测试总143；143单测/assemble/lint；安装debug重启ui-smoke16 PASS。参考会话扫描ptc-dispatch0条，未重新启用Host auto-review，inner结果/拒绝未真机触发。更新AUTO-REVIEW-DENIAL/README/CHANGELOG；v0.569.0（versionCode 570）已发布：workflow run `51293931098` 成功；latest manifest 0.569.0（code 570，size 11968694，sha256 bf3b3b05…）；bump。
