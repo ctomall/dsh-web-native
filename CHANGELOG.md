@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.562.0 — 2026-12-23
+
+- 权限预设Host-gated：DshApiClient.permissionPresetValues读permissionPresets/catalog options.value；ChatScreen permissionChoices按catalog过滤菜单（未知忽略/失败保留三项）。新增PermissionMode.AutoReview(auto,自动审查)、AutoReviewConfirmDialog参考文案+勾选才启用+EXP小字；wire映射/单测断言。真机当前Host日志catalog ok read-only,workspace-write,danger-full-access visible3；打开权限菜单dump仅3项无auto/EXP+截图permission-catalog-gated-three-1080；ui-smoke16 PASS；141单测/lint。auto确认/成功路径因Host无auto未真机验。
+
 ## v0.561.0 — 2026-12-23
 
 - XLSX时间字面量：新增xlsxSimpleTimePattern仅在有双引号/反斜杠literal时使用，支持h/H 12/24小时、mm分钟、ss秒、AM/PM、literal与转义/填充跳过；无日期时纯时间带字面量取完整code修正前缀丢失；新增1测试4断言总140→141；真机TimeLiterals四格dump 时间 15:04 | 15时04分05秒 | 15:04 hours | 3 o'clock 04 PM+截图xlsx-time-pattern-literals-1080；删probe重启ui-smoke16 PASS；141单测/lint。

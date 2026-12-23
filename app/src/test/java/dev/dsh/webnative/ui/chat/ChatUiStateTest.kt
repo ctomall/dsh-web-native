@@ -281,5 +281,11 @@ class ChatUiStateTest {
         assertEquals("read-only", permissionModeToWire(PermissionMode.ReadOnly))
         assertEquals("workspace-write", permissionModeToWire(PermissionMode.WorkspaceWrite))
         assertEquals("danger-full-access", permissionModeToWire(PermissionMode.FullAccess))
+        assertEquals("auto", permissionModeToWire(PermissionMode.AutoReview))
+        assertEquals(PermissionMode.ReadOnly, permissionModeFromWire("read-only"))
+        assertEquals(PermissionMode.WorkspaceWrite, permissionModeFromWire("workspace-write"))
+        assertEquals(PermissionMode.FullAccess, permissionModeFromWire("danger-full-access"))
+        assertEquals(PermissionMode.AutoReview, permissionModeFromWire("auto"))
+        assertEquals(null, permissionModeFromWire("future-unknown-preset"))
     }
 }

@@ -313,6 +313,23 @@ class DshApiClient(private val connection: DshConnection) {
         out
     }
 
+    /**
+     * Host-provided permission presets, in display order. The reference Host
+     * may include an experimental `auto` value only when it is enabled there;
+     * never invent options the catalog does not offer.
+     */
+    suspend fun permissionPresetValues(): List<String> = withContext(Dispatchers.IO) {
+        val value = rpc("permissionPresets/catalog", JSONObject())
+        val options = value.optJSONArray("options") ?: JSONArray()
+        buildList {
+            for (i in 0 until options.length()) {
+                val option = options.optJSONObject(i) ?: continue
+                val preset = option.optString("value", "")
+                if (preset.isNotBlank()) add(preset)
+            }
+        }
+    }
+
     /** Select a Session-local provider/model pair (and optional reasoning effort). */
     suspend fun sessionSelectModel(
         sessionId: String,

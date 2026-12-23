@@ -13,6 +13,7 @@ enum class PermissionMode(val label: String) {
     ReadOnly("仅可查看"),
     WorkspaceWrite("工作区内修改"),
     FullAccess("完全权限"),
+    AutoReview("自动审查"),
 }
 
 enum class AppScreen { Chat, Home, Automation, Plugins, Settings, RightSidebar }

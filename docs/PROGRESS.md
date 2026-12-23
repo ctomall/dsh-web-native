@@ -6418,3 +6418,10 @@
 
 - 新增xlsxSimpleTimePattern：时间片段含双引号或反斜杠literal时解析h/H/hh、m/M、s/S、AM/PM、literal/转义/_*/分隔符；未识别/未闭合回退既有简单时间。hasDate=false纯时间带前缀literal改取完整code，避免丢前缀。
 - 新增formatsTimePatternLiteralsAndHourTokens 4断言 total140→141。真机openpyxl TimeLiterals四格→dump 时间 15:04 | 15时04分05秒 | 15:04 hours | 3 o'clock 04 PM+截图xlsx-time-pattern-literals-1080；删probe重启ui-smoke16 PASS；141单测/assemble/lint。更新XLSX-DATE-FORMATTING/README/CHANGELOG；v0.561.0（versionCode 562）已发布：workflow run `51271757217` 成功；latest manifest 0.561.0（code 562，size 11968694，sha256 3b2b3f76…）；bump。
+## 2026-12-23 · 第 451 轮（第 564 轮）— 权限预设按Host catalog显示+auto确认UI（v0.562.0）
+
+### 本轮完成
+
+- DshApiClient.permissionPresetValues()读permissionPresets/catalog options.value；ChatScreen permissionChoices默认三项，会话列表fetch后catalog映射distinct，失败保留并日志；PermissionMenu接modes。
+- PermissionMode.AutoReview(自动审查)映射auto；新增AutoReviewConfirmDialog(参考实验风险文案/checkbox/启用自动审查未勾选禁用)；menu auto EXP小字/专用确认；图标复用fullAccessMedium。
+- ChatUiStateTest同函数加auto toWire/fromWire等断言总141。真机logcat catalog ok read-only,workspace-write,danger-full-access visible3项；权限菜单dump仅3项无auto/EXP，截图permission-catalog-gated-three-1080；ui-smoke16 PASS；141单测/assemble/lint。auto显示/确认/permission auto成功未真机验（Host不提供auto）。新增PERMISSION-AUTO-GATED.md+README链接；v0.562.0（versionCode563）bump。

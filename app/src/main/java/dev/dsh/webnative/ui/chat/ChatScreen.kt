@@ -123,6 +123,7 @@ import dev.dsh.webnative.data.dshHistoryRecordFromRealtimeEvent
 import dev.dsh.webnative.data.assistantStreamTextChunk
 import dev.dsh.webnative.data.realtimeReconnectDelayMs
 import dev.dsh.webnative.ui.automation.AutomationContent
+import dev.dsh.webnative.ui.common.AutoReviewConfirmDialog
 import dev.dsh.webnative.ui.common.FullAccessConfirmDialog
 import dev.dsh.webnative.ui.icons.DshIcons
 import dev.dsh.webnative.ui.icons.DshBrand
@@ -169,6 +170,7 @@ fun ChatScreen(
     val composerScope = rememberCoroutineScope()
     var modelCatalog by remember { mutableStateOf(emptyList<DshModelOption>()) }
     var modelsFallback by remember { mutableStateOf(false) }
+    var permissionChoices by remember { mutableStateOf(PermissionMode.entries.toList()) }
     var chatView by remember { mutableStateOf(0) }
     var streamingText by remember { mutableStateOf("") }
     var creatingHomeSession by remember { mutableStateOf(false) }
@@ -481,6 +483,13 @@ fun ChatScreen(
             Log.i("DshBackend", "models/catalog ok: ${models.size} models")
             }.onFailure { t -> if (t is kotlinx.coroutines.CancellationException) { throw t }
                 Log.w("DshBackend", "models/catalog failed: ${t.javaClass.simpleName}: ${t.message}")
+            }
+            runCatching { DshApiClient(currentConnection).permissionPresetValues() }.onSuccess { values ->
+                val modes = values.mapNotNull(::permissionModeFromWire).distinct()
+                if (modes.isNotEmpty()) permissionChoices = modes
+                Log.i("DshBackend", "permissionPresets/catalog ok: ${values.joinToString(",")} visible=${modes.joinToString(",")}")
+            }.onFailure { t -> if (t is kotlinx.coroutines.CancellationException) { throw t }
+                Log.w("DshBackend", "permissionPresets/catalog failed: ${t.javaClass.simpleName}: ${t.message}")
             }
         } catch (t: Throwable) {
             if (t is kotlinx.coroutines.CancellationException) { throw t }
@@ -1482,6 +1491,7 @@ fun ChatScreen(
         ) {
 PermissionMenu(
     current = ui.permission,
+    modes = permissionChoices,
     onSelect = { mode ->
         val previous = ui.permission
         val sessionId = ui.selectedSessionId
@@ -1678,10 +1688,11 @@ private fun agentPresetIdFor(label: String): String = when (label) {
     else -> "standard"
 }
 
-private fun permissionModeFromWire(value: String?): PermissionMode? = when (value) {
+internal fun permissionModeFromWire(value: String?): PermissionMode? = when (value) {
     "read-only" -> PermissionMode.ReadOnly
     "workspace-write" -> PermissionMode.WorkspaceWrite
     "danger-full-access" -> PermissionMode.FullAccess
+    "auto" -> PermissionMode.AutoReview
     else -> null
 }
 
@@ -1689,6 +1700,7 @@ internal fun permissionModeToWire(mode: PermissionMode): String = when (mode) {
     PermissionMode.ReadOnly -> "read-only"
     PermissionMode.WorkspaceWrite -> "workspace-write"
     PermissionMode.FullAccess -> "danger-full-access"
+    PermissionMode.AutoReview -> "auto"
 }
 
 private fun compactTokens(value: Long): String = when {
@@ -3406,6 +3418,9 @@ private fun permissionIconFor(mode: PermissionMode): ImageVector = when (mode) {
     PermissionMode.ReadOnly -> DshPermissionIcons.readOnlyMedium
     PermissionMode.WorkspaceWrite -> DshPermissionIcons.workspaceWriteMedium
     PermissionMode.FullAccess -> DshPermissionIcons.fullAccessMedium
+    // The reference client exposes a dedicated auto-review glyph; the native
+    // icon pack has not vendored that asset yet, so reuse the shield shape.
+    PermissionMode.AutoReview -> DshPermissionIcons.fullAccessMedium
 }
 
 @Composable
@@ -3482,11 +3497,13 @@ private val SendArrowUp: ImageVector by lazy {
 @Composable
 private fun PermissionMenu(
     current: PermissionMode,
+    modes: List<PermissionMode>,
     onSelect: (PermissionMode) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val shape = RoundedCornerShape(16.dp)
     var pendingFullAccess by remember { mutableStateOf(false) }
+    var pendingAutoReview by remember { mutableStateOf(false) }
     Column(
         modifier = modifier
             .width(144.dp)
@@ -3495,7 +3512,7 @@ private fun PermissionMenu(
             .border(0.5.dp, DshColors.borderL3, shape)
             .padding(4.dp),
     ) {
-        PermissionMode.entries.forEach { mode ->
+        modes.forEach { mode ->
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -3504,6 +3521,8 @@ private fun PermissionMenu(
                     .selectable(selected = mode == current, role = Role.RadioButton) {
                         if (mode == PermissionMode.FullAccess && current != PermissionMode.FullAccess) {
                             pendingFullAccess = true
+                        } else if (mode == PermissionMode.AutoReview && current != PermissionMode.AutoReview) {
+                            pendingAutoReview = true
                         } else {
                             onSelect(mode)
                         }
@@ -3520,6 +3539,10 @@ private fun PermissionMenu(
                     lineHeight = 20.sp,
                     modifier = Modifier.weight(1f),
                 )
+                if (mode == PermissionMode.AutoReview) {
+                    Text("EXP", color = DshColors.accent, fontSize = 10.sp, lineHeight = 14.sp)
+                    Spacer(Modifier.width(4.dp))
+                }
                 if (mode == current) {
                     DshIcon(CheckMark, DshColors.labelPrimary, Modifier.size(14.dp))
                 }
@@ -3532,6 +3555,15 @@ private fun PermissionMenu(
             onConfirm = {
                 pendingFullAccess = false
                 onSelect(PermissionMode.FullAccess)
+            },
+        )
+    }
+    if (pendingAutoReview) {
+        AutoReviewConfirmDialog(
+            onDismiss = { pendingAutoReview = false },
+            onConfirm = {
+                pendingAutoReview = false
+                onSelect(PermissionMode.AutoReview)
             },
         )
     }
