@@ -6316,4 +6316,4 @@
 ### 本轮完成
 
 - remove adb reverse tcp:53999→force-stop重启debug15s→dump加载会话失败：Failed to connect to /127.0.0.1:53999；点此重试矩形[440,512][623,638] clickable=true enabled=true；未崩溃；截图offline-session-error-retry-1080.png。
-- ChatScreen history error态点此重试Text clickable新增role=Role.Button（回调/视觉不变）；重建安装后再次离线dump节点clickable true；恢复reverse tap531,575→5s dump OK/错误消失；ui-smoke16 PASS；134单测/assemble/lint。新增OFFLINE-ERROR-RECOVERY.md+README链接；v0.544.0（versionCode545）bump。
+- ChatScreen history error态点此重试Text clickable新增role=Role.Button（回调/视觉不变）；重建安装后再次离线dump节点clickable true；恢复reverse tap531,575→5s dump OK/错误消失；ui-smoke16 PASS；134单测/assemble/lint。新增OFFLINE-ERROR-RECOVERY.md+README链接；v0.544.0（versionCode 545）已发布：workflow run `51232028309` 成功；latest manifest 0.544.0（code 545，size 11952310，sha256 a24ac201…）；bump。
