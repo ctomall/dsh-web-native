@@ -6286,4 +6286,4 @@
 ### 本轮完成
 
 - terminalPlainText ESC M：row<=top且scrollBottom==null&&top==0→rows.add(0,StringBuilder()) row=0保留旧行；有显式滚动区仍scrollRegionDown。单测ab ESC M X→  X\nab、TOP/R0/R1/R2不变。
-- 真机脚本（临时m.ps1已删）清屏R0/R1/R2→home→ESC MTOP→CSI5;1H MREADY→dump TOP/R0/R1/R2/MREADY+截图terminal-ansi-reverse-index-1080。误发CSI M曾TOP/R2，经DshTerminalRaw诊断日志确认后纠正并回滚日志(grep0)；关闭旧终端后最终build ui-smoke16 PASS；133单测/assemble/lint。新增TERMINAL-REVERSE-INDEX.md+README链接；v0.539.0（versionCode540）bump。
+- 真机脚本（临时m.ps1已删）清屏R0/R1/R2→home→ESC MTOP→CSI5;1H MREADY→dump TOP/R0/R1/R2/MREADY+截图terminal-ansi-reverse-index-1080。误发CSI M曾TOP/R2，经DshTerminalRaw诊断日志确认后纠正并回滚日志(grep0)；关闭旧终端后最终build ui-smoke16 PASS；133单测/assemble/lint。新增TERMINAL-REVERSE-INDEX.md+README链接；v0.539.0（versionCode 540）已发布：workflow run `51221811231` 成功；latest manifest 0.539.0（code 540，size 11952310，sha256 2a7e76c6…）；bump。
