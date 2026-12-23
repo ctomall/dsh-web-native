@@ -6251,4 +6251,4 @@
 ### 本轮完成
 
 - DOCX主parser新增documentImageDescriptions；START docPr取descr空白回退title；正文/超链接后追加——图片说明——逐行，后接原批注/页眉/脚注。
-- Pillow24x24 PNG+python-docx add_picture docPr.set descr Example image description→install含改动debug右栏dump Image below./After image./——图片说明——Example image description；截图docx-image-descriptions-1080.png；删probe/临时png重启OK；ui-smoke16 PASS；133单测/assemble/lint。新增DOCX-IMAGE-DESCRIPTIONS.md+README链接；v0.533.0（versionCode534）bump。
+- Pillow24x24 PNG+python-docx add_picture docPr.set descr Example image description→install含改动debug右栏dump Image below./After image./——图片说明——Example image description；截图docx-image-descriptions-1080.png；删probe/临时png重启OK；ui-smoke16 PASS；133单测/assemble/lint。新增DOCX-IMAGE-DESCRIPTIONS.md+README链接；v0.533.0（versionCode 534）已发布：workflow run `51209766825` 成功；latest manifest 0.533.0（code 534，size 11952310，sha256 e4c443a5…）；bump。
