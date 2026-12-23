@@ -6383,4 +6383,4 @@
 ### 本轮完成
 
 - xlsxSimpleDatePattern strip所有[...]再trim，允许逗号；d-run3→EEE、4+→EEEE（修复Too many pattern letters:d），1/2仍d/dd；m→M保留位数、y保留。新增formatsColorAndLocaleBracketedDatePatterns4断言 total137→138。
-- openpyxl LocalizedDates custom165 [Red]d/m/yyyy、166 [Red]d/m/yyyy h:mm、167 [$-409]mmmm d, yyyy、168 [$-409]ddd, mmm d, yyyy→install含改动debug右栏dump 1/1/2024 | 1/1/2024 15:04 | January 1, 2024 | Mon, Jan 1, 2024；截图xlsx-localized-date-patterns-1080.png；删probe重启OK；ui-smoke16 PASS；138单测/assemble/lint。更新XLSX-DATE-FORMATTING/README/CHANGELOG；v0.555.0（versionCode556）bump。
+- openpyxl LocalizedDates custom165 [Red]d/m/yyyy、166 [Red]d/m/yyyy h:mm、167 [$-409]mmmm d, yyyy、168 [$-409]ddd, mmm d, yyyy→install含改动debug右栏dump 1/1/2024 | 1/1/2024 15:04 | January 1, 2024 | Mon, Jan 1, 2024；截图xlsx-localized-date-patterns-1080.png；删probe重启OK；ui-smoke16 PASS；138单测/assemble/lint。更新XLSX-DATE-FORMATTING/README/CHANGELOG；v0.555.0（versionCode 556）已发布：workflow run `51253096142` 成功；latest manifest 0.555.0（code 556，size 11968690，sha256 b2d43255…）；bump。
