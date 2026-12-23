@@ -6437,3 +6437,10 @@
 ### 本轮完成
 
 - 只读隔离参考Host profile cordis.patch.yml：dsh-permission-presets config.presets仅read-only(sandbox read-only/approval ask)、workspace-write(workspace-write/ask)、danger-full-access(danger-full-access/never)，defaultPreset workspace-write，无auto。和v0.549 RPC catalog3项/v0.562日志visible3一一对应，确认非app漏显。未改Host/未猜schema/未读credentials。无app代码，141单测/assemble/lint；README/CHANGELOG；v0.564.0（versionCode 565）已发布：workflow run `51280163634` 成功；latest manifest 0.564.0（code 565，size 11968694，sha256 1e98b28d…）；docs-only，141单测/assemble/lint。
+## 2026-12-23 · 第 454 轮（第 567 轮）— 真auto端到端成功验收并恢复Host基线（v0.565.0 docs-only）
+
+### 本轮完成
+
+- 只读asar清单/auto-review README确认实验bundle默认关闭、需插件页启用。用App插件页点右侧动作启用@deepseek-ai/dsh-experimental-auto-review：bundle29 enabled3 installed0，显示已启用可选；未编辑Host文件。
+- 重启App日志permissionPresets/catalog ok read-only,workspace-write,danger-full-access,auto visible4；真实菜单4项+EXP截图permission-auto-real-menu-1080；点auto→真实风险Dialog(real-confirm)→勾选确认→logcat commands/execute ok /permission auto kind success text preset auto→projection AutoReview→UI访问模式自动审查；截图real-enabled/real-selected。
+- 菜单切回工作区内修改→logcat success+projection WorkspaceWrite→UI确认；App插件页禁用bundle→snackbar已禁用applied/bundle enabled2→状态未启用可选；重启log catalog回3项/projection workspace-write/ui-smoke16 PASS。无app代码，141单测/assemble/lint。更新PERMISSION-AUTO-GATED/README/CHANGELOG；v0.565.0（versionCode566）docs-only bump。未在auto下跑工具，未验review allow/deny/token。

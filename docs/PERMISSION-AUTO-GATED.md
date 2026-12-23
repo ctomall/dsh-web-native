@@ -36,3 +36,20 @@
 - 与 v0.549 RPC catalog 只返回这3项、v0.562 日志 visible3 对应；配置里没有 auto preset，所以 app 不显示 auto/EXP 是预期的 Host-gated 行为，不是菜单过滤误杀。app 的 Dynamic catalog 后续若 Host 配置新增 auto 且 catalog 返回，会自动显示。
 - 未修改参考 Host 配置（未尝试猜 approval/autoReview 字段来强行打开 auto）；未读 `.credentials.yaml`。无 app 代码变更；141单测/assembleDebug/lintDebug仍通过。
 - 限制：这是隔离参考 Host 的 profile patch；别的 Host 可能用 bundle 默认/别的实验配置提供 auto；不证明 auto preset 的 schema 应如何书写，也不验证启用后的端到端成功路径。
+
+## v0.565.0 第 454 轮：启用随附但默认关闭的实验 bundle 后，auto 真机端到端成功验收（随后已恢复 Host 基线）
+
+- 从已安装 DSH 的只读 asar 清单/README 确认：实验层 `@deepseek-ai/dsh-experimental-auto-review` 已随 DSH 分发但默认关闭；其 `cordis.patch.yml` 是在 profile 插入 id `auto-review` 的这个 bundle。README 明确「在 Web 侧栏插件页开启…默认 Web 保持三种权限模式」，并说明 Auto 才由该层贡献，之前 `cordis.patch.yml` 只配三个普通 preset 不是漏 app UI。
+- **只在隔离参考 Host 上用 App 自己的插件页临时开启**：进入插件 → 插件包列表展开显示更多 → 找到 `@deepseek-ai/dsh-experimental-auto-review`（未启用·可选）→ 点右侧动作；页面随后显示该 bundle `已启用 · 可选`，顶部 `插件包 29 项 · 已启用 3 · 已安装 0`。未编辑 Host 文件、未运行额外 CLI。
+- 重启 App 后 `DshBackend:I`：
+  `permissionPresets/catalog ok: read-only,workspace-write,danger-full-access,auto visible=ReadOnly,WorkspaceWrite,FullAccess,AutoReview`
+  → 打开真实聊天底部权限菜单 dump：`仅可查看`、`工作区内修改`、`完全权限`、`自动审查` + `EXP`（坐标/文本同 forced 证据）；截图 `docs/reference/android-screens/permission-auto-real-menu-1080.png`。
+- 点真实自动审查 → Dialog（完整参考文案）截图 `permission-auto-real-confirm-1080.png`；勾选风险框→点启用→约5s 后：
+  - logcat `commands/execute ok: /permission auto kind=success text=preset auto session=session-57eb4fe0...`
+  - logcat `permission projection after command: AutoReview`
+  - UI 的 content-desc `访问模式，当前：自动审查`。
+  截图 `permission-auto-real-enabled-1080.png`；再打开菜单截图 `permission-auto-real-selected-1080.png`。
+- 菜单点回「工作区内修改」→ logcat `commands/execute ok: /permission workspace-write kind=success text=preset workspace-write` + `permission projection after command: WorkspaceWrite` → dump `访问模式，当前：工作区内修改`。先切回再禁插件，避免插件卸载把存活 Auto Session 迁移到 Full access。
+- 再从 App 插件页点该 bundle 动作禁用：页面 snackbar `已禁用插件包 @deepseek-ai/dsh-experimental-auto-review（applied）`；顶部 `插件包 29 项 · 已启用 2 · 已安装 0`，该项 `未启用 · 可选`。重启 App 后日志回到 `permissionPresets/catalog ok: read-only,workspace-write,danger-full-access visible=ReadOnly,WorkspaceWrite,FullAccess`，projection 仍 workspace-write；`node tools\\ui-smoke.mjs`→**16 PASS行/exit0**。
+- 本轮无 app 代码改动（v0.564 docs baseline），141单测/assembleDebug/lintDebug仍通过；新增4张 real 截图；Host 实验 bundle 已恢复未启用，原会话权限恢复 workspace-write，无 auto 存活 Session。
+- 仍未验证：真正让 auto 审查一次原生/PTC 工具调用的 allow/deny/审批行为与 token 消耗（本轮只切换模式/读回 projection，未在 auto 下执行工具）；卸载/重载时 Auto→FullAccess 迁移行为未主动触发（已先切回）；自动审查专用 regular(1px)图标未移植。
