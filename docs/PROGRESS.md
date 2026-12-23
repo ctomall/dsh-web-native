@@ -6329,5 +6329,5 @@
 
 - 新增FilePreviewErrors.kt describeFilePreviewError：message.replace("\\/","/").lowercase；not-found→文件不存在或已被移动，failed connect/timeout→无法连接DSH请检查连接后重试，workspace-file+permission→没有读取该文件权限，其它原文。RightSidebarContent error Text用error.orEmpty()映射。
 - 首次真机仍旧JSON，因为测试用未转义slash，修正normalization并改escaped slash断言；新增FilePreviewErrorsTest 4断言总134→135。
-- 真机重复删文件流程：dump读取文件失败：文件不存在或已被移动 bounds[240,1227][840,1280]+重试[449,1266][639? actual1392]；截图file-preview-friendly-error-1080.png；重建文件点540,1329→4s PREVIEW RETRY CONTENT+复制文本；删probe重启ui-smoke16 PASS；135单测/assemble/lint。更新FILE-PREVIEW-RETRY/README/CHANGELOG；v0.546.0（versionCode547）bump。
+- 真机重复删文件流程：dump读取文件失败：文件不存在或已被移动 bounds[240,1227][840,1280]+重试[449,1266][639? actual1392]；截图file-preview-friendly-error-1080.png；重建文件点540,1329→4s PREVIEW RETRY CONTENT+复制文本；删probe重启ui-smoke16 PASS；135单测/assemble/lint。更新FILE-PREVIEW-RETRY/README/CHANGELOG；v0.546.0（versionCode 547）已发布：workflow run `51236187168` 成功；latest manifest 0.546.0（code 547，size 11968694，sha256 1bcfba70…）；bump。
 
