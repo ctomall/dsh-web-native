@@ -6417,4 +6417,4 @@
 ### 本轮完成
 
 - 新增xlsxSimpleTimePattern：时间片段含双引号或反斜杠literal时解析h/H/hh、m/M、s/S、AM/PM、literal/转义/_*/分隔符；未识别/未闭合回退既有简单时间。hasDate=false纯时间带前缀literal改取完整code，避免丢前缀。
-- 新增formatsTimePatternLiteralsAndHourTokens 4断言 total140→141。真机openpyxl TimeLiterals四格→dump 时间 15:04 | 15时04分05秒 | 15:04 hours | 3 o'clock 04 PM+截图xlsx-time-pattern-literals-1080；删probe重启ui-smoke16 PASS；141单测/assemble/lint。更新XLSX-DATE-FORMATTING/README/CHANGELOG；v0.561.0（versionCode562）bump。
+- 新增formatsTimePatternLiteralsAndHourTokens 4断言 total140→141。真机openpyxl TimeLiterals四格→dump 时间 15:04 | 15时04分05秒 | 15:04 hours | 3 o'clock 04 PM+截图xlsx-time-pattern-literals-1080；删probe重启ui-smoke16 PASS；141单测/assemble/lint。更新XLSX-DATE-FORMATTING/README/CHANGELOG；v0.561.0（versionCode 562）已发布：workflow run `51271757217` 成功；latest manifest 0.561.0（code 562，size 11968694，sha256 3b2b3f76…）；bump。
