@@ -20,7 +20,7 @@
 - 终端：v0.523 修 CSI C/G/H/f 宽度约束/空格填充（128单测）。设置/聊天/对话框无障碍：Role.RadioButton/Switch/Tab/Checkbox、整行开关、设置下拉 selected（v0.497–524）；仅部分真机 dump，不等于完整无障碍。
 - 文件预览体验：顶栏「复制文本」Role.Button（v0.542，真机 PASTE 读回两行）；文件预览/文件列表/搜索错误友好中文文案（v0.545–552），并扩展401/DNS/connection refused映射、聊天状态和ConnectionDialog共用（v0.554）；重试按钮只在 connection 非空且 scopeId 非空时显示（v0.552）；真机验证文件 not-found、目录 not-found、离线 connection failed 的错误态与恢复（docs/FILE-PREVIEW-RETRY.md, FILE-LIST-RETRY.md, OFFLINE-ERROR-RECOVERY.md）。
 - 终端实屏验收：v0.538 真机 ANSI 验证 ESC c/ESC E/CSI C/ESC7-8/ESC D；v0.539 ESC M 顶行保留旧行修正且真机 TOP/R0/R1/R2/MREADY；截图 terminal-ansi-real-device-1080.png、terminal-ansi-reverse-index-1080.png。
-- 权限 auto 能力：v0.549 RPC catalog仅3项无auto→v0.562 菜单改按Host catalog显示并内置AutoReview(auto)+EXP确认→v0.563 移植auto medium图标/forced-debug验UI+失败回滚→v0.565 在隔离参考Host App插件页临时启用随附 experimental-auto-review bundle，真实catalog4项含auto、/permission auto success、projection AutoReview、UI访问模式自动审查（real截图）；切回workspace-write后禁用bundle恢复3项/基线16 PASS（详见 PERMISSION-AUTO-GATED.md）。
+- 权限 auto 能力：v0.549 RPC catalog仅3项无auto→v0.562 菜单改按Host catalog显示并内置AutoReview(auto)+EXP确认→v0.563 移植auto medium图标/forced-debug验UI+失败回滚→v0.565 在隔离参考Host App插件页临时启用随附 experimental-auto-review bundle，真实catalog4项含auto、/permission auto success、projection AutoReview、UI访问模式自动审查（real截图）；切回workspace-write后禁用bundle恢复3项/基线16 PASS；v0.566 打开权限菜单时刷新Host catalog，插件页启停auto bundle无需重启即反映（日志refresh on open 4项/回3项）；详见 PERMISSION-AUTO-GATED.md。
 - 暗色走查最新三屏（v0.492）；UI smoke 历史增长/侧栏动画/启动慢竞态连续修复（v0.472/v0.492/v0.501）；v0.532 增加 dump 3次重试及 SystemUI 自愈。
 
 ## 仍缺（timeline 8 pending）
@@ -40,6 +40,7 @@
 - 多个「新会话」空白会话为测试残留（例如 session-8d11a550…、session-64dbdf5e… 及新会话空项），当前 UI 无删除；新会话入口当前只看到 composer，未见 Home 工作区/模式菜单，故 v0.504 两菜单仅编译+ui-smoke 回归。
 - v0.492 暗色走查只过最新3屏，不覆盖全部页面/小屏；v0.480 后未逐一实测三默认权限对执行行为的影响（Host 设置读写回已验）。
 - 发布 workflow 多次出现 GitHub Actions `Build, test and sign` 步挂起十余分钟（v0.494 自动失败后 rerun、v0.497 cancel 后 rerun），遇到时用 REST curl 查 run/job，rerun attempt2 可成功；gh watch 也可能 API 503/TLS timeout，以最终 manifest 为准。
+
 
 
 
