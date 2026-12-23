@@ -6239,4 +6239,4 @@
 ### 本轮完成
 
 - terminalPlainText ESC c：清rows→单个空行，row/col/saved=0，alt=false+savedMainRows.clear+savedMain*复位，scrollTop0/scrollBottomnull/autoWraptrue。新增escFullResetClearsTextModesAndAlternateScreen3断言 total132→133：abc\nxyz ESCc X→X；abcde ESC[?7l ESCc ABCDEF width5→ABCDE\nF；main alt ALT ESCc X→X。
-- 模拟器uiautomator反复Timeout connecting，logcat SystemUI ANR/高负载→adb reboot、重设reverse/anim scale、等稳定并临时disable非必要Google包后恢复，最终装含改动debug ui-smoke16 PASS；133单测/assemble/lint。新增TERMINAL-RIS.md+README链接；v0.531.0（versionCode532）bump。
+- 模拟器uiautomator反复Timeout connecting，logcat SystemUI ANR/高负载→adb reboot、重设reverse/anim scale、等稳定并临时disable非必要Google包后恢复，最终装含改动debug ui-smoke16 PASS；133单测/assemble/lint。新增TERMINAL-RIS.md+README链接；v0.531.0（versionCode 532）已发布：workflow run `51206242410` 成功；latest manifest 0.531.0（code 532，size 11952306，sha256 208bafdc…）；bump。
