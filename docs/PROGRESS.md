@@ -6455,4 +6455,4 @@
 ### 本轮完成
 
 - 参考PermissionSelect menu用Regular/trigger用Medium；DshPermissionIcons新增readOnly/workspaceWrite/fullAccess/autoReview四个regular（路径同参考，stroke1由artwork.ts常数确认）；medium保留1.3。ChatScreen permissionIconFor新增regular参数，PermissionMenu传regular=true，PermissionTrigger保持medium。
-- 真机baseline3项（Host auto bundle禁用）安装build→打开权限菜单dump3项正常+read_image截图permission-menu-regular-icons-1080确认图标绘制；重启ui-smoke16 PASS；141单测/assemble/lint。auto regular仅编译未真机显示。更新PERMISSION-AUTO-GATED/README/CHANGELOG；v0.567.0（versionCode568）bump。
+- 真机baseline3项（Host auto bundle禁用）安装build→打开权限菜单dump3项正常+read_image截图permission-menu-regular-icons-1080确认图标绘制；重启ui-smoke16 PASS；141单测/assemble/lint。auto regular仅编译未真机显示。更新PERMISSION-AUTO-GATED/README/CHANGELOG；v0.567.0（versionCode 568）已发布：workflow run `51288466252` 成功；latest manifest 0.567.0（code 568，size 11968694，sha256 1d050d6e…）；bump。
