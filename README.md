@@ -3,7 +3,7 @@
 用 Kotlin + Jetpack Compose 原生复刻 DSH 网页手机版（基准版本 0.3.0-rc.4）的全部页面、视觉与交互动效。
 不是 WebView 套壳；不改动 `dsh-mobile-src`（Whaleness）与 DSH 安装目录。
 
-## 当前状态（v0.575.0，第 464 轮）
+## 当前状态（v0.576.0，第 465 轮）
 
 - 独立 Kotlin + Jetpack Compose 原生工程（AGP 8.7.3 / Kotlin 2.0.21 / Compose BOM 2024.12.01 / compileSdk 36 / minSdk 26），不是 WebView；不改 DSH 安装目录或 dsh-mobile-src。
 - 已实现：Chat 真实时间线（session/list→projections→page 分页、手动加载更早）、Markdown、错误块、工具调用详情卡（过程摘要「N 项 ›」→ dialog 看参数/结果/失败，可展开收起）、GoalBar/StatsDock（phase+activation 标签、暂停/恢复、编辑含 maxGoalRounds、清除、防连点）、Composer（发送/Stop/草稿/复制、@ 提及选择器：fileReferences/list + sessionReferenceResolver/candidates、/ 指令选择器 commands/list、附件上传 fileUploads/upload → session/prompt file receipt（图片走 inline image）、commands/execute 发送 / 指令、draft mention/slash 高亮）、权限与模型菜单、更多菜单（Markdown/Session ID 复制、Session 日志导出、fork 分支会话（含完成行「分支」atSeq 精确裁切）、反馈）、session/follow WS 实时事件 + 退避重连、Home 新会话发送、模式→agentPreset、真实工作区 baseline + workspace/follow 持续增量（置顶/归档外部变更实时）与 cwd 选择、本地会话/模式/工作区恢复。
@@ -12,7 +12,7 @@
 - 轨迹：详情 dialog + 复制。
 - 会话管理：侧栏会话行 … 菜单（置顶/取消置顶、重命名、归档/取消归档），置顶排前带 pin 标记，已归档收进可展开的「已归档（N）」区，归档前确认。
 - 工作区：侧栏改用真实 workspace/follow baseline 列表；每行 … 菜单可「重命名工作区 / 删除工作区」（确认框参考文案）；默认工作区行的「在…中新建会话」图标用该工作区 path 作为 cwd 新建会话；菜单还可上移/下移（insertBefore）。
-- 发布：每步一版本，GitHub Actions 自动构建签名 APK 与 update.json；当前 v0.575.0 / versionCode 576（v0.575.0 及以前均已发布）。app 内可检查更新、下载、调用系统安装器。
+- 发布：每步一版本，GitHub Actions 自动构建签名 APK 与 update.json；当前 v0.576.0 / versionCode 577（v0.575.0 及以前均已发布）。app 内可检查更新、下载、调用系统安装器。
 - 测试：48 条 JVM 单测；`assembleDebug` 通过；各轮截图/录屏在 docs/reference/，逐轮记录在 docs/PROGRESS.md。v0.92 QA：公开 v0.91 APK 下载 size 11,465,318 与 sha256 均与 update.json 一致（docs/QA-92.md）。
 - 真实模型链路已验证（隔离参考 host 设置 DEEPSEEK_API_KEY）：models/catalog 2 模型、成功回答、7 段 text-delta 流、切到 DeepSeek-V4-Pro 后回复 OK；见 [docs/REAL-MODEL-VERIFICATION.md](docs/REAL-MODEL-VERIFICATION.md)。
 - **仍未完成**：设置快捷键编辑 / DeepSeek 账号导入（v0.368 已支持上传 ZIP；v0.415 自动刷新；v0.416 字节进度；v0.417 上传可取消；v0.431 账号导入客户端接入但未登录只验 signed-out，成功路径/登录UI未做）/ 添加模型提供商 / 语言切换；文件 TIFF、xls 等（PDF/DOCX/PPTX/XLSX/ODF 文本与多标签已做）；终端复杂grapheme簇/完整VT/真机ANSI核对（v0.413常见BMP宽字、v0.421代理emoji两列、v0.425自动换行与?7h/l、v0.426水平Tab制表位、v0.443 NFC组合重音+组合记号/变体选择符/ZWJ零宽）；固定 Ctrl + 粘滞 A–Z/Space 等 + 5s 超时 + 失焦取消、exitCode 筛选、terminal/watch 已做；插件高级能力（v0.252.0 本地 dshprobe bundle 真机成功安装 applied/installed1→移除 confirmed→removeBundle applied/installed0 已做；仍缺 requestId 进度/取消、registry/approvedBuilds/saveExact UI、本地文件选择器、readOnlyReason）；工具每类型独立卡（read_image 图像预览 v0.235.0 已做；badge、diff helper、pretty 参数、复制已做）；错误态/无障碍（dark 35 屏含小屏+1.3 极端矩阵与安装对话框、UI 冒烟 14 PASS、正常速度开启 1 中间帧已做）。最新诚实清单见 [docs/ACCEPTANCE-SUMMARY.md](docs/ACCEPTANCE-SUMMARY.md)、[docs/HANDOFF-2026-12-20.md](docs/HANDOFF-2026-12-20.md)；STATUS-137 较旧；session 删除 remote 缺口 retire 见 [docs/SESSION-DELETE-TRIAGE.md](docs/SESSION-DELETE-TRIAGE.md)。
@@ -167,6 +167,7 @@ python .\tools\compare_screens.py `
 - `docs/SETTINGS-BUTTON-SEMANTICS.md`：SettingsContent 33个clickable中28个带Role.Button（配置/关闭/字体步进/模型提供商操作/展开删除/复制连接/预设选择等）；5个遮罩/无动作装饰刻意不加，行为视觉不变（v0.573.0 143单测/ui-smoke16）
 - `docs/SIDEBAR-DRAWER-SEMANTICS.md`：SidebarDrawer 26个clickable中25个带Role.Button（新建/导航/搜索清空/重命名/归档/删除/工作区/会话行及菜单/底部更多等）；仅抽屉吞点击背景保留无role，行为视觉不变（v0.574.0 143单测/ui-smoke16）
 - `docs/AUTOMATION-SEMANTICS.md`：AutomationContent 全部22个clickable补角色（筛选标签Role.Tab；新建/任务操作/历史/编辑/频率等21个Role.Button），行为视觉不变（v0.575.0 143单测/ui-smoke16）
+- `docs/PLUGINS-SEMANTICS.md`：PluginsContent 全部18个clickable补Role.Button（帮助/加载更多/安装取消确认/包启用切换/刷新添加/移除/示例行等）；新增Role import，行为视觉不变（v0.576.0 143单测/ui-smoke16）
 - `docs/FILE-PREVIEW-RETRY.md`：文件预览读取失败显示错误+点此重试 Role.Button，watchReload重读并先重置loading/error；真机删除文件触发not-found→恢复文件点重试→正文/复制按钮回来；v0.546 将 not-found/连接超时/权限错误映射成简短中文文案（135单测）
 - `docs/CONNECTION-ERROR-MESSAGES.md`：错误文案映射加401/凭证无效、DNS/拒绝连接/网络不可达；聊天连接失败状态和ConnectionDialog错误也复用映射（v0.554.0 单测/离线回归16 PASS）
 - `docs/FILE-LIST-RETRY.md`：文件列表加载失败也用简短错误文案 + 点此重试 Role.Button{refreshKey++}；真机删目录→刷新→错误→重建目录点重试→inside.txt回来（v0.551.0 截图+16 PASS）；v0.552 搜索错误也映射+有连接才显示重试，离线时不显示无效重试

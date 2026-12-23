@@ -53,6 +53,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -205,7 +206,7 @@ var removeJob by remember { mutableStateOf<Job?>(null) }
                             .height(36.dp)
                             .clip(RoundedCornerShape(12.dp))
                             .background(DshColors.bgLayer2)
-                            .clickable { helpOpen = false }
+                            .clickable(role = Role.Button) { helpOpen = false }
                             .padding(horizontal = 16.dp),
                         contentAlignment = Alignment.Center,
                     ) {
@@ -527,7 +528,7 @@ var removeJob by remember { mutableStateOf<Job?>(null) }
                                     .fillMaxWidth()
                                     .height(36.dp)
                                     .clip(RoundedCornerShape(8.dp))
-                                    .clickable { bundlesLimit = minOf(bundlesLimit + 20, currentBundles.size) },
+                                    .clickable(role = Role.Button) { bundlesLimit = minOf(bundlesLimit + 20, currentBundles.size) },
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Text(
@@ -625,7 +626,7 @@ var removeJob by remember { mutableStateOf<Job?>(null) }
                 Spacer(Modifier.height(12.dp))
                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                     Box(
-                        Modifier.clip(RoundedCornerShape(10.dp)).clickable {
+                        Modifier.clip(RoundedCornerShape(10.dp)).clickable(role = Role.Button) {
                             if (removeBusy) {
                                 removeMessage = "已取消移除。"
                                 removeJob?.cancel()
@@ -641,7 +642,7 @@ var removeJob by remember { mutableStateOf<Job?>(null) }
                         Modifier
                             .clip(RoundedCornerShape(10.dp))
                             .background(DshColors.error)
-                            .clickable(enabled = !removeBusy) { removeBundle(removing) }
+                            .clickable(role = Role.Button, enabled = !removeBusy) { removeBundle(removing) }
                             .padding(horizontal = 14.dp, vertical = 10.dp),
                     ) {
                         Text("移除", color = Color.White, fontSize = 13.sp, lineHeight = 20.sp, fontWeight = FontWeight.Medium)
@@ -719,7 +720,7 @@ private fun PluginInstallDialog(
             Row(
                 modifier = Modifier
                     .clip(RoundedCornerShape(8.dp))
-                    .clickable(enabled = !busy) { onEnabledChange(!enabled) }
+                    .clickable(role = Role.Button, enabled = !busy) { onEnabledChange(!enabled) }
                     .padding(vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -746,7 +747,7 @@ private fun PluginInstallDialog(
             Row(
                 modifier = Modifier
                     .clip(RoundedCornerShape(8.dp))
-                    .clickable(enabled = !busy) { onSaveExactChange(!saveExact) }
+                    .clickable(role = Role.Button, enabled = !busy) { onSaveExactChange(!saveExact) }
                     .padding(vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -820,7 +821,7 @@ private fun PluginInstallDialog(
             }
             Spacer(Modifier.height(4.dp))
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                Box(Modifier.clip(RoundedCornerShape(10.dp)).clickable(onClick = onDismiss).padding(10.dp)) {
+                Box(Modifier.clip(RoundedCornerShape(10.dp)).clickable(role = Role.Button, onClick = onDismiss).padding(10.dp)) {
                     Text(if (busy) "取消安装" else "取消", color = DshColors.labelSecondary, fontSize = 13.sp, lineHeight = 20.sp)
                 }
                 Spacer(Modifier.width(8.dp))
@@ -828,7 +829,7 @@ private fun PluginInstallDialog(
                     Modifier
                         .clip(RoundedCornerShape(10.dp))
                         .background(DshColors.buttonPrimaryFill)
-                        .clickable(enabled = !busy, onClick = onConfirm)
+                        .clickable(role = Role.Button, enabled = !busy, onClick = onConfirm)
                         .padding(horizontal = 14.dp, vertical = 10.dp),
                 ) {
                     Text("安装", color = DshColors.buttonPrimaryText, fontSize = 13.sp, lineHeight = 20.sp, fontWeight = FontWeight.Medium)
@@ -847,7 +848,7 @@ private fun PluginsHeader(onRefresh: () -> Unit = {}, onAdd: () -> Unit = {}, on
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("安装、启用和配置插件", color = DshColors.labelSecondary, fontSize = 13.sp, lineHeight = 20.sp)
                 Spacer(Modifier.width(4.dp))
-                Box(Modifier.size(20.dp).clip(RoundedCornerShape(8.dp)).clickable(onClick = onHelp), contentAlignment = Alignment.Center) {
+                Box(Modifier.size(20.dp).clip(RoundedCornerShape(8.dp)).clickable(role = Role.Button, onClick = onHelp), contentAlignment = Alignment.Center) {
                     Icon(
                         DshIcons.questionOutlineRegular,
                         contentDescription = "插件说明",
@@ -866,7 +867,7 @@ private fun PluginsHeader(onRefresh: () -> Unit = {}, onAdd: () -> Unit = {}, on
                     .size(32.dp)
                     .clip(RoundedCornerShape(12.dp))
                     .border(1.dp, DshColors.borderL3, RoundedCornerShape(12.dp))
-                    .clickable(onClick = onRefresh),
+                    .clickable(role = Role.Button, onClick = onRefresh),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(Icons.Outlined.Refresh, contentDescription = "刷新", tint = DshColors.labelPrimary, modifier = Modifier.size(18.dp))
@@ -876,7 +877,7 @@ private fun PluginsHeader(onRefresh: () -> Unit = {}, onAdd: () -> Unit = {}, on
                 modifier = Modifier.height(32.dp).clip(RoundedCornerShape(12.dp)).background(DshColors.buttonPrimaryFill),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Box(modifier = Modifier.size(32.dp).clickable(onClick = onAdd), contentAlignment = Alignment.Center) {
+                Box(modifier = Modifier.size(32.dp).clickable(role = Role.Button, onClick = onAdd), contentAlignment = Alignment.Center) {
                     Icon(
                         DshIcons.plusOutlineMedium,
                         contentDescription = "添加插件",
@@ -885,7 +886,7 @@ private fun PluginsHeader(onRefresh: () -> Unit = {}, onAdd: () -> Unit = {}, on
                     )
                 }
                 Box(modifier = Modifier.width(0.5.dp).height(32.dp).background(Color.Black.copy(alpha = 0.14f)))
-                Box(modifier = Modifier.size(32.dp).clickable(onClick = onAdd), contentAlignment = Alignment.Center) {
+                Box(modifier = Modifier.size(32.dp).clickable(role = Role.Button, onClick = onAdd), contentAlignment = Alignment.Center) {
                     Icon(
                         DshIcons.chevronDownOutlineRegular,
                         contentDescription = "选择添加插件方式",
@@ -957,7 +958,7 @@ private fun RealPluginBundleRow(
                 lineHeight = 14.sp,
                 modifier = Modifier
                     .clip(RoundedCornerShape(6.dp))
-                    .clickable(enabled = !pending, onClick = onRemove)
+                    .clickable(role = Role.Button, enabled = !pending, onClick = onRemove)
                     .padding(horizontal = 4.dp, vertical = 2.dp),
             )
         }
@@ -968,7 +969,7 @@ private fun RealPluginBundleRow(
                 .height(20.dp)
                 .clip(RoundedCornerShape(999.dp))
                 .background(if (bundle.enabled) DshColors.buttonPrimaryFill else DshColors.borderL3)
-                .clickable(enabled = !pending) { onToggle?.invoke() },
+                .clickable(role = Role.Button, enabled = !pending) { onToggle?.invoke() },
             contentAlignment = if (bundle.enabled) Alignment.CenterEnd else Alignment.CenterStart,
         ) {
             if (pending) {
@@ -1015,7 +1016,7 @@ private fun RealPluginSection(
                     .fillMaxWidth()
                     .height(36.dp)
                     .clip(RoundedCornerShape(8.dp))
-                    .clickable(onClick = onMore),
+                    .clickable(role = Role.Button, onClick = onMore),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
@@ -1097,7 +1098,7 @@ private fun RealPluginRow(
                 .height(20.dp)
                 .clip(RoundedCornerShape(999.dp))
                 .background(if (info.enabled) DshColors.buttonPrimaryFill else DshColors.borderL3)
-                .clickable(enabled = !pending && !readOnly) { onToggle?.invoke() },
+                .clickable(role = Role.Button, enabled = !pending && !readOnly) { onToggle?.invoke() },
             contentAlignment = if (info.enabled) Alignment.CenterEnd else Alignment.CenterStart,
         ) {
             if (pending) {
@@ -1143,7 +1144,7 @@ private fun PluginSection(
                     modifier = Modifier
                         .height(28.dp)
                         .clip(RoundedCornerShape(8.dp))
-                        .clickable {}
+                        .clickable(role = Role.Button) {}
                         .padding(horizontal = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -1235,7 +1236,7 @@ private fun PluginRow(item: PluginEntry, isOn: Boolean, onToggle: () -> Unit) {
                     .height(20.dp)
                     .clip(RoundedCornerShape(999.dp))
             .background(if (isOn) DshColors.buttonPrimaryFill else DshColors.borderL3)
-                    .clickable(onClick = onToggle),
+                    .clickable(role = Role.Button, onClick = onToggle),
                 contentAlignment = if (isOn) Alignment.CenterEnd else Alignment.CenterStart,
             ) {
                 Box(
