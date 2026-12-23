@@ -8,3 +8,13 @@
   - 新增 `sleepSync`（Atomics.wait）避免 async 化整个 dump 调用链。
 - 验证：`node --check tools\ui-smoke.mjs` exit0；当前稳定模拟器（emulator-5556，adb reverse已恢复，animation scale0）运行 `node tools\ui-smoke.mjs`→**16 PASS行 / exit0**（chat/left/right/plugins/settings/automation/files/terminal/trajectory/tool-details/read_image 全通过）。133 单测/assemble/lint 本轮未变。
 - 限制：本轮只走正常路径，未故意再制造 UiAutomation 卡死来验证 heal 分支；它是测试工具韧性修复，不改变 app 代码；若卡死不是 SystemUI可恢复（例如 adb offline）仍会失败；可用 `DSH_SMOKE_NO_UIAUTO_HEAL=1` 禁用自动 force-stop。
+
+## v0.559.0 第 448 轮：restartReady 增加击稳等待，减少连续重启的 tap 竞态
+
+- 背景：v0.558 的多次 smoke 中，在快速连续 `force-stop → am start -W → uiautomator` 后偶发 left-sidebar/right-sidebar/tools 等后续断言失败；重启 SystemUI 后同一脚本通过。推测是旧任务/首帧未稳定时 taps 被吞或 uiautomator 看到旧层级。
+- `tools/ui-smoke.mjs`：
+  - `restart()`：`am force-stop` 后增加 `sleepSync(500)`，再 `am start -W`，让 ActivityTaskManager 观察到进程死亡，减少复用旧 task 的概率；
+  - `restartReady()`：首次等 `OK`（20s）后 `sleep(500)`，再要求第二次 `OK` dump（10s），然后 `sleep(1500)`（原 1200）；总每轮重启多约 1.3s，避免 OK 刚出现就点击；
+  - 16个断言语义与坐标不变，dump() 的 3次/SystemUI 自愈逻辑未改。
+- 验证：`node --check tools\\ui-smoke.mjs` exit0；在刚通过的稳定模拟器上运行 `node tools\\ui-smoke.mjs`→**16 PASS行/exit0**（chat 到 read-image-preview 全通过）；140单测、assembleDebug/lintDebug本轮无 app 代码变化仍通过。
+- 限制：本轮只在当前稳定模拟器跑了一次完整通过；未故意制造冷启动慢/旧任务竞态来验证概率下降；该修复仅测试脚本，不改变 app；显示驱动/系统整体卡住仍可能失败（可再试 dump 自愈或重启 SystemUI）。

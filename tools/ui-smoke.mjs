@@ -56,6 +56,9 @@ function boundsOfText(xml, text) {
 }
 function restart() {
   sh(['shell', 'am', 'force-stop', pkg]);
+  // Give ActivityTaskManager a beat to observe the process death before
+  // starting again; otherwise fast repeated checks can reuse a stale task.
+  sleepSync(500);
   sh(['shell', 'am', 'start', '-W', '-n', activity]);
 }
 async function restartReady() {
@@ -63,7 +66,11 @@ async function restartReady() {
   // The OK history grows over time; wait until the chat is actually restored
   // before tapping controls, instead of racing a fixed sleep.
   await waitForDump('text="OK"', 20000);
-  await sleep(1200);
+  // A slow cold start can expose OK before first composition/touch settling
+  // completes. Require a second stable OK dump and a slightly longer settle.
+  await sleep(500);
+  await waitForDump('text="OK"', 10000);
+  await sleep(1500);
 }
 function check(label, xml, needles) {
   const missing = needles.filter((needle) => !xml.includes(needle));

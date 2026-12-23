@@ -6401,3 +6401,9 @@
 ### 本轮完成
 
 - WorkspaceFilePreview复制按钮/Toast按eof区分：eof true复制文本/已复制文件文本；eof false复制已加载/已复制已加载文本（还有更多未加载）。真机250行临时bigcopypreviewprobe首屏200行，dump按钮文本复制已加载+截图file-preview-copy-partial-1080.png；删probe重启；ui-smoke中间多次断言时序失败（read-image、left/right等），force-stop SystemUI等20s后最终16 PASS；140单测/assemble/lint。未在250行用例重复粘贴clipboard验证。更新FILE-PREVIEW-COPY/README/CHANGELOG；v0.558.0（versionCode 559）已发布：workflow run `51263904375` 成功；latest manifest 0.558.0（code 559，size 11968694，sha256 a293095a…）；bump。
+## 2026-12-23 · 第 448 轮（第 561 轮）— ui-smoke restartReady 击稳（v0.559.0）
+
+### 本轮完成
+
+- tools/ui-smoke.mjs restart() force-stop后sleepSync500再am start -W；restartReady首次OK20s后sleep500+第二次OK10s+sleep1500（原1200），避免快速重启旧task/首帧未稳吞tap；dump自愈和16断言/坐标不变。
+- node --check exit0；稳定模拟器运行完整ui-smoke→16 PASS行/exit0；140单测/assemble/lint无app代码变化。更新UI-SMOKE-RETRY/README/CHANGELOG；v0.559.0（versionCode560）bump。
