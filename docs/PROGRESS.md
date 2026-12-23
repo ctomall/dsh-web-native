@@ -6522,4 +6522,4 @@
 ### 本轮完成
 
 - ChatScreen原37行非import clickable仅9带role，本轮给28个真正操作补Role.Button。最终35/37带role；保留2个弹层scrim无role（1366 scrimInteraction、1493弹层菜单遮罩）。覆盖加载更早/附件菜单/打开右侧栏/@插入/消息复制/发送/附件/待发移除/slash和@候选/GoalAction/编辑目标与清目标Dialog/ConnectionDialog/ProcessSummary展开/分支/详情复制关闭/添加工作区取消确认等。
-- 143单测/assemble/lint；安装debug重启ui-smoke16 PASS；uiautomator不暴露Role未TalkBack。更新CHAT-BUTTON-SEMANTICS/README/CHANGELOG；v0.578.0（versionCode579）bump。
+- 143单测/assemble/lint；安装debug重启ui-smoke16 PASS；uiautomator不暴露Role未TalkBack。更新CHAT-BUTTON-SEMANTICS/README/CHANGELOG；v0.578.0（versionCode 579）已发布：workflow run `51311651641` 成功；latest manifest 0.578.0（code 579，size 11968694，sha256 26e812db…）；bump。
