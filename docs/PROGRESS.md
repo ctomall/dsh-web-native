@@ -6456,3 +6456,10 @@
 
 - 参考PermissionSelect menu用Regular/trigger用Medium；DshPermissionIcons新增readOnly/workspaceWrite/fullAccess/autoReview四个regular（路径同参考，stroke1由artwork.ts常数确认）；medium保留1.3。ChatScreen permissionIconFor新增regular参数，PermissionMenu传regular=true，PermissionTrigger保持medium。
 - 真机baseline3项（Host auto bundle禁用）安装build→打开权限菜单dump3项正常+read_image截图permission-menu-regular-icons-1080确认图标绘制；重启ui-smoke16 PASS；141单测/assemble/lint。auto regular仅编译未真机显示。更新PERMISSION-AUTO-GATED/README/CHANGELOG；v0.567.0（versionCode 568）已发布：workflow run `51288466252` 成功；latest manifest 0.567.0（code 568，size 11968694，sha256 1d050d6e…）；bump。
+## 2026-12-23 · 第 457 轮（第 570 轮）— Auto review 拒绝的结构化本地化（v0.568.0）
+
+### 本轮完成
+
+- 参考tool.ts确认durable tool/result error在record.data.error {name:AutoReviewDeniedError,code:AUTO_REVIEW_DENIED,reason?}，非message.error。ToolCallDetail新增autoReviewDenied/autoReviewReason；DshHistoryMapper用isAutoReviewDenied(name,code)并as?String reason；ChatScreen normalizeAutoReviewReason（trim、CR/LF/U+2028/U+2029→space、空白回退）和autoReviewDenialOutput中文文案；toolDetailsAsText与ToolCallDetailCard替换失败徽标/结果标签/输出，普通isError保持。
+- 新增AutoReviewDenialTest 2测试函数（总141→143）。首版JSON记录测试因Android org.json JVM stub失败，改纯helper+synthetic ToolCallDetail测试无依赖。143单测/assemble/lint通过。
+- Harness重启后emulator-5556消失，重启pocket AVD -port5556 -no-snapshot-save并恢复adb reverse、安装debug→ui-smoke16 PASS。Host auto bundle仍禁用；未制造真实denial记录/截图；PTC inner拒绝未映射。新增AUTO-REVIEW-DENIAL.md+README链接；v0.568.0（versionCode569）bump。

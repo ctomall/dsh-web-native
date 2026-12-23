@@ -2512,16 +2512,33 @@ internal fun prettyToolArguments(raw: String): String {
     return out.toString()
 }
 
+internal fun normalizeAutoReviewReason(reason: String?): String? =
+    reason?.trim()?.replace(Regex("[\\r\\n\\u2028\\u2029]+"), " ")?.takeIf { it.isNotEmpty() }
+
+internal fun autoReviewDenialOutput(reason: String?): String =
+    "工具未执行。原因：${normalizeAutoReviewReason(reason) ?: "Auto review 未授权此次操作"}"
+
 internal fun toolDetailsAsText(details: List<ToolCallDetail>): String =
     details.joinToString("\n\n") { detail ->
         buildString {
-            appendLine(detail.name.ifBlank { "工具" } + if (detail.isError) "（失败）" else "")
+            appendLine(
+                detail.name.ifBlank { "工具" } + when {
+                    detail.autoReviewDenied -> "（Auto review 已拒绝）"
+                    detail.isError -> "（失败）"
+                    else -> ""
+                },
+            )
             appendLine("参数：")
             appendLine(prettyToolArguments(detail.arguments).ifBlank { "(空)" })
             val result = detail.resultText
             if (result != null) {
-                appendLine(if (detail.isError) "错误输出：" else "结果：")
-                append(result.ifEmpty { "(空)" })
+                if (detail.autoReviewDenied) {
+                    appendLine("结果：")
+                    append(autoReviewDenialOutput(detail.autoReviewReason))
+                } else {
+                    appendLine(if (detail.isError) "错误输出：" else "结果：")
+                    append(result.ifEmpty { "(空)" })
+                }
             }
         }.trimEnd()
     }
@@ -2580,7 +2597,12 @@ private fun ToolCallDetailCard(detail: ToolCallDetail, connection: DshConnection
             }
             if (detail.isError) {
                 Spacer(Modifier.width(6.dp))
-                Text("失败", color = DshColors.error, fontSize = 11.sp, lineHeight = 16.sp)
+                Text(
+                    if (detail.autoReviewDenied) "Auto review 已拒绝" else "失败",
+                    color = DshColors.error,
+                    fontSize = 11.sp,
+                    lineHeight = 16.sp,
+                )
             }
             Spacer(Modifier.weight(1f))
             Text(
@@ -2605,12 +2627,20 @@ private fun ToolCallDetailCard(detail: ToolCallDetail, connection: DshConnection
         if (detail.resultText != null) {
             Spacer(Modifier.height(6.dp))
             Text(
-                if (detail.isError) "错误输出" else "结果",
+                when {
+                    detail.autoReviewDenied -> "结果"
+                    detail.isError -> "错误输出"
+                    else -> "结果"
+                },
                 color = DshColors.labelTertiary,
                 fontSize = 11.sp,
                 lineHeight = 16.sp,
             )
-            val resultText = detail.resultText.orEmpty()
+            val resultText = if (detail.autoReviewDenied) {
+                autoReviewDenialOutput(detail.autoReviewReason)
+            } else {
+                detail.resultText.orEmpty()
+            }
             if (!detail.isError && looksLikeDiff(resultText)) {
                 Text(
                     text = diffHighlighted(resultText),
@@ -2624,7 +2654,7 @@ private fun ToolCallDetailCard(detail: ToolCallDetail, connection: DshConnection
             } else {
                 Text(
                     text = resultText.ifEmpty { "(空)" },
-                    color = if (detail.isError) DshColors.error else DshColors.labelSecondary,
+                    color = if (detail.isError && !detail.autoReviewDenied) DshColors.error else DshColors.labelSecondary,
                     fontSize = 11.sp,
                     lineHeight = 16.sp,
                     fontFamily = FontFamily.Monospace,

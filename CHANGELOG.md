@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.568.0 — 2026-12-23
+
+- Auto review拒绝本地化：ToolCallDetail加autoReviewDenied/autoReviewReason，DshHistoryMapper读tool/result data.error按AutoReviewDeniedError+AUTO_REVIEW_DENIED识别并仅接受string reason；normalize换行/trim/fallback；工具详情卡与导出文本显示红色Auto review已拒绝+工具未执行。原因本地化，普通错误保留。新增AutoReviewDenialTest 2函数总141→143；143单测/assemble/lint；Harness重启后重启pocket AVD并恢复reverse+安装最终debug，ui-smoke16 PASS。无真机实际denial（Host实验bundle disabled）。
+
 ## v0.567.0 — 2026-12-23
 
 - 权限菜单图标：DshPermissionIcons新增4个regular变体（stroke1，参考ICON_REGULAR_STROKE=1），permissionIconFor(mode,regular=false)选1px/1.3px；PermissionMenu使用regular(true)，PermissionTrigger保持medium。真机3项菜单dump正常+read_image截图permission-menu-regular-icons-1080确认形状绘制；auto regular编译未真机显示（Host auto bundle已禁用恢复3项）；ui-smoke16 PASS；141单测/lint。

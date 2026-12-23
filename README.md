@@ -161,6 +161,7 @@ python .\tools\compare_screens.py `
 - `docs/OFFLINE-ERROR-RECOVERY.md`：断开adb reverse后重启真机 dump 加载会话失败+点此重试，恢复reverse点击重试→OK；重试链接加Role.Button；v0.550 将连接失败映射为简短中文提示并真机验证恢复（截图+16 PASS）
 - `docs/PERMISSION-AUTO-CAPABILITY.md`：只读RPC permissionPresets/catalog 返回仅read-only/workspace-write/danger-full-access，无auto；当前Host不提供auto，暂不硬加（v0.549.0）
 - `docs/PERMISSION-AUTO-GATED.md`：权限菜单改按Host catalog显示；AutoReview(auto)映射/EXP确认框已实现，但当前Host仍只3项，真机日志catalog ok3+dump3按钮无auto（v0.562.0 截图+16 PASS）；v0.563 移植auto专用medium图标，临时强制debug验EXP四菜单/风险确认/未勾选禁用/确认后Host拒绝并回滚（强制改动未发布）
+- `docs/AUTO-REVIEW-DENIAL.md`：AutoReviewDeniedError/AUTO_REVIEW_DENIED 结构化拒绝在工具详情/导出文本中本地化为「Auto review 已拒绝」+「工具未执行。原因：…」（reason换行归一/缺失回退），普通错误不变；新增2测试总143；未制造真机denial记录（v0.568.0）
 - `docs/FILE-PREVIEW-RETRY.md`：文件预览读取失败显示错误+点此重试 Role.Button，watchReload重读并先重置loading/error；真机删除文件触发not-found→恢复文件点重试→正文/复制按钮回来；v0.546 将 not-found/连接超时/权限错误映射成简短中文文案（135单测）
 - `docs/CONNECTION-ERROR-MESSAGES.md`：错误文案映射加401/凭证无效、DNS/拒绝连接/网络不可达；聊天连接失败状态和ConnectionDialog错误也复用映射（v0.554.0 单测/离线回归16 PASS）
 - `docs/FILE-LIST-RETRY.md`：文件列表加载失败也用简短错误文案 + 点此重试 Role.Button{refreshKey++}；真机删目录→刷新→错误→重建目录点重试→inside.txt回来（v0.551.0 截图+16 PASS）；v0.552 搜索错误也映射+有连接才显示重试，离线时不显示无效重试

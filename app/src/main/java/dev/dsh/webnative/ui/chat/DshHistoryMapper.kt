@@ -14,6 +14,9 @@ private val SYSTEM_REMINDER = Regex("(?s)<system-reminder>.*?</system-reminder>"
 private const val INTERRUPTED_MESSAGE =
     "DSH 进程在本轮完成前退出（例如被强制结束、崩溃或关闭超时），重新启动后本轮已中止。未完成的工具调用结果未知。"
 
+internal fun isAutoReviewDenied(errorName: String?, errorCode: String?): Boolean =
+    errorName == "AutoReviewDeniedError" && errorCode == "AUTO_REVIEW_DENIED"
+
 /**
  * Maps the real DSH `session/page` event stream to the existing chat rows.
  *
@@ -176,10 +179,21 @@ private fun buildTurn(
                     if (existing != null) {
                         val content = message.optJSONArray("content")
                         val resultText = contentText(content)
+                        val structuredError = record.data.optJSONObject("error")
+                        val autoReviewDenied = isAutoReviewDenied(
+                            structuredError?.optString("name"),
+                            structuredError?.optString("code"),
+                        )
                         tools[callId] = existing.copy(
                             resultText = resultText,
                             isError = message.optBoolean("isError", false),
                             images = contentImages(content, resultText),
+                            autoReviewDenied = autoReviewDenied,
+                            autoReviewReason = if (autoReviewDenied) {
+                                structuredError.opt("reason") as? String
+                            } else {
+                                null
+                            },
                         )
                     }
                     continue@recordLoop

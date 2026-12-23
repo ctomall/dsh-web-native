@@ -77,6 +77,8 @@ data class ToolCallDetail(
     val resultText: String? = null,
     val isError: Boolean = false,
     val images: List<DshImageAttachment> = emptyList(),
+    val autoReviewDenied: Boolean = false,
+    val autoReviewReason: String? = null,
 )
 
 /** The frozen 390×844 reference state captured as `docs/reference/screens/07-chat-dark.png`. */
