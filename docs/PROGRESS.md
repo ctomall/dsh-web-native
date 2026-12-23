@@ -6510,4 +6510,4 @@
 ### 本轮完成
 
 - PluginsContent所有18个非import clickable改成Role.Button，新增Role import：帮助关闭/加载更多/移除取消确认/安装取消安装/包启用停用与saveExact开关/顶栏帮助刷新添加/卸载/toggle/示例更多等；仅语义不改行为。
-- 143单测/assemble/lint；安装debug重启ui-smoke16 PASS（plugins断言）。uiautomator不暴露Role，未TalkBack。新增PLUGINS-SEMANTICS.md+README链接；v0.576.0（versionCode577）bump。
+- 143单测/assemble/lint；安装debug重启ui-smoke16 PASS（plugins断言）。uiautomator不暴露Role，未TalkBack。新增PLUGINS-SEMANTICS.md+README链接；v0.576.0（versionCode 577）已发布：workflow run `51308064114` 成功；latest manifest 0.576.0（code 577，size 11968694，sha256 05ad5279…）；bump。
