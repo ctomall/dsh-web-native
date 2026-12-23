@@ -62,3 +62,13 @@
   `—— 工作表 Dates ——\n1/1/24 | 1/1/24 15:04`
   截图 `docs/reference/android-screens/xlsx-slash-dates-1080.png`；删 Host probe（exists_after=False）重启OK；134单测/assembleDebug/lintDebug通过；`node tools\\ui-smoke.mjs`→16 PASS行/exit0（首次 left-sidebar tap race失败，重跑全16；与本次格式解析无关）。
 - 限制：仅精确这两个 slash pattern（以及客户自定义同串），其它区域化短日期如 `m/d/yyyy`、`d/m/yy`、`yy-m-d` 仍走原 ISO/时间近似；月名仅内置15–17精确串；AM/PM组合仅原已支持；未引入完整数字/日期格式解析器。
+## v0.547.0 第 436 轮：简单纯日期自定义格式的通用翻译（yyyy/mm/dd、dd.mm.yy 等）
+
+- 之前只精确支持内置15–17英缩月名、14/22 slash日期，其它纯日期格式（无时间的自定义 `d/m/yyyy`、`yyyy/m/d`、`dd.mm.yy`、`dd-mmm-yyyy`）会退化成 ISO `yyyy-MM-dd`。本轮新增内部 `xlsxSimpleDatePattern(code)`：
+  - 仅接受字符集 y/Y/m/M/d/D 加分隔符 `/ . -` 和空格（纯日期且 hasTime=false 时才用此通用路径）；其它带时间/引号/转义/方括号的格式仍走原精确或近似路径；
+  - 将 y→y、m→M、d→d 保留重复次数，用 `DateTimeFormatter.ofPattern(..., Locale.ENGLISH)` 输出月名/数字；月名内置串和 m/d/yy 现在也由同一简单路径覆盖（结果不变）；`m/d/yy h:mm` 仍保留精确日期 `M/d/yy` + 原 HH:mm。
+- 单测新增 `formatsSimpleDateOnlyPatternsThroughTranslatedJavaPattern`（4 断言：1/1/2024、2024/1/1、01.01.24、01-Jan-2024），**总测试函数135→136**；原有 6 个日期/时间/AMPM/1904/时长/月名/slash测试仍过。
+- 真机：openpyxl DatePatterns 表一行2024-01-01分别设置 custom `d/m/yyyy`(165)、`yyyy/m/d`(166)、`dd.mm.yy`(167)、`dd-mmm-yyyy`(168) → 安装 build → 右栏 dump：
+  `—— 工作表 DatePatterns ——\n1/1/2024 | 2024/1/1 | 01.01.24 | 01-Jan-2024`
+  截图 `docs/reference/android-screens/xlsx-date-only-patterns-1080.png`；删 Host probe（exists_after=False）重启OK；136单测/assembleDebug/lintDebug通过；`node tools\\ui-smoke.mjs`→16 PASS行/exit0。
+- 限制：仅纯日期、受限字符集；不处理带引号/转义/区域性标记（如 `[$-F800]`）的格式、带星号填充、`e`/`g`/`b1`、周次/季度等；带时间但仍非支持的复杂日期部分仍走近似（date ISO + time）；仍无完整 Excel number-format 引擎。

@@ -101,6 +101,14 @@ class SpreadsheetRefTest {
     }
 
     @Test
+    fun formatsSimpleDateOnlyPatternsThroughTranslatedJavaPattern() {
+        assertEquals("1/1/2024", xlsxFormatSerialDateTime(45292.0, "d/m/yyyy"))
+        assertEquals("2024/1/1", xlsxFormatSerialDateTime(45292.0, "yyyy/m/d"))
+        assertEquals("01.01.24", xlsxFormatSerialDateTime(45292.0, "dd.mm.yy"))
+        assertEquals("01-Jan-2024", xlsxFormatSerialDateTime(45292.0, "dd-mmm-yyyy"))
+    }
+
+    @Test
     fun formatsPercentGroupedCurrencyAndPlainDecimals() {
         assertEquals("25.00%", xlsxFormatStyledNumber("0.25", "0.00%"))
         assertEquals("50.0%", xlsxFormatStyledNumber("0.5", "0.0%"))

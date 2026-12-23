@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.547.0 — 2026-12-23
+
+- XLSX简单纯日期通用格式：xlsxSimpleDatePattern仅 ymd+分隔/.-空格 时y→y m→M d→d，hasTime=false才走；覆盖d/m/yyyy→1/1/2024、yyyy/m/d→2024/1/1、dd.mm.yy→01.01.24、dd-mmm-yyyy→01-Jan-2024；m/d/yy h:mm保留精确；新增1测试4断言总135→136；真机DatePatterns四位cell dump正确+截图xlsx-date-only-patterns-1080；136单测/lint，ui-smoke16 PASS。
+
 ## v0.546.0 — 2026-12-23
 
 - 文件预览错误文案：FilePreviewErrors.describeFilePreviewError归一化JSON转义\/→/，workspace-file/not-found→文件不存在或已被移动、连接/timeout→无法连接DSH请检查连接后重试、permission→没有权限，其它原文；error Text用映射。修复首版漏escaped slash。新增4断言测试总134→135；真机错误node行[240,1227][840,1280]+截图file-preview-friendly-error-1080；恢复文件重试→正文+复制按钮；135单测/lint，ui-smoke16 PASS。

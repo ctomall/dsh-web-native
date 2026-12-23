@@ -6330,4 +6330,9 @@
 - 新增FilePreviewErrors.kt describeFilePreviewError：message.replace("\\/","/").lowercase；not-found→文件不存在或已被移动，failed connect/timeout→无法连接DSH请检查连接后重试，workspace-file+permission→没有读取该文件权限，其它原文。RightSidebarContent error Text用error.orEmpty()映射。
 - 首次真机仍旧JSON，因为测试用未转义slash，修正normalization并改escaped slash断言；新增FilePreviewErrorsTest 4断言总134→135。
 - 真机重复删文件流程：dump读取文件失败：文件不存在或已被移动 bounds[240,1227][840,1280]+重试[449,1266][639? actual1392]；截图file-preview-friendly-error-1080.png；重建文件点540,1329→4s PREVIEW RETRY CONTENT+复制文本；删probe重启ui-smoke16 PASS；135单测/assemble/lint。更新FILE-PREVIEW-RETRY/README/CHANGELOG；v0.546.0（versionCode 547）已发布：workflow run `51236187168` 成功；latest manifest 0.546.0（code 547，size 11968694，sha256 1bcfba70…）；bump。
+## 2026-12-23 · 第 436 轮（第 549 轮）— XLSX 简单纯日期自定义格式通用翻译（v0.547.0）
 
+### 本轮完成
+
+- 新增xlsxSimpleDatePattern(code)仅允许 yYmMdD/.-空格，y→y m→M d→d，hasTime=false时通用；m/d/yy h:mm保留精确；之前月名/斜杠结果不变。新增formatsSimpleDateOnlyPatternsThroughTranslatedJavaPattern 4断言 total135→136。
+- openpyxl DatePatterns自定义165 d/m/yyyy、166 yyyy/m/d、167 dd.mm.yy、168 dd-mmm-yyyy→install含改动debug右栏dump 1/1/2024 | 2024/1/1 | 01.01.24 | 01-Jan-2024；截图xlsx-date-only-patterns-1080.png；删probe重启OK；ui-smoke16 PASS；136单测/assemble/lint。更新XLSX-DATE-FORMATTING/README/CHANGELOG；v0.547.0（versionCode548）bump。

@@ -142,6 +142,22 @@ private fun xlsxFormatElapsedSerial(serial: Double, code: String, unit: Char): S
     }
 }
 
+private fun xlsxSimpleDatePattern(code: String): String? {
+    if (code.isEmpty() || code.any { it !in "yYmMdD/.- " }) return null
+    val out = StringBuilder()
+    for (ch in code) {
+        out.append(
+            when (ch) {
+                'y', 'Y' -> 'y'
+                'm', 'M' -> 'M'
+                'd', 'D' -> 'd'
+                else -> ch
+            },
+        )
+    }
+    return out.toString()
+}
+
 internal fun xlsxFormatSerialDateTime(serial: Double, formatCode: String?, date1904: Boolean = false): String? {
     if (serial.isNaN() || serial < 0.0 || serial >= 2_958_466.0) return null
     val code = formatCode.orEmpty()
@@ -160,12 +176,8 @@ internal fun xlsxFormatSerialDateTime(serial: Double, formatCode: String?, date1
     val base = if (days >= 60) LocalDate.of(1899, 12, 30) else LocalDate.of(1899, 12, 31)
     val dateTime = base.plusDays(days).atStartOfDay().plusNanos(millis * 1_000_000)
     val monthNamePattern = when {
-        code.equals("m/d/yy", ignoreCase = true) -> "M/d/yy"
         code.equals("m/d/yy h:mm", ignoreCase = true) -> "M/d/yy"
-        code.equals("d-mmm-yy", ignoreCase = true) -> "d-MMM-yy"
-        code.equals("d-mmm", ignoreCase = true) -> "d-MMM"
-        code.equals("mmm-yy", ignoreCase = true) -> "MMM-yy"
-        else -> null
+        else -> if (hasTime) null else xlsxSimpleDatePattern(code.trim())
     }
     val date = if (hasDate || (!hasTime && hasMonth)) {
         if (monthNamePattern != null) DateTimeFormatter.ofPattern(monthNamePattern, Locale.ENGLISH).format(dateTime)
