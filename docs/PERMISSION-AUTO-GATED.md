@@ -67,3 +67,12 @@
   4. 恢复后重启 App、`node tools\\ui-smoke.mjs`→16 PASS行/exit0；Host catalog 回3项、projection仍workspace-write，bundle enabled2。
 - 141单测、assembleDebug/lintDebug通过；本轮只改 ChatScreen 刷新逻辑，无新增截图（真实 auto 菜单截图沿用 v0.565 的 permission-auto-real-*）。
 - 限制：只在下一次打开权限菜单时刷新，菜单已打开时插件变化不会即时更新；没有常驻监听 catalog-changed；失败保留旧列表；不在 auto 下触发工具审查/allow-deny/token 验证。
+
+## v0.567.0 第 456 轮：权限菜单图标改回参考 regular(1px)，trigger 保持 medium(1.3px)
+
+- 核对参考 `PermissionSelect.tsx`：菜单项用 `PermissionIcon*Regular`，trigger 用 `PermissionIcon*Medium`；之前原生菜单复用 trigger 的1.3px图标，是近似。
+- `DshPermissionIcons` 新增四个 regular 变体（与参考同路径、strokeWidth=1，字面值由参考 `ICON_REGULAR_STROKE=1` 确认）：`readOnlyRegular`、`workspaceWriteRegular`、`fullAccessRegular`、`autoReviewRegular`；medium 四个保留1.3，trigger 继续 medium。
+- `ChatScreen.permissionIconFor(mode, regular: Boolean = false)` 按 `regular` 选1px/1.3px；PermissionTrigger 不传(medium不变)，PermissionMenu 行改传 `regular=true`。所有四种模式（包含 auto）都有 regular 变体，路径与参考 AutoReviewArtwork 相同，只是描边减细。
+- 真机（Host auto bundle 已禁用回到3项）安装 build→重启→点底部访问模式→dump `仅可查看 [258,1951][514,2004]`、`工作区内修改 [258,2040][477,2093]`、`完全权限 [258,2129][514,2182]`；read_image 查看截图确认三行菜单的盾/勾/笔形图标正常绘制：`docs/reference/android-screens/permission-menu-regular-icons-1080.png`。截图里仍可见之前 auto 测试在对话时间线留下的 Host 失败/成功记录，是历史会话内容，非当前 projection。
+- 重启后 `node tools\\ui-smoke.mjs`→16 PASS行/exit0；141单测、assembleDebug/lintDebug通过。无新增单测。
+- 限制：auto regular 与 auto medium 图标只编译通过；本轮 Host auto bundle 禁用，未再次真机显示 auto 行；之前 v0.565 real auto 截图是旧 medium 菜单图标，后续若再启用 auto 会使用 regular。描边按参考路径，但原生 Compose 与网页 SVG 渲染抗锯齿可能略有差别。

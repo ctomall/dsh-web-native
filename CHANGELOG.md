@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.567.0 — 2026-12-23
+
+- 权限菜单图标：DshPermissionIcons新增4个regular变体（stroke1，参考ICON_REGULAR_STROKE=1），permissionIconFor(mode,regular=false)选1px/1.3px；PermissionMenu使用regular(true)，PermissionTrigger保持medium。真机3项菜单dump正常+read_image截图permission-menu-regular-icons-1080确认形状绘制；auto regular编译未真机显示（Host auto bundle已禁用恢复3项）；ui-smoke16 PASS；141单测/lint。
+
 ## v0.566.0 — 2026-12-23
 
 - 权限目录打开时刷新：ChatScreen新增LaunchedEffect(ui.permissionMenuOpen,connection)，每次打开菜单重新读permissionPresets/catalog，成功更新permissionChoices、失败保留旧列表；插件页启用auto bundle后不重启进程/App打开菜单日志refresh on open 4项+UI自动审查/EXP；禁用后仍不重启打开菜单回3项无auto；重启后Host baseline3项/ui-smoke16 PASS；141单测/lint。

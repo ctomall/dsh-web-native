@@ -3430,11 +3430,11 @@ private fun PermissionTrigger(mode: PermissionMode, open: Boolean, onClick: () -
     }
 }
 
-private fun permissionIconFor(mode: PermissionMode): ImageVector = when (mode) {
-    PermissionMode.ReadOnly -> DshPermissionIcons.readOnlyMedium
-    PermissionMode.WorkspaceWrite -> DshPermissionIcons.workspaceWriteMedium
-    PermissionMode.FullAccess -> DshPermissionIcons.fullAccessMedium
-    PermissionMode.AutoReview -> DshPermissionIcons.autoReviewMedium
+private fun permissionIconFor(mode: PermissionMode, regular: Boolean = false): ImageVector = when (mode) {
+    PermissionMode.ReadOnly -> if (regular) DshPermissionIcons.readOnlyRegular else DshPermissionIcons.readOnlyMedium
+    PermissionMode.WorkspaceWrite -> if (regular) DshPermissionIcons.workspaceWriteRegular else DshPermissionIcons.workspaceWriteMedium
+    PermissionMode.FullAccess -> if (regular) DshPermissionIcons.fullAccessRegular else DshPermissionIcons.fullAccessMedium
+    PermissionMode.AutoReview -> if (regular) DshPermissionIcons.autoReviewRegular else DshPermissionIcons.autoReviewMedium
 }
 
 @Composable
@@ -3544,7 +3544,7 @@ private fun PermissionMenu(
                     .padding(horizontal = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                DshIcon(permissionIconFor(mode), DshColors.labelPrimary, Modifier.size(16.dp))
+                DshIcon(permissionIconFor(mode, regular = true), DshColors.labelPrimary, Modifier.size(16.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(
                     text = mode.label,

@@ -6450,3 +6450,9 @@
 
 - ChatScreen加LaunchedEffect(ui.permissionMenuOpen,connection)：菜单打开且connection非空时重新DshApiClient.permissionPresetValues；成功映射distinct更新permissionChoices，失败保留旧列表并日志；不常驻监听catalog-changed。
 - 真机不重启进程：初始重启日志catalog3；插件页启用auto bundle(enabled2→3)后返回聊天打开菜单→log refresh on open含auto visible4→dump四项+EXP；插件页禁用applied/enabled2后返回聊天打开菜单→log refresh on open3→dump3项无auto。恢复后重启ui-smoke16 PASS；141单测/assemble/lint。更新PERMISSION-AUTO-GATED/README/CHANGELOG；v0.566.0（versionCode 567）已发布：workflow run `51285673296` 成功；latest manifest 0.566.0（code 567，size 11968690，sha256 83231cf2…）；bump。
+## 2026-12-23 · 第 456 轮（第 569 轮）— 权限菜单 regular(1px)图标保真（v0.567.0）
+
+### 本轮完成
+
+- 参考PermissionSelect menu用Regular/trigger用Medium；DshPermissionIcons新增readOnly/workspaceWrite/fullAccess/autoReview四个regular（路径同参考，stroke1由artwork.ts常数确认）；medium保留1.3。ChatScreen permissionIconFor新增regular参数，PermissionMenu传regular=true，PermissionTrigger保持medium。
+- 真机baseline3项（Host auto bundle禁用）安装build→打开权限菜单dump3项正常+read_image截图permission-menu-regular-icons-1080确认图标绘制；重启ui-smoke16 PASS；141单测/assemble/lint。auto regular仅编译未真机显示。更新PERMISSION-AUTO-GATED/README/CHANGELOG；v0.567.0（versionCode568）bump。
