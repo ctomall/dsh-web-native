@@ -6396,3 +6396,8 @@
 
 - xlsxSimpleDatePattern支持\x literal、_x/*x跳过；新增appendXlsxDateLiteral统一单引号双写；新增xlsxTimeMarkerIndex跳过引号/转义/方括号定位时间标记，时间字面量中s不再误判。
 - 新增formatsEscapedDateLiteralsAndIgnoresQuotedTimeLetters 3断言 total139→140。真机openpyxl EscapedDates三格custom165 yyyy\\-mm\\-dd、166 yyyy-mm-dd_(、167 "Date's "yyyy-mm-dd h:mm→dump 2024-01-01 | 2024-01-01 | Date's 2024-01-01 15:04+截图xlsx-escaped-date-literals-1080；删probe重启ui-smoke16 PASS；140单测/assemble/lint。更新XLSX-DATE-FORMATTING/README/CHANGELOG；v0.557.0（versionCode 558）已发布：workflow run `51256923342` 成功；latest manifest 0.557.0（code 558，size 11968690，sha256 f520b457…）；bump。
+## 2026-12-23 · 第 447 轮（第 560 轮）— 大文本预览部分复制文案透明化（v0.558.0）
+
+### 本轮完成
+
+- WorkspaceFilePreview复制按钮/Toast按eof区分：eof true复制文本/已复制文件文本；eof false复制已加载/已复制已加载文本（还有更多未加载）。真机250行临时bigcopypreviewprobe首屏200行，dump按钮文本复制已加载+截图file-preview-copy-partial-1080.png；删probe重启；ui-smoke中间多次断言时序失败（read-image、left/right等），force-stop SystemUI等20s后最终16 PASS；140单测/assemble/lint。未在250行用例重复粘贴clipboard验证。更新FILE-PREVIEW-COPY/README/CHANGELOG；v0.558.0（versionCode559）bump。

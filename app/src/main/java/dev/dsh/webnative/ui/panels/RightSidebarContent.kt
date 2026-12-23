@@ -2312,12 +2312,21 @@ private fun WorkspaceFilePreview(
                         .clickable(role = Role.Button) {
                             val clipboard = previewContext.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                             clipboard.setPrimaryClip(ClipData.newPlainText("dsh-file-preview", loadedText))
-                            Toast.makeText(previewContext, "已复制文件文本", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(
+                                previewContext,
+                                if (eof) "已复制文件文本" else "已复制已加载文本（还有更多未加载）",
+                                Toast.LENGTH_SHORT,
+                            ).show()
                         }
                         .padding(horizontal = 8.dp),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text("复制文本", color = DshColors.labelSecondary, fontSize = 12.sp, lineHeight = 18.sp)
+                    Text(
+                        if (eof) "复制文本" else "复制已加载",
+                        color = DshColors.labelSecondary,
+                        fontSize = 12.sp,
+                        lineHeight = 18.sp,
+                    )
                 }
                 Spacer(Modifier.width(4.dp))
             }
