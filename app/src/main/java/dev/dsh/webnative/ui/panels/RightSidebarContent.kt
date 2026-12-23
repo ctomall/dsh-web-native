@@ -2340,7 +2340,12 @@ private fun WorkspaceFilePreview(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center,
             ) {
-                Text("读取文件失败：$error", color = DshColors.labelTertiary, fontSize = 13.sp, lineHeight = 20.sp)
+                Text(
+                    "读取文件失败：${describeFilePreviewError(error.orEmpty())}",
+                    color = DshColors.labelTertiary,
+                    fontSize = 13.sp,
+                    lineHeight = 20.sp,
+                )
                 Spacer(Modifier.height(4.dp))
                 Text(
                     "点此重试",

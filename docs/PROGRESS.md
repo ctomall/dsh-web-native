@@ -6323,3 +6323,11 @@
 
 - WorkspaceFilePreview error态改居中Column+点此重试Text clickable(role=Button){watchReload+=1}；有效连接时 LaunchedEffect 开头 loading=true/error=null（未连接分支直接error）。
 - 真机搜索临时previewretryprobe.txt→Host删文件→点开→error node读取文件失败 DSH workspace-file/not-found JSON，重试[449,1319][632,1445] clickable；截图file-preview-error-retry-1080.png；重建同内容文件点540,1382→4s dump PREVIEW RETRY CONTENT+复制文本，错误消失；删probe重启OK；ui-smoke16 PASS；134单测/assemble/lint。新增FILE-PREVIEW-RETRY.md+README链接；v0.545.0（versionCode 546）已发布：workflow run `51234333755` 成功；latest manifest 0.545.0（code 546，size 11968694，sha256 768627c6…）；bump。
+## 2026-12-23 · 第 435 轮（第 548 轮）— 文件预览错误文案友好化（v0.546.0）
+
+### 本轮完成
+
+- 新增FilePreviewErrors.kt describeFilePreviewError：message.replace("\\/","/").lowercase；not-found→文件不存在或已被移动，failed connect/timeout→无法连接DSH请检查连接后重试，workspace-file+permission→没有读取该文件权限，其它原文。RightSidebarContent error Text用error.orEmpty()映射。
+- 首次真机仍旧JSON，因为测试用未转义slash，修正normalization并改escaped slash断言；新增FilePreviewErrorsTest 4断言总134→135。
+- 真机重复删文件流程：dump读取文件失败：文件不存在或已被移动 bounds[240,1227][840,1280]+重试[449,1266][639? actual1392]；截图file-preview-friendly-error-1080.png；重建文件点540,1329→4s PREVIEW RETRY CONTENT+复制文本；删probe重启ui-smoke16 PASS；135单测/assemble/lint。更新FILE-PREVIEW-RETRY/README/CHANGELOG；v0.546.0（versionCode547）bump。
+
