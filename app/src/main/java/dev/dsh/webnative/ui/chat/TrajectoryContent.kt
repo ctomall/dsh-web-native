@@ -5,6 +5,7 @@ import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -178,7 +179,7 @@ fun TrajectoryContent(state: ChatUiState, modifier: Modifier = Modifier) {
                 modifier = Modifier
                     .height(28.dp)
                     .clip(RoundedCornerShape(8.dp))
-                    .clickable(role = Role.Button) { toolsOnly = !toolsOnly }
+                            .toggleable(value = toolsOnly, role = Role.Checkbox) { toolsOnly = it }
                     .padding(horizontal = 6.dp),
                 contentAlignment = Alignment.Center,
             ) {

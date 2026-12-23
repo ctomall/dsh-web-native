@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.584.0 — 2026-12-24
+
+- selected/checked语义：Automation筛选、RightSidebar终端筛选、文件预览tab从clickable(Role.Tab)改为selectable(selected=... Role.Tab)；Trajectory只看工具改toggleable(value=toolsOnly,Role.Checkbox)。新增相应import。真机dump automation selected=true节点；trajectory checkable=true checked=false clickable=true。146单测/assemble/lint；ROLE-AUDIT PASSED；隔夜Host停掉，重启隔离参考Host后ui-smoke16 PASS。
+
 ## v0.583.0 — 2026-12-23
 
 - 插件开关/勾选真实状态：PluginsContent 5个开关从.clickable(Role.Button)改foundation.selection.toggleable：安装后启用/保存精确版本→value+Role.Checkbox，RealPluginBundleRow/RealPluginRow/示例PluginRow→value+Role.Switch；新增toggleable import。真机插件页uiautomator checkable=true节点8个（前两项checked=true等）。146单测/assemble/lint，ROLE-AUDIT 168/8 PASSED，安装重启ui-smoke16 PASS；未实际点开关/未TalkBack。

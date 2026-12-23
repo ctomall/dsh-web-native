@@ -15,6 +15,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -266,7 +267,10 @@ fun RightSidebarContent(
                                     .height(26.dp)
                                     .clip(RoundedCornerShape(8.dp))
                                     .background(if (terminalFilter == index) DshColors.accent else DshColors.bgLayer3)
-                                    .clickable(role = Role.Tab) { terminalFilter = index }
+                                    .selectable(
+                                        selected = terminalFilter == index,
+                                        role = Role.Tab,
+                                    ) { terminalFilter = index }
                                     .padding(horizontal = 8.dp),
                                 contentAlignment = Alignment.Center,
                             ) {
@@ -2356,7 +2360,7 @@ private fun WorkspaceFilePreview(
                             .height(28.dp)
                             .clip(RoundedCornerShape(8.dp))
                             .background(if (active) DshColors.bgLayer2 else Color.Transparent)
-                            .clickable(role = Role.Tab) { onSelectTab(tab) }
+                            .selectable(selected = active, role = Role.Tab) { onSelectTab(tab) }
                             .padding(start = 8.dp, end = 4.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {

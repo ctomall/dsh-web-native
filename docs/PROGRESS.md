@@ -6552,3 +6552,9 @@
 
 - PluginsContent新增import selection.toggleable；5处switch/checkbox点击改toggleable：安装dialog enabled/saveExact→value+Role.Checkbox，RealPluginBundleRow bundle.enabled/RealPluginRow info.enabled/示例PluginRow isOn→value+Role.Switch；回调/禁用/视觉保持原逻辑。
 - 真机插件页dump出现8个checkable=true节点（bundle2个true，其余false，clickable=true，bounds见文档）；未实际toggle。146单测/assemble/lint；ROLE-AUDIT 176/168/8 PASSED；安装重启ui-smoke16 PASS。更新PLUGINS-SEMANTICS/README/CHANGELOG；v0.583.0（versionCode 584）已发布：workflow run `51318255291` 在 gh watch 初次查询遇到 API unexpected EOF，随后 `gh run view` 确认 status=completed conclusion=success attempt1；latest manifest 0.583.0（code 584，size 11968694，sha256 b5dfc00b…）；bump。
+## 2026-12-24 · 第 473 轮（第 586 轮）— 选择/勾选控件补selected/checked状态（v0.584.0）
+
+### 本轮完成
+
+- Automation筛选/RightSidebar终端筛选/文件预览tab改selectable(selected=…,Role.Tab)；Trajectory只看工具改toggleable(value=toolsOnly,Role.Checkbox)；新增selectable/toggleable import。仅状态语义不改行为。
+- 真机dump：automation selected=true节点bounds[53,321][217,447]；trajectory checkable=true clickable=true checked=false bounds[42,279][236,405]。146单测/assemble/lint；ROLE-AUDIT PASSED。隔夜Host53999消失导致EOF/smoke失败，重启隔离Host(DSH_HOME ref-home,web --no-open --port53999,pid36988)+force-stop app后ui-smoke16 PASS。新增SELECTED-STATE-SEMANTICS.md+README链接；v0.584.0（versionCode585）bump。

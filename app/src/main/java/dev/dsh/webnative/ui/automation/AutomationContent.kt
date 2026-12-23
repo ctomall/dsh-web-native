@@ -5,6 +5,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -243,7 +244,7 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                             .background(
                                 if (index == filterIndex) Color.White.copy(alpha = 0.08f) else Color.Transparent,
                             )
-                            .clickable(role = Role.Tab) { filterIndex = index }
+                            .selectable(selected = filterIndex == index, role = Role.Tab) { filterIndex = index }
                             .padding(horizontal = 10.dp),
                         contentAlignment = Alignment.Center,
                     ) {
