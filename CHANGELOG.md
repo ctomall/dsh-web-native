@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.583.0 — 2026-12-23
+
+- 插件开关/勾选真实状态：PluginsContent 5个开关从.clickable(Role.Button)改foundation.selection.toggleable：安装后启用/保存精确版本→value+Role.Checkbox，RealPluginBundleRow/RealPluginRow/示例PluginRow→value+Role.Switch；新增toggleable import。真机插件页uiautomator checkable=true节点8个（前两项checked=true等）。146单测/assemble/lint，ROLE-AUDIT 168/8 PASSED，安装重启ui-smoke16 PASS；未实际点开关/未TalkBack。
+
 ## v0.582.0 — 2026-12-23
 
 - 真实JSON mapper单测：app testImplementation加org.json:json:20231013；AutoReviewDenialTest新增3函数（总143→146）：root tool/result结构化denial映射+导出不泄漏raw、错code/非String reason降级、PTC inner dispatch及拒绝字段/顺序断言。仅测试依赖/代码，无app行为变更；146单测/assemble/lint；Host auto bundle仍禁，未造真实denial/截图。

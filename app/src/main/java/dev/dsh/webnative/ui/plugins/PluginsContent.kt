@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -720,7 +721,7 @@ private fun PluginInstallDialog(
             Row(
                 modifier = Modifier
                     .clip(RoundedCornerShape(8.dp))
-                    .clickable(role = Role.Button, enabled = !busy) { onEnabledChange(!enabled) }
+                    .toggleable(value = enabled, enabled = !busy, role = Role.Checkbox) { onEnabledChange(it) }
                     .padding(vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -747,7 +748,7 @@ private fun PluginInstallDialog(
             Row(
                 modifier = Modifier
                     .clip(RoundedCornerShape(8.dp))
-                    .clickable(role = Role.Button, enabled = !busy) { onSaveExactChange(!saveExact) }
+                    .toggleable(value = saveExact, enabled = !busy, role = Role.Checkbox) { onSaveExactChange(it) }
                     .padding(vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -969,7 +970,7 @@ private fun RealPluginBundleRow(
                 .height(20.dp)
                 .clip(RoundedCornerShape(999.dp))
                 .background(if (bundle.enabled) DshColors.buttonPrimaryFill else DshColors.borderL3)
-                .clickable(role = Role.Button, enabled = !pending) { onToggle?.invoke() },
+                .toggleable(value = bundle.enabled, enabled = !pending, role = Role.Switch) { onToggle?.invoke() },
             contentAlignment = if (bundle.enabled) Alignment.CenterEnd else Alignment.CenterStart,
         ) {
             if (pending) {
@@ -1098,7 +1099,7 @@ private fun RealPluginRow(
                 .height(20.dp)
                 .clip(RoundedCornerShape(999.dp))
                 .background(if (info.enabled) DshColors.buttonPrimaryFill else DshColors.borderL3)
-                .clickable(role = Role.Button, enabled = !pending && !readOnly) { onToggle?.invoke() },
+                .toggleable(value = info.enabled, enabled = !pending && !readOnly, role = Role.Switch) { onToggle?.invoke() },
             contentAlignment = if (info.enabled) Alignment.CenterEnd else Alignment.CenterStart,
         ) {
             if (pending) {
@@ -1236,7 +1237,7 @@ private fun PluginRow(item: PluginEntry, isOn: Boolean, onToggle: () -> Unit) {
                     .height(20.dp)
                     .clip(RoundedCornerShape(999.dp))
             .background(if (isOn) DshColors.buttonPrimaryFill else DshColors.borderL3)
-                    .clickable(role = Role.Button, onClick = onToggle),
+                    .toggleable(value = isOn, role = Role.Switch) { onToggle() },
                 contentAlignment = if (isOn) Alignment.CenterEnd else Alignment.CenterStart,
             ) {
                 Box(

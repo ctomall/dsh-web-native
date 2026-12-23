@@ -6546,3 +6546,9 @@
 
 - app build.gradle.kts testImplementation("org.json:json:20231013")（仅JVM测试，不进APK）；AutoReviewDenialTest新增3测试函数总143→146：root tool/result message isError+data.error reason换行/raw不泄漏、错code与number42 reason降级、PTC tool/ptc-dispatch inner args/content/error映射及root/inner顺序。Gradle解析依赖成功，mvn真实JSON无stub异常。
 - 仅测试依赖/测试代码；146单测/assemble/lint。Host auto bundle仍禁用，无真实denial/截图。更新AUTO-REVIEW-DENIAL/README/CHANGELOG；v0.582.0（versionCode 583）已发布：workflow run `51316498011` 成功；latest manifest 0.582.0（code 583，size 11968694，sha256 5c14d1d5…）；bump。
+## 2026-12-23 · 第 472 轮（第 585 轮）— 插件开关/勾选改toggleable+checked状态（v0.583.0）
+
+### 本轮完成
+
+- PluginsContent新增import selection.toggleable；5处switch/checkbox点击改toggleable：安装dialog enabled/saveExact→value+Role.Checkbox，RealPluginBundleRow bundle.enabled/RealPluginRow info.enabled/示例PluginRow isOn→value+Role.Switch；回调/禁用/视觉保持原逻辑。
+- 真机插件页dump出现8个checkable=true节点（bundle2个true，其余false，clickable=true，bounds见文档）；未实际toggle。146单测/assemble/lint；ROLE-AUDIT 176/168/8 PASSED；安装重启ui-smoke16 PASS。更新PLUGINS-SEMANTICS/README/CHANGELOG；v0.583.0（versionCode584）bump。
