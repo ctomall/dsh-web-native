@@ -25,6 +25,10 @@ jobs:
           fi
           echo "Releasing DSH Web Native v${VERSION}"
 
+      - name: Audit clickable role semantics
+        shell: bash
+        run: node tools/clickable-roles-audit.mjs
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:

@@ -6523,3 +6523,9 @@
 
 - ChatScreen原37行非import clickable仅9带role，本轮给28个真正操作补Role.Button。最终35/37带role；保留2个弹层scrim无role（1366 scrimInteraction、1493弹层菜单遮罩）。覆盖加载更早/附件菜单/打开右侧栏/@插入/消息复制/发送/附件/待发移除/slash和@候选/GoalAction/编辑目标与清目标Dialog/ConnectionDialog/ProcessSummary展开/分支/详情复制关闭/添加工作区取消确认等。
 - 143单测/assemble/lint；安装debug重启ui-smoke16 PASS；uiautomator不暴露Role未TalkBack。更新CHAT-BUTTON-SEMANTICS/README/CHANGELOG；v0.578.0（versionCode 579）已发布：workflow run `51311651641` 成功；latest manifest 0.578.0（code 579，size 11968694，sha256 26e812db…）；bump。
+## 2026-12-23 · 第 468 轮（第 581 轮）— Clickable role源码审计守卫（v0.579.0）
+
+### 本轮完成
+
+- 新增tools/clickable-roles-audit.mjs：扫ui/**/*.kt所有.clickable（非import）看6行窗口是否Role.；明确允许8个scrim/noop（Chat2 scrim、Sidebar swallow、Settings4遮罩close+1.noop）。实际输出CLICKABLE-ROLES total=166 withRole=158 intentional=8 PASSED exit0。
+- 加入.github/workflows/release.yml在tag check后/JDK前运行node audit；本次tag发布CI验证该步骤。无app代码/UI行为变化；143单测/assemble/lint。更新CLICKABLE-ROLES-AUDIT/README/CHANGELOG；v0.579.0（versionCode580）bump。

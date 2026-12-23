@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.579.0 — 2026-12-23
+
+- Clickable role审计守卫：新增tools/clickable-roles-audit.mjs扫描app ui所有.clickable（排除import，向后看6行找Role.），只允许8个明确scrim/noop例外；输出166 total/158 withRole/8 intentional，PASSED exit0。加入.github/workflows/release.yml tag检查后、JDK前的Audit clickable role semantics步骤；纯工具/CI/文档，无app代码；143单测/assemble/lint不变。
+
 ## v0.578.0 — 2026-12-23
 
 - ChatScreen余下操作补Button语义：最终35/37个非import clickable行带Role.Button，补加载更早/附件菜单/右栏打开/@插入/消息复制/发送/附件/待发项移除/slash与@选择/GoalAction/编辑目标取消保存/清目标确认/ConnectionDialog取消提交/摘要展开/分支/详情复制关闭/添加工作区取消确认等；仅2个menu scrim（permission/model等与composer弹层）保留无role。143单测/assemble/lint；安装重启ui-smoke16 PASS。
