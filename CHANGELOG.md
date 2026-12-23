@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.548.0 — 2026-12-23
+
+- XLSX日期时间通用日期部分：时间标志h/H/s/S或AM/PM之前trim→xlsxSimpleDatePattern；d/m/yyyy h:mm→1/1/2024 15:04；dd.mm.yy hh:mm:ss→01.01.24 15:04:05；d/m/yyyy h:mm AM/PM→1/1/2024 3:04 PM；新增1测试3断言总136→137；真机DateTimes三格dump一致+截图xlsx-date-time-patterns-1080；删probe重启ui-smoke16 PASS；137单测/lint。
+
 ## v0.547.0 — 2026-12-23
 
 - XLSX简单纯日期通用格式：xlsxSimpleDatePattern仅 ymd+分隔/.-空格 时y→y m→M d→d，hasTime=false才走；覆盖d/m/yyyy→1/1/2024、yyyy/m/d→2024/1/1、dd.mm.yy→01.01.24、dd-mmm-yyyy→01-Jan-2024；m/d/yy h:mm保留精确；新增1测试4断言总135→136；真机DatePatterns四位cell dump正确+截图xlsx-date-only-patterns-1080；136单测/lint，ui-smoke16 PASS。

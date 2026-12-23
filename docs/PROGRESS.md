@@ -6336,3 +6336,9 @@
 
 - 新增xlsxSimpleDatePattern(code)仅允许 yYmMdD/.-空格，y→y m→M d→d，hasTime=false时通用；m/d/yy h:mm保留精确；之前月名/斜杠结果不变。新增formatsSimpleDateOnlyPatternsThroughTranslatedJavaPattern 4断言 total135→136。
 - openpyxl DatePatterns自定义165 d/m/yyyy、166 yyyy/m/d、167 dd.mm.yy、168 dd-mmm-yyyy→install含改动debug右栏dump 1/1/2024 | 2024/1/1 | 01.01.24 | 01-Jan-2024；截图xlsx-date-only-patterns-1080.png；删probe重启OK；ui-smoke16 PASS；136单测/assemble/lint。更新XLSX-DATE-FORMATTING/README/CHANGELOG；v0.547.0（versionCode 548）已发布：workflow run `51237977455` 成功；latest manifest 0.547.0（code 548，size 11968690，sha256 cd739dfc…）；bump。
+## 2026-12-23 · 第 437 轮（第 550 轮）— XLSX 简单日期+时间通用日期部分（v0.548.0）
+
+### 本轮完成
+
+- xlsxFormatSerialDateTime 取Regex h/H/s/S|AM/PM最早index前trim交xlsxSimpleDatePattern；hasTime的日期部分支持d/m/yyyy h:mm等；时间原规则；带引号/标记回退ISO。新增formatsSimpleDateWithTimePatterns 3断言 total136→137。
+- openpyxl DateTimes(2024-01-01 15:04:05) custom165 d/m/yyyy h:mm、166 dd.mm.yy hh:mm:ss、167 d/m/yyyy h:mm AM/PM→install含改动debug右栏dump 1/1/2024 15:04 | 01.01.24 15:04:05 | 1/1/2024 3:04 PM；截图xlsx-date-time-patterns-1080.png；删probe重启OK；ui-smoke16 PASS；137单测/assemble/lint。更新XLSX-DATE-FORMATTING/README/CHANGELOG；v0.548.0（versionCode549）bump。

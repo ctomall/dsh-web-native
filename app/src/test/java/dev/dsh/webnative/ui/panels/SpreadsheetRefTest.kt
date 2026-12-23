@@ -109,6 +109,13 @@ class SpreadsheetRefTest {
     }
 
     @Test
+    fun formatsSimpleDateWithTimePatterns() {
+        assertEquals("1/1/2024 15:04", xlsxFormatSerialDateTime(45292.62783564815, "d/m/yyyy h:mm"))
+        assertEquals("01.01.24 15:04:05", xlsxFormatSerialDateTime(45292.62783564815, "dd.mm.yy hh:mm:ss"))
+        assertEquals("1/1/2024 3:04 PM", xlsxFormatSerialDateTime(45292.62783564815, "d/m/yyyy h:mm AM/PM"))
+    }
+
+    @Test
     fun formatsPercentGroupedCurrencyAndPlainDecimals() {
         assertEquals("25.00%", xlsxFormatStyledNumber("0.25", "0.00%"))
         assertEquals("50.0%", xlsxFormatStyledNumber("0.5", "0.0%"))

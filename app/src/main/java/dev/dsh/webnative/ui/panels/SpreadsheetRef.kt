@@ -175,10 +175,9 @@ internal fun xlsxFormatSerialDateTime(serial: Double, formatCode: String?, date1
     val millis = ((adjusted - days.toDouble()) * 86_400_000.0).roundToLong()
     val base = if (days >= 60) LocalDate.of(1899, 12, 30) else LocalDate.of(1899, 12, 31)
     val dateTime = base.plusDays(days).atStartOfDay().plusNanos(millis * 1_000_000)
-    val monthNamePattern = when {
-        code.equals("m/d/yy h:mm", ignoreCase = true) -> "M/d/yy"
-        else -> if (hasTime) null else xlsxSimpleDatePattern(code.trim())
-    }
+    val timeMarker = Regex("[hHsS]|AM/PM", RegexOption.IGNORE_CASE).find(code)?.range?.first ?: code.length
+    val datePartCode = if (hasTime) code.substring(0, timeMarker).trim() else code.trim()
+    val monthNamePattern = xlsxSimpleDatePattern(datePartCode)
     val date = if (hasDate || (!hasTime && hasMonth)) {
         if (monthNamePattern != null) DateTimeFormatter.ofPattern(monthNamePattern, Locale.ENGLISH).format(dateTime)
         else dateTime.toLocalDate().toString()

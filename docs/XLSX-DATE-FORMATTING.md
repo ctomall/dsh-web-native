@@ -72,3 +72,18 @@
   `—— 工作表 DatePatterns ——\n1/1/2024 | 2024/1/1 | 01.01.24 | 01-Jan-2024`
   截图 `docs/reference/android-screens/xlsx-date-only-patterns-1080.png`；删 Host probe（exists_after=False）重启OK；136单测/assembleDebug/lintDebug通过；`node tools\\ui-smoke.mjs`→16 PASS行/exit0。
 - 限制：仅纯日期、受限字符集；不处理带引号/转义/区域性标记（如 `[$-F800]`）的格式、带星号填充、`e`/`g`/`b1`、周次/季度等；带时间但仍非支持的复杂日期部分仍走近似（date ISO + time）；仍无完整 Excel number-format 引擎。
+## v0.548.0 第 437 轮：简单纯日期+时间的通用日期部分（d/m/yyyy h:mm 等）
+
+- 之前通用翻译仅 `hasTime=false` 的纯日期；有时间的自定义日期如 `d/m/yyyy h:mm` 仍只输出 ISO 日期+时间。本轮 `xlsxFormatSerialDateTime`：
+  - 找最早的时间标志（`[hHsS]` 或 `AM/PM`，忽略大小写）作为时间部分起点；取其前的文本 trim 后交给 `xlsxSimpleDatePattern`，得到日期部分 Java pattern（如 d/M/yyyy、dd.MM.yy、d/M/yyyy）；
+  - hasTime 的日期部分不再只支持精确 `m/d/yy h:mm`；时间仍按既有规则（`h/hh`、`mm`、`ss`、AM/PM 12小时）拼接；hasTime=false 完全同 v0.547；
+  - 带引号/转义/区域标记的日期部分 `xlsxSimpleDatePattern` 返回 null，仍回退 ISO 日期；纯时间格式无日期部分则 date null，只输出 time。
+- 单测新增 `formatsSimpleDateWithTimePatterns`：
+  - `d/m/yyyy h:mm` → `1/1/2024 15:04`
+  - `dd.mm.yy hh:mm:ss` → `01.01.24 15:04:05`
+  - `d/m/yyyy h:mm AM/PM` → `1/1/2024 3:04 PM`
+  **总测试函数136→137**。
+- 真机：openpyxl DateTimes 一行 datetime(2024,1,1,15,4,5) 三格 custom formats：numFmt165 `d/m/yyyy h:mm`、166 `dd.mm.yy hh:mm:ss`、167 `d/m/yyyy h:mm AM/PM` →安装 build→右栏 dump：
+  `—— 工作表 DateTimes ——\n1/1/2024 15:04 | 01.01.24 15:04:05 | 1/1/2024 3:04 PM`
+  截图 `docs/reference/android-screens/xlsx-date-time-patterns-1080.png`；删 Host probe（exists_after=False）重启OK；137单测/assembleDebug/lintDebug通过；`node tools\\ui-smoke.mjs`→16 PASS行/exit0。
+- 限制：日期部分仍仅 ymd 与 `/ . - space` 的简单字符集；带时间但日期含引号/区域标记/星期等仍近似；时间精度到秒，亚秒舍入沿用既有 roundToLong millis 行为；仍无完整格式引擎。
