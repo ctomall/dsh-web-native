@@ -24,9 +24,9 @@
 1. `gap-settings`：快捷键真正编辑、账号成功导入/登录 UI、可编辑提供商/高级设置、多语言、完整预设编辑器、auto 权限、账号成功路径未验。
 2. `gap-files`：xls 旧格式（v0.536 已支持 XML Spreadsheet 2003 文本并给 OLE/BIFF 回退提示，真BIFF仍未解析）；office 样式/图片/合并/嵌套表；XLSX 区域化数字/月名等完整格式；ODS 本地化；TIFF JPEG/CMYK/多页/HDR/异形 predictor；DOCX 批注锚点/注释仅文本展示、无完整版面/可点击。
 3. `gap-terminal`：完整 VT、复杂 ZWJ grapheme 簇宽、pending-wrap 精细光标、设备应答、真机 ANSI；v0.523 已修 CSI C/G/H/f 宽度约束与空格填充；v0.527 支持 ESC7/8 DECSC/DECRC、v0.528 支持 ESC D/E IND/NEL、v0.527 ESC7/8 DECSC/DECRC、v0.528 ESC D/E IND/NEL、v0.529 ESC M RI、v0.531 ESC c RIS（终端相关测试共13断言）；v0.538 已真机实屏验证 ESC c/E、CSI C、ESC7/8、ESC D；v0.539 修 ESC M 顶行 RI 保留旧行并真机实屏验 TOP/R0/R1/R2/MREADY（截图terminal-ansi-reverse-index-1080）。
-4. `accept-screens` 已补：v0.544 真机断开 adb reverse 的错误态截图 offline-session-error-retry-1080（加载会话失败：Failed to connect… + 点此重试 Role.Button），恢复 reverse 点击后回 OK；其它错误码/流断线未测。`n4. `gap-motion`：动效、多尺寸、无障碍/自动化验收；录屏覆盖不全。
+4. `gap-motion`：动效、多尺寸、无障碍/自动化验收；录屏覆盖不全。
 5. `gap-tools`：每类工具专用卡、终端/搜索专用视图、diff 高亮仅 helper 单测。
-6. `accept-screens`：错误态/无障碍/更多 UI 自动化、最新页面暗色/小屏/font1.3 矩阵。
+6. `accept-screens`：错误态/无障碍/更多 UI 自动化、最新页面暗色/小屏/font1.3 矩阵。已补 v0.544 真机断开 adb reverse 的错误态截图 offline-session-error-retry-1080（加载会话失败：Failed to connect… + 点此重试 Role.Button），恢复 reverse 点击后回 OK；其它错误码/流断线未测。
 7. `accept-motion`：正常时长/easing、菜单 fade 未量。
 8. `gap-plugins`：Host pnpm 停止/回滚保证、请求级进度/取消后的服务端语义、approvedBuilds 受限真机、文件选择器。
 
