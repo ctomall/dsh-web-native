@@ -6298,4 +6298,4 @@
 ### 本轮完成
 
 - xlsxFormatSerialDateTime monthNamePattern新增精确m/d/yy→M/d/yy、m/d/yy h:mm→M/d/yy日期；内置14/22及同串custom。新增formatsBuiltinSlashDateAndDateTime 2断言 total133→134。
-- openpyxl Dates A1 date m/d/yy→自定义numFmtId165、B1 2024-01-01 15:04 m/d/yy h:mm→numFmtId22→install含改动debug右栏dump 1/1/24 | 1/1/24 15:04；截图xlsx-slash-dates-1080.png；删probe重启OK；首次ui-smoke left-sidebar transient失败重跑全16 PASS；134单测/assemble/lint。更新XLSX-DATE-FORMATTING/README/CHANGELOG；v0.541.0（versionCode542）bump。
+- openpyxl Dates A1 date m/d/yy→自定义numFmtId165、B1 2024-01-01 15:04 m/d/yy h:mm→numFmtId22→install含改动debug右栏dump 1/1/24 | 1/1/24 15:04；截图xlsx-slash-dates-1080.png；删probe重启OK；首次ui-smoke left-sidebar transient失败重跑全16 PASS；134单测/assemble/lint。更新XLSX-DATE-FORMATTING/README/CHANGELOG；v0.541.0（versionCode 542）已发布：workflow run `51226248462` 成功；latest manifest 0.541.0（code 542，size 11952310，sha256 3626aa12…）；bump。
