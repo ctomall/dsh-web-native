@@ -2002,7 +2002,7 @@ private fun HeroWorkspaceRow(state: ChatUiState, onStateChange: (ChatUiState) ->
 @Composable
 private fun HeroSelect(icon: ImageVector, label: String, onClick: () -> Unit = {}) {
     Row(
-        modifier = Modifier.height(28.dp).clip(RoundedCornerShape(8.dp)).clickable(onClick = onClick),
+        modifier = Modifier.height(28.dp).clip(RoundedCornerShape(8.dp)).clickable(role = Role.Button, onClick = onClick),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Spacer(Modifier.width(8.dp))
@@ -2207,7 +2207,7 @@ private fun HeaderAction(
     onClick: () -> Unit = {},
 ) {
     Box(
-        modifier = Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable(onClick = onClick),
+        modifier = Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         DshIcon(icon, DshColors.labelSecondary, Modifier.size(16.dp), contentDescription, flip)
@@ -2217,7 +2217,7 @@ private fun HeaderAction(
 @Composable
 internal fun SidebarOpener(modifier: Modifier, onClick: () -> Unit = {}) {
     Box(
-        modifier = modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable(onClick = onClick),
+        modifier = modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         DshIcon(DshIcons.panelLeftOutlineRegular, DshColors.labelSecondary, Modifier.size(16.dp), "打开侧边栏")
@@ -2610,7 +2610,7 @@ private fun ToolCallDetailCard(detail: ToolCallDetail, connection: DshConnection
                 color = DshColors.accent,
                 fontSize = 11.sp,
                 lineHeight = 16.sp,
-                modifier = Modifier.clickable { expanded = !expanded }.padding(horizontal = 4.dp),
+                modifier = Modifier.clickable(role = Role.Button) { expanded = !expanded }.padding(horizontal = 4.dp),
             )
         }
         Spacer(Modifier.height(4.dp))
@@ -3442,7 +3442,7 @@ private fun PermissionTrigger(mode: PermissionMode, open: Boolean, onClick: () -
             .width(50.dp)
             .height(28.dp)
             .clip(RoundedCornerShape(8.dp))
-            .clickable(onClick = onClick),
+            .clickable(role = Role.Button, onClick = onClick),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         DshIcon(
@@ -3476,7 +3476,7 @@ private fun ModelTrigger(selectedModel: String?, open: Boolean, onClick: () -> U
             .height(28.dp)
             .clip(shape)
             .then(if (open) Modifier.border(2.dp, DshColors.accent, shape) else Modifier)
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(start = 8.dp, end = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -4056,7 +4056,7 @@ private fun MoreMenuRow(
             .fillMaxWidth()
             .height(34.dp)
             .clip(RoundedCornerShape(12.dp))
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -4124,7 +4124,7 @@ private fun AccountMenuRow(label: String, onClick: () -> Unit) {
             .fillMaxWidth()
             .height(40.dp)
             .clip(RoundedCornerShape(10.dp))
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 8.dp),
         contentAlignment = Alignment.CenterStart,
     ) {
