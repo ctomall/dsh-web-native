@@ -6262,4 +6262,4 @@
 ### 本轮完成
 
 - ODF非spreadsheet分支新增frameDepth/frameTitle/frameDescription/altText；START frame清状态，frame内title/desc TEXT收集，END保存，END frame desc优先title空回退并加入odfImageDescriptions；超链接后追加——图片说明——。
-- 手工最小ODT Image below./After image.+两个frame（desc+title、仅title）→install含改动debug右栏dump正文+两条说明（Example ODF image description、Fallback only title）；截图odt-image-descriptions-1080.png；删probe重启OK；133单测/assemble/lint；ui-smoke16 PASS。新增ODT-IMAGE-DESCRIPTIONS.md+README链接；v0.535.0（versionCode536）bump。
+- 手工最小ODT Image below./After image.+两个frame（desc+title、仅title）→install含改动debug右栏dump正文+两条说明（Example ODF image description、Fallback only title）；截图odt-image-descriptions-1080.png；删probe重启OK；133单测/assemble/lint；ui-smoke16 PASS。新增ODT-IMAGE-DESCRIPTIONS.md+README链接；v0.535.0（versionCode 536）已发布：workflow run `51213485926` 成功；latest manifest 0.535.0（code 536，size 11952306，sha256 d1dbf425…）；bump。
