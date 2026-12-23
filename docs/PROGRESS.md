@@ -6246,3 +6246,9 @@
 
 - tools/ui-smoke.mjs新增sleepSync；dump()改为最多3次尝试：首错未设DSH_SMOKE_NO_UIAUTO_HEAL=1则adb shell am force-stop com.android.systemui并同步等12s；第二错等2.4s；三错再throw。正常路径无额外等待/16断言不变。
 - node --check exit0；稳定模拟器运行ui-smoke→16 PASS行/exit0；133单测/assemble/lint本轮未变更。未故意模拟失败验证heal分支。新增UI-SMOKE-RETRY.md+README链接；v0.532.0（versionCode 533）已发布：workflow run `51207763558` 成功；latest manifest 0.532.0（code 533，size 11952310，sha256 ef76a92e…）；bump。
+## 2026-12-23 · 第 422 轮（第 535 轮）— DOCX 图片替代文字预览（v0.533.0）
+
+### 本轮完成
+
+- DOCX主parser新增documentImageDescriptions；START docPr取descr空白回退title；正文/超链接后追加——图片说明——逐行，后接原批注/页眉/脚注。
+- Pillow24x24 PNG+python-docx add_picture docPr.set descr Example image description→install含改动debug右栏dump Image below./After image./——图片说明——Example image description；截图docx-image-descriptions-1080.png；删probe/临时png重启OK；ui-smoke16 PASS；133单测/assemble/lint。新增DOCX-IMAGE-DESCRIPTIONS.md+README链接；v0.533.0（versionCode534）bump。

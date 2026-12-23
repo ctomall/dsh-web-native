@@ -805,6 +805,7 @@ private fun WorkspaceFilePreview(
                 parser.setInput(ByteArrayInputStream(documentBytes), "UTF-8")
                 val extracted = StringBuilder()
                 val documentHyperlinks = mutableListOf<Pair<String, String>>()
+                val documentImageDescriptions = mutableListOf<String>()
                 val documentHyperlinkTargets = mutableMapOf<String, String>()
                 if (documentRelsBytes != null) {
                     try {
@@ -891,6 +892,12 @@ private fun WorkspaceFilePreview(
                                     else extracted.append(marker)
                                 }
                             }
+                            "docPr" -> {
+                                val description = parser.getAttributeValue(null, "descr")
+                                    ?.takeIf { it.isNotBlank() }
+                                    ?: parser.getAttributeValue(null, "title")?.takeIf { it.isNotBlank() }
+                                if (description != null) documentImageDescriptions.add(description)
+                            }
                             "tab" -> {
                                 if (tableDepth == 1 && cellText != null) cellText?.append('\t') else extracted.append('\t')
                                 hyperlinkText?.append('\t')
@@ -940,6 +947,14 @@ private fun WorkspaceFilePreview(
                     extracted.append(base).append("\n\n—— 超链接 ——\n")
                     documentHyperlinks.forEach { (text, target) ->
                         extracted.append(text).append("：").append(target).append('\n')
+                    }
+                }
+                if (documentImageDescriptions.isNotEmpty()) {
+                    val base = extracted.toString().trimEnd('\n')
+                    extracted.setLength(0)
+                    extracted.append(base).append("\n\n—— 图片说明 ——\n")
+                    documentImageDescriptions.forEach { description ->
+                        extracted.append(description).append('\n')
                     }
                 }
                 if (commentsBytes != null) {

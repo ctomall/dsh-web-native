@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.533.0 — 2026-12-23
+
+- DOCX图片说明：主parser START docPr读descr或title非空加入documentImageDescriptions，正文/超链接后追加——图片说明——每行；真机python-docx+PNG descr Example image description→dump正文+说明区+截图docx-image-descriptions-1080；删probe重启ui-smoke16 PASS；133单测/lint。
+
 ## v0.532.0 — 2026-12-23
 
 - UI smoke UiAutomation瞬态重试：dump()最多3次，首错可force-stop SystemUI+等12s，可DSH_SMOKE_NO_UIAUTO_HEAL=1禁用；node --check过；稳定模拟器ui-smoke16 PASS，正常路径无额外等待；133单测不变。
