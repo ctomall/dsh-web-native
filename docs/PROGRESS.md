@@ -6311,3 +6311,9 @@
 
 - XLSX ZIP新增drawingParts收集xl/drawings/drawing*.xml；逐个XmlPullParser，pic深度内cNvPr取descr空白回退title；坏drawing局部catch；批注后loadedText前追加——图片说明——。
 - 真机openpyxl图片到Drawings A3/A1 text → drawing1 default ns cNvPr descr Picture，重写zip改Example XLSX image→install含改动debug右栏dump工作表Drawings Picture below.+——图片说明——Example XLSX image，复制文本按钮仍在；截图xlsx-image-descriptions-1080.png；删probe/临时png重启OK；134单测/assemble/lint；ui-smoke16 PASS。新增XLSX-IMAGE-DESCRIPTIONS.md+README链接；v0.543.0（versionCode 544）已发布：workflow run `51230029989` 成功；latest manifest 0.543.0（code 544，size 11952310，sha256 cbc507c9…）；bump。
+## 2026-12-23 · 第 433 轮（第 546 轮）— 离线会话错误态与重试恢复验收（v0.544.0）
+
+### 本轮完成
+
+- remove adb reverse tcp:53999→force-stop重启debug15s→dump加载会话失败：Failed to connect to /127.0.0.1:53999；点此重试矩形[440,512][623,638] clickable=true enabled=true；未崩溃；截图offline-session-error-retry-1080.png。
+- ChatScreen history error态点此重试Text clickable新增role=Role.Button（回调/视觉不变）；重建安装后再次离线dump节点clickable true；恢复reverse tap531,575→5s dump OK/错误消失；ui-smoke16 PASS；134单测/assemble/lint。新增OFFLINE-ERROR-RECOVERY.md+README链接；v0.544.0（versionCode545）bump。

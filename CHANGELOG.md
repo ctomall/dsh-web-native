@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.544.0 — 2026-12-23
+
+- 离线错误态验收：remove adb reverse→重启dump 加载会话失败：Failed to connect to /127.0.0.1:53999 +点此重试[440,512][623,638] clickable；截图offline-session-error-retry-1080；重试Text clickable加Role.Button；恢复reverse点531,575→OK+ui-smoke16 PASS；134单测/lint。
+
 ## v0.543.0 — 2026-12-23
 
 - XLSX图片说明：ZIP收集xl/drawings/drawing*.xml，pic深度内cNvPr取descr/title，批注后loadedText前追加——图片说明——Example XLSX image；真机openpyxl图片并patch drawing1 cNvPr descr→dump正确+截图xlsx-image-descriptions-1080，复制文本按钮仍在；删probe重启ui-smoke16 PASS；134单测/lint。

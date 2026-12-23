@@ -1082,7 +1082,7 @@ fun ChatScreen(
                                 lineHeight = 20.sp,
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(6.dp))
-                                    .clickable {
+                                    .clickable(role = Role.Button) {
                                         ui = ui.copy(historyLoading = true, historyError = null)
                                         refreshToken += 1
                                         sessionListToken += 1
