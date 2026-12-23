@@ -6517,3 +6517,9 @@
 
 - TrajectoryContent全部4个非import clickable改Role.Button；新增Role import：toolsOnly筛选、轨迹行onClick、复制detail、关闭detail；仅语义不改行为。
 - 143单测/assemble/lint；安装debug重启ui-smoke16 PASS（轨迹/详情断言）。uiautomator不暴露Role，未TalkBack。新增TRAJECTORY-SEMANTICS.md+README链接；v0.577.0（versionCode 578）已发布：workflow run `51309818258` 成功；latest manifest 0.577.0（code 578，size 11968690，sha256 40f93971…）；bump。
+## 2026-12-23 · 第 467 轮（第 580 轮）— ChatScreen余下操作补Button语义（v0.578.0）
+
+### 本轮完成
+
+- ChatScreen原37行非import clickable仅9带role，本轮给28个真正操作补Role.Button。最终35/37带role；保留2个弹层scrim无role（1366 scrimInteraction、1493弹层菜单遮罩）。覆盖加载更早/附件菜单/打开右侧栏/@插入/消息复制/发送/附件/待发移除/slash和@候选/GoalAction/编辑目标与清目标Dialog/ConnectionDialog/ProcessSummary展开/分支/详情复制关闭/添加工作区取消确认等。
+- 143单测/assemble/lint；安装debug重启ui-smoke16 PASS；uiautomator不暴露Role未TalkBack。更新CHAT-BUTTON-SEMANTICS/README/CHANGELOG；v0.578.0（versionCode579）bump。

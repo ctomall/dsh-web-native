@@ -1,4 +1,4 @@
-@file:Suppress("unused")
+﻿@file:Suppress("unused")
 
 package dev.dsh.webnative.ui.chat
 
@@ -1075,7 +1075,7 @@ fun ChatScreen(
                                 lineHeight = 20.sp,
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(8.dp))
-                                    .clickable(enabled = !loadingEarlier, onClick = loadEarlier)
+                                    .clickable(role = Role.Button, enabled = !loadingEarlier, onClick = loadEarlier)
                                     .padding(horizontal = 8.dp, vertical = 6.dp),
                             )
                         }
@@ -1664,7 +1664,7 @@ PermissionMenu(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(12.dp))
-                                .clickable {
+                                .clickable(role = Role.Button) {
                                     attachMenuOpen = false
                                     when (label) {
                                         "添加附件（选择文件）" -> if (!uploadBusy) uploadFilePicker.launch("*/*")
@@ -1819,7 +1819,7 @@ private fun ConnectionDialog(
                     modifier = Modifier
                         .height(36.dp)
                         .clip(RoundedCornerShape(10.dp))
-                        .clickable(enabled = !busy, onClick = onDismiss)
+                        .clickable(role = Role.Button, enabled = !busy, onClick = onDismiss)
                         .padding(horizontal = 12.dp),
                     contentAlignment = Alignment.Center,
                 ) {
@@ -1831,7 +1831,7 @@ private fun ConnectionDialog(
                         .height(36.dp)
                         .clip(RoundedCornerShape(10.dp))
                         .background(if (busy) DshColors.bgLayer3 else DshColors.buttonPrimaryFill)
-                        .clickable(enabled = !busy && entry.isNotBlank()) {
+                        .clickable(role = Role.Button, enabled = !busy && entry.isNotBlank()) {
                             scope.launch {
                                 busy = true
                                 error = null
@@ -1929,7 +1929,7 @@ private fun HomeContent(
                 .padding(end = 12.dp, top = 11.dp)
                 .size(28.dp)
                 .clip(RoundedCornerShape(8.dp))
-                .clickable { onStateChange(state.openRightSidebar()) },
+                .clickable(role = Role.Button) { onStateChange(state.openRightSidebar()) },
             contentAlignment = Alignment.Center,
         ) {
             DshIcon(
@@ -2049,7 +2049,7 @@ private fun HeroComposer(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
-                modifier = Modifier.size(32.dp).clip(CircleShape).background(DshColors.bgLayer3).clickable {
+                modifier = Modifier.size(32.dp).clip(CircleShape).background(DshColors.bgLayer3).clickable(role = Role.Button) {
                     onStateChange(state.withDraft(state.draft + "@"))
                 },
                 contentAlignment = Alignment.Center,
@@ -2319,7 +2319,7 @@ private fun MetaRow(time: String, copyText: String, modifier: Modifier = Modifie
             modifier = Modifier
                 .size(28.dp)
                 .clip(RoundedCornerShape(8.dp))
-                .clickable {
+                .clickable(role = Role.Button) {
                     clipboard.setText(AnnotatedString(copyText))
                     Log.i("DshClipboard", "copied message chars=${copyText.length}")
                     Toast.makeText(context, "已复制消息", Toast.LENGTH_SHORT).show()
@@ -2368,7 +2368,7 @@ private fun ProcessSummaryRow(
             .fillMaxWidth()
             .heightIn(min = 24.dp)
             .clip(RoundedCornerShape(6.dp))
-            .clickable(enabled = details.isNotEmpty()) { showDetails = true },
+            .clickable(role = Role.Button, enabled = details.isNotEmpty()) { showDetails = true },
         verticalAlignment = Alignment.CenterVertically,
     ) {
         DshIcon(DshIcons.apiOutlineRegular, DshColors.labelTertiary, Modifier.size(16.dp))
@@ -2395,7 +2395,7 @@ private fun ProcessSummaryRow(
             Row(
                 modifier = Modifier
                     .clip(RoundedCornerShape(6.dp))
-                    .clickable { onForkAt(atSeq) }
+                    .clickable(role = Role.Button) { onForkAt(atSeq) }
                     .padding(horizontal = 4.dp, vertical = 2.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -2440,7 +2440,7 @@ private fun ToolDetailsDialog(
                     fontSize = 13.sp,
                     lineHeight = 20.sp,
                     modifier = Modifier
-                        .clickable {
+                        .clickable(role = Role.Button) {
                             clipboard.setText(AnnotatedString(toolDetailsAsText(details)))
                             copied = true
                         }
@@ -2451,7 +2451,7 @@ private fun ToolDetailsDialog(
                     color = DshColors.accent,
                     fontSize = 13.sp,
                     lineHeight = 20.sp,
-                    modifier = Modifier.clickable(onClick = onDismiss).padding(horizontal = 6.dp, vertical = 4.dp),
+                    modifier = Modifier.clickable(role = Role.Button, onClick = onDismiss).padding(horizontal = 6.dp, vertical = 4.dp),
                 )
             }
             Spacer(Modifier.height(8.dp))
@@ -2802,7 +2802,7 @@ private fun PendingUploadsRow(
                 Text("${upload.bytes} B", color = DshColors.labelTertiary, fontSize = 10.sp, lineHeight = 15.sp)
                 Spacer(Modifier.width(6.dp))
                 Box(
-                    modifier = Modifier.size(26.dp).clip(RoundedCornerShape(8.dp)).clickable { onRemove(upload.receiptId) },
+                    modifier = Modifier.size(26.dp).clip(RoundedCornerShape(8.dp)).clickable(role = Role.Button) { onRemove(upload.receiptId) },
                     contentAlignment = Alignment.Center,
                 ) {
                     Text("×", color = DshColors.labelSecondary, fontSize = 15.sp, lineHeight = 18.sp)
@@ -2830,7 +2830,7 @@ private fun PendingUploadsRow(
                 )
                 Spacer(Modifier.width(6.dp))
                 Box(
-                    modifier = Modifier.size(26.dp).clip(RoundedCornerShape(8.dp)).clickable { onRemoveImage(index) },
+                    modifier = Modifier.size(26.dp).clip(RoundedCornerShape(8.dp)).clickable(role = Role.Button) { onRemoveImage(index) },
                     contentAlignment = Alignment.Center,
                 ) {
                     Text("×", color = DshColors.labelSecondary, fontSize = 15.sp, lineHeight = 18.sp)
@@ -2868,7 +2868,7 @@ private fun SlashCommandPickerCard(commands: List<DshSlashCommand>, onPick: (Str
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clickable { onPick(command.name) }
+                        .clickable(role = Role.Button) { onPick(command.name) }
                         .padding(horizontal = 12.dp, vertical = 8.dp),
                 ) {
                     Text(
@@ -2924,7 +2924,7 @@ private fun MentionPickerCard(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clickable { onPick("@" + file.path) }
+                            .clickable(role = Role.Button) { onPick("@" + file.path) }
                             .padding(horizontal = 12.dp, vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
@@ -2960,7 +2960,7 @@ private fun MentionPickerCard(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clickable { onPick(session.mention) }
+                            .clickable(role = Role.Button) { onPick(session.mention) }
                             .padding(horizontal = 12.dp, vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
@@ -3159,7 +3159,7 @@ private fun GoalBar(
 @Composable
 private fun GoalAction(icon: ImageVector, contentDescription: String, enabled: Boolean = true, onClick: () -> Unit = {}) {
     Box(
-        modifier = Modifier.size(28.dp).clip(CircleShape).clickable(enabled = enabled, onClick = onClick),
+        modifier = Modifier.size(28.dp).clip(CircleShape).clickable(role = Role.Button, enabled = enabled, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         val tint = if (enabled) DshColors.labelTertiary else DshColors.labelTertiary.copy(alpha = 0.4f)
@@ -3243,7 +3243,7 @@ private fun EditGoalDialog(
                     modifier = Modifier
                         .height(36.dp)
                         .clip(RoundedCornerShape(10.dp))
-                        .clickable(onClick = onDismiss)
+                        .clickable(role = Role.Button, onClick = onDismiss)
                         .padding(horizontal = 12.dp),
                     contentAlignment = Alignment.Center,
                 ) {
@@ -3255,7 +3255,7 @@ private fun EditGoalDialog(
                         .height(36.dp)
                         .clip(RoundedCornerShape(10.dp))
                         .background(if (canSave) DshColors.buttonPrimaryFill else DshColors.bgLayer3)
-                        .clickable(enabled = canSave, onClick = onConfirm)
+                        .clickable(role = Role.Button, enabled = canSave, onClick = onConfirm)
                         .padding(horizontal = 16.dp),
                     contentAlignment = Alignment.Center,
                 ) {
@@ -3286,7 +3286,7 @@ private fun ConfirmGoalClearDialog(onDismiss: () -> Unit, onConfirm: () -> Unit)
                     modifier = Modifier
                         .height(36.dp)
                         .clip(RoundedCornerShape(10.dp))
-                        .clickable(onClick = onDismiss)
+                        .clickable(role = Role.Button, onClick = onDismiss)
                         .padding(horizontal = 12.dp),
                     contentAlignment = Alignment.Center,
                 ) {
@@ -3298,7 +3298,7 @@ private fun ConfirmGoalClearDialog(onDismiss: () -> Unit, onConfirm: () -> Unit)
                         .height(36.dp)
                         .clip(RoundedCornerShape(10.dp))
                         .background(DshColors.error)
-                        .clickable(onClick = onConfirm)
+                        .clickable(role = Role.Button, onClick = onConfirm)
                         .padding(horizontal = 16.dp),
                     contentAlignment = Alignment.Center,
                 ) {
@@ -3369,7 +3369,7 @@ private fun ComposerCard(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
-                modifier = Modifier.size(32.dp).clip(CircleShape).background(DshColors.bgLayer3).clickable(onClick = onAttachClick),
+                modifier = Modifier.size(32.dp).clip(CircleShape).background(DshColors.bgLayer3).clickable(role = Role.Button, onClick = onAttachClick),
                 contentAlignment = Alignment.Center,
             ) {
                 DshIcon(DshIcons.plusOutlineMedium, DshColors.labelPrimary, Modifier.size(16.dp), "添加文件或调用指令")
@@ -3504,7 +3504,7 @@ private fun SendButton(enabled: Boolean, isSending: Boolean = false, onClick: ()
             .size(32.dp)
             .clip(CircleShape)
             .background(DshColors.accent)
-            .clickable(enabled = enabled, onClick = onClick),
+            .clickable(role = Role.Button, enabled = enabled, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         if (isSending) {
@@ -3773,7 +3773,7 @@ private fun WorkspaceMenu(
                     .fillMaxWidth()
                     .height(34.dp)
                     .clip(RoundedCornerShape(12.dp))
-                    .clickable(onClick = onAddWorkspace)
+                    .clickable(role = Role.Button, onClick = onAddWorkspace)
                     .padding(horizontal = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -3840,7 +3840,7 @@ private fun AddWorkspaceDialog(
                     modifier = Modifier
                         .height(36.dp)
                         .clip(RoundedCornerShape(10.dp))
-                        .clickable(enabled = !busy, onClick = onDismiss)
+                        .clickable(role = Role.Button, enabled = !busy, onClick = onDismiss)
                         .padding(horizontal = 12.dp),
                     contentAlignment = Alignment.Center,
                 ) {
@@ -3852,7 +3852,7 @@ private fun AddWorkspaceDialog(
                         .height(36.dp)
                         .clip(RoundedCornerShape(10.dp))
                         .background(if (busy || path.isBlank()) DshColors.bgLayer3 else DshColors.buttonPrimaryFill)
-                        .clickable(enabled = !busy && path.isNotBlank(), onClick = onConfirm)
+                        .clickable(role = Role.Button, enabled = !busy && path.isNotBlank(), onClick = onConfirm)
                         .padding(horizontal = 16.dp),
                     contentAlignment = Alignment.Center,
                 ) {
