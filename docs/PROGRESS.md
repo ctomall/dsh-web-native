@@ -6293,3 +6293,9 @@
 
 - ODS分支新增odsImageDescriptions/frameDepth/frameTitle/frameDescription/altKind/altText；frame内title/desc收集，TEXT在altKind!=null时只写altText不写cell/link，END frame desc优先title回退；links后追加——图片说明——。
 - 手工ODS Drawings A1 text:p Image below.+frame(desc+title)+text:p After frame.→install含改动debug右栏dump工作表Drawings Image below. After frame.+图片说明Example ODS image description（无Fallback title混入）；截图ods-image-descriptions-1080.png；删probe重启OK；133单测/assemble/lint；ui-smoke16 PASS。新增ODS-IMAGE-DESCRIPTIONS.md+README链接；v0.540.0（versionCode 541）已发布：workflow run `51223647817` 成功；latest manifest 0.540.0（code 541，size 11952306，sha256 15e76c55…）；bump。
+## 2026-12-23 · 第 430 轮（第 543 轮）— XLSX 内置斜杠日期 m/d/yy(时间)（v0.541.0）
+
+### 本轮完成
+
+- xlsxFormatSerialDateTime monthNamePattern新增精确m/d/yy→M/d/yy、m/d/yy h:mm→M/d/yy日期；内置14/22及同串custom。新增formatsBuiltinSlashDateAndDateTime 2断言 total133→134。
+- openpyxl Dates A1 date m/d/yy→自定义numFmtId165、B1 2024-01-01 15:04 m/d/yy h:mm→numFmtId22→install含改动debug右栏dump 1/1/24 | 1/1/24 15:04；截图xlsx-slash-dates-1080.png；删probe重启OK；首次ui-smoke left-sidebar transient失败重跑全16 PASS；134单测/assemble/lint。更新XLSX-DATE-FORMATTING/README/CHANGELOG；v0.541.0（versionCode542）bump。

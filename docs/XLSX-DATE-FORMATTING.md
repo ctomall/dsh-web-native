@@ -54,3 +54,11 @@
   `—— 工作表 MonthNames ——\n1-Jan-24 | 1-Jan | Jan-24`
   截图 `docs/reference/android-screens/xlsx-month-name-dates-1080.png`；删 Host probe（exists_after=False）重启OK；127单测、assembleDebug/lintDebug通过；`node tools\ui-smoke.mjs`→16 PASS行/exit0。
 - 限制：仅三个精确内置缩写月名格式，不泛化 custom 中的 mmm/ddd、月份全名、大小写/本地化月名、分隔符或 AM/PM 组合；这些仍走原 ISO 日期+时间近似或原路径。
+## v0.541.0 第 430 轮：内置斜杠日期/日期时间 m/d/yy 与 m/d/yy h:mm
+
+- `xlsxFormatSerialDateTime` 的 monthNamePattern 精确匹配新增 `m/d/yy` → Java `M/d/yy`（仍 Locale.ENGLISH）和 `m/d/yy h:mm` → 日期 `M/d/yy`（时间仍走原 24h HH:mm 拼接）。因此内置 numFmtId14 `m/d/yy` 不再统一 ISO，而为 `1/1/24`；内置 numFmtId22 为 `1/1/24 15:04`。
+- 单测新增 `formatsBuiltinSlashDateAndDateTime`（2断言：1/1/24、1/1/24 15:04），总测试函数 **133→134**。
+- 真机：openpyxl Dates 表 A1=2024-01-01 number_format='m/d/yy'（被保存为 custom numFmtId165 formatCode=m/d/yy），B1=2024-01-01 15:04 number_format='m/d/yy h:mm'（numFmtId22）。安装 build 后右栏 dump：
+  `—— 工作表 Dates ——\n1/1/24 | 1/1/24 15:04`
+  截图 `docs/reference/android-screens/xlsx-slash-dates-1080.png`；删 Host probe（exists_after=False）重启OK；134单测/assembleDebug/lintDebug通过；`node tools\\ui-smoke.mjs`→16 PASS行/exit0（首次 left-sidebar tap race失败，重跑全16；与本次格式解析无关）。
+- 限制：仅精确这两个 slash pattern（以及客户自定义同串），其它区域化短日期如 `m/d/yyyy`、`d/m/yy`、`yy-m-d` 仍走原 ISO/时间近似；月名仅内置15–17精确串；AM/PM组合仅原已支持；未引入完整数字/日期格式解析器。

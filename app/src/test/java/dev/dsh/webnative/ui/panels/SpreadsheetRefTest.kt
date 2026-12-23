@@ -95,6 +95,12 @@ class SpreadsheetRefTest {
     }
 
     @Test
+    fun formatsBuiltinSlashDateAndDateTime() {
+        assertEquals("1/1/24", xlsxFormatSerialDateTime(45292.0, "m/d/yy"))
+        assertEquals("1/1/24 15:04", xlsxFormatSerialDateTime(45292.62783564815, "m/d/yy h:mm"))
+    }
+
+    @Test
     fun formatsPercentGroupedCurrencyAndPlainDecimals() {
         assertEquals("25.00%", xlsxFormatStyledNumber("0.25", "0.00%"))
         assertEquals("50.0%", xlsxFormatStyledNumber("0.5", "0.0%"))
