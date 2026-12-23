@@ -1,4 +1,4 @@
-package dev.dsh.webnative.ui.settings
+﻿package dev.dsh.webnative.ui.settings
 
 import android.net.Uri
 import android.provider.OpenableColumns
@@ -737,7 +737,7 @@ fun SettingsContent(
                                 .height(36.dp)
                                 .clip(RoundedCornerShape(12.dp))
                                 .background(DshColors.bgLayer2)
-                                .clickable(enabled = !importBusy && importWorkspaces.size > 1) {
+                                .clickable(role = Role.Button, enabled = !importBusy && importWorkspaces.size > 1) {
                                     importWorkspaceIndex = (importWorkspaceIndex + 1) % importWorkspaces.size
                                 }
                                 .padding(horizontal = 10.dp),
@@ -767,7 +767,7 @@ fun SettingsContent(
                                 .height(36.dp)
                                 .clip(RoundedCornerShape(12.dp))
                                 .background(if (canAccountImport) DshColors.accent else DshColors.bgLayer3)
-                                .clickable(enabled = canAccountImport) {
+                                .clickable(role = Role.Button, enabled = canAccountImport) {
                                     selectedWorkspace?.let(::startAccountImport)
                                 },
                             contentAlignment = Alignment.Center,
@@ -794,7 +794,7 @@ fun SettingsContent(
                             .height(36.dp)
                             .clip(RoundedCornerShape(12.dp))
                             .border(1.dp, DshColors.borderL3, RoundedCornerShape(12.dp))
-                            .clickable(enabled = !importBusy) { importPicker.launch(arrayOf("*/*")) },
+                            .clickable(role = Role.Button, enabled = !importBusy) { importPicker.launch(arrayOf("*/*")) },
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
@@ -878,7 +878,7 @@ fun SettingsContent(
                                 .height(36.dp)
                                 .clip(RoundedCornerShape(12.dp))
                                 .background(DshColors.bgLayer2)
-                                .clickable {
+                                .clickable(role = Role.Button) {
                                     if (importBusy) {
                                         importNotice = "已取消导入。"
                                         importJob?.cancel()
@@ -897,7 +897,7 @@ fun SettingsContent(
                                 .height(36.dp)
                                 .clip(RoundedCornerShape(12.dp))
                                 .background(if (canImport) DshColors.accent else DshColors.bgLayer3)
-                                .clickable(enabled = canImport) {
+                                .clickable(role = Role.Button, enabled = canImport) {
                                     val uri = importUri ?: return@clickable
                                     val ws = selectedWorkspace ?: return@clickable
                                     val conn = connection ?: return@clickable
@@ -987,7 +987,7 @@ fun SettingsContent(
                         modifier = Modifier.weight(1f),
                     )
                     Box(
-                        Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable { configDialogOpen = false },
+                        Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable(role = Role.Button) { configDialogOpen = false },
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(
@@ -1053,7 +1053,7 @@ private fun SettingsHeader(onClose: () -> Unit, onOpenConfig: () -> Unit = {}) {
                     .widthIn(min = 94.dp)
                     .clip(RoundedCornerShape(8.dp))
                     .border(1.dp, DshColors.borderL3, RoundedCornerShape(8.dp))
-                    .clickable(onClick = onOpenConfig)
+                    .clickable(role = Role.Button, onClick = onOpenConfig)
                     .padding(horizontal = 10.dp),
                 contentAlignment = Alignment.Center,
             ) {
@@ -1067,7 +1067,7 @@ private fun SettingsHeader(onClose: () -> Unit, onOpenConfig: () -> Unit = {}) {
             }
             Spacer(Modifier.width(8.dp))
             Box(
-                modifier = Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable(onClick = onClose),
+                modifier = Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable(role = Role.Button, onClick = onClose),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
@@ -1278,7 +1278,7 @@ private fun FontSizeStepper(fontSize: Int, onFontSizeChange: (Int) -> Unit) {
             Spacer(Modifier.width(10.dp))
             Column(verticalArrangement = Arrangement.spacedBy(0.dp)) {
                 Box(
-                    Modifier.size(18.dp, 12.dp).clickable(enabled = fontSize < 22) { onFontSizeChange(1) },
+                    Modifier.size(18.dp, 12.dp).clickable(role = Role.Button, enabled = fontSize < 22) { onFontSizeChange(1) },
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
@@ -1289,7 +1289,7 @@ private fun FontSizeStepper(fontSize: Int, onFontSizeChange: (Int) -> Unit) {
                     )
                 }
                 Box(
-                    Modifier.size(18.dp, 12.dp).clickable(enabled = fontSize > 10) { onFontSizeChange(-1) },
+                    Modifier.size(18.dp, 12.dp).clickable(role = Role.Button, enabled = fontSize > 10) { onFontSizeChange(-1) },
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
@@ -1583,7 +1583,7 @@ private fun ActionPreferenceRow(title: String, description: String, action: Stri
                 .height(36.dp)
                 .clip(RoundedCornerShape(12.dp))
                 .background(FieldBackground)
-                .clickable(onClick = onClick)
+                .clickable(role = Role.Button, onClick = onClick)
                 .padding(horizontal = 14.dp),
             contentAlignment = Alignment.Center,
         ) {
@@ -1807,7 +1807,7 @@ private fun ModelsSettingsTab(connection: DshConnection?, onOpenConfig: () -> Un
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                     Spacer(Modifier.weight(1f))
                     Box(
-                        modifier = Modifier.height(32.dp).clip(RoundedCornerShape(10.dp)).clickable(enabled = !addModelBusy) { addModelOpen = false }.padding(horizontal = 12.dp),
+                        modifier = Modifier.height(32.dp).clip(RoundedCornerShape(10.dp)).clickable(role = Role.Button, enabled = !addModelBusy) { addModelOpen = false }.padding(horizontal = 12.dp),
                         contentAlignment = Alignment.Center,
                     ) {
                         Text("取消", color = DshColors.labelSecondary, fontSize = 13.sp, lineHeight = 18.sp)
@@ -1818,7 +1818,7 @@ private fun ModelsSettingsTab(connection: DshConnection?, onOpenConfig: () -> Un
                             .height(32.dp)
                             .clip(RoundedCornerShape(10.dp))
                             .background(if (!addModelBusy && addModelId.isNotBlank()) DshColors.accent else DshColors.bgLayer3)
-                            .clickable(enabled = !addModelBusy && addModelId.isNotBlank()) {
+                            .clickable(role = Role.Button, enabled = !addModelBusy && addModelId.isNotBlank()) {
                                 val conn = connection
                                 if (conn != null) {
                                     addModelBusy = true
@@ -1927,7 +1927,7 @@ private fun ProviderCard(
                         modifier = Modifier
                             .height(24.dp)
                             .clip(RoundedCornerShape(8.dp))
-                            .clickable(enabled = !saving, onClick = onRemove)
+                            .clickable(role = Role.Button, enabled = !saving, onClick = onRemove)
                             .padding(horizontal = 6.dp),
                         contentAlignment = Alignment.Center,
                     ) {
@@ -1953,7 +1953,7 @@ private fun ProviderCard(
                     .height(36.dp)
                     .clip(RoundedCornerShape(12.dp))
                     .border(1.dp, DshColors.borderL3, RoundedCornerShape(12.dp))
-                    .clickable(enabled = !saving, onClick = onCancel),
+                    .clickable(role = Role.Button, enabled = !saving, onClick = onCancel),
                 contentAlignment = Alignment.Center,
             ) {
                 Text("取消", color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp)
@@ -1965,7 +1965,7 @@ private fun ProviderCard(
                     .height(36.dp)
                     .clip(RoundedCornerShape(12.dp))
                     .background(if (!saving && apiKey.isNotBlank()) DshColors.buttonPrimaryFill else FieldBackground)
-                    .clickable(enabled = !saving && apiKey.isNotBlank(), onClick = onSave),
+                    .clickable(role = Role.Button, enabled = !saving && apiKey.isNotBlank(), onClick = onSave),
                 contentAlignment = Alignment.Center,
             ) {
                 Text("保存", color = DshColors.buttonPrimaryText, fontSize = 14.sp, lineHeight = 22.sp)
@@ -2020,7 +2020,7 @@ private fun ProviderModelsSection(
             modifier = Modifier
                 .height(28.dp)
                 .clip(RoundedCornerShape(8.dp))
-                .clickable { expanded = !expanded }
+                .clickable(role = Role.Button) { expanded = !expanded }
                 .padding(start = 4.dp, end = 2.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -2056,7 +2056,7 @@ private fun ProviderModelsSection(
                     .height(32.dp)
                     .clip(RoundedCornerShape(12.dp))
                     .border(1.dp, DshColors.borderL3, RoundedCornerShape(12.dp))
-                    .clickable(onClick = onAddModel),
+                    .clickable(role = Role.Button, onClick = onAddModel),
                 contentAlignment = Alignment.Center,
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -2090,7 +2090,7 @@ private fun ModelEntryRow(name: String, enabled: Boolean = true, onDelete: () ->
                 modifier = Modifier.weight(1f),
             )
             Box(
-                Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable { expanded = !expanded },
+                Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable(role = Role.Button) { expanded = !expanded },
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
@@ -2100,7 +2100,7 @@ private fun ModelEntryRow(name: String, enabled: Boolean = true, onDelete: () ->
                     modifier = Modifier.size(16.dp).graphicsLayer { rotationZ = if (expanded) 0f else -90f },
                 )
             }
-            Box(Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable(enabled = enabled, onClick = onDelete), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable(role = Role.Button, enabled = enabled, onClick = onDelete), contentAlignment = Alignment.Center) {
                 Icon(
                     Icons.Outlined.DeleteOutline,
                     contentDescription = "删除 $name",
@@ -2127,7 +2127,7 @@ private fun AdvancedSection(onOpenConfig: () -> Unit = {}) {
     Column(Modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier.fillMaxWidth().height(28.dp).clip(RoundedCornerShape(8.dp))
-                .clickable { expanded = !expanded }.padding(start = 4.dp, end = 2.dp),
+                .clickable(role = Role.Button) { expanded = !expanded }.padding(start = 4.dp, end = 2.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text("高级设置", color = DshColors.labelPrimary, fontSize = 13.sp, lineHeight = 20.sp, fontWeight = FontWeight.Medium)
@@ -2153,7 +2153,7 @@ private fun AdvancedSection(onOpenConfig: () -> Unit = {}) {
                 color = DshColors.accent,
                 fontSize = 12.sp,
                 lineHeight = 18.sp,
-                modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable(onClick = onOpenConfig).padding(vertical = 4.dp, horizontal = 2.dp),
+                modifier = Modifier.clip(RoundedCornerShape(8.dp)).clickable(role = Role.Button, onClick = onOpenConfig).padding(vertical = 4.dp, horizontal = 2.dp),
             )
         }
     }
@@ -2176,7 +2176,7 @@ private fun AddProviderButton(onClick: () -> Unit = {}) {
                     cornerRadius = CornerRadius(20.dp.toPx()),
                 )
             }
-            .clickable(onClick = onClick),
+            .clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -2307,7 +2307,7 @@ private fun RemoteAddressCard(connectionUrl: String) {
                     .height(28.dp)
                     .clip(RoundedCornerShape(8.dp))
                     .background(FieldBackground)
-                    .clickable { clipboard.setText(AnnotatedString(connectionUrl)) },
+                    .clickable(role = Role.Button) { clipboard.setText(AnnotatedString(connectionUrl)) },
                 contentAlignment = Alignment.Center,
             ) {
                 Text("复制链接", color = DshColors.labelPrimary, fontSize = 12.sp, lineHeight = 18.sp)
@@ -2554,7 +2554,7 @@ private fun AgentPresetsTab(connection: DshConnection? = null, onAskAgent: (Stri
                 .height(44.dp)
                 .clip(RoundedCornerShape(20.dp))
                 .border(1.dp, DshColors.borderL3, RoundedCornerShape(20.dp))
-                .clickable { onAskAgent(PRESET_AGENT_PROMPT) },
+                .clickable(role = Role.Button) { onAskAgent(PRESET_AGENT_PROMPT) },
             contentAlignment = Alignment.Center,
         ) {
             Text("让 Agent 帮我创建预设模式", color = DshColors.labelPrimary, fontSize = 14.sp, lineHeight = 22.sp)
@@ -2574,7 +2574,7 @@ private fun AgentPresetCard(preset: AgentPresetInfo, isDefault: Boolean, onSelec
                     .border(1.dp, if (isDefault) DshColors.labelTertiary else SettingsBorder, shape),
     ) {
         Column(
-            modifier = Modifier.fillMaxWidth().clickable(onClick = onSelect).padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 12.dp),
+            modifier = Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onSelect).padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -2708,7 +2708,7 @@ private fun BuiltInBadge() {
 @Composable
 private fun PresetFooterButton(label: String, onClick: () -> Unit = {}) {
     Box(
-        modifier = Modifier.width(60.dp).height(36.dp).clip(RoundedCornerShape(12.dp)).clickable(onClick = onClick),
+        modifier = Modifier.width(60.dp).height(36.dp).clip(RoundedCornerShape(12.dp)).clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         Text(label, color = DshColors.labelTertiary, fontSize = 12.sp, lineHeight = 22.sp, maxLines = 1)
