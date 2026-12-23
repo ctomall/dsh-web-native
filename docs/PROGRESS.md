@@ -6492,4 +6492,4 @@
 ### 本轮完成
 
 - SettingsContent 33个clickable中28个带Role.Button，新增覆盖配置打开关闭、账号/ZIP导入确认取消切换、字体加减、ActionPreferenceRow、模型添加关闭确认、提供商移除取消保存、模型展开添加删除、高级区展开配置、AddProviderButton、连接地址复制、Agent预设协助/选择/页脚等；4个遮罩close +1个无动作装饰.clickable{}刻意无role。仅语义不改行为。
-- 143单测/assemble/lint；安装debug重启ui-smoke16 PASS。uiautomator不暴露Role，未TalkBack。新增SETTINGS-BUTTON-SEMANTICS.md+README链接；v0.573.0（versionCode574）bump。
+- 143单测/assemble/lint；安装debug重启ui-smoke16 PASS。uiautomator不暴露Role，未TalkBack。新增SETTINGS-BUTTON-SEMANTICS.md+README链接；v0.573.0（versionCode 574）已发布：workflow run `51302231188` 成功；latest manifest 0.573.0（code 574，size 11968694，sha256 11dccbce…）；bump。
