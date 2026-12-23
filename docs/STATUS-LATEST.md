@@ -6,18 +6,23 @@
 
 - 最新已发布：**v0.552.0 / versionCode 553**（workflow `51248641524` 成功，sha256 `b294f4558a3768f5da0234075e46b05b9227918365da7d2b3b64ba5ff1dd9713`，size 11968690；latest update.json 确认为 0.552.0）。
 - JVM 单测 **137**；`:app:testDebugUnitTest :app:assembleDebug :app:lintDebug` 通过。
-- `node tools\ui-smoke.mjs`：**16 PASS 行 / exit0**。脚本现在 `restartReady()` 等 OK（20s）+1.2s；automation 用 waitForDumpAll+缺「新建」重 tap 一次；chat-process-summary 等待可见摘要并动态读 N 项；不假定 2 项摘要永远可见。失败时先看当前 dump/滚动位置。
+- 
+ode tools\ui-smoke.mjs`：**16 PASS 行 / exit0**。脚本现在 `restartReady()` 等 OK（20s）+1.2s；automation 用 waitForDumpAll+缺「新建」重 tap 一次；chat-process-summary 等待可见摘要并动态读 N 项；不假定 2 项摘要永远可见。失败时先看当前 dump/滚动位置。
 - Emulator `emulator-5556`，debug 包 `dev.dsh.webnative.debug`，`adb reverse tcp:53999 tcp:53999`；参考 Host `http://127.0.0.1:53999`，隔离 DSH_HOME `C:\Users\sdkmgj\Documents\deepseek-harness\default-workspace\.tmp\dsh-ref-home`。当前参考 Host `permission.defaultPreset` = `workspace-write`；OK 会话当前 Host projection 权限 = `workspace-write`。模拟器曾在 v0.531 轮 UiAutomation timeout，重启并临时 disable 一批非必要 Google 背景包后恢复；若再 Timeout 可先等系统稳定/重启 SystemUI；v0.532 ui-smoke 已加3次 `dump()` 重试，首错自动 force-stop SystemUI+等12s（DSH_SMOKE_NO_UIAUTO_HEAL=1可禁）。
 - 工程 `C:\Users\sdkmgj\Documents\deepseek-harness\default-workspace\dsh-web-android`，main。timeline `tree-23fda552dba66d60`；goal `goal-6616c633-f33d-46c6-9282-cd02a78449bc` active/armed。
 
-## v0.480–v0.536 关键新增（详见 README 文档索引 / PROGRESS）
+## v0.480–v0.552 关键新增（详见 README 文档索引 / PROGRESS）
 
 - 权限/安全：默认权限可编辑（v0.476）；Full access 风险确认 Dialog 勾选才启用（v0.480），确认框 checkbox/button 无障碍语义（v0.497）；聊天权限菜单本地乐观→Host `commands/execute /permission <preset>`→失败回滚→成功后 `sessionProjections` 对账（v0.482/v0.490），后改为复用既有 `commandsExecute`（v0.501）；Full access 确认后真机 Host projection danger-full-access，再恢复 workspace-write（v0.485）；权限/模型/工作区/模式菜单 RadioButton 语义（v0.502–504）；设置外观三选 RadioButton+checked、设置下拉 Role.DropdownList + 下拉项 selected→checked、设置 Tab selected、聊天页对话/轨迹 Tab selected（v0.508–520 真机）。
 - Host 命令时间线：`command/run` 显示「正在执行…」pending，`command/done` 原地替换「已执行 … · text」或 Error（v0.484/v0.491）；OK 历史已有多次 permission 命令，底部可见摘要从 2 项变为 4 项。
 - XLSX：分数格式（v0.483 内置12/13）；单元格批注按sheet归属（v0.494/v0.509）；1904 日期系统（v0.495）；累计时长 `[h]/[m]/[s]`（v0.496）；AM/PM 12 小时制（v0.498）；内置英文缩写月名（v0.517）、m/d/yy 与 m/d/yy h:mm slash 日期（v0.541）、简单 ymd+/.- 日期与日期+时间格式的通用翻译（v0.547/v0.548）；sharedStrings rPh 注音跳过（v0.499）、inlineStr rPh 跳过（v0.500）；外部超链接目标区（v0.505）+ display 标签（v0.507）+ 内部 location（v0.512）+ 隐藏 sheet 标记（v0.513）、drawing 内 pic/cNvPr 图片替代文字（v0.543）。此前 col对齐/bool/日期时间/数字格式/负数会计/文本第4分区/科学计数/真实表名顺序/空行标记仍在。
 - DOCX：批注作者+文本（v0.486），批注正文 `[批注id]` 锚点（v0.489）；脚注/尾注文本（v0.487）与正文 `[id]` 引用（v0.488）；页眉/页脚文本（v0.493）；主文档超链接外链/锚点目标区（v0.514）；主文档图片 wp:docPr descr/title 图片说明区（v0.533）。
 - PPTX：顶层表格行、演讲者备注、演示顺序、隐藏页标记、文本run超链接目标（v0.516）、p:pic 图片替代文字（v0.534）。ODS：时间回退、真实工作表名（v0.518）、隐藏表标记（v0.521）、text:a 超链接目标（v0.522）、draw:frame 图片替代文字（v0.540）；ODT/ODP 文本超链接目标（v0.525）、draw:frame 图片替代文字（v0.535）；无 text:p 时 boolean TRUE/FALSE + percentage 25.5%（v0.530）。TIFF：planar 条带/tiled+每平面 Predictor2。
-- 终端：v0.523 修 CSI C/G/H/f 宽度约束/空格填充（128单测）。设置/聊天/对话框无障碍：Role.RadioButton/Switch/Tab/Checkbox、整行开关、设置下拉 selected（v0.497–524）；仅部分真机 dump，不等于完整无障碍。`n- 文件预览顶栏 v0.542 新增「复制文本」按钮（copy Role.Button，写 loadedText 到剪贴板+Toast），真机终端 PASTE 读回两行文本；截图为 file-preview-copy-text-1080。`n- 暗色走查最新三屏（v0.492）；UI smoke 历史增长/侧栏动画/启动慢竞态连续修复（v0.472/v0.492/v0.501）。
+- 终端：v0.523 修 CSI C/G/H/f 宽度约束/空格填充（128单测）。设置/聊天/对话框无障碍：Role.RadioButton/Switch/Tab/Checkbox、整行开关、设置下拉 selected（v0.497–524）；仅部分真机 dump，不等于完整无障碍。
+- 文件预览体验：顶栏「复制文本」Role.Button（v0.542，真机 PASTE 读回两行）；文件预览/文件列表/搜索错误友好中文文案（v0.545–552）；重试按钮只在 connection 非空且 scopeId 非空时显示（v0.552）；真机验证文件 not-found、目录 not-found、离线 connection failed 的错误态与恢复（docs/FILE-PREVIEW-RETRY.md, FILE-LIST-RETRY.md, OFFLINE-ERROR-RECOVERY.md）。
+- 终端实屏验收：v0.538 真机 ANSI 验证 ESC c/ESC E/CSI C/ESC7-8/ESC D；v0.539 ESC M 顶行保留旧行修正且真机 TOP/R0/R1/R2/MREADY；截图 terminal-ansi-real-device-1080.png、terminal-ansi-reverse-index-1080.png。
+- 权限 auto 能力：v0.549 只读 RPC permissionPresets/catalog 仅3内置项无auto（docs/PERMISSION-AUTO-CAPABILITY.md），不硬加按钮。
+- 暗色走查最新三屏（v0.492）；UI smoke 历史增长/侧栏动画/启动慢竞态连续修复（v0.472/v0.492/v0.501）；v0.532 增加 dump 3次重试及 SystemUI 自愈。
 
 ## 仍缺（timeline 8 pending）
 
@@ -36,6 +41,9 @@
 - 多个「新会话」空白会话为测试残留（例如 session-8d11a550…、session-64dbdf5e… 及新会话空项），当前 UI 无删除；新会话入口当前只看到 composer，未见 Home 工作区/模式菜单，故 v0.504 两菜单仅编译+ui-smoke 回归。
 - v0.492 暗色走查只过最新3屏，不覆盖全部页面/小屏；v0.480 后未逐一实测三默认权限对执行行为的影响（Host 设置读写回已验）。
 - 发布 workflow 多次出现 GitHub Actions `Build, test and sign` 步挂起十余分钟（v0.494 自动失败后 rerun、v0.497 cancel 后 rerun），遇到时用 REST curl 查 run/job，rerun attempt2 可成功；gh watch 也可能 API 503/TLS timeout，以最终 manifest 为准。
+
+
+
 
 
 

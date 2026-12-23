@@ -2,6 +2,11 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.553.0 — 2026-12-23
+
+- docs-sync：STATUS范围到v0.552并补文件预览复制/错误文案/重试守卫、终端真机ANSI、权限auto能力；修复此前
+字面换行/重复bullet；README基线标记；无app代码，137单测/lint。
+
 ## v0.552.0 — 2026-12-23
 
 - 搜索错误重试+离线重试守卫：搜索失败文本用describeFilePreviewError并加Role.Button refreshKey++（仅有效连接）；列表/搜索/预览的重试都在connection!=null且scopeId非空才显示，未连接只错误。真机离线dump加载文件失败：未连接 DSH无重试，搜索失败：未连接 DSH无重试[359,915][721,968]；恢复reverse重启ui-smoke一次多断言时序失败重跑16 PASS；137单测/lint。
