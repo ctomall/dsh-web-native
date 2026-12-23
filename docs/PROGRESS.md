@@ -6310,4 +6310,4 @@
 ### 本轮完成
 
 - XLSX ZIP新增drawingParts收集xl/drawings/drawing*.xml；逐个XmlPullParser，pic深度内cNvPr取descr空白回退title；坏drawing局部catch；批注后loadedText前追加——图片说明——。
-- 真机openpyxl图片到Drawings A3/A1 text → drawing1 default ns cNvPr descr Picture，重写zip改Example XLSX image→install含改动debug右栏dump工作表Drawings Picture below.+——图片说明——Example XLSX image，复制文本按钮仍在；截图xlsx-image-descriptions-1080.png；删probe/临时png重启OK；134单测/assemble/lint；ui-smoke16 PASS。新增XLSX-IMAGE-DESCRIPTIONS.md+README链接；v0.543.0（versionCode544）bump。
+- 真机openpyxl图片到Drawings A3/A1 text → drawing1 default ns cNvPr descr Picture，重写zip改Example XLSX image→install含改动debug右栏dump工作表Drawings Picture below.+——图片说明——Example XLSX image，复制文本按钮仍在；截图xlsx-image-descriptions-1080.png；删probe/临时png重启OK；134单测/assemble/lint；ui-smoke16 PASS。新增XLSX-IMAGE-DESCRIPTIONS.md+README链接；v0.543.0（versionCode 544）已发布：workflow run `51230029989` 成功；latest manifest 0.543.0（code 544，size 11952310，sha256 cbc507c9…）；bump。
