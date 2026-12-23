@@ -6280,4 +6280,4 @@
 ### 本轮完成
 
 - emulator终端附参考Host cmd，app输入框跑临时PS脚本，[Console]::Write: BEFORE ESCc RISOK→只显示RISOK；NELab ESC E X→下一行X；ANSIPROBEabc ESC[5C XEND→5空格；ESC7ab ESC7 cd ESC8 X→ESC7abXd；INDEXab ESC D X→下一行7空格X；READY。dump与真机截图terminal-ansi-real-device-1080.png一致。
-- 输入注意adb% s空格、长命令被输入法截断改a.ps1、ExecutionPolicy Bypass；脚本全删、旧终端标签关闭；重建后ui-smoke16 PASS（Microsoft Windows等）。无app代码；133单测/assemble/lint。新增TERMINAL-REAL-ANSI.md+README链接；v0.538.0（versionCode539）bump。
+- 输入注意adb% s空格、长命令被输入法截断改a.ps1、ExecutionPolicy Bypass；脚本全删、旧终端标签关闭；重建后ui-smoke16 PASS（Microsoft Windows等）。无app代码；133单测/assemble/lint。新增TERMINAL-REAL-ANSI.md+README链接；v0.538.0（versionCode 539）已发布：workflow run `51218876999` 成功；latest manifest 0.538.0（code 539，size 11952310，sha256 b3dcabb8…）；无app代码，133单测/assemble/lint。
