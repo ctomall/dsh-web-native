@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.537.0 — 2026-12-23
+
+- docs-sync：STATUS-LATEST范围至v0.536并补DOCX/PPTX/ODT图片说明、旧式.xls、终端ESC控制与ui-smoke自愈概要；README接手入口标基线/docs-sync；无app代码。
+
 ## v0.536.0 — 2026-12-23
 
 - 旧式.xls：FilePreviewKind新增Xls（分类测试+2断言）；XML Spreadsheet 2003按Worksheet名称/Table/Row/Cell解析，ss:Index补空列64上限、每表200非空行、行|列；OLE/BIFF签名或不认识文本给诚实回退提示不再Binary空态；真机XML Legacy/Summary/C3→dump正确+截图xls-spreadsheetml-preview-1080；40字节OLE→提示无崩溃；删probe重启ui-smoke16 PASS；133单测/lint。
