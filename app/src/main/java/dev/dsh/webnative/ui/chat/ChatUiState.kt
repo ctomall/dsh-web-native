@@ -16,6 +16,13 @@ enum class PermissionMode(val label: String) {
     AutoReview("自动审查"),
 }
 
+/** Hosts without the experimental auto-review bundle expose only these three presets. */
+internal val defaultPermissionModes = listOf(
+    PermissionMode.ReadOnly,
+    PermissionMode.WorkspaceWrite,
+    PermissionMode.FullAccess,
+)
+
 enum class AppScreen { Chat, Home, Automation, Plugins, Settings, RightSidebar }
 
 /**

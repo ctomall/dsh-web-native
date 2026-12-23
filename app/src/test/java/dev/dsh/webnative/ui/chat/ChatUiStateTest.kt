@@ -287,5 +287,9 @@ class ChatUiStateTest {
         assertEquals(PermissionMode.FullAccess, permissionModeFromWire("danger-full-access"))
         assertEquals(PermissionMode.AutoReview, permissionModeFromWire("auto"))
         assertEquals(null, permissionModeFromWire("future-unknown-preset"))
+        assertEquals(
+            listOf(PermissionMode.ReadOnly, PermissionMode.WorkspaceWrite, PermissionMode.FullAccess),
+            defaultPermissionModes,
+        )
     }
 }

@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.570.0 — 2026-12-23
+
+- 修复默认权限菜单回退含auto：PermissionMode.entries扩展后初始permissionChoices误含AutoReview；新增defaultPermissionModes明确3内置项并用于初始值，只有Host catalog成功含auto才加入。单测同函数加默认三内置项断言总143不变；143单测/assemble/lint；安装重启ui-smoke16 PASS。
+
 ## v0.569.0 — 2026-12-23
 
 - PTC内层工具详情/拒绝映射：DshHistoryMapper新增tool/ptc-dispatch分支，按subCallId/name登记到当前turn的tools（arguments String或toString，contentText/contentImages，isError+data.error经isAutoReviewDenied/reason as?String）。inner AutoReviewDeniedError可本地化为Auto review已拒绝/工具未执行原因；不处理dispatch-start，不建父子树，扁平列在ProcessSummary details。无新增测试总143；143单测/assemble/lint；真机ui-smoke16 PASS；参考会话无ptc-dispatch记录，未真机触发inner结果/拒绝。

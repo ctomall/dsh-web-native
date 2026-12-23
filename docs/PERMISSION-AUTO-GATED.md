@@ -76,3 +76,11 @@
 - 真机（Host auto bundle 已禁用回到3项）安装 build→重启→点底部访问模式→dump `仅可查看 [258,1951][514,2004]`、`工作区内修改 [258,2040][477,2093]`、`完全权限 [258,2129][514,2182]`；read_image 查看截图确认三行菜单的盾/勾/笔形图标正常绘制：`docs/reference/android-screens/permission-menu-regular-icons-1080.png`。截图里仍可见之前 auto 测试在对话时间线留下的 Host 失败/成功记录，是历史会话内容，非当前 projection。
 - 重启后 `node tools\\ui-smoke.mjs`→16 PASS行/exit0；141单测、assembleDebug/lintDebug通过。无新增单测。
 - 限制：auto regular 与 auto medium 图标只编译通过；本轮 Host auto bundle 禁用，未再次真机显示 auto 行；之前 v0.565 real auto 截图是旧 medium 菜单图标，后续若再启用 auto 会使用 regular。描边按参考路径，但原生 Compose 与网页 SVG 渲染抗锯齿可能略有差别。
+
+## v0.570.0 第 459 轮：修复 enum 扩展后默认菜单误含 auto 的回退漏洞
+
+- 发现：v0.562 添加 `PermissionMode.AutoReview` 后 `permissionChoices` 初值仍是 `PermissionMode.entries.toList()`，于是首次加载完成前 / catalog 读取失败的 fallback 会含 AutoReview，尽管 Host 未提供 auto。正常真机加载后 catalog 更新为3项掩盖了该窗口。
+- 修复：`ChatUiState.kt` 新增 `defaultPermissionModes = listOf(ReadOnly, WorkspaceWrite, FullAccess)`（明确三内置项）；ChatScreen 的 `permissionChoices` 初始值改为它。只有 Host catalog 成功返回并含 auto 才映射加入 AutoReview；失败保留三内置项，不再信任 `enum entries`。
+- 单测：在 `mapsPermissionModesToHostCommandArgumentValues` 中增加 `defaultPermissionModes == 三内置项` 断言（测试函数总数仍143）；编译通过。
+- 真机回归：安装新 build→重启→`node tools/ui-smoke.mjs`→16 PASS行/exit0；当前 Host auto bundle 禁用，catalog 仍3项，projection workspace-write。未故意延迟/破坏 catalog 来抓开菜单窗口（该窗口由代码初值+单测覆盖）。
+- 限制：加载期间菜单仍先显示明确的三内置项、随后 catalog 返回才可能增加 auto；若 Host 默认包含 auto，菜单会在 fetch 完成后出现，而非初始即时显示。catalog 失败时只降级三内置项，不含 auto。

@@ -6469,3 +6469,9 @@
 
 - 参考tool.ts childResult确认tool/ptc-dispatch字段subCallId/parentCallId/name/arguments/content/isError/error/meta。DshHistoryMapper新增分支：subCallId/name非空登记到当前turn tools map，arguments String或toString，contentText/contentImages，isError+data.error经isAutoReviewDenied/reason as?String，从而inner拒绝在详情本地化。不处理dispatch-start/无父子树/扁平。
 - 无新增测试总143；143单测/assemble/lint；安装debug重启ui-smoke16 PASS。参考会话扫描ptc-dispatch0条，未重新启用Host auto-review，inner结果/拒绝未真机触发。更新AUTO-REVIEW-DENIAL/README/CHANGELOG；v0.569.0（versionCode 570）已发布：workflow run `51293931098` 成功；latest manifest 0.569.0（code 570，size 11968694，sha256 bf3b3b05…）；bump。
+## 2026-12-23 · 第 459 轮（第 572 轮）— 修复默认权限菜单fallback误含auto（v0.570.0）
+
+### 本轮完成
+
+- 复查enum扩展：permissionChoices初值PermissionMode.entries.toList()含AutoReview，首次catalog前/失败fallback错误泄露auto。ChatUiState新增defaultPermissionModes明确三内置项；ChatScreen初始值改它；只有Host catalog成功返回且含auto才加入。
+- mapsPermissionModes测试函数加defaultPermissionModes三内置断言，函数数143不变。143单测/assemble/lint；安装重启ui-smoke16 PASS。当前Host auto禁用3项，projection workspace-write。更新PERMISSION-AUTO-GATED/README/CHANGELOG；v0.570.0（versionCode571）bump。

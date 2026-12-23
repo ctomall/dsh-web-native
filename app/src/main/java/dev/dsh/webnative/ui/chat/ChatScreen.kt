@@ -170,7 +170,7 @@ fun ChatScreen(
     val composerScope = rememberCoroutineScope()
     var modelCatalog by remember { mutableStateOf(emptyList<DshModelOption>()) }
     var modelsFallback by remember { mutableStateOf(false) }
-    var permissionChoices by remember { mutableStateOf(PermissionMode.entries.toList()) }
+    var permissionChoices by remember { mutableStateOf(defaultPermissionModes) }
     var chatView by remember { mutableStateOf(0) }
     var streamingText by remember { mutableStateOf("") }
     var creatingHomeSession by remember { mutableStateOf(false) }
