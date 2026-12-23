@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.563.0 — 2026-12-23
+
+- 权限auto专用图标：DshPermissionIcons.autoReviewMedium按参考AutoReviewArtwork路径移植16x16 1.3stroke（盾+A横线），permissionIconFor(AutoReview)不再复用fullAccess。临时强制debug菜单验：四菜单+EXP/确认框完整参考文案/未勾选点确认仍dialog/勾选后确认→Host unknown preset auto→回滚工作区内修改；强制改动已还原最终build。141单测/lint，最终ui-smoke重跑16 PASS。
+
 ## v0.562.0 — 2026-12-23
 
 - 权限预设Host-gated：DshApiClient.permissionPresetValues读permissionPresets/catalog options.value；ChatScreen permissionChoices按catalog过滤菜单（未知忽略/失败保留三项）。新增PermissionMode.AutoReview(auto,自动审查)、AutoReviewConfirmDialog参考文案+勾选才启用+EXP小字；wire映射/单测断言。真机当前Host日志catalog ok read-only,workspace-write,danger-full-access visible3；打开权限菜单dump仅3项无auto/EXP+截图permission-catalog-gated-three-1080；ui-smoke16 PASS；141单测/lint。auto确认/成功路径因Host无auto未真机验。

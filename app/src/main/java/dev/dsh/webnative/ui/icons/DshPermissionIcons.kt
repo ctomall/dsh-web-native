@@ -93,4 +93,29 @@ object DshPermissionIcons {
             )
         }.build()
     }
+
+    /** Ported from AutoReviewArtwork in the reference PermissionIcon.tsx. */
+    val autoReviewMedium: ImageVector by lazy {
+        ImageVector.Builder(
+            name = "permission-auto-review-medium",
+            defaultWidth = 16.dp,
+            defaultHeight = 16.dp,
+            viewportWidth = 16f,
+            viewportHeight = 16f,
+        ).apply {
+            addPath(
+                pathData = addPathNodes("M6.59624 2.14853C7.50155 1.80917 8.49914 1.80919 9.40444 2.14859L14 4V7.11961C14 11.6089 10.5565 13.5975 8.00035 14.5779C5.44423 13.5975 2 11.6089 2 7.11961V4L6.59624 2.14853Z"),
+                stroke = SolidColor(Color.Black),
+                strokeLineWidth = 1.3f,
+                strokeLineJoin = StrokeJoin.Round,
+            )
+            addPath(
+                pathData = addPathNodes("M5.75 10.15L8 4.95L10.25 10.15M6.5 8.5H9.5"),
+                stroke = SolidColor(Color.Black),
+                strokeLineWidth = 1.3f,
+                strokeLineCap = StrokeCap.Round,
+                strokeLineJoin = StrokeJoin.Round,
+            )
+        }.build()
+    }
 }

@@ -3418,9 +3418,7 @@ private fun permissionIconFor(mode: PermissionMode): ImageVector = when (mode) {
     PermissionMode.ReadOnly -> DshPermissionIcons.readOnlyMedium
     PermissionMode.WorkspaceWrite -> DshPermissionIcons.workspaceWriteMedium
     PermissionMode.FullAccess -> DshPermissionIcons.fullAccessMedium
-    // The reference client exposes a dedicated auto-review glyph; the native
-    // icon pack has not vendored that asset yet, so reuse the shield shape.
-    PermissionMode.AutoReview -> DshPermissionIcons.fullAccessMedium
+    PermissionMode.AutoReview -> DshPermissionIcons.autoReviewMedium
 }
 
 @Composable

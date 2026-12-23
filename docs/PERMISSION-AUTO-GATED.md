@@ -12,3 +12,16 @@
 - 真机（当前参考 Host 只3项）：安装 debug→logcat `DshBackend:I` 实际出现上面 catalog ok 日志；点聊天底部访问模式打开权限菜单→dump 仅 `仅可查看 [258,1951][514,2004]`、`工作区内修改 [258,2040][477,2093]`、`完全权限 [258,2129][514,2182]`，无 `自动审查`/`EXP`。截图 `docs/reference/android-screens/permission-catalog-gated-three-1080.png`。
 - 重启后 `node tools\\ui-smoke.mjs`→**16 PASS行/exit0**；141单测、assembleDebug/lintDebug通过。
 - 限制：当前 Host/此配置不返回 auto，因此 auto 的菜单显示、EXP 行、风险确认框、`/permission auto` 成功、projection=auto 都未能真机触发验证；只有数据映射、菜单过滤的三项真机负向、编译与单测。专用 auto 图标/`EXP` 精确样式仍为近似。同步失败/目录变化后的刷新仅随会话列表刷新周期，不监听 permission-presets/catalog-changed。未知 preset 会被忽略；当前会话 projection 若为未知值会保留先前权限状态。
+
+## v0.563.0 第 452 轮：移植 auto 专用图标 + 临时强制菜单的真机 UI/失败回滚验收
+
+- `DshPermissionIcons.autoReviewMedium` 按参考 `PermissionIcon.tsx` 的 AutoReviewArtwork 逐路径移植（16×16，1.3 stroke）：
+  - 盾形主路径 `M6.59624 2.14853C7.50155 ... 6.59624 2.14853Z`；
+  - 字母 A/横线 `M5.75 10.15L8 4.95L10.25 10.15M6.5 8.5H9.5`（StrokeCap.Round、StrokeJoin.Round）；
+  - `permissionIconFor(AutoReview)` 改用它，不再复用 fullAccessMedium。参考的 regular/trigger 双变体我们仍只用 medium trigger 一个（菜单行与 trigger 同用；参考 regular 的1px菜单变体未单独移植，是剩余近似）。
+- 由于当前 Host catalog 只有3项，auto UI 不出现；为了验收已写好的 auto 分支，**只在测试机上临时把 `permissionChoices` 强制为 `PermissionMode.entries` 构建 debug**（强制改动未提交、未发布；验证后已还原 `permissionChoices = modes` 并重新编译安装最终 build）：
+  - 菜单 dump 四项：`仅可查看`、`工作区内修改`、`完全权限`、`自动审查` + `EXP`；截图 `docs/reference/android-screens/permission-auto-menu-forced-debug-1080.png`。
+  - 点 auto→Dialog dump 标题 `确认启用自动审查（实验）？`、完整参考风险说明、勾选文案、取消/启用自动审查；未勾选时点确认仍停留 Dialog（`dialog_still_after_disabled_confirm=True`）；勾选后出现 ✓，确认可点。截图 `permission-auto-confirm-unacked-forced-debug-1080.png`、`permission-auto-confirm-checked-forced-debug-1080.png`（均为强制 UI 的 debug 证据，不是 Host 真实提供 auto）。
+  - 勾选确认→既有乐观/命令路径发出 `/permission auto`→Host 返回失败：logcat `commands/execute failed: /permission auto session=... unknown preset "auto" (available: read-only, workspace-write, danger-full-access)`；随后 dump `访问模式，当前：工作区内修改`，确认失败回滚未留下 auto。
+- 还原强制改动后：141单测、assembleDebug/lintDebug通过；安装最终 build，ui-smoke 第一次出现 settings/automation 两项瞬时时序失败，立即重跑→**16 PASS行/exit0**。最终真实代码仍按 Host catalog 过滤（三项目前）。
+- 限制：参考 regular 1px auto 图标未单独移植；forced-debug 截图只证明 UI/失败回滚，不等于 Host 支持 auto；Host 接受 `/permission auto` 的成功切换/projection=auto/实际自动审查行为仍未验收；catalog-changed 监听、未知项策略同前。
