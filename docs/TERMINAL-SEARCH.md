@@ -71,3 +71,9 @@
 
 - `tools/ui-smoke.mjs` 的 `terminal-search-open` check 从仅断言「关闭终端搜索」扩展为 `['关闭终端搜索','区分大小写：关','正则表达式：关']`，无需输入法；确认 v0.656 新选项按钮在打开搜索时默认关且可被无障碍树读取。
 - 完整运行 `node tools\\\\ui-smoke.mjs` → **18 PASS 行 / exit0**；该行 PASS输出包含三个标签。未自动点击切换 Aa/.*，切换与 regex/无效表达式行为仍由 v0.656 真机手动验证。
+
+## v0.658.0 第 547 轮：ui-smoke 自动点按验证 Aa / .* 开关往返
+
+- 新增 `boundsOfDesc(xml, desc)` helper（与 boundsOfText 同法解析 content-desc 中心），在搜索打开后用无障碍标签定位 Aa / .* 按钮，无需输入法或键盘。
+- 流程：打开搜索（默认关）→ tap boundsOfDesc「区分大小写：关」→ PASS terminal-search-case-on `区分大小写：开` → tap boundsOfDesc「区分大小写：开」→ PASS terminal-search-case-off `区分大小写：关`,`正则表达式：关` → tap boundsOfDesc「正则表达式：关」→ PASS terminal-search-regex-on `正则表达式：开` → tap boundsOfDesc「正则表达式：开」→ PASS terminal-search-options-restored `区分大小写：关`,`正则表达式：关` → 再点头部放大镜关闭 → terminal-search-closed。
+- 完整 `node tools\\ui-smoke.mjs` → **22 PASS 行 / exit0 / UI-SMOKE PASSED**（v0.657为18行，本版新增4行）。仍不自动输入 query；匹配结果/无效表达式仍需手动真机(v0.656)。

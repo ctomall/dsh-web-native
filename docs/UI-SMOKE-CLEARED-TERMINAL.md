@@ -25,3 +25,7 @@
 ## v0.657.0 第 546 轮：terminal-search-open 同步断言 Aa/.* 默认关
 
 - terminal-search-open 的 needles 改为「关闭终端搜索」「区分大小写：关」「正则表达式：关」，18 PASS/exit0，同时保障新搜索选项按钮的无障碍标签；未自动点击选项。
+
+## v0.658.0 第 547 轮：aa/regex 开关自动往返（22 PASS）
+
+- 新增 boundsOfDesc helper；search 打开后按 content-desc 动态定位按钮，依次验证区分大小写开/关、正则开/关及恢复默认；完整22 PASS行/exit0（之前18）。

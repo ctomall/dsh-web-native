@@ -54,6 +54,15 @@ function boundsOfText(xml, text) {
     Math.round((Number(match[2]) + Number(match[4])) / 2),
   ];
 }
+function boundsOfDesc(xml, desc) {
+  const escaped = desc.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const match = xml.match(new RegExp(`content-desc="${escaped}"[^>]*bounds="\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]"`));
+  if (!match) return null;
+  return [
+    Math.round((Number(match[1]) + Number(match[3])) / 2),
+    Math.round((Number(match[2]) + Number(match[4])) / 2),
+  ];
+}
 function restart() {
   sh(['shell', 'am', 'force-stop', pkg]);
   // Give ActivityTaskManager a beat to observe the process death before
@@ -200,7 +209,37 @@ async function main() {
   // 8b) terminal scrollback search toggle (no text input needed)
   tap(437, 50);
   await sleep(800);
-  check('terminal-search-open', dump(), ['关闭终端搜索', '区分大小写：关', '正则表达式：关']);
+  const searchOpenXml = dump();
+  check('terminal-search-open', searchOpenXml, ['关闭终端搜索', '区分大小写：关', '正则表达式：关']);
+  const caseOnPoint = boundsOfDesc(searchOpenXml, '区分大小写：关');
+  if (caseOnPoint) {
+    tap(caseOnPoint[0], caseOnPoint[1]);
+    await sleep(600);
+    const caseOnXml = dump();
+    check('terminal-search-case-on', caseOnXml, ['区分大小写：开']);
+    const caseOffPoint = boundsOfDesc(caseOnXml, '区分大小写：开');
+    if (caseOffPoint) tap(caseOffPoint[0], caseOffPoint[1]);
+    await sleep(500);
+    const optionsRestoredXml = dump();
+    check('terminal-search-case-off', optionsRestoredXml, ['区分大小写：关', '正则表达式：关']);
+    const regexOnPoint = boundsOfDesc(optionsRestoredXml, '正则表达式：关');
+    if (regexOnPoint) {
+      tap(regexOnPoint[0], regexOnPoint[1]);
+      await sleep(600);
+      const regexOnXml = dump();
+      check('terminal-search-regex-on', regexOnXml, ['正则表达式：开']);
+      const regexOffPoint = boundsOfDesc(regexOnXml, '正则表达式：开');
+      if (regexOffPoint) tap(regexOffPoint[0], regexOffPoint[1]);
+      await sleep(500);
+      check('terminal-search-options-restored', dump(), ['区分大小写：关', '正则表达式：关']);
+    } else {
+      console.error('FAIL terminal-search-regex-on: missing 正则表达式：关 bounds');
+      process.exitCode = 1;
+    }
+  } else {
+    console.error('FAIL terminal-search-case-on: missing 区分大小写：关 bounds');
+    process.exitCode = 1;
+  }
   tap(437, 50);
   await sleep(800);
   check('terminal-search-closed', dump(), ['搜索终端']);
