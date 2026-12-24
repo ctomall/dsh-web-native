@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.606.0 — 2026-12-24
+
+- TIFF损坏页恢复入口：预览error分支若tiffPageIndex>0显示「返回第 1 页」Role.Button，点击index=0复用缓存首屏，父级tab map同步归0；保留点此重试/不静默回退。真机raw两页TIFF第二页compression tag259改99：第1/2页正常→下一页→「读取文件失败：无法解码图片」+点此重试+返回第1页（截图tiff-corrupt-page-recovery-1080.png）；点返回中心→desc/meta第1/2页恢复；logcat all3/network1/cached2。153单测/assemble/lint；ROLE-AUDIT179/171/8；清理重启ui-smoke16 PASS。
+
 ## v0.605.0 — 2026-12-24
 
 - TIFF损坏页断言：扩展红/白两页merged测试，把第二页IFD的compression tag259改为99不支持压缩→decodeTiffArgb(index1) null；decodeTiffPageOrFirst(index1) null（pageCount仍2，不静默回第1页）；pageCount仍2且page0仍红像素。仍153测试（同测试加强），无app改动；153单测/assemble/lint；ROLE-AUDIT PASS。

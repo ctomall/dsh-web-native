@@ -97,3 +97,11 @@
   - `decodeTiffArgb(merged).pageCount == 2`（目录链仍完整）；
   - `decodeTiffPageOrFirst(merged,0).image.pixels` 仍与红页一致（其它页不受累）。
 - 这锁定 v0.604 KDoc 的「damaged page inside still-large directory chain is not silently replaced」；仅测试/文档，无 app 代码。153单测/assembleDebug/lintDebug通过；ROLE-AUDIT PASSED；无新增截图/设备操作。
+
+## v0.606.0 第 495 轮：TIFF 当前页损坏时的错误页提供「返回第 1 页」恢复入口
+
+- 之前：第2页损坏（页数仍2）时 helper 按设计返回 null，显示「读取文件失败：无法解码图片」+「点此重试」；重试会再次解同一坏页，用户被卡在错误页，只能关 tab/离开。
+- `RightSidebarContent` 预览 error 分支新增条件：若 `tiffPageIndex > 0`，在「点此重试」下再显示 `返回第 1 页` Role.Button（accent、垂直padding同重试）；点击 `tiffPageIndex=0` 触发 effect，index0 可复用当前缓存 bytes 解码第一页，父级 tab map 同步归0。不清除/不吞掉错误页判断，保持“不静默回首页”。
+- 真机夹具：Pillow raw两页 TIFF 64×32（红/绿，12576B），Python patch第二个IFD的tag259 compression为99（不支持压缩，保留10条entries/next0）；安装 build→右栏打开→第1页正常 `12576字节·64×32·共2页·第1/2页`。点下一页460,380→2s dump：`读取文件失败：无法解码图片`、`点此重试`、**`返回第 1 页`** 三行；截图 `docs/reference/android-screens/tiff-corrupt-page-recovery-1080.png`。
+- 点返回第1页中心540,1370→2s：desc `图片预览：…corrupt_p2_probe.tiff，第1/2页`、meta `12576 字节 · 64×32 · 共2页 · 第1/2页`、按钮第1/2，错误消失；logcat all3/network1/cached2（首次fetch，翻坏页前读缓存，回第1页又命中缓存，无重复网络）。
+- 清理probe/脚本→force-stop重启→ui-smoke16 PASS；153单测/assemble/lint；ROLE-AUDIT total179/withRole171/intentional8 PASSED（新增1个Role.Button）。限制：恢复按钮仅在tiffPageIndex>0的error分支显示；错误仍保留「点此重试」；未改损坏页解码能力；未TalkBack。

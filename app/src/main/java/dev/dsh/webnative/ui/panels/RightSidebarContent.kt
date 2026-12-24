@@ -2458,6 +2458,19 @@ private fun WorkspaceFilePreview(
                             .padding(horizontal = 8.dp, vertical = 4.dp),
                     )
                 }
+                if (tiffPageIndex > 0) {
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        "返回第 1 页",
+                        color = DshColors.accent,
+                        fontSize = 13.sp,
+                        lineHeight = 20.sp,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(6.dp))
+                            .clickable(role = Role.Button) { tiffPageIndex = 0 }
+                            .padding(horizontal = 8.dp, vertical = 4.dp),
+                    )
+                }
             }
             else -> Column(
                 modifier = Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp),

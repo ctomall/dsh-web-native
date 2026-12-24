@@ -1,4 +1,4 @@
-﻿# 最新接手快照（v0.605.0 / 第 494 进度轮 / 2026-12-24）
+﻿# 最新接手快照（v0.606.0 / 第 495 进度轮 / 2026-12-24）
 
 > 最短当前事实入口。旧 `ACCEPTANCE-SUMMARY.md` / CLOSEOUT-* 的数字多为历史快照，勿当现状。**目标未全部达成，goal 保持 active，timeline 8 个 gap 叶子未完成；不要 complete。**
 
@@ -10,7 +10,7 @@
 - Emulator `emulator-5556`，debug 包 `dev.dsh.webnative.debug`，`adb reverse tcp:53999 tcp:53999`；参考 Host `http://127.0.0.1:53999`，隔离 DSH_HOME `C:\Users\sdkmgj\Documents\deepseek-harness\default-workspace\.tmp\dsh-ref-home`。当前参考 Host `permission.defaultPreset` = `workspace-write`；OK 会话当前 Host projection 权限 = `workspace-write`。模拟器曾在 v0.531 轮 UiAutomation timeout，重启并临时 disable 一批非必要 Google 背景包后恢复；若再 Timeout 可先等系统稳定/重启 SystemUI；v0.532 ui-smoke 已加3次 `dump()` 重试，首错自动 force-stop SystemUI+等12s（DSH_SMOKE_NO_UIAUTO_HEAL=1可禁）。
 - 工程 `C:\Users\sdkmgj\Documents\deepseek-harness\default-workspace\dsh-web-android`，main。timeline `tree-23fda552dba66d60`；goal `goal-6616c633-f33d-46c6-9282-cd02a78449bc` active/armed。
 
-## v0.480–v0.605 关键新增（详见 README 文档索引 / PROGRESS）
+## v0.480–v0.606 关键新增（详见 README 文档索引 / PROGRESS）
 
 - 权限/安全：默认权限可编辑（v0.476）；Full access 风险确认 Dialog 勾选才启用（v0.480），确认框 checkbox/button 无障碍语义（v0.497）；聊天权限菜单本地乐观→Host `commands/execute /permission <preset>`→失败回滚→成功后 `sessionProjections` 对账（v0.482/v0.490），后改为复用既有 `commandsExecute`（v0.501）；Full access 确认后真机 Host projection danger-full-access，再恢复 workspace-write（v0.485）；权限/模型/工作区/模式菜单 RadioButton 语义（v0.502–504）；设置外观三选 RadioButton+checked、设置下拉 Role.DropdownList + 下拉项 selected→checked、设置 Tab selected、聊天页对话/轨迹 Tab selected（v0.508–520 真机）。
 - Host 命令时间线：`command/run` 显示「正在执行…」pending，`command/done` 原地替换「已执行 … · text」或 Error（v0.484/v0.491）；OK 历史已有多次 permission 命令，底部可见摘要从 2 项变为 4 项。
@@ -26,13 +26,14 @@
 - 状态语义/JSON测试（v0.582–0.584）：v0.582 加真实 JVM org.json testDependency，AutoReviewDenialTest +3 函数（总143→146）覆盖根结果与PTC inner的结构化拒绝/非String reason降级/顺序；v0.583 Plugins 5个开关改toggleable（Checkbox/Switch，真机checkable节点8个）；v0.584 自动化/终端/文件预览标签改selectable(selected=…Role.Tab)，轨迹「只看工具」toggleable Checkbox（真机dump selected=true、checkable=true）；ROLE-AUDIT仍176/168/8 PASSED。当前未发现 pointerInput/draggable 等未审计手势处理器。
 - 状态实切/映射修正（v0.586–0.591）：v0.586 H map isError gate（只有 isError=true 才识别 AutoReviewDenied）+真JSON测试总147；v0.587 自动化筛选 selected 点暂停后移动、轨迹 only-tools checkbox false↔true；v0.588 contentDescription 加在 selectable/toggleable 链上拆节点实验已回滚未发布；v0.589 右栏终端筛选 selected 移已结束；v0.590 文件预览多 tab A/B 切换 selected 移动；v0.591 自动化新建频率/时区/目标4组12项改RadioButton checked，真机每小时→每天、上海→东京checked移动。ROLE-AUDIT仍176/168/8 PASSED。
 - TIFF多页提示（v0.593）：TiffImage.pageCount 默认1，parseTiff 有界环检测扫描 IFD next pointer 链仅计页不解后续像素；预览 imageMeta 多页追加「· 共N页（仅显示第1页）」，真机320B raw 2×1两页 TIFF 显示「320 字节 · 2×1 · 共2页（仅显示第1页）」并留截屏 tiff-multipage-note-1080.png；TiffCompressionTest 新多页 fixture，总测试147→148；v0.595 已实现多页上一页/下一页（每页重新取字节+解码所选页，越界null），真机64×32红/绿两页tiff-pager-page1/2-1080.png，总150单测。
-- TIFF 翻页与描述（v0.595–0.596）：多页可上一页/下一页（边界 disabled，越界 null，真机红/绿64×32两页截图 tiff-pager-page1/2-1080.png）；图片多页 contentDescription「图片预览：文件名，第X/N页」随翻页更新；当前 ROLE-AUDIT 178 total / 170 withRole / 8 intentional PASSED（pager 新增2按钮）；总150单测。
+- TIFF 翻页与描述（v0.595–0.596）：多页可上一页/下一页（边界 disabled，越界 null，真机红/绿64×32两页截图 tiff-pager-page1/2-1080.png）；图片多页 contentDescription「图片预览：文件名，第X/N页」随翻页更新；当前 ROLE-AUDIT 179 total / 171 withRole / 8 intentional PASSED（pager 新增2按钮）；总150单测。
 - TIFF pager 补验（v0.597–0.598）：边界按钮 uiautomator enabled 属性在首/末页正确翻转（上一页 false↔true、下一页 true↔false，末页再点不动）；负 pageIndex 返回 null 单测，默认页仍解码第1页；当前总151单测。
 - TIFF 翻页缓存（v0.599）：同 path 内翻到 index>0 时复用 tiffBytes（remember(path)，watchReload匹配）；真机清 logcat 第1页 fetch 1条，下一页新增 cachedTiffPage 1条（network_fetches=1，总151单测）；切tab/path重置缓存。
 - TIFF 状态隔离（v0.600）：pager/cache 五 state 改为 remember(scopeId,path)，切 scope/path 重置从第1页重取，防同 path 跨工作区复用旧 bytes；同 scope 真机翻页仍缓存命中 network1/cached1；总151单测。
 - TIFF 按 tab 记页码（v0.602）：WorkspaceFilesPanel fileTiffPages remember(scopeId) Map；initial/onChange 传给 WorkspaceFilePreview，关 tab 删 key；真机 A红/绿两页→翻2/2→开B蓝/黄1/2→点A仍2/2（desc/meta/按钮）；字节缓存不跨tab（A日志network2/cached1）；总152单测。
 - TIFF 文件变少回退（v0.603）：记住页解码null且first.pageCount<=index时index归0显示第1页（损坏但页数足仍报错）；cache允许index0复用；真机A两页→记2/2，B打开时A替换单页→点A tab显示6284字节·64×32无pager无错误（tiff-shrink-fallback-1080.png）；总152单测。
 - TIFF 回退 helper（v0.604）：TiffDecoder.TiffPageResult + decodeTiffPageOrFirst 可测入口，有效页/越界回第1页/页数足但损坏null/负index null；RightSidebar 改用 helper；单测总153；真机重构复测替换单页回tab成功。
+- TIFF 损坏页恢复（v0.606）：error 分支 tiffPageIndex>0 时出现「返回第 1 页」Role.Button，点 index=0 用缓存回第1页；真机第二IFD compression=99→error含点此重试+返回第1页（tiff-corrupt-page-recovery-1080.png）→tap恢复第1/2；日志all3/network1/cached2；当前 ROLE-AUDIT179/171/8；总153单测。
 
 ## 仍缺（timeline 8 pending）
 
@@ -51,6 +52,7 @@
 - 多个「新会话」空白会话为测试残留（例如 session-8d11a550…、session-64dbdf5e… 及新会话空项），当前 UI 无删除；新会话入口当前只看到 composer，未见 Home 工作区/模式菜单，故 v0.504 两菜单仅编译+ui-smoke 回归。
 - v0.492 暗色走查只过最新3屏，不覆盖全部页面/小屏；v0.480 后未逐一实测三默认权限对执行行为的影响（Host 设置读写回已验）。
 - 发布 workflow 多次出现 GitHub Actions `Build, test and sign` 步挂起十余分钟（v0.494 自动失败后 rerun、v0.497 cancel 后 rerun），遇到时用 REST curl 查 run/job，rerun attempt2 可成功；gh watch 也可能 API 503/TLS timeout，以最终 manifest 为准。
+
 
 
 

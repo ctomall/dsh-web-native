@@ -6673,3 +6673,8 @@
 ### 本轮完成
 
 - 扩展decodesRequestedTiffPageAndRejectsOutOfRangeIndex：第二页IFD tag259 compression改99；decodeTiffArgb(1) null、decodeTiffPageOrFirst(1) null（count2未越界不回退）、decodeTiffArgb(0).pageCount2且红像素正常。仅测试/文档无app；153单测/assemble/lint；ROLE-AUDIT PASS。更新TIFF-MULTIPAGE/README/CHANGELOG/STATUS；v0.605.0（versionCode 606）已发布：workflow run `51497305291` 成功；latest manifest 0.605.0（code 606，size 11968694，sha256 31614002…）；bump。
+## 2026-12-24 · 第 495 轮（第 608 轮）— TIFF损坏页可回第1页（v0.606.0）
+
+### 本轮完成
+
+- RightSidebar预览error分支（读取失败）在tiffPageIndex>0时显示返回第1页Role.Button，点击index=0复用缓存；不静默回退，保留重试。真机raw两页TIFF第二IFD tag259 compression改99：page1正常2页第1/2→next→error「读取文件失败：无法解码图片」+重试+返回第1页（截图tiff-corrupt-page-recovery-1080.png）→tap540,1370→第1/2 desc/meta/按钮恢复；logcat all3/network1/cached2。probe清理重启ui-smoke16 PASS；153单测/assemble/lint；ROLE-AUDIT179/171/8 PASS。更新TIFF-MULTIPAGE/README/CHANGELOG/STATUS；v0.606.0（versionCode607）bump。
