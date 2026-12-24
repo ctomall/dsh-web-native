@@ -6953,4 +6953,4 @@
 
 ### 本轮完成
 
-- XLSX_BUILTIN_NUMBER_FORMATS增41–44简化等价分区码（#,##0/$#,##0 两位小数版本、负数括号、零“-”、第四@文本分区；不模拟填充）。mapsBuiltinAccountingNumberFormatIds增code与正负零断言仍169测试；169单测/assemble/lint；安装重启ui-smoke22 PASS；ROLE-AUDIT185/177/8。更新XLSX-NUMBER-FORMATS/README/CHANGELOG/STATUS；v0.661.0（versionCode662）bump。仅JVM。
+- XLSX_BUILTIN_NUMBER_FORMATS增41–44简化等价分区码（#,##0/$#,##0 两位小数版本、负数括号、零“-”、第四@文本分区；不模拟填充）。mapsBuiltinAccountingNumberFormatIds增code与正负零断言仍169测试；169单测/assemble/lint；安装重启ui-smoke22 PASS；ROLE-AUDIT185/177/8。更新XLSX-NUMBER-FORMATS/README/CHANGELOG/STATUS；v0.661.0（versionCode 662）已发布：workflow run `51614184891` 成功；latest manifest 0.661.0（code 662，size 11985074，sha256 21859047…）；169单测/assemble/lint。仅JVM。
