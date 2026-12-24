@@ -185,3 +185,10 @@
   - `\₫#,##0.00`：`1234.5` → `₫1,234.50`。
 - 这两个场景在v0.672真机探针里 $ 已验；本轮补JVM防回归，含 ₫转义。
 - 仅测试/文档，无app代码；174单测/assemble/lint通过；ROLE-AUDIT185/177/8；ui-smoke22沿用app未变基线（上次clean APK）。
+
+## v0.677.0 第 566 轮：清理 xlsxCleanNumberPattern 重复死分支；隔夜重启emulator/Host复测
+
+- 清理：`xlsxCleanNumberPattern` 中因历史patch留下重复的 `if (ch == '_' || ch == '*')`（第一条件 `\`/`_`/`*` 已覆盖），只删不可达代码，无行为变化。
+- 环境：昨夜启动的emulator-5556后台任务完成退出；重启 `emulator -avd pocket -port 5556 -no-snapshot-save -no-boot-anim` → 25s boot；重建 `adb reverse tcp:53999 tcp:53999`；参考Host端口53999返回401说明已启动；重新install debug APK→force-stop/start→15s→`node tools\\ui-smoke.mjs`。这次是新开终端，走 banner 分支 `PASS terminal: Microsoft Windows...`，其余 search-open/case-on/off/regex-on/options-restored/closed等全过，**22 PASS行/exit0**（不是terminal-cleared路径）。
+- 174单测/assembleDebug/lintDebug通过；ROLE-AUDIT185/177/8。无新截图。
+- 后续注意：新终端默认banner存在；老清屏终端fallback仍在但当前新开cmd已替换。

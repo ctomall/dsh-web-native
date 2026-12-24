@@ -364,10 +364,6 @@ private fun xlsxCleanNumberPattern(section: String): String {
             i += 2
             continue
         }
-        if (ch == '_' || ch == '*') {
-            i += 2
-            continue
-        }
         out.append(ch)
         i++
     }

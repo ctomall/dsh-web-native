@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.677.0 — 2026-12-25
+
+- 清理xlsxCleanNumberPattern重复死分支（无行为变化）；隔夜重启emulator/Host与adb reverse后重装debug，新终端走banner分支ui-smoke22 PASS/exit0；174单测/assemble/lint；ROLE-AUDIT185/177/8。
+
 ## v0.676.0 — 2026-12-24
 
 - XLSX补escaped currency JVM断言（同测174）：\$#,##0→$1,234；\₫#,##0.00→₫1,234.50。仅测试/文档，无app代码；174单测/assemble/lint；ROLE-AUDIT185/177/8。
