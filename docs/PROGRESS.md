@@ -6912,4 +6912,4 @@
 
 ### 本轮完成
 
-- Timeline gap-tools与accept-screens notes滚到v0.652/18 PASS，记录terminal-search截图与自动toggle；CHECKPOINT补记。无app代码168单测/assemble/lint；README/CHANGELOG/STATUS；v0.653.0（versionCode654）docs-only bump。
+- Timeline gap-tools与accept-screens notes滚到v0.652/18 PASS，记录terminal-search截图与自动toggle；CHECKPOINT补记。无app代码168单测/assemble/lint；README/CHANGELOG/STATUS；v0.653.0（versionCode 654）已发布：workflow run `51599499375` 成功；latest manifest 0.653.0（code 654，size 11985078，sha256 4105c388…）；docs-only，168单测/assemble/lint。
