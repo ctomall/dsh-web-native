@@ -22,3 +22,20 @@
   - 固定点 tap(437,50) 打开搜索 → `check('terminal-search-open', dump(), ['关闭终端搜索'])` PASS。
   - 再 tap(437,50) 关闭 → `check('terminal-search-closed', dump(), ['搜索终端'])` PASS。
 - 当前完整 `node tools\ui-smoke.mjs` 输出 **18 PASS 行 / exit0 / UI-SMOKE PASSED**（新增terminal-search-open/closed；此前16行）。终端此次仍清屏走 terminal-cleared；不依赖ADBKeyboard/Gboard。空query placeholder UIAutomator未暴露，因此smoke只断言箭头toggle；输入/计数/无匹配/清空仍为v0.650手动真机验证。
+
+## v0.654.0 第 543 轮：上一处/下一处匹配、当前项高亮、近似自动滚动
+
+- 状态新增 `searchMatchIndex`、`terminalViewportPx`；`currentSearchIndex` 按 `searchRanges` 夹取（空=0）。query 改变 `LaunchedEffect(searchQuery)` 归零；清空/关闭也归 zero。
+- 搜索栏计数由 `N 处` 改为 `当前/N`（如 `1/2`、`2/2`）；有匹配时新增两个 Role.Button 箭头（`DshIcons.chevronDownOutlineRegular`）：
+  - 上一处：`(currentSearchIndex - 1 + size) % size`，contentDescription「上一处匹配」，图标旋转180°；
+  - 下一处：`(currentSearchIndex + 1) % size`，contentDescription「下一处匹配」。
+  - 无匹配时不显示箭头，只显示「无匹配」+清空。
+- 高亮：所有匹配仍用 accent α=.32 背景；当前 `currentSearchIndex` 的匹配背景 α=.68，可辨别当前项。
+- 自动滚动（近似）：`LaunchedEffect(searchRanges,currentSearchIndex,searchOpen,terminalViewportPx)` 在搜索开且有匹配时 delay32ms，按匹配起点前换行数 × 终端行高（terminalFontSize×1.423）加 top padding，目标约为视口中线，`animateScrollTo(coerceAtMost(scroll.maxValue))`。这个估算基于 terminalPlainText 行（已含终端换行）+ Compose Text 行高，非精确文本布局测量；极长折行可能偏差。
+- 原自动滚底 `LaunchedEffect(displayText)` 改为 keys `(displayText,searchOpen,searchQuery)`，仅在 `!searchOpen || searchQuery.isEmpty()` 时滚到底；否则由匹配滚动 effect 接管。终端内容区 Box 加 `onSizeChanged { terminalViewportPx = it.height }`。
+- 真机验证（emulator-5556，debug build，临时 ADBKeyboard）：
+  - 搜索 `cdef` 命中 aXbc**def**|IRM 与 aYc**def**|REPLACE 两条，计数 `1/2`，content-desc 同时出现「上一处匹配」「下一处匹配」。
+  - 点下一处（bounds center≈940,150）→ `2/2`，截图 `docs/reference/android-screens/terminal-search-next-2of2-1080.png`（1080×2400，78703B，sha256 45c183f2…），当前第二处高亮更深；再点下一处 → `1/2`（循环）；点上一处 → `2/2`（反向循环）。
+  - 关闭搜索、恢复 Gboard、卸载 ADBKeyboard、删除临时 APK；`node tools\\ui-smoke.mjs` → terminal-search-open/closed + 全部18 PASS行/exit0。
+- 质量门：168 JVM单测、assembleDebug、lintDebug通过；**ROLE-AUDIT total=183 withRole=175 intentional=8 PASSED**（新增两个带Role的箭头）。
+- 未单独验证：构造远离当前视口的匹配来实测自动滚动落点；折行/长输出精度；键盘输入搜索本身v0.650已验。

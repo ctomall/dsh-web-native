@@ -64,6 +64,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
@@ -2808,6 +2810,8 @@ private fun TerminalPanel(
     var command by remember { mutableStateOf("") }
     var searchOpen by remember { mutableStateOf(false) }
     var searchQuery by remember { mutableStateOf("") }
+    var searchMatchIndex by remember { mutableStateOf(0) }
+    var terminalViewportPx by remember { mutableStateOf(0) }
     var ctrlArmed by remember { mutableStateOf(false) }
     var terminalClient by remember { mutableStateOf<DshTerminalClient?>(null) }
     var attachEpoch by remember { mutableStateOf(0) }
@@ -2872,8 +2876,8 @@ private fun TerminalPanel(
         }
         if (displayText.isEmpty()) statusText = "终端已关闭"
     }
-    LaunchedEffect(displayText) {
-        if (displayText.isNotEmpty()) {
+    LaunchedEffect(displayText, searchOpen, searchQuery) {
+        if (displayText.isNotEmpty() && (!searchOpen || searchQuery.isEmpty())) {
             snapshotFlow { scroll.maxValue }.collectLatest { max ->
                 if (max > 0) scroll.animateScrollTo(max)
             }
@@ -2940,6 +2944,22 @@ private fun TerminalPanel(
             Regex(Regex.escape(searchQuery), RegexOption.IGNORE_CASE).findAll(displayText).map { it.range }.toList()
         }
     }
+    val currentSearchIndex = if (searchRanges.isEmpty()) 0 else searchMatchIndex.coerceIn(0, searchRanges.lastIndex)
+    LaunchedEffect(searchQuery) { searchMatchIndex = 0 }
+    val density = LocalDensity.current
+    val terminalLineHeightPx = with(density) { (terminalFontSize * 1.423f).sp.toPx() }
+    val terminalTopPaddingPx = with(density) { 12.dp.toPx() }
+    LaunchedEffect(searchRanges, currentSearchIndex, searchOpen, terminalViewportPx) {
+        if (searchOpen && searchRanges.isNotEmpty()) {
+            delay(32)
+            val range = searchRanges[currentSearchIndex]
+            val line = displayText.take(range.first).count { it == '\n' }
+            val target = (terminalTopPaddingPx + line * terminalLineHeightPx - terminalViewportPx / 2f + terminalLineHeightPx / 2f)
+                .coerceAtLeast(0f)
+                .toInt()
+            scroll.animateScrollTo(target.coerceAtMost(scroll.maxValue))
+        }
+    }
     Column(Modifier.fillMaxSize().background(DshColors.bgBase)) {
         Box(Modifier.fillMaxWidth().height(38.dp)) {
             Row(
@@ -2985,7 +3005,10 @@ private fun TerminalPanel(
                         .clip(RoundedCornerShape(8.dp))
                         .clickable(role = Role.Button) {
                             searchOpen = !searchOpen
-                            if (!searchOpen) searchQuery = ""
+                            if (!searchOpen) {
+                                searchQuery = ""
+                                searchMatchIndex = 0
+                            }
                         },
                     contentAlignment = Alignment.Center,
                 ) {
@@ -3028,14 +3051,46 @@ private fun TerminalPanel(
                 }
                 if (searchQuery.isNotEmpty()) {
                     Text(
-                        if (searchRanges.isEmpty()) "无匹配" else "${searchRanges.size} 处",
+                        if (searchRanges.isEmpty()) "无匹配" else "${currentSearchIndex + 1}/${searchRanges.size}",
                         color = if (searchRanges.isEmpty()) DshColors.labelTertiary else DshColors.labelSecondary,
                         fontSize = 12.sp,
                         lineHeight = 18.sp,
                     )
-                    Spacer(Modifier.width(4.dp))
+                    if (searchRanges.isNotEmpty()) {
+                        Spacer(Modifier.width(2.dp))
+                        Box(
+                            modifier = Modifier.size(24.dp).clickable(role = Role.Button) {
+                                searchMatchIndex = (currentSearchIndex - 1 + searchRanges.size) % searchRanges.size
+                            },
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(
+                                DshIcons.chevronDownOutlineRegular,
+                                contentDescription = "上一处匹配",
+                                tint = DshColors.labelSecondary,
+                                modifier = Modifier.size(14.dp).graphicsLayer { rotationZ = 180f },
+                            )
+                        }
+                        Box(
+                            modifier = Modifier.size(24.dp).clickable(role = Role.Button) {
+                                searchMatchIndex = (currentSearchIndex + 1) % searchRanges.size
+                            },
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(
+                                DshIcons.chevronDownOutlineRegular,
+                                contentDescription = "下一处匹配",
+                                tint = DshColors.labelSecondary,
+                                modifier = Modifier.size(14.dp),
+                            )
+                        }
+                    }
+                    Spacer(Modifier.width(2.dp))
                     Box(
-                        modifier = Modifier.size(20.dp).clickable(role = Role.Button) { searchQuery = "" },
+                        modifier = Modifier.size(20.dp).clickable(role = Role.Button) {
+                            searchQuery = ""
+                            searchMatchIndex = 0
+                        },
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(
@@ -3049,7 +3104,7 @@ private fun TerminalPanel(
             }
             Box(Modifier.fillMaxWidth().height(1.dp).background(DshColors.borderL3))
         }
-        Box(Modifier.fillMaxWidth().weight(1f)) {
+        Box(Modifier.fillMaxWidth().weight(1f).onSizeChanged { terminalViewportPx = it.height }) {
             if (displayText.isEmpty()) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Text(statusText, color = DshColors.labelTertiary, fontSize = 13.sp, lineHeight = 20.sp)
@@ -3063,9 +3118,9 @@ private fun TerminalPanel(
                     } else {
                         buildAnnotatedString {
                             var last = 0
-                            for (range in searchRanges) {
+                            for ((matchIndex, range) in searchRanges.withIndex()) {
                                 if (range.first > last) append(displayText.substring(last, range.first))
-                                withStyle(SpanStyle(background = DshColors.accent.copy(alpha = 0.32f))) {
+                                withStyle(SpanStyle(background = DshColors.accent.copy(alpha = if (matchIndex == currentSearchIndex) 0.68f else 0.32f))) {
                                     append(displayText.substring(range.first, range.last + 1))
                                 }
                                 last = range.last + 1

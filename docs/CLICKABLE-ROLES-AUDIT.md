@@ -20,3 +20,5 @@
 
 - v0.650.0 当前：终端搜索栏新增2个 Role.Button（标题放大镜「搜索终端/关闭终端搜索」、清空「清空终端搜索」），ROLE-AUDIT total=181 withRole=173 intentional=8 PASSED（exit0），8个 intentional 不变。
 
+- v0.654.0 当前：终端搜索新增「上一处匹配」「下一处匹配」两个 Role.Button，ROLE-AUDIT total=183 withRole=175 intentional=8 PASSED（exit0），8个 intentional 不变。
+

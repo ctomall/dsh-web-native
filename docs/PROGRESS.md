@@ -6913,3 +6913,8 @@
 ### 本轮完成
 
 - Timeline gap-tools与accept-screens notes滚到v0.652/18 PASS，记录terminal-search截图与自动toggle；CHECKPOINT补记。无app代码168单测/assemble/lint；README/CHANGELOG/STATUS；v0.653.0（versionCode 654）已发布：workflow run `51599499375` 成功；latest manifest 0.653.0（code 654，size 11985078，sha256 4105c388…）；docs-only，168单测/assemble/lint。
+## 2026-12-24 · 第 543 轮（第 656 轮）— 终端搜索上一处/下一处与当前高亮（v0.654.0）
+
+### 本轮完成
+
+- TerminalPanel搜索增searchMatchIndex/terminalViewportPx；计数1/2等；上/下箭头Role.Button实际换索引模循环，contentDesc上一处匹配/下一处匹配；current高亮α.68其他α.32；按键估行自动滚动视口中线并暂停搜索时滚底。真机ADBKeyboard cdef→1/2，点下一处2/2截图terminal-search-next-2of2-1080.png78703B sha45c183f2…；下一处→1/2，上一处→2/2。恢复Gboard/卸载ADBKeyboard/APK删；ui-smoke18 PASS；ROLE-AUDIT183/175/8；168单测/assemble/lint。未单独验远距滚动/折行精度。更新TERMINAL-SEARCH/README/CHANGELOG/STATUS。
