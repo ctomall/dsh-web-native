@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.663.0 — 2026-12-24
+
+- XLSX内置货币ID5–8恢复两分区（正$千分位，负括号；6/8 Red忽略）。新mapsBuiltinCurrencyNumberFormatsWithParenthesizedNegatives总170→171覆盖style code及$1,234/($1,234)、$1,234.50/($1,234.50)。171单测/assemble/lint；ui-smoke22 PASS；ROLE-AUDIT185/177/8；仅JVM。
+
 ## v0.662.0 — 2026-12-24
 
 - XLSX自定义数字格式反斜杠转义保留字面量（仅_/*跳过；\\( \\)不再被清洗），修复负数括号。新formatsEscapedLiteralParenthesesInCustomNumberPattern总169→170断言普通/带[Red]负分区→(1,234.50)、正→1,234.50。170单测/assemble/lint；安装重启ui-smoke22 PASS；ROLE-AUDIT185/177/8；仅JVM。

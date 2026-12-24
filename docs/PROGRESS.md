@@ -6959,3 +6959,8 @@
 ### 本轮完成
 
 - 尝试修复xlsxCleanNumberPattern；首次patch误中日期字母清洗function，编译报section/out unresolved，已恢复该函数并只改数字清洗器。反斜杠保留下一字符字面量，_/*继续跳过。新formatsEscapedLiteralParenthesesInCustomNumberPattern总169→170：普通/带[Red]负括号格式→(1,234.50)、正→1,234.50。170单测/assemble/lint；安装重启ui-smoke22 PASS；ROLE-AUDIT185/177/8。更新XLSX-NUMBER-FORMATS/README/CHANGELOG/STATUS；v0.662.0（versionCode 663）已发布：workflow run `51615968314` 成功；latest manifest 0.662.0（code 663，size 11985078，sha256 8d1b9f5a…）；170单测/assemble/lint。仅JVM。
+## 2026-12-24 · 第 552 轮（第 665 轮）— XLSX内置货币5–8负括号分区（v0.663.0）
+
+### 本轮完成
+
+- XLSX_BUILTIN_NUMBER_FORMATS ID5–8从简化$码改为两分区括号负数（6/8带[Red]忽略）；依赖v0.662字面量修复。新mapsBuiltinCurrencyNumberFormatsWithParenthesizedNegatives总170→171断言code与正负括号渲染。171单测/assemble/lint；安装重启ui-smoke22 PASS；ROLE-AUDIT185/177/8。更新XLSX-NUMBER-FORMATS/README/CHANGELOG/STATUS；v0.663.0（versionCode664）bump。仅JVM无新截图。

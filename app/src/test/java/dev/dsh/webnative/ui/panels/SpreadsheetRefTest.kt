@@ -242,6 +242,22 @@ class SpreadsheetRefTest {
     }
 
     @Test
+    fun mapsBuiltinCurrencyNumberFormatsWithParenthesizedNegatives() {
+        val ids = listOf(
+            5 to "$#,##0_);($#,##0)",
+            6 to "$#,##0_);[Red]($#,##0)",
+            7 to "$#,##0.00_);($#,##0.00)",
+            8 to "$#,##0.00_);[Red]($#,##0.00)",
+        )
+        for ((id, expectedCode) in ids) {
+            val code = xlsxStyleFormatCode(1, listOf(0, id), emptyMap())
+            assertEquals(expectedCode, code)
+            assertEquals(if (id <= 6) "$1,234" else "$1,234.50", xlsxFormatStyledNumber(if (id <= 6) "1234" else "1234.5", code))
+            assertEquals(if (id <= 6) "($1,234)" else "($1,234.50)", xlsxFormatStyledNumber(if (id <= 6) "-1234" else "-1234.5", code))
+        }
+    }
+
+    @Test
     fun formatsMixedAndImproperFractionNumberStyles() {
         assertEquals("1/2", xlsxFormatStyledNumber("0.5", "# ?/?"))
         assertEquals("1 1/2", xlsxFormatStyledNumber("1.5", "# ?/?"))
