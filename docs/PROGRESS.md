@@ -6618,4 +6618,4 @@
 ### 本轮完成
 
 - TiffDecoder decodeTiffArgb新增pageIndex默认0：收集directories有界环检测列表，pageCount=size，选第n IFD解码；越界error wrapper null。RightSidebar增 tiffPageIndex/tiffPageCount remember state+LaunchedEffect key include index；多页meta改为共N页·第X/N页；图片下增上一页/第X/N页/下一页Role.Button，边界disabled。
-- 新JVM测试decodesRequestedTiffPageAndRejectsOutOfRangeIndex总149→150：合并红RGB页+白灰度页patch next/strip offset；page0红两像素/page1白一像素/pageCount2/page2 null。真机64×32 12576B两页TIFF：第1/2红图→下一页460,380→第2/2绿图且上页高亮；末页再点仍2/2；上一页115,380→1/2红图；截图tiff-pager-page1/2-1080.png。删probe/脚本后重启ui-smoke16 PASS；150单测/assemble/lint；ROLE-AUDIT PASS。更新TIFF-MULTIPAGE/README/CHANGELOG；v0.595.0（versionCode596）bump。
+- 新JVM测试decodesRequestedTiffPageAndRejectsOutOfRangeIndex总149→150：合并红RGB页+白灰度页patch next/strip offset；page0红两像素/page1白一像素/pageCount2/page2 null。真机64×32 12576B两页TIFF：第1/2红图→下一页460,380→第2/2绿图且上页高亮；末页再点仍2/2；上一页115,380→1/2红图；截图tiff-pager-page1/2-1080.png。删probe/脚本后重启ui-smoke16 PASS；150单测/assemble/lint；ROLE-AUDIT PASS。更新TIFF-MULTIPAGE/README/CHANGELOG；v0.595.0（versionCode 596）已发布：workflow run `51483633673` 成功；latest manifest 0.595.0（code 596，size 11968690，sha256 1200a09e…）；bump。
