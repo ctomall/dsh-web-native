@@ -6999,3 +6999,8 @@
 ### 本轮完成
 
 - 新增XLSX_CURRENCY_CHARS扩展符号；xlsxCurrencySymbol扫描排除quoted/escaped；quoted/escaped货币不做自动货币而进前后缀保持位置。中间section.indexOf(symbol)改动致4测试失败，改回pattern并排除检测后通过。新recognizesAdditionalCommonCurrencySymbolsWithoutDuplicatingQuotedOnes总173→174（₫前缀、฿后缀、₱、quoted₫前缀、quoted₴后缀）。174单测/assemble/lint；ui-smoke22 PASS；ROLE-AUDIT185/177/8。更新XLSX-NUMBER-FORMATS/README/CHANGELOG/STATUS；v0.670.0（versionCode 671）已发布：workflow run `51629433210` 成功；latest manifest 0.670.0（code 671，size 11985078，sha256 a86c4ddb…）；174单测/assemble/lint。仅JVM。
+## 2026-12-25 · 第 560 轮（第 673 轮）— 货币符号重构后clean复核（v0.671.0 docs-only）
+
+### 本轮完成
+
+- 停1daemon→clean test assemble lint成功15s/54tasks/26exec/28cache/tests174；clean APK重启ui-smoke22 PASS/exit0。无app代码；ROLE-AUDIT185/177/8。CHECKPOINT补记；README/CHANGELOG/STATUS；v0.671.0（versionCode672）docs-only bump。

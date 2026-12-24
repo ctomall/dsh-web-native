@@ -197,3 +197,9 @@
 
 - 最近发布 v0.668.0 / code669 / size11985078 / sha793e75d0324c0236df1191afe404610e6d2386fbbe343ba4e57b95a8bfcf6e8e；173单测、ROLE-AUDIT185/177/8、ui-smoke22。
 - 已做真机openpyxl探针：ID5/7/37/39/41/42/44+custom164–168→预期数值全部一致，截图xlsx-accounting-formats-real-1080.png（178031B sha cf6cdf90…）；probe删除、用户workspace根保持干净。
+
+## 第 560 轮补记（v0.671.0）：货币符号位置重构后 clean 复核
+
+- `gradlew --stop` → 1 Daemon stopped；`gradlew clean :app:testDebugUnitTest :app:assembleDebug :app:lintDebug` → BUILD SUCCESSFUL in 15s；54 tasks，26 executed / 28 from cache；**tests=174**。
+- 安装 clean APK → force-stop/start → 15s → `node tools\\ui-smoke.mjs` → 完整 UI-SMOKE PASSED / exit0，22 PASS 行。
+- 无 app 代码变更；ROLE-AUDIT185/177/8。v0.670更多货币/引号转义货币位置修复从 clean 构建通过。
