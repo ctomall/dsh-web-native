@@ -7033,4 +7033,4 @@
 
 ### 本轮完成
 
-- 删除xlsxCleanNumberPattern冗余不可达if（行为不变）；emulator/Host隔夜退出，重启emulator25s、adb reverse、确认Host401、install APK后ui-smoke22 PASS/exit0（这次banner terminal分支不是cleared）。174单测/assemble/lint；ROLE-AUDIT185/177/8。更新XLSX-NUMBER-FORMATS/README/CHANGELOG/STATUS；v0.677.0（versionCode678）bump。
+- 删除xlsxCleanNumberPattern冗余不可达if（行为不变）；emulator/Host隔夜退出，重启emulator25s、adb reverse、确认Host401、install APK后ui-smoke22 PASS/exit0（这次banner terminal分支不是cleared）。174单测/assemble/lint；ROLE-AUDIT185/177/8。更新XLSX-NUMBER-FORMATS/README/CHANGELOG/STATUS；v0.677.0（versionCode 678）已发布：workflow run `51689303382` 成功；latest manifest 0.677.0（code 678，size 11985074，sha256 c4045431…）；174单测/assemble/lint。
