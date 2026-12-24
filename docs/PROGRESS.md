@@ -6644,4 +6644,4 @@
 
 ### 本轮完成
 
-- TIFF五state tiffPageIndex/tiffPageCount/tiffBytes/tiffTotalBytes/tiffCacheReload改remember(scopeId,path)，防同path跨scope命中旧bytes；scope/path变重初始并从第1页重取。真机scope probe同scope翻页仍all2/network1/cached1 meta2/2；151单测/assemble/lint；ROLE-AUDIT178/170/8；安装重启ui-smoke16 PASS。更新TIFF-MULTIPAGE/README/CHANGELOG/STATUS；v0.600.0（versionCode601）bump。
+- TIFF五state tiffPageIndex/tiffPageCount/tiffBytes/tiffTotalBytes/tiffCacheReload改remember(scopeId,path)，防同path跨scope命中旧bytes；scope/path变重初始并从第1页重取。真机scope probe同scope翻页仍all2/network1/cached1 meta2/2；151单测/assemble/lint；ROLE-AUDIT178/170/8；安装重启ui-smoke16 PASS。更新TIFF-MULTIPAGE/README/CHANGELOG/STATUS；v0.600.0（versionCode 601）已发布：workflow run `51490733076` 成功；latest manifest 0.600.0（code 601，size 11968690，sha256 648c3454…）；bump。
