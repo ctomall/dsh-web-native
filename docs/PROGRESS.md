@@ -6817,4 +6817,4 @@
 
 ### 本轮完成
 
-- .tmp ADBKeyboard临时安装测IME，真实cmd PTY经PowerShell encoded command Clear-Host后输出 a ESC[3b→aaaa|REP；012345 ESC H ESC[1G ESC[I X→012345X|HTS+CHT。uiautomator+截图terminal-rep-hts-real-1080.png sha86f80b89 size67397验证。C1 char155 Windows控制台为?未真机验证仍JVM。恢复Gboard/卸载ADBKeyboard/删tmp APK；旧清屏终端缺banner使smoke fail，关终端后smoke新建再16 PASS。165单测/assemble/lint。更新TERMINAL-REP/TAB-STOPS/VT-MATRIX/CHECKPOINT/README/CHANGELOG/STATUS；v0.634.0（versionCode635）docs-only bump。
+- .tmp ADBKeyboard临时安装测IME，真实cmd PTY经PowerShell encoded command Clear-Host后输出 a ESC[3b→aaaa|REP；012345 ESC H ESC[1G ESC[I X→012345X|HTS+CHT。uiautomator+截图terminal-rep-hts-real-1080.png sha86f80b89 size67397验证。C1 char155 Windows控制台为?未真机验证仍JVM。恢复Gboard/卸载ADBKeyboard/删tmp APK；旧清屏终端缺banner使smoke fail，关终端后smoke新建再16 PASS。165单测/assemble/lint。更新TERMINAL-REP/TAB-STOPS/VT-MATRIX/CHECKPOINT/README/CHANGELOG/STATUS；v0.634.0（versionCode 635）已发布：workflow run `51572049377` 成功；latest manifest 0.634.0（code 635，size 11985078，sha256 95318180…）；docs-only+截图，165单测/assemble/lint。
