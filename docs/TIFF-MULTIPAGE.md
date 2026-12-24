@@ -29,3 +29,9 @@
 - 真机：`_mp_tiff_pager_probe.tiff`（Pillow 64×32 raw 两页，第1页红、第2页绿，12576B）→安装 build→重启→右栏列表→打开→metadata「12576 字节 · 64×32 · 共2页 · 第1/2页」：两截图 `tiff-pager-page1-1080.png`（红）/`tiff-pager-page2-1080.png`（绿，sha7a17b15b…），肉眼可见图片颜色与页号/高亮按钮同步变化。
 - 点下一页 `460,380`：第1/2→第2/2，红图变绿图，上一页高亮；在末页再点下一页仍第2/2（disabled 无动作）；点上一页 `115,380`→回到第1/2且第1页红图。清理probe/脚本→force-stop重启ui-smoke16 PASS；150单测/assemble/lint；ROLE-AUDIT仍 PASS。
 - 限制：每次翻页重新拉取文件并只解码所选单页；不缓存页图；高度复杂/压缩多页文件未真机验证；未TalkBack朗读页按钮；仍 base TIFF 格式限制同前。
+
+## v0.596.0 第 485 轮：TIFF 图片的无障碍描述随当前页更新
+
+- 图片 `Image(contentDescription=…)` 对多页 TIFF 改成 `"图片预览：<文件名>，第X/N页"`；单页/普通图仍为原 `"图片预览：<文件名>"`。辅助阅读当前显示页，不改变图像或 pager 逻辑。
+- 真机 `_mp_tiff_desc_probe.tiff`（64×32 raw 两页，红/绿，12576B）：打开 page1 dump 的图片节点 `content-desc=图片预览：_mp_tiff_desc_probe.tiff，第1/2页`；点下一页后 → `…，第2/2页`，与 metadata `共2页 · 第2/2页` 同步。
+- probe 删除/重启 `node tools\\ui-smoke.mjs`→16 PASS行/exit0；150单测/assemble/lint；ROLE-AUDIT 现 total178/withRole170/intentional8 PASSED（v0.595 pager新增两个Role.Button）。无新增截图（v0.595 red/green 两图仍为视觉证据）。限制：未TalkBack朗读；只更新图片内容desc；pager按钮未单独contentDescription/stateDescription。

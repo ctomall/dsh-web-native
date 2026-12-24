@@ -2423,7 +2423,8 @@ private fun WorkspaceFilePreview(
                     if (imageBitmap != null) {
                         Image(
                             bitmap = imageBitmap!!,
-                            contentDescription = "图片预览：${path.substringAfterLast('/')}",
+                            contentDescription = "图片预览：${path.substringAfterLast('/')}" +
+                                if (tiffPageCount > 1) "，第${tiffPageIndex + 1}/${tiffPageCount}页" else "",
                             contentScale = ContentScale.Fit,
                             modifier = Modifier.fillMaxWidth(),
                         )

@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.596.0 — 2026-12-24
+
+- TIFF多页图片无障碍描述随当前页更新：多页contentDescription=「图片预览：文件名，第X/N页」，单页/普通图不变。真机64×32两页红/绿TIFF page1 desc第1/2页→下一页→第2/2页，与meta同步。150单测/assemble/lint；ROLE-AUDIT现178/170/8 PASSED（v0.595 pager +2按钮）；probe删除重启ui-smoke16 PASS。
+
 ## v0.595.0 — 2026-12-24
 
 - TIFF多页翻页：decodeTiffArgb(data,pageIndex=0)通过有界IFD目录选页；越界返回null。WorkspaceFilePreview增 tiffPageIndex/tiffPageCount state并把pageIndex加入LaunchedEffect key；TIFF解码调用pageIndex；多页meta「共N页 · 第X/N页」+上一页/第X/N页/下一页Role.Button，边界disabled。测试新增decodesRequestedTiffPageAndRejectsOutOfRangeIndex总149→150（红RGB页+白灰度页不同结果、越界null）。真机64×32两页红/绿TIFF：第1/2红→点下一页第2/2绿，末页再点不动，上一页回第1/2红；截图tiff-pager-page1/2-1080.png；probe删除重启ui-smoke16 PASS；150单测/assemble/lint。
