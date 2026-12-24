@@ -6973,4 +6973,4 @@
 
 ### 本轮完成
 
-- 新增xlsxQuotedNumberLiterals按占位符前/后分prefix/suffix、过滤货币字符避免重复；xlsxFormatNumberSection在body外拼字面量再包负数。新formatsQuotedLiteralPrefixAndSuffixInNumberPatterns总171→172：0.00" kg"→1234.50 kg、"USD "0.00→USD 1234.50、"$"#,##0.00→$1,234.50、±负分区kg。172单测/assemble/lint；安装重启ui-smoke22 PASS；ROLE-AUDIT185/177/8。更新XLSX-NUMBER-FORMATS/README/CHANGELOG/STATUS；v0.665.0（versionCode666）bump。仅JVM。
+- 新增xlsxQuotedNumberLiterals按占位符前/后分prefix/suffix、过滤货币字符避免重复；xlsxFormatNumberSection在body外拼字面量再包负数。新formatsQuotedLiteralPrefixAndSuffixInNumberPatterns总171→172：0.00" kg"→1234.50 kg、"USD "0.00→USD 1234.50、"$"#,##0.00→$1,234.50、±负分区kg。172单测/assemble/lint；安装重启ui-smoke22 PASS；ROLE-AUDIT185/177/8。更新XLSX-NUMBER-FORMATS/README/CHANGELOG/STATUS；v0.665.0（versionCode 666）已发布：workflow run `51621022796` 成功；latest manifest 0.665.0（code 666，size 11985078，sha256 298e979b…）；172单测/assemble/lint。仅JVM。
