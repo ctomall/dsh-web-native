@@ -6978,4 +6978,4 @@
 
 ### 本轮完成
 
-- v0.662通用反斜杠保留有回归风险：改回cleaner只跳过转义；xlsxQuotedNumberLiterals同时捕获反斜杠下一字符作前后缀（过滤货币），转义括号仍有效、\%不缩放、\0不占位、\-非负号。新escapedPercentAndZeroAreLiteralsNotNumericControls总172→173。173单测/assemble/lint；安装重启ui-smoke22 PASS；ROLE-AUDIT185/177/8。更新XLSX-NUMBER-FORMATS/README/CHANGELOG/STATUS；v0.666.0（versionCode667）bump。仅JVM。
+- v0.662通用反斜杠保留有回归风险：改回cleaner只跳过转义；xlsxQuotedNumberLiterals同时捕获反斜杠下一字符作前后缀（过滤货币），转义括号仍有效、\%不缩放、\0不占位、\-非负号。新escapedPercentAndZeroAreLiteralsNotNumericControls总172→173。173单测/assemble/lint；安装重启ui-smoke22 PASS；ROLE-AUDIT185/177/8。更新XLSX-NUMBER-FORMATS/README/CHANGELOG/STATUS；v0.666.0（versionCode 667）已发布：workflow run `51622804627` 成功；latest manifest 0.666.0（code 667，size 11985074，sha256 1236c3e3…）；173单测/assemble/lint。仅JVM。
