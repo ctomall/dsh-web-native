@@ -6837,4 +6837,4 @@
 
 ### 本轮完成
 
-- ADBKeyboard→PowerShell→cmd PTY：CSI3g all clear后tab无动作X覆盖a→Xbc|TBC3；随后HTS col6加custom，CHT命中→012345X|HTS-after-TBC3。截图terminal-tbc3-clear-all-real-1080.png 64486 sha03e4fd6c、terminal-hts-after-tbc3-real-1080.png 67922 shafcf3024d。Gboard恢复/卸载ADBKeyboard/删tmpAPK/关清屏终端→ui-smoke16 PASS。165单测/assemble/lint；更新TAB-STOPS/VT-MATRIX/CHECKPOINT/README/CHANGELOG/STATUS；v0.638.0（versionCode639）docs-only bump。
+- ADBKeyboard→PowerShell→cmd PTY：CSI3g all clear后tab无动作X覆盖a→Xbc|TBC3；随后HTS col6加custom，CHT命中→012345X|HTS-after-TBC3。截图terminal-tbc3-clear-all-real-1080.png 64486 sha03e4fd6c、terminal-hts-after-tbc3-real-1080.png 67922 shafcf3024d。Gboard恢复/卸载ADBKeyboard/删tmpAPK/关清屏终端→ui-smoke16 PASS。165单测/assemble/lint；更新TAB-STOPS/VT-MATRIX/CHECKPOINT/README/CHANGELOG/STATUS；v0.638.0（versionCode 639）已发布：workflow run `51578080525` 成功；latest manifest 0.638.0（code 639，size 11985078，sha256 851ea1d5…）；docs-only+截图，165单测/assemble/lint。
