@@ -82,3 +82,9 @@
 - 尝试 `adb -s emulator-5556 shell input text 'echo%shi'` →1s后输入框 text 仍空；此前 file search 的 BasicTextField 也出现同样情况。`ime list -s` 只有 Gboard LatinIME（另有语音IME），default_input_method=Gboard；dumpsys 曾显示 mInputShown=true。未发送命令，终端输出未改变，无 PTY 验证结果；随后 force-stop/restart app 恢复干净状态。
 - 结论：不能把 ADB `input text`/keyevent 在该模拟器上的无效果直接归因到 app 或 terminal parser；真实 PTY 的 REP/C1/CHT-CBT/DCS/OSC 等仍仅 JVM 单测，未拿真机截图。后续若要真机验证终端输出，考虑用 ADBKeyboard/inputconnection instrumentation/直接 Host RPC 或 shell 向终端发送输出，而不是假定 input text 可用。
 - 未改 app 代码；该轮仅环境/验收记录。
+
+## 第 512 轮补记（v0.623.0）：最新终端改动后的 clean 复核
+
+- 执行 `gradlew clean :app:testDebugUnitTest :app:assembleDebug :app:lintDebug` → BUILD SUCCESSFUL in 5s（54 actionable tasks，26 executed/28 from cache）；重建测试结果合计 163 tests，无失败。
+- 安装 clean 重建的 debug APK（emulator-5556）→ force-stop/start 15s → `node tools\\ui-smoke.mjs` → UI-SMOKE PASSED（16 PASS行/exit0）。
+- 覆盖了 v0.607–620 后 REP / C1 / CHT-CBT / DCS-OSC / ST / NUL-DEL / ISO controls / RIS 状态修复之后的新源码，非增量缓存假绿。无代码改动，仍无真实 PTY 验证。

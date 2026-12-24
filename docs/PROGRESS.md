@@ -6758,3 +6758,8 @@
 ### 本轮完成
 
 - 打开右栏附着现有cmd终端，输入EditText[58,2272][864,2398]聚焦；adb input text echo%shi后text为空，Gboard唯一IME/mInputShown=true；未发送命令，force-stop重启恢复。CHECKPOINT-500记录不能归因app、真实PTY REP/C1等仍仅JVM；后续ADBKeyboard/instrumentation/Host RPC。无app代码163单测/assemble/lint；README/CHANGELOG/STATUS；v0.622.0（versionCode 623）已发布：workflow run `51519684350` 成功；latest manifest 0.622.0（code 623，size 11985074，sha256 99bce464…）；docs-only，163单测/assemble/lint。
+## 2026-12-24 · 第 512 轮（第 625 轮）— 终端改动后clean复核（v0.623.0 docs-only）
+
+### 本轮完成
+
+- gradlew clean testDebugUnitTest assembleDebug lintDebug BUILD SUCCESSFUL5s，54tasks/26exec/28cache，tests=163；安装clean APK重启ui-smoke16 PASS。CHECKPOINT-500补记；README/CHANGELOG/STATUS；v0.623.0（versionCode624）docs-only bump。
