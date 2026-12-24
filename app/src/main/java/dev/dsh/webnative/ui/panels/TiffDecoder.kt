@@ -7,7 +7,12 @@ import java.io.ByteArrayOutputStream
 import java.util.zip.InflaterInputStream
 
 /** A decoded, tightly packed ARGB image from a baseline TIFF. */
-data class TiffImage(val width: Int, val height: Int, val pixels: IntArray)
+data class TiffImage(
+    val width: Int,
+    val height: Int,
+    val pixels: IntArray,
+    val pageCount: Int = 1,
+)
 
 /**
  * Small baseline-TIFF reader for the document preview. Supports little/big
@@ -34,6 +39,21 @@ private fun parseTiff(data: ByteArray): TiffImage {
     require(u16(2) == 42) { "bad TIFF magic" }
     val ifd = u32(4)
     require(ifd in 8..(data.size - 2).toLong()) { "bad IFD offset" }
+    val pageCount = run {
+        var total = 0
+        var offset = ifd
+        val seen = mutableSetOf<Long>()
+        while (offset in 8..(data.size - 2).toLong() && seen.add(offset) && total < 1000) {
+            val entries = u16(offset.toInt())
+            val nextAt = offset + 2 + entries * 12L
+            if (nextAt + 4 > data.size) break
+            total++
+            val next = u32(nextAt.toInt())
+            if (next == 0L) break
+            offset = next
+        }
+        total.coerceAtLeast(1)
+    }
     val count = u16(ifd.toInt())
     require(ifd + 2 + count * 12L <= data.size) { "truncated IFD" }
 
@@ -317,7 +337,7 @@ private fun parseTiff(data: ByteArray): TiffImage {
         }
         pixels[i] = (a shl 24) or (r shl 16) or (g shl 8) or b
     }
-    if (orientation == 1) return TiffImage(width, height, pixels)
+    if (orientation == 1) return TiffImage(width, height, pixels, pageCount)
     val rotated = orientation >= 5
     val outWidth = if (rotated) height else width
     val outHeight = if (rotated) width else height
@@ -338,7 +358,7 @@ private fun parseTiff(data: ByteArray): TiffImage {
             out[dy * outWidth + dx] = pixels[y * width + x]
         }
     }
-    return TiffImage(outWidth, outHeight, out)
+    return TiffImage(outWidth, outHeight, out, pageCount)
 }
 
 private fun unpackPackBits(data: ByteArray, offset: Int, length: Int): ByteArray {

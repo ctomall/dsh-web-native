@@ -480,4 +480,25 @@ class TiffCompressionTest {
             image!!.pixels,
         )
     }
+
+    @Test
+    fun countsTiffDirectoriesWithoutDecodingLaterPages() {
+        val single = tiff(1, byteArrayOf(10, 20, 30, 40, 50, 60))
+        val onePage = decodeTiffArgb(single)!!
+        assertEquals(1, onePage.pageCount)
+
+        val entries = ByteBuffer.wrap(single).order(ByteOrder.LITTLE_ENDIAN).getShort(8).toInt() and 0xffff
+        val nextAt = 8 + 2 + entries * 12
+        val ifdBlock = 2 + entries * 12 + 4
+        val secondAt = single.size
+        val multipage = single.copyOf(single.size + ifdBlock)
+        ByteBuffer.wrap(multipage).order(ByteOrder.LITTLE_ENDIAN).putInt(nextAt, secondAt)
+        System.arraycopy(single, 8, multipage, secondAt, ifdBlock)
+
+        val twoPages = decodeTiffArgb(multipage)!!
+        assertEquals(2, twoPages.pageCount)
+        assertArrayEquals(onePage.pixels, twoPages.pixels)
+        assertEquals(onePage.width, twoPages.width)
+        assertEquals(onePage.height, twoPages.height)
+    }
 }

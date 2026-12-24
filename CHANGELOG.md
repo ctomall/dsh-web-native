@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.593.0 — 2026-12-24
+
+- TIFF多页提示：TiffImage新增pageCount默认1；parseTiff只遍历IFD next pointer链（有界/环检测）不解析后续像素；RightSidebar TIFF分支imageMeta多页追加「· 共N页（仅显示第1页）」。TiffCompressionTest新增countsTiffDirectoriesWithoutDecodingLaterPages总147→148；真机320B raw 2×1两页TIFF显示「320 字节 · 2×1 · 共2页（仅显示第1页）」截图tiff-multipage-note-1080.png；probe已删重启ui-smoke16 PASS；148单测/assemble/lint；ROLE-AUDIT PASS。仅提示不翻页。
+
 ## v0.592.0 — 2026-12-24
 
 - 文档同步：STATUS范围v0.480–v0.591，增v0.586 isError gate/147测试、v0.587–591 selected/checked真机实切和RadioButton新建选项摘要；README当前版本/入口同步；无app代码，147单测/lint。

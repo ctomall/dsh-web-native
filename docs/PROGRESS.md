@@ -6602,3 +6602,9 @@
 ### 本轮完成
 
 - STATUS范围v0.480–v0.591，新增状态实切/映射修正摘要：v0.586 isError gate+总147测试；v0.587自动筛选selected+轨迹checkbox；v0.588显式contentDesc拆节点实验回滚未发布；v0.589终端filter selected；v0.590文件多tab selected移动；v0.591自动化新建RadioButton checked移动。无app代码，147单测/assemble/lint；README/CHANGELOG；v0.592.0（versionCode 593）已发布：workflow run `51478538664` 成功；latest manifest 0.592.0（code 593，size 11968694，sha256 cb75ea92…）；docs-only，147单测/assemble/lint。
+## 2026-12-24 · 第 482 轮（第 595 轮）— TIFF多页计数与仅首屏提示（v0.593.0）
+
+### 本轮完成
+
+- TiffImage.pageCount默认1；parseTiff遍历next IFD链（范围/seen/1000上限）只计目录不解后续像素；RightSidebar TIFF branch捕获pageCount，多页imageMeta追加「共N页（仅显示第1页）」；单页不变。
+- TiffCompressionTest新增多页fixture测试（copy IFD block至尾部+patch next pointer）总147→148；真机Pillow 2×1 raw red/green两页TIFF 320B打开显示「320 字节 · 2×1 · 共2页（仅显示第1页）」，截图docs/reference/android-screens/tiff-multipage-note-1080.png sha e83d6b79…；删除probe/临时脚本后重启ui-smoke16 PASS。148单测/assemble/lint；ROLE-AUDIT PASS。新增TIFF-MULTIPAGE.md+README链接；v0.593.0（versionCode594）bump。仍不实现多页翻页。

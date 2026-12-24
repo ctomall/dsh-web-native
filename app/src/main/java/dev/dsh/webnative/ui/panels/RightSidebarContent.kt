@@ -768,12 +768,14 @@ private fun WorkspaceFilePreview(
         } else if (previewKind == FilePreviewKind.Image || previewKind == FilePreviewKind.Svg) {
             try {
                 val file = DshApiClient(connection).workspaceFilesReadBytes(scopeId, path)
+                var tiffPageCount = 1
                 val bitmap = if (previewKind == FilePreviewKind.Svg) {
                     decodeSvgBitmap(file.data)
                 } else {
                     BitmapFactory.decodeByteArray(file.data, 0, file.data.size)
                         ?: if (path.substringAfterLast('.').lowercase() in setOf("tif", "tiff")) {
                             decodeTiffArgb(file.data)?.let { tiff ->
+                                tiffPageCount = tiff.pageCount
                                 Bitmap.createBitmap(tiff.pixels, tiff.width, tiff.height, Bitmap.Config.ARGB_8888)
                             }
                         } else null
@@ -782,7 +784,8 @@ private fun WorkspaceFilePreview(
                     error = if (previewKind == FilePreviewKind.Svg) "无法解析 SVG" else "无法解码图片"
                 } else {
                     imageBitmap = bitmap.asImageBitmap()
-                    imageMeta = "${file.totalBytes ?: file.data.size.toLong()} 字节 · ${bitmap.width}×${bitmap.height}"
+                    val pageNote = if (tiffPageCount > 1) " · 共${tiffPageCount}页（仅显示第1页）" else ""
+                    imageMeta = "${file.totalBytes ?: file.data.size.toLong()} 字节 · ${bitmap.width}×${bitmap.height}$pageNote"
                 }
                 Log.i("DshFiles", "workspaceFiles/readBytes ok: $path bytes=${file.data.size}")
             } catch (t: Throwable) {
