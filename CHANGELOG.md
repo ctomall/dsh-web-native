@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.657.0 — 2026-12-24
+
+- ui-smoke扩展terminal-search-open：同时断言关闭终端搜索、区分大小写：关、正则表达式：关（Aa/.*默认标签可读）；18 PASS/exit0。未自动切换选项，regex/aa行为仍v0.656手动。168单测/assemble/lint；ROLE-AUDIT185/177/8。
+
 ## v0.656.0 — 2026-12-24
 
 - 终端搜索新增Aa区分大小写/.*正则开关（Role.Button+contentDescription），结果用Result处理，非法正则显示表达式无效并禁导航/高亮。真机line42忽略大小写1/1→Aa无匹配→LINE42 1/1；正则LINE4[0-2] 1/3截图terminal-search-regex-1080.png124837B sha4fc27388…；[→表达式无效。恢复Gboard/ADBKeyboard卸载/APK删→ui-smoke18 PASS；168单测/assemble/lint；ROLE-AUDIT185/177/8。

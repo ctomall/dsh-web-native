@@ -21,3 +21,7 @@
 ## v0.651.0 第 540 轮：ui-smoke 增 terminal-search-open / closed（18 PASS）
 
 - 在 terminal 校验之后固定 tap(437,50) → PASS terminal-search-open `关闭终端搜索` → 再 tap → PASS terminal-search-closed `搜索终端`。完整运行18 PASS行/exit0（此前16）；不依赖键盘输入。文档 TERMINAL-SEARCH 同步。
+
+## v0.657.0 第 546 轮：terminal-search-open 同步断言 Aa/.* 默认关
+
+- terminal-search-open 的 needles 改为「关闭终端搜索」「区分大小写：关」「正则表达式：关」，18 PASS/exit0，同时保障新搜索选项按钮的无障碍标签；未自动点击选项。

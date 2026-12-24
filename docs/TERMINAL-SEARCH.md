@@ -66,3 +66,8 @@
   - 测后 Gboard恢复、ADBKeyboard卸载、临时APK删除、force-stop/start→`node tools\\ui-smoke.mjs` 18 PASS行/exit0（terminal-search-open/closed仍通过）。
 - 质量门：168单测、assembleDebug、lintDebug通过；**ROLE-AUDIT total=185 withRole=177 intentional=8 PASSED**（新增Aa/.*两个Role.Button及content-description语义标记）。无新单测（Compose UI）。
 - 限制/注意：非法正则只显示中文提示，不显示具体错误位置；逐字符输入正则过程中会暂时显示无效；正则基于全文已显示plain text，可能跨行匹配并高亮含换行区间；ASCII 大小写折叠（Kotlin Regex IGNORE_CASE），复杂 Unicode 折叠未验证。
+
+## v0.657.0 第 546 轮：ui-smoke 同时断言 Aa / .* 默认标签
+
+- `tools/ui-smoke.mjs` 的 `terminal-search-open` check 从仅断言「关闭终端搜索」扩展为 `['关闭终端搜索','区分大小写：关','正则表达式：关']`，无需输入法；确认 v0.656 新选项按钮在打开搜索时默认关且可被无障碍树读取。
+- 完整运行 `node tools\\\\ui-smoke.mjs` → **18 PASS 行 / exit0**；该行 PASS输出包含三个标签。未自动点击切换 Aa/.*，切换与 regex/无效表达式行为仍由 v0.656 真机手动验证。

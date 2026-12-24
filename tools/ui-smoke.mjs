@@ -200,7 +200,7 @@ async function main() {
   // 8b) terminal scrollback search toggle (no text input needed)
   tap(437, 50);
   await sleep(800);
-  check('terminal-search-open', dump(), ['关闭终端搜索']);
+  check('terminal-search-open', dump(), ['关闭终端搜索', '区分大小写：关', '正则表达式：关']);
   tap(437, 50);
   await sleep(800);
   check('terminal-search-closed', dump(), ['搜索终端']);
