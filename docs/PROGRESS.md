@@ -6752,4 +6752,4 @@
 
 ### 本轮完成
 
-- STATUS gap-terminal追加v0.617孤立ST/v0.618 NUL-DEL/v0.619 ISO controls/v0.620 RIS清lastPrinted（总163）；CHECKPOINT-500补第510轮v0.620/code621/sha现状。无app代码；163单测/assemble/lint。README/CHANGELOG/STATUS；v0.621.0（versionCode622）docs-only bump。
+- STATUS gap-terminal追加v0.617孤立ST/v0.618 NUL-DEL/v0.619 ISO controls/v0.620 RIS清lastPrinted（总163）；CHECKPOINT-500补第510轮v0.620/code621/sha现状。无app代码；163单测/assemble/lint。README/CHANGELOG/STATUS；v0.621.0（versionCode 622）已发布：workflow run `51518823300` 成功；latest manifest 0.621.0（code 622，size 11985078，sha256 4891152c…）；docs-only，163单测/assemble/lint。
