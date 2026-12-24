@@ -157,3 +157,16 @@
   - 引号前缀 `"₫"#,##0.00` → `₫1,234.50`（只一次）；
   - 引号后缀 `0.00" ₴"` → `1234.50 ₴`（不变成前缀，不留多余空格）。
 - 174单测、assembleDebug、lintDebug通过；安装新build→重启→ui-smoke22 PASS行/exit0；ROLE-AUDIT185/177/8。仅JVM，无新真机XLSX截图；新增符号未逐一出图验证。
+
+## v0.672.0 第 561 轮：真机验证新货币符号与引号/转义货币位置
+
+- openpyxl 3.1.5生成临时 `numfmt-probe2.xlsx` 到 workspace根（测后删除），Currency2表实际单元格格式/value：dongPrefix `₫#,##0.00`、bahtSuffix `#,##0.00 ฿`、pesoPrefix `₱#,##0`、quotedDongPrefix `"₫"#,##0.00`、quotedHryvniaSuffix `0.00" ₴"`、escapedDollarPrefix `\$#,##0`、dollarParenNeg `$#,##0.00_);($#,##0.00)`。
+- 真机文件列表滚动找到并打开，uiautomator预览结果：
+  - `dongPrefix | ₫1,234.50`
+  - `bahtSuffix | 1,234.50 ฿`
+  - `pesoPrefix | ₱1,234`
+  - `quotedDongPrefix | ₫1,234.50`
+  - `quotedHryvniaSuffix | 1234.50 ₴`
+  - `escapedDollarPrefix | $1,234`
+  - `dollarParenNeg | ($1,234.50)`
+- 截图 `docs/reference/android-screens/xlsx-currency-symbols-real-1080.png`（1080×2400，115099B，sha256 9a2bdb22…）；所有显示与v0.670 JVM期望一致。测后删除workspace根probe，`node tools\\ui-smoke.mjs`→22 PASS行/exit0。无app代码变更；174单测/assemble/lint；ROLE-AUDIT185/177/8。

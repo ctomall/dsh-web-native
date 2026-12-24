@@ -7004,3 +7004,8 @@
 ### 本轮完成
 
 - 停1daemon→clean test assemble lint成功15s/54tasks/26exec/28cache/tests174；clean APK重启ui-smoke22 PASS/exit0。无app代码；ROLE-AUDIT185/177/8。CHECKPOINT补记；README/CHANGELOG/STATUS；v0.671.0（versionCode 672）已发布：workflow run `51631209494` 成功；latest manifest 0.671.0（code 672，size 11985078，sha256 c97dff93…）；docs-only，174单测/assemble/lint。
+## 2026-12-25 · 第 561 轮（第 674 轮）— 真机XLSX新货币/引号转义货币验证（v0.672.0 docs-only+截图）
+
+### 本轮完成
+
+- openpyxl生成numfmt-probe2.xlsx；真机预览uiautomator：dongPrefix₫1,234.50、bahtSuffix1,234.50 ฿、pesoPrefix₱1,234、quotedDongPrefix₫1,234.50、quotedHryvniaSuffix1234.50 ₴、escapedDollarPrefix$1,234、dollarParenNeg($1,234.50)。截图xlsx-currency-symbols-real-1080.png115099B sha9a2bdb22…。删除probe；ui-smoke22 PASS；无app代码174单测/assemble/lint；ROLE-AUDIT185/177/8。更新XLSX-NUMBER-FORMATS/CHECKPOINT/README/CHANGELOG/STATUS；v0.672.0（versionCode673）docs-only+截图 bump。

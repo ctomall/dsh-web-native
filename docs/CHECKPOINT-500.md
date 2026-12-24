@@ -203,3 +203,7 @@
 - `gradlew --stop` → 1 Daemon stopped；`gradlew clean :app:testDebugUnitTest :app:assembleDebug :app:lintDebug` → BUILD SUCCESSFUL in 15s；54 tasks，26 executed / 28 from cache；**tests=174**。
 - 安装 clean APK → force-stop/start → 15s → `node tools\\ui-smoke.mjs` → 完整 UI-SMOKE PASSED / exit0，22 PASS 行。
 - 无 app 代码变更；ROLE-AUDIT185/177/8。v0.670更多货币/引号转义货币位置修复从 clean 构建通过。
+
+## 第 561 轮补记（v0.672.0）
+
+- 真机XLSX第二探针numfmt-probe2.xlsx：dong/baht/peso前缀后缀、quotedDong、quotedHryvnia、escapedDollar、dollarParenNeg全部符合预期（₫1,234.50、1,234.50 ฿、₱1,234、1234.50 ₴、$1,234、($1,234.50)）。截图xlsx-currency-symbols-real-1080.png115099B sha9a2bdb22…。probe删除；ui-smoke22 PASS；无app代码174单测。
