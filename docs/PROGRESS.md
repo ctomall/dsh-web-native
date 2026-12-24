@@ -6624,3 +6624,8 @@
 ### 本轮完成
 
 - RightSidebar图片Image.contentDescription多页TIFF追加「，第X/N页」，单页/普通图不变；真机64×32两页TIFF红/绿12576B：page1 dump图片描述第1/2页→点下一页→第2/2页同步，与meta一致。150单测/assemble/lint；ROLE-AUDIT现178/170/8 PASSED；删probe重启ui-smoke16 PASS。更新TIFF-MULTIPAGE/README/CHANGELOG/STATUS；v0.596.0（versionCode 597）已发布：workflow run `51485246955` 成功；latest manifest 0.596.0（code 597，size 11968694，sha256 b8e2eb2a…）；bump。
+## 2026-12-24 · 第 486 轮（第 599 轮）— TIFF pager边界enabled语义复核（v0.597.0 docs-only）
+
+### 本轮完成
+
+- 回读tp1/tp2真机dump：第1/2页上一页enabled=false、下一页true；第2/2页反过来，clickable=true bounds[42,317][191,443]/[386,317][535,443]；首屏按钮disabled语义正确翻转且末页再点不动。无app代码；150单测/assemble/lint；ROLE-AUDIT178/170/8 PASSED。更新TIFF-MULTIPAGE/README/CHANGELOG/STATUS；v0.597.0（versionCode598）docs-only bump。

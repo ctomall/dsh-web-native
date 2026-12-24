@@ -35,3 +35,8 @@
 - 图片 `Image(contentDescription=…)` 对多页 TIFF 改成 `"图片预览：<文件名>，第X/N页"`；单页/普通图仍为原 `"图片预览：<文件名>"`。辅助阅读当前显示页，不改变图像或 pager 逻辑。
 - 真机 `_mp_tiff_desc_probe.tiff`（64×32 raw 两页，红/绿，12576B）：打开 page1 dump 的图片节点 `content-desc=图片预览：_mp_tiff_desc_probe.tiff，第1/2页`；点下一页后 → `…，第2/2页`，与 metadata `共2页 · 第2/2页` 同步。
 - probe 删除/重启 `node tools\\ui-smoke.mjs`→16 PASS行/exit0；150单测/assemble/lint；ROLE-AUDIT 现 total178/withRole170/intentional8 PASSED（v0.595 pager新增两个Role.Button）。无新增截图（v0.595 red/green 两图仍为视觉证据）。限制：未TalkBack朗读；只更新图片内容desc；pager按钮未单独contentDescription/stateDescription。
+
+## v0.597.0 第 486 轮：补查分页边界的 enabled 语义（复用 v0.595 真机 dump）
+
+- 回读 v0.595 保存的 `tp1.xml`（第1/2页）：`上一页` `enabled=false clickable=true`、`下一页` `enabled=true`；`tp2.xml`（第2/2页）：`上一页 enabled=true`、`下一页 enabled=false`，bounds 分别 `[42,317][191,443]`/`[386,317][535,443]`。
+- 说明首/末页 disabled 不只是文字变灰：uiautomator `enabled` 属性正确翻转，且 v0.595 在末页再点下一页页号/图像保持第2/2。无 app 代码修改；150单测/assemble/lint不变，ROLE-AUDIT 178/170/8 PASSED。未做 TalkBack/stateDescription。
