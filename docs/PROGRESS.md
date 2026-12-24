@@ -6867,4 +6867,4 @@
 
 ### 本轮完成
 
-- 临时ADBKeyboard→encoded PowerShell→cmd PTY：abc 2a→abc__X|HPR；abcdef 3`→abXdef|HPA；a\nb\nc 2e→a\nb\nc\n\n_X|VPR。截图2张 sha5c942d1e/1f2f4262。恢复Gboard/ADBKeyboard卸载/APK删；清屏终端ui-smoke16 PASS。167单测/assemble/lint。更新HPR-VPR/VT-MATRIX/REAL-PTY-VERIFICATION/CHECKPOINT/README/CHANGELOG/STATUS；v0.644.0（versionCode645）docs-only bump。
+- 临时ADBKeyboard→encoded PowerShell→cmd PTY：abc 2a→abc__X|HPR；abcdef 3`→abXdef|HPA；a\nb\nc 2e→a\nb\nc\n\n_X|VPR。截图2张 sha5c942d1e/1f2f4262。恢复Gboard/ADBKeyboard卸载/APK删；清屏终端ui-smoke16 PASS。167单测/assemble/lint。更新HPR-VPR/VT-MATRIX/REAL-PTY-VERIFICATION/CHECKPOINT/README/CHANGELOG/STATUS；v0.644.0（versionCode 645）已发布：workflow run `51586755415` 成功；latest manifest 0.644.0（code 645，size 11985078，sha256 796322bd…）；docs-only+截图，167单测/assemble/lint。
