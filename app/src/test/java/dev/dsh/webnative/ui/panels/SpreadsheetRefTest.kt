@@ -215,6 +215,22 @@ class SpreadsheetRefTest {
         assertEquals("(1,234)", xlsxFormatStyledNumber("-1234", zero))
         assertEquals("1,234.50", xlsxFormatStyledNumber("1234.5", decimal))
         assertEquals("(1,234.50)", xlsxFormatStyledNumber("-1234.5", decimal))
+        val integer = xlsxStyleFormatCode(1, listOf(0, 41), emptyMap())
+        val currency = xlsxStyleFormatCode(1, listOf(0, 42), emptyMap())
+        val decimalTwo = xlsxStyleFormatCode(1, listOf(0, 43), emptyMap())
+        val currencyTwo = xlsxStyleFormatCode(1, listOf(0, 44), emptyMap())
+        assertEquals("#,##0_);(#,##0);\"-\";@", integer)
+        assertEquals("$#,##0_);($#,##0);\"-\";@", currency)
+        assertEquals("#,##0.00_);(#,##0.00);\"-\";@", decimalTwo)
+        assertEquals("$#,##0.00_);($#,##0.00);\"-\";@", currencyTwo)
+        assertEquals("1,234", xlsxFormatStyledNumber("1234", integer))
+        assertEquals("(1,234)", xlsxFormatStyledNumber("-1234", integer))
+        assertEquals("-", xlsxFormatStyledNumber("0", integer))
+        assertEquals("$1,234", xlsxFormatStyledNumber("1234", currency))
+        assertEquals("($1,234)", xlsxFormatStyledNumber("-1234", currency))
+        assertEquals("-", xlsxFormatStyledNumber("0", currency))
+        assertEquals("1,234.50", xlsxFormatStyledNumber("1234.5", decimalTwo))
+        assertEquals("($1,234.50)", xlsxFormatStyledNumber("-1234.5", currencyTwo))
     }
 
     @Test

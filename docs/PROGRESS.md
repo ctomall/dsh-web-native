@@ -6949,3 +6949,8 @@
 ### 本轮完成
 
 - SpreadsheetRef.XLSX_BUILTIN_NUMBER_FORMATS新增37–40会计格式码（万元千分位/两位小数、括号负数、Red忽略）；新mapsBuiltinAccountingNumberFormatIds总168→169覆盖style code与正负渲染1,234/(1,234)/1,234.50/(1,234.50)。169单测/assemble/lint；安装重启ui-smoke22 PASS；ROLE-AUDIT185/177/8。更新XLSX-NUMBER-FORMATS/README/CHANGELOG/STATUS；v0.660.0（versionCode 661）已发布：workflow run `51612515513` 成功；latest manifest 0.660.0（code 661，size 11985074，sha256 dc94b007…）；169单测/assemble/lint。仅JVM映射无新真机XLSX截图；41–44仍缺。
+## 2026-12-24 · 第 550 轮（第 663 轮）— XLSX内置会计41–44文本映射（v0.661.0）
+
+### 本轮完成
+
+- XLSX_BUILTIN_NUMBER_FORMATS增41–44简化等价分区码（#,##0/$#,##0 两位小数版本、负数括号、零“-”、第四@文本分区；不模拟填充）。mapsBuiltinAccountingNumberFormatIds增code与正负零断言仍169测试；169单测/assemble/lint；安装重启ui-smoke22 PASS；ROLE-AUDIT185/177/8。更新XLSX-NUMBER-FORMATS/README/CHANGELOG/STATUS；v0.661.0（versionCode662）bump。仅JVM。
