@@ -6633,4 +6633,4 @@
 
 ### 本轮完成
 
-- TiffCompressionTest.rejectsNegativeTiffPageIndex总150→151：pageIndex=-1 decodeTiffArgb=null；默认无参仍解出首像素0xff0a141e；TiffDecoder KDoc说明多页按请求页解码（无运行行为改动）。151单测/assemble/lint；ROLE-AUDIT178/170/8；ui-smoke16 PASS。更新TIFF-MULTIPAGE/README/CHANGELOG/STATUS；v0.598.0（versionCode599）bump。
+- TiffCompressionTest.rejectsNegativeTiffPageIndex总150→151：pageIndex=-1 decodeTiffArgb=null；默认无参仍解出首像素0xff0a141e；TiffDecoder KDoc说明多页按请求页解码（无运行行为改动）。151单测/assemble/lint；ROLE-AUDIT178/170/8；ui-smoke16 PASS。更新TIFF-MULTIPAGE/README/CHANGELOG/STATUS；v0.598.0（versionCode 599）已发布：workflow run `51487684900` 成功；latest manifest 0.598.0（code 599，size 11968694，sha256 2bf49a22…）；bump。
