@@ -6857,4 +6857,4 @@
 
 ### 本轮完成
 
-- terminalPlainText新增CSI a(HPR同C)与CSI e(VPR同B保留列)，默认1，HPR受columns-1/2000上限，VPR row<=2000 ensureRow。新hprAndVprAliasesMoveRelativeToCursor总165→166：abc ESC[2a X→abc__X；abc ESC[a X→abc_X；a\nb\nc ESC[2e X→a\nb\nc\n\n_X；a\nb ESC[e X→a\nb\n_X。166单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS(terminal-cleared)。新增TERMINAL-HPR-VPR.md+README链接；VT矩阵改166并去旧真机缺口行；v0.642.0（versionCode643）bump。
+- terminalPlainText新增CSI a(HPR同C)与CSI e(VPR同B保留列)，默认1，HPR受columns-1/2000上限，VPR row<=2000 ensureRow。新hprAndVprAliasesMoveRelativeToCursor总165→166：abc ESC[2a X→abc__X；abc ESC[a X→abc_X；a\nb\nc ESC[2e X→a\nb\nc\n\n_X；a\nb ESC[e X→a\nb\n_X。166单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS(terminal-cleared)。新增TERMINAL-HPR-VPR.md+README链接；VT矩阵改166并去旧真机缺口行；v0.642.0（versionCode 643）已发布：workflow run `51583732372` 成功；latest manifest 0.642.0（code 643，size 11985074，sha256 6380ca36…）；166单测/assemble/lint。

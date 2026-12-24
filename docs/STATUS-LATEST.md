@@ -4,7 +4,7 @@
 
 ## 当前版本 / 质量门
 
-- 最新已发布：**v0.641.0 / versionCode 642**（workflow `51582286227` 成功，sha256 `3b1291cbb7533bc2aff6c1c3419458bcba97d03bc28bb470cb4b0082aedfabe0`，size 11985074；latest update.json 确认为 0.641.0；相对 v0.640 为 docs-only timeline/checkpoint 验收notes）。
+- 最新已发布：**v0.642.0 / versionCode 643**（workflow `51583732372` 成功，sha256 `6380ca360175f0edcab6dc21dbc8183feba436ad0b6f0670b590a08d88735007`，size 11985074；latest update.json 确认为 0.642.0）。
 - JVM 单测 **166**；`:app:testDebugUnitTest :app:assembleDebug :app:lintDebug` 通过。
 - `node tools\ui-smoke.mjs`：**16 PASS 行 / exit0**。脚本现在 `restartReady()` 等 OK（20s）+二次稳定OK+sleep1500ms；restart() force-stop后等500ms；v0.560 记录该击稳版连续两次16 PASS/exit0（不重启SystemUI）；automation 用 waitForDumpAll+缺「新建」重 tap 一次；chat-process-summary 等待可见摘要并动态读 N 项；不假定 2 项摘要永远可见。失败时先看当前 dump/滚动位置。
 - Emulator `emulator-5556`，debug 包 `dev.dsh.webnative.debug`，`adb reverse tcp:53999 tcp:53999`；参考 Host `http://127.0.0.1:53999`，隔离 DSH_HOME `C:\Users\sdkmgj\Documents\deepseek-harness\default-workspace\.tmp\dsh-ref-home`。当前参考 Host `permission.defaultPreset` = `workspace-write`；OK 会话当前 Host projection 权限 = `workspace-write`。模拟器曾在 v0.531 轮 UiAutomation timeout，重启并临时 disable 一批非必要 Google 背景包后恢复；若再 Timeout 可先等系统稳定/重启 SystemUI；v0.532 ui-smoke 已加3次 `dump()` 重试，首错自动 force-stop SystemUI+等12s（DSH_SMOKE_NO_UIAUTO_HEAL=1可禁）。
@@ -52,6 +52,7 @@
 - 多个「新会话」空白会话为测试残留（例如 session-8d11a550…、session-64dbdf5e… 及新会话空项），当前 UI 无删除；新会话入口当前只看到 composer，未见 Home 工作区/模式菜单，故 v0.504 两菜单仅编译+ui-smoke 回归。
 - v0.492 暗色走查只过最新3屏，不覆盖全部页面/小屏；v0.480 后未逐一实测三默认权限对执行行为的影响（Host 设置读写回已验）。
 - 发布 workflow 多次出现 GitHub Actions `Build, test and sign` 步挂起十余分钟（v0.494 自动失败后 rerun、v0.497 cancel 后 rerun），遇到时用 REST curl 查 run/job，rerun attempt2 可成功；gh watch 也可能 API 503/TLS timeout，以最终 manifest 为准。
+
 
 
 
