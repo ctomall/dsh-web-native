@@ -6812,4 +6812,4 @@
 
 ### 本轮完成
 
-- htsAndTbc...测试增2断言总165：CSI1g在custom6忽略→012345X；col0 ESC H忽略，a\tX默认8→a__X。仅测试/文档，无app代码165单测/assemble/lint，ROLE-AUDIT PASSED。更新TERMINAL-TAB-STOPS/README/CHANGELOG/STATUS；v0.633.0（versionCode634）bump。
+- htsAndTbc...测试增2断言总165：CSI1g在custom6忽略→012345X；col0 ESC H忽略，a\tX默认8→a__X。仅测试/文档，无app代码165单测/assemble/lint，ROLE-AUDIT PASSED。更新TERMINAL-TAB-STOPS/README/CHANGELOG/STATUS；v0.633.0（versionCode 634）已发布：workflow run `51534605780` 成功；latest manifest 0.633.0（code 634，size 11985074，sha256 29cac5f3…）；bump。
