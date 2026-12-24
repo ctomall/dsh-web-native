@@ -6943,4 +6943,4 @@
 
 ### 本轮完成
 
-- --stop1daemon后clean test assemble lint成功19s/54tasks/26exec/28cache/tests168；安装clean APK重启ui-smoke22 PASS/exit0（terminal-search-open及case/regex开关5项）。无app代码；ROLE-AUDIT185/177/8。CHECKPOINT补记；README/CHANGELOG/STATUS；v0.659.0（versionCode660）docs-only bump。
+- --stop1daemon后clean test assemble lint成功19s/54tasks/26exec/28cache/tests168；安装clean APK重启ui-smoke22 PASS/exit0（terminal-search-open及case/regex开关5项）。无app代码；ROLE-AUDIT185/177/8。CHECKPOINT补记；README/CHANGELOG/STATUS；v0.659.0（versionCode 660）已发布：workflow run `51610612792` 成功；latest manifest 0.659.0（code 660，size 11985078，sha256 e2b3fbd6…）；docs-only，168单测/assemble/lint。
