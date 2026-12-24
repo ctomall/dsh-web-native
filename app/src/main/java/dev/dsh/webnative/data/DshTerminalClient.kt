@@ -189,6 +189,8 @@ fun terminalPlainText(raw: String, columns: Int = 0): String {
         .replace("\u0084", "\u001B\u0044")
         .replace("\u0085", "\u001B\u0045")
         .replace("\u008D", "\u001B\u004D")
+        .replace("\u0000", "")
+        .replace("\u007F", "")
     val cleaned = Normalizer.normalize(withC1.replace(TERMINAL_STRING_CONTROL, "").replace(TERMINAL_OSC, "")
         .replace(TERMINAL_CHARSET, "")
         .replace("\u001B\\", "")

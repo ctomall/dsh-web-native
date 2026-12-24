@@ -252,4 +252,11 @@ class DshTerminalTextTest {
         assertEquals("ab", terminalPlainText("a\u009Cb"))
         assertEquals("abc", terminalPlainText("a\u001B\\b\u009Cc"))
     }
+
+    @Test
+    fun ignoresNulAndDeletePaddingCharacters() {
+        assertEquals("ab", terminalPlainText("a\u0000b"))
+        assertEquals("ab", terminalPlainText("a\u007Fb"))
+        assertEquals("ab", terminalPlainText("\u0000a\u007Fb\u0000"))
+    }
 }

@@ -6733,3 +6733,8 @@
 ### 本轮完成
 
 - terminalPlainText清理链charset后加.replace(ESC反斜杠,"")移除孤立ST（含C1映射0x9C）。新standaloneStringTerminatorsAreIgnored总159→160 ASCII/C1/混合→ab/ab/abc。160单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS。更新TERMINAL-STRING-CONTROLS/README/CHANGELOG/STATUS；v0.617.0（versionCode 618）已发布：workflow run `51514021579` 成功；latest manifest 0.617.0（code 618，size 11985074，sha256 b8a45b78…）；bump。
+## 2026-12-24 · 第 507 轮（第 620 轮）— 终端NUL/DEL填充忽略（v0.618.0）
+
+### 本轮完成
+
+- terminalPlainText raw预处理C1映射后去U+0000与U+007F；内部宽字continuation在解析期产生不受影响。新ignoresNulAndDeletePaddingCharacters总160→161（aNULb→ab、aDELb→ab、混合→ab）。161单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS。新增TERMINAL-C0-PADDING.md+README链接；v0.618.0（versionCode619）bump。仅JVM。

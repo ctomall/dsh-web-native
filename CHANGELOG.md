@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.618.0 — 2026-12-24
+
+- 终端NUL/DEL填充清理：terminalPlainText在C1映射后、状态机前remove raw U+0000与U+007F；内部宽字continuation NUL仅在解析中产生不受影响。新ignoresNulAndDeletePaddingCharacters总160→161（aNULb/aDELb/混合→ab）。161单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS；仅JVM。
+
 ## v0.617.0 — 2026-12-24
 
 - 孤立ST清理：terminalPlainText在DCS/OSC清除后额外移除残留ESC\（C1 0x9C已映射），防单独ST漏文本。新standaloneStringTerminatorsAreIgnored总159→160（ASCII ST/C1 ST/混合→ab/ab/abc）。160单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS；仅JVM无PTY。
