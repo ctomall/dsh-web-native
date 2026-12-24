@@ -6655,4 +6655,4 @@
 ### 本轮完成
 
 - WorkspaceFilesPanel增fileTiffPages remember(scopeId) Map；WorkspaceFilePreview增initialTiffPageIndex/onTiffPageIndexChange，内部state取initial，LaunchedEffect同步父级，onCloseTab删key，scope变清空。字节缓存仍当前preview生命周期。
-- 真机两页TIFF A红/绿 B蓝/黄12576B：A→next→page2/2；返回文件列表开B→1/2；点A tab130,145→恢复2/2 desc/meta/按钮；logcat A all3 network2 cached1证字节不跨tab但页码保留。probe删重启ui-smoke16 PASS；152单测/assemble/lint；ROLE-AUDIT178/170/8 PASS。更新TIFF-MULTIPAGE/README/CHANGELOG/STATUS；v0.602.0（versionCode603）bump。
+- 真机两页TIFF A红/绿 B蓝/黄12576B：A→next→page2/2；返回文件列表开B→1/2；点A tab130,145→恢复2/2 desc/meta/按钮；logcat A all3 network2 cached1证字节不跨tab但页码保留。probe删重启ui-smoke16 PASS；152单测/assemble/lint；ROLE-AUDIT178/170/8 PASS。更新TIFF-MULTIPAGE/README/CHANGELOG/STATUS；v0.602.0（versionCode 603）已发布：workflow run `51493162019` 成功；latest manifest 0.602.0（code 603，size 11968694，sha256 142f69c1…）；bump。
