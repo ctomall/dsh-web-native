@@ -211,3 +211,9 @@
 ## 第 562 轮补记（v0.673.0）
 
 - 复核当前 main干净、workspace根无numfmt-probe*.xlsx残留。最近v0.672.0/code673/size11985078/sha fc4fca481814f1e34fd4c06027c6f8670a7af089b244aa7592625545b3b4beff；174单测、ROLE-AUDIT185/177/8、ui-smoke22；真机XLSX探针二截图xlsx-currency-symbols-real-1080.png已入库。
+
+## 第 564 轮补记（v0.675.0）：XLSX双引号字面量解析后 clean 复核
+
+- `gradlew --stop` → 1 Daemon stopped；`gradlew clean :app:testDebugUnitTest :app:assembleDebug :app:lintDebug` → BUILD SUCCESSFUL in 15s；54 tasks，26 executed / 28 from cache；**tests=174**。
+- 安装 clean APK → force-stop/start → 15s → `node tools\\ui-smoke.mjs` → 完整 UI-SMOKE PASSED / exit0，22 PASS 行。
+- 无 app 代码变更；ROLE-AUDIT185/177/8。v0.674双引号字面量解析从 clean 构建通过。
