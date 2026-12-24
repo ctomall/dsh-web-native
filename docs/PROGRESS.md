@@ -6792,4 +6792,4 @@
 
 ### 本轮完成
 
-- terminalPlainText增defaultTabStops/customTabStops/clearedDefaultTabStops及next/previous helpers；ESC H HTS添加或恢复；CSI g TBC clear current/all；RIS重置sets/default；\t/CHT/CBT改用helpers保留columns clip及CBT col0 fallback。新htsAndTbcCustomizeTabStopsAndRisRestoresDefaults总164→165：custom6、清8→16、全清不动覆盖、RIS恢复default、HTS恢复默认stop等六断言，原CHT/CBT测试仍通过。165单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS。更新TERMINAL-TAB-STOPS/VT-MATRIX/README/CHANGELOG/STATUS；v0.629.0（versionCode630）bump。
+- terminalPlainText增defaultTabStops/customTabStops/clearedDefaultTabStops及next/previous helpers；ESC H HTS添加或恢复；CSI g TBC clear current/all；RIS重置sets/default；\t/CHT/CBT改用helpers保留columns clip及CBT col0 fallback。新htsAndTbcCustomizeTabStopsAndRisRestoresDefaults总164→165：custom6、清8→16、全清不动覆盖、RIS恢复default、HTS恢复默认stop等六断言，原CHT/CBT测试仍通过。165单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS。更新TERMINAL-TAB-STOPS/VT-MATRIX/README/CHANGELOG/STATUS；v0.629.0（versionCode 630）已发布：workflow run `51529921460` 成功；latest manifest 0.629.0（code 630，size 11985078，sha256 ff50a0c5…）；bump。
