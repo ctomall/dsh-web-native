@@ -1,4 +1,4 @@
-﻿# 最新接手快照（v0.611.0 / 第 500 进度轮 / 2026-12-24）
+﻿# 最新接手快照（v0.612.0 / 第 501 进度轮 / 2026-12-24）
 
 > 最短当前事实入口。旧 `ACCEPTANCE-SUMMARY.md` / CLOSEOUT-* 的数字多为历史快照，勿当现状。**目标未全部达成，goal 保持 active，timeline 8 个 gap 叶子未完成；不要 complete。**
 
@@ -52,6 +52,7 @@
 - 多个「新会话」空白会话为测试残留（例如 session-8d11a550…、session-64dbdf5e… 及新会话空项），当前 UI 无删除；新会话入口当前只看到 composer，未见 Home 工作区/模式菜单，故 v0.504 两菜单仅编译+ui-smoke 回归。
 - v0.492 暗色走查只过最新3屏，不覆盖全部页面/小屏；v0.480 后未逐一实测三默认权限对执行行为的影响（Host 设置读写回已验）。
 - 发布 workflow 多次出现 GitHub Actions `Build, test and sign` 步挂起十余分钟（v0.494 自动失败后 rerun、v0.497 cancel 后 rerun），遇到时用 REST curl 查 run/job，rerun attempt2 可成功；gh watch 也可能 API 503/TLS timeout，以最终 manifest 为准。
+
 
 
 

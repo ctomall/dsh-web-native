@@ -65,3 +65,9 @@
 - uiautomator text 坐标有时有 padding（如 pager 上一页bounds高度126）；点击取文本范围或中心；必要时用 dump 的 `selected`, `checked`, `enabled`, `content-desc` 作证据。
 - Timeline 500 task 上限：不要重复新增；可更新现有 note 或把新证据写 PROGRESS/STATUS/新文档。
 - goal `goal-6616c633-f33d-46c6-9282-cd02a78449bc` 保持 active；8 pending 且大量验收/能力未全，不能标 complete。
+
+## v0.612.0 第 501 轮：clean 构建复核（无代码修改）
+
+- 在 v0.611.0 检查点之后执行 `.\gradlew.bat clean :app:testDebugUnitTest :app:assembleDebug :app:lintDebug --console=plain` → `BUILD SUCCESSFUL in 4s`（54 actionable tasks，26 executed/28 from cache）；重建 test-results 汇总 `tests=156`，无失败。
+- 安装 clean 后重建的 `app-debug.apk`（adb emulator-5556）→ force-stop/start 等15s → `node tools\ui-smoke.mjs` → `UI-SMOKE PASSED`，16 PASS行 / exit0。
+- 本轮仅验证 clean 产物（app 代码与 v0.611 相同，v0.611 是 docs-only；最近真实代码 v0.609 terminal CHT/CBT），无新功能/新测试断言/新截图。
