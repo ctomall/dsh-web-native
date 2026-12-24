@@ -6732,4 +6732,4 @@
 
 ### 本轮完成
 
-- terminalPlainText清理链charset后加.replace(ESC反斜杠,"")移除孤立ST（含C1映射0x9C）。新standaloneStringTerminatorsAreIgnored总159→160 ASCII/C1/混合→ab/ab/abc。160单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS。更新TERMINAL-STRING-CONTROLS/README/CHANGELOG/STATUS；v0.617.0（versionCode618）bump。
+- terminalPlainText清理链charset后加.replace(ESC反斜杠,"")移除孤立ST（含C1映射0x9C）。新standaloneStringTerminatorsAreIgnored总159→160 ASCII/C1/混合→ab/ab/abc。160单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS。更新TERMINAL-STRING-CONTROLS/README/CHANGELOG/STATUS；v0.617.0（versionCode 618）已发布：workflow run `51514021579` 成功；latest manifest 0.617.0（code 618，size 11985074，sha256 b8a45b78…）；bump。
