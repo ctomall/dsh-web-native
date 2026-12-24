@@ -360,8 +360,7 @@ private fun xlsxCleanNumberPattern(section: String): String {
             i++
             continue
         }
-        if (ch == '\\') {
-            if (i + 1 < section.length) out.append(section[i + 1])
+        if (ch == '\\' || ch == '_' || ch == '*') {
             i += 2
             continue
         }
@@ -468,7 +467,18 @@ private fun xlsxQuotedNumberLiterals(section: String): Pair<String, String> {
                 while (i < section.length && section[i] != ']') i++
                 i++
             }
-            ch == '_' || ch == '*' || ch == '\\' -> i += 2
+            ch == '\\' -> {
+                val literal = if (i + 1 < section.length) {
+                    section[i + 1].toString().filterNot { it in "$€£¥￥₹₽₩" }
+                } else {
+                    ""
+                }
+                if (literal.isNotEmpty()) {
+                    if (seenPlaceholder) suffix.append(literal) else prefix.append(literal)
+                }
+                i += 2
+            }
+            ch == '_' || ch == '*' -> i += 2
             else -> {
                 if (ch == '0' || ch == '#' || ch == '?') seenPlaceholder = true
                 i++

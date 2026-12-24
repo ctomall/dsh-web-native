@@ -242,6 +242,14 @@ class SpreadsheetRefTest {
     }
 
     @Test
+    fun escapedPercentAndZeroAreLiteralsNotNumericControls() {
+        assertEquals("0.3%", xlsxFormatStyledNumber("0.25", "0.0\\%"))
+        assertEquals("1.20", xlsxFormatStyledNumber("1.234", "0.0\\0"))
+        assertEquals("1234.5-", xlsxFormatStyledNumber("1234.5", "0.0\\-"))
+        assertEquals("(1,234.50)", xlsxFormatStyledNumber("-1234.5", "#,##0.00_);\\(#,##0.00\\)"))
+    }
+
+    @Test
     fun mapsBuiltinCurrencyNumberFormatsWithParenthesizedNegatives() {
         val ids = listOf(
             5 to "$#,##0_);($#,##0)",

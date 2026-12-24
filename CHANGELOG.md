@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.666.0 — 2026-12-24
+
+- XLSX反斜杠转义改走xlsxQuotedNumberLiterals前后缀，cleaned pattern不再保留转义控制符：修复\%误缩放、\0误占位，转义括号仍有效。新escapedPercentAndZeroAreLiteralsNotNumericControls总172→173（0.3%、1.20、1234.5-、(1,234.50)）。173单测/assemble/lint；ui-smoke22 PASS；ROLE-AUDIT185/177/8；仅JVM。
+
 ## v0.665.0 — 2026-12-24
 
 - XLSX数字格式支持引号字面量前后缀：新增xlsxQuotedNumberLiterals，过滤货币字符防重复，正负/括号拼装时保留kg/USD等。新formatsQuotedLiteralPrefixAndSuffixInNumberPatterns总171→172（1234.50 kg、USD 1234.50、$1,234.50、±kg）。172单测/assemble/lint；ui-smoke22 PASS；ROLE-AUDIT185/177/8；仅JVM。

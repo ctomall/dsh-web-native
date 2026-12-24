@@ -119,3 +119,16 @@
   - `"$"#,##0.00`：`1234.5`→`$1,234.50`（不重复$）
   - `0.00" kg";[Red]-0.00" kg"`：正→`1234.50 kg`；负→`-1234.50 kg`
 - 172单测、assembleDebug、lintDebug通过；安装新build→重启→ui-smoke22 PASS行/exit0；ROLE-AUDIT185/177/8。仅JVM，无新真机XLSX截图；多段引号/引号内含转义双引号等边界未验证。
+
+## v0.666.0 第 555 轮：反斜杠转义改走前后缀字面量，避免转义百分号/零误当数字控制符
+
+- v0.662 在 `xlsxCleanNumberPattern` 里直接保留全部反斜杠后的字符，会让 `\%` 被后续误当百分号缩放、`\0` 被误当数字占位。本轮调整为：
+  - `xlsxCleanNumberPattern` 恢复为对 `\`/`_`/`*` 都跳过“自己+下一字符”（数值控制语义只看未转义字符）；
+  - `xlsxQuotedNumberLiterals` 同时处理反斜杠转义：把下一字符（过滤货币符号防重复）在首个占位符前放 prefix、之后放 suffix，再拼到数值主体周围。
+- 结果：`#,##0.00_);\(#,##0.00\)` 的转义括号仍渲染 `(1,234.50)`（经 prefix/suffix），但 `0.0\%` 不再缩放成25%，`0.0\0` 的0不再增加小数位，`0.0\-` 的连字符作为后缀而非负号控制。
+- 新测试 `escapedPercentAndZeroAreLiteralsNotNumericControls`（总 **172→173**）：
+  - `0.25` + `0.0\%` → `0.3%`；
+  - `1.234` + `0.0\0` → `1.20`；
+  - `1234.5` + `0.0\-` → `1234.5-`；
+  - `-1234.5` + `#,##0.00_);\(#,##0.00\)` → `(1,234.50)`。
+- `formatsEscapedLiteralParenthesesInCustomNumberPattern`(v0.662) 的3断言继续通过；173单测、assembleDebug、lintDebug通过；安装新build→重启→ui-smoke22 PASS行/exit0；ROLE-AUDIT185/177/8。仅JVM，无新真机XLSX截图；多字符/引号内反斜杠等极端转义仍未逐项验证。

@@ -6974,3 +6974,8 @@
 ### 本轮完成
 
 - 新增xlsxQuotedNumberLiterals按占位符前/后分prefix/suffix、过滤货币字符避免重复；xlsxFormatNumberSection在body外拼字面量再包负数。新formatsQuotedLiteralPrefixAndSuffixInNumberPatterns总171→172：0.00" kg"→1234.50 kg、"USD "0.00→USD 1234.50、"$"#,##0.00→$1,234.50、±负分区kg。172单测/assemble/lint；安装重启ui-smoke22 PASS；ROLE-AUDIT185/177/8。更新XLSX-NUMBER-FORMATS/README/CHANGELOG/STATUS；v0.665.0（versionCode 666）已发布：workflow run `51621022796` 成功；latest manifest 0.665.0（code 666，size 11985078，sha256 298e979b…）；172单测/assemble/lint。仅JVM。
+## 2026-12-24 · 第 555 轮（第 668 轮）— XLSX转义字面量不当数字控制符（v0.666.0）
+
+### 本轮完成
+
+- v0.662通用反斜杠保留有回归风险：改回cleaner只跳过转义；xlsxQuotedNumberLiterals同时捕获反斜杠下一字符作前后缀（过滤货币），转义括号仍有效、\%不缩放、\0不占位、\-非负号。新escapedPercentAndZeroAreLiteralsNotNumericControls总172→173。173单测/assemble/lint；安装重启ui-smoke22 PASS；ROLE-AUDIT185/177/8。更新XLSX-NUMBER-FORMATS/README/CHANGELOG/STATUS；v0.666.0（versionCode667）bump。仅JVM。
