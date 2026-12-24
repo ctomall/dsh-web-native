@@ -6873,9 +6873,9 @@
 ### 本轮完成
 
 - clean首次失败:app:clean IOException app/build lint-cache RuntimeIssueRegistry jar被Gradle daemon占用；gradlew --stop停1daemon后clean test assemble lint成功18s/54tasks/167tests；安装clean APK重启ui-smoke16 PASS(terminal-cleared)。无app代码。CHECKPOINT补记；README/CHANGELOG/STATUS；v0.645.0（versionCode 646）已发布：workflow run `51588391085` 成功；latest manifest 0.645.0（code 646，size 11985078，sha256 656de9da…）；docs-only，167单测/assemble/lint。
-## 2026-12-25 · 第 535 轮（第 648 轮）— Timeline notes滚到v0.645（v0.646.0 docs-only）
+## 2026-12-24 · 第 535 轮（第 648 轮）— Timeline notes滚到v0.645（v0.646.0 docs-only）
 
 ### 本轮完成
 
-- Timeline 3個缺口leaf notes更新到v0.645/167 tests、HPR/HPA/VPR真实PTY與8張截圖、terminal-cleared/clean回归；CHECKPOINT补记。无app代码167单测/assemble/lint；README/CHANGELOG/STATUS；v0.646.0（versionCode647）docs-only bump。
+- Timeline 3個缺口leaf notes更新到v0.645/167 tests、HPR/HPA/VPR真实PTY與8張截圖、terminal-cleared/clean回归；CHECKPOINT补记。无app代码167单测/assemble/lint；README/CHANGELOG/STATUS；v0.646.0（versionCode 647）已发布：workflow run `51589552283` 成功；latest manifest 0.646.0（code 647，size 11985078，sha256 30921bf3…）；docs-only，167单测/assemble/lint。
 
