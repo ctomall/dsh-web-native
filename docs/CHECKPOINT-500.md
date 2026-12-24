@@ -126,3 +126,8 @@
 ## 第 527 轮补记（v0.638.0）
 
 - 真实 PTY 再验 TBC3 清空全默认→`Xbc|TBC3`（screenshot 64486B sha03e4fd6c…）和 TBC3 后 HTS 在 col6 加 custom→`012345X|HTS-after-TBC3`（67922B sha fcf3024d…）。Gboard恢复/ADBKeyboard卸载/tmp APK删/关旧清屏终端→ui-smoke16 PASS；无app代码165单测。
+
+## 第 530 轮补记（v0.641.0）
+
+- Timeline `gap-terminal-vt-remaining`/`gap-terminal`/`accept-screens` notes滚到 v0.640：真实PTY已验证 REP/HTS+CHT/OSC/DCS/默认CHT/CBT/TBC清默认/RIS/TBC3清空/HTS-after-clear（6张截图），C1仅JVM；ui-smoke终端Clear-Host fallback经真实cls后16 PASS。
+- 最近发布 v0.640.0 / code641 / size11985074 / sha81e225435f1fc0b81714b1329270ed523ed86b588091c86cfa40a2643ca29ba1；165测试，ROLE-AUDIT179/171/8，ui-smoke16。

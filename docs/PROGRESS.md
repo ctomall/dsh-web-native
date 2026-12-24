@@ -6848,3 +6848,8 @@
 ### 本轮完成
 
 - 临时ADBKeyboard→tap terminal input→先Clear-Host(cmd不识)→cls成功清banner；dump banner=false/&gt;=true/chrome=true。原状态完整ui-smoke：PASS terminal-cleared，16 PASS exit0；恢复Gboard/卸载ADBKeyboard/删APK再跑仍16 PASS。无app代码165单测/assemble/lint；更新UI-SMOKE-CLEARED-TERMINAL/README/CHANGELOG/STATUS；v0.640.0（versionCode 641）已发布：workflow run `51581293676` 成功（push初遇TLS失败，后台重试成功）；latest manifest 0.640.0（code 641，size 11985074，sha256 81e22543…）；docs-only，165单测/assemble/lint。
+## 2026-12-24 · 第 530 轮（第 643 轮）— Timeline验收notes滚到v0.640（v0.641.0 docs-only）
+
+### 本轮完成
+
+- 更新Timeline gap-terminal-vt-remaining/gap-terminal/accept-screens notes：真实PTY范围+6截图+ui-smoke清屏fallback实测；CHECKPOINT补记。无app代码165单测/assemble/lint；README/CHANGELOG/STATUS；v0.641.0（versionCode642）docs-only bump。
