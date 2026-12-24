@@ -6993,4 +6993,4 @@
 
 ### 本轮完成
 
-- CHECKPOINT补最新v0.668/code669/sha793e75d0…/173测试/185-177-8/ui22与真机XLSX探针截图、probe已删除。无app代码173单测/assemble/lint；README/CHANGELOG/STATUS；v0.669.0（versionCode670）docs-only bump。
+- CHECKPOINT补最新v0.668/code669/sha793e75d0…/173测试/185-177-8/ui22与真机XLSX探针截图、probe已删除。无app代码173单测/assemble/lint；README/CHANGELOG/STATUS；v0.669.0（versionCode 670）已发布：workflow run `51627575464` 成功；latest manifest 0.669.0（code 670，size 11985078，sha256 d912a180…）；docs-only，173单测/assemble/lint。
