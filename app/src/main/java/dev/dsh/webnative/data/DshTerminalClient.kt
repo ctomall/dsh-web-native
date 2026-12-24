@@ -379,6 +379,19 @@ fun terminalPlainText(raw: String, columns: Int = 0): String {
                         row = (row - (arg ?: 1)).coerceAtLeast(0)
                         col = 0
                     }
+                    'I' -> {
+                        val count = (arg ?: 1).coerceIn(1, 1_000)
+                        val target = ((col / 8) + count) * 8
+                        val bounded = if (columns > 0) target.coerceAtMost(columns) else target
+                        val line = rows[row]
+                        while (line.length < bounded) line.append(' ')
+                        col = bounded
+                    }
+                    'Z' -> {
+                        val count = (arg ?: 1).coerceIn(1, 1_000)
+                        val targetIndex = (((col - 1) / 8) - (count - 1)).coerceAtLeast(0)
+                        col = targetIndex * 8
+                    }
                     'H', 'f' -> {
                         val parts = params.split(';')
                         row = ((parts.getOrNull(0)?.toIntOrNull() ?: 1) - 1).coerceIn(0, 2000)

@@ -170,6 +170,16 @@ class DshTerminalTextTest {
     }
 
     @Test
+    fun forwardAndBackwardTabCommandsUseEightColumnStops() {
+        assertEquals("a" + " ".repeat(15) + "X", terminalPlainText("a\u001B[2IX", columns = 20))
+        assertEquals("12345678        X", terminalPlainText("12345678\u001B[IX", columns = 20))
+        assertEquals("a         \nX", terminalPlainText("a\u001B[9IX", columns = 10))
+        assertEquals("01234567X9abcdefgh", terminalPlainText("0123456789abcdefgh\u001B[2ZX"))
+        assertEquals("abcdefghXj", terminalPlainText("abcdefghij\u001B[1ZX"))
+        assertEquals("X", terminalPlainText("X\u001B[9ZX"))
+    }
+
+    @Test
     fun horizontalCursorMovesPadBlanksAndClampToTerminalWidth() {
         assertEquals("abc     X", terminalPlainText("abc\u001B[5CX", columns = 10))
         assertEquals("abc    X", terminalPlainText("abc\u001B[9GX", columns = 8))

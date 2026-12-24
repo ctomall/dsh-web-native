@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.609.0 — 2026-12-24
+
+- 终端tab stop命令：terminalPlainText新增CSI I(CHT)向前n stops、CSI Z(CBT)向后n stops，固定8列；arg默认1限1..1000，CHT按columns上限补空格并触发后续autoWrap，CBT不越0。新增forwardAndBackwardTabCommandsUseEightColumnStops总155→156（6断言）。156单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS；无真实PTY截图。
+
 ## v0.608.0 — 2026-12-24
 
 - 终端C1控制兼容：terminalPlainText预处理raw，U+009B CSI→ESC[、U+009D OSC→ESC]、U+009C ST→ESC\、U+0084 IND→ESC D、U+0085 NEL→ESC E、U+008D RI→ESC M，之后原状态机；新增acceptsEightBitC1FormsOfCsiOscIndNelAndReverseIndex总154→155（SGR、OSC ST、IND/NEL/RI）。155单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS；仅JVM验证无真实PTY。

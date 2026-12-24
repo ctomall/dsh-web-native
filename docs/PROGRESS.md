@@ -6688,3 +6688,8 @@
 ### 本轮完成
 
 - terminalPlainText预处理将U+009B CSI→ESC[、U+009D OSC→ESC]、U+009C ST→ESC\、U+0084 IND→ESC D、U+0085 NEL→ESC E、U+008D RI→ESC M后走原状态机。新增C1测试总154→155：SGR red、OSC title+ST→ok、IND ab84X→ab\n  X、NEL→ab\nX、RI→两空格X\nab。155单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS。新增TERMINAL-C1-CONTROLS.md+README链接；v0.608.0（versionCode 609）已发布：workflow run `51502596367` 成功；latest manifest 0.608.0（code 609，size 11985074，sha256 547dcb1c…）；仅JVM验证。
+## 2026-12-24 · 第 498 轮（第 611 轮）— 终端CSI I/Z前后Tab stop（v0.609.0）
+
+### 本轮完成
+
+- terminalPlainText增CSI I CHT/CSI Z CBT：固定8列，arg默认1 clamp1..1000；CHT target=((col/8)+count)*8按columns夹取并补空格；CBT targetIndex=((col-1)/8-(count-1)).coerceAtLeast0。新增forwardAndBackwardTabCommandsUseEightColumnStops总155→156含autoWrap/cols clip/back覆盖/col0边界。156单测/assemble/lint；ROLE-AUDIT179/171/8；装新build重启ui-smoke16 PASS。新增TERMINAL-TAB-STOPS.md+README链接；v0.609.0（versionCode610）bump。无真实PTY。
