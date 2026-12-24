@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.635.0 — 2026-12-24
+
+- 真实PTY再验证（docs-only+screenshot）：ADBKeyboard→PowerShell→cmd PTY输出并显示 OSC:XY、DCS:AB、01234567X9|CHT、01234567X9abcdefgh|CBT；截图terminal-osc-dcs-cht-cbt-real-1080.png 84120B sha c68ab49a…；实证OSC/DCS清除、默认CHT、CBT2。C1 [char]155/raw0x9B在Windows控制台变?仍仅JVM。Gboard恢复/ADBKeyboard卸载/tmp APK删；清屏终端关后ui-smoke16 PASS；165单测/assemble/lint。
+
 ## v0.634.0 — 2026-12-24
 
 - 真实PTY验收突破（docs-only+screenshot）：临时ADBKeyboard输入encoded PowerShell到cmd终端，uiautomator/截图显示 aaaa|REP 与 012345X|HTS+CHT（截图terminal-rep-hts-real-1080.png）；REP/HTS/CHT真实验证限制解除。C1 char155在Windows控制台变?仍仅JVM。Gboard已恢复/ADBKeyboard已卸载/临时APK删除；关闭清屏旧终端后smoke16 PASS。165单测/assemble/lint。

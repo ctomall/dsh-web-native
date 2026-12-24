@@ -6818,3 +6818,8 @@
 ### 本轮完成
 
 - .tmp ADBKeyboard临时安装测IME，真实cmd PTY经PowerShell encoded command Clear-Host后输出 a ESC[3b→aaaa|REP；012345 ESC H ESC[1G ESC[I X→012345X|HTS+CHT。uiautomator+截图terminal-rep-hts-real-1080.png sha86f80b89 size67397验证。C1 char155 Windows控制台为?未真机验证仍JVM。恢复Gboard/卸载ADBKeyboard/删tmp APK；旧清屏终端缺banner使smoke fail，关终端后smoke新建再16 PASS。165单测/assemble/lint。更新TERMINAL-REP/TAB-STOPS/VT-MATRIX/CHECKPOINT/README/CHANGELOG/STATUS；v0.634.0（versionCode 635）已发布：workflow run `51572049377` 成功；latest manifest 0.634.0（code 635，size 11985078，sha256 95318180…）；docs-only+截图，165单测/assemble/lint。
+## 2026-12-24 · 第 524 轮（第 637 轮）— 真实PTY再验证OSC/DCS/默认CHT/CBT（v0.635.0 docs-only+截图）
+
+### 本轮完成
+
+- 临时ADBKeyboard→PowerShell encoded→cmd PTY，Clear-Host后uiautomator：OSC:XY、DCS:AB、01234567X9|CHT、01234567X9abcdefgh|CBT；截图terminal-osc-dcs-cht-cbt-real-1080.png size84120 sha c68ab49a…。C1普通char155/raw0x9B仍Windows控制台?未验证。Gboard恢复、卸载ADBKeyboard、删tmpAPK；关闭清屏旧终端重跑ui-smoke16 PASS。165单测/assemble/lint。更新TERMINAL-STRING-CONTROLS/TAB-STOPS/VT-MATRIX/CHECKPOINT/README/CHANGELOG/STATUS；v0.635.0（versionCode636）docs-only bump。

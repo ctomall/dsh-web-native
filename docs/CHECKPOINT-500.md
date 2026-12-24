@@ -108,3 +108,8 @@
 
 - 安装临时 ADBKeyboard 后成功向终端 EditText 注入 PowerShell encoded command；真实 PTY 输出经 uiautomator 显示 `aaaa|REP`、`012345X|HTS+CHT`，截图 docs/reference/android-screens/terminal-rep-hts-real-1080.png（67397B，sha25686f80b89…）。REP、HTS、CHT 的真实 PTY 限制解除；C1 `[char]155` 在 Windows 控制台变 `?`，C1 仍 JVM-only。
 - 已恢复 Gboard、卸载 ADBKeyboard、删临时 APK；清屏终端无 banner导致一次smoke失败，关闭后smoke新建终端再跑16 PASS。无 app 代码变化。
+
+## 第 524 轮补记（v0.635.0）：真实 PTY 再验证 OSC/DCS/默认 CHT/CBT
+
+- 重装临时 ADBKeyboard → PowerShell encoded command → cmd PTY；输出 OSC:XY、DCS:AB、01234567X9|CHT、01234567X9abcdefgh|CBT；截图 terminal-osc-dcs-cht-cbt-real-1080.png（84120B，sha256 c68ab49a…）。C1 char155 或 raw0x9B 经Windows控制台均变?，仍仅JVM。
+- Gboard/默认IME 恢复、ADBKeyboard卸载、tmp APK删除；关闭清屏终端后ui-smoke16 PASS；无app代码165单测。

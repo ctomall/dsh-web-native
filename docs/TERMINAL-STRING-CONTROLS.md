@@ -43,3 +43,14 @@
   - `a \u009C b` → `ab`
   - `a ESC\ b \u009C c` → `abc`
 - 先前 DCS/OSC unterminated/terminated 测试仍通过；160单测、assembleDebug、lintDebug通过；ROLE-AUDIT179/171/8 PASSED；安装新build→restart→ui-smoke16 PASS行/exit0。仅 JVM文本模型，无真实PTY/截图。
+
+## v0.635.0 第 524 轮：真实 PTY 验证 OSC、DCS、默认 CHT、CBT；C1 仍仅 JVM
+
+- 因 v0.634 ADBKeyboard 方案成功，本轮重新临时装载 ADBKeyboard（测后卸载）-> 真实 cmd.exe PTY 发 PowerShell encoded command -> Clear-Host 后输出四行；uiautomator 读取到真实终端文本：
+  - `OSC:XY`：`X ESC ] 0;title ESC \ Y` 中 OSC 串被清除、前后文本保留（真实 OSC 终止符 ST 生效）。
+  - `DCS:AB`：`A ESC P foo ESC \ B` 中 DCS 串被清除、A/B 保留（真实 DCS 终止符）。
+  - `01234567X9|CHT`：默认8列 CHT 从 col0 跳到8，X 覆盖原'8'并保留原'9'，再 G11 写 |CHT；证明默认 CHT。
+  - `01234567X9abcdefgh|CBT`：原 `0123456789abcdefgh` 从 col18 CBT2 回到 col8 覆盖 X，保留原9abc…h；证明多步 CBT。
+  - 截图 `docs/reference/android-screens/terminal-osc-dcs-cht-cbt-real-1080.png`（1080×2400，84120B，sha256 c68ab49a…）。
+- C1 仍无真机成功证据：普通 `[char]155` 与 raw stdout bytes 0x9B 两种方式经 Windows 控制台/ConPTY 路径均变成 `?`（显示 `C1:?1mRED?m`），所以 C1 映射仍仅 JVM 单测。不将 C1 计入真机通过。
+- 环境再次恢复：IME回Gboard、disable+uninstall ADBKeyboard、删.tmp APK；清屏旧终端无 banner 使 smoke terminal 需关闭后重连新建，再跑 `node tools\\ui-smoke.mjs`→16 PASS行/exit0；165单测/assemble/lint无app代码。

@@ -52,3 +52,8 @@
 
 - ADBKeyboard 输入 PowerShell encoded command 至 cmd.exe，真实 PTY 输出 `012345 ESC H ESC[1G ESC[I X|HTS+CHT`；终端 uiautomator/screenshot 显示第二行 `012345X|HTS+CHT`：HTS 在 col6 设置 custom stop，CHT 使用 custom stop6 写 X。截图 `terminal-rep-hts-real-1080.png`（同见 TERMINAL-REP v0.634 节）。
 - 仍仅 JVM：默认8列CHT/CBT、CHT/CBT 多步/边界、TBC等其余组合。
+
+## v0.635.0 第 524 轮：默认 CHT / CBT 真机 PTY 实证
+
+- 同一 ADBKeyboard→PowerShell→cmd PTY 方法，uiautomator 读取：`01234567X9|CHT`（默认8列 CHT 命中）与 `01234567X9abcdefgh|CBT`（col18 CBT2 回8）；截图 `terminal-osc-dcs-cht-cbt-real-1080.png`。
+- 真机现已验证：HTS+CHT custom（v0.634）、默认 CHT、CBT2（v0.635）；TBC / 清默认 / 回默认等仍 JVM。
