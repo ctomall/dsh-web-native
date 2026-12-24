@@ -751,11 +751,11 @@ private fun WorkspaceFilePreview(
     var moreError by remember(path) { mutableStateOf<String?>(null) }
     var imageBitmap by remember(path) { mutableStateOf<ImageBitmap?>(null) }
     var imageMeta by remember(path) { mutableStateOf<String?>(null) }
-    var tiffPageIndex by remember(path) { mutableStateOf(0) }
-    var tiffPageCount by remember(path) { mutableStateOf(1) }
-    var tiffBytes by remember(path) { mutableStateOf<ByteArray?>(null) }
-    var tiffTotalBytes by remember(path) { mutableStateOf<Long?>(null) }
-    var tiffCacheReload by remember(path) { mutableStateOf(-1) }
+    var tiffPageIndex by remember(scopeId, path) { mutableStateOf(0) }
+    var tiffPageCount by remember(scopeId, path) { mutableStateOf(1) }
+    var tiffBytes by remember(scopeId, path) { mutableStateOf<ByteArray?>(null) }
+    var tiffTotalBytes by remember(scopeId, path) { mutableStateOf<Long?>(null) }
+    var tiffCacheReload by remember(scopeId, path) { mutableStateOf(-1) }
     var pdfPages by remember(path) { mutableStateOf<List<ImageBitmap>>(emptyList()) }
     var watchReload by remember(path) { mutableStateOf(0) }
     val scope = rememberCoroutineScope()

@@ -6640,3 +6640,8 @@
 
 - RightSidebar WorkspaceFilePreview增 tiffBytes/tiffTotalBytes/tiffCacheReload remember(path)；index>0且cache匹配watchReload时复用bytes解码，不调用readBytes；首屏/重试/失效/path重置仍fetch并填cache；日志追加cachedTiffPage。其它preview不变。
 - 真机12576B 64×32红/绿两页TIFF清logcat：第1页fetch1条；下一页meta/desc第2/2且新增cachedTiffPage1条，all_log_lines2/network_fetches1/cached_pages1；probe删重启ui-smoke16 PASS；151单测/assemble/lint；ROLE-AUDIT178/170/8 PASS。更新TIFF-MULTIPAGE/README/CHANGELOG/STATUS；v0.599.0（versionCode 600）已发布：workflow run `51489120411` 成功；latest manifest 0.599.0（code 600，size 11968694，sha256 8dbab1ae…）；bump。
+## 2026-12-24 · 第 489 轮（第 602 轮）— TIFF缓存/页码状态按scopeId+path隔离（v0.600.0）
+
+### 本轮完成
+
+- TIFF五state tiffPageIndex/tiffPageCount/tiffBytes/tiffTotalBytes/tiffCacheReload改remember(scopeId,path)，防同path跨scope命中旧bytes；scope/path变重初始并从第1页重取。真机scope probe同scope翻页仍all2/network1/cached1 meta2/2；151单测/assemble/lint；ROLE-AUDIT178/170/8；安装重启ui-smoke16 PASS。更新TIFF-MULTIPAGE/README/CHANGELOG/STATUS；v0.600.0（versionCode601）bump。

@@ -53,3 +53,10 @@
 - 翻页仍重新 `BitmapFactory` / `decodeTiffArgb(bytes, tiffPageIndex)` 解码所选页；只缓存字节不缓存位图。缓存失败/成功 logging：cache 命中日志追加 `cachedTiffPage`。
 - 真机 `_mp_tiff_cache_probe.tiff`（12576B、64×32、raw 两页红/绿）：清 logcat→打开第1页→日志1条 `workspaceFiles/readBytes ok … bytes=12576`；点下一页（460,380）→元数据/desc/按钮变第2/2，日志新增 `… bytes=12576 cachedTiffPage`。计数：all_log_lines=2、network_fetches=1、cached_pages=1；证翻页未再次走 Host readBytes。图像第2页逻辑沿用 v0.595 已验证。
 - 清理 probe/脚本→force-stop 重启 `node tools\\ui-smoke.mjs`→16 PASS行/exit0；151单测/assemble/lint；ROLE-AUDIT 178/170/8 PASSED。限制：缓存仅当前 composable/path 生命周期内（切 tab/path 后重建需重取）；watchReload 失效重取未在真机强制触发；未缓存解码位图，未改变每页只解一页策略。
+
+## v0.600.0 第 489 轮：TIFF 缓存/页码状态改按 (scopeId, path) 键，防切换工作区后复用旧字节
+
+- 风险：v0.599 用 `remember(path)` 保存 tiffBytes/tiffPageIndex/tiffPageCount/tiffTotalBytes/tiffCacheReload；若同一 path 在不同 scopeId（连接/工作区）间切换，remember(path) 状态可能保留而 effect(scopeId,path…) 重跑时命中旧缓存，理论上会显示/解码上一个 scope 的文件字节。
+- 修正：五个 TIFF 相关 state 全部改 `remember(scopeId, path)`（tiffPageIndex/tiffPageCount/tiffBytes/tiffTotalBytes/tiffCacheReload），scope 或 path 改变都会重建状态为 index=0,count=1,bytes=null,total=null,reload=-1；effect key 本身已含 scopeId/path，因此切 scope 会正常重新 fetch，重新从第1页开始。
+- 验证：151单测/assembleDebug/lintDebug通过；ROLE-AUDIT178/170/8 PASSED；安装新 build重启ui-smoke16 PASS。重建 `_mp_tiff_scope_probe.tiff` 真机清 logcat：打开→下一页→metadata `12576 字节 · 64×32 · 共2页 · 第2/2页`、按钮第2/2；日志 all=2 network=1 cached=1（同 scope 缓存仍生效）；probe/脚本删后重启。没有真机切换两个 scope 同 path 的测试（无隔离第二个 scope 准备），此项为源码键隔离保证。
+- 限制：remember(scopeId,path) 仍只在当前 composable 生命周期；切 tab 若 composable 被移除会重置；其它 preview 状态仍按 path（既有行为）。
