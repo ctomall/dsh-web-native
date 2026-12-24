@@ -478,13 +478,26 @@ private fun xlsxQuotedNumberLiterals(section: String): Pair<String, String> {
         val ch = section[i]
         when {
             ch == '"' -> {
-                val end = section.indexOf('"', i + 1)
-                val raw = if (end < 0) section.substring(i + 1) else section.substring(i + 1, end)
-                val literal = raw
+                val text = StringBuilder()
+                var j = i + 1
+                while (j < section.length) {
+                    if (section[j] == '"') {
+                        if (j + 1 < section.length && section[j + 1] == '"') {
+                            text.append('"')
+                            j += 2
+                            continue
+                        }
+                        j++
+                        break
+                    }
+                    text.append(section[j])
+                    j++
+                }
+                val literal = text.toString()
                 if (literal.isNotEmpty()) {
                     if (seenPlaceholder) suffix.append(literal) else prefix.append(literal)
                 }
-                i = if (end < 0) section.length else end + 1
+                i = j
             }
             ch == '[' -> {
                 while (i < section.length && section[i] != ']') i++

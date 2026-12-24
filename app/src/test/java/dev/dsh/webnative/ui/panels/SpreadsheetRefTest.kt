@@ -272,6 +272,7 @@ class SpreadsheetRefTest {
         assertEquals("$1,234.50", xlsxFormatStyledNumber("1234.5", "\"$\"#,##0.00"))
         assertEquals("1234.50 kg", xlsxFormatStyledNumber("1234.5", "0.00\" kg\";[Red]-0.00\" kg\""))
         assertEquals("-1234.50 kg", xlsxFormatStyledNumber("-1234.5", "0.00\" kg\";[Red]-0.00\" kg\""))
+        assertEquals("1234.50 in \"", xlsxFormatStyledNumber("1234.5", "0.00\" in \"\"\""))
     }
 
     @Test

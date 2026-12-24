@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.674.0 — 2026-12-24
+
+- XLSX引号字面量支持Excel的双引号转义（""→字面"），改为循环读取；同测增0.00" in """对1234.5→1234.50 in "断言，总测试174。174单测/assemble/lint；ui-smoke22 PASS；ROLE-AUDIT185/177/8；仅JVM。
+
 ## v0.673.0 — 2026-12-24
 
 - 交接回填（docs-only）：CHECKPOINT补v0.672.0/code673/sha fc4fca48…与workspace无probe残留复核。无app代码174单测/assemble/lint。

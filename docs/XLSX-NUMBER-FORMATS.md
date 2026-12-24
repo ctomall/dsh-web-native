@@ -170,3 +170,10 @@
   - `escapedDollarPrefix | $1,234`
   - `dollarParenNeg | ($1,234.50)`
 - 截图 `docs/reference/android-screens/xlsx-currency-symbols-real-1080.png`（1080×2400，115099B，sha256 9a2bdb22…）；所有显示与v0.670 JVM期望一致。测后删除workspace根probe，`node tools\\ui-smoke.mjs`→22 PASS行/exit0。无app代码变更；174单测/assemble/lint；ROLE-AUDIT185/177/8。
+
+## v0.674.0 第 563 轮：XLSX 引号字面量内的双引号转义（`""` → 字面 `"`）
+
+- 问题：`xlsxQuotedNumberLiterals` 用 `section.indexOf('"', i+1)` 找第一个引号，Excel 在引号字面量内用 `""` 表示一个字面双引号，原逻辑会把 `""` 当关闭/重开、只保留前半，丢字面 `"`。
+- 修复：改为循环读取 quoted text，遇到相邻 `""` 追加一个 `"` 并跳过2字符，单个 `"` 关闭该引号字面量；未闭合时读到末尾。位置（prefix/suffix）和原有 `_`/`*`/backslash/bracket 跳过逻辑不变。
+- `formatsQuotedLiteralPrefixAndSuffixInNumberPatterns` 增断言（总测试仍174）：格式 `0.00" in """`（引号字面量 ` in "`）对 1234.5 → `1234.50 in "`。
+- 174单测、assembleDebug、lintDebug通过；安装新build→重启→ui-smoke22 PASS行/exit0；ROLE-AUDIT185/177/8。仅JVM，无新真机XLSX截图；引号内更多连续转义/无闭合等极端情形未逐项验证。

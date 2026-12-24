@@ -7014,3 +7014,8 @@
 ### 本轮完成
 
 - 核对git main干净、workspace根无numfmt-probe*.xlsx残留；CHECKPOINT补v0.672/code673/sha fc4fca48/174测试/185-177-8/ui22及两张XLSX探针截图。无app代码174单测/assemble/lint；README/CHANGELOG/STATUS；v0.673.0（versionCode 674）已发布：workflow run `51633881183` 成功；latest manifest 0.673.0（code 674，size 11985078，sha256 9177497a…）；docs-only，174单测/assemble/lint。
+## 2026-12-25 · 第 563 轮（第 676 轮）— XLSX引号字面量双引号转义（v0.674.0）
+
+### 本轮完成
+
+- xlsxQuotedNumberLiterals改循环解析quoted，连续""追加一个引号，单个引号关闭；formatsQuotedLiteralPrefixAndSuffixInNumberPatterns增0.00" in """→1234.50 in "断言，总测试仍174。174单测/assemble/lint；安装重启ui-smoke22 PASS；ROLE-AUDIT185/177/8。更新XLSX-NUMBER-FORMATS/README/CHANGELOG/STATUS；v0.674.0（versionCode675）bump。仅JVM。
