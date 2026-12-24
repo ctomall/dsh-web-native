@@ -7013,4 +7013,4 @@
 
 ### 本轮完成
 
-- 核对git main干净、workspace根无numfmt-probe*.xlsx残留；CHECKPOINT补v0.672/code673/sha fc4fca48/174测试/185-177-8/ui22及两张XLSX探针截图。无app代码174单测/assemble/lint；README/CHANGELOG/STATUS；v0.673.0（versionCode674）docs-only bump。
+- 核对git main干净、workspace根无numfmt-probe*.xlsx残留；CHECKPOINT补v0.672/code673/sha fc4fca48/174测试/185-177-8/ui22及两张XLSX探针截图。无app代码174单测/assemble/lint；README/CHANGELOG/STATUS；v0.673.0（versionCode 674）已发布：workflow run `51633881183` 成功；latest manifest 0.673.0（code 674，size 11985078，sha256 9177497a…）；docs-only，174单测/assemble/lint。
