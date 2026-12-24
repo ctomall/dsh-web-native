@@ -39,3 +39,10 @@
   - 关闭搜索、恢复 Gboard、卸载 ADBKeyboard、删除临时 APK；`node tools\\ui-smoke.mjs` → terminal-search-open/closed + 全部18 PASS行/exit0。
 - 质量门：168 JVM单测、assembleDebug、lintDebug通过；**ROLE-AUDIT total=183 withRole=175 intentional=8 PASSED**（新增两个带Role的箭头）。
 - 未单独验证：构造远离当前视口的匹配来实测自动滚动落点；折行/长输出精度；键盘输入搜索本身v0.650已验。
+
+## v0.655.0 第 544 轮：远距离匹配自动滚动实测通过（补 v0.654 未验项）
+
+- 重新启用临时 ADBKeyboard，在真实 cmd.exe 终端输入 `for /L %i in (1,1,120) do @echo LINE%i` 生成 `LINE1`…`LINE120`；随后打开终端搜索输入 `LINE42` → 计数 `1/1`、显示上一处/下一处匹配按钮。
+- 真机截图 `docs/reference/android-screens/terminal-search-autoscroll-line42-1080.png`（1080×2400，121651B，sha256 0f3d0f00…）：搜索栏下可见 `LINE20` 到 `LINE57`，`LINE42` 位于视口中部且有深色高亮背景。说明自动滚动估算（匹配起始换行数×terminalFontSize*1.423 + top padding − 视口半高）确实把远处匹配带入视口，而非只停在底部。
+- uiautomator 同时读到搜索输入 `LINE42`、`1/1`、content-desc 上一处/下一处匹配；终端全文节点仍含全部输出，因此视口位置用截图确认。测试后 Gboard恢复、ADBKeyboard disable+uninstall、临时APK删除；force-stop/start → ui-smoke **18 PASS 行 / exit0**。
+- 无 app 代码变更；168单测/assemble/lint；ROLE-AUDIT183/175/8。极端折行文本的滚动估算精度仍未单独验证。

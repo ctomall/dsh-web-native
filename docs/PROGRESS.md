@@ -6919,4 +6919,8 @@
 
 - TerminalPanel搜索增searchMatchIndex/terminalViewportPx；计数1/2等；上/下箭头Role.Button实际换索引模循环，contentDesc上一处匹配/下一处匹配；current高亮α.68其他α.32；按键估行自动滚动视口中线并暂停搜索时滚底。真机ADBKeyboard cdef→1/2，点下一处2/2截图terminal-search-next-2of2-1080.png78703B sha45c183f2…；下一处→1/2，上一处→2/2。恢复Gboard/卸载ADBKeyboard/APK删；ui-smoke18 PASS；ROLE-AUDIT183/175/8；168单测/assemble/lint。未单独验远距滚动/折行精度。更新TERMINAL-SEARCH/README/CHANGELOG/STATUS。
 - 发布回填：v0.654.0（versionCode 655）已发布：workflow run `51601745481` 成功；latest manifest 0.654.0（code 655，size 11985078，sha256 7e8cac0d…）；168单测/assemble/lint。
+## 2026-12-24 · 第 544 轮（第 657 轮）— 终端搜索远距自动滚动实测（v0.655.0 docs-only+截图）
 
+### 本轮完成
+
+- 临时ADBKeyboard真实cmd生成LINE1…120；搜索LINE42→1/1，截图terminal-search-autoscroll-line42-1080.png121651B sha0f3d0f00…显示LINE20–57 LINE42居中高亮，补v0.654未验滚动；恢复Gboard/ADBKeyboard卸载/APK删→ui-smoke18 PASS；无app代码168单测/assemble/lint；ROLE-AUDIT183/175/8。更新TERMINAL-SEARCH/CHECKPOINT/README/CHANGELOG/STATUS；v0.655.0（versionCode656）docs-only bump。

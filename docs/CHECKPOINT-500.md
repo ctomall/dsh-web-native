@@ -166,3 +166,7 @@
 
 - Timeline gap-tools/accept-screens notes：记录v0.650搜索高亮截图 terminal-search-irm-1080.png，v0.651 ui-smoke增 terminal-search-open/closed后总18 PASS/exit0，v0.652 docs同步。
 - 最近发布 v0.652.0/code653/size11985078/sha059c216b…；168单测，ROLE-AUDIT181/173/8，ui-smoke18。
+
+## 第 544 轮补记（v0.655.0）
+
+- 补验v0.654自动滚动：120行LINE输出中搜索LINE42→1/1，截图terminal-search-autoscroll-line42-1080.png（121651B sha0f3d0f00…）显示LINE20–57且LINE42居中高亮。恢复Gboard/ADBKeyboard卸载/APK删→ui-smoke18 PASS；无app代码168单测。

@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.655.0 — 2026-12-24
+
+- 终端搜索远距自动滚动实测（docs-only+截图）：真实cmd输出LINE1…120，搜索LINE42→1/1，截图terminal-search-autoscroll-line42-1080.png 121651B sha0f3d0f00…显示LINE20–57且LINE42居中高亮。恢复Gboard/ADBKeyboard卸载/APK删→ui-smoke18 PASS；无app代码168单测/assemble/lint；ROLE-AUDIT183/175/8。极端折行精度仍未验。
+
 ## v0.654.0 — 2026-12-24
 
 - 终端搜索导航：计数改当前/总数，上一处/下一处箭头Role.Button带contentDescription，模循环；当前匹配高亮α.68其余α.32；按行号估算自动滚动到匹配视口中线，搜索有query时不自动滚底。真机cdef 1/2→2/2→1/2→2/2，截图terminal-search-next-2of2-1080.png 78703B sha45c183f2…。168单测/assemble/lint；ROLE-AUDIT183/175/8；ui-smoke18 PASS。未单独验证远离视口滚动落点。
