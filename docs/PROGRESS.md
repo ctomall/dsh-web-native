@@ -6808,3 +6808,8 @@
 ### 本轮完成
 
 - CHECKPOINT-500补v0.631.0/code632/sha f431d2cb size11985074/165测试/ROLE-AUDIT179-171-8/ui-smoke16；VT矩阵更新至v0.631并注明CHT/CBT custom stop断言。无app代码165单测/assemble/lint。README/CHANGELOG/STATUS；v0.632.0（versionCode 633）已发布：workflow run `51533488712` 成功；latest manifest 0.632.0（code 633，size 11985074，sha256 0c2c50fd…）；docs-only，165单测/assemble/lint。
+## 2026-12-24 · 第 522 轮（第 635 轮）— HTS/TBC边界补断言（v0.633.0）
+
+### 本轮完成
+
+- htsAndTbc...测试增2断言总165：CSI1g在custom6忽略→012345X；col0 ESC H忽略，a\tX默认8→a__X。仅测试/文档，无app代码165单测/assemble/lint，ROLE-AUDIT PASSED。更新TERMINAL-TAB-STOPS/README/CHANGELOG/STATUS；v0.633.0（versionCode634）bump。

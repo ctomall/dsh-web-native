@@ -189,6 +189,8 @@ class DshTerminalTextTest {
         assertEquals("12345678X", terminalPlainText("12345678\u001B[g\u001BH\u001B[1G\tX"))
         assertEquals("012345  X", terminalPlainText("012345\u001BH\u001B[1G\u001B[2IX"))
         assertEquals("012345  X", terminalPlainText("012345\u001BH\u001B[g\u001B[1G\tX"))
+        assertEquals("012345X", terminalPlainText("012345\u001BH\u001B[1g\u001B[1G\tX"))
+        assertEquals("a       X", terminalPlainText("\u001BHa\tX"))
     }
 
     @Test

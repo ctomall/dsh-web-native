@@ -40,3 +40,10 @@
   - `012345 ESC H CSI1G CSI[2I X` → `012345  X`：custom stop6 先命中（第一跳 col6），第二跳落到默认8，随后 X 写 col8（行长度补到8）。
   - `012345 ESC H CSI g CSI1G \t X` → `012345  X`：在当前 col6 执行 TBC0 只从 customTabStops 移除6，不清默认8；回col0后 tab 落默认8。
 - 验证 `nextTabStop` 同时考虑 custom+default、TBC0 分流逻辑；仅测试/文档，无 app 代码；165单测/assemble/lint通过，ROLE-AUDIT PASSED；无新截图/设备操作。安装/UI smoke16为v0.629 app未变的上一基线。
+
+## v0.633.0 第 522 轮：补 HTS col0 忽略与 TBC1 忽略断言
+
+- `htsAndTbcCustomizeTabStopsAndRisRestoresDefaults` 增2断言（总测试数仍165，全部通过）：
+  - `012345 ESC H CSI1g CSI1G \t X` → `012345X`：TBC 参数1按实现忽略，不删除 custom stop6，所以仍停在6。
+  - `ESC H a \t X` → `a       X`：在 col0 执行 HTS 不设置 stop，后续 tab 仍用默认8。
+- 仅测试/文档，无 app 代码；165单测/assemble/lint通过；ROLE-AUDIT PASSED；无新截图/设备操作（ui-smoke16沿用 app 未变基线）。
