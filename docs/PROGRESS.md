@@ -6898,3 +6898,8 @@
 ### 本轮完成
 
 - TerminalPanel新增searchOpen/searchQuery状态、标题放大镜Role.Button、底部搜索Row（BasicTextField占位、N处/无匹配、清空Role.Button）、AnnotatedString SpanStyle高亮；Regex.escape+IGNORE_CASE全文匹配。真机ADBKeyboard输入IRM→1处截图terminal-search-irm-1080.png 77033B sha61340af2…；clear按钮清空、lowercase replace→1处、zzz→无匹配、关闭再打开无field/query且内容保留。恢复Gboard/卸载ADBKeyboard/APK删；ui-smoke16 PASS(terminal-cleared)，ROLE-AUDIT181/173/8，168单测/assemble/lint。新增TERMINAL-SEARCH.md+README链接/CLICKABLE-ROLES note；v0.650.0（versionCode 651）已发布：workflow run `51596150531` 成功；latest manifest 0.650.0（code 651，size 11985074，sha256 7b5d66ef…）；168单测/assemble/lint。限制无下一处跳转/自动滚动/正则开关。
+## 2026-12-24 · 第 540 轮（第 653 轮）— 终端搜索开关进ui-smoke（v0.651.0）
+
+### 本轮完成
+
+- tools/ui-smoke.mjs在terminal后新增tap437,50→terminal-search-open检查关闭终端搜索→再tap→terminal-search-closed检查搜索终端。实跑18 PASS行/exit0(原16)。不依赖键盘输入；输入/高亮/计数/清空/无匹配仍v0.650手动真机。168单测/assemble/lint；ROLE-AUDIT181/173/8。更新TERMINAL-SEARCH/UI-SMOKE/README/CHANGELOG/STATUS；v0.651.0（versionCode652）bump。

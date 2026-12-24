@@ -17,3 +17,7 @@
 - 补 v0.639 限制：本轮重新临时 ADBKeyboard 聚焦终端输入，先试 `Clear-Host`（cmd 不识别，错误；仍保留 banner），改用 cmd `cls` → 3s 后 uiautomator 确认 `Microsoft Windows=false`、`&gt;=true`、终端/Ctrl+C/关闭终端标签均 true。
 - 保持该 terminal 被清屏状态，完整运行 `node tools\\ui-smoke.mjs` → `PASS terminal-cleared: "终端", "Ctrl+C", "关闭终端标签", "&gt;"`，其余15项同样 PASS，**16 PASS行 / exit0**。证明 v0.639 新 fallback 全流程真实通过，不只是对旧dump静态验证。
 - 随后 IME切回Gboard、disable+uninstall ADBKeyboard、删.tmp APK；再次运行 ui-smoke（仍是 cleared terminal）→ 仍 PASS terminal-cleared / UI-SMOKE PASSED / exit0；default_input_method=Gboard。无 app 代码变更；165单测/assemble/lint。
+
+## v0.651.0 第 540 轮：ui-smoke 增 terminal-search-open / closed（18 PASS）
+
+- 在 terminal 校验之后固定 tap(437,50) → PASS terminal-search-open `关闭终端搜索` → 再 tap → PASS terminal-search-closed `搜索终端`。完整运行18 PASS行/exit0（此前16）；不依赖键盘输入。文档 TERMINAL-SEARCH 同步。

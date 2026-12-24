@@ -197,6 +197,13 @@ async function main() {
     // even though the startup banner is gone. Accept its prompt instead.
     check('terminal-cleared', terminalXml, ['终端', 'Ctrl+C', '关闭终端标签', '&gt;']);
   }
+  // 8b) terminal scrollback search toggle (no text input needed)
+  tap(437, 50);
+  await sleep(800);
+  check('terminal-search-open', dump(), ['关闭终端搜索']);
+  tap(437, 50);
+  await sleep(800);
+  check('terminal-search-closed', dump(), ['搜索终端']);
   // 9) trajectory tab → tool call detail dialog (read badge)
   await restartReady();
   await waitForDump('text="OK"', 8000);

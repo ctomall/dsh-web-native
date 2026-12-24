@@ -15,3 +15,10 @@
   - 测后 Gboard 恢复、ADBKeyboard disable+uninstall、临时 APK 删除；`node tools\ui-smoke.mjs` → **16 PASS 行 / exit0**（terminal-cleared 分支，因先前真实 PTY 测试已 Clear-Host）。
 - 质量门：168 JVM 单测、assembleDebug、lintDebug 通过；ROLE-AUDIT **total=181 withRole=173 intentional=8 PASSED**（新增两个带 Role 的可点按钮）。无新单测断言（Compose UI）。
 - 限制：首版只做可见全文的匹配计数与高亮，**无上一处/下一处跳转、无自动滚动到匹配、无正则/大小写开关、无跨行重组语义**；搜索不覆盖已丢弃的控制串；文本非常大时每次 query/displayText 变更会重新扫描。它是搜索高亮视图，不是完整终端搜索器。
+
+## v0.651.0 第 540 轮：终端搜索开关纳入 ui-smoke（自动回归）
+
+- `tools/ui-smoke.mjs` 在现有 terminal-cleared/banner 校验后新增两步（不需要文本输入）：
+  - 固定点 tap(437,50) 打开搜索 → `check('terminal-search-open', dump(), ['关闭终端搜索'])` PASS。
+  - 再 tap(437,50) 关闭 → `check('terminal-search-closed', dump(), ['搜索终端'])` PASS。
+- 当前完整 `node tools\ui-smoke.mjs` 输出 **18 PASS 行 / exit0 / UI-SMOKE PASSED**（新增terminal-search-open/closed；此前16行）。终端此次仍清屏走 terminal-cleared；不依赖ADBKeyboard/Gboard。空query placeholder UIAutomator未暴露，因此smoke只断言箭头toggle；输入/计数/无匹配/清空仍为v0.650手动真机验证。
