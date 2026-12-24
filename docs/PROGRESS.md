@@ -6862,4 +6862,4 @@
 
 ### 本轮完成
 
-- terminalPlainText添加工号反引号HPA，同G默认1/columns clamp。新hpaBacktickAliasSetsAbsoluteColumn总166→167：abXdef/Xbcdef/abc X。167单测/assemble/lint，ROLE-AUDIT179/171/8，安装重启ui-smoke16 PASS。更新TERMINAL-HPR-VPR/VT-MATRIX/README/CHANGELOG/STATUS；v0.643.0（versionCode644）bump。
+- terminalPlainText添加工号反引号HPA，同G默认1/columns clamp。新hpaBacktickAliasSetsAbsoluteColumn总166→167：abXdef/Xbcdef/abc X。167单测/assemble/lint，ROLE-AUDIT179/171/8，安装重启ui-smoke16 PASS。更新TERMINAL-HPR-VPR/VT-MATRIX/README/CHANGELOG/STATUS；v0.643.0（versionCode 644）已发布：workflow run `51585191170` 成功；latest manifest 0.643.0（code 644，size 11985078，sha256 6020beb3…）；167单测/assemble/lint。
