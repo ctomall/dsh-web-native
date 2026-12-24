@@ -6907,4 +6907,4 @@
 
 ### 本轮完成
 
-- Timeline gap-tools note更新至v0.651（终端搜索实现、真实截图、smoke18；仍缺导航/正则开关/独立卡）；CHECKPOINT补最新v0.651/code652/sha e3421d86/168测试/181-173-8/ui18。无app代码168单测/assemble/lint；README/CHANGELOG/STATUS；v0.652.0（versionCode653）docs-only bump。
+- Timeline gap-tools note更新至v0.651（终端搜索实现、真实截图、smoke18；仍缺导航/正则开关/独立卡）；CHECKPOINT补最新v0.651/code652/sha e3421d86/168测试/181-173-8/ui18。无app代码168单测/assemble/lint；README/CHANGELOG/STATUS；v0.652.0（versionCode 653）已发布：workflow run `51598536854` 成功；latest manifest 0.652.0（code 653，size 11985078，sha256 059c216b…）；docs-only，168单测/assemble/lint。
