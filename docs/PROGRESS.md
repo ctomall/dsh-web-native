@@ -6697,4 +6697,4 @@
 
 ### 本轮完成
 
-- 两页TIFF probe红/绿12576B打开翻2/2；关闭tab clickable[385,83][511,192]中心448,137→列表；重开250,618→第1/2 desc/meta/按钮，证fileTiffPages-closing生效。清理probe脚本重启ui-smoke16 PASS；156单测/assemble/lint；ROLE-AUDIT179/171/8。无app代码；更新TIFF-MULTIPAGE/README/CHANGELOG/STATUS；v0.610.0（versionCode611）docs-only bump。
+- 两页TIFF probe红/绿12576B打开翻2/2；关闭tab clickable[385,83][511,192]中心448,137→列表；重开250,618→第1/2 desc/meta/按钮，证fileTiffPages-closing生效。清理probe脚本重启ui-smoke16 PASS；156单测/assemble/lint；ROLE-AUDIT179/171/8。无app代码；更新TIFF-MULTIPAGE/README/CHANGELOG/STATUS；v0.610.0（versionCode 611）已发布：workflow run `51505271208` 成功；latest manifest 0.610.0（code 611，size 11985074，sha256 2a0593db…）；docs-only，156单测/assemble/lint。
