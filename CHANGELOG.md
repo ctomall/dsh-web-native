@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.644.0 — 2026-12-24
+
+- HPR/HPA/VPR真机PTY验收（docs-only+截图）：abc ESC[2a→abc__X|HPR；abcdef ESC[3`→abXdef|HPA；a\nb\nc ESC[2e→a\nb\nc\n\n_X|VPR。截图terminal-hpr-hpa-real-1080.png 68034B sha5c942d1e…、terminal-vpr-real-1080.png 64611B sha1f2f4262…。恢复Gboard/卸载ADBKeyboard/tmpAPK删，清屏终端ui-smoke16 PASS；无app代码167单测/assemble/lint。
+
 ## v0.643.0 — 2026-12-24
 
 - 终端HPA：CSI反引号水平绝对定位同CSI G，默认col1，超宽夹columns-1。新hpaBacktickAliasSetsAbsoluteColumn总166→167（abXdef/Xbcdef/abc X）。167单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS；仅JVM。更新TERMINAL-HPR-VPR/VT矩阵/README/CHANGELOG/STATUS。

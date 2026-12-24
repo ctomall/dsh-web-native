@@ -6863,3 +6863,8 @@
 ### 本轮完成
 
 - terminalPlainText添加工号反引号HPA，同G默认1/columns clamp。新hpaBacktickAliasSetsAbsoluteColumn总166→167：abXdef/Xbcdef/abc X。167单测/assemble/lint，ROLE-AUDIT179/171/8，安装重启ui-smoke16 PASS。更新TERMINAL-HPR-VPR/VT-MATRIX/README/CHANGELOG/STATUS；v0.643.0（versionCode 644）已发布：workflow run `51585191170` 成功；latest manifest 0.643.0（code 644，size 11985078，sha256 6020beb3…）；167单测/assemble/lint。
+## 2026-12-24 · 第 533 轮（第 646 轮）— HPR/HPA/VPR真实PTY验证（v0.644.0 docs-only+截图）
+
+### 本轮完成
+
+- 临时ADBKeyboard→encoded PowerShell→cmd PTY：abc 2a→abc__X|HPR；abcdef 3`→abXdef|HPA；a\nb\nc 2e→a\nb\nc\n\n_X|VPR。截图2张 sha5c942d1e/1f2f4262。恢复Gboard/ADBKeyboard卸载/APK删；清屏终端ui-smoke16 PASS。167单测/assemble/lint。更新HPR-VPR/VT-MATRIX/REAL-PTY-VERIFICATION/CHECKPOINT/README/CHANGELOG/STATUS；v0.644.0（versionCode645）docs-only bump。

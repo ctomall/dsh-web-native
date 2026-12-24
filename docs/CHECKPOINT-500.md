@@ -131,3 +131,7 @@
 
 - Timeline `gap-terminal-vt-remaining`/`gap-terminal`/`accept-screens` notes滚到 v0.640：真实PTY已验证 REP/HTS+CHT/OSC/DCS/默认CHT/CBT/TBC清默认/RIS/TBC3清空/HTS-after-clear（6张截图），C1仅JVM；ui-smoke终端Clear-Host fallback经真实cls后16 PASS。
 - 最近发布 v0.640.0 / code641 / size11985074 / sha81e225435f1fc0b81714b1329270ed523ed86b588091c86cfa40a2643ca29ba1；165测试，ROLE-AUDIT179/171/8，ui-smoke16。
+
+## 第 533 轮补记（v0.644.0）
+
+- HPR/HPA/VPR 真机验证：abc 2a→abc__X|HPR；abcdef 3`→abXdef|HPA；a\nb\nc 2e→a\nb\nc\n\n_X|VPR。截图 terminal-hpr-hpa-real-1080.png（68034B sha5c942d1e…）、terminal-vpr-real-1080.png（64611B sha1f2f4262…）。恢复Gboard/卸载ADBKeyboard/删APK；清屏终端ui-smoke16 PASS。无app代码167单测。

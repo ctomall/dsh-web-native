@@ -46,3 +46,8 @@ $b64 = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($cmd))
 - 删除 `.tmp\ADBKeyboard.apk`
 - keyevent Back 隐藏键盘；关闭清屏旧终端；force-stop/start app；`node tools\ui-smoke.mjs` 确认 16 PASS。
 - 本轮确认默认 IME 已是 Gboard，运行ADBKeyboard已卸载。
+
+## v0.644 新增真机结果
+
+- HPR/HPA：`docs/reference/android-screens/terminal-hpr-hpa-real-1080.png`（68034B，sha256 5c942d1e…）显示 `abc  X|HPR`、`abXdef|HPA`。
+- VPR：`terminal-vpr-real-1080.png`（64611B，sha256 1f2f4262…）显示 `a\nb\nc\n\n X|VPR`。
