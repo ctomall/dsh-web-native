@@ -6782,4 +6782,4 @@
 
 ### 本轮完成
 
-- TERMINAL-VT-MATRIX标题改截至v0.626/164测试，补v0.617孤立ST、0.618 NUL/DEL、0.619 ISO controls、0.620 RIS清lastPrinted、0.625未知ESC、0.626截断ESC/CSI。无app代码164单测/assemble/lint。README/CHANGELOG/STATUS；v0.627.0（versionCode628）docs-only bump。
+- TERMINAL-VT-MATRIX标题改截至v0.626/164测试，补v0.617孤立ST、0.618 NUL/DEL、0.619 ISO controls、0.620 RIS清lastPrinted、0.625未知ESC、0.626截断ESC/CSI。无app代码164单测/assemble/lint。README/CHANGELOG/STATUS；v0.627.0（versionCode 628）已发布：workflow run `51527458159` 成功；latest manifest 0.627.0（code 628，size 11985078，sha256 83900e67…）；docs-only，164单测/assemble/lint。
