@@ -6757,4 +6757,4 @@
 
 ### 本轮完成
 
-- 打开右栏附着现有cmd终端，输入EditText[58,2272][864,2398]聚焦；adb input text echo%shi后text为空，Gboard唯一IME/mInputShown=true；未发送命令，force-stop重启恢复。CHECKPOINT-500记录不能归因app、真实PTY REP/C1等仍仅JVM；后续ADBKeyboard/instrumentation/Host RPC。无app代码163单测/assemble/lint；README/CHANGELOG/STATUS；v0.622.0（versionCode623）docs-only bump。
+- 打开右栏附着现有cmd终端，输入EditText[58,2272][864,2398]聚焦；adb input text echo%shi后text为空，Gboard唯一IME/mInputShown=true；未发送命令，force-stop重启恢复。CHECKPOINT-500记录不能归因app、真实PTY REP/C1等仍仅JVM；后续ADBKeyboard/instrumentation/Host RPC。无app代码163单测/assemble/lint；README/CHANGELOG/STATUS；v0.622.0（versionCode 623）已发布：workflow run `51519684350` 成功；latest manifest 0.622.0（code 623，size 11985074，sha256 99bce464…）；docs-only，163单测/assemble/lint。
