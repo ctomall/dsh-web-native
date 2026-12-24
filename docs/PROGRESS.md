@@ -6762,4 +6762,4 @@
 
 ### 本轮完成
 
-- gradlew clean testDebugUnitTest assembleDebug lintDebug BUILD SUCCESSFUL5s，54tasks/26exec/28cache，tests=163；安装clean APK重启ui-smoke16 PASS。CHECKPOINT-500补记；README/CHANGELOG/STATUS；v0.623.0（versionCode624）docs-only bump。
+- gradlew clean testDebugUnitTest assembleDebug lintDebug BUILD SUCCESSFUL5s，54tasks/26exec/28cache，tests=163；安装clean APK重启ui-smoke16 PASS。CHECKPOINT-500补记；README/CHANGELOG/STATUS；v0.623.0（versionCode 624）已发布：workflow run `51521006341` 成功；latest manifest 0.623.0（code 624，size 11985078，sha256 5b5d565e…）；docs-only，163单测/assemble/lint。
