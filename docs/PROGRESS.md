@@ -6994,3 +6994,8 @@
 ### 本轮完成
 
 - CHECKPOINT补最新v0.668/code669/sha793e75d0…/173测试/185-177-8/ui22与真机XLSX探针截图、probe已删除。无app代码173单测/assemble/lint；README/CHANGELOG/STATUS；v0.669.0（versionCode 670）已发布：workflow run `51627575464` 成功；latest manifest 0.669.0（code 670，size 11985078，sha256 d912a180…）；docs-only，173单测/assemble/lint。
+## 2026-12-25 · 第 559 轮（第 672 轮）— XLSX更多货币与引号/转义货币位置（v0.670.0）
+
+### 本轮完成
+
+- 新增XLSX_CURRENCY_CHARS扩展符号；xlsxCurrencySymbol扫描排除quoted/escaped；quoted/escaped货币不做自动货币而进前后缀保持位置。中间section.indexOf(symbol)改动致4测试失败，改回pattern并排除检测后通过。新recognizesAdditionalCommonCurrencySymbolsWithoutDuplicatingQuotedOnes总173→174（₫前缀、฿后缀、₱、quoted₫前缀、quoted₴后缀）。174单测/assemble/lint；ui-smoke22 PASS；ROLE-AUDIT185/177/8。更新XLSX-NUMBER-FORMATS/README/CHANGELOG/STATUS；v0.670.0（versionCode671）bump。仅JVM。

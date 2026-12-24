@@ -144,3 +144,16 @@
   - escapedneg `(1,234.50)`；unitkg `1234.50 kg`；prefixusd `USD 1234.50`；escapedpct `0.3%`；escapedzero `1.20`。
 - 以上与JVM期望全部一致；验证v0.660–666修复已进入真机预览（不再仅JVM）。截图查看中文标题/工作表明细完整可见。
 - 测后删除 workspace 根 `numfmt-probe.xlsx`（不提交）；`node tools\\ui-smoke.mjs` → 22 PASS行/exit0。无app代码变更；173单测/assemble/lint；ROLE-AUDIT185/177/8。
+
+## v0.670.0 第 559 轮：更多常见货币符号；引号/转义货币符号按字面量位置保留，不再强行前缀
+
+- 新增 `XLSX_CURRENCY_CHARS` 常量，并在原 `$€£¥￥₹₽₩` 基础上加入 `₫₱₴₦฿₺₸₵₿₪₡₲`（越南盾、比索、格里夫纳、奈拉、泰铢、里拉、坚戈、塞地、比特币、谢克尔、科朗、瓜拉尼等）。
+- 原逻辑：quoted currency 被过滤器删掉，再由 `xlsxCurrencySymbol(section)` 自动放在数字前，导致 `0.00" ₴"` 变成前缀甚至多余空格。本轮重构：
+  - `xlsxCurrencySymbol(section)` 扫描原始section，跳过双引号内、反斜杠转义和 `_x`/`*x` 的字符；只有未引用/未转义货币符号才参与自动货币前置/后置判断（判断仍用 cleaned `pattern.indexOf(symbol)` 的位置）。
+  - `xlsxQuotedNumberLiterals` 不再过滤货币字符：引号内/反斜杠转义的货币符号按 prefix/suffix 的原始位置保留（例如 `0.00" ₴"` → suffix `" ₴"`；`"$"#,##0.00` → prefix `$`）。无引用的 `₫#,##0.00` / `#,##0.00 ฿` 仍走货币自动放置。
+- 中间尝试直接改用原始 section.indexOf(symbol) 判断位置导致 `[Red]`/引号偏移误判、4个已有测试失败；改为上述“扫描时排除引用/转义符号”后全部通过（调试 println 已移除）。
+- 新测试 `recognizesAdditionalCommonCurrencySymbolsWithoutDuplicatingQuotedOnes`（总 **173→174**）：
+  - 未引用前缀 `₫#,##0.00` → `₫1,234.50`；未引用后缀 `#,##0.00 ฿` → `1,234.50 ฿`；`₱#,##0` → `₱1,234`；
+  - 引号前缀 `"₫"#,##0.00` → `₫1,234.50`（只一次）；
+  - 引号后缀 `0.00" ₴"` → `1234.50 ₴`（不变成前缀，不留多余空格）。
+- 174单测、assembleDebug、lintDebug通过；安装新build→重启→ui-smoke22 PASS行/exit0；ROLE-AUDIT185/177/8。仅JVM，无新真机XLSX截图；新增符号未逐一出图验证。

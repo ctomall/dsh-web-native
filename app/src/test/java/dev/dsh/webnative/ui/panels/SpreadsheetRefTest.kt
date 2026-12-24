@@ -275,6 +275,15 @@ class SpreadsheetRefTest {
     }
 
     @Test
+    fun recognizesAdditionalCommonCurrencySymbolsWithoutDuplicatingQuotedOnes() {
+        assertEquals("₫1,234.50", xlsxFormatStyledNumber("1234.5", "₫#,##0.00"))
+        assertEquals("1,234.50 ฿", xlsxFormatStyledNumber("1234.5", "#,##0.00 ฿"))
+        assertEquals("₱1,234", xlsxFormatStyledNumber("1234", "₱#,##0"))
+        assertEquals("₫1,234.50", xlsxFormatStyledNumber("1234.5", "\"₫\"#,##0.00"))
+        assertEquals("1234.50 ₴", xlsxFormatStyledNumber("1234.5", "0.00\" ₴\""))
+    }
+
+    @Test
     fun formatsMixedAndImproperFractionNumberStyles() {
         assertEquals("1/2", xlsxFormatStyledNumber("0.5", "# ?/?"))
         assertEquals("1 1/2", xlsxFormatStyledNumber("1.5", "# ?/?"))

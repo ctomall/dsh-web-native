@@ -383,8 +383,31 @@ internal fun formatOdsPercentageFallback(value: String): String {
     return if (pct.scale() < 0) "${pct.setScale(0).toPlainString()}%" else "${pct.toPlainString()}%"
 }
 
-private fun xlsxCurrencySymbol(section: String): String? =
-    section.firstOrNull { it in "$€£¥￥₹₽₩" }?.toString()
+private const val XLSX_CURRENCY_CHARS = "$€£¥￥₹₽₩₫₱₴₦฿₺₸₵₿₪₡₲"
+
+private fun xlsxCurrencySymbol(section: String): String? {
+    var i = 0
+    var quoted = false
+    while (i < section.length) {
+        val ch = section[i]
+        if (ch == '"') {
+            quoted = !quoted
+            i++
+            continue
+        }
+        if (quoted) {
+            i++
+            continue
+        }
+        if (ch == '\\' || ch == '_' || ch == '*') {
+            i += 2
+            continue
+        }
+        if (ch in XLSX_CURRENCY_CHARS) return ch.toString()
+        i++
+    }
+    return null
+}
 
 /**
  * Apply simple positive-number spreadsheet formats: percent, thousands/decimal
@@ -457,7 +480,7 @@ private fun xlsxQuotedNumberLiterals(section: String): Pair<String, String> {
             ch == '"' -> {
                 val end = section.indexOf('"', i + 1)
                 val raw = if (end < 0) section.substring(i + 1) else section.substring(i + 1, end)
-                val literal = raw.filterNot { it in "$€£¥￥₹₽₩" }
+                val literal = raw
                 if (literal.isNotEmpty()) {
                     if (seenPlaceholder) suffix.append(literal) else prefix.append(literal)
                 }
@@ -468,11 +491,7 @@ private fun xlsxQuotedNumberLiterals(section: String): Pair<String, String> {
                 i++
             }
             ch == '\\' -> {
-                val literal = if (i + 1 < section.length) {
-                    section[i + 1].toString().filterNot { it in "$€£¥￥₹₽₩" }
-                } else {
-                    ""
-                }
+                val literal = if (i + 1 < section.length) section[i + 1].toString() else ""
                 if (literal.isNotEmpty()) {
                     if (seenPlaceholder) suffix.append(literal) else prefix.append(literal)
                 }
