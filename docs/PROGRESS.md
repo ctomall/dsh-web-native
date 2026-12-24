@@ -6597,3 +6597,8 @@
 
 - AutomationContent 4组12项选项从Role.Button clickable改为selectable(selected=…,enabled=!createBusy,Role.RadioButton)：createEvery预设4项+扩展3项、createTimeZone3项、createToCurrent2项。
 - 真机新建表单：默认每小时checked=true[162,1248][311,1374]；点daily中心430,1310→checked移[327,1169][536,1295]；时区默认上海true，点东京354,1480→Tokyo true[291,1423][417,1549]；目标新会话true。强制force-stop放弃Dialog未提交；重启ui-smoke16 PASS；147单测/assemble/lint；ROLE-AUDIT PASS。更新AUTOMATION-SEMANTICS/README/CHANGELOG；v0.591.0（versionCode 592）已发布：workflow run `51477540526` 成功；latest manifest 0.591.0（code 592，size 11968690，sha256 071034a4…）；bump。
+## 2026-12-24 · 第 481 轮（第 594 轮）— STATUS同步到v0.591（v0.592.0 docs-only）
+
+### 本轮完成
+
+- STATUS范围v0.480–v0.591，新增状态实切/映射修正摘要：v0.586 isError gate+总147测试；v0.587自动筛选selected+轨迹checkbox；v0.588显式contentDesc拆节点实验回滚未发布；v0.589终端filter selected；v0.590文件多tab selected移动；v0.591自动化新建RadioButton checked移动。无app代码，147单测/assemble/lint；README/CHANGELOG；v0.592.0（versionCode593）docs-only bump。

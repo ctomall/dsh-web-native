@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.592.0 — 2026-12-24
+
+- 文档同步：STATUS范围v0.480–v0.591，增v0.586 isError gate/147测试、v0.587–591 selected/checked真机实切和RadioButton新建选项摘要；README当前版本/入口同步；无app代码，147单测/lint。
+
 ## v0.591.0 — 2026-12-24
 
 - 自动化新建表单单选语义：4组共12项（频率预设4、频率扩展3、时区3、目标会话2）从clickable(Role.Button)改selectable(selected=…,enabled=!createBusy,Role.RadioButton)。真机x：默认每小时checkable checked=true[162,1248][311,1374]，点daily(430,1310)后checked移[327,1169][536,1295]；时区上海checked true，点东京354,1480后Tokyo checked true[291,1423][417,1549]；目标新会话默认true。新Dialog强制放弃未提交，重启ui-smoke16 PASS；147单测/lint；ROLE-AUDIT PASS。
