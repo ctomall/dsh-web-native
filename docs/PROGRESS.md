@@ -6958,4 +6958,4 @@
 
 ### 本轮完成
 
-- 尝试修复xlsxCleanNumberPattern；首次patch误中日期字母清洗function，编译报section/out unresolved，已恢复该函数并只改数字清洗器。反斜杠保留下一字符字面量，_/*继续跳过。新formatsEscapedLiteralParenthesesInCustomNumberPattern总169→170：普通/带[Red]负括号格式→(1,234.50)、正→1,234.50。170单测/assemble/lint；安装重启ui-smoke22 PASS；ROLE-AUDIT185/177/8。更新XLSX-NUMBER-FORMATS/README/CHANGELOG/STATUS；v0.662.0（versionCode663）bump。仅JVM。
+- 尝试修复xlsxCleanNumberPattern；首次patch误中日期字母清洗function，编译报section/out unresolved，已恢复该函数并只改数字清洗器。反斜杠保留下一字符字面量，_/*继续跳过。新formatsEscapedLiteralParenthesesInCustomNumberPattern总169→170：普通/带[Red]负括号格式→(1,234.50)、正→1,234.50。170单测/assemble/lint；安装重启ui-smoke22 PASS；ROLE-AUDIT185/177/8。更新XLSX-NUMBER-FORMATS/README/CHANGELOG/STATUS；v0.662.0（versionCode 663）已发布：workflow run `51615968314` 成功；latest manifest 0.662.0（code 663，size 11985078，sha256 8d1b9f5a…）；170单测/assemble/lint。仅JVM。
