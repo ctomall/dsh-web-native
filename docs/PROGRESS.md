@@ -6832,4 +6832,4 @@
 
 ### 本轮完成
 
-- 新增docs/REAL-PTY-VERIFICATION.md：ADBKeyboard安装/切换/ADB_INPUT_B64/encoded PowerShell步骤；截图输出；C1限制；清理清单。README链接/CHECKPOINT补记。无app代码165单测/assemble/lint；v0.637.0（versionCode638）docs-only bump。
+- 新增docs/REAL-PTY-VERIFICATION.md：ADBKeyboard安装/切换/ADB_INPUT_B64/encoded PowerShell步骤；截图输出；C1限制；清理清单。README链接/CHECKPOINT补记。无app代码165单测/assemble/lint；v0.637.0（versionCode 638）已发布：workflow run `51576551090` 成功；latest manifest 0.637.0（code 638，size 11985078，sha256 3677e91c…）；docs-only，165单测/assemble/lint。
