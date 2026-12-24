@@ -6649,4 +6649,4 @@
 
 ### 本轮完成
 
-- TiffCompressionTest.countsThreePageChainAndStopsAtBackEdge总151→152：复制IFD block两次到尾部patch next成3页链→pageCount3/pageIndex2返回3；third next回second back-edge→仍3不挂且pixels同single。仅测试/文档，无app代码；152单测/assemble/lint；ROLE-AUDIT PASS。更新TIFF-MULTIPAGE/README/CHANGELOG/STATUS；v0.601.0（versionCode602）bump。
+- TiffCompressionTest.countsThreePageChainAndStopsAtBackEdge总151→152：复制IFD block两次到尾部patch next成3页链→pageCount3/pageIndex2返回3；third next回second back-edge→仍3不挂且pixels同single。仅测试/文档，无app代码；152单测/assemble/lint；ROLE-AUDIT PASS。更新TIFF-MULTIPAGE/README/CHANGELOG/STATUS；v0.601.0（versionCode 602）已发布：workflow run `51491663851` 成功；latest manifest 0.601.0（code 602，size 11968690，sha256 efcb3027…）；bump。
