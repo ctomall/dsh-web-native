@@ -6580,3 +6580,8 @@
 ### 本轮完成
 
 - 尝试给 Automation/RightSidebar selectable tab 和 Trajectory toggleable 追加semantics{contentDescription=label}；先后尝试selectable→semantics与semantics→selectable两顺序，编译安装dump发现selected=true父desc为空，且新增独立desc View selected=false clickable=false（未合并）。未发布；git checkout回滚3文件dirty0，重编译安装ui-smoke16 PASS。147单测/assemble/lint。记录SELECTED-STATE-SEMANTICS/README/CHANGELOG；v0.588.0（versionCode 589）已发布：workflow run `51472251303` 成功；latest manifest 0.588.0（code 589，size 11968694，sha256 a8d7ae94…）；docs-only，147单测/assemble/lint。
+## 2026-12-24 · 第 478 轮（第 591 轮）— 右栏终端筛选selected实切验收（v0.589.0 docs-only）
+
+### 本轮完成
+
+- Host在线重启app→右栏默认selected=true[74,1330][200,1443]覆盖全部1；点已结束0(466,1390)→selected移[388,1330][544,1443]覆盖已结束文本[409,1372][523,1414]；恢复全部点137,1390→force-stop重启ui-smoke16 PASS。147单测/assemble/lint；ROLE-AUDIT PASS；无app代码。文件预览多tab与TalkBack仍未验证。更新SELECTED-STATE-SEMANTICS/README/CHANGELOG；v0.589.0 docs-only（versionCode590）bump。

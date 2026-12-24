@@ -29,3 +29,10 @@
 - 两种 modifier 顺序都试了（`selectable(...).semantics{contentDescription}` 与 `.semantics{...}.selectable(...)`，并重编译/安装）：uiautomator 中 `selected=true` 父节点仍然 `desc=[]`，另出现一个独立 `android.view.View desc=[已开启/已暂停/全部] selected=false clickable=false` 子节点（bounds 比 parent 稍小），即显式名字没有合到可选择节点上，反而多了独立节点；对 TalkBack 是否更差未经测试，不冒进。
 - 处理：**未发布该改动**；`git checkout --` 回滚 AutomationContent.kt / RightSidebarContent.kt / TrajectoryContent.kt 三文件，`dirty=0`；重新编译（147单测/assembleDebug/lintDebug通过）、重装 build、force-stop 重启，`node tools\\ui-smoke.mjs`→16 PASS行/exit0。当前发布代码仍为 v0.587.0 的行为（selectable/toggleable with Role 但没有额外 contentDescription）。
 - 结论/限制：Compose/UIAutomation 实际节点如何合并名字还需专门无障碍调研；不能简单在链上追加 semantics。此次为无 app 代码变更的负向证据；未做 TalkBack 验证，现存 tab 的可读名称仍依赖子 Text 与父状态节点，可能朗读不理想。
+
+## v0.589.0 第 478 轮：右栏终端状态筛选 selected 实切验证（补上 v0.587 未测项）
+
+- 环境：Host 53999（pid36988）、emulator-5556 在线；重启 app 后点右上打开右侧边栏，运行中1 / 已结束0，默认 filter selected 节点 `selected=true` bounds `[74,1330][200,1443]`（覆盖全部1的文本 `[95,1372][179,1414]`）。
+- 点「已结束 0」文本中心 `466,1390`→1s 后 dump：`selected=true` 节点移到 `[388,1330][544,1443]`，覆盖已结束文本 `[409,1372][523,1414]`；运行中等其它 label 的 selected 仍 false。证明 `selectable(selected = terminalFilter == index)` 真机随筛选动态更新。
+- 恢复点「全部 1」中心 `137,1390` 后 force-stop 重启 app；`node tools\\ui-smoke.mjs`→16 PASS行/exit0；147单测/assemble/lint不变（无 app 代码变更）；ROLE-AUDIT仍 PASS。
+- 仍未实切：文件预览多 tab（需要打开多个文件）和 TalkBack 朗读；本字段不验证 contentDescription（v0.588 的尝试已回滚，未发布）。
