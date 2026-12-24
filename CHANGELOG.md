@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.626.0 — 2026-12-24
+
+- 截断ESC/CSI尾字节清理：通用ESC fallback对末尾孤立ESC仅消费ESC；ESC[无合法final（前面CSI已continue）吞到末尾；中间字节到末尾也吞完。原unknownEscapeSequences测试增ab ESC#→ab与ab ESC[12→ab断言，总164不变。164单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS；仅JVM。
+
 ## v0.625.0 — 2026-12-24
 
 - 终端未知ESC消费：已知ESC/CSI分支后增加通用回退，跳过中间0x20–2F到final0x30–7E并消费，未知ESC H/Z/ESC#8不再泄漏final字节；仅忽略不实现功能。新unknownEscapeSequencesAreConsumedWithoutLeakingFinalByte总163→164（Z/H/#8/末尾ESC→abcd/abcd/abcd/ab）。164单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS；仅JVM。

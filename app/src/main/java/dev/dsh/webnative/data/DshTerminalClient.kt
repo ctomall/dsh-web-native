@@ -507,10 +507,22 @@ fun terminalPlainText(raw: String, columns: Int = 0): String {
                 continue
             }
         }
-        if (ch == '\u001B' && i + 1 < cleaned.length) {
+        if (ch == '\u001B') {
+            if (i + 1 >= cleaned.length) {
+                i += 1
+                continue
+            }
+            if (cleaned[i + 1] == '[') {
+                i = cleaned.length
+                continue
+            }
             var j = i + 1
             while (j < cleaned.length && cleaned[j] in '\u0020'..'\u002F') j++
-            i = if (j < cleaned.length && cleaned[j] in '\u0030'..'\u007E') j + 1 else i + 1
+            if (j >= cleaned.length) {
+                i = cleaned.length
+                continue
+            }
+            i = if (cleaned[j] in '\u0030'..'\u007E') j + 1 else i + 1
             continue
         }
         when (ch) {

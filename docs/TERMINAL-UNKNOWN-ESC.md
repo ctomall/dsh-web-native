@@ -13,3 +13,14 @@
   - `ab ESC`（末尾孤立）→ `ab`
 - 164单测、assembleDebug、lintDebug通过；ROLE-AUDIT179/171/8 PASSED；安装新build→restart→ui-smoke16 PASS行/exit0。仅 JVM 文本模型，无真实 PTY 截图。
 - 限制：截断/不完整 ESC 后若有中间字节仍可能泄漏其字节（只消费 ESC 本身）；未实现未知 ESC 的功能；未覆盖全部 C1/8-bit escapes。
+
+## v0.626.0 第 515 轮：截断/不完整 ESC 与 CSI 也不再泄漏尾字节
+
+- v0.625 的已知限制：未知 ESC 后只有中间字节到末尾（如 `ab ESC #`）或未拿到 final 的 CSI（如 `ab ESC [ 12`）会把剩余字节当文字打印。本轮在 fallback 中收紧：
+  - 末尾孤立 ESC → 只消费 ESC；
+  - ESC 后为 `[` 且没有合法 CSI final（合法 CSI 已在前面 `continue`）→ 吞到 `cleaned.length`；
+  - 跳过中间字节后到达末尾 → 吞到输入末尾；
+  - 找到 final（0x30–0x7E）→ 消费整个序列，否则消费 ESC 本身。
+- 在既有 `unknownEscapeSequencesAreConsumedWithoutLeakingFinalByte` 增两断言（总测试数仍164）：`ab ESC#` → `ab`；`ab ESC[12` → `ab`。原 `ESC Z/H/#8` 与末尾孤立 ESC 断言仍通过。
+- 164单测、assembleDebug、lintDebug通过；ROLE-AUDIT179/171/8 PASSED；安装新build→restart→ui-smoke16 PASS行/exit0。仅 JVM 文本模型，无真实PTY/截图。
+- 仍限制：不完整控制串到最后可能隐藏其后的全部文本（终端语义下合理）；不实现未知 ESC 功能；未覆盖全部 C1 边角。

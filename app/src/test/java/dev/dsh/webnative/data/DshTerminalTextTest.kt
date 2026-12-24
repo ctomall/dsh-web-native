@@ -279,5 +279,7 @@ class DshTerminalTextTest {
         assertEquals("abcd", terminalPlainText("ab\u001BHcd"))
         assertEquals("abcd", terminalPlainText("ab\u001B#8cd"))
         assertEquals("ab", terminalPlainText("ab\u001B"))
+        assertEquals("ab", terminalPlainText("ab\u001B#"))
+        assertEquals("ab", terminalPlainText("ab\u001B[12"))
     }
 }
