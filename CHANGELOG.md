@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.669.0 — 2026-12-24
+
+- 交接回填（docs-only）：CHECKPOINT补v0.668.0/code669/sha793e75d0…/size11985078/173测试；记录真机XLSX探针截图与临时probe已删除。无app代码173单测/assemble/lint。
+
 ## v0.668.0 — 2026-12-24
 
 - 真机XLSX格式探针（docs-only+截图）：openpyxl内置ID5/7/37/39/41/42/44+custom164–168，app预览显示$ / ($)、千分位/两位、负括号、零“-”、kg/USD前后缀、转义\%→0.3%、\0→1.20、escapedneg→(1,234.50)；截图xlsx-accounting-formats-real-1080.png178031B shacf6cdf90…。probe删除；ui-smoke22 PASS；无app代码173单测/assemble/lint；ROLE-AUDIT185/177/8。

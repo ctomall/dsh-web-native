@@ -192,3 +192,8 @@
 ## 第 557 轮补记（v0.668.0）
 
 - 真机XLSX格式探针：openpyxl生成numfmt-probe.xlsx（内置ID5/7/37/39/41/42/44+custom164–168），app预览uiautomator显示所有正负/零/货币/引号单位/转义百分号数字符合预期，截图xlsx-accounting-formats-real-1080.png 178031B sha cf6cdf90…。测后删除probe；ui-smoke22 PASS；无app代码173单测。
+
+## 第 558 轮补记（v0.669.0）
+
+- 最近发布 v0.668.0 / code669 / size11985078 / sha793e75d0324c0236df1191afe404610e6d2386fbbe343ba4e57b95a8bfcf6e8e；173单测、ROLE-AUDIT185/177/8、ui-smoke22。
+- 已做真机openpyxl探针：ID5/7/37/39/41/42/44+custom164–168→预期数值全部一致，截图xlsx-accounting-formats-real-1080.png（178031B sha cf6cdf90…）；probe删除、用户workspace根保持干净。

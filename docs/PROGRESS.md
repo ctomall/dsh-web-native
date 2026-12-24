@@ -6989,3 +6989,8 @@
 ### 本轮完成
 
 - openpyxl生成numfmt-probe.xlsx（内置ID5/7/37/39/41/42/44+custom164–168）；app文件列表滚动打开，uiautomator读取预览逐项符合预期（$1,234/($1,234)、1,234/(1,234)、1,234.50/(1,234.50)、零-、$1,234.50/($1,234.50)、escapedneg(1,234.50)、1234.50 kg、USD 1234.50、0.3%、1.20），截图xlsx-accounting-formats-real-1080.png178031B shacf6cdf90…。删除probe；ui-smoke22 PASS；无app代码173单测/assemble/lint；ROLE-AUDIT185/177/8。更新XLSX-NUMBER-FORMATS/CHECKPOINT/README/CHANGELOG/STATUS；v0.668.0（versionCode 669）已发布：workflow run `51626426295` 成功；latest manifest 0.668.0（code 669，size 11985078，sha256 793e75d0…）；docs-only+截图，173单测/assemble/lint。
+## 2026-12-25 · 第 558 轮（第 671 轮）— CHECKPOINT滚到v0.668真机XLSX探针（v0.669.0 docs-only）
+
+### 本轮完成
+
+- CHECKPOINT补最新v0.668/code669/sha793e75d0…/173测试/185-177-8/ui22与真机XLSX探针截图、probe已删除。无app代码173单测/assemble/lint；README/CHANGELOG/STATUS；v0.669.0（versionCode670）docs-only bump。
