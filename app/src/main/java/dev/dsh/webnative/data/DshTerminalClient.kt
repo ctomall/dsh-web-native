@@ -122,7 +122,7 @@ class DshTerminalClient(
 }
 
 private val TERMINAL_OSC = Regex("\u001B\\][^\u0007]*(?:\u0007|\u001B\\\\)")
-private val TERMINAL_STRING_CONTROL = Regex("\u001B[P^_X][\\s\\S]*?(?:\u0007|\u001B\\\\)")
+private val TERMINAL_STRING_CONTROL = Regex("\u001B[P^_X][\\s\\S]*?(?:\u0007|\u001B\\\\|\\z)")
 private val TERMINAL_CHARSET = Regex("\u001B[()][A-Za-z0-9]")
 private const val TERMINAL_WIDE_CONTINUATION = '\u0000'
 

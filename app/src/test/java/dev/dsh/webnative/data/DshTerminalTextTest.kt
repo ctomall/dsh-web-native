@@ -228,4 +228,13 @@ class DshTerminalTextTest {
         assertEquals("ok", terminalPlainText("ok\u001BXsos\u001B\\"))
         assertEquals("ok", terminalPlainText("ok\u0090data\u009C"))
     }
+
+    @Test
+    fun unterminatedControlStringsAreDiscardedThroughEndOfInput() {
+        assertEquals("before", terminalPlainText("before\u001BPpayload"))
+        assertEquals("before", terminalPlainText("before\u001B_unterminated\nnext"))
+        assertEquals("before", terminalPlainText("before\u001B^private"))
+        assertEquals("before", terminalPlainText("before\u001BXsos"))
+        assertEquals("before", terminalPlainText("before\u0090payload"))
+    }
 }

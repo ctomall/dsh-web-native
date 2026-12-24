@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.614.0 — 2026-12-24
+
+- 未终止控制串：TERMINAL_STRING_CONTROL regex终止分支增\z，DCS/SOS/PM/APC未终止时也非贪婪吞到输入末尾（正常BEL/ST仍早停）。新unterminatedControlStringsAreDiscardedThroughEndOfInput总157→158五断言（跨换行/C1 DCS）。158单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS；仅JVM无PTY。
+
 ## v0.613.0 — 2026-12-24
 
 - 终端控制字符串：terminalPlainText新增TERMINAL_STRING_CONTROL非贪婪清除ESC P(DCS)/ESC X(SOS)/ESC ^(PM)/ESC _(APC)到BEL/ST；C1新增0x90→ESC P、0x98→ESC X、0x9E→ESC ^、0x9F→ESC _。新增stripsDcsApcPmAndSosControlStrings总156→157（DCS、APC/PM/SOS及C1 DCS+ST→ok）。157单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS；未终止序列仍未处理/无真实PTY。

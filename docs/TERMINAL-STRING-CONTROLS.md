@@ -11,3 +11,14 @@
   - `ok \u0090data\u009C` → `ok`（C1 DCS/ST 映射后清除）
 - 157 单测、assembleDebug、lintDebug 通过；ROLE-AUDIT 仍179/171/8 PASSED；安装新 build→restart→ui-smoke16 PASS行/exit0。
 - 限制：仅识别以 BEL 或 ST 终止的序列；未终止的 DCS/APC/etc 不被 regex 消费，可能继续显示/影响文本；只验证 JVM 模型，无真实 PTY/设备 ANSI 截图；未扩展 C1 的其他控制。
+
+## v0.614.0 第 503 轮：未终止的 DCS/SOS/PM/APC 也吞到输入结束
+
+- 修补 v0.613 的显式限制：原 `TERMINAL_STRING_CONTROL` 必须有 BEL 或 ST 结束符才匹配；未终止序列会留下 ESC/负载。
+- 正则终止分支加 `\z`（绝对输入结束）：`(?:\u0007|\u001B\\|\\z)`，仍非贪婪；有正常终止时在第一个 BEL/ST停，无终止则吞到末尾。C1 映射在清理前照旧。
+- 新测试 `DshTerminalTextTest.unterminatedControlStringsAreDiscardedThroughEndOfInput`（总 **157→158**）：
+  - `before ESC P payload` → `before`
+  - `before ESC_ unterminated\nnext` → `before`（跨换行至输入结束）
+  - `before ESC^ private` / `before ESCX sos` / `before \u0090payload` → `before`
+- 158单测、assembleDebug、lintDebug通过；ROLE-AUDIT仍179/171/8 PASSED；安装新build→restart→ui-smoke16 PASS行/exit0。仅 JVM 验证，无真实 PTY/截图。
+- 仍限制：这不代表支持 DCS 协议内容（只丢弃）；未处理其他 C1；OSC regex 行为未改；应用后整段文本到末尾都被视为控制字符串字节而隐藏，符合终端未终止字符串语义但可能影响异常输入。

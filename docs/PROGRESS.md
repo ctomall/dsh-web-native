@@ -6713,3 +6713,8 @@
 ### 本轮完成
 
 - DshTerminalClient新增TERMINAL_STRING_CONTROL regex 清ESC P/X/^/_…BEL/ST；C1 maps0x90/98/9E/9F→ESC P/X/^/_。新增stripsDcsApcPmAndSosControlStrings总156→157五断言（DCS带+q544e、APC/PM/SOS、C1 DCS data C1ST）。157单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS。新增TERMINAL-STRING-CONTROLS.md+README链接；v0.613.0（versionCode 614）已发布：workflow run `51508939683` 成功；latest manifest 0.613.0（code 614，size 11985074，sha256 2bc26d31…）；未终止序列未处理/无真实PTY。
+## 2026-12-24 · 第 503 轮（第 616 轮）— 未终止DCS等吞到输入末尾（v0.614.0）
+
+### 本轮完成
+
+- TERMINAL_STRING_CONTROL regex终止分支增\z；未终止DCS/SOS/PM/APC也非贪婪到输入末尾。新增unterminatedControlStringsAreDiscardedThroughEndOfInput总157→158：DCS payload、APC跨换行、PM、SOS、C1 DCS未终止→before。158单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS。更新TERMINAL-STRING-CONTROLS/README/CHANGELOG/STATUS；v0.614.0（versionCode615）bump。
