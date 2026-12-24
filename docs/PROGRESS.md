@@ -6892,4 +6892,4 @@
 
 ### 本轮完成
 
-- Timeline 3个leaf notes滚到v0.648/168tests：新增HPR/VPR/HPA/IRM与9张真实PTY截图；CHECKPOINT补记。无app代码168单测/assemble/lint；README/CHANGELOG/STATUS；v0.649.0（versionCode650）docs-only bump。
+- Timeline 3个leaf notes滚到v0.648/168tests：新增HPR/VPR/HPA/IRM与9张真实PTY截图；CHECKPOINT补记。无app代码168单测/assemble/lint；README/CHANGELOG/STATUS；v0.649.0（versionCode 650）已发布：workflow run `51593849653` 成功；latest manifest 0.649.0（code 650，size 11985078，sha256 b4db28dc…）；docs-only，168单测/assemble/lint。
