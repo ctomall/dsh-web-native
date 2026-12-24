@@ -6568,4 +6568,4 @@
 ### 本轮完成
 
 - 参考deriveAutoReviewDenial要求block.isError；修DshHistoryMapper root tool/result与PTC dispatch：isError=message/data.optBoolean并令autoReviewDenied=isError&&isAutoReviewDenied。正常isError=false带同名error不会误判。
-- AutoReviewDenialTest新增1真JSON测试requiresIsErrorFlagBeforeLocalizingStructuredDenial总146→147（root/PTC各验证）。147单测/assemble/lint；ROLE-AUDIT PASSED；安装debug重启ui-smoke16 PASS。Host auto bundle仍禁/无真实denial截图。更新AUTO-REVIEW-DENIAL/README/CHANGELOG；v0.586.0（versionCode587）bump。
+- AutoReviewDenialTest新增1真JSON测试requiresIsErrorFlagBeforeLocalizingStructuredDenial总146→147（root/PTC各验证）。147单测/assemble/lint；ROLE-AUDIT PASSED；安装debug重启ui-smoke16 PASS。Host auto bundle仍禁/无真实denial截图。更新AUTO-REVIEW-DENIAL/README/CHANGELOG；v0.586.0（versionCode 587）已发布：workflow run `51468790707` 成功；latest manifest 0.586.0（code 587，size 11968694，sha256 d5fec03a…）；bump。
