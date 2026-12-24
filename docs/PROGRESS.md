@@ -6924,3 +6924,8 @@
 ### 本轮完成
 
 - 临时ADBKeyboard真实cmd生成LINE1…120；搜索LINE42→1/1，截图terminal-search-autoscroll-line42-1080.png121651B sha0f3d0f00…显示LINE20–57 LINE42居中高亮，补v0.654未验滚动；恢复Gboard/ADBKeyboard卸载/APK删→ui-smoke18 PASS；无app代码168单测/assemble/lint；ROLE-AUDIT183/175/8。更新TERMINAL-SEARCH/CHECKPOINT/README/CHANGELOG/STATUS；v0.655.0（versionCode 656）已发布：workflow run `51603286516` 成功；latest manifest 0.655.0（code 656，size 11985078，sha256 fc784c76…）；docs-only+截图，168单测/assemble/lint。
+## 2026-12-24 · 第 545 轮（第 658 轮）— 终端搜索Aa大小写/.*正则开关（v0.656.0）
+
+### 本轮完成
+
+- TerminalPanel增searchCaseSensitive/searchUseRegex状态、Aa/.* Role.Button带开/关contentDescription；searchCalculation Result支持Regex.escape或正则、忽略大小写可选；无效正则表达式提示且禁箭头/高亮。真机临时ADBKeyboard：line42→1/1；Aa开后无匹配；LINE42大小写开→1/1；.*开LINE4[0-2]→1/3截图terminal-search-regex-1080.png124837B sha4fc27388…；[→表达式无效无崩溃。恢复Gboard/ADBKeyboard卸载/APK删→ui-smoke18 PASS。168单测/assemble/lint；ROLE-AUDIT185/177/8；更新TERMINAL-SEARCH/CLICKABLE/README/CHANGELOG/STATUS；v0.656.0（versionCode657）bump。

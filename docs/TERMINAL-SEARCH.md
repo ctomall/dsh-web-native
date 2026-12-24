@@ -46,3 +46,23 @@
 - 真机截图 `docs/reference/android-screens/terminal-search-autoscroll-line42-1080.png`（1080×2400，121651B，sha256 0f3d0f00…）：搜索栏下可见 `LINE20` 到 `LINE57`，`LINE42` 位于视口中部且有深色高亮背景。说明自动滚动估算（匹配起始换行数×terminalFontSize*1.423 + top padding − 视口半高）确实把远处匹配带入视口，而非只停在底部。
 - uiautomator 同时读到搜索输入 `LINE42`、`1/1`、content-desc 上一处/下一处匹配；终端全文节点仍含全部输出，因此视口位置用截图确认。测试后 Gboard恢复、ADBKeyboard disable+uninstall、临时APK删除；force-stop/start → ui-smoke **18 PASS 行 / exit0**。
 - 无 app 代码变更；168单测/assemble/lint；ROLE-AUDIT183/175/8。极端折行文本的滚动估算精度仍未单独验证。
+
+## v0.656.0 第 545 轮：区分大小写 Aa / 正则表达式 .* 开关与无效表达式提示
+
+- 状态：`searchCaseSensitive`、`searchUseRegex` 默认 false。搜索栏固定显示两个可选按钮（空/无匹配时也可切）：
+  - `Aa`：点击取反 `searchCaseSensitive`，开时文字用 accent；contentDescription「区分大小写：开/关」，Role.Button。
+  - `.*`：点击取反 `searchUseRegex`，开时 accent；contentDescription「正则表达式：开/关」，Role.Button。
+- 匹配计算：`remember(displayText, searchQuery, searchCaseSensitive, searchUseRegex)` 返回 `Result<List<IntRange>>?`：
+  - query 空→null；
+  - pattern = 正则开 ? searchQuery : `Regex.escape(searchQuery)`；
+  - options = 大小写开 ? emptySet() : setOf(IGNORE_CASE)；
+  - `runCatching { Regex(pattern, options).findAll(displayText).map{it.range}.toList() }`；异常→错误状态。
+  - query/大小写/正则任一改变，`searchMatchIndex` 重置0（LaunchedEffect keys 三者）。
+- 状态提示：`searchInvalid -> 表达式无效`；有效空→无匹配；有匹配→当前/总数。无效表达式时不显示上一处/下一处按钮、不高亮任何区间（`highlightedTerminal` 判断新增 `searchInvalid`）且不会崩溃。
+- 真机验证（emulator-5556、临时 ADBKeyboard、现有 LINE1…120 终端输出）：
+  - 默认忽略大小写：输入 `line42` → `1/1`；点 Aa（desc变「区分大小写：开」）→ `无匹配`；输入大写 `LINE42`（case on）→ `1/1`。
+  - 点 `.*`（desc「正则表达式：开」），输入 `LINE4[0-2]` → `1/3`，截图 `docs/reference/android-screens/terminal-search-regex-1080.png`（1080×2400，124837B，sha256 4fc27388…）显示 LINE40/41/42 三处高亮，其中 LINE40 为当前更深高亮；Aa与.*均accent。
+  - 输入单独 `[` 于正则模式→ `表达式无效`，无匹配导航箭头、无崩溃；无旧高亮。
+  - 测后 Gboard恢复、ADBKeyboard卸载、临时APK删除、force-stop/start→`node tools\\ui-smoke.mjs` 18 PASS行/exit0（terminal-search-open/closed仍通过）。
+- 质量门：168单测、assembleDebug、lintDebug通过；**ROLE-AUDIT total=185 withRole=177 intentional=8 PASSED**（新增Aa/.*两个Role.Button及content-description语义标记）。无新单测（Compose UI）。
+- 限制/注意：非法正则只显示中文提示，不显示具体错误位置；逐字符输入正则过程中会暂时显示无效；正则基于全文已显示plain text，可能跨行匹配并高亮含换行区间；ASCII 大小写折叠（Kotlin Regex IGNORE_CASE），复杂 Unicode 折叠未验证。

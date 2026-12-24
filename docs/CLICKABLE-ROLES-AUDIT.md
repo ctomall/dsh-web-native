@@ -22,3 +22,5 @@
 
 - v0.654.0 当前：终端搜索新增「上一处匹配」「下一处匹配」两个 Role.Button，ROLE-AUDIT total=183 withRole=175 intentional=8 PASSED（exit0），8个 intentional 不变。
 
+- v0.656.0 当前：终端搜索新增「区分大小写：开/关」「正则表达式：开/关」两个 Role.Button，ROLE-AUDIT total=185 withRole=177 intentional=8 PASSED（exit0）。
+

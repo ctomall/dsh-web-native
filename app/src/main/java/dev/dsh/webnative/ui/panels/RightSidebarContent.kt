@@ -67,6 +67,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
@@ -2810,6 +2812,8 @@ private fun TerminalPanel(
     var command by remember { mutableStateOf("") }
     var searchOpen by remember { mutableStateOf(false) }
     var searchQuery by remember { mutableStateOf("") }
+    var searchCaseSensitive by remember { mutableStateOf(false) }
+    var searchUseRegex by remember { mutableStateOf(false) }
     var searchMatchIndex by remember { mutableStateOf(0) }
     var terminalViewportPx by remember { mutableStateOf(0) }
     var ctrlArmed by remember { mutableStateOf(false) }
@@ -2937,15 +2941,21 @@ private fun TerminalPanel(
             }
         }
     }
-    val searchRanges = remember(displayText, searchQuery) {
+    val searchCalculation = remember(displayText, searchQuery, searchCaseSensitive, searchUseRegex) {
         if (searchQuery.isEmpty()) {
-            emptyList()
+            null
         } else {
-            Regex(Regex.escape(searchQuery), RegexOption.IGNORE_CASE).findAll(displayText).map { it.range }.toList()
+            runCatching {
+                val pattern = if (searchUseRegex) searchQuery else Regex.escape(searchQuery)
+                val options = if (searchCaseSensitive) emptySet() else setOf(RegexOption.IGNORE_CASE)
+                Regex(pattern, options).findAll(displayText).map { it.range }.toList()
+            }
         }
     }
+    val searchRanges = searchCalculation?.getOrNull().orEmpty()
+    val searchInvalid = searchCalculation?.isFailure == true
     val currentSearchIndex = if (searchRanges.isEmpty()) 0 else searchMatchIndex.coerceIn(0, searchRanges.lastIndex)
-    LaunchedEffect(searchQuery) { searchMatchIndex = 0 }
+    LaunchedEffect(searchQuery, searchCaseSensitive, searchUseRegex) { searchMatchIndex = 0 }
     val density = LocalDensity.current
     val terminalLineHeightPx = with(density) { (terminalFontSize * 1.423f).sp.toPx() }
     val terminalTopPaddingPx = with(density) { 12.dp.toPx() }
@@ -3049,10 +3059,42 @@ private fun TerminalPanel(
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }
+                Box(
+                    modifier = Modifier
+                        .size(28.dp)
+                        .clickable(role = Role.Button) { searchCaseSensitive = !searchCaseSensitive }
+                        .semantics { contentDescription = if (searchCaseSensitive) "区分大小写：开" else "区分大小写：关" },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        "Aa",
+                        color = if (searchCaseSensitive) DshColors.accent else DshColors.labelSecondary,
+                        fontSize = 11.sp,
+                        lineHeight = 16.sp,
+                    )
+                }
+                Box(
+                    modifier = Modifier
+                        .size(28.dp)
+                        .clickable(role = Role.Button) { searchUseRegex = !searchUseRegex }
+                        .semantics { contentDescription = if (searchUseRegex) "正则表达式：开" else "正则表达式：关" },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        ".*",
+                        color = if (searchUseRegex) DshColors.accent else DshColors.labelSecondary,
+                        fontSize = 12.sp,
+                        lineHeight = 16.sp,
+                    )
+                }
                 if (searchQuery.isNotEmpty()) {
                     Text(
-                        if (searchRanges.isEmpty()) "无匹配" else "${currentSearchIndex + 1}/${searchRanges.size}",
-                        color = if (searchRanges.isEmpty()) DshColors.labelTertiary else DshColors.labelSecondary,
+                        when {
+                            searchInvalid -> "表达式无效"
+                            searchRanges.isEmpty() -> "无匹配"
+                            else -> "${currentSearchIndex + 1}/${searchRanges.size}"
+                        },
+                        color = if (searchInvalid || searchRanges.isEmpty()) DshColors.labelTertiary else DshColors.labelSecondary,
                         fontSize = 12.sp,
                         lineHeight = 18.sp,
                     )
@@ -3113,7 +3155,7 @@ private fun TerminalPanel(
                 Column(
                     modifier = Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = 16.dp, vertical = 12.dp),
                 ) {
-                    val highlightedTerminal = if (searchQuery.isEmpty() || searchRanges.isEmpty()) {
+                    val highlightedTerminal = if (searchQuery.isEmpty() || searchInvalid || searchRanges.isEmpty()) {
                         AnnotatedString(displayText)
                     } else {
                         buildAnnotatedString {
