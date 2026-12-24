@@ -6634,3 +6634,9 @@
 ### 本轮完成
 
 - TiffCompressionTest.rejectsNegativeTiffPageIndex总150→151：pageIndex=-1 decodeTiffArgb=null；默认无参仍解出首像素0xff0a141e；TiffDecoder KDoc说明多页按请求页解码（无运行行为改动）。151单测/assemble/lint；ROLE-AUDIT178/170/8；ui-smoke16 PASS。更新TIFF-MULTIPAGE/README/CHANGELOG/STATUS；v0.598.0（versionCode 599）已发布：workflow run `51487684900` 成功；latest manifest 0.598.0（code 599，size 11968694，sha256 2bf49a22…）；bump。
+## 2026-12-24 · 第 488 轮（第 601 轮）— TIFF翻页同路径复用bytes缓存（v0.599.0）
+
+### 本轮完成
+
+- RightSidebar WorkspaceFilePreview增 tiffBytes/tiffTotalBytes/tiffCacheReload remember(path)；index>0且cache匹配watchReload时复用bytes解码，不调用readBytes；首屏/重试/失效/path重置仍fetch并填cache；日志追加cachedTiffPage。其它preview不变。
+- 真机12576B 64×32红/绿两页TIFF清logcat：第1页fetch1条；下一页meta/desc第2/2且新增cachedTiffPage1条，all_log_lines2/network_fetches1/cached_pages1；probe删重启ui-smoke16 PASS；151单测/assemble/lint；ROLE-AUDIT178/170/8 PASS。更新TIFF-MULTIPAGE/README/CHANGELOG/STATUS；v0.599.0（versionCode600）bump。

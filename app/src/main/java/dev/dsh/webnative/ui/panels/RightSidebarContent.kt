@@ -753,6 +753,9 @@ private fun WorkspaceFilePreview(
     var imageMeta by remember(path) { mutableStateOf<String?>(null) }
     var tiffPageIndex by remember(path) { mutableStateOf(0) }
     var tiffPageCount by remember(path) { mutableStateOf(1) }
+    var tiffBytes by remember(path) { mutableStateOf<ByteArray?>(null) }
+    var tiffTotalBytes by remember(path) { mutableStateOf<Long?>(null) }
+    var tiffCacheReload by remember(path) { mutableStateOf(-1) }
     var pdfPages by remember(path) { mutableStateOf<List<ImageBitmap>>(emptyList()) }
     var watchReload by remember(path) { mutableStateOf(0) }
     val scope = rememberCoroutineScope()
@@ -769,13 +772,31 @@ private fun WorkspaceFilePreview(
             // The disconnected state above is already terminal.
         } else if (previewKind == FilePreviewKind.Image || previewKind == FilePreviewKind.Svg) {
             try {
-                val file = DshApiClient(connection).workspaceFilesReadBytes(scopeId, path)
-                val bitmap = if (previewKind == FilePreviewKind.Svg) {
-                    decodeSvgBitmap(file.data)
+                val isTiff = previewKind == FilePreviewKind.Image &&
+                    path.substringAfterLast('.').lowercase() in setOf("tif", "tiff")
+                val useCachedTiff = isTiff && tiffPageIndex > 0 &&
+                    tiffBytes != null && tiffCacheReload == watchReload
+                val bytes: ByteArray
+                val totalBytes: Long?
+                if (useCachedTiff) {
+                    bytes = tiffBytes!!
+                    totalBytes = tiffTotalBytes
                 } else {
-                    BitmapFactory.decodeByteArray(file.data, 0, file.data.size)
-                        ?: if (path.substringAfterLast('.').lowercase() in setOf("tif", "tiff")) {
-                            decodeTiffArgb(file.data, tiffPageIndex)?.let { tiff ->
+                    val file = DshApiClient(connection).workspaceFilesReadBytes(scopeId, path)
+                    bytes = file.data
+                    totalBytes = file.totalBytes
+                    if (isTiff) {
+                        tiffBytes = bytes
+                        tiffTotalBytes = totalBytes
+                        tiffCacheReload = watchReload
+                    }
+                }
+                val bitmap = if (previewKind == FilePreviewKind.Svg) {
+                    decodeSvgBitmap(bytes)
+                } else {
+                    BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+                        ?: if (isTiff) {
+                            decodeTiffArgb(bytes, tiffPageIndex)?.let { tiff ->
                                 tiffPageCount = tiff.pageCount
                                 Bitmap.createBitmap(tiff.pixels, tiff.width, tiff.height, Bitmap.Config.ARGB_8888)
                             }
@@ -786,9 +807,9 @@ private fun WorkspaceFilePreview(
                 } else {
                     imageBitmap = bitmap.asImageBitmap()
                     val pageNote = if (tiffPageCount > 1) " · 共${tiffPageCount}页 · 第${tiffPageIndex + 1}/${tiffPageCount}页" else ""
-                    imageMeta = "${file.totalBytes ?: file.data.size.toLong()} 字节 · ${bitmap.width}×${bitmap.height}$pageNote"
+                    imageMeta = "${totalBytes ?: bytes.size.toLong()} 字节 · ${bitmap.width}×${bitmap.height}$pageNote"
                 }
-                Log.i("DshFiles", "workspaceFiles/readBytes ok: $path bytes=${file.data.size}")
+                Log.i("DshFiles", "workspaceFiles/readBytes ok: $path bytes=${bytes.size}${if (useCachedTiff) " cachedTiffPage" else ""}")
             } catch (t: Throwable) {
             if (t is kotlinx.coroutines.CancellationException) { throw t }
                 error = t.message ?: "读取图片失败"

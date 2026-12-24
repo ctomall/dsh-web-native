@@ -46,3 +46,10 @@
 - 新增 `TiffCompressionTest.rejectsNegativeTiffPageIndex`（**总150→151**）：`decodeTiffArgb(rawSingle, -1)` 必须 null（getOrNull(-1) 防护），无 pageIndex 的默认调用仍解出第0页首像素 0xff0a141e（[10,20,30,40,50,60] RGB）；
 - `decodeTiffArgb` KDoc 更新为明确多页 classic TIFF 按请求页逐页解码（默认第一页）；无运行时行为修改。
 - 151单测、assembleDebug、lintDebug通过；ROLE-AUDIT 178/170/8 PASSED；`node tools\\ui-smoke.mjs`→16 PASS行/exit0。未新增截图/设备操作。
+
+## v0.599.0 第 488 轮：TIFF 同一路径翻页复用已取字节缓存，避免每页重复 readBytes
+
+- `WorkspaceFilePreview` 增 `tiffBytes: ByteArray?`、`tiffTotalBytes: Long?`、`tiffCacheReload: Int`（均 `remember(path)`）。图片 effect 内若 `isTiff && tiffPageIndex>0 && tiffBytes!=null && tiffCacheReload==watchReload`，直接用缓存 bytes/totalBytes 解码该页，不再调用 `workspaceFilesReadBytes`；首屏/重试/watchReload 变化/path 切换仍重新拉取并在 TIFF 成功取到字节后填缓存。SVG/普通位图/PDF/其它 preview 路径不变。
+- 翻页仍重新 `BitmapFactory` / `decodeTiffArgb(bytes, tiffPageIndex)` 解码所选页；只缓存字节不缓存位图。缓存失败/成功 logging：cache 命中日志追加 `cachedTiffPage`。
+- 真机 `_mp_tiff_cache_probe.tiff`（12576B、64×32、raw 两页红/绿）：清 logcat→打开第1页→日志1条 `workspaceFiles/readBytes ok … bytes=12576`；点下一页（460,380）→元数据/desc/按钮变第2/2，日志新增 `… bytes=12576 cachedTiffPage`。计数：all_log_lines=2、network_fetches=1、cached_pages=1；证翻页未再次走 Host readBytes。图像第2页逻辑沿用 v0.595 已验证。
+- 清理 probe/脚本→force-stop 重启 `node tools\\ui-smoke.mjs`→16 PASS行/exit0；151单测/assemble/lint；ROLE-AUDIT 178/170/8 PASSED。限制：缓存仅当前 composable/path 生命周期内（切 tab/path 后重建需重取）；watchReload 失效重取未在真机强制触发；未缓存解码位图，未改变每页只解一页策略。
