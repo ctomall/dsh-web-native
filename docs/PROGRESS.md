@@ -6661,4 +6661,4 @@
 ### 本轮完成
 
 - RightSidebar：useCachedTiff去掉index>0限制；解码当前TIFF页null且index>0再解first，仅first.pageCount<=index则index=0并显示first，损坏但页数足仍报错；非TIFF/SVG不变。
-- 真机：A两页红/绿→翻2/2；B单页黄打开；在B时把A替换为单页蓝6284B；点A tab180,145→3s desc无第2/2、meta6284字节·64×32无pager无错误（fallback成功），截图tiff-shrink-fallback-1080.png 40166B；删probe重启ui-smoke16 PASS；152单测/assemble/lint；ROLE-AUDIT178/170/8 PASS。更新TIFF-MULTIPAGE/README/CHANGELOG/STATUS；v0.603.0（versionCode604）bump。
+- 真机：A两页红/绿→翻2/2；B单页黄打开；在B时把A替换为单页蓝6284B；点A tab180,145→3s desc无第2/2、meta6284字节·64×32无pager无错误（fallback成功），截图tiff-shrink-fallback-1080.png 40166B；删probe重启ui-smoke16 PASS；152单测/assemble/lint；ROLE-AUDIT178/170/8 PASS。更新TIFF-MULTIPAGE/README/CHANGELOG/STATUS；v0.603.0（versionCode 604）已发布：workflow run `51494788017` 成功；latest manifest 0.603.0（code 604，size 11968694，sha256 6c79414c…）；bump。
