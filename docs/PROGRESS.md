@@ -6787,4 +6787,4 @@
 
 ### 本轮完成
 
-- CHECKPOINT-500补第517轮：最近v0.627/code628/sha83900e67 size11985078、164测试/ROLE-AUDIT179-171-8/ui-smoke16、v0.625-626终端回归/VT矩阵。无app代码164单测/assemble/lint。README/CHANGELOG/STATUS；v0.628.0（versionCode629）docs-only bump。
+- CHECKPOINT-500补第517轮：最近v0.627/code628/sha83900e67 size11985078、164测试/ROLE-AUDIT179-171-8/ui-smoke16、v0.625-626终端回归/VT矩阵。无app代码164单测/assemble/lint。README/CHANGELOG/STATUS；v0.628.0（versionCode 629）已发布：workflow run `51528501032` 成功；latest manifest 0.628.0（code 629，size 11985078，sha256 0f12b154…）；docs-only，164单测/assemble/lint。
