@@ -6742,4 +6742,4 @@
 
 ### 本轮完成
 
-- terminalPlainText正常打印分支zero-width后加Character.isISOControl跳过未处理C0/未映射C1。新ignoresRemainingUnhandledIsoControlCharacters总161→162：a SOH b STX SO SI 0x81 c→abc；NUL BEL ok US→ok；ETX EOT 0x82→空。162单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS。更新TERMINAL-C0-PADDING/README/CHANGELOG/STATUS；v0.619.0（versionCode620）bump。
+- terminalPlainText正常打印分支zero-width后加Character.isISOControl跳过未处理C0/未映射C1。新ignoresRemainingUnhandledIsoControlCharacters总161→162：a SOH b STX SO SI 0x81 c→abc；NUL BEL ok US→ok；ETX EOT 0x82→空。162单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS。更新TERMINAL-C0-PADDING/README/CHANGELOG/STATUS；v0.619.0（versionCode 620）已发布：workflow run `51516800694` 成功；latest manifest 0.619.0（code 620，size 11985074，sha256 27166936…）；bump。
