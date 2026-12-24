@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.610.0 — 2026-12-24
+
+- TIFF关tab重置验收（docs-only）：两页12576B probe翻到第2/2；tab关闭clickable[385,83][511,192]中心448,137→回文件列表；重开250,618→第1/2 desc/meta/按钮，fileTiffPages删除key生效。156单测/lint不变；ROLE-AUDIT179/171/8；清理重启ui-smoke16 PASS。
+
 ## v0.609.0 — 2026-12-24
 
 - 终端tab stop命令：terminalPlainText新增CSI I(CHT)向前n stops、CSI Z(CBT)向后n stops，固定8列；arg默认1限1..1000，CHT按columns上限补空格并触发后续autoWrap，CBT不越0。新增forwardAndBackwardTabCommandsUseEightColumnStops总155→156（6断言）。156单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS；无真实PTY截图。

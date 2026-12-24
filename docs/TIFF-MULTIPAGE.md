@@ -105,3 +105,10 @@
 - 真机夹具：Pillow raw两页 TIFF 64×32（红/绿，12576B），Python patch第二个IFD的tag259 compression为99（不支持压缩，保留10条entries/next0）；安装 build→右栏打开→第1页正常 `12576字节·64×32·共2页·第1/2页`。点下一页460,380→2s dump：`读取文件失败：无法解码图片`、`点此重试`、**`返回第 1 页`** 三行；截图 `docs/reference/android-screens/tiff-corrupt-page-recovery-1080.png`。
 - 点返回第1页中心540,1370→2s：desc `图片预览：…corrupt_p2_probe.tiff，第1/2页`、meta `12576 字节 · 64×32 · 共2页 · 第1/2页`、按钮第1/2，错误消失；logcat all3/network1/cached2（首次fetch，翻坏页前读缓存，回第1页又命中缓存，无重复网络）。
 - 清理probe/脚本→force-stop重启→ui-smoke16 PASS；153单测/assemble/lint；ROLE-AUDIT total179/withRole171/intentional8 PASSED（新增1个Role.Button）。限制：恢复按钮仅在tiffPageIndex>0的error分支显示；错误仍保留「点此重试」；未改损坏页解码能力；未TalkBack。
+
+## v0.610.0 第 499 轮：关闭 TIFF 文件 tab 后重开回第1页（补 v0.602 未实测项）
+
+- 真机 `_mp_tiff_close_probe.tiff`（两页64×32红/绿12576B）：打开→点下一页→meta `…第2/2页`；dump tab 行：active selectable `[16,82][485,192]`，关闭 clickable 节点 `[385,83][511,192]`（× text `[439,127][457,164]`）。
+- 点关闭中心 `448,137` →1s 后 dump 回到工作区文件列表（搜索文件存在、列表可见 probe），preview/tab 关闭；
+- 再点列表 `_mp_tiff_close_probe.tiff` `250,618` →3s 后 dump：`图片预览：_mp_tiff_close_probe.tiff，第1/2页`、meta `12576 字节 · 64×32 · 共2页 · 第1/2页`、按钮第1/2。证明 `onCloseTab` 的 `fileTiffPages - closing` 生效，重开不会继承已关闭 tab 的第2页。
+- 清理probe/脚本→force-stop重启→ui-smoke16 PASS；156单测/assemble/lint不变（无app代码）；ROLE-AUDIT179/171/8。

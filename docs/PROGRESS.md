@@ -6693,3 +6693,8 @@
 ### 本轮完成
 
 - terminalPlainText增CSI I CHT/CSI Z CBT：固定8列，arg默认1 clamp1..1000；CHT target=((col/8)+count)*8按columns夹取并补空格；CBT targetIndex=((col-1)/8-(count-1)).coerceAtLeast0。新增forwardAndBackwardTabCommandsUseEightColumnStops总155→156含autoWrap/cols clip/back覆盖/col0边界。156单测/assemble/lint；ROLE-AUDIT179/171/8；装新build重启ui-smoke16 PASS。新增TERMINAL-TAB-STOPS.md+README链接；v0.609.0（versionCode 610）已发布：workflow run `51503798017` 成功；latest manifest 0.609.0（code 610，size 11985074，sha256 d01fa2b3…）；无真实PTY。
+## 2026-12-24 · 第 499 轮（第 612 轮）— TIFF关tab重置页码实机验收（v0.610.0 docs-only）
+
+### 本轮完成
+
+- 两页TIFF probe红/绿12576B打开翻2/2；关闭tab clickable[385,83][511,192]中心448,137→列表；重开250,618→第1/2 desc/meta/按钮，证fileTiffPages-closing生效。清理probe脚本重启ui-smoke16 PASS；156单测/assemble/lint；ROLE-AUDIT179/171/8。无app代码；更新TIFF-MULTIPAGE/README/CHANGELOG/STATUS；v0.610.0（versionCode611）docs-only bump。
