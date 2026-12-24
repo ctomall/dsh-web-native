@@ -6827,4 +6827,4 @@
 
 ### 本轮完成
 
-- 临时ADBKeyboard→PowerShell encoded→cmd PTY：TBC col8清默认后CHT跳16得12345678________X|TBC；RIS后a\tX→a_______X|RIS。截图2张 sha db990c61/79a4c9b8。Gboard恢复、卸载ADBKeyboard、删APK、关闭清屏终端→ui-smoke16 PASS。165单测/assemble/lint。更新TAB-STOPS/VT-MATRIX/CHECKPOINT/README/CHANGELOG/STATUS；v0.636.0（versionCode637）bump。
+- 临时ADBKeyboard→PowerShell encoded→cmd PTY：TBC col8清默认后CHT跳16得12345678________X|TBC；RIS后a\tX→a_______X|RIS。截图2张 sha db990c61/79a4c9b8。Gboard恢复、卸载ADBKeyboard、删APK、关闭清屏终端→ui-smoke16 PASS。165单测/assemble/lint。更新TAB-STOPS/VT-MATRIX/CHECKPOINT/README/CHANGELOG/STATUS；v0.636.0（versionCode 637）已发布：workflow run `51575499469` 成功；latest manifest 0.636.0（code 637，size 11985078，sha256 93f9792c…）；docs-only+截图，165单测/assemble/lint。
