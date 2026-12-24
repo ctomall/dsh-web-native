@@ -6702,4 +6702,4 @@
 
 ### 本轮完成
 
-- 新增docs/CHECKPOINT-500.md：当前v0.610/611+sha size、156单测/ROLE-AUDIT179/171/8/ui-smoke16；v0.582–0.610汇总（AutoReview、无障碍state、TIFF全流程、终端REP/C1/CHT-CBT）；8pending未变；环境发布备忘/TLS降级web_fetch/500task上限。README索引+STATUS；docs-only无app代码156单测/assemble/lint；v0.611.0（versionCode612）bump。
+- 新增docs/CHECKPOINT-500.md：当前v0.610/611+sha size、156单测/ROLE-AUDIT179/171/8/ui-smoke16；v0.582–0.610汇总（AutoReview、无障碍state、TIFF全流程、终端REP/C1/CHT-CBT）；8pending未变；环境发布备忘/TLS降级web_fetch/500task上限。README索引+STATUS；docs-only无app代码156单测/assemble/lint；v0.611.0（versionCode 612）已发布：workflow run `51506324183` 成功；latest manifest 0.611.0（code 612，size 11985074，sha256 fddc9f93…）；docs-only，156单测/assemble/lint。
