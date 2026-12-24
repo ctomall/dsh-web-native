@@ -1,4 +1,4 @@
-﻿# 最新接手快照（v0.626.0 / 第 515 进度轮 / 2026-12-24）
+﻿# 最新接手快照（v0.627.0 / 第 516 进度轮 / 2026-12-24）
 
 > 最短当前事实入口。旧 `ACCEPTANCE-SUMMARY.md` / CLOSEOUT-* 的数字多为历史快照，勿当现状。**目标未全部达成，goal 保持 active，timeline 8 个 gap 叶子未完成；不要 complete。**
 
@@ -10,7 +10,7 @@
 - Emulator `emulator-5556`，debug 包 `dev.dsh.webnative.debug`，`adb reverse tcp:53999 tcp:53999`；参考 Host `http://127.0.0.1:53999`，隔离 DSH_HOME `C:\Users\sdkmgj\Documents\deepseek-harness\default-workspace\.tmp\dsh-ref-home`。当前参考 Host `permission.defaultPreset` = `workspace-write`；OK 会话当前 Host projection 权限 = `workspace-write`。模拟器曾在 v0.531 轮 UiAutomation timeout，重启并临时 disable 一批非必要 Google 背景包后恢复；若再 Timeout 可先等系统稳定/重启 SystemUI；v0.532 ui-smoke 已加3次 `dump()` 重试，首错自动 force-stop SystemUI+等12s（DSH_SMOKE_NO_UIAUTO_HEAL=1可禁）。
 - 工程 `C:\Users\sdkmgj\Documents\deepseek-harness\default-workspace\dsh-web-android`，main。timeline `tree-23fda552dba66d60`；goal `goal-6616c633-f33d-46c6-9282-cd02a78449bc` active/armed。
 
-## v0.480–v0.626 关键新增（详见 README 文档索引 / PROGRESS；总检查点 CHECKPOINT-500）
+## v0.480–v0.627 关键新增（详见 README 文档索引 / PROGRESS；总检查点 CHECKPOINT-500）
 
 - 权限/安全：默认权限可编辑（v0.476）；Full access 风险确认 Dialog 勾选才启用（v0.480），确认框 checkbox/button 无障碍语义（v0.497）；聊天权限菜单本地乐观→Host `commands/execute /permission <preset>`→失败回滚→成功后 `sessionProjections` 对账（v0.482/v0.490），后改为复用既有 `commandsExecute`（v0.501）；Full access 确认后真机 Host projection danger-full-access，再恢复 workspace-write（v0.485）；权限/模型/工作区/模式菜单 RadioButton 语义（v0.502–504）；设置外观三选 RadioButton+checked、设置下拉 Role.DropdownList + 下拉项 selected→checked、设置 Tab selected、聊天页对话/轨迹 Tab selected（v0.508–520 真机）。
 - Host 命令时间线：`command/run` 显示「正在执行…」pending，`command/done` 原地替换「已执行 … · text」或 Error（v0.484/v0.491）；OK 历史已有多次 permission 命令，底部可见摘要从 2 项变为 4 项。
@@ -52,6 +52,7 @@
 - 多个「新会话」空白会话为测试残留（例如 session-8d11a550…、session-64dbdf5e… 及新会话空项），当前 UI 无删除；新会话入口当前只看到 composer，未见 Home 工作区/模式菜单，故 v0.504 两菜单仅编译+ui-smoke 回归。
 - v0.492 暗色走查只过最新3屏，不覆盖全部页面/小屏；v0.480 后未逐一实测三默认权限对执行行为的影响（Host 设置读写回已验）。
 - 发布 workflow 多次出现 GitHub Actions `Build, test and sign` 步挂起十余分钟（v0.494 自动失败后 rerun、v0.497 cancel 后 rerun），遇到时用 REST curl 查 run/job，rerun attempt2 可成功；gh watch 也可能 API 503/TLS timeout，以最终 manifest 为准。
+
 
 
 

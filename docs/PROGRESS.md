@@ -6778,3 +6778,8 @@
 ### 本轮完成
 
 - 通用ESC fallback收紧：末尾ESC只消费；ESC[无合法CSIfinal吞到输入末；中间字节到尾部也吞完。原unknownEscape测试增ESC#/ESC[12→ab两断言，总测试164。164单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS。更新TERMINAL-UNKNOWN-ESC/README/CHANGELOG/STATUS；v0.626.0（versionCode 627）已发布：workflow run `51526396486` 成功；latest manifest 0.626.0（code 627，size 11985074，sha256 1f9a88cc…）；bump。
+## 2026-12-24 · 第 516 轮（第 629 轮）— 终端VT矩阵同步v0.626（v0.627.0 docs-only）
+
+### 本轮完成
+
+- TERMINAL-VT-MATRIX标题改截至v0.626/164测试，补v0.617孤立ST、0.618 NUL/DEL、0.619 ISO controls、0.620 RIS清lastPrinted、0.625未知ESC、0.626截断ESC/CSI。无app代码164单测/assemble/lint。README/CHANGELOG/STATUS；v0.627.0（versionCode628）docs-only bump。

@@ -1,12 +1,12 @@
-# 终端 `terminalPlainText` 已支持控制序列矩阵（截至 v0.623.0，163 JVM 单测）
+﻿# 终端 `terminalPlainText` 已支持控制序列矩阵（截至 v0.626.0，164 JVM 单测）
 
-> 范围：`DshTerminalClient.kt` 的纯文本/行模型 `terminalPlainText(raw, columns)`。这是 JVM 单测覆盖的模型，**不等于完整 PTY 终端协议**；除 v0.538 真机实测的 ESC c/E、CSI C、ESC7/8、ESC D、ESC M 外，新增项无真实 PTY/截图验收。
+> 更新：v0.627.0 同步 v0.617–626。\n> 范围：`DshTerminalClient.kt` 的纯文本/行模型 `terminalPlainText(raw, columns)`。这是 JVM 单测覆盖的模型，**不等于完整 PTY 终端协议**；除 v0.538 真机实测的 ESC c/E、CSI C、ESC7/8、ESC D、ESC M 外，新增项无真实 PTY/截图验收。
 
 ## 基础控制 / 字符
 
 - CR/LF 归一、BEL 移除、回车覆盖、退格、固定 8 列 Tab、NUL/DEL 清理。
 - NFC 归一、宽字符 2 列占位、代理对 emoji、组合符/变体选择符/ZWJ 不前进列、编辑时清理孤立宽字半格。
-- 未处理 ISO 控制码（0x01-0x1F 等、未映射 C1）忽略。
+- 未处理 ISO 控制码（0x01-0x1F 等、未映射 C1）忽略；raw NUL/DEL 清理；保留内部宽字占位的 U+0000。
 - 8-bit C1 映射：0x84 IND、0x85 NEL、0x8D RI、0x9B CSI、0x9D OSC、0x9C ST、0x90 DCS、0x98 SOS、0x9E PM、0x9F APC。
 
 ## CSI（ESC [）
@@ -26,7 +26,9 @@
 - ESC D IND / E NEL / M RI（顶行反向滚、显式滚动区边界有回归）。
 - OSC（ESC ] … BEL/ST 或未终止到末尾）：非贪婪移除，C1 OSC 先映射。
 - DCS/SOS/PM/APC（ESC P/X/^/_ …）：到 BEL/ST 或未终止到末尾移除；含 C1 形式。
-- charset designation ESC ( / ) 单字符选择与孤立 ST 清理。
+- charset designation ESC ( / ) 单字符选择与孤立 ST（ESC\ / C1 0x9C）清理。
+- ESC c RIS 同时清 `lastPrinted`（防 REP 重复复位前旧字符，v0.620）。
+- 未知 ESC 序列：通用回退跳过中间字节并消费 final（v0.625，不泄漏 H/Z/#8）；截断/不完整 ESC 与 CSI 到末尾时吞到输入结束（v0.626）。
 - 设备查询/其它未列控制不保证响应或渲染。
 
 ## 明确仍缺
@@ -34,3 +36,5 @@
 - 真正 PTY 实屏上的 REP/C1/CHT-CBT/DCS-OSC/NUL-DEL/ISO controls 验收（ADB input text 在本机 emulator 无法写入 BasicTextField；见 CHECKPOINT-500 第511轮补记）。
 - SGR 颜色/粗斜体/下划线实际渲染、DEC private 自定义 tab stops(HTS/TBC)、设备应答(DSR/DA)、OSC 8 超链接交互、8-bit 其他 C1、完整 VT 与复杂 grapheme/ZWJ/pending-wrap。
 - 测试/证据入口：`DshTerminalTextTest`、`TERMINAL-*.md`、`CHECKPOINT-500.md`。
+
+
