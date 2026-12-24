@@ -36,3 +36,12 @@
 - 点「已结束 0」文本中心 `466,1390`→1s 后 dump：`selected=true` 节点移到 `[388,1330][544,1443]`，覆盖已结束文本 `[409,1372][523,1414]`；运行中等其它 label 的 selected 仍 false。证明 `selectable(selected = terminalFilter == index)` 真机随筛选动态更新。
 - 恢复点「全部 1」中心 `137,1390` 后 force-stop 重启 app；`node tools\\ui-smoke.mjs`→16 PASS行/exit0；147单测/assemble/lint不变（无 app 代码变更）；ROLE-AUDIT仍 PASS。
 - 仍未实切：文件预览多 tab（需要打开多个文件）和 TalkBack 朗读；本字段不验证 contentDescription（v0.588 的尝试已回滚，未发布）。
+
+## v0.590.0 第 479 轮：文件预览多 tab selected 实切验证（补最后未实切项）
+
+- Host 工作区创建临时 `tabprobe-a.txt`（TAB ALPHA）、`tabprobe-b.txt`（TAB BETA）；app 重启→打开右侧栏工作区文件→列表滚动至 t 段（根文件很多；搜索 BasicTextField 此时收到 adb input text 但文本为空，改用滚动定位，未改 app）→点 A。
+- A 预览 dump：顶栏 tab 文本 A `[37,121][222,169]`、正文 `TAB ALPHA`，`selected=true` 节点 `[16,82][322,192]`（覆盖 A tab）；随后点「返回文件列表」保留 tabs，列表滚动回原位置后点 B。
+- 打开 B 后 dump：顶栏显示 A、B 两个 tab；正文 `TAB BETA`；selected 节点变为 `[333,82][639,192]`，覆盖 B tab（文本 `[354,121][539,169]`），A tab 仍在。
+- 点 A tab（`130,145`）→1s 后正文 `TAB ALPHA`；selected 节点回到 `[16,82][322,192]`。证明多 tab `selectable(selected = active, role=Role.Tab)` 随切换动态移动。
+- 清理：Remove-Item tabprobe-a/b（probes_exist=False）；force-stop 重启 app→`node tools\\ui-smoke.mjs`→16 PASS行/exit0；147单测/assemble/lint不变（无 app 代码）；ROLE-AUDIT PASS。
+- 剩余：未做 TalkBack 实际朗读；contentDescription 尝试已 v0.588 回滚；搜索输入问题可能只是本机 adb/IME 环境，与 app 逻辑未证实有关。

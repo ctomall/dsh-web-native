@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.590.0 — 2026-12-24
+
+- 文件预览tab实切验收（docs-only）：临时tabprobe-a/b，A预览selected=true[16,82][322,192]+TAB ALPHA；返回列表保留tab开B→selected[333,82][639,192]+TAB BETA且A/B两tab都在；点A(130,145)→TAB ALPHA+selected回[16,82][322,192]；清理probe重启ui-smoke16 PASS；147单测/lint不变。
+
 ## v0.589.0 — 2026-12-24
 
 - 右栏终端筛选实切验收（docs-only）：默认selected=true节点[74,1330][200,1443]覆盖全部1；点已结束0(466,1390)后selected移到[388,1330][544,1443]覆盖已结束[409,1372][523,1414]；恢复全部后重启ui-smoke16 PASS；147单测/lint不变；文件预览tab与TalkBack仍未实切。

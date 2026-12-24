@@ -6585,3 +6585,9 @@
 ### 本轮完成
 
 - Host在线重启app→右栏默认selected=true[74,1330][200,1443]覆盖全部1；点已结束0(466,1390)→selected移[388,1330][544,1443]覆盖已结束文本[409,1372][523,1414]；恢复全部点137,1390→force-stop重启ui-smoke16 PASS。147单测/assemble/lint；ROLE-AUDIT PASS；无app代码。文件预览多tab与TalkBack仍未验证。更新SELECTED-STATE-SEMANTICS/README/CHANGELOG；v0.589.0（versionCode 590）已发布：workflow run `51473856903` 成功；latest manifest 0.589.0（code 590，size 11968694，sha256 7a3b4dc0…）；docs-only，147单测/assemble/lint。
+## 2026-12-24 · 第 479 轮（第 592 轮）— 文件预览多tab selected实切验收（v0.590.0 docs-only）
+
+### 本轮完成
+
+- Host建tabprobe-a/b；右栏列表滚动t段点A→正文TAB ALPHA，selected=true[16,82][322,192]覆盖A tab；返回文件列表保留tabs，滚到B打开→TAB BETA，selected移[333,82][639,192]覆盖B，A/B两tab都在；点A(130,145)→TAB ALPHA，selected回[16,82][322,192]。
+- 清理probe probes_exist=False；重启ui-smoke16 PASS；147单测/assemble/lint；ROLE-AUDIT PASS；无app代码。更新SELECTED-STATE-SEMANTICS/README/CHANGELOG；v0.590.0 docs-only（versionCode591）bump。
