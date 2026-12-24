@@ -6737,4 +6737,4 @@
 
 ### 本轮完成
 
-- terminalPlainText raw预处理C1映射后去U+0000与U+007F；内部宽字continuation在解析期产生不受影响。新ignoresNulAndDeletePaddingCharacters总160→161（aNULb→ab、aDELb→ab、混合→ab）。161单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS。新增TERMINAL-C0-PADDING.md+README链接；v0.618.0（versionCode619）bump。仅JVM。
+- terminalPlainText raw预处理C1映射后去U+0000与U+007F；内部宽字continuation在解析期产生不受影响。新ignoresNulAndDeletePaddingCharacters总160→161（aNULb→ab、aDELb→ab、混合→ab）。161单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS。新增TERMINAL-C0-PADDING.md+README链接；v0.618.0（versionCode 619）已发布：workflow run `51515349329` 成功；latest manifest 0.618.0（code 619，size 11985078，sha256 f4dd91d9…）；仅JVM。
