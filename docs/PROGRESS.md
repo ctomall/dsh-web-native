@@ -6772,4 +6772,4 @@
 
 ### 本轮完成
 
-- DshTerminalClient在CSI分支后、when(ch)前加通用ESC回退，跳过intermediate0x20–2F及final0x30–7E并消费；未知ESC H/Z/#8不再泄漏。新unknownEscapeSequencesAreConsumedWithoutLeakingFinalByte总163→164（Z/H/#8/末尾孤立ESC→abcd/abcd/abcd/ab）。164单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS。新增TERMINAL-UNKNOWN-ESC.md+README链接；v0.625.0（versionCode626）bump。仅JVM无PTY。
+- DshTerminalClient在CSI分支后、when(ch)前加通用ESC回退，跳过intermediate0x20–2F及final0x30–7E并消费；未知ESC H/Z/#8不再泄漏。新unknownEscapeSequencesAreConsumedWithoutLeakingFinalByte总163→164（Z/H/#8/末尾孤立ESC→abcd/abcd/abcd/ab）。164单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS。新增TERMINAL-UNKNOWN-ESC.md+README链接；v0.625.0（versionCode 626）：workflow run `51523264527` attempt1 的 Build,test and sign 挂起>10min → cancel → rerun attempt2，`gh run watch` success（completed/headSha d39afe6b…）。latest manifest 0.625.0（code 626，size 11985078，sha256 396ffb3c…）；仅JVM无PTY。
