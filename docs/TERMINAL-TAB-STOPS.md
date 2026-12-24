@@ -47,3 +47,8 @@
   - `012345 ESC H CSI1g CSI1G \t X` → `012345X`：TBC 参数1按实现忽略，不删除 custom stop6，所以仍停在6。
   - `ESC H a \t X` → `a       X`：在 col0 执行 HTS 不设置 stop，后续 tab 仍用默认8。
 - 仅测试/文档，无 app 代码；165单测/assemble/lint通过；ROLE-AUDIT PASSED；无新截图/设备操作（ui-smoke16沿用 app 未变基线）。
+
+## v0.634.0 第 523 轮：HTS+CHT 真机 PTY 实证
+
+- ADBKeyboard 输入 PowerShell encoded command 至 cmd.exe，真实 PTY 输出 `012345 ESC H ESC[1G ESC[I X|HTS+CHT`；终端 uiautomator/screenshot 显示第二行 `012345X|HTS+CHT`：HTS 在 col6 设置 custom stop，CHT 使用 custom stop6 写 X。截图 `terminal-rep-hts-real-1080.png`（同见 TERMINAL-REP v0.634 节）。
+- 仍仅 JVM：默认8列CHT/CBT、CHT/CBT 多步/边界、TBC等其余组合。

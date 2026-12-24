@@ -6813,3 +6813,8 @@
 ### 本轮完成
 
 - htsAndTbc...测试增2断言总165：CSI1g在custom6忽略→012345X；col0 ESC H忽略，a\tX默认8→a__X。仅测试/文档，无app代码165单测/assemble/lint，ROLE-AUDIT PASSED。更新TERMINAL-TAB-STOPS/README/CHANGELOG/STATUS；v0.633.0（versionCode 634）已发布：workflow run `51534605780` 成功；latest manifest 0.633.0（code 634，size 11985074，sha256 29cac5f3…）；bump。
+## 2026-12-24 · 第 523 轮（第 636 轮）— 真实PTY REP/HTS+CHT验收成功（v0.634.0 docs-only+截图）
+
+### 本轮完成
+
+- .tmp ADBKeyboard临时安装测IME，真实cmd PTY经PowerShell encoded command Clear-Host后输出 a ESC[3b→aaaa|REP；012345 ESC H ESC[1G ESC[I X→012345X|HTS+CHT。uiautomator+截图terminal-rep-hts-real-1080.png sha86f80b89 size67397验证。C1 char155 Windows控制台为?未真机验证仍JVM。恢复Gboard/卸载ADBKeyboard/删tmp APK；旧清屏终端缺banner使smoke fail，关终端后smoke新建再16 PASS。165单测/assemble/lint。更新TERMINAL-REP/TAB-STOPS/VT-MATRIX/CHECKPOINT/README/CHANGELOG/STATUS；v0.634.0（versionCode635）docs-only bump。

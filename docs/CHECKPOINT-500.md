@@ -103,3 +103,8 @@
 ## 第 521 轮补记（v0.632.0）
 
 - 当前最近发布 **v0.631.0 / versionCode 632**：workflow `51532332652` completed/success attempt1；manifest size11985074，sha256 `f431d2cbc1ca65a5795997ff009f52b74346b0664098178ae551f6c07541c42e`。当前 JVM 单测165（含 HTS/TBC、CHT 与 custom stop、TBC 只清当前 custom 的断言），ROLE-AUDIT179/171/8，ui-smoke16。
+
+## 第 523 轮补记（v0.634.0）：真实 PTY 验证突破
+
+- 安装临时 ADBKeyboard 后成功向终端 EditText 注入 PowerShell encoded command；真实 PTY 输出经 uiautomator 显示 `aaaa|REP`、`012345X|HTS+CHT`，截图 docs/reference/android-screens/terminal-rep-hts-real-1080.png（67397B，sha25686f80b89…）。REP、HTS、CHT 的真实 PTY 限制解除；C1 `[char]155` 在 Windows 控制台变 `?`，C1 仍 JVM-only。
+- 已恢复 Gboard、卸载 ADBKeyboard、删临时 APK；清屏终端无 banner导致一次smoke失败，关闭后smoke新建终端再跑16 PASS。无 app 代码变化。
