@@ -272,4 +272,12 @@ class DshTerminalTextTest {
         assertEquals("", terminalPlainText("a\u001Bc\u001B[2b"))
         assertEquals("XXX", terminalPlainText("a\u001BcX\u001B[2b"))
     }
+
+    @Test
+    fun unknownEscapeSequencesAreConsumedWithoutLeakingFinalByte() {
+        assertEquals("abcd", terminalPlainText("ab\u001BZcd"))
+        assertEquals("abcd", terminalPlainText("ab\u001BHcd"))
+        assertEquals("abcd", terminalPlainText("ab\u001B#8cd"))
+        assertEquals("ab", terminalPlainText("ab\u001B"))
+    }
 }

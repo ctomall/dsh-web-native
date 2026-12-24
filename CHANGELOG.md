@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.625.0 — 2026-12-24
+
+- 终端未知ESC消费：已知ESC/CSI分支后增加通用回退，跳过中间0x20–2F到final0x30–7E并消费，未知ESC H/Z/ESC#8不再泄漏final字节；仅忽略不实现功能。新unknownEscapeSequencesAreConsumedWithoutLeakingFinalByte总163→164（Z/H/#8/末尾ESC→abcd/abcd/abcd/ab）。164单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS；仅JVM。
+
 ## v0.624.0 — 2026-12-24
 
 - 终端支持矩阵文档docs/TERMINAL-VT-MATRIX.md：汇总截至v0.623的terminalPlainText基础/C1/CSI/ESC/OSC/DCS/REP/CHT-CBT已支持项、JVM证据、明确仍缺（真实PTY、SGR渲染、自定义tab stops、设备应答、复杂grapheme等）。README链接；docs-only无app代码，163单测/assemble/lint。

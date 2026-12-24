@@ -6768,3 +6768,8 @@
 ### 本轮完成
 
 - 新增docs/TERMINAL-VT-MATRIX.md：汇总基础/C1/CSI/ESC/OSC-DCS/REP/CHT-CBT及明确未支持项/真实PTY限制；README链接；无app代码163单测/assemble/lint；v0.624.0（versionCode 625）已发布：workflow run `51521887514` 成功；latest manifest 0.624.0（code 625，size 11985078，sha256 c91c0a83…）；docs-only，163单测/assemble/lint。
+## 2026-12-24 · 第 514 轮（第 627 轮）— 未知ESC序列消费不泄漏final字节（v0.625.0）
+
+### 本轮完成
+
+- DshTerminalClient在CSI分支后、when(ch)前加通用ESC回退，跳过intermediate0x20–2F及final0x30–7E并消费；未知ESC H/Z/#8不再泄漏。新unknownEscapeSequencesAreConsumedWithoutLeakingFinalByte总163→164（Z/H/#8/末尾孤立ESC→abcd/abcd/abcd/ab）。164单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS。新增TERMINAL-UNKNOWN-ESC.md+README链接；v0.625.0（versionCode626）bump。仅JVM无PTY。
