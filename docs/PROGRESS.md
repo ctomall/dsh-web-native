@@ -6852,4 +6852,4 @@
 
 ### 本轮完成
 
-- 更新Timeline gap-terminal-vt-remaining/gap-terminal/accept-screens notes：真实PTY范围+6截图+ui-smoke清屏fallback实测；CHECKPOINT补记。无app代码165单测/assemble/lint；README/CHANGELOG/STATUS；v0.641.0（versionCode642）docs-only bump。
+- 更新Timeline gap-terminal-vt-remaining/gap-terminal/accept-screens notes：真实PTY范围+6截图+ui-smoke清屏fallback实测；CHECKPOINT补记。无app代码165单测/assemble/lint；README/CHANGELOG/STATUS；v0.641.0（versionCode 642）已发布：workflow run `51582286227` 成功；latest manifest 0.641.0（code 642，size 11985074，sha256 3b1291cb…）；docs-only，165单测/assemble/lint。
