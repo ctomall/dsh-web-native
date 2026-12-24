@@ -16,3 +16,10 @@
   - `abcdef ESC[4h ESC c Y` → `Y`（RIS 清 insert 状态/屏）
 - 168单测、assembleDebug、lintDebug通过；ROLE-AUDIT179/171/8 PASSED；安装新build→force-stop/start→15s→ui-smoke16 PASS行/exit0。
 - 限制：仅 JVM 模型验证，无 IRM 真机 PTY 截图；行超宽按 columns 截断在插满时可能不保留最右宽字半格，复杂 grapheme/pending-wrap 仍未实现。
+
+## v0.648.0 第 537 轮：IRM 插入/替换模式真实 PTY 验证
+
+- ADBKeyboard→PowerShell encoded→cmd PTY，`Clear-Host` 后输出 `abcdef ESC[4h ESC[2G X ESC[8G |IRM` → `aXbcdef|IRM`（插入 X 使 b..f 右移一列）；第二行 `abcdef ESC[4l ESC[2G Y ESC[7G |REPLACE` → `aYcdef|REPLACE`（4l 恢复覆盖，不再右移）。uiautomator文本与截图一致。
+- 截图 `docs/reference/android-screens/terminal-irm-real-1080.png`（1080×2400，70150B，sha256 7b1c178f…）。
+- 恢复 Gboard、disable+uninstall ADBKeyboard、删.tmp APK、force-stop/start→ui-smoke 仍 terminal-cleared16 PASS行/exit0（清屏终端 fallback 生效）。无 app 代码变更；168单测/assemble/lint。
+- 仍仅 JVM：宽字/emoji IRM、RIS 清 insertMode、autoWrap 等边界。

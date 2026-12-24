@@ -147,3 +147,7 @@
 - Timeline `gap-terminal-vt-remaining`/`gap-terminal`/`accept-screens` notes滚到 v0.645：167单测；新增 CSI a/e HPR/VPR (v0.642)、CSI ` HPA (v0.643)、真实PTY HPR/HPA/VPR (v0.644)；真实PTY截图共8张；ui-smoke terminal-cleared 在真实cls与clean APK后均16 PASS（v0.640/645）。仍缺SGR实际渲染/复杂grapheme/pending-wrap/设备应答/TalkBack等。
 - 最近发布 v0.645.0/code646/sha656de9da…/size11985078；README当前版本行/最新入口已修正为v0.645.0。无app代码改动。
 
+
+## 第 537 轮补记（v0.648.0）
+
+- IRM真机验证：4h插入X→aXbcdef|IRM；4l后替换Y→aYcdef|REPLACE。截图terminal-irm-real-1080.png 70150B sha7b1c178f…。恢复Gboard/卸载ADBKeyboard/APK删；清屏终端ui-smoke16 PASS。无app代码168单测。

@@ -6883,3 +6883,8 @@
 ### 本轮完成
 
 - terminalPlainText增insertMode state；CSI 4h/l开关；emitPrinted在auto-wrap与padding后按width插入空格并columns截尾，宽字/代理对/continuation保持，RIS reset false。新insertModeShiftsRightAndReplaceModeRestoresOverwrite总167→168（六断言）。168单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS。新增TERMINAL-INSERT-MODE.md+README链接；VT矩阵168/mode4；v0.647.0（versionCode 648）已发布：workflow run `51591073643` 成功；latest manifest 0.647.0（code 648，size 11985078，sha256 55165698…）；168单测/assemble/lint。
+## 2026-12-24 · 第 537 轮（第 650 轮）— IRM插入/替换真实PTY验证（v0.648.0 docs-only+截图）
+
+### 本轮完成
+
+- ADBKeyboard→PowerShell→cmd PTY：4h插入X→aXbcdef|IRM；4l后替换Y→aYcdef|REPLACE。截图terminal-irm-real-1080.png 70150B sha7b1c178f…。恢复Gboard/卸载ADBKeyboard/APK删；清屏终端ui-smoke16 PASS。168单测/assemble/lint。更新INSERT-MODE/VT-MATRIX/REAL-PTY-VERIFICATION/CHECKPOINT/README/CHANGELOG/STATUS；v0.648.0（versionCode649）docs-only bump。

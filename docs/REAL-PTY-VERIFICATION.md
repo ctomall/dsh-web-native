@@ -1,4 +1,4 @@
-# 真实 PTY 终端控制序列验收方法（v0.634–636 使用记录）
+﻿# 真实 PTY 终端控制序列验收方法（v0.634–636 使用记录）
 
 ## 前置
 
@@ -51,3 +51,8 @@ $b64 = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($cmd))
 
 - HPR/HPA：`docs/reference/android-screens/terminal-hpr-hpa-real-1080.png`（68034B，sha256 5c942d1e…）显示 `abc  X|HPR`、`abXdef|HPA`。
 - VPR：`terminal-vpr-real-1080.png`（64611B，sha256 1f2f4262…）显示 `a\nb\nc\n\n X|VPR`。
+
+## v0.648 IRM
+
+- 4h 插入 X → Xbcdef|IRM；4l 后替换 Y → Ycdef|REPLACE；截图 	erminal-irm-real-1080.png 70150B sha256 7b1c178f…。
+

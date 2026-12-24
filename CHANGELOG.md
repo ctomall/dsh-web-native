@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.648.0 — 2026-12-24
+
+- IRM真机PTY验收（docs-only+截图）：4h插入X→aXbcdef|IRM；4l后替换Y→aYcdef|REPLACE。截图terminal-irm-real-1080.png 70150B sha7b1c178f…。恢复Gboard/ADBKeyboard卸载/APK删；ui-smoke16 PASS；无app代码168单测/assemble/lint。
+
 ## v0.647.0 — 2026-12-24
 
 - 终端IRM插入模式：CSI 4h插入右移width、4l恢复覆盖、RIS重置false；写前按width插空格并columns截断，宽字及continuation保持。新insertModeShiftsRightAndReplaceModeRestoresOverwrite总167→168（aXbcdef/XYbcdef/Xa/Xa汉b/autoWrap/RIS）。168单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS；仅JVM无IRM真机截圖。更新VT矩阵/README。
