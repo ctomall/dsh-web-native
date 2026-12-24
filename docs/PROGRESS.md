@@ -6743,3 +6743,8 @@
 ### 本轮完成
 
 - terminalPlainText正常打印分支zero-width后加Character.isISOControl跳过未处理C0/未映射C1。新ignoresRemainingUnhandledIsoControlCharacters总161→162：a SOH b STX SO SI 0x81 c→abc；NUL BEL ok US→ok；ETX EOT 0x82→空。162单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS。更新TERMINAL-C0-PADDING/README/CHANGELOG/STATUS；v0.619.0（versionCode 620）已发布：workflow run `51516800694` 成功；latest manifest 0.619.0（code 620，size 11985074，sha256 27166936…）；bump。
+## 2026-12-24 · 第 509 轮（第 622 轮）— 修RIS后REP记忆旧字符（v0.620.0）
+
+### 本轮完成
+
+- ESC c分支补lastPrinted=null修复v0.607 REP跨RIS泄漏；新fullResetClearsTheRepetitionTarget总162→163（a ESCc ESC[2b→空；a ESCc X ESC[2b→XXX）。163单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS。更新TERMINAL-REP/README/CHANGELOG/STATUS；v0.620.0（versionCode621）bump。

@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.620.0 — 2026-12-24
+
+- 修RIS后REP状态泄漏：ESC c全复位分支新增lastPrinted=null；复位后无前字符REP为空，复位后新字符可重复。新fullResetClearsTheRepetitionTarget总162→163（a ESCc ESC[2b→""；a ESCc X ESC[2b→XXX）。163单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS；仅JVM。
+
 ## v0.619.0 — 2026-12-24
 
 - 剩余控制码忽略：terminalPlainText正常打印分支zero-width后检查Character.isISOControl并跳过未处理C0/C1（SOH/STX/SO/SI/0x81等），既有换行/R/T/B/ESC/C1已映射路径不先受影响。新ignoresRemainingUnhandledIsoControlCharacters总161→162（三断言）。162单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS；仅JVM。

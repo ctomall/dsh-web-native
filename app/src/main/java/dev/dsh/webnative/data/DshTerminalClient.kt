@@ -296,6 +296,7 @@ fun terminalPlainText(raw: String, columns: Int = 0): String {
             savedMainScrollTop = 0
             savedMainScrollBottom = null
             autoWrap = true
+            lastPrinted = null
             i += 2
             continue
         }

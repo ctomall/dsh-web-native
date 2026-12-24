@@ -266,4 +266,10 @@ class DshTerminalTextTest {
         assertEquals("ok", terminalPlainText("\u0000\u0007ok\u001F"))
         assertEquals("", terminalPlainText("\u0003\u0004\u0082"))
     }
+
+    @Test
+    fun fullResetClearsTheRepetitionTarget() {
+        assertEquals("", terminalPlainText("a\u001Bc\u001B[2b"))
+        assertEquals("XXX", terminalPlainText("a\u001BcX\u001B[2b"))
+    }
 }

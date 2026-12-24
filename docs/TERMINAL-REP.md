@@ -12,3 +12,10 @@
   - 无前字符 `ESC[3b` → 空串。
 - 154 单测、assembleDebug、lintDebug通过；ROLE-AUDIT仍179/171/8 PASSED；安装新 build 后 restart→`node tools\\ui-smoke.mjs`→16 PASS行/exit0。
 - 限制：没有通过真实 PTY 发 CSI REP 的 device 截图/录屏；仅 JVM `terminalPlainText` 验收。REP 对后续组合符/emoji 变体仅重复基础 scalar 不重复完整簇；未支持 8-bit C1 CSI 0x9b。
+
+## v0.620.0 第 509 轮：修 ESC c（RIS）后 REP 还记住旧字符的状态泄漏
+
+- 回归：v0.607 REP 引入 `lastPrinted`；ESC c 仅重置 rows/cursor/saved/scroll/autoWrap，没有把 lastPrinted 清零。全屏复位后执行 CSI b 仍可能重复复位前最后一个字符（例如 `a ESC c ESC[2b` 会错误出 `aa`）。
+- 修正：ESC c 分支在清 rows/autoWrap 后加 `lastPrinted = null`；复位后无前一字符时 REP no-op，复位后新打印字符仍可作为 REP 目标。
+- 新测试 `DshTerminalTextTest.fullResetClearsTheRepetitionTarget`（总 **162→163**）：`a ESC c ESC[2b` → `""`；`a ESC c X ESC[2b` → `XXX`。
+- 163单测、assembleDebug、lintDebug通过；ROLE-AUDIT仍179/171/8 PASSED；安装新build→restart→ui-smoke16 PASS行/exit0。仅 JVM 文本模型，无真实 PTY 截图。
