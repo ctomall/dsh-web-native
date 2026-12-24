@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.640.0 — 2026-12-24
+
+- 清屏终端fallback实测（docs-only）：ADBKeyboard聚焦cmd终端运行cls后banner=false但prompt/chrome=true；ui-smoke输出PASS terminal-cleared并全16 PASS/exit0；恢复Gboard/卸载ADBKeyboard/删APK后再跑仍16 PASS。无app代码165单测/assemble/lint。
+
 ## v0.639.0 — 2026-12-24
 
 - ui-smoke兼容清屏终端：terminal断言不再只认Microsoft Windows banner；无banner时用「终端」「Ctrl+C」「关闭终端标签」「&gt;」四条件判定已附着。node --check exit0；对旧真实Clear-Host dump ex1.xml四条件均true且bannerfalse；正常banner路径ui-smoke PASS。仅测试工具/文档，无app代码165单测/assemble/lint。

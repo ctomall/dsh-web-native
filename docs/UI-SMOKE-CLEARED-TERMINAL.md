@@ -11,3 +11,9 @@
   - 对真实 ADBKeyboard/Clear-Host 后的保存 dump `F:\dsh-app\.tmp\emu2\ex1.xml` 用 Node 检查：`终端 true / Ctrl+C true / 关闭终端标签 true / &gt; true / Microsoft Windows false` → 走 fallback 并通过四项；
   - 重新在当前有 banner 的新终端运行 `node tools/ui-smoke.mjs` → `UI-SMOKE PASSED` / exit0（原 banner 分支）。
 - 限制：未在修复后重新把当前终端 Clear-Host 再跑完整 smoke；fallback 以旧真实 dump 验证四项。该脚本改动不影响 app 代码，无新截图/新单测。
+
+## v0.640.0 第 529 轮：修复后真实清屏终端跑通 `terminal-cleared` 分支
+
+- 补 v0.639 限制：本轮重新临时 ADBKeyboard 聚焦终端输入，先试 `Clear-Host`（cmd 不识别，错误；仍保留 banner），改用 cmd `cls` → 3s 后 uiautomator 确认 `Microsoft Windows=false`、`&gt;=true`、终端/Ctrl+C/关闭终端标签均 true。
+- 保持该 terminal 被清屏状态，完整运行 `node tools\\ui-smoke.mjs` → `PASS terminal-cleared: "终端", "Ctrl+C", "关闭终端标签", "&gt;"`，其余15项同样 PASS，**16 PASS行 / exit0**。证明 v0.639 新 fallback 全流程真实通过，不只是对旧dump静态验证。
+- 随后 IME切回Gboard、disable+uninstall ADBKeyboard、删.tmp APK；再次运行 ui-smoke（仍是 cleared terminal）→ 仍 PASS terminal-cleared / UI-SMOKE PASSED / exit0；default_input_method=Gboard。无 app 代码变更；165单测/assemble/lint。

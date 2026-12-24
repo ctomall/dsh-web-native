@@ -6843,3 +6843,8 @@
 ### 本轮完成
 
 - tools/ui-smoke.mjs terminal检查读terminalXml；有banner走原3断言，无banner走terminal-cleared四断言（终端/Ctrl+C/关闭终端标签/&gt;）。node --check exit0；真实旧Clear-Host dump ex1.xml四条件true/bannerfalse；当前banner终端ui-smoke PASS。新增UI-SMOKE-CLEARED-TERMINAL.md+README链接；无app代码165单测/assemble/lint；v0.639.0（versionCode 640）已发布：workflow run `51579408919` 成功；latest manifest 0.639.0（code 640，size 11985078，sha256 bc8f2482…）；测试工具+docs，165单测/assemble/lint。
+## 2026-12-24 · 第 529 轮（第 642 轮）— 实测清屏终端terminal-cleared分支（v0.640.0 docs-only）
+
+### 本轮完成
+
+- 临时ADBKeyboard→tap terminal input→先Clear-Host(cmd不识)→cls成功清banner；dump banner=false/&gt;=true/chrome=true。原状态完整ui-smoke：PASS terminal-cleared，16 PASS exit0；恢复Gboard/卸载ADBKeyboard/删APK再跑仍16 PASS。无app代码165单测/assemble/lint；更新UI-SMOKE-CLEARED-TERMINAL/README/CHANGELOG/STATUS；v0.640.0（versionCode641）docs-only bump。
