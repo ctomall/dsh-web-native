@@ -230,6 +230,26 @@ fun terminalPlainText(raw: String, columns: Int = 0): String {
         }
         col = 0
     }
+    var lastPrinted: String? = null
+    fun emitPrinted(text: String) {
+        val cp = Character.codePointAt(text, 0)
+        val count = Character.charCount(cp)
+        val width = if (count == 2 || isTerminalWideChar(text[0])) 2 else 1
+        if (columns > 0 && autoWrap && col + width > columns && col > 0) advanceLine()
+        val line = rows[row]
+        while (line.length < col) line.append(' ')
+        if (count == 2) {
+            if (col < line.length) line.setCharAt(col, text[0]) else line.append(text[0])
+            if (col + 1 < line.length) line.setCharAt(col + 1, text[1]) else line.append(text[1])
+        } else if (isTerminalWideChar(text[0])) {
+            if (col < line.length) line.setCharAt(col, text[0]) else line.append(text[0])
+            if (col + 1 < line.length) line.setCharAt(col + 1, TERMINAL_WIDE_CONTINUATION)
+            else line.append(TERMINAL_WIDE_CONTINUATION)
+        } else {
+            if (col < line.length) line.setCharAt(col, text[0]) else line.append(text[0])
+        }
+        col += width
+    }
     var i = 0
     while (i < cleaned.length) {
         val ch = cleaned[i]
@@ -404,6 +424,12 @@ fun terminalPlainText(raw: String, columns: Int = 0): String {
                         col = savedCol.coerceIn(0, 2000)
                         ensureRow(row)
                     }
+                    'b' -> {
+                        val previous = lastPrinted
+                        if (previous != null) repeat((arg ?: 1).coerceIn(1, 10_000)) {
+                            emitPrinted(previous)
+                        }
+                    }
                     'X' -> {
                         val line = rows[row]
                         val end = (col + (arg ?: 1)).coerceAtMost(line.length)
@@ -487,27 +513,10 @@ fun terminalPlainText(raw: String, columns: Int = 0): String {
                     i += charCount
                     continue
                 }
-                val charWidth = if (charCount == 2 || isTerminalWideChar(ch)) 2 else 1
-                if (columns > 0 && autoWrap && col + charWidth > columns && col > 0) {
-                    advanceLine()
-                }
-                val line = rows[row]
-                while (line.length < col) line.append(' ')
-                if (charCount == 2) {
-                    if (col < line.length) line.setCharAt(col, ch) else line.append(ch)
-                    val low = cleaned[i + 1]
-                    if (col + 1 < line.length) line.setCharAt(col + 1, low) else line.append(low)
-                    col += 2
-                    i++
-                } else if (isTerminalWideChar(ch)) {
-                    if (col < line.length) line.setCharAt(col, ch) else line.append(ch)
-                    if (col + 1 < line.length) line.setCharAt(col + 1, TERMINAL_WIDE_CONTINUATION)
-                    else line.append(TERMINAL_WIDE_CONTINUATION)
-                    col += 2
-                } else {
-                    if (col < line.length) line.setCharAt(col, ch) else line.append(ch)
-                    col += 1
-                }
+                val text = cleaned.substring(i, i + charCount)
+                emitPrinted(text)
+                lastPrinted = text
+                if (charCount == 2) i++
             }
         }
         i += 1

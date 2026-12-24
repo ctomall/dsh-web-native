@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.607.0 — 2026-12-24
+
+- 终端CSI REP：terminalPlainText新增'b'重复前一可打印字符arg默认1限1..10000；抽出emitPrinted处理宽度/换行/代理对，普通打印分支复用且lastPrinted仅成功非zero-width后更新。新DshTerminalTextTest重复计数/SGR中断/emoji代理对/宽字cols5换行/无前字符断言总153→154。154单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS；无真实PTY截图。
+
 ## v0.606.0 — 2026-12-24
 
 - TIFF损坏页恢复入口：预览error分支若tiffPageIndex>0显示「返回第 1 页」Role.Button，点击index=0复用缓存首屏，父级tab map同步归0；保留点此重试/不静默回退。真机raw两页TIFF第二页compression tag259改99：第1/2页正常→下一页→「读取文件失败：无法解码图片」+点此重试+返回第1页（截图tiff-corrupt-page-recovery-1080.png）；点返回中心→desc/meta第1/2页恢复；logcat all3/network1/cached2。153单测/assemble/lint；ROLE-AUDIT179/171/8；清理重启ui-smoke16 PASS。

@@ -190,4 +190,14 @@ class DshTerminalTextTest {
         assertEquals("X", terminalPlainText("${emoji}\uFE0F\bX"))
         assertEquals("${emoji}X", terminalPlainText("${emoji}\u200DX"))
     }
+
+    @Test
+    fun repeatsPrecedingPrintedCharacterWithCountDefaultsAndWideWrapping() {
+        assertEquals("aaaa", terminalPlainText("a\u001B[3b"))
+        assertEquals("xx", terminalPlainText("x\u001B[b"))
+        assertEquals("aaa", terminalPlainText("a\u001B[31m\u001B[2b"))
+        assertEquals("😀😀😀", terminalPlainText("😀\u001B[2b"))
+        assertEquals("汉汉\n汉", terminalPlainText("汉\u001B[2b", columns = 5))
+        assertEquals("", terminalPlainText("\u001B[3b"))
+    }
 }

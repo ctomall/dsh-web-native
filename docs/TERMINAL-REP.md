@@ -1,0 +1,14 @@
+# 终端 CSI REP（重复前一个可打印字符）— v0.607.0（第 496/609 轮）
+
+- 新增 `DshTerminalClient.terminalPlainText` 的 CSI `b` 分支：`REP` 重复前一个被绘制的可打印字符 `PS` 次（默认/0 → 1，范围 clamp 1..10000）。
+- 抽出局部 `emitPrinted(text)`：打印单字符/代理对到当前 row/col，处理行首填充、宽字符 continuation、宽字换行（`autoWrap` + `columns`）。原普通可打印分支也改用该 emitter；`lastPrinted` 只在成功绘制非 zero-width code point 后更新，因此 SGR/OSC 等控制序列不会清掉之前的 REP 目标。
+- 组合符/变体选择符/ZWJ 等 zero-width 仍沿原逻辑追加到前一字符，不成为 lastPrinted；REP 重复基础可打印字符，不试图重建任意 grapheme cluster（限制）。
+- 新增 `DshTerminalTextTest.repeatsPrecedingPrintedCharacterWithCountDefaultsAndWideWrapping`（总测试 **153→154**）：
+  - `a ESC[3b` → `aaaa`；
+  - `x ESC[b`（省略参数）→ `xx`；
+  - `a ESC[31m ESC[2b`（中间 SGR）→ `aaa`；
+  - `😀 ESC[2b` → `😀😀😀`（代理对重复）；
+  - `汉 ESC[2b` columns=5 → `汉汉\n汉`（第3次宽字换行）；
+  - 无前字符 `ESC[3b` → 空串。
+- 154 单测、assembleDebug、lintDebug通过；ROLE-AUDIT仍179/171/8 PASSED；安装新 build 后 restart→`node tools\\ui-smoke.mjs`→16 PASS行/exit0。
+- 限制：没有通过真实 PTY 发 CSI REP 的 device 截图/录屏；仅 JVM `terminalPlainText` 验收。REP 对后续组合符/emoji 变体仅重复基础 scalar 不重复完整簇；未支持 8-bit C1 CSI 0x9b。
