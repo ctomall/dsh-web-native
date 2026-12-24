@@ -6887,4 +6887,4 @@
 
 ### 本轮完成
 
-- ADBKeyboard→PowerShell→cmd PTY：4h插入X→aXbcdef|IRM；4l后替换Y→aYcdef|REPLACE。截图terminal-irm-real-1080.png 70150B sha7b1c178f…。恢复Gboard/卸载ADBKeyboard/APK删；清屏终端ui-smoke16 PASS。168单测/assemble/lint。更新INSERT-MODE/VT-MATRIX/REAL-PTY-VERIFICATION/CHECKPOINT/README/CHANGELOG/STATUS；v0.648.0（versionCode649）docs-only bump。
+- ADBKeyboard→PowerShell→cmd PTY：4h插入X→aXbcdef|IRM；4l后替换Y→aYcdef|REPLACE。截图terminal-irm-real-1080.png 70150B sha7b1c178f…。恢复Gboard/卸载ADBKeyboard/APK删；清屏终端ui-smoke16 PASS。168单测/assemble/lint。更新INSERT-MODE/VT-MATRIX/REAL-PTY-VERIFICATION/CHECKPOINT/README/CHANGELOG/STATUS；v0.648.0（versionCode 649）已发布：workflow run `51592663418` 成功；latest manifest 0.648.0（code 649，size 11985078，sha256 b4b1c101…）；docs-only+截图，168单测/assemble/lint。
