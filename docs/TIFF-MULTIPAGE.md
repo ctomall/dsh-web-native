@@ -73,3 +73,11 @@
 - 真机两页 TIFF 两个：`_mp_tiff_tab_a.tiff`（红/绿）、`_mp_tiff_tab_b.tiff`（蓝/黄），各64×32、12576B。打开 A→下一页→A 第2/2页绿；返回文件列表→打开 B→B 第1/2页（另种颜色）；点顶部 A tab（130,145）→3s 后 dump：`图片预览…tab_a.tiff，第2/2页`、meta `12576 字节 · 64×32 · 共2页 · 第2/2页`、按钮第2/2；证 A 页码被记住独立于 B。
 - logcat `_mp_tiff_tab_a`：all=3 / network=2 / cached=1（A 初次fetch、A内部下一页cached、切回A page2重新fetch），符合字节缓存不跨 tab、页码 map 跨 tab 保留。
 - probe/脚本删除→force-stop重启→`node tools\\ui-smoke.mjs`→16 PASS行/exit0；152单测/assemble/lint；ROLE-AUDIT178/170/8 PASSED。限制：仅当前 WorkspaceFilesPanel 生命周期，离开/关闭面板/关 tab 会忘；watchReload 后页数变少未加自动回退（仍 decode null 报错）；未测关 tab 后重开（源码移除key应回 page1）。
+
+## v0.603.0 第 492 轮：记住的 TIFF 页在文件重读后不存在 → 自动回退第1页
+
+- 修补 v0.602 已知限制：当 tab 记住 pageIndex 但文件重读后页数变少（如2页→1页），旧逻辑 `decodeTiffArgb(bytes, oldIndex)` 返回 null → 「无法解码图片」。
+- `useCachedTiff` 条件去掉了 `tiffPageIndex > 0`：只要有当前 scope/path 的 bytes 且 reload 版本匹配即可用（首次仍 cache null 会 fetch；回退到 index0 可复用缓存，不再多一轮网络）。
+- 图片解码分支先试图当前页；若 TIFF 当前页解码 null 且 index>0，再解第0页；**仅当 firstPage.pageCount <= index**（即记住页确已不存在）才 `tiffPageIndex=0` 并改用 firstPage。若只是当前页损坏但页数仍足够，则不静默回第1页，继续报无法解码。BitmapFactory 可解时仍优先；SVG/普通图片不变。
+- 真机复现：`_mp_tiff_shrink_a.tiff` 两页红/绿12576B → 打开翻到第2/2；`_mp_tiff_shrink_b.tiff` 单页黄6284B → 返回列表打开B；在B预览时把磁盘A替换为单页蓝6284B → 点顶部A tab（180,145）→3s dump：`content-desc=图片预览：_mp_tiff_shrink_a.tiff`（不再有第2/2），meta `6284 字节 · 64×32`（无多页/按钮），无「无法解码图片」；证明回退到新第1页且 pager 消失、父级 map 也随 index0移除。截图 `docs/reference/android-screens/tiff-shrink-fallback-1080.png`（1080×2400，40166B）。
+- 清理probe/脚本→force-stop重启ui-smoke16 PASS；152单测/assemble/lint；ROLE-AUDIT178/170/8 PASSED。限制：仅在解码当前页null且first页能解码且越界时回退；如果文件变成非TIFF/整页损坏仍报错；没有单元测试覆盖此UI分支（通过真机场景验证）。

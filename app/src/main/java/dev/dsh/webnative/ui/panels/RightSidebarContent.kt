@@ -790,7 +790,7 @@ private fun WorkspaceFilePreview(
             try {
                 val isTiff = previewKind == FilePreviewKind.Image &&
                     path.substringAfterLast('.').lowercase() in setOf("tif", "tiff")
-                val useCachedTiff = isTiff && tiffPageIndex > 0 &&
+                val useCachedTiff = isTiff &&
                     tiffBytes != null && tiffCacheReload == watchReload
                 val bytes: ByteArray
                 val totalBytes: Long?
@@ -810,13 +810,19 @@ private fun WorkspaceFilePreview(
                 val bitmap = if (previewKind == FilePreviewKind.Svg) {
                     decodeSvgBitmap(bytes)
                 } else {
-                    BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
-                        ?: if (isTiff) {
-                            decodeTiffArgb(bytes, tiffPageIndex)?.let { tiff ->
-                                tiffPageCount = tiff.pageCount
-                                Bitmap.createBitmap(tiff.pixels, tiff.width, tiff.height, Bitmap.Config.ARGB_8888)
-                            }
-                        } else null
+                    val decodedImage = BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+                    var decodedTiff = if (isTiff) decodeTiffArgb(bytes, tiffPageIndex) else null
+                    if (isTiff && decodedTiff == null && tiffPageIndex > 0) {
+                        val firstPage = decodeTiffArgb(bytes, 0)
+                        if (firstPage != null && tiffPageIndex >= firstPage.pageCount) {
+                            tiffPageIndex = 0
+                            decodedTiff = firstPage
+                        }
+                    }
+                    decodedImage ?: decodedTiff?.let { tiff ->
+                        tiffPageCount = tiff.pageCount
+                        Bitmap.createBitmap(tiff.pixels, tiff.width, tiff.height, Bitmap.Config.ARGB_8888)
+                    }
                 }
                 if (bitmap == null) {
                     error = if (previewKind == FilePreviewKind.Svg) "无法解析 SVG" else "无法解码图片"

@@ -6656,3 +6656,9 @@
 
 - WorkspaceFilesPanel增fileTiffPages remember(scopeId) Map；WorkspaceFilePreview增initialTiffPageIndex/onTiffPageIndexChange，内部state取initial，LaunchedEffect同步父级，onCloseTab删key，scope变清空。字节缓存仍当前preview生命周期。
 - 真机两页TIFF A红/绿 B蓝/黄12576B：A→next→page2/2；返回文件列表开B→1/2；点A tab130,145→恢复2/2 desc/meta/按钮；logcat A all3 network2 cached1证字节不跨tab但页码保留。probe删重启ui-smoke16 PASS；152单测/assemble/lint；ROLE-AUDIT178/170/8 PASS。更新TIFF-MULTIPAGE/README/CHANGELOG/STATUS；v0.602.0（versionCode 603）已发布：workflow run `51493162019` 成功；latest manifest 0.602.0（code 603，size 11968694，sha256 142f69c1…）；bump。
+## 2026-12-24 · 第 492 轮（第 605 轮）— TIFF文件变少时记住页自动回退（v0.603.0）
+
+### 本轮完成
+
+- RightSidebar：useCachedTiff去掉index>0限制；解码当前TIFF页null且index>0再解first，仅first.pageCount<=index则index=0并显示first，损坏但页数足仍报错；非TIFF/SVG不变。
+- 真机：A两页红/绿→翻2/2；B单页黄打开；在B时把A替换为单页蓝6284B；点A tab180,145→3s desc无第2/2、meta6284字节·64×32无pager无错误（fallback成功），截图tiff-shrink-fallback-1080.png 40166B；删probe重启ui-smoke16 PASS；152单测/assemble/lint；ROLE-AUDIT178/170/8 PASS。更新TIFF-MULTIPAGE/README/CHANGELOG/STATUS；v0.603.0（versionCode604）bump。
