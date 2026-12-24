@@ -6923,4 +6923,4 @@
 
 ### 本轮完成
 
-- 临时ADBKeyboard真实cmd生成LINE1…120；搜索LINE42→1/1，截图terminal-search-autoscroll-line42-1080.png121651B sha0f3d0f00…显示LINE20–57 LINE42居中高亮，补v0.654未验滚动；恢复Gboard/ADBKeyboard卸载/APK删→ui-smoke18 PASS；无app代码168单测/assemble/lint；ROLE-AUDIT183/175/8。更新TERMINAL-SEARCH/CHECKPOINT/README/CHANGELOG/STATUS；v0.655.0（versionCode656）docs-only bump。
+- 临时ADBKeyboard真实cmd生成LINE1…120；搜索LINE42→1/1，截图terminal-search-autoscroll-line42-1080.png121651B sha0f3d0f00…显示LINE20–57 LINE42居中高亮，补v0.654未验滚动；恢复Gboard/ADBKeyboard卸载/APK删→ui-smoke18 PASS；无app代码168单测/assemble/lint；ROLE-AUDIT183/175/8。更新TERMINAL-SEARCH/CHECKPOINT/README/CHANGELOG/STATUS；v0.655.0（versionCode 656）已发布：workflow run `51603286516` 成功；latest manifest 0.655.0（code 656，size 11985078，sha256 fc784c76…）；docs-only+截图，168单测/assemble/lint。
