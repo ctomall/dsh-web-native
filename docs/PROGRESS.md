@@ -6897,4 +6897,4 @@
 
 ### 本轮完成
 
-- TerminalPanel新增searchOpen/searchQuery状态、标题放大镜Role.Button、底部搜索Row（BasicTextField占位、N处/无匹配、清空Role.Button）、AnnotatedString SpanStyle高亮；Regex.escape+IGNORE_CASE全文匹配。真机ADBKeyboard输入IRM→1处截图terminal-search-irm-1080.png 77033B sha61340af2…；clear按钮清空、lowercase replace→1处、zzz→无匹配、关闭再打开无field/query且内容保留。恢复Gboard/卸载ADBKeyboard/APK删；ui-smoke16 PASS(terminal-cleared)，ROLE-AUDIT181/173/8，168单测/assemble/lint。新增TERMINAL-SEARCH.md+README链接/CLICKABLE-ROLES note；v0.650.0（versionCode651）bump。限制无下一处跳转/自动滚动/正则开关。
+- TerminalPanel新增searchOpen/searchQuery状态、标题放大镜Role.Button、底部搜索Row（BasicTextField占位、N处/无匹配、清空Role.Button）、AnnotatedString SpanStyle高亮；Regex.escape+IGNORE_CASE全文匹配。真机ADBKeyboard输入IRM→1处截图terminal-search-irm-1080.png 77033B sha61340af2…；clear按钮清空、lowercase replace→1处、zzz→无匹配、关闭再打开无field/query且内容保留。恢复Gboard/卸载ADBKeyboard/APK删；ui-smoke16 PASS(terminal-cleared)，ROLE-AUDIT181/173/8，168单测/assemble/lint。新增TERMINAL-SEARCH.md+README链接/CLICKABLE-ROLES note；v0.650.0（versionCode 651）已发布：workflow run `51596150531` 成功；latest manifest 0.650.0（code 651，size 11985074，sha256 7b5d66ef…）；168单测/assemble/lint。限制无下一处跳转/自动滚动/正则开关。
