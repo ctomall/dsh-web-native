@@ -107,3 +107,15 @@
 - 依赖v0.662恢复的反斜杠/括号处理；`[Red]` 继续被忽略为文本颜色，负数负分区括号生效。
 - 新测试 `mapsBuiltinCurrencyNumberFormatsWithParenthesizedNegatives`（总 **170→171**）：断言ID5–8的style code与正负渲染（5/6: `$1,234` / `($1,234)`；7/8: `$1,234.50` / `($1,234.50)`）。
 - 171单测、assembleDebug、lintDebug通过；安装新build→重启→ui-smoke22 PASS行/exit0；ROLE-AUDIT185/177/8。仅JVM格式映射，无新真机XLSX截图；其它 locale currency 仍未覆盖。
+
+## v0.665.0 第 554 轮：数字格式中的引号字面量前后缀（如 `0.00" kg"` / `"USD "0.00`）
+
+- 问题：`xlsxCleanNumberPattern` 会跳过双引号内容（仅 `xlsxCurrencySymbol` 从原始section取常见货币符号），因此非货币的字面量前后缀被丢失。如 `0.00" kg"` 只输出 `1234.50`。
+- 新增 `xlsxQuotedNumberLiterals(section)`：顺序扫描原始section，识别引号内文本（带 `[...]`/`_x`/`*x`/`\\x` 跳过），数字占位 `0/#/?` 之前出现的字面量作 prefix，之后作 suffix。为防止货币符号重复，字面量内常见货币字符 `$€£¥￥₹₽₩` 会过滤掉，保留其余文本（如 `"USD "`）。没有数字占位的纯字面量section仍走原 fallback。
+- `xlsxFormatNumberSection` 在构造 `body`（含已有symbol/%逻辑）后附加 `literalPrefix + body + literalSuffix`；wrap括号/explicitMinus在外层（负数括号包含单位文字）。
+- 新测试 `formatsQuotedLiteralPrefixAndSuffixInNumberPatterns`（总 **171→172**）：
+  - `0.00" kg"`：`1234.5`→`1234.50 kg`
+  - `"USD "0.00`：`1234.5`→`USD 1234.50`
+  - `"$"#,##0.00`：`1234.5`→`$1,234.50`（不重复$）
+  - `0.00" kg";[Red]-0.00" kg"`：正→`1234.50 kg`；负→`-1234.50 kg`
+- 172单测、assembleDebug、lintDebug通过；安装新build→重启→ui-smoke22 PASS行/exit0；ROLE-AUDIT185/177/8。仅JVM，无新真机XLSX截图；多段引号/引号内含转义双引号等边界未验证。

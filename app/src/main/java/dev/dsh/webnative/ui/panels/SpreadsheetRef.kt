@@ -447,6 +447,37 @@ private fun xlsxApproxFraction(value: BigDecimal, pattern: String): String? {
     }
 }
 
+private fun xlsxQuotedNumberLiterals(section: String): Pair<String, String> {
+    val prefix = StringBuilder()
+    val suffix = StringBuilder()
+    var seenPlaceholder = false
+    var i = 0
+    while (i < section.length) {
+        val ch = section[i]
+        when {
+            ch == '"' -> {
+                val end = section.indexOf('"', i + 1)
+                val raw = if (end < 0) section.substring(i + 1) else section.substring(i + 1, end)
+                val literal = raw.filterNot { it in "$€£¥￥₹₽₩" }
+                if (literal.isNotEmpty()) {
+                    if (seenPlaceholder) suffix.append(literal) else prefix.append(literal)
+                }
+                i = if (end < 0) section.length else end + 1
+            }
+            ch == '[' -> {
+                while (i < section.length && section[i] != ']') i++
+                i++
+            }
+            ch == '_' || ch == '*' || ch == '\\' -> i += 2
+            else -> {
+                if (ch == '0' || ch == '#' || ch == '?') seenPlaceholder = true
+                i++
+            }
+        }
+    }
+    return prefix.toString() to suffix.toString()
+}
+
 private fun xlsxFormatNumberSection(value: BigDecimal, section: String, automaticMinus: Boolean): String? {
     val pattern = xlsxCleanNumberPattern(section).trim()
     val fraction = '/' in pattern && '?' in pattern
@@ -500,7 +531,9 @@ private fun xlsxFormatNumberSection(value: BigDecimal, section: String, automati
     }
     val wrapped = pattern.contains('(') && pattern.contains(')')
     val explicitMinus = pattern.contains('-')
-    val shaped = if (wrapped) "($body)" else if (explicitMinus) "-$body" else body
+    val (literalPrefix, literalSuffix) = xlsxQuotedNumberLiterals(section)
+    val bodyWithLiterals = "$literalPrefix$body$literalSuffix"
+    val shaped = if (wrapped) "($bodyWithLiterals)" else if (explicitMinus) "-$bodyWithLiterals" else bodyWithLiterals
     return if (automaticMinus) "-$shaped" else shaped
 }
 

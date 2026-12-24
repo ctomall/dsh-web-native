@@ -258,6 +258,15 @@ class SpreadsheetRefTest {
     }
 
     @Test
+    fun formatsQuotedLiteralPrefixAndSuffixInNumberPatterns() {
+        assertEquals("1234.50 kg", xlsxFormatStyledNumber("1234.5", "0.00\" kg\""))
+        assertEquals("USD 1234.50", xlsxFormatStyledNumber("1234.5", "\"USD \"0.00"))
+        assertEquals("$1,234.50", xlsxFormatStyledNumber("1234.5", "\"$\"#,##0.00"))
+        assertEquals("1234.50 kg", xlsxFormatStyledNumber("1234.5", "0.00\" kg\";[Red]-0.00\" kg\""))
+        assertEquals("-1234.50 kg", xlsxFormatStyledNumber("-1234.5", "0.00\" kg\";[Red]-0.00\" kg\""))
+    }
+
+    @Test
     fun formatsMixedAndImproperFractionNumberStyles() {
         assertEquals("1/2", xlsxFormatStyledNumber("0.5", "# ?/?"))
         assertEquals("1 1/2", xlsxFormatStyledNumber("1.5", "# ?/?"))

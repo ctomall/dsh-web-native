@@ -6969,3 +6969,8 @@
 ### 本轮完成
 
 - 停1daemon→clean test assemble lint成功19s/54tasks/26exec/28cache/tests171；clean APK重启ui-smoke22 PASS/exit0。无app代码；ROLE-AUDIT185/177/8。CHECKPOINT补记；README/CHANGELOG/STATUS；v0.664.0（versionCode 665）已发布：workflow run `51619379057` 成功；latest manifest 0.664.0（code 665，size 11985078，sha256 f99b0ece…）；docs-only，171单测/assemble/lint。
+## 2026-12-24 · 第 554 轮（第 667 轮）— XLSX数字格式引号字面量前后缀（v0.665.0）
+
+### 本轮完成
+
+- 新增xlsxQuotedNumberLiterals按占位符前/后分prefix/suffix、过滤货币字符避免重复；xlsxFormatNumberSection在body外拼字面量再包负数。新formatsQuotedLiteralPrefixAndSuffixInNumberPatterns总171→172：0.00" kg"→1234.50 kg、"USD "0.00→USD 1234.50、"$"#,##0.00→$1,234.50、±负分区kg。172单测/assemble/lint；安装重启ui-smoke22 PASS；ROLE-AUDIT185/177/8。更新XLSX-NUMBER-FORMATS/README/CHANGELOG/STATUS；v0.665.0（versionCode666）bump。仅JVM。
