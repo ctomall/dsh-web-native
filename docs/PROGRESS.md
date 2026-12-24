@@ -6828,3 +6828,8 @@
 ### 本轮完成
 
 - 临时ADBKeyboard→PowerShell encoded→cmd PTY：TBC col8清默认后CHT跳16得12345678________X|TBC；RIS后a\tX→a_______X|RIS。截图2张 sha db990c61/79a4c9b8。Gboard恢复、卸载ADBKeyboard、删APK、关闭清屏终端→ui-smoke16 PASS。165单测/assemble/lint。更新TAB-STOPS/VT-MATRIX/CHECKPOINT/README/CHANGELOG/STATUS；v0.636.0（versionCode 637）已发布：workflow run `51575499469` 成功；latest manifest 0.636.0（code 637，size 11985078，sha256 93f9792c…）；docs-only+截图，165单测/assemble/lint。
+## 2026-12-24 · 第 526 轮（第 639 轮）— 固化真实PTY验收方法（v0.637.0 docs-only）
+
+### 本轮完成
+
+- 新增docs/REAL-PTY-VERIFICATION.md：ADBKeyboard安装/切换/ADB_INPUT_B64/encoded PowerShell步骤；截图输出；C1限制；清理清单。README链接/CHECKPOINT补记。无app代码165单测/assemble/lint；v0.637.0（versionCode638）docs-only bump。

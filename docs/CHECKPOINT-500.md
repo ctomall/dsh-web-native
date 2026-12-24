@@ -117,3 +117,8 @@
 ## 第 525 轮补记（v0.636.0）：真实 PTY TBC 与 RIS tab reset
 
 - 真机 uiautomator：`12345678        X|TBC`（TBC清默认8后CHT跳16）截图 terminal-tbc-cleared-default-real-1080.png (66606B sha db990c61…)；ESC c RIS后 `a       X|RIS`（tab恢复默认8）截图 terminal-ris-restores-tabs-real-1080.png (63736B sha79a4c9b8…)。Gboard恢复/ADBKeyboard卸载/临时APK删，关闭清屏终端后ui-smoke16 PASS；无app代码165单测。
+
+## 第 526 轮补记（v0.637.0）
+
+- 新增 `docs/REAL-PTY-VERIFICATION.md` 固化 ADBKeyboard→PowerShell encodedCommand→cmd PTY 的验证步骤、已验证输出/截图哈希、C1 Windows `?` 限制与测后 IME/终端清理清单，避免后续重复踩坑。
+- 当前最近 v0.636.0/code637/sha93f9792c…；165单测、ROLE-AUDIT179/171/8、ui-smoke16；真实PTY已验REP/HTS+CHT/OSC/DCS/默认CHT/CBT/TBC/RIS。
