@@ -6872,4 +6872,4 @@
 
 ### 本轮完成
 
-- clean首次失败:app:clean IOException app/build lint-cache RuntimeIssueRegistry jar被Gradle daemon占用；gradlew --stop停1daemon后clean test assemble lint成功18s/54tasks/167tests；安装clean APK重启ui-smoke16 PASS(terminal-cleared)。无app代码。CHECKPOINT补记；README/CHANGELOG/STATUS；v0.645.0（versionCode646）docs-only bump。
+- clean首次失败:app:clean IOException app/build lint-cache RuntimeIssueRegistry jar被Gradle daemon占用；gradlew --stop停1daemon后clean test assemble lint成功18s/54tasks/167tests；安装clean APK重启ui-smoke16 PASS(terminal-cleared)。无app代码。CHECKPOINT补记；README/CHANGELOG/STATUS；v0.645.0（versionCode 646）已发布：workflow run `51588391085` 成功；latest manifest 0.645.0（code 646，size 11985078，sha256 656de9da…）；docs-only，167单测/assemble/lint。
