@@ -6748,3 +6748,8 @@
 ### 本轮完成
 
 - ESC c分支补lastPrinted=null修复v0.607 REP跨RIS泄漏；新fullResetClearsTheRepetitionTarget总162→163（a ESCc ESC[2b→空；a ESCc X ESC[2b→XXX）。163单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS。更新TERMINAL-REP/README/CHANGELOG/STATUS；v0.620.0（versionCode 621）已发布：workflow run `51518056768` 成功；latest manifest 0.620.0（code 621，size 11985074，sha256 6f8f362d…）；bump。
+## 2026-12-24 · 第 510 轮（第 623 轮）— 终端最新改动/检查点同步（v0.621.0 docs-only）
+
+### 本轮完成
+
+- STATUS gap-terminal追加v0.617孤立ST/v0.618 NUL-DEL/v0.619 ISO controls/v0.620 RIS清lastPrinted（总163）；CHECKPOINT-500补第510轮v0.620/code621/sha现状。无app代码；163单测/assemble/lint。README/CHANGELOG/STATUS；v0.621.0（versionCode622）docs-only bump。

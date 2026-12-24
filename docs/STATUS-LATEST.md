@@ -1,4 +1,4 @@
-﻿# 最新接手快照（v0.620.0 / 第 509 进度轮 / 2026-12-24）
+﻿# 最新接手快照（v0.621.0 / 第 510 进度轮 / 2026-12-24）
 
 > 最短当前事实入口。旧 `ACCEPTANCE-SUMMARY.md` / CLOSEOUT-* 的数字多为历史快照，勿当现状。**目标未全部达成，goal 保持 active，timeline 8 个 gap 叶子未完成；不要 complete。**
 
@@ -39,7 +39,7 @@
 
 1. `gap-settings`：快捷键真正编辑、账号成功导入/登录 UI、可编辑提供商/高级设置、多语言、完整预设编辑器、账号成功路径未验。权限 auto 已由Host catalog动态控制并真机验到切换成功/读回AutoReview/切回（临时启用实验bundle后恢复禁用）；未在auto下执行工具验证review allow/deny/审批或token；另缺账号成功路径等。
 2. `gap-files`：xls 旧格式（v0.536 已支持 XML Spreadsheet 2003 文本并给 OLE/BIFF 回退提示，真BIFF仍未解析）；office 样式/图片/合并/嵌套表；XLSX 区域化数字/月名等完整格式；ODS 本地化；TIFF JPEG/CMYK/HDR/异形 predictor（基础多页翻页/缓存/失效回退 v0.593–0.610 已有，复杂压缩多页仍缺）；DOCX 批注锚点/注释仅文本展示、无完整版面/可点击。
-3. `gap-terminal`：完整 VT、复杂 ZWJ grapheme 簇宽、pending-wrap 精细光标、设备应答、真机 ANSI；v0.523 已修 CSI C/G/H/f 宽度约束与空格填充；v0.527 支持 ESC7/8 DECSC/DECRC、v0.528 支持 ESC D/E IND/NEL、v0.529 ESC M RI、v0.531 ESC c RIS（终端相关测试共13断言）；v0.538 已真机实屏验证 ESC c/E、CSI C、ESC7/8、ESC D；v0.539 修 ESC M 顶行 RI 保留旧行并真机实屏验 TOP/R0/R1/R2/MREADY（截图terminal-ansi-reverse-index-1080）；v0.607 REP、v0.608 C1子集映射、v0.609 CHT/CBT、v0.613–615 DCS/SOS/PM/APC清除与OSC终止加固（JVM tests，无真实PTY）。
+3. `gap-terminal`：完整 VT、复杂 ZWJ grapheme 簇宽、pending-wrap 精细光标、设备应答、真机 ANSI；v0.523 已修 CSI C/G/H/f 宽度约束与空格填充；v0.527 支持 ESC7/8 DECSC/DECRC、v0.528 支持 ESC D/E IND/NEL、v0.529 ESC M RI、v0.531 ESC c RIS（终端相关测试共13断言）；v0.538 已真机实屏验证 ESC c/E、CSI C、ESC7/8、ESC D；v0.539 修 ESC M 顶行 RI 保留旧行并真机实屏验 TOP/R0/R1/R2/MREADY（截图terminal-ansi-reverse-index-1080）；v0.607 REP、v0.608 C1子集映射、v0.609 CHT/CBT、v0.613–615 DCS/SOS/PM/APC清除与OSC终止加固、v0.617孤立ST、v0.618 NUL/DEL填充、v0.619未处理ISO控制码忽略、v0.620 ESC c RIS同时清lastPrinted防REP旧字符泄漏（后段均JVM tests，无真实PTY；总测试163）。
 4. `gap-motion`：动效、多尺寸、无障碍/自动化验收；录屏覆盖不全。
 5. `gap-tools`：每类工具专用卡、终端/搜索专用视图、diff 高亮仅 helper 单测。
 6. `accept-screens`：错误态/无障碍/更多 UI 自动化、最新页面暗色/小屏/font1.3 矩阵。已补 v0.544 真机断开 adb reverse 的错误态截图 offline-session-error-retry-1080（加载会话失败：Failed to connect… + 点此重试 Role.Button），恢复 reverse 点击后回 OK；其它错误码/流断线未测；v0.545 文件预览 error 新增「点此重试」Role.Button + reload loading/error重置，真机缺文件 not-found→恢复文件重试→正文/复制按钮回来（截图 file-preview-error-retry-1080）；v0.546 将 not-found/连接超时/权限错误映射成简短中文文案（截图 file-preview-friendly-error-1080，+1测试/135）。
@@ -52,6 +52,8 @@
 - 多个「新会话」空白会话为测试残留（例如 session-8d11a550…、session-64dbdf5e… 及新会话空项），当前 UI 无删除；新会话入口当前只看到 composer，未见 Home 工作区/模式菜单，故 v0.504 两菜单仅编译+ui-smoke 回归。
 - v0.492 暗色走查只过最新3屏，不覆盖全部页面/小屏；v0.480 后未逐一实测三默认权限对执行行为的影响（Host 设置读写回已验）。
 - 发布 workflow 多次出现 GitHub Actions `Build, test and sign` 步挂起十余分钟（v0.494 自动失败后 rerun、v0.497 cancel 后 rerun），遇到时用 REST curl 查 run/job，rerun attempt2 可成功；gh watch 也可能 API 503/TLS timeout，以最终 manifest 为准。
+
+
 
 
 

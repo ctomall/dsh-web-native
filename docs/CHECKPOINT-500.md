@@ -71,3 +71,7 @@
 - 在 v0.611.0 检查点之后执行 `.\gradlew.bat clean :app:testDebugUnitTest :app:assembleDebug :app:lintDebug --console=plain` → `BUILD SUCCESSFUL in 4s`（54 actionable tasks，26 executed/28 from cache）；重建 test-results 汇总 `tests=156`，无失败。
 - 安装 clean 后重建的 `app-debug.apk`（adb emulator-5556）→ force-stop/start 等15s → `node tools\ui-smoke.mjs` → `UI-SMOKE PASSED`，16 PASS行 / exit0。
 - 本轮仅验证 clean 产物（app 代码与 v0.611 相同，v0.611 是 docs-only；最近真实代码 v0.609 terminal CHT/CBT），无新功能/新测试断言/新截图。
+
+## 第 510 轮补记（v0.620.0）
+
+- 总 JVM 单测增到 **163**；终端新增 v0.617 孤立 ST 忽略、v0.618 NUL/DEL raw 清理、v0.619 未处理 ISO controls 忽略、v0.620 ESC c 全复位清 `lastPrinted` 修 REP 状态泄漏；ROLE-AUDIT仍179/171/8；最近发布 v0.620.0 code621 size11985074 sha256 6f8f362d…。无真实 PTY。
