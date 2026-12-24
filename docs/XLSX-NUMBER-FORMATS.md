@@ -89,3 +89,12 @@
 - 正向/负向/零分别用两分区括号与第三分区零字面量；不模拟 Excel 的列宽填充空格/星号重复，只输出文本内容。
 - `mapsBuiltinAccountingNumberFormatIds` 增断言（总测试仍169）：断言41/42/43/44的style code；41正 `1,234`、负 `(1,234)`、零 `-`；42 `$1,234`、`($1,234)`、零 `-`；43 `1,234.50`；44负 `($1,234.50)`。
 - 169单测、assembleDebug、lintDebug通过；安装新build→重启→ui-smoke22 PASS行/exit0；ROLE-AUDIT185/177/8。仅JVM格式映射，无新真机XLSX截图；对齐填充未模拟。
+
+## v0.662.0 第 551 轮：自定义数字格式中的 `\\(` / `\\)` 转义括号保留为字面量
+
+- 问题：`xlsxCleanNumberPattern` 把 `\`、`_`、`*` 一律当作“跳过自己+下一字符”，导致自定义格式 `#,##0.00_);\\(#,##0.00\\)` 的负分区括号被丢掉，负数渲染成无符号/无括号。
+- 修复：仅 `_`/`*` 继续跳过下一字符；反斜杠转义改为把下一字符作为字面量 `append` 到 cleaned pattern，再前进2。修复影响数字格式的 `xlsxCleanNumberPattern`（不是日期字母清洗函数）。
+- 新测试 `formatsEscapedLiteralParenthesesInCustomNumberPattern`（总 **169→170**）：
+  - `#,##0.00_);\\(#,##0.00\\)`：`-1234.5`→`(1,234.50)`，`1234.5`→`1,234.50`；
+  - 带 `[Red]` 的 `#,##0.00_);[Red]\\(#,##0.00\\)`：`-1234.5`→`(1,234.50)`。
+- 170单测、assembleDebug、lintDebug通过；安装新build→重启→ui-smoke22 PASS行/exit0；ROLE-AUDIT185/177/8。仅JVM，无新真机XLSX截图；其他转义符号的边界仍未逐项验证。

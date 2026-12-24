@@ -359,7 +359,12 @@ private fun xlsxCleanNumberPattern(section: String): String {
             i++
             continue
         }
-        if (ch == '\\' || ch == '_' || ch == '*') {
+        if (ch == '\\') {
+            if (i + 1 < section.length) out.append(section[i + 1])
+            i += 2
+            continue
+        }
+        if (ch == '_' || ch == '*') {
             i += 2
             continue
         }
