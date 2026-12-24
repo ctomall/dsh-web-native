@@ -6933,4 +6933,4 @@
 
 ### 本轮完成
 
-- ui-smoke terminal-search-open needles扩为关闭终端搜索/区分大小写：关/正则表达式：关，实跑18 PASS行/exit0；未自动点击选项。168单测/assemble/lint；ROLE-AUDIT185/177/8。更新TERMINAL-SEARCH/UI-SMOKE/README/CHANGELOG/STATUS；v0.657.0（versionCode658）bump。
+- ui-smoke terminal-search-open needles扩为关闭终端搜索/区分大小写：关/正则表达式：关，实跑18 PASS行/exit0；未自动点击选项。168单测/assemble/lint；ROLE-AUDIT185/177/8。更新TERMINAL-SEARCH/UI-SMOKE/README/CHANGELOG/STATUS；v0.657.0（versionCode 658）已发布：workflow run `51607060072` 成功；latest manifest 0.657.0（code 658，size 11985078，sha256 9dc98838…）；168单测/assemble/lint。
