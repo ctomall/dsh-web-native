@@ -1,4 +1,4 @@
-# CHECKPOINT-500（第 500 进度轮 / 2026-12-24）
+﻿# CHECKPOINT-500（第 500 进度轮 / 2026-12-24）
 
 ## 当前版本与验收基线
 
@@ -141,3 +141,9 @@
 - 首次 `gradlew clean ...` 失败：`:app:clean FAILED`，`java.io.IOException Unable to delete app\build`，子项 `app\build\intermediates\lint-cache\lintAnalyzeDebugUnitTest\migrated-jars\androidx.compose.runtime.lint.RuntimeIssueRegistry-...jar` 被占用（疑似 Gradle daemon 持有）。不是源码/测试失败。
 - `gradlew --stop` → 1 Daemon stopped → 等2s → `gradlew clean :app:testDebugUnitTest :app:assembleDebug :app:lintDebug` → BUILD SUCCESSFUL in 18s，54 tasks（26 executed/28 from cache），**tests=167**。
 - 安装 clean APK→force-stop/start→15s→`node tools\ui-smoke.mjs`→terminal-cleared + 其余15项 PASS，**16 PASS行/exit0**。无新 app 代码。
+
+## 第 535 轮补记（v0.646.0）
+
+- Timeline `gap-terminal-vt-remaining`/`gap-terminal`/`accept-screens` notes滚到 v0.645：167单测；新增 CSI a/e HPR/VPR (v0.642)、CSI ` HPA (v0.643)、真实PTY HPR/HPA/VPR (v0.644)；真实PTY截图共8张；ui-smoke terminal-cleared 在真实cls与clean APK后均16 PASS（v0.640/645）。仍缺SGR实际渲染/复杂grapheme/pending-wrap/设备应答/TalkBack等。
+- 最近发布 v0.645.0/code646/sha656de9da…/size11985078；README当前版本行/最新入口已修正为v0.645.0。无app代码改动。
+
