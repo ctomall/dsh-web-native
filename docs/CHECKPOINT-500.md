@@ -207,3 +207,7 @@
 ## 第 561 轮补记（v0.672.0）
 
 - 真机XLSX第二探针numfmt-probe2.xlsx：dong/baht/peso前缀后缀、quotedDong、quotedHryvnia、escapedDollar、dollarParenNeg全部符合预期（₫1,234.50、1,234.50 ฿、₱1,234、1234.50 ₴、$1,234、($1,234.50)）。截图xlsx-currency-symbols-real-1080.png115099B sha9a2bdb22…。probe删除；ui-smoke22 PASS；无app代码174单测。
+
+## 第 562 轮补记（v0.673.0）
+
+- 复核当前 main干净、workspace根无numfmt-probe*.xlsx残留。最近v0.672.0/code673/size11985078/sha fc4fca481814f1e34fd4c06027c6f8670a7af089b244aa7592625545b3b4beff；174单测、ROLE-AUDIT185/177/8、ui-smoke22；真机XLSX探针二截图xlsx-currency-symbols-real-1080.png已入库。
