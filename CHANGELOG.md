@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.598.0 — 2026-12-24
+
+- TIFF解码防护/注释：TiffCompressionTest.rejectsNegativeTiffPageIndex总150→151，pageIndex=-1返回null，默认页首像素0xff0a141e；TiffDecoder KDoc明确多页按请求页解码；无运行行为改动。151单测/assemble/lint；ROLE-AUDIT178/170/8 PASSED；ui-smoke16 PASS。
+
 ## v0.597.0 — 2026-12-24
 
 - 边界语义验收（docs-only）：复用v0.595 pager真机dump，tp1第1/2页上一页enabled=false/下一页true，tp2第2/2页上一页true/下一页false；bounds[42,317][191,443]/[386,317][535,443]；无app代码，150单测/lint，ROLE-AUDIT 178/170/8 PASSED。

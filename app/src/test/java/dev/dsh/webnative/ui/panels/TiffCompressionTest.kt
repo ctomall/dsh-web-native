@@ -558,4 +558,11 @@ class TiffCompressionTest {
         assertArrayEquals(intArrayOf(0xffffffff.toInt()), second.pixels)
         assertNull(decodeTiffArgb(merged, 2))
     }
+
+    @Test
+    fun rejectsNegativeTiffPageIndex() {
+        val image = tiff(1, byteArrayOf(10, 20, 30, 40, 50, 60))
+        assertNull(decodeTiffArgb(image, -1))
+        assertEquals(0xff0a141e.toInt(), decodeTiffArgb(image)!!.pixels[0])
+    }
 }

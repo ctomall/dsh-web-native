@@ -6629,3 +6629,8 @@
 ### 本轮完成
 
 - 回读tp1/tp2真机dump：第1/2页上一页enabled=false、下一页true；第2/2页反过来，clickable=true bounds[42,317][191,443]/[386,317][535,443]；首屏按钮disabled语义正确翻转且末页再点不动。无app代码；150单测/assemble/lint；ROLE-AUDIT178/170/8 PASSED。更新TIFF-MULTIPAGE/README/CHANGELOG/STATUS；v0.597.0（versionCode 598）已发布：workflow run `51486164896` 成功；latest manifest 0.597.0（code 598，size 11968694，sha256 0a36bfb4…）；docs-only，150单测/assemble/lint。
+## 2026-12-24 · 第 487 轮（第 600 轮）— TIFF负pageIndex防护测试/KDoc（v0.598.0）
+
+### 本轮完成
+
+- TiffCompressionTest.rejectsNegativeTiffPageIndex总150→151：pageIndex=-1 decodeTiffArgb=null；默认无参仍解出首像素0xff0a141e；TiffDecoder KDoc说明多页按请求页解码（无运行行为改动）。151单测/assemble/lint；ROLE-AUDIT178/170/8；ui-smoke16 PASS。更新TIFF-MULTIPAGE/README/CHANGELOG/STATUS；v0.598.0（versionCode599）bump。

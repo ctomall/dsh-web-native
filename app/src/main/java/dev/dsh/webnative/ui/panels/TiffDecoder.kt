@@ -18,7 +18,8 @@ data class TiffImage(
  * Small baseline-TIFF reader for the document preview. Supports little/big
  * endian classic TIFF, 8-bit 1/3/4 sample RGB or grayscale, chunky packs and
  * uncompressed strips. Compressed/float/CMYK/planar TIFFs stay unsupported
- * and return null for the caller's generic decode error.
+ * and return null for the caller's generic decode error. Multi-page classic
+ * TIFFs are decoded one explicitly requested page at a time (default first).
  */
 fun decodeTiffArgb(data: ByteArray, pageIndex: Int = 0): TiffImage? = try {
     parseTiff(data, pageIndex)

@@ -40,3 +40,9 @@
 
 - 回读 v0.595 保存的 `tp1.xml`（第1/2页）：`上一页` `enabled=false clickable=true`、`下一页` `enabled=true`；`tp2.xml`（第2/2页）：`上一页 enabled=true`、`下一页 enabled=false`，bounds 分别 `[42,317][191,443]`/`[386,317][535,443]`。
 - 说明首/末页 disabled 不只是文字变灰：uiautomator `enabled` 属性正确翻转，且 v0.595 在末页再点下一页页号/图像保持第2/2。无 app 代码修改；150单测/assemble/lint不变，ROLE-AUDIT 178/170/8 PASSED。未做 TalkBack/stateDescription。
+
+## v0.598.0 第 487 轮：补负 pageIndex 防护测试、更新解码器注释
+
+- 新增 `TiffCompressionTest.rejectsNegativeTiffPageIndex`（**总150→151**）：`decodeTiffArgb(rawSingle, -1)` 必须 null（getOrNull(-1) 防护），无 pageIndex 的默认调用仍解出第0页首像素 0xff0a141e（[10,20,30,40,50,60] RGB）；
+- `decodeTiffArgb` KDoc 更新为明确多页 classic TIFF 按请求页逐页解码（默认第一页）；无运行时行为修改。
+- 151单测、assembleDebug、lintDebug通过；ROLE-AUDIT 178/170/8 PASSED；`node tools\\ui-smoke.mjs`→16 PASS行/exit0。未新增截图/设备操作。
