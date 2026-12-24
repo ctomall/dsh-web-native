@@ -6823,3 +6823,8 @@
 ### 本轮完成
 
 - 临时ADBKeyboard→PowerShell encoded→cmd PTY，Clear-Host后uiautomator：OSC:XY、DCS:AB、01234567X9|CHT、01234567X9abcdefgh|CBT；截图terminal-osc-dcs-cht-cbt-real-1080.png size84120 sha c68ab49a…。C1普通char155/raw0x9B仍Windows控制台?未验证。Gboard恢复、卸载ADBKeyboard、删tmpAPK；关闭清屏旧终端重跑ui-smoke16 PASS。165单测/assemble/lint。更新TERMINAL-STRING-CONTROLS/TAB-STOPS/VT-MATRIX/CHECKPOINT/README/CHANGELOG/STATUS；v0.635.0（versionCode 636）已发布：workflow run `51573875394` 成功；latest manifest 0.635.0（code 636，size 11985078，sha256 76c3c6ae…）；docs-only+截图，165单测/assemble/lint。
+## 2026-12-24 · 第 525 轮（第 638 轮）— 真实PTY TBC清默认/RIS恢复tab（v0.636.0 docs-only+截图）
+
+### 本轮完成
+
+- 临时ADBKeyboard→PowerShell encoded→cmd PTY：TBC col8清默认后CHT跳16得12345678________X|TBC；RIS后a\tX→a_______X|RIS。截图2张 sha db990c61/79a4c9b8。Gboard恢复、卸载ADBKeyboard、删APK、关闭清屏终端→ui-smoke16 PASS。165单测/assemble/lint。更新TAB-STOPS/VT-MATRIX/CHECKPOINT/README/CHANGELOG/STATUS；v0.636.0（versionCode637）bump。

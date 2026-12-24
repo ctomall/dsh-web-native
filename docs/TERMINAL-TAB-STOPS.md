@@ -57,3 +57,11 @@
 
 - 同一 ADBKeyboard→PowerShell→cmd PTY 方法，uiautomator 读取：`01234567X9|CHT`（默认8列 CHT 命中）与 `01234567X9abcdefgh|CBT`（col18 CBT2 回8）；截图 `terminal-osc-dcs-cht-cbt-real-1080.png`。
 - 真机现已验证：HTS+CHT custom（v0.634）、默认 CHT、CBT2（v0.635）；TBC / 清默认 / 回默认等仍 JVM。
+
+## v0.636.0 第 525 轮：真实 PTY 验证 TBC 清除默认 stop8 与 ESC c RIS 恢复默认
+
+- 同 v0.634/635 ADBKeyboard→PowerShell→cmd PTY 法。
+- 第一条命令 `Clear-Host; ... "12345678"+ESC+"[g"+ESC+"[1G"+ESC+"[I"+"X|TBC"`：TBC省略参数/0在 col8 清除默认 stop；回到 col0 后 CHT 跳过8取下一默认16，X写第16列，保留8个填充空格。真机 uiautomator显示 `12345678        X|TBC`；截图 `docs/reference/android-screens/terminal-tbc-cleared-default-real-1080.png`（1080×2400，66606B，sha256 db990c61…）。
+- 第二条命令 `ESC c`（RIS）后输出 `a\tX|RIS`：RIS重置 defaultTabStops=true 并清 custom/cleared，随后 tab 回到默认8 → `a       X|RIS`；截图 `terminal-ris-restores-tabs-real-1080.png`（63736B，sha256 79a4c9b8…）。
+- 由此真机 PTY 已验证：REP、HTS+CHT custom、OSC/DCS、默认CHT/CBT、TBC清默认8、RIS恢复默认tab stops。C1仍仅JVM；TBC3全清/custom stop清除等仍JVM。
+- 测后 Gboard恢复、ADBKeyboard disable+uninstall、.tmp APK删；关闭清屏终端→重启→ui-smoke16 PASS行/exit0。无app代码变更；165单测/assemble/lint。

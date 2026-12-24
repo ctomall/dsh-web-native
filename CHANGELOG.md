@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.636.0 — 2026-12-24
+
+- 真实PTY TBC/RIS再验收（docs-only+截图）：TBC在col8清默认8后CSI I从0跳16→12345678________X|TBC，截图terminal-tbc-cleared-default-real-1080.png 66606B sha db990c61…；ESC c RIS后a\tX→a_______X|RIS恢复默认8，截图terminal-ris-restores-tabs-real-1080.png 63736B sha79a4c9b8…。Gboard恢复/ADBKeyboard卸载/tmpAPK删，关闭清屏终端后ui-smoke16 PASS；无app改动165单测/assemble/lint。
+
 ## v0.635.0 — 2026-12-24
 
 - 真实PTY再验证（docs-only+screenshot）：ADBKeyboard→PowerShell→cmd PTY输出并显示 OSC:XY、DCS:AB、01234567X9|CHT、01234567X9abcdefgh|CBT；截图terminal-osc-dcs-cht-cbt-real-1080.png 84120B sha c68ab49a…；实证OSC/DCS清除、默认CHT、CBT2。C1 [char]155/raw0x9B在Windows控制台变?仍仅JVM。Gboard恢复/ADBKeyboard卸载/tmp APK删；清屏终端关后ui-smoke16 PASS；165单测/assemble/lint。

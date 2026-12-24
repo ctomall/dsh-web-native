@@ -113,3 +113,7 @@
 
 - 重装临时 ADBKeyboard → PowerShell encoded command → cmd PTY；输出 OSC:XY、DCS:AB、01234567X9|CHT、01234567X9abcdefgh|CBT；截图 terminal-osc-dcs-cht-cbt-real-1080.png（84120B，sha256 c68ab49a…）。C1 char155 或 raw0x9B 经Windows控制台均变?，仍仅JVM。
 - Gboard/默认IME 恢复、ADBKeyboard卸载、tmp APK删除；关闭清屏终端后ui-smoke16 PASS；无app代码165单测。
+
+## 第 525 轮补记（v0.636.0）：真实 PTY TBC 与 RIS tab reset
+
+- 真机 uiautomator：`12345678        X|TBC`（TBC清默认8后CHT跳16）截图 terminal-tbc-cleared-default-real-1080.png (66606B sha db990c61…)；ESC c RIS后 `a       X|RIS`（tab恢复默认8）截图 terminal-ris-restores-tabs-real-1080.png (63736B sha79a4c9b8…)。Gboard恢复/ADBKeyboard卸载/临时APK删，关闭清屏终端后ui-smoke16 PASS；无app代码165单测。
