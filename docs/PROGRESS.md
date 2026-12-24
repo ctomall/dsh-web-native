@@ -6574,4 +6574,4 @@
 ### 本轮完成
 
 - 真机Host在线：自动化筛选默认selected=true节点[53,321][217,447]（已开启）；点已暂停331,384后selected节点移[249,321][413,437]覆盖已暂停，证动态selected。轨迹页checkbox[42,279][236,387] checked false→点130,340→checked=true，再点恢复false，重启后ui-smoke16 PASS。
-- 147单测/assemble/lint不变，ROLE-AUDIT PASS；无app代码。更新SELECTED-STATE-SEMANTICS/README/CHANGELOG；v0.587.0（versionCode588）docs-only bump。
+- 147单测/assemble/lint不变，ROLE-AUDIT PASS；无app代码。更新SELECTED-STATE-SEMANTICS/README/CHANGELOG；v0.587.0（versionCode 588）已发布：workflow run `51470441839` 成功；latest manifest 0.587.0（code 588，size 11968694，sha256 0485d574…）；docs-only，147单测/assemble/lint。
