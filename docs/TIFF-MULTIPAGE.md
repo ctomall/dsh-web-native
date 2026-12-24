@@ -81,3 +81,10 @@
 - 图片解码分支先试图当前页；若 TIFF 当前页解码 null 且 index>0，再解第0页；**仅当 firstPage.pageCount <= index**（即记住页确已不存在）才 `tiffPageIndex=0` 并改用 firstPage。若只是当前页损坏但页数仍足够，则不静默回第1页，继续报无法解码。BitmapFactory 可解时仍优先；SVG/普通图片不变。
 - 真机复现：`_mp_tiff_shrink_a.tiff` 两页红/绿12576B → 打开翻到第2/2；`_mp_tiff_shrink_b.tiff` 单页黄6284B → 返回列表打开B；在B预览时把磁盘A替换为单页蓝6284B → 点顶部A tab（180,145）→3s dump：`content-desc=图片预览：_mp_tiff_shrink_a.tiff`（不再有第2/2），meta `6284 字节 · 64×32`（无多页/按钮），无「无法解码图片」；证明回退到新第1页且 pager 消失、父级 map 也随 index0移除。截图 `docs/reference/android-screens/tiff-shrink-fallback-1080.png`（1080×2400，40166B）。
 - 清理probe/脚本→force-stop重启ui-smoke16 PASS；152单测/assemble/lint；ROLE-AUDIT178/170/8 PASSED。限制：仅在解码当前页null且first页能解码且越界时回退；如果文件变成非TIFF/整页损坏仍报错；没有单元测试覆盖此UI分支（通过真机场景验证）。
+
+## v0.604.0 第 493 轮：把 TIFF 页失效回退抽成可测 helper（TiffPageResult / decodeTiffPageOrFirst）
+
+- `TiffDecoder` 新增 `data class TiffPageResult(val image: TiffImage, val pageIndex: Int)` 与 `internal fun decodeTiffPageOrFirst(data, pageIndex): TiffPageResult?`：pageIndex<0 → null；请求页解码成功 → 返回 image+请求页；请求页失败且 index>0 → 解第0页，只有 `first.pageCount <= index` 才返回 first+pageIndex0；页数够但该页坏 → null，不静默回首页。
+- `RightSidebarContent` 图片分支改用 helper：得到 result 后若 result.pageIndex 与 tiffPageIndex 不同就同步 state（父级 tab map 也随之回0），使用 result.image；原先内联的 double-decode/边界逻辑删除。行为与 v0.603 相同，纯重构增加可单测入口。
+- 测试：扩展 `decodesRequestedTiffPageAndRejectsOutOfRangeIndex`（红/白两页 merged）：helper index1 返回 pageIndex1 + 白像素；index2 返回 pageIndex0 + 红像素；negative → null。新增 `pageOrFirstHelperFallsBackForMissingRetainedPage`（**总152→153**）：单页 raw 请求0 → pageIndex0 原像素；请求1 → pageIndex0 原像素；-1 → null。
+- 真机复测回退重构：A两页红/绿→翻2/2；B单页打开时替换A为单页蓝6284B→点A tab（180,145）→3s desc=`图片预览：_mp_tiff_refactor_a.tiff`（无第2页后缀）、meta=`6284 字节 · 64×32`、无「无法解码」/pager。清理probe与脚本→重启ui-smoke16 PASS；153单测/assemble/lint；ROLE-AUDIT178/170/8 PASSED。无新增截图（v0.603 tiff-shrink-fallback-1080.png仍同场景）。限制同前：损坏页不复用首页；文件变非TIFF仍error。

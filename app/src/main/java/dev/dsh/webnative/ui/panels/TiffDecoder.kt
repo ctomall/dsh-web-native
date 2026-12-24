@@ -14,6 +14,9 @@ data class TiffImage(
     val pageCount: Int = 1,
 )
 
+/** A decoded TIFF page together with the page index that was actually displayed. */
+data class TiffPageResult(val image: TiffImage, val pageIndex: Int)
+
 /**
  * Small baseline-TIFF reader for the document preview. Supports little/big
  * endian classic TIFF, 8-bit 1/3/4 sample RGB or grayscale, chunky packs and
@@ -25,6 +28,19 @@ fun decodeTiffArgb(data: ByteArray, pageIndex: Int = 0): TiffImage? = try {
     parseTiff(data, pageIndex)
 } catch (_: Throwable) {
     null
+}
+
+/**
+ * Decodes [pageIndex], or the first page when that remembered index is now
+ * beyond the directory count. A damaged page inside a still-large directory
+ * chain is not silently replaced. Negative indexes return null.
+ */
+internal fun decodeTiffPageOrFirst(data: ByteArray, pageIndex: Int): TiffPageResult? {
+    if (pageIndex < 0) return null
+    decodeTiffArgb(data, pageIndex)?.let { return TiffPageResult(it, pageIndex) }
+    if (pageIndex == 0) return null
+    val first = decodeTiffArgb(data, 0) ?: return null
+    return if (pageIndex >= first.pageCount) TiffPageResult(first, 0) else null
 }
 
 private fun parseTiff(data: ByteArray, pageIndex: Int): TiffImage {

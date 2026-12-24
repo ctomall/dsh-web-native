@@ -557,6 +557,13 @@ class TiffCompressionTest {
         assertArrayEquals(intArrayOf(0xffff0000.toInt(), 0xffff0000.toInt()), first.pixels)
         assertArrayEquals(intArrayOf(0xffffffff.toInt()), second.pixels)
         assertNull(decodeTiffArgb(merged, 2))
+        val selected = decodeTiffPageOrFirst(merged, 1)!!
+        assertEquals(1, selected.pageIndex)
+        assertArrayEquals(second.pixels, selected.image.pixels)
+        val fallback = decodeTiffPageOrFirst(merged, 2)!!
+        assertEquals(0, fallback.pageIndex)
+        assertArrayEquals(first.pixels, fallback.image.pixels)
+        assertNull(decodeTiffPageOrFirst(merged, -1))
     }
 
     @Test
@@ -564,6 +571,19 @@ class TiffCompressionTest {
         val image = tiff(1, byteArrayOf(10, 20, 30, 40, 50, 60))
         assertNull(decodeTiffArgb(image, -1))
         assertEquals(0xff0a141e.toInt(), decodeTiffArgb(image)!!.pixels[0])
+    }
+
+    @Test
+    fun pageOrFirstHelperFallsBackForMissingRetainedPage() {
+        val single = tiff(1, byteArrayOf(10, 20, 30, 40, 50, 60))
+        val expected = decodeTiffArgb(single)!!
+        val first = decodeTiffPageOrFirst(single, 0)!!
+        assertEquals(0, first.pageIndex)
+        assertArrayEquals(expected.pixels, first.image.pixels)
+        val fallback = decodeTiffPageOrFirst(single, 1)!!
+        assertEquals(0, fallback.pageIndex)
+        assertArrayEquals(expected.pixels, fallback.image.pixels)
+        assertNull(decodeTiffPageOrFirst(single, -1))
     }
 
     @Test

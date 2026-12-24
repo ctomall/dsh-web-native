@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.604.0 — 2026-12-24
+
+- TIFF页回退抽helper：TiffDecoder增TiffPageResult(data class)与internal decodeTiffPageOrFirst(data,index)，有效页返回原index，越界回first+0，页数够但损坏仍null，负index null；RightSidebar改用helper并同步index。测试总152→153（helper有效/越界/负index+新单页fallback test）。真机复测A两页2/2→替换单页→回tab显示6284字节·64×32无pager无error；清理后ui-smoke16；153单测/assemble/lint；ROLE-AUDIT178/170/8。
+
 ## v0.603.0 — 2026-12-24
 
 - TIFF记住页失效回退：useCachedTiff取消index>0限制以复用缓存；解码当前页null且index>0时再解first页，仅first.pageCount<=index才index=0并显示first（页存在但损坏仍报错）。真机A两页→第2/2；B单页打开时把A替换为单页6284B；点A tab→desc无第2页后缀、meta「6284 字节 · 64×32」且无pager/无错误，截图tiff-shrink-fallback-1080.png；probe删重启ui-smoke16 PASS；152单测/assemble/lint；ROLE-AUDIT178/170/8。

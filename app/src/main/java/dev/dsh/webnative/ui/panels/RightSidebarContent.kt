@@ -811,12 +811,12 @@ private fun WorkspaceFilePreview(
                     decodeSvgBitmap(bytes)
                 } else {
                     val decodedImage = BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
-                    var decodedTiff = if (isTiff) decodeTiffArgb(bytes, tiffPageIndex) else null
-                    if (isTiff && decodedTiff == null && tiffPageIndex > 0) {
-                        val firstPage = decodeTiffArgb(bytes, 0)
-                        if (firstPage != null && tiffPageIndex >= firstPage.pageCount) {
-                            tiffPageIndex = 0
-                            decodedTiff = firstPage
+                    var decodedTiff: TiffImage? = null
+                    if (isTiff) {
+                        val result = decodeTiffPageOrFirst(bytes, tiffPageIndex)
+                        if (result != null) {
+                            if (result.pageIndex != tiffPageIndex) tiffPageIndex = result.pageIndex
+                            decodedTiff = result.image
                         }
                     }
                     decodedImage ?: decodedTiff?.let { tiff ->
