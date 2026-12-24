@@ -6903,3 +6903,8 @@
 ### 本轮完成
 
 - tools/ui-smoke.mjs在terminal后新增tap437,50→terminal-search-open检查关闭终端搜索→再tap→terminal-search-closed检查搜索终端。实跑18 PASS行/exit0(原16)。不依赖键盘输入；输入/高亮/计数/清空/无匹配仍v0.650手动真机。168单测/assemble/lint；ROLE-AUDIT181/173/8。更新TERMINAL-SEARCH/UI-SMOKE/README/CHANGELOG/STATUS；v0.651.0（versionCode 652）已发布：workflow run `51597629502` 成功；latest manifest 0.651.0（code 652，size 11985074，sha256 e3421d86…）；168单测/assemble/lint。
+## 2026-12-24 · 第 541 轮（第 654 轮）— gap-tools终端搜索进度与baseline（v0.652.0 docs-only）
+
+### 本轮完成
+
+- Timeline gap-tools note更新至v0.651（终端搜索实现、真实截图、smoke18；仍缺导航/正则开关/独立卡）；CHECKPOINT补最新v0.651/code652/sha e3421d86/168测试/181-173-8/ui18。无app代码168单测/assemble/lint；README/CHANGELOG/STATUS；v0.652.0（versionCode653）docs-only bump。

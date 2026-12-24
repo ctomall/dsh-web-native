@@ -156,3 +156,8 @@
 
 - Timeline `gap-terminal-vt-remaining`/`gap-terminal`/`accept-screens` notes滚到 v0.648：168单测；新增 CSI a/e HPR/VPR、CSI ` HPA、CSI 4h/4l IRM插入/替换；真实PTY验证 HPR/HPA/VPR及IRM（aXbcdef|IRM、aYcdef|REPLACE）；真实PTY截图共9张。仍缺 SGR实际渲染/复杂grapheme/pending-wrap/设备应答/TalkBack等。
 - 最近发布 v0.648.0/code649/sha b4b1c101…/size11985078；README已回填v0.648。无app代码变更。
+
+## 第 541 轮补记（v0.652.0）
+
+- Timeline `gap-tools` note更新：v0.650 终端搜索高亮视图已做（放大镜、全文忽略大小写Regex.escape、N处/无匹配、AnnotatedString高亮、清空；真机IRM=1处截图terminal-search-irm-1080.png；清空/小写replace无匹配/关闭复位），v0.651 ui-smoke自动 terminal-search-open/closed、18 PASS。仍缺上一处/下一处/自动滚动、正则/大小写开关、每类型独立工具卡。
+- 最近发布 v0.651.0/code652/size11985074/sha e3421d86…；168单测，ROLE-AUDIT181/173/8，ui-smoke18。
