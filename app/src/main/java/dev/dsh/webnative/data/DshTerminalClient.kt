@@ -265,6 +265,41 @@ fun terminalPlainText(raw: String, columns: Int = 0): String {
         }
         col += width
     }
+    val customTabStops = sortedSetOf<Int>()
+    val clearedDefaultTabStops = mutableSetOf<Int>()
+    var defaultTabStops = true
+    fun nextTabStop(from: Int): Int? {
+        var best: Int? = null
+        if (defaultTabStops) {
+            var candidate = ((from / 8) + 1) * 8
+            var skipped = 0
+            while (candidate in clearedDefaultTabStops && skipped < clearedDefaultTabStops.size) {
+                candidate += 8
+                skipped++
+            }
+            if (candidate !in clearedDefaultTabStops) best = candidate
+        }
+        for (stop in customTabStops) {
+            if (stop > from && (best == null || stop < best)) best = stop
+        }
+        return best
+    }
+    fun previousTabStop(from: Int): Int? {
+        var best: Int? = null
+        if (defaultTabStops && from > 0) {
+            var candidate = ((from - 1) / 8) * 8
+            var skipped = 0
+            while (candidate > 0 && candidate in clearedDefaultTabStops && skipped < clearedDefaultTabStops.size) {
+                candidate -= 8
+                skipped++
+            }
+            if (candidate > 0 && candidate !in clearedDefaultTabStops) best = candidate
+        }
+        for (stop in customTabStops) {
+            if (stop < from && (best == null || stop > best)) best = stop
+        }
+        return best ?: if (from > 0) 0 else null
+    }
     var i = 0
     while (i < cleaned.length) {
         val ch = cleaned[i]
@@ -297,6 +332,9 @@ fun terminalPlainText(raw: String, columns: Int = 0): String {
             savedMainScrollBottom = null
             autoWrap = true
             lastPrinted = null
+            defaultTabStops = true
+            customTabStops.clear()
+            clearedDefaultTabStops.clear()
             i += 2
             continue
         }
@@ -325,6 +363,17 @@ fun terminalPlainText(raw: String, columns: Int = 0): String {
                     col = previousColumn.coerceAtMost(
                         if (columns > 0) (columns - 1).coerceAtLeast(0) else 2000,
                     )
+                }
+            }
+            i += 2
+            continue
+        }
+        if (ch == '\u001B' && i + 1 < cleaned.length && cleaned[i + 1] == 'H') {
+            if (col > 0) {
+                if (defaultTabStops && col % 8 == 0) {
+                    clearedDefaultTabStops.remove(col)
+                } else {
+                    customTabStops.add(col)
                 }
             }
             i += 2
@@ -390,7 +439,11 @@ fun terminalPlainText(raw: String, columns: Int = 0): String {
                     }
                     'I' -> {
                         val count = (arg ?: 1).coerceIn(1, 1_000)
-                        val target = ((col / 8) + count) * 8
+                        var target = col
+                        repeat(count) {
+                            val next = nextTabStop(target) ?: return@repeat
+                            target = next
+                        }
                         val bounded = if (columns > 0) target.coerceAtMost(columns) else target
                         val line = rows[row]
                         while (line.length < bounded) line.append(' ')
@@ -398,8 +451,23 @@ fun terminalPlainText(raw: String, columns: Int = 0): String {
                     }
                     'Z' -> {
                         val count = (arg ?: 1).coerceIn(1, 1_000)
-                        val targetIndex = (((col - 1) / 8) - (count - 1)).coerceAtLeast(0)
-                        col = targetIndex * 8
+                        var target = col
+                        repeat(count) {
+                            val previous = previousTabStop(target) ?: return@repeat
+                            target = previous
+                        }
+                        col = target
+                    }
+                    'g' -> when (arg ?: 0) {
+                        0 -> if (col > 0) {
+                            if (defaultTabStops && col % 8 == 0) clearedDefaultTabStops.add(col)
+                            customTabStops.remove(col)
+                        }
+                        3 -> {
+                            defaultTabStops = false
+                            customTabStops.clear()
+                            clearedDefaultTabStops.clear()
+                        }
                     }
                     'H', 'f' -> {
                         val parts = params.split(';')
@@ -531,12 +599,14 @@ fun terminalPlainText(raw: String, columns: Int = 0): String {
             }
             '\r' -> col = 0 // carriage return only moves left; following bytes overwrite the line
             '\t' -> {
-                // Horizontal tab advances to the next 8-column stop (clipped to the terminal width).
-                val next = ((col / 8) + 1) * 8
-                val target = if (columns > 0) next.coerceAtMost(columns) else next
-                val line = rows[row]
-                while (line.length < target) line.append(' ')
-                col = target
+                // Horizontal tab advances to the next configured or default 8-column stop.
+                val next = nextTabStop(col)
+                if (next != null) {
+                    val target = if (columns > 0) next.coerceAtMost(columns) else next
+                    val line = rows[row]
+                    while (line.length < target) line.append(' ')
+                    col = target
+                }
             }
             '\b' -> if (col > 0) {
                 val line = rows[row]

@@ -6788,3 +6788,8 @@
 ### 本轮完成
 
 - CHECKPOINT-500补第517轮：最近v0.627/code628/sha83900e67 size11985078、164测试/ROLE-AUDIT179-171-8/ui-smoke16、v0.625-626终端回归/VT矩阵。无app代码164单测/assemble/lint。README/CHANGELOG/STATUS；v0.628.0（versionCode 629）已发布：workflow run `51528501032` 成功；latest manifest 0.628.0（code 629，size 11985078，sha256 0f12b154…）；docs-only，164单测/assemble/lint。
+## 2026-12-24 · 第 518 轮（第 631 轮）— 终端HTS/TBC自定义tab stops（v0.629.0）
+
+### 本轮完成
+
+- terminalPlainText增defaultTabStops/customTabStops/clearedDefaultTabStops及next/previous helpers；ESC H HTS添加或恢复；CSI g TBC clear current/all；RIS重置sets/default；\t/CHT/CBT改用helpers保留columns clip及CBT col0 fallback。新htsAndTbcCustomizeTabStopsAndRisRestoresDefaults总164→165：custom6、清8→16、全清不动覆盖、RIS恢复default、HTS恢复默认stop等六断言，原CHT/CBT测试仍通过。165单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS。更新TERMINAL-TAB-STOPS/VT-MATRIX/README/CHANGELOG/STATUS；v0.629.0（versionCode630）bump。

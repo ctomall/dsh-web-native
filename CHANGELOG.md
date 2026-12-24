@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.629.0 — 2026-12-24
+
+- 终端自定义tab stops：default8+custom sorted set+cleared defaults；next/previous helpers；ESC H HTS当前列添加或恢复默认，CSI g TBC清当前/全清，RIS清两集合并恢复default。\t/CHT/CBT改用helpers保留columns上限与CBT左边界0。新htsAndTbcCustomizeTabStopsAndRisRestoresDefaults总164→165六断言；readme/VT matrix更新。165单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS；仅JVM无PTY。
+
 ## v0.628.0 — 2026-12-24
 
 - CHECKPOINT-500补记（docs-only）：滚到v0.627.0/code628/sha83900e67…/size11985078、164单测/ROLE-AUDIT179-171-8/ui-smoke16；注明历史数字时点、终端v0.625/626回归与VT矩阵已刷新；无app代码164单测/assemble/lint。

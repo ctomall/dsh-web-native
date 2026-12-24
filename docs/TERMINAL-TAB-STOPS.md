@@ -13,3 +13,23 @@
   - `X CSI[9Z` → col0 不越界。
 - 156 单测、assembleDebug、lintDebug 通过；ROLE-AUDIT 仍179/171/8 PASSED；安装新 build→restart→`node tools\\ui-smoke.mjs`→16 PASS行/exit0。
 - 限制：tab stops 是固定每8列，不支持 HTS（ESC H）或 TBC（CSI g）自定义清除；未在真实 PTY 设备屏上验证 CHT/CBT；仅 JVM 文本模型测试。
+
+## v0.628.0 第 518 轮：自定义 Tab Stop — ESC H (HTS) 与 CSI g (TBC)，RIS 恢复默认
+
+- 状态：`defaultTabStops=true`、`customTabStops=sortedSetOf<Int>()`、`clearedDefaultTabStops=mutableSetOf<Int>()`；默认仍每8列。
+- `nextTabStop(from)`：default开启时取下一个8倍数，跳过被清除默认 stop；与 custom 中 >from 的最小值取最小；无 → null。
+- `previousTabStop(from)`：default开启时取 `<from` 的最近8倍数（跳过清除）；与 custom `<from` 最大值取最大；无且 from>0 → 0（保持旧 CBT 到左边界的回归 expectation），from0 → null。
+- ESC H（HTS）：col>0 时，若 default开启且 col%8==0 → 从 clearedDefaultTabStops 移除 col（恢复默认stop），否则加入 customTabStops（可在非8倍数列加stop）。
+- CSI g（TBC）：省略/0 → 清除当前列 stop（default8倍数加入 cleared，同列 custom 移除）；3 → 清除全部（defaultTabStops=false，两集合清空）；其它参数忽略。注意 0x9B C1 CSI 已映射，因此同样支持。
+- `\t`、CSI I(CHT)、CSI Z(CBT) 改用 next/previous helpers：CHT 逐次找下一 stop 并受 columns 上限约束/补空格，CBT 逐次 previous，超出无 stop 回左边界0（与旧测试一致）。
+- ESC c RIS 除原重置外新增 defaultTabStops=true、清 two sets。
+- 新测试 `htsAndTbcCustomizeTabStopsAndRisRestoresDefaults`（总 **164→165**）：
+  - `012345 ESC H CSI1G \t X` → `012345X`（custom stop6 早于默认8）；
+  - `12345678 CSI g CSI1G \t X` → `12345678        X`（清掉8，下一stop16）；
+  - `abc CSI3g CSI1G \t X` → `Xbc`（全清后 tab 不动，X覆盖首列）；
+  - HTS custom6→ESC c→RIS→`a\tX` 回默认8：`a       X`；
+  - 清默认8→ESC c→`a\tX` 也回默认8：`a       X`；
+  - 清默认8后 ESC H 在当前 col8 恢复默认 stop→CSI1G→tab → `12345678X`。
+- 既有 `forwardAndBackwardTabCommandsUseEightColumnStops` 原6断言仍通过（CHT/CBT backward overflow→col0）。
+- 165单测、assembleDebug、lintDebug通过；ROLE-AUDIT179/171/8 PASSED；安装新build→restart→ui-smoke16 PASS行/exit0。仅 JVM 模型，无真实PTY。
+- 限制：HTS col0不设置；TBC1/2等忽略；未验证与各真实终端实现完全一致；未知 ESC fallback 不再吞 ESC H，由专门分支处理。

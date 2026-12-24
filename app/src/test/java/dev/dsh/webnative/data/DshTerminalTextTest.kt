@@ -180,6 +180,16 @@ class DshTerminalTextTest {
     }
 
     @Test
+    fun htsAndTbcCustomizeTabStopsAndRisRestoresDefaults() {
+        assertEquals("012345X", terminalPlainText("012345\u001BH\u001B[1G\tX"))
+        assertEquals("12345678        X", terminalPlainText("12345678\u001B[g\u001B[1G\tX"))
+        assertEquals("Xbc", terminalPlainText("abc\u001B[3g\u001B[1G\tX"))
+        assertEquals("a       X", terminalPlainText("012345\u001BH\u001Bc\u001B[1Ga\tX"))
+        assertEquals("a       X", terminalPlainText("12345678\u001B[g\u001Bc\u001B[1Ga\tX"))
+        assertEquals("12345678X", terminalPlainText("12345678\u001B[g\u001BH\u001B[1G\tX"))
+    }
+
+    @Test
     fun horizontalCursorMovesPadBlanksAndClampToTerminalWidth() {
         assertEquals("abc     X", terminalPlainText("abc\u001B[5CX", columns = 10))
         assertEquals("abc    X", terminalPlainText("abc\u001B[9GX", columns = 8))

@@ -1,4 +1,4 @@
-﻿# 终端 `terminalPlainText` 已支持控制序列矩阵（截至 v0.626.0，164 JVM 单测）
+﻿# 终端 `terminalPlainText` 已支持控制序列矩阵（截至 v0.628.0，165 JVM 单测）
 
 > 更新：v0.627.0 同步 v0.617–626。\n> 范围：`DshTerminalClient.kt` 的纯文本/行模型 `terminalPlainText(raw, columns)`。这是 JVM 单测覆盖的模型，**不等于完整 PTY 终端协议**；除 v0.538 真机实测的 ESC c/E、CSI C、ESC7/8、ESC D、ESC M 外，新增项无真实 PTY/截图验收。
 
@@ -16,7 +16,7 @@
 - 行：L 插入、M 删除、S 上滚、T 下滚、r 滚动区域。
 - 保存/恢复：s/u；ESC 7/8 DECSC/DECRC。
 - 模式：?7 DECAWM、?1049/?1047/?47 交替屏进入/退出。
-- 制表：`\t`、CSI I (CHT)、CSI Z (CBT) 固定8列；不支持 HTS/TBC 自定义。
+- 制表：`\t`、CSI I (CHT)、CSI Z (CBT) 默认每8列，并支持 ESC H(HTS) / CSI g(TBC) 自定义/清除，ESC c RIS 恢复默认（v0.628）。
 - REP：CSI b 重复前一可打印字符（默认1，clamp 1..10000，宽字/emoji换行，ESC c 会清 lastPrinted）。
 - 其它 CSI 多数被消费/忽略，不保证实现语义。
 
@@ -34,7 +34,8 @@
 ## 明确仍缺
 
 - 真正 PTY 实屏上的 REP/C1/CHT-CBT/DCS-OSC/NUL-DEL/ISO controls 验收（ADB input text 在本机 emulator 无法写入 BasicTextField；见 CHECKPOINT-500 第511轮补记）。
-- SGR 颜色/粗斜体/下划线实际渲染、DEC private 自定义 tab stops(HTS/TBC)、设备应答(DSR/DA)、OSC 8 超链接交互、8-bit 其他 C1、完整 VT 与复杂 grapheme/ZWJ/pending-wrap。
+- SGR 颜色/粗斜体/下划线实际渲染、DEC private 设备应答(DSR/DA)、OSC 8 超链接交互、8-bit 其他 C1、完整 VT 与复杂 grapheme/ZWJ/pending-wrap。
 - 测试/证据入口：`DshTerminalTextTest`、`TERMINAL-*.md`、`CHECKPOINT-500.md`。
+
 
 
