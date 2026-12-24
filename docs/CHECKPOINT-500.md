@@ -99,3 +99,7 @@
 
 - `gradlew clean :app:testDebugUnitTest :app:assembleDebug :app:lintDebug` → BUILD SUCCESSFUL in 5s（54 actionable tasks，26 executed/28 from cache），重建结果 **165 tests**。
 - 安装 clean APK → force-stop/start → 15s → ui-smoke PASSED（16 PASS 行/exit0）。无新代码变化。
+
+## 第 521 轮补记（v0.632.0）
+
+- 当前最近发布 **v0.631.0 / versionCode 632**：workflow `51532332652` completed/success attempt1；manifest size11985074，sha256 `f431d2cbc1ca65a5795997ff009f52b74346b0664098178ae551f6c07541c42e`。当前 JVM 单测165（含 HTS/TBC、CHT 与 custom stop、TBC 只清当前 custom 的断言），ROLE-AUDIT179/171/8，ui-smoke16。

@@ -6803,3 +6803,8 @@
 ### 本轮完成
 
 - htsAndTbc...测试增2断言总165不变：custom6后CSI2I双跳命中6→8得012345__X；custom6处CSI g只在col6清custom，回0tab落默认8同结果。仅测试/文档无app；165单测/assemble/lint，ROLE-AUDIT PASSED。更新TERMINAL-TAB-STOPS/README/CHANGELOG/STATUS；v0.631.0（versionCode 632）已发布：本地 gh watch 遇 API unexpected EOF，GitHub API web_fetch 复核 run `51532332652` status=completed conclusion=success attempt1 headSha d1dddede…；latest manifest 0.631.0（code 632，size 11985074，sha256 f431d2cb…）。
+## 2026-12-24 · 第 521 轮（第 634 轮）— 交接同步到v0.631（v0.632.0 docs-only）
+
+### 本轮完成
+
+- CHECKPOINT-500补v0.631.0/code632/sha f431d2cb size11985074/165测试/ROLE-AUDIT179-171-8/ui-smoke16；VT矩阵更新至v0.631并注明CHT/CBT custom stop断言。无app代码165单测/assemble/lint。README/CHANGELOG/STATUS；v0.632.0（versionCode633）docs-only bump。

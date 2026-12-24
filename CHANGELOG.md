@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.632.0 — 2026-12-24
+
+- 交接同步（docs-only）：CHECKPOINT-500补v0.631.0/code632/sha f431d2cb…/size11985074/165单测基线；TERMINAL-VT-MATRIX更新至v0.631并注明CHT/CBT与custom stop交互断言；无app代码165单测/assemble/lint。
+
 ## v0.631.0 — 2026-12-24
 
 - HTS/TBC补断言（同测165）：custom6后CSI2I第一跳6第二跳默认8→012345__X；custom6后CSI g只移除custom，回col0 tab回默认8→012345__X。仅测试/文档，无app改动；165单测/assemble/lint，ROLE-AUDIT PASSED；ui-smoke16沿用未变app基线。
