@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.613.0 — 2026-12-24
+
+- 终端控制字符串：terminalPlainText新增TERMINAL_STRING_CONTROL非贪婪清除ESC P(DCS)/ESC X(SOS)/ESC ^(PM)/ESC _(APC)到BEL/ST；C1新增0x90→ESC P、0x98→ESC X、0x9E→ESC ^、0x9F→ESC _。新增stripsDcsApcPmAndSosControlStrings总156→157（DCS、APC/PM/SOS及C1 DCS+ST→ok）。157单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS；未终止序列仍未处理/无真实PTY。
+
 ## v0.612.0 — 2026-12-24
 
 - clean构建复核（docs-only）：gradlew clean testDebugUnitTest assembleDebug lintDebug成功（156测试，54tasks26exec28cache）；安装重建debug APK重启ui-smoke16 PASS；无app代码/新测试/新截图，CHECKPOINT-500追加记录。

@@ -219,4 +219,13 @@ class DshTerminalTextTest {
         assertEquals("ab\nX", terminalPlainText("ab\u0085X"))
         assertEquals("  X\nab", terminalPlainText("ab\u008DX"))
     }
+
+    @Test
+    fun stripsDcsApcPmAndSosControlStrings() {
+        assertEquals("ok", terminalPlainText("\u001BP+q544e\u001B\\ok"))
+        assertEquals("ok", terminalPlainText("ok\u001B_ignored\u001B\\"))
+        assertEquals("ok", terminalPlainText("ok\u001B^private\u001B\\"))
+        assertEquals("ok", terminalPlainText("ok\u001BXsos\u001B\\"))
+        assertEquals("ok", terminalPlainText("ok\u0090data\u009C"))
+    }
 }

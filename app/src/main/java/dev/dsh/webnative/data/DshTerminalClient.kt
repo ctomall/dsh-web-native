@@ -122,6 +122,7 @@ class DshTerminalClient(
 }
 
 private val TERMINAL_OSC = Regex("\u001B\\][^\u0007]*(?:\u0007|\u001B\\\\)")
+private val TERMINAL_STRING_CONTROL = Regex("\u001B[P^_X][\\s\\S]*?(?:\u0007|\u001B\\\\)")
 private val TERMINAL_CHARSET = Regex("\u001B[()][A-Za-z0-9]")
 private const val TERMINAL_WIDE_CONTINUATION = '\u0000'
 
@@ -181,10 +182,14 @@ fun terminalPlainText(raw: String, columns: Int = 0): String {
         .replace("\u009B", "\u001B[")
         .replace("\u009D", "\u001B]")
         .replace("\u009C", "\u001B\\")
+        .replace("\u0090", "\u001BP")
+        .replace("\u0098", "\u001BX")
+        .replace("\u009E", "\u001B^")
+        .replace("\u009F", "\u001B_")
         .replace("\u0084", "\u001B\u0044")
         .replace("\u0085", "\u001B\u0045")
         .replace("\u008D", "\u001B\u004D")
-    val cleaned = Normalizer.normalize(withC1.replace(TERMINAL_OSC, "")
+    val cleaned = Normalizer.normalize(withC1.replace(TERMINAL_STRING_CONTROL, "").replace(TERMINAL_OSC, "")
         .replace(TERMINAL_CHARSET, "")
         .replace(Regex("\\r+\\n"), "\n")
         .replace("\u0007", ""), Normalizer.Form.NFC)

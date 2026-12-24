@@ -1,0 +1,13 @@
+# 终端 DCS / SOS / PM / APC 控制字符串清除（v0.613.0，第 502/615 轮）
+
+- 问题：`terminalPlainText` 之前只清除 OSC（ESC ] … BEL/ST）与 charset 选择，不识别 DCS（ESC P）、SOS（ESC X）、PM（ESC ^）、APC（ESC _）等控制字符串；这类带负载序列可能进入可见文本或产生伪字符。
+- 新增 `TERMINAL_STRING_CONTROL = Regex("\u001B[P^_X][\\s\\S]*?(?:\u0007|\u001B\\\\)")`，在 NFC 前与 OSC 清理同阶段非贪婪移除；起首为 ESC 后跟 P/X/^/_，终止为 BEL 或 ST（ESC \）。
+- 同步扩展 8-bit C1 映射：U+0090→ESC P（DCS）、U+0098→ESC X（SOS）、U+009E→ESC ^（PM）、U+009F→ESC _（APC）；它们与已有 U+009C→ESC\ 配合由新 regex 移除。
+- 新测试 `DshTerminalTextTest.stripsDcsApcPmAndSosControlStrings`（总测试 **156→157**）：
+  - `ESC P+q544e ESC\ ok` → `ok`
+  - `ok ESC_ ignored ESC\` → `ok`
+  - `ok ESC^ private ESC\` → `ok`
+  - `ok ESCX sos ESC\` → `ok`
+  - `ok \u0090data\u009C` → `ok`（C1 DCS/ST 映射后清除）
+- 157 单测、assembleDebug、lintDebug 通过；ROLE-AUDIT 仍179/171/8 PASSED；安装新 build→restart→ui-smoke16 PASS行/exit0。
+- 限制：仅识别以 BEL 或 ST 终止的序列；未终止的 DCS/APC/etc 不被 regex 消费，可能继续显示/影响文本；只验证 JVM 模型，无真实 PTY/设备 ANSI 截图；未扩展 C1 的其他控制。
