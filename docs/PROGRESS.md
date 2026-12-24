@@ -6717,4 +6717,4 @@
 
 ### 本轮完成
 
-- TERMINAL_STRING_CONTROL regex终止分支增\z；未终止DCS/SOS/PM/APC也非贪婪到输入末尾。新增unterminatedControlStringsAreDiscardedThroughEndOfInput总157→158：DCS payload、APC跨换行、PM、SOS、C1 DCS未终止→before。158单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS。更新TERMINAL-STRING-CONTROLS/README/CHANGELOG/STATUS；v0.614.0（versionCode615）bump。
+- TERMINAL_STRING_CONTROL regex终止分支增\z；未终止DCS/SOS/PM/APC也非贪婪到输入末尾。新增unterminatedControlStringsAreDiscardedThroughEndOfInput总157→158：DCS payload、APC跨换行、PM、SOS、C1 DCS未终止→before。158单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS。更新TERMINAL-STRING-CONTROLS/README/CHANGELOG/STATUS；v0.614.0（versionCode 615）已发布：workflow run `51510226123` 成功；latest manifest 0.614.0（code 615，size 11985074，sha256 f73bdc07…）；bump。
