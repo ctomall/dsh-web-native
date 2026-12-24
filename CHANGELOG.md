@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.588.0 — 2026-12-24
+
+- 负向无障碍实验记录（docs-only）：给 automation/right-side tabs 的 selectable 或 trajectory toggleable 追加 semantics{contentDescription}，两种 modifier 顺序真机 dump 均拆成额外 selected=false clickable=false 子节点而未合并到父节点；已git checkout回滚三文件，未发布该改动。重新编译147单测/assemble/lint、安装ui-smoke16 PASS；当前app仍为v0.587行为。
+
 ## v0.587.0 — 2026-12-24
 
 - 实切验收（docs-only）：自动化筛选点已暂停后selected=true节点从[53,321][217,447]移到[249,321][413,437]；轨迹「仅工具调用」checkbox点130,340后checkable=true checked false→true，再点恢复。重启ui-smoke16 PASS；147单测/lint；无app代码。

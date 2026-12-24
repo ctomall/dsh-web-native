@@ -6575,3 +6575,8 @@
 
 - 真机Host在线：自动化筛选默认selected=true节点[53,321][217,447]（已开启）；点已暂停331,384后selected节点移[249,321][413,437]覆盖已暂停，证动态selected。轨迹页checkbox[42,279][236,387] checked false→点130,340→checked=true，再点恢复false，重启后ui-smoke16 PASS。
 - 147单测/assemble/lint不变，ROLE-AUDIT PASS；无app代码。更新SELECTED-STATE-SEMANTICS/README/CHANGELOG；v0.587.0（versionCode 588）已发布：workflow run `51470441839` 成功；latest manifest 0.587.0（code 588，size 11968694，sha256 0485d574…）；docs-only，147单测/assemble/lint。
+## 2026-12-24 · 第 477 轮（第 590 轮）— 显式contentDescription拆节点实验与回滚（v0.588.0 docs-only）
+
+### 本轮完成
+
+- 尝试给 Automation/RightSidebar selectable tab 和 Trajectory toggleable 追加semantics{contentDescription=label}；先后尝试selectable→semantics与semantics→selectable两顺序，编译安装dump发现selected=true父desc为空，且新增独立desc View selected=false clickable=false（未合并）。未发布；git checkout回滚3文件dirty0，重编译安装ui-smoke16 PASS。147单测/assemble/lint。记录SELECTED-STATE-SEMANTICS/README/CHANGELOG；v0.588.0（versionCode589）docs-only bump。

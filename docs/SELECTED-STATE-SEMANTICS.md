@@ -22,3 +22,10 @@
   - 点中心 `130,340` →1s 后 dump：同 bounds `checkable=true checked=true clickable=true`（false→true 翻转）；
   - 再点同样位置恢复 false（未单独 dump），然后 force-stop 重启 app。
 - 回归：重启后 `node tools\\ui-smoke.mjs`→16 PASS行/exit0；147单测、assembleDebug/lintDebug不变；ROLE-AUDIT 仍 PASS。仅验收/文档，无 app 代码修改；未单独验证右侧终端筛选/文件预览 tab 的点击切换，也未 TalkBack。
+
+## v0.588.0 第 477 轮：尝试给 selected/toggleable 控件显式 contentDescription，真机发现拆节点后回滚
+
+- 目标：自动化筛选、右栏终端筛选、文件预览 tab 的父 selectable 节点在 uiautomator 中 text/desc 为空，想在父节点显式加 `semantics { contentDescription = label }`，让朗读名称与 selected 在同一节点；trajectory 的 checkbox 同样加「仅工具调用」。
+- 两种 modifier 顺序都试了（`selectable(...).semantics{contentDescription}` 与 `.semantics{...}.selectable(...)`，并重编译/安装）：uiautomator 中 `selected=true` 父节点仍然 `desc=[]`，另出现一个独立 `android.view.View desc=[已开启/已暂停/全部] selected=false clickable=false` 子节点（bounds 比 parent 稍小），即显式名字没有合到可选择节点上，反而多了独立节点；对 TalkBack 是否更差未经测试，不冒进。
+- 处理：**未发布该改动**；`git checkout --` 回滚 AutomationContent.kt / RightSidebarContent.kt / TrajectoryContent.kt 三文件，`dirty=0`；重新编译（147单测/assembleDebug/lintDebug通过）、重装 build、force-stop 重启，`node tools\\ui-smoke.mjs`→16 PASS行/exit0。当前发布代码仍为 v0.587.0 的行为（selectable/toggleable with Role 但没有额外 contentDescription）。
+- 结论/限制：Compose/UIAutomation 实际节点如何合并名字还需专门无障碍调研；不能简单在链上追加 semantics。此次为无 app 代码变更的负向证据；未做 TalkBack 验证，现存 tab 的可读名称仍依赖子 Text 与父状态节点，可能朗读不理想。
