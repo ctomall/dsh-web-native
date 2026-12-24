@@ -7008,4 +7008,4 @@
 
 ### 本轮完成
 
-- openpyxl生成numfmt-probe2.xlsx；真机预览uiautomator：dongPrefix₫1,234.50、bahtSuffix1,234.50 ฿、pesoPrefix₱1,234、quotedDongPrefix₫1,234.50、quotedHryvniaSuffix1234.50 ₴、escapedDollarPrefix$1,234、dollarParenNeg($1,234.50)。截图xlsx-currency-symbols-real-1080.png115099B sha9a2bdb22…。删除probe；ui-smoke22 PASS；无app代码174单测/assemble/lint；ROLE-AUDIT185/177/8。更新XLSX-NUMBER-FORMATS/CHECKPOINT/README/CHANGELOG/STATUS；v0.672.0（versionCode673）docs-only+截图 bump。
+- openpyxl生成numfmt-probe2.xlsx；真机预览uiautomator：dongPrefix₫1,234.50、bahtSuffix1,234.50 ฿、pesoPrefix₱1,234、quotedDongPrefix₫1,234.50、quotedHryvniaSuffix1234.50 ₴、escapedDollarPrefix$1,234、dollarParenNeg($1,234.50)。截图xlsx-currency-symbols-real-1080.png115099B sha9a2bdb22…。删除probe；ui-smoke22 PASS；无app代码174单测/assemble/lint；ROLE-AUDIT185/177/8。更新XLSX-NUMBER-FORMATS/CHECKPOINT/README/CHANGELOG/STATUS；v0.672.0（versionCode 673）已发布：workflow run `51632766443` 成功；latest manifest 0.672.0（code 673，size 11985078，sha256 fc4fca48…）；docs-only+截图，174单测/assemble/lint。
