@@ -170,6 +170,13 @@ class DshTerminalTextTest {
     }
 
     @Test
+    fun hpaBacktickAliasSetsAbsoluteColumn() {
+        assertEquals("abXdef", terminalPlainText("abcdef\u001B[3`X"))
+        assertEquals("Xbcdef", terminalPlainText("abcdef\u001B[`X"))
+        assertEquals("abc X", terminalPlainText("abc\u001B[99`X", columns = 5))
+    }
+
+    @Test
     fun tabAdvancesToEightColumnStopsAndClipsAtWidth() {
         assertEquals("a       b", terminalPlainText("a\tb"))
         assertEquals("a       b", terminalPlainText("a\tb", columns = 20))

@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.643.0 — 2026-12-24
+
+- 终端HPA：CSI反引号水平绝对定位同CSI G，默认col1，超宽夹columns-1。新hpaBacktickAliasSetsAbsoluteColumn总166→167（abXdef/Xbcdef/abc X）。167单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS；仅JVM。更新TERMINAL-HPR-VPR/VT矩阵/README/CHANGELOG/STATUS。
+
 ## v0.642.0 — 2026-12-24
 
 - 终端HPR/VPR：CSI a右移同CUF（默认1，columns-1/2000上限）、CSI e下移同CUD（默认1，保留列）；新hprAndVprAliasesMoveRelativeToCursor四断言，总165→166。166单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS（terminal-cleared）。更新VT矩阵/README；仅JVM无真机HPR/VPR截图。

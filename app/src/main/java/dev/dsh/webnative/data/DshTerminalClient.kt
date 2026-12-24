@@ -402,6 +402,10 @@ fun terminalPlainText(raw: String, columns: Int = 0): String {
                         0,
                         if (columns > 0) (columns - 1).coerceAtLeast(0) else 2000,
                     )
+                    '`' -> col = ((arg ?: 1) - 1).coerceIn(
+                        0,
+                        if (columns > 0) (columns - 1).coerceAtLeast(0) else 2000,
+                    )
                     'C' -> col = (col + (arg ?: 1)).coerceAtMost(
                         if (columns > 0) (columns - 1).coerceAtLeast(0) else 2000,
                     )

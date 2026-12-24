@@ -6858,3 +6858,8 @@
 ### 本轮完成
 
 - terminalPlainText新增CSI a(HPR同C)与CSI e(VPR同B保留列)，默认1，HPR受columns-1/2000上限，VPR row<=2000 ensureRow。新hprAndVprAliasesMoveRelativeToCursor总165→166：abc ESC[2a X→abc__X；abc ESC[a X→abc_X；a\nb\nc ESC[2e X→a\nb\nc\n\n_X；a\nb ESC[e X→a\nb\n_X。166单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS(terminal-cleared)。新增TERMINAL-HPR-VPR.md+README链接；VT矩阵改166并去旧真机缺口行；v0.642.0（versionCode 643）已发布：workflow run `51583732372` 成功；latest manifest 0.642.0（code 643，size 11985074，sha256 6380ca36…）；166单测/assemble/lint。
+## 2026-12-24 · 第 532 轮（第 645 轮）— 终端CSI反引号HPA定位别名（v0.643.0）
+
+### 本轮完成
+
+- terminalPlainText添加工号反引号HPA，同G默认1/columns clamp。新hpaBacktickAliasSetsAbsoluteColumn总166→167：abXdef/Xbcdef/abc X。167单测/assemble/lint，ROLE-AUDIT179/171/8，安装重启ui-smoke16 PASS。更新TERMINAL-HPR-VPR/VT-MATRIX/README/CHANGELOG/STATUS；v0.643.0（versionCode644）bump。

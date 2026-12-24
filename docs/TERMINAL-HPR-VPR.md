@@ -12,3 +12,12 @@
   - `"a\nb ESC[e X"` → `"a\nb\n X"`（省略参数默认1）
 - 166单测、assembleDebug、lintDebug通过；ROLE-AUDIT179/171/8 PASSED；安装新build→force-stop/start→15s→ui-smoke16 PASS行/exit0（终端走 terminal-cleared fallback，因之前真实PTY测试clr后banner为空）。
 - 仅 JVM 文本模型验证；未做 HPR/VPR 真机 PTY 截图。仍缺 SGR渲染、设备应答、pending-wrap、完整 grapheme/ZWJ 等。
+
+## v0.643.0 第 532 轮：CSI `（HPA）水平绝对定位别名
+
+- ECMA-48 HPA（Horizontal Position Absolute）最终字符为反引号 `，与已支持 CSI G (CHA) 语义一致。terminalPlainText CSI when新增 `'`'` 分支：`col = ((arg?:1)-1).coerceIn(0, if(columns>0)(columns-1).coerceAtLeast(0) else 2000)`；省略参数默认1，超宽夹到最大列。
+- 新测试 `hpaBacktickAliasSetsAbsoluteColumn`（总 **166→167**）：
+  - `"abcdef ESC[3` X"` → `"abXdef"`（1-based col3 → 0-based2，覆盖 c）。
+  - `"abcdef ESC[` X"` → `"Xbcdef"`（默认1 → col0）。
+  - `"abc ESC[99` X"` columns=5 → `"abc X"`（夹到最大 col4，补空格后写）。
+- 167单测、assembleDebug、lintDebug通过；ROLE-AUDIT179/171/8 PASSED；安装新build→重启→ui-smoke16 PASS行/exit0。仅JVM，无真机HPA截图。
