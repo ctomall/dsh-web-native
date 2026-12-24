@@ -75,3 +75,10 @@
 ## 第 510 轮补记（v0.620.0）
 
 - 总 JVM 单测增到 **163**；终端新增 v0.617 孤立 ST 忽略、v0.618 NUL/DEL raw 清理、v0.619 未处理 ISO controls 忽略、v0.620 ESC c 全复位清 `lastPrinted` 修 REP 状态泄漏；ROLE-AUDIT仍179/171/8；最近发布 v0.620.0 code621 size11985074 sha256 6f8f362d…。无真实 PTY。
+
+## 第 511 轮补记：尝试真实 PTY 验证失败于 ADB 文本注入（非终端逻辑结论）
+
+- 状态：在安装 v0.620 debug 的 emulator-5556，ui-smoke 后打开右侧栏，找运行中终端 `cmd.exe` 点击附着成功；终端输入框 `android.widget.EditText` bounds `[58,2272][864,2398]`，tap(400,2330) 后 focused=true。
+- 尝试 `adb -s emulator-5556 shell input text 'echo%shi'` →1s后输入框 text 仍空；此前 file search 的 BasicTextField 也出现同样情况。`ime list -s` 只有 Gboard LatinIME（另有语音IME），default_input_method=Gboard；dumpsys 曾显示 mInputShown=true。未发送命令，终端输出未改变，无 PTY 验证结果；随后 force-stop/restart app 恢复干净状态。
+- 结论：不能把 ADB `input text`/keyevent 在该模拟器上的无效果直接归因到 app 或 terminal parser；真实 PTY 的 REP/C1/CHT-CBT/DCS/OSC 等仍仅 JVM 单测，未拿真机截图。后续若要真机验证终端输出，考虑用 ADBKeyboard/inputconnection instrumentation/直接 Host RPC 或 shell 向终端发送输出，而不是假定 input text 可用。
+- 未改 app 代码；该轮仅环境/验收记录。

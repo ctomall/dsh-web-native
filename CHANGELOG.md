@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.622.0 — 2026-12-24
+
+- 验收环境记（docs-only）：尝试真机PTY REP/C1验证时，终端输入EditText聚焦但adb input text echo%shi后文本仍空（Gboard唯一IME，mInputShown=true），未发送命令/未改终端状态；CHECKPOINT-500补实际bounds、限制与后续方案。无app代码，163单测/assemble/lint。
+
 ## v0.621.0 — 2026-12-24
 
 - STATUS/CHECKPOINT补记（docs-only）：gap-terminal追加v0.617孤立ST、v0.618 NUL/DEL、v0.619未处理ISO控制码、v0.620 RIS清lastPrinted防REP泄漏（总测试163）；checkpoint补第510轮现状。无app代码，163单测/assemble/lint。

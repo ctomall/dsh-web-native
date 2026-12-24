@@ -6753,3 +6753,8 @@
 ### 本轮完成
 
 - STATUS gap-terminal追加v0.617孤立ST/v0.618 NUL-DEL/v0.619 ISO controls/v0.620 RIS清lastPrinted（总163）；CHECKPOINT-500补第510轮v0.620/code621/sha现状。无app代码；163单测/assemble/lint。README/CHANGELOG/STATUS；v0.621.0（versionCode 622）已发布：workflow run `51518823300` 成功；latest manifest 0.621.0（code 622，size 11985078，sha256 4891152c…）；docs-only，163单测/assemble/lint。
+## 2026-12-24 · 第 511 轮（第 624 轮）— 真实PTY验证的ADB输入环境阻碍记录（v0.622.0 docs-only）
+
+### 本轮完成
+
+- 打开右栏附着现有cmd终端，输入EditText[58,2272][864,2398]聚焦；adb input text echo%shi后text为空，Gboard唯一IME/mInputShown=true；未发送命令，force-stop重启恢复。CHECKPOINT-500记录不能归因app、真实PTY REP/C1等仍仅JVM；后续ADBKeyboard/instrumentation/Host RPC。无app代码163单测/assemble/lint；README/CHANGELOG/STATUS；v0.622.0（versionCode623）docs-only bump。
