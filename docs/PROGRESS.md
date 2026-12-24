@@ -7028,4 +7028,4 @@
 
 ### 本轮完成
 
-- recognizesAdditionalCommonCurrencySymbolsWithoutDuplicatingQuotedOnes增2断言：\$#,##0→$1,234；\₫#,##0.00→₫1,234.50；总测试仍174。仅测试/文档无app代码；174单测/assemble/lint；ROLE-AUDIT185/177/8。更新XLSX-NUMBER-FORMATS/README/CHANGELOG/STATUS；v0.676.0（versionCode677）bump；ui-smoke22沿用未变app基线。
+- recognizesAdditionalCommonCurrencySymbolsWithoutDuplicatingQuotedOnes增2断言：\$#,##0→$1,234；\₫#,##0.00→₫1,234.50；总测试仍174。仅测试/文档无app代码；174单测/assemble/lint；ROLE-AUDIT185/177/8。更新XLSX-NUMBER-FORMATS/README/CHANGELOG/STATUS；v0.676.0（versionCode 677）已发布：workflow run `51638110835` 成功；latest manifest 0.676.0（code 677，size 11985074，sha256 ecb60c03…）；174单测/assemble/lint；ui-smoke22沿用未变app基线。
