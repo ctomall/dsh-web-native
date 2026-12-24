@@ -11,3 +11,14 @@
 - ROLE-AUDIT 仍 `total=176 withRole=168 intentional=8 PASSED`（这些手势 APIs 已包含在审计）；146单测、assembleDebug/lintDebug通过。
 - 环境插曲：隔夜后参考 Host（53999）进程不在，app 日志 `unexpected end of stream`、ui-smoke 多项断言失败；用隔离 DSH_HOME 的 DSH runtime 以 `web --no-open --port 53999` 重新启动 Host（pid 36988）并 force-stop 重启 app 后，`node tools\\ui-smoke.mjs`→**16 PASS行/exit0**（chat OK、轨迹详情、plugins、files 等全通过）。
 - 限制：UIautomation 只展示 selected/checked 属性和节点，不显示具体 Role；未用 TalkBack 朗读；未实际切换自动化筛选/终端筛选/文件 tab/工具开关来确认状态变化后的 dump（仅初始/默认）；Host 重启使用的仍是本机隔离参考环境，非 app 功能改动。
+
+## v0.587.0 第 476 轮：真机实际切换验证 selected / checked 会随状态更新
+
+- 自动化筛选（真机，Host 在线）：
+  - 进入自动化页默认 dump：`selected=true` 节点 bounds `[53,321][217,447]`，覆盖「已开启」；
+  - 点「已暂停」文本中心 `331,384` →1s 后 dump：selected=true 节点移动到 `[249,321][413,437]`，正好覆盖「已暂停」文本 `[275,355][387,413]`；证明 selectable(selected=filterIndex==index) 不只是初始静态属性。
+- 轨迹页「仅工具调用」checkbox：
+  - 新启动后点顶部轨迹，dump：`checkable=true checked=false clickable=true bounds=[42,279][236,387]`，内部文本为「仅工具调用」；
+  - 点中心 `130,340` →1s 后 dump：同 bounds `checkable=true checked=true clickable=true`（false→true 翻转）；
+  - 再点同样位置恢复 false（未单独 dump），然后 force-stop 重启 app。
+- 回归：重启后 `node tools\\ui-smoke.mjs`→16 PASS行/exit0；147单测、assembleDebug/lintDebug不变；ROLE-AUDIT 仍 PASS。仅验收/文档，无 app 代码修改；未单独验证右侧终端筛选/文件预览 tab 的点击切换，也未 TalkBack。

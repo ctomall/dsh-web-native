@@ -6569,3 +6569,9 @@
 
 - 参考deriveAutoReviewDenial要求block.isError；修DshHistoryMapper root tool/result与PTC dispatch：isError=message/data.optBoolean并令autoReviewDenied=isError&&isAutoReviewDenied。正常isError=false带同名error不会误判。
 - AutoReviewDenialTest新增1真JSON测试requiresIsErrorFlagBeforeLocalizingStructuredDenial总146→147（root/PTC各验证）。147单测/assemble/lint；ROLE-AUDIT PASSED；安装debug重启ui-smoke16 PASS。Host auto bundle仍禁/无真实denial截图。更新AUTO-REVIEW-DENIAL/README/CHANGELOG；v0.586.0（versionCode 587）已发布：workflow run `51468790707` 成功；latest manifest 0.586.0（code 587，size 11968694，sha256 d5fec03a…）；bump。
+## 2026-12-24 · 第 476 轮（第 589 轮）— 实切验证selected/checked动态更新（v0.587.0 docs-only）
+
+### 本轮完成
+
+- 真机Host在线：自动化筛选默认selected=true节点[53,321][217,447]（已开启）；点已暂停331,384后selected节点移[249,321][413,437]覆盖已暂停，证动态selected。轨迹页checkbox[42,279][236,387] checked false→点130,340→checked=true，再点恢复false，重启后ui-smoke16 PASS。
+- 147单测/assemble/lint不变，ROLE-AUDIT PASS；无app代码。更新SELECTED-STATE-SEMANTICS/README/CHANGELOG；v0.587.0（versionCode588）docs-only bump。

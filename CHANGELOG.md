@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.587.0 — 2026-12-24
+
+- 实切验收（docs-only）：自动化筛选点已暂停后selected=true节点从[53,321][217,447]移到[249,321][413,437]；轨迹「仅工具调用」checkbox点130,340后checkable=true checked false→true，再点恢复。重启ui-smoke16 PASS；147单测/lint；无app代码。
+
 ## v0.586.0 — 2026-12-24
 
 - AutoReview拒绝识别补isError gate：DshHistoryMapper root tool/result与PTC dispatch先读isError并要求isError=true才走isAutoReviewDenied，避免正常结果带同名error被误判；新增requiresIsErrorFlagBeforeLocalizingStructuredDenial真JSON测试总146→147。147单测/assemble/lint；ROLE-AUDIT PASSED；安装重启ui-smoke16 PASS；Host auto bundle仍禁无真实denial。
