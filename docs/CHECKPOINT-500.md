@@ -135,3 +135,9 @@
 ## 第 533 轮补记（v0.644.0）
 
 - HPR/HPA/VPR 真机验证：abc 2a→abc__X|HPR；abcdef 3`→abXdef|HPA；a\nb\nc 2e→a\nb\nc\n\n_X|VPR。截图 terminal-hpr-hpa-real-1080.png（68034B sha5c942d1e…）、terminal-vpr-real-1080.png（64611B sha1f2f4262…）。恢复Gboard/卸载ADBKeyboard/删APK；清屏终端ui-smoke16 PASS。无app代码167单测。
+
+## 第 534 轮补记（v0.645.0）：HPR/VPR/HPA 后 clean 复核（先遇 Gradle lint-cache 锁）
+
+- 首次 `gradlew clean ...` 失败：`:app:clean FAILED`，`java.io.IOException Unable to delete app\build`，子项 `app\build\intermediates\lint-cache\lintAnalyzeDebugUnitTest\migrated-jars\androidx.compose.runtime.lint.RuntimeIssueRegistry-...jar` 被占用（疑似 Gradle daemon 持有）。不是源码/测试失败。
+- `gradlew --stop` → 1 Daemon stopped → 等2s → `gradlew clean :app:testDebugUnitTest :app:assembleDebug :app:lintDebug` → BUILD SUCCESSFUL in 18s，54 tasks（26 executed/28 from cache），**tests=167**。
+- 安装 clean APK→force-stop/start→15s→`node tools\ui-smoke.mjs`→terminal-cleared + 其余15项 PASS，**16 PASS行/exit0**。无新 app 代码。

@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.645.0 — 2026-12-24
+
+- HPR/VPR/HPA后clean复核（docs-only）：首次clean因Gradle daemon持有lint-cache jar失败；gradlew --stop后clean test assemble lint成功18s/54tasks/tests167；安装clean APK重启ui-smoke16 PASS(terminal-cleared)。无app代码。
+
 ## v0.644.0 — 2026-12-24
 
 - HPR/HPA/VPR真机PTY验收（docs-only+截图）：abc ESC[2a→abc__X|HPR；abcdef ESC[3`→abXdef|HPA；a\nb\nc ESC[2e→a\nb\nc\n\n_X|VPR。截图terminal-hpr-hpa-real-1080.png 68034B sha5c942d1e…、terminal-vpr-real-1080.png 64611B sha1f2f4262…。恢复Gboard/卸载ADBKeyboard/tmpAPK删，清屏终端ui-smoke16 PASS；无app代码167单测/assemble/lint。
