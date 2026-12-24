@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.615.0 — 2026-12-24
+
+- OSC清理加固：TERMINAL_OSC改非贪婪[\s\S]*?，BEL或ESC\首个终止，新增\z处理未终止OSC；C1 OSC仍先映射。新oscStopsAtFirstTerminatorAndDiscardsUnterminatedTail总158→159（两条连续OSC保留中间文本、含换行、未终止ASCII/C1）。159单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS；仅JVM。
+
 ## v0.614.0 — 2026-12-24
 
 - 未终止控制串：TERMINAL_STRING_CONTROL regex终止分支增\z，DCS/SOS/PM/APC未终止时也非贪婪吞到输入末尾（正常BEL/ST仍早停）。新unterminatedControlStringsAreDiscardedThroughEndOfInput总157→158五断言（跨换行/C1 DCS）。158单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS；仅JVM无PTY。

@@ -237,4 +237,12 @@ class DshTerminalTextTest {
         assertEquals("before", terminalPlainText("before\u001BXsos"))
         assertEquals("before", terminalPlainText("before\u0090payload"))
     }
+
+    @Test
+    fun oscStopsAtFirstTerminatorAndDiscardsUnterminatedTail() {
+        assertEquals("abc", terminalPlainText("a\u001B]0;first\u001B\\b\u001B]1;second\u0007c"))
+        assertEquals("ab", terminalPlainText("a\u001B]0;with\nnewline\u001B\\b"))
+        assertEquals("before", terminalPlainText("before\u001B]0;unterminated-title"))
+        assertEquals("before", terminalPlainText("before\u009D0;unterminated-c1-title"))
+    }
 }

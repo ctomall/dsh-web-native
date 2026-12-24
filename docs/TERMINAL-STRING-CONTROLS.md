@@ -22,3 +22,14 @@
   - `before ESC^ private` / `before ESCX sos` / `before \u0090payload` → `before`
 - 158单测、assembleDebug、lintDebug通过；ROLE-AUDIT仍179/171/8 PASSED；安装新build→restart→ui-smoke16 PASS行/exit0。仅 JVM 验证，无真实 PTY/截图。
 - 仍限制：这不代表支持 DCS 协议内容（只丢弃）；未处理其他 C1；OSC regex 行为未改；应用后整段文本到末尾都被视为控制字符串字节而隐藏，符合终端未终止字符串语义但可能影响异常输入。
+
+## v0.615.0 第 504 轮：OSC 正则改非贪婪并处理未终止标题串
+
+- 原 `TERMINAL_OSC = Regex("\u001B\\][^\u0007]*(?:\u0007|\u001B\\\\)")` 贪婪、只处理有 BEL/ST 的情形；多条 OSC 可能被跨段吞并，未终止 OSC 会把标题负载留下。
+- 改为 `Regex("\u001B\\][\\s\\S]*?(?:\u0007|\u001B\\\\|\\z)")`：从 ESC ] 起非贪婪，遇首个 BEL 或 ESC \ 即停；允许 OSC 数据中有换行；若到输入末尾仍未终止则丢弃到 \z。C1 OSC 仍先映射为 ESC ]。
+- 新测试 `DshTerminalTextTest.oscStopsAtFirstTerminatorAndDiscardsUnterminatedTail`（总 **158→159**）：
+  - `a OSC0;first ST b OSC1;second BEL c` → `abc`（首终止符即停，不吞掉中间 b）；
+  - OSC 标题含换行+ST → 保留前后文本 `ab`；
+  - `before ESC]0;unterminated-title` → `before`；
+  - `before` + C1 OSC 未终止 → `before`。
+- 159单测、assembleDebug、lintDebug通过；ROLE-AUDIT仍179/171/8 PASSED；安装新build→restart→ui-smoke16 PASS行/exit0。仅JVM文本模型，无真实PTY/截图。
