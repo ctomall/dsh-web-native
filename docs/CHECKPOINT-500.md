@@ -170,3 +170,9 @@
 ## 第 544 轮补记（v0.655.0）
 
 - 补验v0.654自动滚动：120行LINE输出中搜索LINE42→1/1，截图terminal-search-autoscroll-line42-1080.png（121651B sha0f3d0f00…）显示LINE20–57且LINE42居中高亮。恢复Gboard/ADBKeyboard卸载/APK删→ui-smoke18 PASS；无app代码168单测。
+
+## 第 548 轮补记（v0.659.0）：终端搜索选项/高亮 UI 后 clean 复核
+
+- `gradlew --stop` → 1 Daemon stopped；`gradlew clean :app:testDebugUnitTest :app:assembleDebug :app:lintDebug` → BUILD SUCCESSFUL in 19s；54 tasks，26 executed / 28 from cache；tests=168。
+- 安装 clean APK → force-stop/start → 15s → `node tools\\ui-smoke.mjs` → 完整 UI-SMOKE PASSED / exit0；terminal-search-open（含Aa/.*默认关）、case-on/off、regex-on、options-restored、closed 等共 **22 PASS 行**。
+- 无 app 代码变更；ROLE-AUDIT185/177/8。

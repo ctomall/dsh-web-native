@@ -6939,3 +6939,8 @@
 ### 本轮完成
 
 - ui-smoke新增boundsOfDesc helper；terminal-search-open后用desc定位按钮→PASS case-on(区分大小写：开)→case-off(关,正则关)→regex-on(正则：开)→options-restored(关,关)→搜索关闭。完整22 PASS行/exit0（原18）。不依赖IME；query/无效表达式仍手动。168单测/assemble/lint；ROLE-AUDIT185/177/8。更新TERMINAL-SEARCH/UI-SMOKE/README/CHANGELOG/STATUS；v0.658.0（versionCode 659）已发布：workflow run `51608741303` 成功；latest manifest 0.658.0（code 659，size 11985078，sha256 29a0e2d1…）；168单测/assemble/lint。
+## 2026-12-24 · 第 548 轮（第 661 轮）— 搜索选项后clean复核（v0.659.0 docs-only）
+
+### 本轮完成
+
+- --stop1daemon后clean test assemble lint成功19s/54tasks/26exec/28cache/tests168；安装clean APK重启ui-smoke22 PASS/exit0（terminal-search-open及case/regex开关5项）。无app代码；ROLE-AUDIT185/177/8。CHECKPOINT补记；README/CHANGELOG/STATUS；v0.659.0（versionCode660）docs-only bump。

@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.659.0 — 2026-12-24
+
+- 终端搜索UI后clean复核（docs-only）：--stop停1daemon，clean test assemble lint成功19s/54tasks/26exec/28cache/tests168；安装clean APK重启跑ui-smoke完整22 PASS/exit0（Aa/.*开关往返5项搜索相关）。无app代码；ROLE-AUDIT185/177/8。
+
 ## v0.658.0 — 2026-12-24
 
 - ui-smoke新增boundsOfDesc并按desc点按Aa/.*，实际验证区分大小写开/关、正则开/关、恢复默认；完整22 PASS行/exit0（原18）。不依赖输入法；query匹配/无效表达式仍v0.656手动。168单测/assemble/lint；ROLE-AUDIT185/177/8。
