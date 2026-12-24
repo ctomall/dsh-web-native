@@ -6938,4 +6938,4 @@
 
 ### 本轮完成
 
-- ui-smoke新增boundsOfDesc helper；terminal-search-open后用desc定位按钮→PASS case-on(区分大小写：开)→case-off(关,正则关)→regex-on(正则：开)→options-restored(关,关)→搜索关闭。完整22 PASS行/exit0（原18）。不依赖IME；query/无效表达式仍手动。168单测/assemble/lint；ROLE-AUDIT185/177/8。更新TERMINAL-SEARCH/UI-SMOKE/README/CHANGELOG/STATUS；v0.658.0（versionCode659）bump。
+- ui-smoke新增boundsOfDesc helper；terminal-search-open后用desc定位按钮→PASS case-on(区分大小写：开)→case-off(关,正则关)→regex-on(正则：开)→options-restored(关,关)→搜索关闭。完整22 PASS行/exit0（原18）。不依赖IME；query/无效表达式仍手动。168单测/assemble/lint；ROLE-AUDIT185/177/8。更新TERMINAL-SEARCH/UI-SMOKE/README/CHANGELOG/STATUS；v0.658.0（versionCode 659）已发布：workflow run `51608741303` 成功；latest manifest 0.658.0（code 659，size 11985078，sha256 29a0e2d1…）；168单测/assemble/lint。
