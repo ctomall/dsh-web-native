@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.650.0 — 2026-12-24
+
+- 终端搜索高亮视图：TerminalPanel标题放大镜开/关，BasicTextField+计数N处/无匹配+清空；Regex.escape忽略大小写全文匹配，AnnotatedString背景高亮，不改输出。真机IRM→1处(截图terminal-search-irm-1080.png 77033B sha61340af2…)，清空/小写replace/无匹配/关闭复位均验。168单测/assemble/lint；ROLE-AUDIT181/173/8；ui-smoke16 PASS；无新单测。新增TERMINAL-SEARCH.md。
+
 ## v0.649.0 — 2026-12-24
 
 - Timeline notes滚到v0.648（HPR/HPA/VPR+IRM、168测试、9张真实PTY截图）；CHECKPOINT补记。docs-only无app代码168单测/assemble/lint。

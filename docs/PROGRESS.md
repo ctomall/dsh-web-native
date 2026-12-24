@@ -6893,3 +6893,8 @@
 ### 本轮完成
 
 - Timeline 3个leaf notes滚到v0.648/168tests：新增HPR/VPR/HPA/IRM与9张真实PTY截图；CHECKPOINT补记。无app代码168单测/assemble/lint；README/CHANGELOG/STATUS；v0.649.0（versionCode 650）已发布：workflow run `51593849653` 成功；latest manifest 0.649.0（code 650，size 11985078，sha256 b4db28dc…）；docs-only，168单测/assemble/lint。
+## 2026-12-24 · 第 539 轮（第 652 轮）— 终端输出搜索高亮（v0.650.0）
+
+### 本轮完成
+
+- TerminalPanel新增searchOpen/searchQuery状态、标题放大镜Role.Button、底部搜索Row（BasicTextField占位、N处/无匹配、清空Role.Button）、AnnotatedString SpanStyle高亮；Regex.escape+IGNORE_CASE全文匹配。真机ADBKeyboard输入IRM→1处截图terminal-search-irm-1080.png 77033B sha61340af2…；clear按钮清空、lowercase replace→1处、zzz→无匹配、关闭再打开无field/query且内容保留。恢复Gboard/卸载ADBKeyboard/APK删；ui-smoke16 PASS(terminal-cleared)，ROLE-AUDIT181/173/8，168单测/assemble/lint。新增TERMINAL-SEARCH.md+README链接/CLICKABLE-ROLES note；v0.650.0（versionCode651）bump。限制无下一处跳转/自动滚动/正则开关。

@@ -1,4 +1,4 @@
-# Clickable role 源码审计守卫（v0.579.0，第 468/581 轮）
+﻿# Clickable role 源码审计守卫（v0.579.0，第 468/581 轮）
 
 - 新增 `tools/clickable-roles-audit.mjs`：扫描 `app/src/main/java/dev/dsh/webnative/ui/**/*.kt` 每一行 `.clickable`（排除 import），读取该行后最多6行窗口，要求窗口含 `Role.`；否则只允许明确列出的8个非按钮表面。
 - 当前输出：**CLICKABLE-ROLES total=166 withRole=158 intentional=8 / PASSED**（exit0）。允许的8处：
@@ -17,3 +17,6 @@
 - `.github/workflows/release.yml` 的 step 名改为 `Audit interactive role semantics`（仍执行同一脚本）；下一步 tag workflow 将实跑确认该名称。
 - 纯工具/CI/文档；143单测、assembleDebug/lintDebug不变。未新增截图/单测。
 - 限制：仍只字符串扫描，不解析 Compose AST，不覆盖 `pointerInput`（可能拖拽等不是按钮）；有 Role 不代表 role 合适或具备 checked/selected/stateDescription；未来若改用其它手势 API 或角色拆行，需扩展审计。
+
+- v0.650.0 当前：终端搜索栏新增2个 Role.Button（标题放大镜「搜索终端/关闭终端搜索」、清空「清空终端搜索」），ROLE-AUDIT total=181 withRole=173 intentional=8 PASSED（exit0），8个 intentional 不变。
+

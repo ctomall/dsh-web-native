@@ -65,9 +65,13 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.dsh.webnative.ui.chat.ChatUiState
@@ -2802,6 +2806,8 @@ private fun TerminalPanel(
     var displayText by remember { mutableStateOf("") }
     var statusText by remember { mutableStateOf("正在准备终端…") }
     var command by remember { mutableStateOf("") }
+    var searchOpen by remember { mutableStateOf(false) }
+    var searchQuery by remember { mutableStateOf("") }
     var ctrlArmed by remember { mutableStateOf(false) }
     var terminalClient by remember { mutableStateOf<DshTerminalClient?>(null) }
     var attachEpoch by remember { mutableStateOf(0) }
@@ -2927,6 +2933,13 @@ private fun TerminalPanel(
             }
         }
     }
+    val searchRanges = remember(displayText, searchQuery) {
+        if (searchQuery.isEmpty()) {
+            emptyList()
+        } else {
+            Regex(Regex.escape(searchQuery), RegexOption.IGNORE_CASE).findAll(displayText).map { it.range }.toList()
+        }
+    }
     Column(Modifier.fillMaxSize().background(DshColors.bgBase)) {
         Box(Modifier.fillMaxWidth().height(38.dp)) {
             Row(
@@ -2966,6 +2979,23 @@ private fun TerminalPanel(
                 Box(Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).clickable(role = Role.Button, onClick = onNewTab), contentAlignment = Alignment.Center) {
                     Icon(DshIcons.plusOutlineMedium, contentDescription = "新建标签页", tint = DshColors.labelSecondary, modifier = Modifier.size(16.dp))
                 }
+                Box(
+                    modifier = Modifier
+                        .size(28.dp)
+                        .clip(RoundedCornerShape(8.dp))
+                        .clickable(role = Role.Button) {
+                            searchOpen = !searchOpen
+                            if (!searchOpen) searchQuery = ""
+                        },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        DshIcons.searchOutlineRegular,
+                        contentDescription = if (searchOpen) "关闭终端搜索" else "搜索终端",
+                        tint = if (searchOpen) DshColors.accent else DshColors.labelSecondary,
+                        modifier = Modifier.size(16.dp),
+                    )
+                }
             }
             Row(
                 modifier = Modifier.align(Alignment.TopEnd).padding(top = 10.dp, end = 6.dp),
@@ -2976,6 +3006,49 @@ private fun TerminalPanel(
                 RightTopButton(DshIcons.panelLeftOutlineRegular, "收起右侧边栏") { onCloseSidebar() }
             }
         }
+        if (searchOpen) {
+            Row(
+                modifier = Modifier.fillMaxWidth().height(38.dp).padding(horizontal = 16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(DshIcons.searchOutlineRegular, contentDescription = null, tint = DshColors.labelSecondary, modifier = Modifier.size(14.dp))
+                Spacer(Modifier.width(8.dp))
+                Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
+                    if (searchQuery.isEmpty()) {
+                        Text("搜索终端输出…", color = DshColors.labelCaption, fontSize = 13.sp, lineHeight = 19.5.sp)
+                    }
+                    BasicTextField(
+                        value = searchQuery,
+                        onValueChange = { searchQuery = it },
+                        singleLine = true,
+                        textStyle = TextStyle(color = DshColors.labelPrimary, fontSize = 13.sp, lineHeight = 19.5.sp),
+                        cursorBrush = SolidColor(DshColors.accent),
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+                if (searchQuery.isNotEmpty()) {
+                    Text(
+                        if (searchRanges.isEmpty()) "无匹配" else "${searchRanges.size} 处",
+                        color = if (searchRanges.isEmpty()) DshColors.labelTertiary else DshColors.labelSecondary,
+                        fontSize = 12.sp,
+                        lineHeight = 18.sp,
+                    )
+                    Spacer(Modifier.width(4.dp))
+                    Box(
+                        modifier = Modifier.size(20.dp).clickable(role = Role.Button) { searchQuery = "" },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            DshIcons.plusOutlineMedium,
+                            contentDescription = "清空终端搜索",
+                            tint = DshColors.labelSecondary,
+                            modifier = Modifier.size(10.dp).graphicsLayer { rotationZ = 45f },
+                        )
+                    }
+                }
+            }
+            Box(Modifier.fillMaxWidth().height(1.dp).background(DshColors.borderL3))
+        }
         Box(Modifier.fillMaxWidth().weight(1f)) {
             if (displayText.isEmpty()) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -2985,8 +3058,23 @@ private fun TerminalPanel(
                 Column(
                     modifier = Modifier.fillMaxSize().verticalScroll(scroll).padding(horizontal = 16.dp, vertical = 12.dp),
                 ) {
+                    val highlightedTerminal = if (searchQuery.isEmpty() || searchRanges.isEmpty()) {
+                        AnnotatedString(displayText)
+                    } else {
+                        buildAnnotatedString {
+                            var last = 0
+                            for (range in searchRanges) {
+                                if (range.first > last) append(displayText.substring(last, range.first))
+                                withStyle(SpanStyle(background = DshColors.accent.copy(alpha = 0.32f))) {
+                                    append(displayText.substring(range.first, range.last + 1))
+                                }
+                                last = range.last + 1
+                            }
+                            if (last < displayText.length) append(displayText.substring(last))
+                        }
+                    }
                     Text(
-                        displayText,
+                        highlightedTerminal,
                         color = DshColors.labelPrimary,
                         fontSize = terminalFontSize.sp,
                         lineHeight = (terminalFontSize * 1.423f).sp,
