@@ -6882,4 +6882,4 @@
 
 ### 本轮完成
 
-- terminalPlainText增insertMode state；CSI 4h/l开关；emitPrinted在auto-wrap与padding后按width插入空格并columns截尾，宽字/代理对/continuation保持，RIS reset false。新insertModeShiftsRightAndReplaceModeRestoresOverwrite总167→168（六断言）。168单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS。新增TERMINAL-INSERT-MODE.md+README链接；VT矩阵168/mode4；v0.647.0（versionCode648）bump。
+- terminalPlainText增insertMode state；CSI 4h/l开关；emitPrinted在auto-wrap与padding后按width插入空格并columns截尾，宽字/代理对/continuation保持，RIS reset false。新insertModeShiftsRightAndReplaceModeRestoresOverwrite总167→168（六断言）。168单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS。新增TERMINAL-INSERT-MODE.md+README链接；VT矩阵168/mode4；v0.647.0（versionCode 648）已发布：workflow run `51591073643` 成功；latest manifest 0.647.0（code 648，size 11985078，sha256 55165698…）；168单测/assemble/lint。
