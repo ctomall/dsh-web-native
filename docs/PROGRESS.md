@@ -7003,4 +7003,4 @@
 
 ### 本轮完成
 
-- 停1daemon→clean test assemble lint成功15s/54tasks/26exec/28cache/tests174；clean APK重启ui-smoke22 PASS/exit0。无app代码；ROLE-AUDIT185/177/8。CHECKPOINT补记；README/CHANGELOG/STATUS；v0.671.0（versionCode672）docs-only bump。
+- 停1daemon→clean test assemble lint成功15s/54tasks/26exec/28cache/tests174；clean APK重启ui-smoke22 PASS/exit0。无app代码；ROLE-AUDIT185/177/8。CHECKPOINT补记；README/CHANGELOG/STATUS；v0.671.0（versionCode 672）已发布：workflow run `51631209494` 成功；latest manifest 0.671.0（code 672，size 11985078，sha256 c97dff93…）；docs-only，174单测/assemble/lint。
