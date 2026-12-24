@@ -161,3 +161,8 @@
 
 - Timeline `gap-tools` note更新：v0.650 终端搜索高亮视图已做（放大镜、全文忽略大小写Regex.escape、N处/无匹配、AnnotatedString高亮、清空；真机IRM=1处截图terminal-search-irm-1080.png；清空/小写replace无匹配/关闭复位），v0.651 ui-smoke自动 terminal-search-open/closed、18 PASS。仍缺上一处/下一处/自动滚动、正则/大小写开关、每类型独立工具卡。
 - 最近发布 v0.651.0/code652/size11985074/sha e3421d86…；168单测，ROLE-AUDIT181/173/8，ui-smoke18。
+
+## 第 542 轮补记（v0.653.0）
+
+- Timeline gap-tools/accept-screens notes：记录v0.650搜索高亮截图 terminal-search-irm-1080.png，v0.651 ui-smoke增 terminal-search-open/closed后总18 PASS/exit0，v0.652 docs同步。
+- 最近发布 v0.652.0/code653/size11985078/sha059c216b…；168单测，ROLE-AUDIT181/173/8，ui-smoke18。

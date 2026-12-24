@@ -6908,3 +6908,8 @@
 ### 本轮完成
 
 - Timeline gap-tools note更新至v0.651（终端搜索实现、真实截图、smoke18；仍缺导航/正则开关/独立卡）；CHECKPOINT补最新v0.651/code652/sha e3421d86/168测试/181-173-8/ui18。无app代码168单测/assemble/lint；README/CHANGELOG/STATUS；v0.652.0（versionCode 653）已发布：workflow run `51598536854` 成功；latest manifest 0.652.0（code 653，size 11985078，sha256 059c216b…）；docs-only，168单测/assemble/lint。
+## 2026-12-24 · 第 542 轮（第 655 轮）— Timeline accept-screens/gap-tools同步18 PASS（v0.653.0 docs-only）
+
+### 本轮完成
+
+- Timeline gap-tools与accept-screens notes滚到v0.652/18 PASS，记录terminal-search截图与自动toggle；CHECKPOINT补记。无app代码168单测/assemble/lint；README/CHANGELOG/STATUS；v0.653.0（versionCode654）docs-only bump。
