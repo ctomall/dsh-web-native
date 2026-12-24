@@ -6672,4 +6672,4 @@
 
 ### 本轮完成
 
-- 扩展decodesRequestedTiffPageAndRejectsOutOfRangeIndex：第二页IFD tag259 compression改99；decodeTiffArgb(1) null、decodeTiffPageOrFirst(1) null（count2未越界不回退）、decodeTiffArgb(0).pageCount2且红像素正常。仅测试/文档无app；153单测/assemble/lint；ROLE-AUDIT PASS。更新TIFF-MULTIPAGE/README/CHANGELOG/STATUS；v0.605.0（versionCode606）bump。
+- 扩展decodesRequestedTiffPageAndRejectsOutOfRangeIndex：第二页IFD tag259 compression改99；decodeTiffArgb(1) null、decodeTiffPageOrFirst(1) null（count2未越界不回退）、decodeTiffArgb(0).pageCount2且红像素正常。仅测试/文档无app；153单测/assemble/lint；ROLE-AUDIT PASS。更新TIFF-MULTIPAGE/README/CHANGELOG/STATUS；v0.605.0（versionCode 606）已发布：workflow run `51497305291` 成功；latest manifest 0.605.0（code 606，size 11968694，sha256 31614002…）；bump。
