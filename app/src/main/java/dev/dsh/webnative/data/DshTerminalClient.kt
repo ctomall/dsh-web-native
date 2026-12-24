@@ -541,6 +541,10 @@ fun terminalPlainText(raw: String, columns: Int = 0): String {
                     i += charCount
                     continue
                 }
+                if (Character.isISOControl(codePoint)) {
+                    i += charCount
+                    continue
+                }
                 val text = cleaned.substring(i, i + charCount)
                 emitPrinted(text)
                 lastPrinted = text

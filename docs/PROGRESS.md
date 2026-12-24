@@ -6738,3 +6738,8 @@
 ### 本轮完成
 
 - terminalPlainText raw预处理C1映射后去U+0000与U+007F；内部宽字continuation在解析期产生不受影响。新ignoresNulAndDeletePaddingCharacters总160→161（aNULb→ab、aDELb→ab、混合→ab）。161单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS。新增TERMINAL-C0-PADDING.md+README链接；v0.618.0（versionCode 619）已发布：workflow run `51515349329` 成功；latest manifest 0.618.0（code 619，size 11985078，sha256 f4dd91d9…）；仅JVM。
+## 2026-12-24 · 508 轮（第 621 轮）— 剩余ISO控制码不显示（v0.619.0）
+
+### 本轮完成
+
+- terminalPlainText正常打印分支zero-width后加Character.isISOControl跳过未处理C0/未映射C1。新ignoresRemainingUnhandledIsoControlCharacters总161→162：a SOH b STX SO SI 0x81 c→abc；NUL BEL ok US→ok；ETX EOT 0x82→空。162单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS。更新TERMINAL-C0-PADDING/README/CHANGELOG/STATUS；v0.619.0（versionCode620）bump。

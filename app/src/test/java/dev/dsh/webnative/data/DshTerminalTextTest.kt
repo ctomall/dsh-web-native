@@ -259,4 +259,11 @@ class DshTerminalTextTest {
         assertEquals("ab", terminalPlainText("a\u007Fb"))
         assertEquals("ab", terminalPlainText("\u0000a\u007Fb\u0000"))
     }
+
+    @Test
+    fun ignoresRemainingUnhandledIsoControlCharacters() {
+        assertEquals("abc", terminalPlainText("a\u0001b\u0002\u000E\u000F\u0081c"))
+        assertEquals("ok", terminalPlainText("\u0000\u0007ok\u001F"))
+        assertEquals("", terminalPlainText("\u0003\u0004\u0082"))
+    }
 }

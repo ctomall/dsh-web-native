@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.619.0 — 2026-12-24
+
+- 剩余控制码忽略：terminalPlainText正常打印分支zero-width后检查Character.isISOControl并跳过未处理C0/C1（SOH/STX/SO/SI/0x81等），既有换行/R/T/B/ESC/C1已映射路径不先受影响。新ignoresRemainingUnhandledIsoControlCharacters总161→162（三断言）。162单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS；仅JVM。
+
 ## v0.618.0 — 2026-12-24
 
 - 终端NUL/DEL填充清理：terminalPlainText在C1映射后、状态机前remove raw U+0000与U+007F；内部宽字continuation NUL仅在解析中产生不受影响。新ignoresNulAndDeletePaddingCharacters总160→161（aNULb/aDELb/混合→ab）。161单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS；仅JVM。
