@@ -6591,3 +6591,9 @@
 
 - Host建tabprobe-a/b；右栏列表滚动t段点A→正文TAB ALPHA，selected=true[16,82][322,192]覆盖A tab；返回文件列表保留tabs，滚到B打开→TAB BETA，selected移[333,82][639,192]覆盖B，A/B两tab都在；点A(130,145)→TAB ALPHA，selected回[16,82][322,192]。
 - 清理probe probes_exist=False；重启ui-smoke16 PASS；147单测/assemble/lint；ROLE-AUDIT PASS；无app代码。更新SELECTED-STATE-SEMANTICS/README/CHANGELOG；v0.590.0（versionCode 591）已发布：workflow run `51475994583` 成功；latest manifest 0.590.0（code 591，size 11968690，sha256 a58b22c8…）；docs-only，147单测/assemble/lint。
+## 2026-12-24 · 第 480 轮（第 593 轮）— 自动化新建表单频率/时区/目标改RadioButton选中态（v0.591.0）
+
+### 本轮完成
+
+- AutomationContent 4组12项选项从Role.Button clickable改为selectable(selected=…,enabled=!createBusy,Role.RadioButton)：createEvery预设4项+扩展3项、createTimeZone3项、createToCurrent2项。
+- 真机新建表单：默认每小时checked=true[162,1248][311,1374]；点daily中心430,1310→checked移[327,1169][536,1295]；时区默认上海true，点东京354,1480→Tokyo true[291,1423][417,1549]；目标新会话true。强制force-stop放弃Dialog未提交；重启ui-smoke16 PASS；147单测/assemble/lint；ROLE-AUDIT PASS。更新AUTOMATION-SEMANTICS/README/CHANGELOG；v0.591.0（versionCode592）bump。

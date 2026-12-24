@@ -753,7 +753,11 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                                 .height(30.dp)
                                 .clip(RoundedCornerShape(10.dp))
                                 .background(if (createEvery == index) DshColors.accent else DshColors.bgLayer2)
-                                .clickable(role = Role.Button, enabled = !createBusy) { createEvery = index }
+                                .selectable(
+                                    selected = createEvery == index,
+                                    enabled = !createBusy,
+                                    role = Role.RadioButton,
+                                ) { createEvery = index }
                                 .padding(horizontal = 10.dp),
                             contentAlignment = Alignment.Center,
                         ) {
@@ -774,7 +778,11 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                                 .height(30.dp)
                                 .clip(RoundedCornerShape(10.dp))
                                 .background(if (createEvery == index) DshColors.accent else DshColors.bgLayer2)
-                                .clickable(role = Role.Button, enabled = !createBusy) { createEvery = index }
+                                .selectable(
+                                    selected = createEvery == index,
+                                    enabled = !createBusy,
+                                    role = Role.RadioButton,
+                                ) { createEvery = index }
                                 .padding(horizontal = 10.dp),
                             contentAlignment = Alignment.Center,
                         ) {
@@ -816,7 +824,11 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                                     .height(30.dp)
                                     .clip(RoundedCornerShape(10.dp))
                                     .background(if (createTimeZone == zone) DshColors.accent else DshColors.bgLayer2)
-                                    .clickable(role = Role.Button, enabled = !createBusy) { createTimeZone = zone }
+                                    .selectable(
+                                        selected = createTimeZone == zone,
+                                        enabled = !createBusy,
+                                        role = Role.RadioButton,
+                                    ) { createTimeZone = zone }
                                     .padding(horizontal = 10.dp),
                                 contentAlignment = Alignment.Center,
                             ) {
@@ -895,7 +907,11 @@ fun AutomationContent(state: ChatUiState, connection: DshConnection? = null, onS
                                     .height(30.dp)
                                     .clip(RoundedCornerShape(10.dp))
                                     .background(if (createToCurrent == toCurrent) DshColors.accent else DshColors.bgLayer2)
-                                    .clickable(role = Role.Button, enabled = !createBusy) { createToCurrent = toCurrent }
+                                    .selectable(
+                                        selected = createToCurrent == toCurrent,
+                                        enabled = !createBusy,
+                                        role = Role.RadioButton,
+                                    ) { createToCurrent = toCurrent }
                                     .padding(horizontal = 10.dp),
                                 contentAlignment = Alignment.Center,
                             ) {
