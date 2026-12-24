@@ -162,6 +162,14 @@ class DshTerminalTextTest {
     }
 
     @Test
+    fun hprAndVprAliasesMoveRelativeToCursor() {
+        assertEquals("abc  X", terminalPlainText("abc\u001B[2aX"))
+        assertEquals("abc X", terminalPlainText("abc\u001B[aX"))
+        assertEquals("a\nb\nc\n\n X", terminalPlainText("a\nb\nc\u001B[2eX"))
+        assertEquals("a\nb\n X", terminalPlainText("a\nb\u001B[eX"))
+    }
+
+    @Test
     fun tabAdvancesToEightColumnStopsAndClipsAtWidth() {
         assertEquals("a       b", terminalPlainText("a\tb"))
         assertEquals("a       b", terminalPlainText("a\tb", columns = 20))

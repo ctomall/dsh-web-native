@@ -405,6 +405,9 @@ fun terminalPlainText(raw: String, columns: Int = 0): String {
                     'C' -> col = (col + (arg ?: 1)).coerceAtMost(
                         if (columns > 0) (columns - 1).coerceAtLeast(0) else 2000,
                     )
+                    'a' -> col = (col + (arg ?: 1)).coerceAtMost(
+                        if (columns > 0) (columns - 1).coerceAtLeast(0) else 2000,
+                    )
                     'D' -> col = (col - (arg ?: 1)).coerceAtLeast(0)
                     'J' -> when (arg ?: 0) {
                         0 -> {
@@ -425,6 +428,10 @@ fun terminalPlainText(raw: String, columns: Int = 0): String {
                     }
                     'A' -> row = (row - (arg ?: 1)).coerceAtLeast(0)
                     'B' -> {
+                        row = (row + (arg ?: 1)).coerceAtMost(2000)
+                        ensureRow(row)
+                    }
+                    'e' -> {
                         row = (row + (arg ?: 1)).coerceAtMost(2000)
                         ensureRow(row)
                     }

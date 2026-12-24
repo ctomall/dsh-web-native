@@ -1,6 +1,7 @@
-﻿# 终端 `terminalPlainText` 已支持控制序列矩阵（截至 v0.631.0，165 JVM 单测）
+﻿# 终端 `terminalPlainText` 已支持控制序列矩阵（截至 v0.642.0，166 JVM 单测）
 
-> 更新：v0.627.0 同步 v0.617–626。\n> 范围：`DshTerminalClient.kt` 的纯文本/行模型 `terminalPlainText(raw, columns)`。这是 JVM 单测覆盖的模型，**不等于完整 PTY 终端协议**；v0.538 真机实测 ESC c/E、CSI C、ESC7/8、ESC D、ESC M；v0.634 以 ADBKeyboard → PowerShell → 真实 cmd PTY 实证 REP 与 HTS+CHT（`terminal-rep-hts-real-1080.png`）；v0.635 进一步实证 OSC/DCS 清除与默认 CHT/CBT（`terminal-osc-dcs-cht-cbt-real-1080.png`）；v0.636 再实证 TBC 清除默认8后 CHT 跳16 与 ESC c RIS 恢复默认8（`terminal-tbc-cleared-default-real-1080.png`、`terminal-ris-restores-tabs-real-1080.png`）；v0.638 实证 TBC3 清空全部后 tab no-op（`Xbc|TBC3`）与 default=false 时 HTS custom stop（`012345X|HTS-after-TBC3`，截图 terminal-tbc3-clear-all-real-1080.png / terminal-hts-after-tbc3-real-1080.png）。其余新增项仍仅 JVM 单测、无真实 PTY 验收；C1 真实路径遇 Windows `?` 编码限制仍仅 JVM。
+> 更新：v0.627.0 同步 v0.617–626。
+> 范围：`DshTerminalClient.kt` 的纯文本/行模型 `terminalPlainText(raw, columns)`。这是 JVM 单测覆盖的模型，**不等于完整 PTY 终端协议**；v0.538 真机实测 ESC c/E、CSI C、ESC7/8、ESC D、ESC M；v0.634 以 ADBKeyboard → PowerShell → 真实 cmd PTY 实证 REP 与 HTS+CHT（`terminal-rep-hts-real-1080.png`）；v0.635 进一步实证 OSC/DCS 清除与默认 CHT/CBT（`terminal-osc-dcs-cht-cbt-real-1080.png`）；v0.636 再实证 TBC 清除默认8后 CHT 跳16 与 ESC c RIS 恢复默认8（`terminal-tbc-cleared-default-real-1080.png`、`terminal-ris-restores-tabs-real-1080.png`）；v0.638 实证 TBC3 清空全部后 tab no-op（`Xbc|TBC3`）与 default=false 时 HTS custom stop（`012345X|HTS-after-TBC3`，截图 terminal-tbc3-clear-all-real-1080.png / terminal-hts-after-tbc3-real-1080.png）。其余新增项仍仅 JVM 单测、无真实 PTY 验收；C1 真实路径遇 Windows `?` 编码限制仍仅 JVM。
 
 ## 基础控制 / 字符
 
@@ -11,7 +12,7 @@
 
 ## CSI（ESC [）
 
-- 光标：A 上、B 下、E 下行归零、F 上行归零、H/f 行列、d 行、G 列、C 右移、D 左移。
+- 光标：A 上、B 下、E 下行归零、F 上行归零、H/f 行列、d 行、G 列、C 右移、D 左移；a HPR 右移、e VPR 下移（与 C/B 同语义，v0.642）。
 - 擦除/编辑：J 清屏（0/1/2/3）、K 清行（0/1/2）、X 删字符位、P 删除字符、@ 插入字符。
 - 行：L 插入、M 删除、S 上滚、T 下滚、r 滚动区域。
 - 保存/恢复：s/u；ESC 7/8 DECSC/DECRC。
@@ -33,9 +34,10 @@
 
 ## 明确仍缺
 
-- 真正 PTY 实屏上的 REP/C1/CHT-CBT/DCS-OSC/NUL-DEL/ISO controls 验收（ADB input text 在本机 emulator 无法写入 BasicTextField；见 CHECKPOINT-500 第511轮补记）。
+- C1 仍无真机 PTY 通过证据：Windows 控制台/ConPTY 将 0x9B/char155 变成 ?；NUL-DEL/ISO controls 等仍仅 JVM。真实PTY已验项见上方范围及 REAL-PTY-VERIFICATION.md。
 - SGR 颜色/粗斜体/下划线实际渲染、DEC private 设备应答(DSR/DA)、OSC 8 超链接交互、8-bit 其他 C1、完整 VT 与复杂 grapheme/ZWJ/pending-wrap。
 - 测试/证据入口：`DshTerminalTextTest`、`TERMINAL-*.md`、`CHECKPOINT-500.md`。
+
 
 
 

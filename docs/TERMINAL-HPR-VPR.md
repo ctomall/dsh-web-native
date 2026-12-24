@@ -1,0 +1,14 @@
+# 终端 CSI a (HPR) / CSI e (VPR) 相对光标移动（v0.642.0，第 531/644 轮）
+
+- 缺口：已有 CSI C/CUF（右移）、CSI B/CUD（下移）、CSI G/CHA、CSI d/VPA、CSI H/f/CUP，但没有 ECMA-48 的相对别名 `CSI Pn a`（HPR）与 `CSI Pn e`（VPR）。
+- 实现于 `DshTerminalClient.kt terminalPlainText` 的 CSI when：
+  - `'a' -> col = (col + (arg ?: 1)).coerceAtMost(if(columns>0) (columns-1).coerceAtLeast(0) else 2000)`，与 C/CUF 完全一致（默认1、受宽度/2000上限）。
+  - `'e' -> { row=(row+(arg?:1)).coerceAtMost(2000); ensureRow(row) }`，与 B/CUD 完全一致（默认1、向下并保留列，不归零）。
+  - 不影响已有 `ESC[2a`/`ESC[2e` 会走新分支，未知 CSI fallback 不再吞它们。
+- 新测试 `hprAndVprAliasesMoveRelativeToCursor`（总 **165→166**）：
+  - `"abc ESC[2a X"` → `"abc  X"`（col3+2=5，补齐2空格后写 X）
+  - `"abc ESC[a X"` → `"abc X"`（省略参数默认1）
+  - `"a\nb\nc ESC[2e X"` → `"a\nb\nc\n\n X"`（row2+2=4，保留col1）
+  - `"a\nb ESC[e X"` → `"a\nb\n X"`（省略参数默认1）
+- 166单测、assembleDebug、lintDebug通过；ROLE-AUDIT179/171/8 PASSED；安装新build→force-stop/start→15s→ui-smoke16 PASS行/exit0（终端走 terminal-cleared fallback，因之前真实PTY测试clr后banner为空）。
+- 仅 JVM 文本模型验证；未做 HPR/VPR 真机 PTY 截图。仍缺 SGR渲染、设备应答、pending-wrap、完整 grapheme/ZWJ 等。

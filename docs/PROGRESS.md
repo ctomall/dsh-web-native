@@ -6853,3 +6853,8 @@
 ### 本轮完成
 
 - 更新Timeline gap-terminal-vt-remaining/gap-terminal/accept-screens notes：真实PTY范围+6截图+ui-smoke清屏fallback实测；CHECKPOINT补记。无app代码165单测/assemble/lint；README/CHANGELOG/STATUS；v0.641.0（versionCode 642）已发布：workflow run `51582286227` 成功；latest manifest 0.641.0（code 642，size 11985074，sha256 3b1291cb…）；docs-only，165单测/assemble/lint。
+## 2026-12-24 · 第 531 轮（第 644 轮）— 终端CSI a/e相对光标移动HPR/VPR（v0.642.0）
+
+### 本轮完成
+
+- terminalPlainText新增CSI a(HPR同C)与CSI e(VPR同B保留列)，默认1，HPR受columns-1/2000上限，VPR row<=2000 ensureRow。新hprAndVprAliasesMoveRelativeToCursor总165→166：abc ESC[2a X→abc__X；abc ESC[a X→abc_X；a\nb\nc ESC[2e X→a\nb\nc\n\n_X；a\nb ESC[e X→a\nb\n_X。166单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS(terminal-cleared)。新增TERMINAL-HPR-VPR.md+README链接；VT矩阵改166并去旧真机缺口行；v0.642.0（versionCode643）bump。
