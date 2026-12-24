@@ -501,4 +501,22 @@ class TiffCompressionTest {
         assertEquals(onePage.width, twoPages.width)
         assertEquals(onePage.height, twoPages.height)
     }
+
+    @Test
+    fun stopsCountingAtCyclicOrOutOfRangeNextDirectory() {
+        val single = tiff(1, byteArrayOf(10, 20, 30, 40, 50, 60))
+        val entries = ByteBuffer.wrap(single).order(ByteOrder.LITTLE_ENDIAN).getShort(8).toInt() and 0xffff
+        val nextAt = 8 + 2 + entries * 12
+
+        val cyclic = single.copyOf()
+        ByteBuffer.wrap(cyclic).order(ByteOrder.LITTLE_ENDIAN).putInt(nextAt, 8)
+        val cyclicImage = decodeTiffArgb(cyclic)!!
+        assertEquals(1, cyclicImage.pageCount)
+
+        val outOfRange = single.copyOf()
+        ByteBuffer.wrap(outOfRange).order(ByteOrder.LITTLE_ENDIAN).putInt(nextAt, Int.MAX_VALUE)
+        val outOfRangeImage = decodeTiffArgb(outOfRange)!!
+        assertEquals(1, outOfRangeImage.pageCount)
+        assertArrayEquals(decodeTiffArgb(single)!!.pixels, outOfRangeImage.pixels)
+    }
 }

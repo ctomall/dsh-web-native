@@ -6608,3 +6608,8 @@
 
 - TiffImage.pageCount默认1；parseTiff遍历next IFD链（范围/seen/1000上限）只计目录不解后续像素；RightSidebar TIFF branch捕获pageCount，多页imageMeta追加「共N页（仅显示第1页）」；单页不变。
 - TiffCompressionTest新增多页fixture测试（copy IFD block至尾部+patch next pointer）总147→148；真机Pillow 2×1 raw red/green两页TIFF 320B打开显示「320 字节 · 2×1 · 共2页（仅显示第1页）」，截图docs/reference/android-screens/tiff-multipage-note-1080.png sha e83d6b79…；删除probe/临时脚本后重启ui-smoke16 PASS。148单测/assemble/lint；ROLE-AUDIT PASS。新增TIFF-MULTIPAGE.md+README链接；v0.593.0（versionCode 594）已发布：workflow run `51480289450` status=completed conclusion=success attempt1（本机 gh/Invoke-WebRequest 在发布后 TLS handshake EOF，改用 GitHub API web_fetch 复核）；GitHub Release API latest：tag v0.593.0，APK asset size 11968694、digest sha256 36f14bb2f459098011ec6ce80830cf8d8d4d50a7da6e1459486b48c334db223b、update.json asset size1046；相对 v0.592 含app代码；148单测/assemble/lint；release说明versionCode594。仍不实现多页翻页。
+## 2026-12-24 · 第 483 轮（第 596 轮）— TIFF IFD环/越界next pointer页数回归测试（v0.594.0）
+
+### 本轮完成
+
+- TiffCompressionTest新增stopsCountingAtCyclicOrOutOfRangeNextDirectory总148→149：next pointer patch自环回8、Int.MAX_VALUE越界→decodeTiffArgb pageCount=1，不挂；越界结果pixels仍same。仅测试/文档，无app代码。149单测/assemble/lint；ROLE-AUDIT PASS；ui-smoke16 PASS。更新TIFF-MULTIPAGE/README/CHANGELOG；v0.594.0（versionCode595）bump。
