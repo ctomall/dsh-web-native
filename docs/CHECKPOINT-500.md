@@ -188,3 +188,7 @@
 - `gradlew --stop` → 1 Daemon stopped；`gradlew clean :app:testDebugUnitTest :app:assembleDebug :app:lintDebug` → BUILD SUCCESSFUL in 15s；54 tasks，26 executed / 28 from cache；**tests=173**。
 - 安装 clean APK → force-stop/start → 15s → `node tools\\ui-smoke.mjs` → 完整 UI-SMOKE PASSED / exit0，22 PASS 行。
 - 无 app 代码变更；ROLE-AUDIT185/177/8。v0.665引号前后缀及v0.666转义/控制符分离修复均从 clean 构建通过。
+
+## 第 557 轮补记（v0.668.0）
+
+- 真机XLSX格式探针：openpyxl生成numfmt-probe.xlsx（内置ID5/7/37/39/41/42/44+custom164–168），app预览uiautomator显示所有正负/零/货币/引号单位/转义百分号数字符合预期，截图xlsx-accounting-formats-real-1080.png 178031B sha cf6cdf90…。测后删除probe；ui-smoke22 PASS；无app代码173单测。

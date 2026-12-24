@@ -132,3 +132,15 @@
   - `1234.5` + `0.0\-` → `1234.5-`；
   - `-1234.5` + `#,##0.00_);\(#,##0.00\)` → `(1,234.50)`。
 - `formatsEscapedLiteralParenthesesInCustomNumberPattern`(v0.662) 的3断言继续通过；173单测、assembleDebug、lintDebug通过；安装新build→重启→ui-smoke22 PASS行/exit0；ROLE-AUDIT185/177/8。仅JVM，无新真机XLSX截图；多字符/引号内反斜杠等极端转义仍未逐项验证。
+
+## v0.668.0 第 557 轮：真机 XLSX 会计/货币/字面量格式探针验证
+
+- 用 bundled Python 3.12/openpyxl 3.1.5 生成临时 `numfmt-probe.xlsx`（workspace根，仅测试后删除）：NumFmt 表列 label|value，numFmtId5/7/37/39/41/42/44（workbook styles.xml 确认内置ID），加 custom 164 escapedneg `#,##0.00_);\(#,##0.00\)`、165 unitkg `0.00" kg"`、166 prefixusd `"USD "0.00`、167 escapedpct `0.0\%`、168 escapedzero `0.0\0`。
+- 在真机 app 文件列表滚动找到 `numfmt-probe.xlsx` 点开，uiautomator读出一行行（截图 `docs/reference/android-screens/xlsx-accounting-formats-real-1080.png`，1080×2400，178031B，sha256 cf6cdf90…）：
+  - id5pos `$1,234` / id5neg `($1,234)`；id7pos `$1,234.50` / id7neg `($1,234.50)`；
+  - id37pos `1,234` / neg `(1,234)`；id39pos `1,234.50` / neg `(1,234.50)`；
+  - id41pos `1,234` / neg `(1,234)` / zero `-`；id42pos `$1,234` / neg `($1,234)`；
+  - id44pos `$1,234.50` / neg `($1,234.50)`；
+  - escapedneg `(1,234.50)`；unitkg `1234.50 kg`；prefixusd `USD 1234.50`；escapedpct `0.3%`；escapedzero `1.20`。
+- 以上与JVM期望全部一致；验证v0.660–666修复已进入真机预览（不再仅JVM）。截图查看中文标题/工作表明细完整可见。
+- 测后删除 workspace 根 `numfmt-probe.xlsx`（不提交）；`node tools\\ui-smoke.mjs` → 22 PASS行/exit0。无app代码变更；173单测/assemble/lint；ROLE-AUDIT185/177/8。
