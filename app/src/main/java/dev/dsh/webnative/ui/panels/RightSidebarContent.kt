@@ -395,6 +395,7 @@ private fun WorkspaceFilesPanel(
     var searchLoading by remember { mutableStateOf(false) }
     var searchError by remember { mutableStateOf<String?>(null) }
     val scopeId = state.selectedSessionId
+    var fileTiffPages by remember(scopeId) { mutableStateOf<Map<String, Int>>(emptyMap()) }
     fun openFileTab(filePath: String) {
         if (filePath.isBlank()) return
         if (filePath !in fileTabs) fileTabs = fileTabs + filePath
@@ -405,11 +406,23 @@ private fun WorkspaceFilesPanel(
             scopeId = scopeId,
             connection = connection,
             path = previewPath.orEmpty(),
+            initialTiffPageIndex = fileTiffPages[previewPath.orEmpty()] ?: 0,
+            onTiffPageIndexChange = { index ->
+                val key = previewPath.orEmpty()
+                if ((fileTiffPages[key] ?: 0) != index) {
+                    fileTiffPages = if (index <= 0) {
+                        fileTiffPages - key
+                    } else {
+                        fileTiffPages + (key to index)
+                    }
+                }
+            },
             tabs = fileTabs,
             onSelectTab = { previewPath = it },
             onCloseTab = { closing ->
                 val remaining = fileTabs.filterNot { it == closing }
                 fileTabs = remaining
+                fileTiffPages = fileTiffPages - closing
                 if (previewPath == closing) previewPath = remaining.lastOrNull()
             },
             onBack = { previewPath = null },
@@ -736,6 +749,8 @@ private fun WorkspaceFilePreview(
     scopeId: String?,
     connection: DshConnection?,
     path: String,
+    initialTiffPageIndex: Int,
+    onTiffPageIndexChange: (Int) -> Unit,
     tabs: List<String>,
     onSelectTab: (String) -> Unit,
     onCloseTab: (String) -> Unit,
@@ -751,7 +766,7 @@ private fun WorkspaceFilePreview(
     var moreError by remember(path) { mutableStateOf<String?>(null) }
     var imageBitmap by remember(path) { mutableStateOf<ImageBitmap?>(null) }
     var imageMeta by remember(path) { mutableStateOf<String?>(null) }
-    var tiffPageIndex by remember(scopeId, path) { mutableStateOf(0) }
+    var tiffPageIndex by remember(scopeId, path) { mutableStateOf(initialTiffPageIndex.coerceAtLeast(0)) }
     var tiffPageCount by remember(scopeId, path) { mutableStateOf(1) }
     var tiffBytes by remember(scopeId, path) { mutableStateOf<ByteArray?>(null) }
     var tiffTotalBytes by remember(scopeId, path) { mutableStateOf<Long?>(null) }
@@ -760,6 +775,7 @@ private fun WorkspaceFilePreview(
     var watchReload by remember(path) { mutableStateOf(0) }
     val scope = rememberCoroutineScope()
     val previewContext = LocalContext.current
+    LaunchedEffect(tiffPageIndex) { onTiffPageIndexChange(tiffPageIndex) }
     LaunchedEffect(scopeId, path, watchReload, tiffPageIndex) {
         if (connection == null || scopeId.isNullOrBlank()) {
             loading = false

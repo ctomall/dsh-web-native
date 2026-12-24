@@ -1,4 +1,4 @@
-﻿# 最新接手快照（v0.601.0 / 第 490 进度轮 / 2026-12-24）
+﻿# 最新接手快照（v0.602.0 / 第 491 进度轮 / 2026-12-24）
 
 > 最短当前事实入口。旧 `ACCEPTANCE-SUMMARY.md` / CLOSEOUT-* 的数字多为历史快照，勿当现状。**目标未全部达成，goal 保持 active，timeline 8 个 gap 叶子未完成；不要 complete。**
 
@@ -10,7 +10,7 @@
 - Emulator `emulator-5556`，debug 包 `dev.dsh.webnative.debug`，`adb reverse tcp:53999 tcp:53999`；参考 Host `http://127.0.0.1:53999`，隔离 DSH_HOME `C:\Users\sdkmgj\Documents\deepseek-harness\default-workspace\.tmp\dsh-ref-home`。当前参考 Host `permission.defaultPreset` = `workspace-write`；OK 会话当前 Host projection 权限 = `workspace-write`。模拟器曾在 v0.531 轮 UiAutomation timeout，重启并临时 disable 一批非必要 Google 背景包后恢复；若再 Timeout 可先等系统稳定/重启 SystemUI；v0.532 ui-smoke 已加3次 `dump()` 重试，首错自动 force-stop SystemUI+等12s（DSH_SMOKE_NO_UIAUTO_HEAL=1可禁）。
 - 工程 `C:\Users\sdkmgj\Documents\deepseek-harness\default-workspace\dsh-web-android`，main。timeline `tree-23fda552dba66d60`；goal `goal-6616c633-f33d-46c6-9282-cd02a78449bc` active/armed。
 
-## v0.480–v0.601 关键新增（详见 README 文档索引 / PROGRESS）
+## v0.480–v0.602 关键新增（详见 README 文档索引 / PROGRESS）
 
 - 权限/安全：默认权限可编辑（v0.476）；Full access 风险确认 Dialog 勾选才启用（v0.480），确认框 checkbox/button 无障碍语义（v0.497）；聊天权限菜单本地乐观→Host `commands/execute /permission <preset>`→失败回滚→成功后 `sessionProjections` 对账（v0.482/v0.490），后改为复用既有 `commandsExecute`（v0.501）；Full access 确认后真机 Host projection danger-full-access，再恢复 workspace-write（v0.485）；权限/模型/工作区/模式菜单 RadioButton 语义（v0.502–504）；设置外观三选 RadioButton+checked、设置下拉 Role.DropdownList + 下拉项 selected→checked、设置 Tab selected、聊天页对话/轨迹 Tab selected（v0.508–520 真机）。
 - Host 命令时间线：`command/run` 显示「正在执行…」pending，`command/done` 原地替换「已执行 … · text」或 Error（v0.484/v0.491）；OK 历史已有多次 permission 命令，底部可见摘要从 2 项变为 4 项。
@@ -30,6 +30,7 @@
 - TIFF pager 补验（v0.597–0.598）：边界按钮 uiautomator enabled 属性在首/末页正确翻转（上一页 false↔true、下一页 true↔false，末页再点不动）；负 pageIndex 返回 null 单测，默认页仍解码第1页；当前总151单测。
 - TIFF 翻页缓存（v0.599）：同 path 内翻到 index>0 时复用 tiffBytes（remember(path)，watchReload匹配）；真机清 logcat 第1页 fetch 1条，下一页新增 cachedTiffPage 1条（network_fetches=1，总151单测）；切tab/path重置缓存。
 - TIFF 状态隔离（v0.600）：pager/cache 五 state 改为 remember(scopeId,path)，切 scope/path 重置从第1页重取，防同 path 跨工作区复用旧 bytes；同 scope 真机翻页仍缓存命中 network1/cached1；总151单测。
+- TIFF 按 tab 记页码（v0.602）：WorkspaceFilesPanel fileTiffPages remember(scopeId) Map；initial/onChange 传给 WorkspaceFilePreview，关 tab 删 key；真机 A红/绿两页→翻2/2→开B蓝/黄1/2→点A仍2/2（desc/meta/按钮）；字节缓存不跨tab（A日志network2/cached1）；总152单测。
 
 ## 仍缺（timeline 8 pending）
 
@@ -48,6 +49,7 @@
 - 多个「新会话」空白会话为测试残留（例如 session-8d11a550…、session-64dbdf5e… 及新会话空项），当前 UI 无删除；新会话入口当前只看到 composer，未见 Home 工作区/模式菜单，故 v0.504 两菜单仅编译+ui-smoke 回归。
 - v0.492 暗色走查只过最新3屏，不覆盖全部页面/小屏；v0.480 后未逐一实测三默认权限对执行行为的影响（Host 设置读写回已验）。
 - 发布 workflow 多次出现 GitHub Actions `Build, test and sign` 步挂起十余分钟（v0.494 自动失败后 rerun、v0.497 cancel 后 rerun），遇到时用 REST curl 查 run/job，rerun attempt2 可成功；gh watch 也可能 API 503/TLS timeout，以最终 manifest 为准。
+
 
 
 

@@ -65,3 +65,11 @@
 
 - 新测试 `TiffCompressionTest.countsThreePageChainAndStopsAtBackEdge`（**总151→152**）：把原始单页 IFD block（含2字节count+12*entries+4字节next）复制到文件尾部两份，patch首IFD next→第二、第二 next→第三，构成3页链（各IFD strip仍指向原像素）；`decodeTiffArgb(chain).pageCount == 3` 且 `pageIndex=2` 也返回pageCount3；再把第三 next 指回第二形成 back-edge cycle → pageCount仍3，不无限循环，pixels与single相同。
 - 测试验证 `directories` 列表按链顺序收集/选页、seen 环检测；仅测试/文档，无 app 代码。152单测、assembleDebug、lintDebug通过；ROLE-AUDIT PASSED；未新增截图/设备操作。`ui-smoke16 PASS` 为上次app未变基线。
+
+## v0.602.0 第 491 轮：每个文件 tab 记住自己的 TIFF 页码（切 tab 再回来仍原页）
+
+- 之前 `tiffPageIndex` 是 WorkspaceFilePreview 内部 remember(scopeId,path)，切到别的 tab 后 composable key 改变会丢状态，回到 A 总回第1页。本轮把页码记忆抬到父级 `WorkspaceFilesPanel`：`var fileTiffPages by remember(scopeId) { mutableStateOf<Map<String,Int>>(emptyMap()) }`。
+- `WorkspaceFilePreview` 新参数 `initialTiffPageIndex` / `onTiffPageIndexChange`；内部 `tiffPageIndex` 初始取 initial；`LaunchedEffect(tiffPageIndex)` 通知父级（父级只在值变化时更新 map）；`index<=0` 从 map 移除，>0 写入。`onCloseTab` 同步 `fileTiffPages - closing`；scopeId 变化 remember key 改变清空 map。字节缓存仍按 remember(scopeId,path) 仅在当前 preview 生效，切 tab 回原页会重新 fetch 该页 bytes（不是缓存跨 tab）。
+- 真机两页 TIFF 两个：`_mp_tiff_tab_a.tiff`（红/绿）、`_mp_tiff_tab_b.tiff`（蓝/黄），各64×32、12576B。打开 A→下一页→A 第2/2页绿；返回文件列表→打开 B→B 第1/2页（另种颜色）；点顶部 A tab（130,145）→3s 后 dump：`图片预览…tab_a.tiff，第2/2页`、meta `12576 字节 · 64×32 · 共2页 · 第2/2页`、按钮第2/2；证 A 页码被记住独立于 B。
+- logcat `_mp_tiff_tab_a`：all=3 / network=2 / cached=1（A 初次fetch、A内部下一页cached、切回A page2重新fetch），符合字节缓存不跨 tab、页码 map 跨 tab 保留。
+- probe/脚本删除→force-stop重启→`node tools\\ui-smoke.mjs`→16 PASS行/exit0；152单测/assemble/lint；ROLE-AUDIT178/170/8 PASSED。限制：仅当前 WorkspaceFilesPanel 生命周期，离开/关闭面板/关 tab 会忘；watchReload 后页数变少未加自动回退（仍 decode null 报错）；未测关 tab 后重开（源码移除key应回 page1）。

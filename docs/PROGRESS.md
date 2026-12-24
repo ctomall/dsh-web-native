@@ -6650,3 +6650,9 @@
 ### 本轮完成
 
 - TiffCompressionTest.countsThreePageChainAndStopsAtBackEdge总151→152：复制IFD block两次到尾部patch next成3页链→pageCount3/pageIndex2返回3；third next回second back-edge→仍3不挂且pixels同single。仅测试/文档，无app代码；152单测/assemble/lint；ROLE-AUDIT PASS。更新TIFF-MULTIPAGE/README/CHANGELOG/STATUS；v0.601.0（versionCode 602）已发布：workflow run `51491663851` 成功；latest manifest 0.601.0（code 602，size 11968690，sha256 efcb3027…）；bump。
+## 2026-12-24 · 第 491 轮（第 604 轮）— TIFF按文件tab记住页码（v0.602.0）
+
+### 本轮完成
+
+- WorkspaceFilesPanel增fileTiffPages remember(scopeId) Map；WorkspaceFilePreview增initialTiffPageIndex/onTiffPageIndexChange，内部state取initial，LaunchedEffect同步父级，onCloseTab删key，scope变清空。字节缓存仍当前preview生命周期。
+- 真机两页TIFF A红/绿 B蓝/黄12576B：A→next→page2/2；返回文件列表开B→1/2；点A tab130,145→恢复2/2 desc/meta/按钮；logcat A all3 network2 cached1证字节不跨tab但页码保留。probe删重启ui-smoke16 PASS；152单测/assemble/lint；ROLE-AUDIT178/170/8 PASS。更新TIFF-MULTIPAGE/README/CHANGELOG/STATUS；v0.602.0（versionCode603）bump。

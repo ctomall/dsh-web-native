@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.602.0 — 2026-12-24
+
+- TIFF按tab记页码：WorkspaceFilesPanel增fileTiffPages(remember scopeId, Map<String,Int>)；WorkspaceFilePreview增initialTiffPageIndex/onTiffPageIndexChange，内部状态取initial+LaunchedEffect通知父级；关tab删key/scope变化清空。真机A红/绿、B蓝/黄两页TIFF：A翻到第2/2→打开B第1/2→点回A仍第2/2（desc/meta/按钮）；logcat A all3/network2/cached1（字节缓存不跨tab，页码保留）；probe删除重启ui-smoke16 PASS；152单测/assemble/lint；ROLE-AUDIT178/170/8。
+
 ## v0.601.0 — 2026-12-24
 
 - TIFF页链测试：TiffCompressionTest新增countsThreePageChainAndStopsAtBackEdge总151→152，复制IFD block三份patch next得3页链，pageCount3/pageIndex2返回3，再patch third next回second成环仍3不挂且pixels同single。仅测试/文档，152单测/assemble/lint，ROLE-AUDIT PASS。
