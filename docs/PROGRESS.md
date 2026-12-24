@@ -6612,4 +6612,4 @@
 
 ### 本轮完成
 
-- TiffCompressionTest新增stopsCountingAtCyclicOrOutOfRangeNextDirectory总148→149：next pointer patch自环回8、Int.MAX_VALUE越界→decodeTiffArgb pageCount=1，不挂；越界结果pixels仍same。仅测试/文档，无app代码。149单测/assemble/lint；ROLE-AUDIT PASS；ui-smoke16 PASS。更新TIFF-MULTIPAGE/README/CHANGELOG；v0.594.0（versionCode595）bump。
+- TiffCompressionTest新增stopsCountingAtCyclicOrOutOfRangeNextDirectory总148→149：next pointer patch自环回8、Int.MAX_VALUE越界→decodeTiffArgb pageCount=1，不挂；越界结果pixels仍same。仅测试/文档，无app代码。149单测/assemble/lint；ROLE-AUDIT PASS；ui-smoke16 PASS。更新TIFF-MULTIPAGE/README/CHANGELOG；v0.594.0（versionCode 595）已发布：workflow run `51481988274` 成功；latest manifest 0.594.0（code 595，size 11968694，sha256 954ce1d1…）；bump。
