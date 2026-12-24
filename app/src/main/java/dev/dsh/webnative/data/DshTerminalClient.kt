@@ -191,6 +191,7 @@ fun terminalPlainText(raw: String, columns: Int = 0): String {
         .replace("\u008D", "\u001B\u004D")
     val cleaned = Normalizer.normalize(withC1.replace(TERMINAL_STRING_CONTROL, "").replace(TERMINAL_OSC, "")
         .replace(TERMINAL_CHARSET, "")
+        .replace("\u001B\\", "")
         .replace(Regex("\\r+\\n"), "\n")
         .replace("\u0007", ""), Normalizer.Form.NFC)
     val rows = mutableListOf(StringBuilder())

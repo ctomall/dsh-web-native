@@ -245,4 +245,11 @@ class DshTerminalTextTest {
         assertEquals("before", terminalPlainText("before\u001B]0;unterminated-title"))
         assertEquals("before", terminalPlainText("before\u009D0;unterminated-c1-title"))
     }
+
+    @Test
+    fun standaloneStringTerminatorsAreIgnored() {
+        assertEquals("ab", terminalPlainText("a\u001B\\b"))
+        assertEquals("ab", terminalPlainText("a\u009Cb"))
+        assertEquals("abc", terminalPlainText("a\u001B\\b\u009Cc"))
+    }
 }

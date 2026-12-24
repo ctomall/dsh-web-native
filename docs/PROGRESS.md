@@ -6728,3 +6728,8 @@
 ### 本轮完成
 
 - STATUS gap-files去掉过时TIFF多页缺（基础翻页/缓存/回退v0.593–610已做，复杂压缩多页仍缺）；gap-terminal追加v0.607 REP/608 C1/609 CHT-CBT/613–615 DCS等与OSC加固；known limitation过时「只3预置无auto」改为Host catalog动态+auto真机切换/读回、仍未auto下实测review。无app代码159单测/assemble/lint。README/CHANGELOG/STATUS；v0.616.0（versionCode 617）已发布：workflow run `51512597599` 成功；latest manifest 0.616.0（code 617，size 11985074，sha256 3a631311…）；docs-only，159单测/assemble/lint。
+## 2026-12-24 · 第 506 轮（第 619 轮）— 孤立ST标记清理（v0.617.0）
+
+### 本轮完成
+
+- terminalPlainText清理链charset后加.replace(ESC反斜杠,"")移除孤立ST（含C1映射0x9C）。新standaloneStringTerminatorsAreIgnored总159→160 ASCII/C1/混合→ab/ab/abc。160单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS。更新TERMINAL-STRING-CONTROLS/README/CHANGELOG/STATUS；v0.617.0（versionCode618）bump。

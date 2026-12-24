@@ -33,3 +33,13 @@
   - `before ESC]0;unterminated-title` → `before`；
   - `before` + C1 OSC 未终止 → `before`。
 - 159单测、assembleDebug、lintDebug通过；ROLE-AUDIT仍179/171/8 PASSED；安装新build→restart→ui-smoke16 PASS行/exit0。仅JVM文本模型，无真实PTY/截图。
+
+## v0.617.0 第 506 轮：已终止控制串后残留的单独 ST 标记也忽略
+
+- 清理顺序：C1 映射 → TERMINAL_STRING_CONTROL、TERMINAL_OSC 移除（终止符一起消耗）→ charset 移除 → 额外 `.replace("\u001B\\", "")` 去掉任何仍孤立的 ST（ESC 反斜杠）；C1 U+009C 在映射阶段就是 ESC\，所以也覆盖。
+- 背景：终止符只在被 regex 消耗时有意义；若单独出现在可见文本间，旧 parser 会把 ESC\当普通未知控制处理并可能泄漏出反斜杠/占位。现在统一丢弃。
+- 新测试 `DshTerminalTextTest.standaloneStringTerminatorsAreIgnored`（总 **159→160**）：
+  - `a ESC\ b` → `ab`
+  - `a \u009C b` → `ab`
+  - `a ESC\ b \u009C c` → `abc`
+- 先前 DCS/OSC unterminated/terminated 测试仍通过；160单测、assembleDebug、lintDebug通过；ROLE-AUDIT179/171/8 PASSED；安装新build→restart→ui-smoke16 PASS行/exit0。仅 JVM文本模型，无真实PTY/截图。
