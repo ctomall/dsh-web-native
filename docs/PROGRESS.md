@@ -6767,4 +6767,4 @@
 
 ### 本轮完成
 
-- 新增docs/TERMINAL-VT-MATRIX.md：汇总基础/C1/CSI/ESC/OSC-DCS/REP/CHT-CBT及明确未支持项/真实PTY限制；README链接；无app代码163单测/assemble/lint；v0.624.0（versionCode625）docs-only bump。
+- 新增docs/TERMINAL-VT-MATRIX.md：汇总基础/C1/CSI/ESC/OSC-DCS/REP/CHT-CBT及明确未支持项/真实PTY限制；README链接；无app代码163单测/assemble/lint；v0.624.0（versionCode 625）已发布：workflow run `51521887514` 成功；latest manifest 0.624.0（code 625，size 11985078，sha256 c91c0a83…）；docs-only，163单测/assemble/lint。
