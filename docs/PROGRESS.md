@@ -6707,4 +6707,4 @@
 
 ### 本轮完成
 
-- `gradlew clean :app:testDebugUnitTest :app:assembleDebug :app:lintDebug` BUILD SUCCESSFUL4s，54 tasks/26 executed/28 cache，tests=156；安装重建debug APK→重启→ui-smoke16 PASS/exit0。无app代码/新断言/截图。CHECKPOINT-500追加；README/CHANGELOG/STATUS；v0.612.0（versionCode613）docs-only bump。
+- `gradlew clean :app:testDebugUnitTest :app:assembleDebug :app:lintDebug` BUILD SUCCESSFUL4s，54 tasks/26 executed/28 cache，tests=156；安装重建debug APK→重启→ui-smoke16 PASS/exit0。无app代码/新断言/截图。CHECKPOINT-500追加；README/CHANGELOG/STATUS；v0.612.0（versionCode 613）已发布：workflow run `51507678841` 成功；latest manifest 0.612.0（code 613，size 11985074，sha256 6a6898dd…）；docs-only，156单测/assemble/lint。
