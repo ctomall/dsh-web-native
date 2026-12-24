@@ -64,3 +64,17 @@
   `1/2 | 1 1/2 | 2 1/4 | 1/3`
   截图 `docs/reference/android-screens/xlsx-fraction-formats-1080.png`；删 Host probe（exists_after=False）重启OK；123单测、assembleDebug、lintDebug通过；`node tools\ui-smoke.mjs`→16 PASS行/exit0。
 - 限制：近似分数按最小误差循环1..最大分母（最多999次），不处理混合文本/带货币前缀的分数模式、区域小数、固定缩放；大分母性能未测。
+
+## v0.660.0 第 549 轮：补齐内置 numFmtId 37–40 会计数字格式
+
+- `XLSX_BUILTIN_NUMBER_FORMATS` 之前缺 Excel 内置会计格式 ID 37–40（有自定义会计分区解析，但 numFmtId 只映射到 13）。本轮新增：
+  - 37 → `#,##0_);(#,##0)`
+  - 38 → `#,##0_);[Red](#,##0)`
+  - 39 → `#,##0.00_);(#,##0.00)`
+  - 40 → `#,##0.00_);[Red](#,##0.00)`
+- 既有 `xlsxCleanNumberPattern` 已跳过 `_x`/`*x` 与 `[Red]`；`xlsxFormatStyledNumber` 已有两分区负数括号与 Red 忽略逻辑，所以只需映射。
+- 新测试 `mapsBuiltinAccountingNumberFormatIds`（总 **168→169**）：
+  - 断言 xlsxStyleFormatCode 对 37/38/39/40 返回上述格式码；
+  - 37: `1234`→`1,234`，`-1234`→`(1,234)`；
+  - 39: `1234.5`→`1,234.50`，`-1234.5`→`(1,234.50)`。
+- 169单测、assembleDebug、lintDebug通过；安装新build→重启→ui-smoke **22 PASS行/exit0**；ROLE-AUDIT185/177/8 PASSED（无新交互控件）。无新真机 XLSX 截图（本次为纯映射+JVM回归）；41–44 会计格式/区域化货币等仍未映射。

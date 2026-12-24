@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.660.0 — 2026-12-24
+
+- XLSX内置会计numFmtId37–40映射：37 #,##0_);(#,##0)、38含[Red]、39/40两位小数；新mapsBuiltinAccountingNumberFormatIds总168→169断言code与正负渲染1,234/(1,234)、1,234.50/(1,234.50)。169单测/assemble/lint；ui-smoke22 PASS；ROLE-AUDIT185/177/8；仅JVM映射无新真机XLSX截图。
+
 ## v0.659.0 — 2026-12-24
 
 - 终端搜索UI后clean复核（docs-only）：--stop停1daemon，clean test assemble lint成功19s/54tasks/26exec/28cache/tests168；安装clean APK重启跑ui-smoke完整22 PASS/exit0（Aa/.*开关往返5项搜索相关）。无app代码；ROLE-AUDIT185/177/8。

@@ -6944,3 +6944,8 @@
 ### 本轮完成
 
 - --stop1daemon后clean test assemble lint成功19s/54tasks/26exec/28cache/tests168；安装clean APK重启ui-smoke22 PASS/exit0（terminal-search-open及case/regex开关5项）。无app代码；ROLE-AUDIT185/177/8。CHECKPOINT补记；README/CHANGELOG/STATUS；v0.659.0（versionCode 660）已发布：workflow run `51610612792` 成功；latest manifest 0.659.0（code 660，size 11985078，sha256 e2b3fbd6…）；docs-only，168单测/assemble/lint。
+## 2026-12-24 · 第 549 轮（第 662 轮）— XLSX内置会计numFmtId37–40（v0.660.0）
+
+### 本轮完成
+
+- SpreadsheetRef.XLSX_BUILTIN_NUMBER_FORMATS新增37–40会计格式码（万元千分位/两位小数、括号负数、Red忽略）；新mapsBuiltinAccountingNumberFormatIds总168→169覆盖style code与正负渲染1,234/(1,234)/1,234.50/(1,234.50)。169单测/assemble/lint；安装重启ui-smoke22 PASS；ROLE-AUDIT185/177/8。更新XLSX-NUMBER-FORMATS/README/CHANGELOG/STATUS；v0.660.0（versionCode661）bump。仅JVM映射无新真机XLSX截图；41–44仍缺。

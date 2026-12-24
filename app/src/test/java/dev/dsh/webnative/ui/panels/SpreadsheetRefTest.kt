@@ -204,6 +204,20 @@ class SpreadsheetRefTest {
     }
 
     @Test
+    fun mapsBuiltinAccountingNumberFormatIds() {
+        assertEquals("#,##0_);(#,##0)", xlsxStyleFormatCode(1, listOf(0, 37), emptyMap()))
+        assertEquals("#,##0_);[Red](#,##0)", xlsxStyleFormatCode(1, listOf(0, 38), emptyMap()))
+        assertEquals("#,##0.00_);(#,##0.00)", xlsxStyleFormatCode(1, listOf(0, 39), emptyMap()))
+        assertEquals("#,##0.00_);[Red](#,##0.00)", xlsxStyleFormatCode(1, listOf(0, 40), emptyMap()))
+        val zero = xlsxStyleFormatCode(1, listOf(0, 37), emptyMap())
+        val decimal = xlsxStyleFormatCode(1, listOf(0, 39), emptyMap())
+        assertEquals("1,234", xlsxFormatStyledNumber("1234", zero))
+        assertEquals("(1,234)", xlsxFormatStyledNumber("-1234", zero))
+        assertEquals("1,234.50", xlsxFormatStyledNumber("1234.5", decimal))
+        assertEquals("(1,234.50)", xlsxFormatStyledNumber("-1234.5", decimal))
+    }
+
+    @Test
     fun formatsMixedAndImproperFractionNumberStyles() {
         assertEquals("1/2", xlsxFormatStyledNumber("0.5", "# ?/?"))
         assertEquals("1 1/2", xlsxFormatStyledNumber("1.5", "# ?/?"))
