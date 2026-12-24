@@ -6802,4 +6802,4 @@
 
 ### 本轮完成
 
-- htsAndTbc...测试增2断言总165不变：custom6后CSI2I双跳命中6→8得012345__X；custom6处CSI g只在col6清custom，回0tab落默认8同结果。仅测试/文档无app；165单测/assemble/lint，ROLE-AUDIT PASSED。更新TERMINAL-TAB-STOPS/README/CHANGELOG/STATUS；v0.631.0（versionCode632）bump。
+- htsAndTbc...测试增2断言总165不变：custom6后CSI2I双跳命中6→8得012345__X；custom6处CSI g只在col6清custom，回0tab落默认8同结果。仅测试/文档无app；165单测/assemble/lint，ROLE-AUDIT PASSED。更新TERMINAL-TAB-STOPS/README/CHANGELOG/STATUS；v0.631.0（versionCode 632）已发布：本地 gh watch 遇 API unexpected EOF，GitHub API web_fetch 复核 run `51532332652` status=completed conclusion=success attempt1 headSha d1dddede…；latest manifest 0.631.0（code 632，size 11985074，sha256 f431d2cb…）。
