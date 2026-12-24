@@ -6692,4 +6692,4 @@
 
 ### 本轮完成
 
-- terminalPlainText增CSI I CHT/CSI Z CBT：固定8列，arg默认1 clamp1..1000；CHT target=((col/8)+count)*8按columns夹取并补空格；CBT targetIndex=((col-1)/8-(count-1)).coerceAtLeast0。新增forwardAndBackwardTabCommandsUseEightColumnStops总155→156含autoWrap/cols clip/back覆盖/col0边界。156单测/assemble/lint；ROLE-AUDIT179/171/8；装新build重启ui-smoke16 PASS。新增TERMINAL-TAB-STOPS.md+README链接；v0.609.0（versionCode610）bump。无真实PTY。
+- terminalPlainText增CSI I CHT/CSI Z CBT：固定8列，arg默认1 clamp1..1000；CHT target=((col/8)+count)*8按columns夹取并补空格；CBT targetIndex=((col-1)/8-(count-1)).coerceAtLeast0。新增forwardAndBackwardTabCommandsUseEightColumnStops总155→156含autoWrap/cols clip/back覆盖/col0边界。156单测/assemble/lint；ROLE-AUDIT179/171/8；装新build重启ui-smoke16 PASS。新增TERMINAL-TAB-STOPS.md+README链接；v0.609.0（versionCode 610）已发布：workflow run `51503798017` 成功；latest manifest 0.609.0（code 610，size 11985074，sha256 d01fa2b3…）；无真实PTY。
