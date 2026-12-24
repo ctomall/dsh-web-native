@@ -6601,4 +6601,4 @@
 
 ### 本轮完成
 
-- STATUS范围v0.480–v0.591，新增状态实切/映射修正摘要：v0.586 isError gate+总147测试；v0.587自动筛选selected+轨迹checkbox；v0.588显式contentDesc拆节点实验回滚未发布；v0.589终端filter selected；v0.590文件多tab selected移动；v0.591自动化新建RadioButton checked移动。无app代码，147单测/assemble/lint；README/CHANGELOG；v0.592.0（versionCode593）docs-only bump。
+- STATUS范围v0.480–v0.591，新增状态实切/映射修正摘要：v0.586 isError gate+总147测试；v0.587自动筛选selected+轨迹checkbox；v0.588显式contentDesc拆节点实验回滚未发布；v0.589终端filter selected；v0.590文件多tab selected移动；v0.591自动化新建RadioButton checked移动。无app代码，147单测/assemble/lint；README/CHANGELOG；v0.592.0（versionCode 593）已发布：workflow run `51478538664` 成功；latest manifest 0.592.0（code 593，size 11968694，sha256 cb75ea92…）；docs-only，147单测/assemble/lint。
