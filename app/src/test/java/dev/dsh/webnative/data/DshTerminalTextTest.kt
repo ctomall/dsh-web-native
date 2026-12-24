@@ -200,4 +200,13 @@ class DshTerminalTextTest {
         assertEquals("汉汉\n汉", terminalPlainText("汉\u001B[2b", columns = 5))
         assertEquals("", terminalPlainText("\u001B[3b"))
     }
+
+    @Test
+    fun acceptsEightBitC1FormsOfCsiOscIndNelAndReverseIndex() {
+        assertEquals("red", terminalPlainText("\u009B31mred\u009B0m"))
+        assertEquals("ok", terminalPlainText("\u009D0;title\u009Cok"))
+        assertEquals("ab\n  X", terminalPlainText("ab\u0084X"))
+        assertEquals("ab\nX", terminalPlainText("ab\u0085X"))
+        assertEquals("  X\nab", terminalPlainText("ab\u008DX"))
+    }
 }

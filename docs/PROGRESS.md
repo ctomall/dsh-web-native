@@ -6683,3 +6683,8 @@
 ### 本轮完成
 
 - DshTerminalClient抽出局部emitPrinted并新增CSI b REP arg默认1 clamp1..10000；lastPrinted仅成功非zero-width打印更新。普通分支复用emitter处理宽字/代理对/autoWrap；zero-width逻辑保持。新增terminal REP test总153→154（aaaa、参数省略xx、SGR后aaa、emoji×3、汉cols5换行、无前字符空）。154单测/assemble/lint；ROLE-AUDIT179/171/8；装新build重启ui-smoke16 PASS。新增TERMINAL-REP.md+README链接；v0.607.0（versionCode 608）已发布：本地 gh watch 再遇 EOF，经 GitHub API web_fetch 复核 run `51500454320` status=completed conclusion=success attempt1 headSha685dd7…；GitHub Release API tag v0.607.0，APK asset size 11985074、digest sha256 17996248f55fec94b866955120d2a96a8b19798d7ce992be79ef6faf1794882d、update.json asset size934；无真实PTY截图。
+## 2026-12-24 · 第 497 轮（第 610 轮）— 终端8-bit C1控制形式兼容（v0.608.0）
+
+### 本轮完成
+
+- terminalPlainText预处理将U+009B CSI→ESC[、U+009D OSC→ESC]、U+009C ST→ESC\、U+0084 IND→ESC D、U+0085 NEL→ESC E、U+008D RI→ESC M后走原状态机。新增C1测试总154→155：SGR red、OSC title+ST→ok、IND ab84X→ab\n  X、NEL→ab\nX、RI→两空格X\nab。155单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS。新增TERMINAL-C1-CONTROLS.md+README链接；v0.608.0（versionCode609）bump。仅JVM验证。

@@ -177,7 +177,14 @@ private fun isTerminalZeroWidth(codePoint: Int): Boolean {
 
 /** Best-effort plain text for the terminal view (no full VT emulation yet). */
 fun terminalPlainText(raw: String, columns: Int = 0): String {
-    val cleaned = Normalizer.normalize(raw.replace(TERMINAL_OSC, "")
+    val withC1 = raw
+        .replace("\u009B", "\u001B[")
+        .replace("\u009D", "\u001B]")
+        .replace("\u009C", "\u001B\\")
+        .replace("\u0084", "\u001B\u0044")
+        .replace("\u0085", "\u001B\u0045")
+        .replace("\u008D", "\u001B\u004D")
+    val cleaned = Normalizer.normalize(withC1.replace(TERMINAL_OSC, "")
         .replace(TERMINAL_CHARSET, "")
         .replace(Regex("\\r+\\n"), "\n")
         .replace("\u0007", ""), Normalizer.Form.NFC)
