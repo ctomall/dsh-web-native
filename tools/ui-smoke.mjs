@@ -189,7 +189,14 @@ async function main() {
     if (newTerminal) tap(newTerminal[0], newTerminal[1]);
     await sleep(2500);
   }
-  check('terminal', dump(), ['Microsoft Windows', 'Ctrl+C', '关闭终端标签']);
+  const terminalXml = dump();
+  if (terminalXml.includes('Microsoft Windows')) {
+    check('terminal', terminalXml, ['Microsoft Windows', 'Ctrl+C', '关闭终端标签']);
+  } else {
+    // A user may have run Clear-Host: the terminal is attached and functional
+    // even though the startup banner is gone. Accept its prompt instead.
+    check('terminal-cleared', terminalXml, ['终端', 'Ctrl+C', '关闭终端标签', '&gt;']);
+  }
   // 9) trajectory tab → tool call detail dialog (read badge)
   await restartReady();
   await waitForDump('text="OK"', 8000);

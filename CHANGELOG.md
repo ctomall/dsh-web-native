@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.639.0 — 2026-12-24
+
+- ui-smoke兼容清屏终端：terminal断言不再只认Microsoft Windows banner；无banner时用「终端」「Ctrl+C」「关闭终端标签」「&gt;」四条件判定已附着。node --check exit0；对旧真实Clear-Host dump ex1.xml四条件均true且bannerfalse；正常banner路径ui-smoke PASS。仅测试工具/文档，无app代码165单测/assemble/lint。
+
 ## v0.638.0 — 2026-12-24
 
 - 真实PTY TBC3/HTS再验收（docs-only+截图）：CSI3g全清后tab无动作X覆盖a→Xbc|TBC3（screenshot terminal-tbc3-clear-all-real-1080.png 64486B sha03e4fd6c…）；随后HTS col6加custom，CHT命中→012345X|HTS-after-TBC3（terminal-hts-after-tbc3-real-1080.png 67922B shafcf3024d…）。Gboard恢复/ADBKeyboard卸载/tmpAPK删/关清屏终端→ui-smoke16 PASS；无app代码165单测/assemble/lint。
