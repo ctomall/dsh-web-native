@@ -7018,4 +7018,4 @@
 
 ### 本轮完成
 
-- xlsxQuotedNumberLiterals改循环解析quoted，连续""追加一个引号，单个引号关闭；formatsQuotedLiteralPrefixAndSuffixInNumberPatterns增0.00" in """→1234.50 in "断言，总测试仍174。174单测/assemble/lint；安装重启ui-smoke22 PASS；ROLE-AUDIT185/177/8。更新XLSX-NUMBER-FORMATS/README/CHANGELOG/STATUS；v0.674.0（versionCode675）bump。仅JVM。
+- xlsxQuotedNumberLiterals改循环解析quoted，连续""追加一个引号，单个引号关闭；formatsQuotedLiteralPrefixAndSuffixInNumberPatterns增0.00" in """→1234.50 in "断言，总测试仍174。174单测/assemble/lint；安装重启ui-smoke22 PASS；ROLE-AUDIT185/177/8。更新XLSX-NUMBER-FORMATS/README/CHANGELOG/STATUS；v0.674.0（versionCode 675）已发布：workflow run `51635444607` 成功；latest manifest 0.674.0（code 675，size 11985078，sha256 f2c3a2da…）；174单测/assemble/lint。仅JVM。
