@@ -6798,3 +6798,8 @@
 ### 本轮完成
 
 - clean :app:testDebugUnitTest :app:assembleDebug :app:lintDebug BUILD SUCCESSFUL5s/54tasks/26exec/28cache/tests165；clean APK重装重启ui-smoke16 PASS。CHECKPOINT补记；README/CHANGELOG/STATUS；v0.630.0（versionCode 631）已发布：workflow run `51531285204` 成功；latest manifest 0.630.0（code 631，size 11985074，sha256 168043cc…）；docs-only，165单测/assemble/lint。
+## 2026-12-24 · 第 520 轮（第 633 轮）— HTS/TBC补CHT/清custom断言（v0.631.0）
+
+### 本轮完成
+
+- htsAndTbc...测试增2断言总165不变：custom6后CSI2I双跳命中6→8得012345__X；custom6处CSI g只在col6清custom，回0tab落默认8同结果。仅测试/文档无app；165单测/assemble/lint，ROLE-AUDIT PASSED。更新TERMINAL-TAB-STOPS/README/CHANGELOG/STATUS；v0.631.0（versionCode632）bump。

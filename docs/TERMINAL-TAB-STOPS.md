@@ -33,3 +33,10 @@
 - 既有 `forwardAndBackwardTabCommandsUseEightColumnStops` 原6断言仍通过（CHT/CBT backward overflow→col0）。
 - 165单测、assembleDebug、lintDebug通过；ROLE-AUDIT179/171/8 PASSED；安装新build→restart→ui-smoke16 PASS行/exit0。仅 JVM 模型，无真实PTY。
 - 限制：HTS col0不设置；TBC1/2等忽略；未验证与各真实终端实现完全一致；未知 ESC fallback 不再吞 ESC H，由专门分支处理。
+
+## v0.631.0 第 520 轮：补 CHT 命中 custom stop 与 TBC 仅清当前 custom stop 断言
+
+- `htsAndTbcCustomizeTabStopsAndRisRestoresDefaults` 增2断言（总测试数仍165）：
+  - `012345 ESC H CSI1G CSI[2I X` → `012345  X`：custom stop6 先命中（第一跳 col6），第二跳落到默认8，随后 X 写 col8（行长度补到8）。
+  - `012345 ESC H CSI g CSI1G \t X` → `012345  X`：在当前 col6 执行 TBC0 只从 customTabStops 移除6，不清默认8；回col0后 tab 落默认8。
+- 验证 `nextTabStop` 同时考虑 custom+default、TBC0 分流逻辑；仅测试/文档，无 app 代码；165单测/assemble/lint通过，ROLE-AUDIT PASSED；无新截图/设备操作。安装/UI smoke16为v0.629 app未变的上一基线。
