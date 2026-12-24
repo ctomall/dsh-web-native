@@ -6797,4 +6797,4 @@
 
 ### 本轮完成
 
-- clean :app:testDebugUnitTest :app:assembleDebug :app:lintDebug BUILD SUCCESSFUL5s/54tasks/26exec/28cache/tests165；clean APK重装重启ui-smoke16 PASS。CHECKPOINT补记；README/CHANGELOG/STATUS；v0.630.0（versionCode631）docs-only bump。
+- clean :app:testDebugUnitTest :app:assembleDebug :app:lintDebug BUILD SUCCESSFUL5s/54tasks/26exec/28cache/tests165；clean APK重装重启ui-smoke16 PASS。CHECKPOINT补记；README/CHANGELOG/STATUS；v0.630.0（versionCode 631）已发布：workflow run `51531285204` 成功；latest manifest 0.630.0（code 631，size 11985074，sha256 168043cc…）；docs-only，165单测/assemble/lint。
