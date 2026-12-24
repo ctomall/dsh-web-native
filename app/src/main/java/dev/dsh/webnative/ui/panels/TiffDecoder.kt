@@ -20,13 +20,13 @@ data class TiffImage(
  * uncompressed strips. Compressed/float/CMYK/planar TIFFs stay unsupported
  * and return null for the caller's generic decode error.
  */
-fun decodeTiffArgb(data: ByteArray): TiffImage? = try {
-    parseTiff(data)
+fun decodeTiffArgb(data: ByteArray, pageIndex: Int = 0): TiffImage? = try {
+    parseTiff(data, pageIndex)
 } catch (_: Throwable) {
     null
 }
 
-private fun parseTiff(data: ByteArray): TiffImage {
+private fun parseTiff(data: ByteArray, pageIndex: Int): TiffImage {
     require(data.size >= 8) { "TIFF header too short" }
     val order = when {
         data[0].toInt() == 'I'.code && data[1].toInt() == 'I'.code -> ByteOrder.LITTLE_ENDIAN
@@ -37,23 +37,25 @@ private fun parseTiff(data: ByteArray): TiffImage {
     fun u16(offset: Int): Int = buf.getShort(offset).toInt() and 0xffff
     fun u32(offset: Int): Long = buf.getInt(offset).toLong() and 0xffffffffL
     require(u16(2) == 42) { "bad TIFF magic" }
-    val ifd = u32(4)
-    require(ifd in 8..(data.size - 2).toLong()) { "bad IFD offset" }
-    val pageCount = run {
-        var total = 0
-        var offset = ifd
+    val firstIfd = u32(4)
+    require(firstIfd in 8..(data.size - 2).toLong()) { "bad IFD offset" }
+    val directories = mutableListOf<Long>()
+    run {
+        var offset = firstIfd
         val seen = mutableSetOf<Long>()
-        while (offset in 8..(data.size - 2).toLong() && seen.add(offset) && total < 1000) {
+        while (offset in 8..(data.size - 2).toLong() && seen.add(offset) && directories.size < 1000) {
             val entries = u16(offset.toInt())
             val nextAt = offset + 2 + entries * 12L
             if (nextAt + 4 > data.size) break
-            total++
+            directories += offset
             val next = u32(nextAt.toInt())
             if (next == 0L) break
             offset = next
         }
-        total.coerceAtLeast(1)
     }
+    require(directories.isNotEmpty()) { "empty TIFF directories" }
+    val pageCount = directories.size
+    val ifd = directories.getOrNull(pageIndex) ?: error("TIFF page out of range")
     val count = u16(ifd.toInt())
     require(ifd + 2 + count * 12L <= data.size) { "truncated IFD" }
 

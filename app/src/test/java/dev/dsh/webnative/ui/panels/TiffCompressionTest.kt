@@ -3,6 +3,7 @@ package dev.dsh.webnative.ui.panels
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Test
 import java.io.ByteArrayOutputStream
 import java.nio.ByteBuffer
@@ -518,5 +519,43 @@ class TiffCompressionTest {
         val outOfRangeImage = decodeTiffArgb(outOfRange)!!
         assertEquals(1, outOfRangeImage.pageCount)
         assertArrayEquals(decodeTiffArgb(single)!!.pixels, outOfRangeImage.pixels)
+    }
+
+    @Test
+    fun decodesRequestedTiffPageAndRejectsOutOfRangeIndex() {
+        val red = tiff(1, byteArrayOf(255.toByte(), 0, 0, 255.toByte(), 0, 0))
+        val white = tiff(
+            1,
+            byteArrayOf(255.toByte()),
+            width = 1,
+            height = 1,
+            photometric = 1,
+            samples = 1,
+        )
+        val merged = ByteArray(red.size + white.size)
+        System.arraycopy(red, 0, merged, 0, red.size)
+        System.arraycopy(white, 0, merged, red.size, white.size)
+        val b = ByteBuffer.wrap(merged).order(ByteOrder.LITTLE_ENDIAN)
+        val redEntries = b.getShort(8).toInt() and 0xffff
+        val whiteIfd = red.size + 8
+        b.putInt(8 + 2 + redEntries * 12, whiteIfd)
+        val whiteEntries = b.getShort(whiteIfd).toInt() and 0xffff
+        var patched = false
+        for (i in 0 until whiteEntries) {
+            val entry = whiteIfd + 2 + i * 12
+            if ((b.getShort(entry).toInt() and 0xffff) == 273) {
+                b.putInt(entry + 8, red.size + b.getInt(entry + 8))
+                patched = true
+            }
+        }
+        assertEquals(true, patched)
+
+        val first = decodeTiffArgb(merged, 0)!!
+        val second = decodeTiffArgb(merged, 1)!!
+        assertEquals(2, first.pageCount)
+        assertEquals(2, second.pageCount)
+        assertArrayEquals(intArrayOf(0xffff0000.toInt(), 0xffff0000.toInt()), first.pixels)
+        assertArrayEquals(intArrayOf(0xffffffff.toInt()), second.pixels)
+        assertNull(decodeTiffArgb(merged, 2))
     }
 }

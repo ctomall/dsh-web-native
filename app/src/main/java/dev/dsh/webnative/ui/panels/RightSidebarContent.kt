@@ -751,11 +751,13 @@ private fun WorkspaceFilePreview(
     var moreError by remember(path) { mutableStateOf<String?>(null) }
     var imageBitmap by remember(path) { mutableStateOf<ImageBitmap?>(null) }
     var imageMeta by remember(path) { mutableStateOf<String?>(null) }
+    var tiffPageIndex by remember(path) { mutableStateOf(0) }
+    var tiffPageCount by remember(path) { mutableStateOf(1) }
     var pdfPages by remember(path) { mutableStateOf<List<ImageBitmap>>(emptyList()) }
     var watchReload by remember(path) { mutableStateOf(0) }
     val scope = rememberCoroutineScope()
     val previewContext = LocalContext.current
-    LaunchedEffect(scopeId, path, watchReload) {
+    LaunchedEffect(scopeId, path, watchReload, tiffPageIndex) {
         if (connection == null || scopeId.isNullOrBlank()) {
             loading = false
             error = "未连接 DSH"
@@ -768,13 +770,12 @@ private fun WorkspaceFilePreview(
         } else if (previewKind == FilePreviewKind.Image || previewKind == FilePreviewKind.Svg) {
             try {
                 val file = DshApiClient(connection).workspaceFilesReadBytes(scopeId, path)
-                var tiffPageCount = 1
                 val bitmap = if (previewKind == FilePreviewKind.Svg) {
                     decodeSvgBitmap(file.data)
                 } else {
                     BitmapFactory.decodeByteArray(file.data, 0, file.data.size)
                         ?: if (path.substringAfterLast('.').lowercase() in setOf("tif", "tiff")) {
-                            decodeTiffArgb(file.data)?.let { tiff ->
+                            decodeTiffArgb(file.data, tiffPageIndex)?.let { tiff ->
                                 tiffPageCount = tiff.pageCount
                                 Bitmap.createBitmap(tiff.pixels, tiff.width, tiff.height, Bitmap.Config.ARGB_8888)
                             }
@@ -784,7 +785,7 @@ private fun WorkspaceFilePreview(
                     error = if (previewKind == FilePreviewKind.Svg) "无法解析 SVG" else "无法解码图片"
                 } else {
                     imageBitmap = bitmap.asImageBitmap()
-                    val pageNote = if (tiffPageCount > 1) " · 共${tiffPageCount}页（仅显示第1页）" else ""
+                    val pageNote = if (tiffPageCount > 1) " · 共${tiffPageCount}页 · 第${tiffPageIndex + 1}/${tiffPageCount}页" else ""
                     imageMeta = "${file.totalBytes ?: file.data.size.toLong()} 字节 · ${bitmap.width}×${bitmap.height}$pageNote"
                 }
                 Log.i("DshFiles", "workspaceFiles/readBytes ok: $path bytes=${file.data.size}")
@@ -2433,6 +2434,44 @@ private fun WorkspaceFilePreview(
                             fontSize = 11.sp,
                             lineHeight = 16.sp,
                         )
+                        if (tiffPageCount > 1) {
+                            Spacer(Modifier.height(8.dp))
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                val canPrev = tiffPageIndex > 0
+                                val canNext = tiffPageIndex + 1 < tiffPageCount
+                                Text(
+                                    "上一页",
+                                    color = if (canPrev) DshColors.accent else DshColors.labelCaption,
+                                    fontSize = 12.sp,
+                                    lineHeight = 18.sp,
+                                    modifier = Modifier
+                                        .clip(RoundedCornerShape(8.dp))
+                                        .background(DshColors.bgLayer2)
+                                        .clickable(role = Role.Button, enabled = canPrev) { tiffPageIndex -= 1 }
+                                        .padding(horizontal = 10.dp, vertical = 6.dp),
+                                )
+                                Text(
+                                    "第 ${tiffPageIndex + 1} / $tiffPageCount 页",
+                                    color = DshColors.labelSecondary,
+                                    fontSize = 12.sp,
+                                    lineHeight = 18.sp,
+                                )
+                                Text(
+                                    "下一页",
+                                    color = if (canNext) DshColors.accent else DshColors.labelCaption,
+                                    fontSize = 12.sp,
+                                    lineHeight = 18.sp,
+                                    modifier = Modifier
+                                        .clip(RoundedCornerShape(8.dp))
+                                        .background(DshColors.bgLayer2)
+                                        .clickable(role = Role.Button, enabled = canNext) { tiffPageIndex += 1 }
+                                        .padding(horizontal = 10.dp, vertical = 6.dp),
+                                )
+                            }
+                        }
                     } else {
                         Text("无法解码图片", color = DshColors.labelTertiary, fontSize = 13.sp, lineHeight = 20.sp)
                     }

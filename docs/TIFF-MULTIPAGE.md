@@ -19,3 +19,13 @@
   - next pointer patch 为 `Int.MAX_VALUE`（越界）→ pageCount=1，pixels 仍与 single 相同；
   - 验证 v0.593 的 seen 集合与边界检查；只测试/文档，无 app 行为修改。
 - 149 单测、assembleDebug、lintDebug 通过；ROLE-AUDIT PASS；`node tools\\ui-smoke.mjs`→16 PASS行/exit0。仍不实现多页翻页；未对截断的目录表另加测试（现有 nextAt+4>size break 逻辑）。
+
+## v0.595.0 第 484 轮：TIFF 多页真正可翻页（上一页 / 下一页）
+
+- `decodeTiffArgb(data, pageIndex: Int = 0)`：原 pageCount 遍历改为收集有界/环检测的 IFD 偏移目录 `directories`；默认仍第0页，`pageCount=directories.size`；`pageIndex` 越界抛错使 wrapper 返回 null；选定页的 tags/strip 解码沿用原逻辑。只解码所选页，不批量解码。
+- `WorkspaceFilePreview` 增加 `tiffPageIndex`/`tiffPageCount` state（remember(path)），`LaunchedEffect` key 加入 `tiffPageIndex`；TIFF 自定义解码调用 `decodeTiffArgb(file.data, tiffPageIndex)`，成功后更新 pageCount；metadata 多页时为「… · 共N页 · 第X/N页」。
+- 图片预览下新增多页导航 Row：`上一页` / `第 X / N 页` / `下一页`，均 Role.Button；首/尾按钮 `enabled = false` 且文字用 caption 色，内部更新 tiffPageIndex 触发重新加载该页。无非 TIFF 行为/无单页行为变化。
+- 测试：新增 `decodesRequestedTiffPageAndRejectsOutOfRangeIndex`（**总149→150**）：把红色RGB页 + 白色灰度页两个TIFF合并，patch next pointer + 第二页 strip 绝对偏移；`decodeTiffArgb(merged,0)` 两像素红、`pageIndex=1` 一像素白且 pageCount2、`pageIndex=2` 返回 null。148 etc仍通过。
+- 真机：`_mp_tiff_pager_probe.tiff`（Pillow 64×32 raw 两页，第1页红、第2页绿，12576B）→安装 build→重启→右栏列表→打开→metadata「12576 字节 · 64×32 · 共2页 · 第1/2页」：两截图 `tiff-pager-page1-1080.png`（红）/`tiff-pager-page2-1080.png`（绿，sha7a17b15b…），肉眼可见图片颜色与页号/高亮按钮同步变化。
+- 点下一页 `460,380`：第1/2→第2/2，红图变绿图，上一页高亮；在末页再点下一页仍第2/2（disabled 无动作）；点上一页 `115,380`→回到第1/2且第1页红图。清理probe/脚本→force-stop重启ui-smoke16 PASS；150单测/assemble/lint；ROLE-AUDIT仍 PASS。
+- 限制：每次翻页重新拉取文件并只解码所选单页；不缓存页图；高度复杂/压缩多页文件未真机验证；未TalkBack朗读页按钮；仍 base TIFF 格式限制同前。
