@@ -6698,3 +6698,8 @@
 ### 本轮完成
 
 - 两页TIFF probe红/绿12576B打开翻2/2；关闭tab clickable[385,83][511,192]中心448,137→列表；重开250,618→第1/2 desc/meta/按钮，证fileTiffPages-closing生效。清理probe脚本重启ui-smoke16 PASS；156单测/assemble/lint；ROLE-AUDIT179/171/8。无app代码；更新TIFF-MULTIPAGE/README/CHANGELOG/STATUS；v0.610.0（versionCode 611）已发布：workflow run `51505271208` 成功；latest manifest 0.610.0（code 611，size 11985074，sha256 2a0593db…）；docs-only，156单测/assemble/lint。
+## 2026-12-24 · 第 500 轮（第 613 轮）— CHECKPOINT-500总检查点（v0.611.0 docs-only）
+
+### 本轮完成
+
+- 新增docs/CHECKPOINT-500.md：当前v0.610/611+sha size、156单测/ROLE-AUDIT179/171/8/ui-smoke16；v0.582–0.610汇总（AutoReview、无障碍state、TIFF全流程、终端REP/C1/CHT-CBT）；8pending未变；环境发布备忘/TLS降级web_fetch/500task上限。README索引+STATUS；docs-only无app代码156单测/assemble/lint；v0.611.0（versionCode612）bump。

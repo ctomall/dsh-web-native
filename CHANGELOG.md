@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.611.0 — 2026-12-24
+
+- 第500轮检查点CHECKPOINT-500.md：v0.610.0/611基线、156单测、ROLE-AUDIT179/171/8、ui-smoke16；汇总v0.582–0.610 AutoReview真JSON tests/isError gate、状态语义、TIFF多页翻页/缓存/共享/失效回退/恢复、终端REP/C1/CHT-CBT；8pending与发布/环境坑。docs-only无app代码。
+
 ## v0.610.0 — 2026-12-24
 
 - TIFF关tab重置验收（docs-only）：两页12576B probe翻到第2/2；tab关闭clickable[385,83][511,192]中心448,137→回文件列表；重开250,618→第1/2 desc/meta/按钮，fileTiffPages删除key生效。156单测/lint不变；ROLE-AUDIT179/171/8；清理重启ui-smoke16 PASS。

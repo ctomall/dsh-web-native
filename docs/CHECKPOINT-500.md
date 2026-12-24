@@ -1,0 +1,67 @@
+# CHECKPOINT-500（第 500 进度轮 / 2026-12-24）
+
+## 当前版本与验收基线
+
+- 最新已发布：**v0.610.0 / versionCode 611**（docs-only；workflow `51505271208` success）。
+- latest manifest：versionName `0.610.0`，versionCode `611`，size `11985074`，sha256 `2a0593db76095217edc1247375077abdd08387fcf2e1fe382b8a0ca8413d1704`。
+- JVM 单测 **156**；`:app:testDebugUnitTest :app:assembleDebug :app:lintDebug` 通过。
+- ROLE-AUDIT：`total=179 withRole=171 intentional=8 PASSED`；已接入 release.yml。
+- 真机 `node tools\ui-smoke.mjs` → 16 PASS 行 / exit0（emulator-5556、debug `dev.dsh.webnative.debug`）。
+- README / STATUS / PROGRESS / version.properties / git 标签同步；`main...origin/main` 的 `git status -sb` 干净。
+- Timeline 树 `tree-23fda552dba66d60` 仍 8 个 pending，因 500 task 上限无法新增 leaf；最新证据写 PROGRESS / STATUS 及本文件。
+
+## 本轮段（v0.582–v0.610）重要增量
+
+### AutoReview / JSON 校验
+
+- v0.582：app `testImplementation("org.json:json:20231013")`（仅 JVM），AutoReviewDenialTest +3 函数总143→146：root tool/result 结构化 Error 映射、非 String reason 降级、PTC inner dispatch 参数/content/error/顺序。
+- v0.586：root 与 PTC 分支仅在 **isError=true** 时走 `isAutoReviewDenied`，防止正常结果同名 error 误判；新增真 JSON 回归总147。
+- 限制：仍 synthetic records；Host experimental auto-review bundle 仍禁用，无真实 denial / PTC 设备截图；AutoReviewFailedError / dispatch-start / 嵌套树未做。
+
+### 状态语义 / 无障碍
+
+- v0.583：PluginsContent 5 个开关改 `toggleable`（安装后启用/保存精确版本 Role.Checkbox；bundle/plugin/example Role.Switch），真机 checkable=true 节点 8 个。
+- v0.584：Automation 筛选、右栏终端筛选、文件预览 tab 改 `selectable(selected=…,Role.Tab)`；Trajectory 只看工具改 `toggleable(value,Role.Checkbox)`。真机选中/复选属性验证。
+- v0.586–591 起持续实测 selected/checked 动态翻转：自动化筛选「已暂停」selected 移节点、轨迹 checkbox false↔true、终端筛选 selected 移到已结束、文件 A/B 多 tab selected 随切换移动、自动化新建 4 组12项改 Role.RadioButton checked（每小时→每天、上海→东京）。
+- v0.588：给 selectable/toggleable 追 contentDescription 的尝试造成额外节点，已回滚未发布；仍无 TalkBack 实测。
+- 限制：uiautomator 不显示具体 Role，名称合并/朗读未做；不能宣称 TalkBack 完整可用。
+
+### TIFF 多页与恢复
+
+- v0.593：TiffImage.pageCount、预览多页提示；v0.594–598：IFD 链/环/越界/负 pageIndex/损坏页单测加固，总到153。
+- v0.595：真正翻页 `decodeTiffArgb(data,pageIndex)` + 上一页/下一页/第X/N页 Role.Button；真机64×32两页红→绿，边界 disabled，截图 `tiff-pager-page1-1080.png` / `tiff-pager-page2-1080.png`。
+- v0.596：多页图片 contentDescription 跟当前页；v0.597：边界按钮 enabled 属性翻转复核。
+- v0.599：同 path 翻页复用 bytes 缓存（log all3/network1/cached1）；v0.600：TIFF state 改 remember(scopeId,path) 隔离工作区；v0.602：每个文件 tab 独立记住 TIFF 页码（A第2→B第1→回A仍第2；字节缓存不跨tab）。
+- v0.603：记住的页重读后不存在则回第1页（不静默回退损坏页）；`tiff-shrink-fallback-1080.png`。
+- v0.604：抽 `TiffPageResult` / `decodeTiffPageOrFirst` helper + 单测；v0.605：损坏页（compression=99）返回 null 但 count2 的断言；v0.606：损坏页错误页新「返回第 1 页」Role.Button，真机 error→tap恢复第1/2，截图 `tiff-corrupt-page-recovery-1080.png`，ROLE-AUDIT 增到179/171。
+- v0.610：真机关 tab→重开回第1/2 验证；关闭 × clickable bounds[385,83][511,192]中心448,137。v0.609 之后 156 单测（末次单测增量是终端 tab，不是TIFF）。
+- 限制：每次只解所选页，页缓存仅 bytes 非位图；压缩/复杂多页仍依 base TIFF 支持范围；无 TalkBack。
+
+### 终端控制序列
+
+- v0.607：CSI REP（`ESC[nb` 重复前一可打印字符）抽 emitPrinted；JVM 单测 total154，覆盖 SGR 后仍保留目标、宽字 cols5 换行、emoji 代理对、无前字符；未做真实 PTY 截图。
+- v0.608：8-bit C1 映射（0x9B CSI、0x9D OSC、0x9C ST、0x84 IND、0x85 NEL、0x8D RI）复用 ESC 状态机，total155。
+- v0.609：CSI I（CHT）/ CSI Z（CBT）固定 8 列 tab stops，columns 夹取/autoWrap/回退/col0边界断言，total156。
+- 限制：C1 仅上述子集；tab stops 不支持 HTS/TBC；这些仅 JVM 文本模型，CI/冒烟回归未覆盖真实 PTY 的 REP/C1/CHT/CBT。
+
+## 仍 pending（8 个）
+
+1. gap-settings：账号成功路径/登录 UI；provider/advanced 可编辑；快捷键真实编辑；多语言；预设编辑流程；ZIP 等未验。
+2. gap-files：真 BIFF xls；office 样式/图片/复杂合并视觉等（TIFF多页基础翻页已做，复杂压缩/多页未真机）。
+3. gap-motion：正常时长/easing/菜单 fade/tab/dialog/滚动动效录屏。
+4. gap-tools：每类型独立工具卡、终端搜索视图等。
+5. accept-screens：更多错误态/无障碍/TalkBack 等。
+6. accept-motion：同 gap-motion。
+7. gap-plugins：请求级进度、approvedBuilds 受限真机、文件选择器、Host pnpm 中断回滚。
+8. gap-terminal-future：完整 VT、复杂 grapheme/pending-wrap、设备应答、更多真机 ANSI。
+
+## 环境与发布操作备忘
+
+- 工程目录：`C:\Users\sdkmgj\Documents\deepseek-harness\default-workspace\dsh-web-android`（main）。cwd 可能是 F:\dsh-app，命令要显式 cd。
+- 参考 Host：`http://127.0.0.1:53999`，隔离 `DSH_HOME=C:\Users\sdkmgj\Documents\deepseek-harness\default-workspace\.tmp\dsh-ref-home`。隔夜可能需以 dsh runtime `web --no-open --port 53999` 重启（此前 pid36988）；`adb reverse tcp:53999 tcp:53999` 必须存在。
+- 每版流程：改代码/文档 → `node tools/clickable-roles-audit.mjs` → bump `node tools\\bump-version.mjs minor` → gradle 三任务 → commit main → tag -a → push 二者 → `gh run watch <id> --repo ctomall/dsh-web-native --exit-status --interval 10` → 下载 latest `update.json` 读 version/sha/size → 回填 docs → commit/push docs → 确认 `git status -sb` 同步干净。
+- 若本地 github TLS/gh 失败：可用 web_fetch GitHub API `.../actions/runs/<id>?refresh=N` 和 `.../releases/latest?refresh=N` 核对 status/conclusion/asset digest；docs commit 可能暂时本地 ahead，下一轮务必推上去。
+- 模拟器 emulator-5556，debug `dev.dsh.webnative.debug`，可 `adb -s emulator-5556 install -r app\\build\\outputs\\apk\\debug\\app-debug.apk`、force-stop/start 后等约15s；ui-smoke自带 restart/heal。临时 probe 放 Host workspace 根目录后用 uiautomator/tab上下滚动定位，测试后删除。
+- uiautomator text 坐标有时有 padding（如 pager 上一页bounds高度126）；点击取文本范围或中心；必要时用 dump 的 `selected`, `checked`, `enabled`, `content-desc` 作证据。
+- Timeline 500 task 上限：不要重复新增；可更新现有 note 或把新证据写 PROGRESS/STATUS/新文档。
+- goal `goal-6616c633-f33d-46c6-9282-cd02a78449bc` 保持 active；8 pending 且大量验收/能力未全，不能标 complete。
