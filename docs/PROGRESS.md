@@ -6763,3 +6763,8 @@
 ### 本轮完成
 
 - gradlew clean testDebugUnitTest assembleDebug lintDebug BUILD SUCCESSFUL5s，54tasks/26exec/28cache，tests=163；安装clean APK重启ui-smoke16 PASS。CHECKPOINT-500补记；README/CHANGELOG/STATUS；v0.623.0（versionCode 624）已发布：workflow run `51521006341` 成功；latest manifest 0.623.0（code 624，size 11985078，sha256 5b5d565e…）；docs-only，163单测/assemble/lint。
+## 2026-12-24 · 第 513 轮（第 626 轮）— 终端支持矩阵文档（v0.624.0 docs-only）
+
+### 本轮完成
+
+- 新增docs/TERMINAL-VT-MATRIX.md：汇总基础/C1/CSI/ESC/OSC-DCS/REP/CHT-CBT及明确未支持项/真实PTY限制；README链接；无app代码163单测/assemble/lint；v0.624.0（versionCode625）docs-only bump。

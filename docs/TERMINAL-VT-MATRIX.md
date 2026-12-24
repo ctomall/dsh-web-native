@@ -1,0 +1,36 @@
+# 终端 `terminalPlainText` 已支持控制序列矩阵（截至 v0.623.0，163 JVM 单测）
+
+> 范围：`DshTerminalClient.kt` 的纯文本/行模型 `terminalPlainText(raw, columns)`。这是 JVM 单测覆盖的模型，**不等于完整 PTY 终端协议**；除 v0.538 真机实测的 ESC c/E、CSI C、ESC7/8、ESC D、ESC M 外，新增项无真实 PTY/截图验收。
+
+## 基础控制 / 字符
+
+- CR/LF 归一、BEL 移除、回车覆盖、退格、固定 8 列 Tab、NUL/DEL 清理。
+- NFC 归一、宽字符 2 列占位、代理对 emoji、组合符/变体选择符/ZWJ 不前进列、编辑时清理孤立宽字半格。
+- 未处理 ISO 控制码（0x01-0x1F 等、未映射 C1）忽略。
+- 8-bit C1 映射：0x84 IND、0x85 NEL、0x8D RI、0x9B CSI、0x9D OSC、0x9C ST、0x90 DCS、0x98 SOS、0x9E PM、0x9F APC。
+
+## CSI（ESC [）
+
+- 光标：A 上、B 下、E 下行归零、F 上行归零、H/f 行列、d 行、G 列、C 右移、D 左移。
+- 擦除/编辑：J 清屏（0/1/2/3）、K 清行（0/1/2）、X 删字符位、P 删除字符、@ 插入字符。
+- 行：L 插入、M 删除、S 上滚、T 下滚、r 滚动区域。
+- 保存/恢复：s/u；ESC 7/8 DECSC/DECRC。
+- 模式：?7 DECAWM、?1049/?1047/?47 交替屏进入/退出。
+- 制表：`\t`、CSI I (CHT)、CSI Z (CBT) 固定8列；不支持 HTS/TBC 自定义。
+- REP：CSI b 重复前一可打印字符（默认1，clamp 1..10000，宽字/emoji换行，ESC c 会清 lastPrinted）。
+- 其它 CSI 多数被消费/忽略，不保证实现语义。
+
+## ESC 其它 / 字符串
+
+- ESC c RIS：清屏、归零、退出 alt、恢复 autoWrap、清 lastPrinted。
+- ESC D IND / E NEL / M RI（顶行反向滚、显式滚动区边界有回归）。
+- OSC（ESC ] … BEL/ST 或未终止到末尾）：非贪婪移除，C1 OSC 先映射。
+- DCS/SOS/PM/APC（ESC P/X/^/_ …）：到 BEL/ST 或未终止到末尾移除；含 C1 形式。
+- charset designation ESC ( / ) 单字符选择与孤立 ST 清理。
+- 设备查询/其它未列控制不保证响应或渲染。
+
+## 明确仍缺
+
+- 真正 PTY 实屏上的 REP/C1/CHT-CBT/DCS-OSC/NUL-DEL/ISO controls 验收（ADB input text 在本机 emulator 无法写入 BasicTextField；见 CHECKPOINT-500 第511轮补记）。
+- SGR 颜色/粗斜体/下划线实际渲染、DEC private 自定义 tab stops(HTS/TBC)、设备应答(DSR/DA)、OSC 8 超链接交互、8-bit 其他 C1、完整 VT 与复杂 grapheme/ZWJ/pending-wrap。
+- 测试/证据入口：`DshTerminalTextTest`、`TERMINAL-*.md`、`CHECKPOINT-500.md`。

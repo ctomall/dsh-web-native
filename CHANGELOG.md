@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.624.0 — 2026-12-24
+
+- 终端支持矩阵文档docs/TERMINAL-VT-MATRIX.md：汇总截至v0.623的terminalPlainText基础/C1/CSI/ESC/OSC/DCS/REP/CHT-CBT已支持项、JVM证据、明确仍缺（真实PTY、SGR渲染、自定义tab stops、设备应答、复杂grapheme等）。README链接；docs-only无app代码，163单测/assemble/lint。
+
 ## v0.623.0 — 2026-12-24
 
 - 终端改动后clean复核（docs-only）：gradlew clean testDebugUnitTest assembleDebug lintDebug成功（5s，54tasks26exec28cache，tests=163）；安装重建APK重启ui-smoke16 PASS；CHECKPOINT-500补记。无app改动。
