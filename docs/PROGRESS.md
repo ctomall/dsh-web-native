@@ -6964,3 +6964,8 @@
 ### 本轮完成
 
 - XLSX_BUILTIN_NUMBER_FORMATS ID5–8从简化$码改为两分区括号负数（6/8带[Red]忽略）；依赖v0.662字面量修复。新mapsBuiltinCurrencyNumberFormatsWithParenthesizedNegatives总170→171断言code与正负括号渲染。171单测/assemble/lint；安装重启ui-smoke22 PASS；ROLE-AUDIT185/177/8。更新XLSX-NUMBER-FORMATS/README/CHANGELOG/STATUS；v0.663.0（versionCode 664）已发布：workflow run `51617584965` 成功；latest manifest 0.663.0（code 664，size 11985078，sha256 f17497f3…）；171单测/assemble/lint。仅JVM无新截图。
+## 2026-12-24 · 第 553 轮（第 666 轮）— XLSX修复后clean复核（v0.664.0 docs-only）
+
+### 本轮完成
+
+- 停1daemon→clean test assemble lint成功19s/54tasks/26exec/28cache/tests171；clean APK重启ui-smoke22 PASS/exit0。无app代码；ROLE-AUDIT185/177/8。CHECKPOINT补记；README/CHANGELOG/STATUS；v0.664.0（versionCode665）docs-only bump。

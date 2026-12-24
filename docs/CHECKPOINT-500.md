@@ -176,3 +176,9 @@
 - `gradlew --stop` → 1 Daemon stopped；`gradlew clean :app:testDebugUnitTest :app:assembleDebug :app:lintDebug` → BUILD SUCCESSFUL in 19s；54 tasks，26 executed / 28 from cache；tests=168。
 - 安装 clean APK → force-stop/start → 15s → `node tools\\ui-smoke.mjs` → 完整 UI-SMOKE PASSED / exit0；terminal-search-open（含Aa/.*默认关）、case-on/off、regex-on、options-restored、closed 等共 **22 PASS 行**。
 - 无 app 代码变更；ROLE-AUDIT185/177/8。
+
+## 第 553 轮补记（v0.664.0）：XLSX会计/转义修复后 clean 复核
+
+- `gradlew --stop` → 1 Daemon stopped；`gradlew clean :app:testDebugUnitTest :app:assembleDebug :app:lintDebug` → BUILD SUCCESSFUL in 19s；54 tasks，26 executed / 28 from cache；**tests=171**。
+- 安装 clean APK → force-stop/start → 15s → `node tools\\ui-smoke.mjs` → 完整 UI-SMOKE PASSED / exit0，22 PASS 行（含 terminal-search-open/case-on/off/regex-on/options-restored）。
+- 无 app 改动；ROLE-AUDIT185/177/8。v0.660–663 XLSX内置会计37–44、货币5–8负括号与转义括号字面量均从clean产物通过。
