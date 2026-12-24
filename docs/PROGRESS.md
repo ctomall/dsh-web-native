@@ -6747,4 +6747,4 @@
 
 ### 本轮完成
 
-- ESC c分支补lastPrinted=null修复v0.607 REP跨RIS泄漏；新fullResetClearsTheRepetitionTarget总162→163（a ESCc ESC[2b→空；a ESCc X ESC[2b→XXX）。163单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS。更新TERMINAL-REP/README/CHANGELOG/STATUS；v0.620.0（versionCode621）bump。
+- ESC c分支补lastPrinted=null修复v0.607 REP跨RIS泄漏；新fullResetClearsTheRepetitionTarget总162→163（a ESCc ESC[2b→空；a ESCc X ESC[2b→XXX）。163单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS。更新TERMINAL-REP/README/CHANGELOG/STATUS；v0.620.0（versionCode 621）已发布：workflow run `51518056768` 成功；latest manifest 0.620.0（code 621，size 11985074，sha256 6f8f362d…）；bump。
