@@ -6902,4 +6902,4 @@
 
 ### 本轮完成
 
-- tools/ui-smoke.mjs在terminal后新增tap437,50→terminal-search-open检查关闭终端搜索→再tap→terminal-search-closed检查搜索终端。实跑18 PASS行/exit0(原16)。不依赖键盘输入；输入/高亮/计数/清空/无匹配仍v0.650手动真机。168单测/assemble/lint；ROLE-AUDIT181/173/8。更新TERMINAL-SEARCH/UI-SMOKE/README/CHANGELOG/STATUS；v0.651.0（versionCode652）bump。
+- tools/ui-smoke.mjs在terminal后新增tap437,50→terminal-search-open检查关闭终端搜索→再tap→terminal-search-closed检查搜索终端。实跑18 PASS行/exit0(原16)。不依赖键盘输入；输入/高亮/计数/清空/无匹配仍v0.650手动真机。168单测/assemble/lint；ROLE-AUDIT181/173/8。更新TERMINAL-SEARCH/UI-SMOKE/README/CHANGELOG/STATUS；v0.651.0（versionCode 652）已发布：workflow run `51597629502` 成功；latest manifest 0.651.0（code 652，size 11985074，sha256 e3421d86…）；168单测/assemble/lint。
