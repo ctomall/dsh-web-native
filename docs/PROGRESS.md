@@ -6878,4 +6878,8 @@
 ### 本轮完成
 
 - Timeline 3個缺口leaf notes更新到v0.645/167 tests、HPR/HPA/VPR真实PTY與8張截圖、terminal-cleared/clean回归；CHECKPOINT补记。无app代码167单测/assemble/lint；README/CHANGELOG/STATUS；v0.646.0（versionCode 647）已发布：workflow run `51589552283` 成功；latest manifest 0.646.0（code 647，size 11985078，sha256 30921bf3…）；docs-only，167单测/assemble/lint。
+## 2026-12-24 · 第 536 轮（第 649 轮）— 终端CSI 4h/4l IRM插入模式（v0.647.0）
 
+### 本轮完成
+
+- terminalPlainText增insertMode state；CSI 4h/l开关；emitPrinted在auto-wrap与padding后按width插入空格并columns截尾，宽字/代理对/continuation保持，RIS reset false。新insertModeShiftsRightAndReplaceModeRestoresOverwrite总167→168（六断言）。168单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS。新增TERMINAL-INSERT-MODE.md+README链接；VT矩阵168/mode4；v0.647.0（versionCode648）bump。

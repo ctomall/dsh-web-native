@@ -177,6 +177,16 @@ class DshTerminalTextTest {
     }
 
     @Test
+    fun insertModeShiftsRightAndReplaceModeRestoresOverwrite() {
+        assertEquals("aXbcdef", terminalPlainText("abcdef\u001B[4h\u001B[2GX"))
+        assertEquals("XYbcdef", terminalPlainText("abcdef\u001B[4h\u001B[1GX\u001B[4lY"))
+        assertEquals("Xa", terminalPlainText("a\u001B[4h\u001B[1GX"))
+        assertEquals("Xa汉b", terminalPlainText("a汉b\u001B[4h\u001B[1GX"))
+        assertEquals("abcde\nf", terminalPlainText("abcde\u001B[4hf", columns = 5))
+        assertEquals("Y", terminalPlainText("abcdef\u001B[4h\u001BcY"))
+    }
+
+    @Test
     fun tabAdvancesToEightColumnStopsAndClipsAtWidth() {
         assertEquals("a       b", terminalPlainText("a\tb"))
         assertEquals("a       b", terminalPlainText("a\tb", columns = 20))

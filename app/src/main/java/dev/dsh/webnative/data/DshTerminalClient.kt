@@ -210,6 +210,7 @@ fun terminalPlainText(raw: String, columns: Int = 0): String {
     var savedMainScrollTop = 0
     var savedMainScrollBottom: Int? = null
     var autoWrap = true
+    var insertMode = false
     fun ensureRow(index: Int) {
         while (rows.size <= index) rows.add(StringBuilder())
     }
@@ -253,6 +254,10 @@ fun terminalPlainText(raw: String, columns: Int = 0): String {
         if (columns > 0 && autoWrap && col + width > columns && col > 0) advanceLine()
         val line = rows[row]
         while (line.length < col) line.append(' ')
+        if (insertMode) {
+            repeat(width) { line.insert(col, ' ') }
+            if (columns > 0 && line.length > columns) line.setLength(columns)
+        }
         if (count == 2) {
             if (col < line.length) line.setCharAt(col, text[0]) else line.append(text[0])
             if (col + 1 < line.length) line.setCharAt(col + 1, text[1]) else line.append(text[1])
@@ -331,6 +336,7 @@ fun terminalPlainText(raw: String, columns: Int = 0): String {
             savedMainScrollTop = 0
             savedMainScrollBottom = null
             autoWrap = true
+            insertMode = false
             lastPrinted = null
             defaultTabStops = true
             customTabStops.clear()
@@ -555,6 +561,8 @@ fun terminalPlainText(raw: String, columns: Int = 0): String {
                     'h', 'l' -> {
                         if (params == "?7") {
                             autoWrap = cleaned[j] == 'h'
+                        } else if (params == "4") {
+                            insertMode = cleaned[j] == 'h'
                         } else if (params == "?1049" || params == "?1047" || params == "?47") {
                             if (cleaned[j] == 'h' && !alternateScreen) {
                                 savedMainRows = rows.map { StringBuilder(it) }.toMutableList()

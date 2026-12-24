@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.647.0 — 2026-12-24
+
+- 终端IRM插入模式：CSI 4h插入右移width、4l恢复覆盖、RIS重置false；写前按width插空格并columns截断，宽字及continuation保持。新insertModeShiftsRightAndReplaceModeRestoresOverwrite总167→168（aXbcdef/XYbcdef/Xa/Xa汉b/autoWrap/RIS）。168单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS；仅JVM无IRM真机截圖。更新VT矩阵/README。
+
 ## v0.646.0 — 2026-12-24
 
 - Timeline验收notes滚到v0.645（HPR/HPA/VPR与新截图、8张真实PTY截图、terminal-cleared实测/clean回归）；CHECKPOINT补记。docs-only无app代码167单测/assemble/lint。
