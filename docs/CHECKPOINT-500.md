@@ -151,3 +151,8 @@
 ## 第 537 轮补记（v0.648.0）
 
 - IRM真机验证：4h插入X→aXbcdef|IRM；4l后替换Y→aYcdef|REPLACE。截图terminal-irm-real-1080.png 70150B sha7b1c178f…。恢复Gboard/卸载ADBKeyboard/APK删；清屏终端ui-smoke16 PASS。无app代码168单测。
+
+## 第 538 轮补记（v0.649.0）
+
+- Timeline `gap-terminal-vt-remaining`/`gap-terminal`/`accept-screens` notes滚到 v0.648：168单测；新增 CSI a/e HPR/VPR、CSI ` HPA、CSI 4h/4l IRM插入/替换；真实PTY验证 HPR/HPA/VPR及IRM（aXbcdef|IRM、aYcdef|REPLACE）；真实PTY截图共9张。仍缺 SGR实际渲染/复杂grapheme/pending-wrap/设备应答/TalkBack等。
+- 最近发布 v0.648.0/code649/sha b4b1c101…/size11985078；README已回填v0.648。无app代码变更。
