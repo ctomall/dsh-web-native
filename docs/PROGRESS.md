@@ -6579,4 +6579,4 @@
 
 ### 本轮完成
 
-- 尝试给 Automation/RightSidebar selectable tab 和 Trajectory toggleable 追加semantics{contentDescription=label}；先后尝试selectable→semantics与semantics→selectable两顺序，编译安装dump发现selected=true父desc为空，且新增独立desc View selected=false clickable=false（未合并）。未发布；git checkout回滚3文件dirty0，重编译安装ui-smoke16 PASS。147单测/assemble/lint。记录SELECTED-STATE-SEMANTICS/README/CHANGELOG；v0.588.0（versionCode589）docs-only bump。
+- 尝试给 Automation/RightSidebar selectable tab 和 Trajectory toggleable 追加semantics{contentDescription=label}；先后尝试selectable→semantics与semantics→selectable两顺序，编译安装dump发现selected=true父desc为空，且新增独立desc View selected=false clickable=false（未合并）。未发布；git checkout回滚3文件dirty0，重编译安装ui-smoke16 PASS。147单测/assemble/lint。记录SELECTED-STATE-SEMANTICS/README/CHANGELOG；v0.588.0（versionCode 589）已发布：workflow run `51472251303` 成功；latest manifest 0.588.0（code 589，size 11968694，sha256 a8d7ae94…）；docs-only，147单测/assemble/lint。
