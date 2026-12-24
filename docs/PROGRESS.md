@@ -6928,4 +6928,4 @@
 
 ### 本轮完成
 
-- TerminalPanel增searchCaseSensitive/searchUseRegex状态、Aa/.* Role.Button带开/关contentDescription；searchCalculation Result支持Regex.escape或正则、忽略大小写可选；无效正则表达式提示且禁箭头/高亮。真机临时ADBKeyboard：line42→1/1；Aa开后无匹配；LINE42大小写开→1/1；.*开LINE4[0-2]→1/3截图terminal-search-regex-1080.png124837B sha4fc27388…；[→表达式无效无崩溃。恢复Gboard/ADBKeyboard卸载/APK删→ui-smoke18 PASS。168单测/assemble/lint；ROLE-AUDIT185/177/8；更新TERMINAL-SEARCH/CLICKABLE/README/CHANGELOG/STATUS；v0.656.0（versionCode657）bump。
+- TerminalPanel增searchCaseSensitive/searchUseRegex状态、Aa/.* Role.Button带开/关contentDescription；searchCalculation Result支持Regex.escape或正则、忽略大小写可选；无效正则表达式提示且禁箭头/高亮。真机临时ADBKeyboard：line42→1/1；Aa开后无匹配；LINE42大小写开→1/1；.*开LINE4[0-2]→1/3截图terminal-search-regex-1080.png124837B sha4fc27388…；[→表达式无效无崩溃。恢复Gboard/ADBKeyboard卸载/APK删→ui-smoke18 PASS。168单测/assemble/lint；ROLE-AUDIT185/177/8；更新TERMINAL-SEARCH/CLICKABLE/README/CHANGELOG/STATUS；v0.656.0（versionCode 657）已发布：workflow run `51605579021` 成功；latest manifest 0.656.0（code 657，size 11985078，sha256 2a1ef7f6…）；168单测/assemble/lint。
