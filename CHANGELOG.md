@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.616.0 — 2026-12-24
+
+- STATUS纠错（docs-only）：gap-files 的TIFF多页限制改为基础翻页/缓存/失效回退已做(复杂压缩多页仍缺)；gap-terminal追加v0.607 REP、v0.608 C1、v0.609 CHT/CBT、v0.613–615控制串与OSC加固；known limitation中过时的「只有3 preset无auto」改为Host catalog动态、auto已真机切换/读回，仍未实测auto review行为。无app代码，159单测/lint。
+
 ## v0.615.0 — 2026-12-24
 
 - OSC清理加固：TERMINAL_OSC改非贪婪[\s\S]*?，BEL或ESC\首个终止，新增\z处理未终止OSC；C1 OSC仍先映射。新oscStopsAtFirstTerminatorAndDiscardsUnterminatedTail总158→159（两条连续OSC保留中间文本、含换行、未终止ASCII/C1）。159单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS；仅JVM。

@@ -6723,3 +6723,8 @@
 ### 本轮完成
 
 - TERMINAL_OSC改为非贪婪正则，从ESC]匹配任意字符直到BEL、ESC反斜杠或输入结束\z，首个终止符即停，未终止丢到输入末尾；C1 OSC先映射。新oscStopsAtFirstTerminatorAndDiscardsUnterminatedTail总158→159（连续OSC abc、含换行、未终止ASCII/C1）。159单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS。更新TERMINAL-STRING-CONTROLS/README/CHANGELOG/STATUS；v0.615.0（versionCode 616）已发布：workflow run `51511651454` 成功；latest manifest 0.615.0（code 616，size 11985078，sha256 2aeddc17…）；bump。
+## 2026-12-24 · 第 505 轮（第 618 轮）— STATUS滞后事实纠正（v0.616.0 docs-only）
+
+### 本轮完成
+
+- STATUS gap-files去掉过时TIFF多页缺（基础翻页/缓存/回退v0.593–610已做，复杂压缩多页仍缺）；gap-terminal追加v0.607 REP/608 C1/609 CHT-CBT/613–615 DCS等与OSC加固；known limitation过时「只3预置无auto」改为Host catalog动态+auto真机切换/读回、仍未auto下实测review。无app代码159单测/assemble/lint。README/CHANGELOG/STATUS；v0.616.0（versionCode617）docs-only bump。
