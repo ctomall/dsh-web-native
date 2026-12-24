@@ -6623,4 +6623,4 @@
 
 ### 本轮完成
 
-- RightSidebar图片Image.contentDescription多页TIFF追加「，第X/N页」，单页/普通图不变；真机64×32两页TIFF红/绿12576B：page1 dump图片描述第1/2页→点下一页→第2/2页同步，与meta一致。150单测/assemble/lint；ROLE-AUDIT现178/170/8 PASSED；删probe重启ui-smoke16 PASS。更新TIFF-MULTIPAGE/README/CHANGELOG/STATUS；v0.596.0（versionCode597）bump。
+- RightSidebar图片Image.contentDescription多页TIFF追加「，第X/N页」，单页/普通图不变；真机64×32两页TIFF红/绿12576B：page1 dump图片描述第1/2页→点下一页→第2/2页同步，与meta一致。150单测/assemble/lint；ROLE-AUDIT现178/170/8 PASSED；删probe重启ui-smoke16 PASS。更新TIFF-MULTIPAGE/README/CHANGELOG/STATUS；v0.596.0（versionCode 597）已发布：workflow run `51485246955` 成功；latest manifest 0.596.0（code 597，size 11968694，sha256 b8e2eb2a…）；bump。
