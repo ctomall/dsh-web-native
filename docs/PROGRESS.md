@@ -6667,4 +6667,4 @@
 ### 本轮完成
 
 - TiffDecoder增TiffPageResult+internal decodeTiffPageOrFirst：有效页返回image+index；越界回first+0；页数足损坏null；负index null。RightSidebar图片分支改用helper并按result.pageIndex同步state（行为同v0.603）。
-- 扩展红/白两页测试helper valid1/fallback2/negative；新增pageOrFirstHelperFallsBackForMissingRetainedPage总152→153。真机重构复测A两页2/2→替换单页蓝6284→回tab desc无第2后缀/meta6284字节·64×32无pager/error；清理probe重启ui-smoke16 PASS；153单测/assemble/lint；ROLE-AUDIT178/170/8 PASS。更新TIFF-MULTIPAGE/README/CHANGELOG/STATUS；v0.604.0（versionCode605）bump。
+- 扩展红/白两页测试helper valid1/fallback2/negative；新增pageOrFirstHelperFallsBackForMissingRetainedPage总152→153。真机重构复测A两页2/2→替换单页蓝6284→回tab desc无第2后缀/meta6284字节·64×32无pager/error；清理probe重启ui-smoke16 PASS；153单测/assemble/lint；ROLE-AUDIT178/170/8 PASS。更新TIFF-MULTIPAGE/README/CHANGELOG/STATUS；v0.604.0（versionCode 605）已发布：workflow run `51496347302` 成功；latest manifest 0.604.0（code 605，size 11968694，sha256 699c33b8…）；bump。
