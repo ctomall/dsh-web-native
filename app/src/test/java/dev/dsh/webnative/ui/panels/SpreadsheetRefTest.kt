@@ -282,6 +282,8 @@ class SpreadsheetRefTest {
         assertEquals("₱1,234", xlsxFormatStyledNumber("1234", "₱#,##0"))
         assertEquals("₫1,234.50", xlsxFormatStyledNumber("1234.5", "\"₫\"#,##0.00"))
         assertEquals("1234.50 ₴", xlsxFormatStyledNumber("1234.5", "0.00\" ₴\""))
+        assertEquals("$1,234", xlsxFormatStyledNumber("1234", "\\$#,##0"))
+        assertEquals("₫1,234.50", xlsxFormatStyledNumber("1234.5", "\\₫#,##0.00"))
     }
 
     @Test

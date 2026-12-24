@@ -177,3 +177,11 @@
 - 修复：改为循环读取 quoted text，遇到相邻 `""` 追加一个 `"` 并跳过2字符，单个 `"` 关闭该引号字面量；未闭合时读到末尾。位置（prefix/suffix）和原有 `_`/`*`/backslash/bracket 跳过逻辑不变。
 - `formatsQuotedLiteralPrefixAndSuffixInNumberPatterns` 增断言（总测试仍174）：格式 `0.00" in """`（引号字面量 ` in "`）对 1234.5 → `1234.50 in "`。
 - 174单测、assembleDebug、lintDebug通过；安装新build→重启→ui-smoke22 PASS行/exit0；ROLE-AUDIT185/177/8。仅JVM，无新真机XLSX截图；引号内更多连续转义/无闭合等极端情形未逐项验证。
+
+## v0.676.0 第 565 轮：补 escaped currency literal 的 JVM 断言
+
+- `recognizesAdditionalCommonCurrencySymbolsWithoutDuplicatingQuotedOnes` 增2断言（总测试仍174）：
+  - `\$#,##0`：`1234` → `$1,234`（反斜杠转义的$按字面前缀，不触发自动货币重复）；
+  - `\₫#,##0.00`：`1234.5` → `₫1,234.50`。
+- 这两个场景在v0.672真机探针里 $ 已验；本轮补JVM防回归，含 ₫转义。
+- 仅测试/文档，无app代码；174单测/assemble/lint通过；ROLE-AUDIT185/177/8；ui-smoke22沿用app未变基线（上次clean APK）。

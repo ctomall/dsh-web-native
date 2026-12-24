@@ -7024,3 +7024,8 @@
 ### 本轮完成
 
 - 停1daemon→clean test assemble lint成功15s/54tasks/26exec/28cache/tests174；clean APK重启ui-smoke22 PASS/exit0。无app代码；ROLE-AUDIT185/177/8。CHECKPOINT补记；README/CHANGELOG/STATUS；v0.675.0（versionCode 676）已发布：workflow run `51637134392` 成功；latest manifest 0.675.0（code 676，size 11985078，sha256 c630fb54…）；docs-only，174单测/assemble/lint。
+## 2026-12-25 · 第 565 轮（第 678 轮）— XLSX escaped currency JVM断言（v0.676.0）
+
+### 本轮完成
+
+- recognizesAdditionalCommonCurrencySymbolsWithoutDuplicatingQuotedOnes增2断言：\$#,##0→$1,234；\₫#,##0.00→₫1,234.50；总测试仍174。仅测试/文档无app代码；174单测/assemble/lint；ROLE-AUDIT185/177/8。更新XLSX-NUMBER-FORMATS/README/CHANGELOG/STATUS；v0.676.0（versionCode677）bump；ui-smoke22沿用未变app基线。
