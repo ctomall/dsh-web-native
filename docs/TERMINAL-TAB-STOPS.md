@@ -65,3 +65,10 @@
 - 第二条命令 `ESC c`（RIS）后输出 `a\tX|RIS`：RIS重置 defaultTabStops=true 并清 custom/cleared，随后 tab 回到默认8 → `a       X|RIS`；截图 `terminal-ris-restores-tabs-real-1080.png`（63736B，sha256 79a4c9b8…）。
 - 由此真机 PTY 已验证：REP、HTS+CHT custom、OSC/DCS、默认CHT/CBT、TBC清默认8、RIS恢复默认tab stops。C1仍仅JVM；TBC3全清/custom stop清除等仍JVM。
 - 测后 Gboard恢复、ADBKeyboard disable+uninstall、.tmp APK删；关闭清屏终端→重启→ui-smoke16 PASS行/exit0。无app代码变更；165单测/assemble/lint。
+
+## v0.638.0 第 527 轮：真实 PTY 验证 CSI 3g 清空全部 Tab Stop 与之后 HTS 新建 custom stop
+
+- 同 ADBKeyboard→encoded PowerShell→cmd PTY 方法，先执行 `Clear-Host; "abc"+ESC+"[3g"+ESC+"[1G\tX"+ESC+"[4G|TBC3`：TBC3 清除所有默认 stops；回 col0 后 tab 不动，X 覆盖 'a' 得 `Xbc`，G4 写标记 → uiautomator `Xbc|TBC3`。截图 `docs/reference/android-screens/terminal-tbc3-clear-all-real-1080.png`（1080×2400，64486B，sha256 03e4fd6c…）。
+- 在 default stops 已清状态下执行 `Clear-Host; "012345"+ESC+"H"+ESC+"[1G"+ESC+"[I X|HTS-after-TBC3`：HTS 把 col6 加为 custom stop，CHT 命中该 stop 写 X → `012345X|HTS-after-TBC3`。截图 `terminal-hts-after-tbc3-real-1080.png`（67922B，sha256 fcf3024d…）。
+- 真机 PTY 现已验证 TBC3（全清）与 default=false 时 HTS 添加 custom；TBC0 clear default/custom、TBC0 custom、RIS reset 等也已验证（见前几节）；仅 JVM 的组合更少（例如 HTS 恢复已清默认8的真机路径仍JVM）。
+- 测后再次恢复：Back隐藏键盘、IME切回Gboard、disable+uninstall ADBKeyboard、删.tmp APK；关清屏旧终端；force-stop/start→ui-smoke16 PASS行/exit0。无app代码变更；165单测/assemble/lint。

@@ -122,3 +122,7 @@
 
 - 新增 `docs/REAL-PTY-VERIFICATION.md` 固化 ADBKeyboard→PowerShell encodedCommand→cmd PTY 的验证步骤、已验证输出/截图哈希、C1 Windows `?` 限制与测后 IME/终端清理清单，避免后续重复踩坑。
 - 当前最近 v0.636.0/code637/sha93f9792c…；165单测、ROLE-AUDIT179/171/8、ui-smoke16；真实PTY已验REP/HTS+CHT/OSC/DCS/默认CHT/CBT/TBC/RIS。
+
+## 第 527 轮补记（v0.638.0）
+
+- 真实 PTY 再验 TBC3 清空全默认→`Xbc|TBC3`（screenshot 64486B sha03e4fd6c…）和 TBC3 后 HTS 在 col6 加 custom→`012345X|HTS-after-TBC3`（67922B sha fcf3024d…）。Gboard恢复/ADBKeyboard卸载/tmp APK删/关旧清屏终端→ui-smoke16 PASS；无app代码165单测。
