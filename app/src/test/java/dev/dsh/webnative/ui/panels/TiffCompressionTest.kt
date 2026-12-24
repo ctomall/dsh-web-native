@@ -565,4 +565,27 @@ class TiffCompressionTest {
         assertNull(decodeTiffArgb(image, -1))
         assertEquals(0xff0a141e.toInt(), decodeTiffArgb(image)!!.pixels[0])
     }
+
+    @Test
+    fun countsThreePageChainAndStopsAtBackEdge() {
+        val single = tiff(1, byteArrayOf(10, 20, 30, 40, 50, 60))
+        val entries = ByteBuffer.wrap(single).order(ByteOrder.LITTLE_ENDIAN).getShort(8).toInt() and 0xffff
+        val nextAt = 8 + 2 + entries * 12
+        val ifdBlock = entries * 12 + 6
+        val secondAt = single.size
+        val thirdAt = secondAt + ifdBlock
+        val chain = single.copyOf(thirdAt + ifdBlock)
+        System.arraycopy(single, 8, chain, secondAt, ifdBlock)
+        System.arraycopy(single, 8, chain, thirdAt, ifdBlock)
+        val b = ByteBuffer.wrap(chain).order(ByteOrder.LITTLE_ENDIAN)
+        b.putInt(nextAt, secondAt)
+        b.putInt(secondAt + ifdBlock - 4, thirdAt)
+        assertEquals(3, decodeTiffArgb(chain)!!.pageCount)
+        assertEquals(3, decodeTiffArgb(chain, 2)!!.pageCount)
+
+        b.putInt(thirdAt + ifdBlock - 4, secondAt)
+        val cyclic = decodeTiffArgb(chain)!!
+        assertEquals(3, cyclic.pageCount)
+        assertArrayEquals(decodeTiffArgb(single)!!.pixels, cyclic.pixels)
+    }
 }

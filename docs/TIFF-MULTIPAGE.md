@@ -60,3 +60,8 @@
 - 修正：五个 TIFF 相关 state 全部改 `remember(scopeId, path)`（tiffPageIndex/tiffPageCount/tiffBytes/tiffTotalBytes/tiffCacheReload），scope 或 path 改变都会重建状态为 index=0,count=1,bytes=null,total=null,reload=-1；effect key 本身已含 scopeId/path，因此切 scope 会正常重新 fetch，重新从第1页开始。
 - 验证：151单测/assembleDebug/lintDebug通过；ROLE-AUDIT178/170/8 PASSED；安装新 build重启ui-smoke16 PASS。重建 `_mp_tiff_scope_probe.tiff` 真机清 logcat：打开→下一页→metadata `12576 字节 · 64×32 · 共2页 · 第2/2页`、按钮第2/2；日志 all=2 network=1 cached=1（同 scope 缓存仍生效）；probe/脚本删后重启。没有真机切换两个 scope 同 path 的测试（无隔离第二个 scope 准备），此项为源码键隔离保证。
 - 限制：remember(scopeId,path) 仍只在当前 composable 生命周期；切 tab 若 composable 被移除会重置；其它 preview 状态仍按 path（既有行为）。
+
+## v0.601.0 第 490 轮：补三页 IFD 链与回边成环的页数回归
+
+- 新测试 `TiffCompressionTest.countsThreePageChainAndStopsAtBackEdge`（**总151→152**）：把原始单页 IFD block（含2字节count+12*entries+4字节next）复制到文件尾部两份，patch首IFD next→第二、第二 next→第三，构成3页链（各IFD strip仍指向原像素）；`decodeTiffArgb(chain).pageCount == 3` 且 `pageIndex=2` 也返回pageCount3；再把第三 next 指回第二形成 back-edge cycle → pageCount仍3，不无限循环，pixels与single相同。
+- 测试验证 `directories` 列表按链顺序收集/选页、seen 环检测；仅测试/文档，无 app 代码。152单测、assembleDebug、lintDebug通过；ROLE-AUDIT PASSED；未新增截图/设备操作。`ui-smoke16 PASS` 为上次app未变基线。

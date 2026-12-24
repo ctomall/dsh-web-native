@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.601.0 — 2026-12-24
+
+- TIFF页链测试：TiffCompressionTest新增countsThreePageChainAndStopsAtBackEdge总151→152，复制IFD block三份patch next得3页链，pageCount3/pageIndex2返回3，再patch third next回second成环仍3不挂且pixels同single。仅测试/文档，152单测/assemble/lint，ROLE-AUDIT PASS。
+
 ## v0.600.0 — 2026-12-24
 
 - TIFF缓存/页码状态键修正：tiffPageIndex/tiffPageCount/tiffBytes/tiffTotalBytes/tiffCacheReload五项从remember(path)改remember(scopeId,path)，切scope或path时重置并从第1页重取，防跨工作区旧字节缓存误用。真机同scope两页TIFF翻下一页仍可用缓存（all2/network1/cached1，meta第2/2）；151单测/assemble/lint；ROLE-AUDIT178/170/8；ui-smoke16；未真机切双scope。

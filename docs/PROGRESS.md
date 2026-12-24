@@ -6645,3 +6645,8 @@
 ### 本轮完成
 
 - TIFF五state tiffPageIndex/tiffPageCount/tiffBytes/tiffTotalBytes/tiffCacheReload改remember(scopeId,path)，防同path跨scope命中旧bytes；scope/path变重初始并从第1页重取。真机scope probe同scope翻页仍all2/network1/cached1 meta2/2；151单测/assemble/lint；ROLE-AUDIT178/170/8；安装重启ui-smoke16 PASS。更新TIFF-MULTIPAGE/README/CHANGELOG/STATUS；v0.600.0（versionCode 601）已发布：workflow run `51490733076` 成功；latest manifest 0.600.0（code 601，size 11968690，sha256 648c3454…）；bump。
+## 2026-12-24 · 第 490 轮（第 603 轮）— TIFF三页IFD链/回边检测回归（v0.601.0）
+
+### 本轮完成
+
+- TiffCompressionTest.countsThreePageChainAndStopsAtBackEdge总151→152：复制IFD block两次到尾部patch next成3页链→pageCount3/pageIndex2返回3；third next回second back-edge→仍3不挂且pixels同single。仅测试/文档，无app代码；152单测/assemble/lint；ROLE-AUDIT PASS。更新TIFF-MULTIPAGE/README/CHANGELOG/STATUS；v0.601.0（versionCode602）bump。
