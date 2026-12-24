@@ -6842,4 +6842,4 @@
 
 ### 本轮完成
 
-- tools/ui-smoke.mjs terminal检查读terminalXml；有banner走原3断言，无banner走terminal-cleared四断言（终端/Ctrl+C/关闭终端标签/&gt;）。node --check exit0；真实旧Clear-Host dump ex1.xml四条件true/bannerfalse；当前banner终端ui-smoke PASS。新增UI-SMOKE-CLEARED-TERMINAL.md+README链接；无app代码165单测/assemble/lint；v0.639.0（versionCode640）bump。
+- tools/ui-smoke.mjs terminal检查读terminalXml；有banner走原3断言，无banner走terminal-cleared四断言（终端/Ctrl+C/关闭终端标签/&gt;）。node --check exit0；真实旧Clear-Host dump ex1.xml四条件true/bannerfalse；当前banner终端ui-smoke PASS。新增UI-SMOKE-CLEARED-TERMINAL.md+README链接；无app代码165单测/assemble/lint；v0.639.0（versionCode 640）已发布：workflow run `51579408919` 成功；latest manifest 0.639.0（code 640，size 11985078，sha256 bc8f2482…）；测试工具+docs，165单测/assemble/lint。
