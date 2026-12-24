@@ -564,6 +564,18 @@ class TiffCompressionTest {
         assertEquals(0, fallback.pageIndex)
         assertArrayEquals(first.pixels, fallback.image.pixels)
         assertNull(decodeTiffPageOrFirst(merged, -1))
+
+        var compressionEntry = -1
+        for (i in 0 until whiteEntries) {
+            val entry = whiteIfd + 2 + i * 12
+            if ((b.getShort(entry).toInt() and 0xffff) == 259) compressionEntry = entry
+        }
+        assertEquals(true, compressionEntry >= 0)
+        b.putShort(compressionEntry + 8, 99)
+        assertNull(decodeTiffArgb(merged, 1))
+        assertNull(decodeTiffPageOrFirst(merged, 1))
+        assertEquals(2, decodeTiffArgb(merged)!!.pageCount)
+        assertArrayEquals(first.pixels, decodeTiffPageOrFirst(merged, 0)!!.image.pixels)
     }
 
     @Test

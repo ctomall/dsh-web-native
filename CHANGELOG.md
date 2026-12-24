@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.605.0 — 2026-12-24
+
+- TIFF损坏页断言：扩展红/白两页merged测试，把第二页IFD的compression tag259改为99不支持压缩→decodeTiffArgb(index1) null；decodeTiffPageOrFirst(index1) null（pageCount仍2，不静默回第1页）；pageCount仍2且page0仍红像素。仍153测试（同测试加强），无app改动；153单测/assemble/lint；ROLE-AUDIT PASS。
+
 ## v0.604.0 — 2026-12-24
 
 - TIFF页回退抽helper：TiffDecoder增TiffPageResult(data class)与internal decodeTiffPageOrFirst(data,index)，有效页返回原index，越界回first+0，页数够但损坏仍null，负index null；RightSidebar改用helper并同步index。测试总152→153（helper有效/越界/负index+新单页fallback test）。真机复测A两页2/2→替换单页→回tab显示6284字节·64×32无pager无error；清理后ui-smoke16；153单测/assemble/lint；ROLE-AUDIT178/170/8。

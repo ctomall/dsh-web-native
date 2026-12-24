@@ -88,3 +88,12 @@
 - `RightSidebarContent` 图片分支改用 helper：得到 result 后若 result.pageIndex 与 tiffPageIndex 不同就同步 state（父级 tab map 也随之回0），使用 result.image；原先内联的 double-decode/边界逻辑删除。行为与 v0.603 相同，纯重构增加可单测入口。
 - 测试：扩展 `decodesRequestedTiffPageAndRejectsOutOfRangeIndex`（红/白两页 merged）：helper index1 返回 pageIndex1 + 白像素；index2 返回 pageIndex0 + 红像素；negative → null。新增 `pageOrFirstHelperFallsBackForMissingRetainedPage`（**总152→153**）：单页 raw 请求0 → pageIndex0 原像素；请求1 → pageIndex0 原像素；-1 → null。
 - 真机复测回退重构：A两页红/绿→翻2/2；B单页打开时替换A为单页蓝6284B→点A tab（180,145）→3s desc=`图片预览：_mp_tiff_refactor_a.tiff`（无第2页后缀）、meta=`6284 字节 · 64×32`、无「无法解码」/pager。清理probe与脚本→重启ui-smoke16 PASS；153单测/assemble/lint；ROLE-AUDIT178/170/8 PASSED。无新增截图（v0.603 tiff-shrink-fallback-1080.png仍同场景）。限制同前：损坏页不复用首页；文件变非TIFF仍error。
+
+## v0.605.0 第 494 轮：补“页存在但解码失败绝不静默回第1页”的回归断言
+
+- 扩展 `decodesRequestedTiffPageAndRejectsOutOfRangeIndex`（测试数仍153）：在红/白两页 merged TIFF 验证完成后读取第二页 IFD 的 tag259(compression)，把内联值从1改99（不支持压缩）；断言：
+  - `decodeTiffArgb(merged,1)` null（请求页损坏）；
+  - `decodeTiffPageOrFirst(merged,1)` null（pageCount仍2 → index1并不越界，helper不回退首页）；
+  - `decodeTiffArgb(merged).pageCount == 2`（目录链仍完整）；
+  - `decodeTiffPageOrFirst(merged,0).image.pixels` 仍与红页一致（其它页不受累）。
+- 这锁定 v0.604 KDoc 的「damaged page inside still-large directory chain is not silently replaced」；仅测试/文档，无 app 代码。153单测/assembleDebug/lintDebug通过；ROLE-AUDIT PASSED；无新增截图/设备操作。
