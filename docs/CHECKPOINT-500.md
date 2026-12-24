@@ -88,3 +88,9 @@
 - 执行 `gradlew clean :app:testDebugUnitTest :app:assembleDebug :app:lintDebug` → BUILD SUCCESSFUL in 5s（54 actionable tasks，26 executed/28 from cache）；重建测试结果合计 163 tests，无失败。
 - 安装 clean 重建的 debug APK（emulator-5556）→ force-stop/start 15s → `node tools\\ui-smoke.mjs` → UI-SMOKE PASSED（16 PASS行/exit0）。
 - 覆盖了 v0.607–620 后 REP / C1 / CHT-CBT / DCS-OSC / ST / NUL-DEL / ISO controls / RIS 状态修复之后的新源码，非增量缓存假绿。无代码改动，仍无真实 PTY 验证。
+
+## 第 517 轮补记（v0.628.0）
+
+- 最近发布：**v0.627.0 / versionCode 628**（docs-only，workflow `51527458159` 成功，sha256 `83900e67b0c24ed46853b5a7d4f2a2adc68ccfb1ba8df8e4af0c9ff127e55350`，size 11985078）。
+- 当前单测 **164**，ROLE-AUDIT 179/171/8，ui-smoke16；`main...origin/main` 同步。CHECKPOINT 顶部历史数字保留为第500轮当时；以本补记与 STATUS 顶部当前数字为准。
+- 新增终端回归：v0.625 未知 ESC 完整序列消费；v0.626 截断 ESC / 未完成 CSI 吞到输入末尾；均 JVM。VT 矩阵已刷新到 v0.626/164。无真实 PTY。
