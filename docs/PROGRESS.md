@@ -6590,4 +6590,4 @@
 ### 本轮完成
 
 - Host建tabprobe-a/b；右栏列表滚动t段点A→正文TAB ALPHA，selected=true[16,82][322,192]覆盖A tab；返回文件列表保留tabs，滚到B打开→TAB BETA，selected移[333,82][639,192]覆盖B，A/B两tab都在；点A(130,145)→TAB ALPHA，selected回[16,82][322,192]。
-- 清理probe probes_exist=False；重启ui-smoke16 PASS；147单测/assemble/lint；ROLE-AUDIT PASS；无app代码。更新SELECTED-STATE-SEMANTICS/README/CHANGELOG；v0.590.0 docs-only（versionCode591）bump。
+- 清理probe probes_exist=False；重启ui-smoke16 PASS；147单测/assemble/lint；ROLE-AUDIT PASS；无app代码。更新SELECTED-STATE-SEMANTICS/README/CHANGELOG；v0.590.0（versionCode 591）已发布：workflow run `51475994583` 成功；latest manifest 0.590.0（code 591，size 11968690，sha256 a58b22c8…）；docs-only，147单测/assemble/lint。
