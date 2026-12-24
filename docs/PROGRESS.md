@@ -6722,4 +6722,4 @@
 
 ### 本轮完成
 
-- TERMINAL_OSC改为非贪婪正则，从ESC]匹配任意字符直到BEL、ESC反斜杠或输入结束\z，首个终止符即停，未终止丢到输入末尾；C1 OSC先映射。新oscStopsAtFirstTerminatorAndDiscardsUnterminatedTail总158→159（连续OSC abc、含换行、未终止ASCII/C1）。159单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS。更新TERMINAL-STRING-CONTROLS/README/CHANGELOG/STATUS；v0.615.0（versionCode616）bump。
+- TERMINAL_OSC改为非贪婪正则，从ESC]匹配任意字符直到BEL、ESC反斜杠或输入结束\z，首个终止符即停，未终止丢到输入末尾；C1 OSC先映射。新oscStopsAtFirstTerminatorAndDiscardsUnterminatedTail总158→159（连续OSC abc、含换行、未终止ASCII/C1）。159单测/assemble/lint；ROLE-AUDIT179/171/8；安装重启ui-smoke16 PASS。更新TERMINAL-STRING-CONTROLS/README/CHANGELOG/STATUS；v0.615.0（versionCode 616）已发布：workflow run `51511651454` 成功；latest manifest 0.615.0（code 616，size 11985078，sha256 2aeddc17…）；bump。
