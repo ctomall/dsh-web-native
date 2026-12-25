@@ -7044,3 +7044,8 @@
 ### 本轮完成
 
 - 停1daemon→clean test assemble lint成功19s/54tasks/26exec/28cache/tests175；clean APK重启ui-smoke22 PASS/exit0。无app代码；ROLE-AUDIT185/177/8。CHECKPOINT补记；README/CHANGELOG/STATUS；v0.679.0（versionCode 680）已发布：workflow run `51691792792` 成功；latest manifest 0.679.0（code 680，size 11985078，sha256 e2fd8f2b…）；docs-only，175单测/assemble/lint。
+## 2026-12-25 · 第 569 轮（第 682 轮）— 真机XLSX locale bracket货币验证（v0.680.0 docs-only+截图）
+
+### 本轮完成
+
+- 重启emulator20s、Host401、reverse；旧会话404致ui-smoke部分失败（terminal/search等过，history相关内容未过；不记PASS）。文件列表可用，openpyxl numfmt-probe3.xlsx真机LocaleCurrency显示€1,234.50/¥1,234/USD1,234/$1,234/($1,234.50)全部符合；截图xlsx-locale-currency-real-1080.png90157B sha150b02da…。probe删除；175单测/assemble/lint；ROLE-AUDIT185/177/8。更新XLSX-NUMBER-FORMATS/CHECKPOINT/README/CHANGELOG/STATUS；v0.680.0（versionCode681）docs-only+截图 bump；待环境恢复复跑smoke。

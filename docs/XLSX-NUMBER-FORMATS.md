@@ -203,3 +203,16 @@
   - `[$USD-409]#,##0` 1234 → `USD1,234`
   - `[$$-409]#,##0` 1234 → `$1,234`
 - 测试Kotlin字符串里的 `$USD` / `$$` 触发模板编译错，已用 `\$` 转义；175单测、assembleDebug、lintDebug通过；安装新build→重启→ui-smoke22 PASS行/exit0；ROLE-AUDIT185/177/8。仅JVM，无新真机XLSX截图。
+
+## v0.680.0 第 569 轮：真机验证 locale 括号货币 `[$€-407]` 等解析
+
+- 隔夜重启emulator-5556（20s boot）、重设adb reverse、参考Host53999（HTTP401）；安装当前debug APK。重启后当前选中旧会话加载HTTP404（参考Host持久化状态问题），`ui-smoke` 部分通过（terminal/search/open/close等），但基于历史内容的 trajectory/chat-process-summary/read_image 步骤失败；本轮不能把 `ui-smoke` 记为PASS。
+- 文件列表功能正常：openpyxl3.1.5生成临时 `numfmt-probe3.xlsx`（workspace根，测后删除），表 LocaleCurrency 使用实际number_format `[$€-407]#,##0.00`、`[$¥-411]#,##0`、`[$USD-409]#,##0`、`[$$-409]#,##0`、`$#,##0.00_);($#,##0.00)`。
+- 真机app文件列表滚动找到并点开，uiautomator预览结果：
+  - `euro | €1,234.50`
+  - `yen | ¥1,234`
+  - `usd | USD1,234`
+  - `placeholderDollar | $1,234`
+  - `plainDollarNeg | ($1,234.50)`
+- 截图 `docs/reference/android-screens/xlsx-locale-currency-real-1080.png`（1080×2400，90157B，sha256 150b02da…）。结果与v0.678 JVM期望一致。probe已删除。
+- 无app代码变更；175单测/assembleDebug/lintDebug通过；ROLE-AUDIT185/177/8。ui-smoke本轮因参考Host旧会话404未全过，需下次环境恢复后复跑。

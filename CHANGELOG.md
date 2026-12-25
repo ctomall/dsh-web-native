@@ -2,6 +2,10 @@
 
 DSH Web Native 采用**一步一版本**：每完成一个可验收的步骤，`VERSION_CODE` + 1、`VERSION_NAME` 升一位并打 tag，GitHub Actions 自动构建签名 APK 与 `update.json`，已安装的旧版可在应用内一键升级。
 
+## v0.680.0 — 2026-12-24
+
+- 真机XLSX locale括号货币探针（docs-only+截图）：[$€-407]→€1,234.50、[$¥-411]→¥1,234、[$USD-409]→USD1,234、[$$-409]→$1,234、plainDollarNeg→($1,234.50)；截图xlsx-locale-currency-real-1080.png90157B sha150b02da…。probe删除；175单测/assemble/lint；ROLE-AUDIT185/177/8。隔夜Host旧会话404致ui-smoke部分失败，未记PASS，待复跑。
+
 ## v0.679.0 — 2026-12-24
 
 - XLSX locale括号货币解析后clean复核（docs-only）：停1daemon→clean test assemble lint成功19s/54tasks/tests175；clean APK重启ui-smoke22 PASS/exit0。无app改动；ROLE-AUDIT185/177/8。

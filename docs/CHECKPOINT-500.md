@@ -223,3 +223,7 @@
 - `gradlew --stop` → 1 Daemon stopped；`gradlew clean :app:testDebugUnitTest :app:assembleDebug :app:lintDebug` → BUILD SUCCESSFUL in 19s；54 tasks，26 executed / 28 from cache；**tests=175**。
 - 安装 clean APK → force-stop/start → 15s → `node tools\\ui-smoke.mjs` → 完整 UI-SMOKE PASSED / exit0，22 PASS 行。
 - 无 app 代码变更；ROLE-AUDIT185/177/8。v0.678 locale bracket解析从 clean 构建通过。
+
+## 第 569 轮补记（v0.680.0）
+
+- 隔夜重启后参考Host持久化旧会话404；ui-smoke部分失败（不能记PASS）。文件浏览正常，openpyxl locale-currency探针真机显示euro€1,234.50、yen¥1,234、usdUSD1,234、placeholderDollar$1,234、plainDollarNeg($1,234.50)，截图xlsx-locale-currency-real-1080.png 90157B sha150b02da…。probe删除；175单测/assemble/lint；ROLE-AUDIT185/177/8；待环境恢复复跑smoke。
