@@ -7048,4 +7048,4 @@
 
 ### 本轮完成
 
-- 重启emulator20s、Host401、reverse；旧会话404致ui-smoke部分失败（terminal/search等过，history相关内容未过；不记PASS）。文件列表可用，openpyxl numfmt-probe3.xlsx真机LocaleCurrency显示€1,234.50/¥1,234/USD1,234/$1,234/($1,234.50)全部符合；截图xlsx-locale-currency-real-1080.png90157B sha150b02da…。probe删除；175单测/assemble/lint；ROLE-AUDIT185/177/8。更新XLSX-NUMBER-FORMATS/CHECKPOINT/README/CHANGELOG/STATUS；v0.680.0（versionCode681）docs-only+截图 bump；待环境恢复复跑smoke。
+- 重启emulator20s、Host401、reverse；旧会话404致ui-smoke部分失败（terminal/search等过，history相关内容未过；不记PASS）。文件列表可用，openpyxl numfmt-probe3.xlsx真机LocaleCurrency显示€1,234.50/¥1,234/USD1,234/$1,234/($1,234.50)全部符合；截图xlsx-locale-currency-real-1080.png90157B sha150b02da…。probe删除；175单测/assemble/lint；ROLE-AUDIT185/177/8。更新XLSX-NUMBER-FORMATS/CHECKPOINT/README/CHANGELOG/STATUS；v0.680.0（versionCode 681）已发布：workflow run `51754680474` 成功；latest manifest 0.680.0（code 681，size 11985078，sha256 98d37411…）；docs-only+截图，175单测/assemble/lint；待环境恢复复跑smoke。
