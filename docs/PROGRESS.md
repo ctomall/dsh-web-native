@@ -7038,4 +7038,4 @@
 
 ### 本轮完成
 
-- xlsxCurrencySymbol增[$...]解析：[$开头收集到-或]为symbol，不再被占位$误命中；无$括号仍跳过。新readsCurrencySymbolFromLocaleBracketInsteadOfPlaceholderDollar总174→175：€/¥/USD/$前缀渲染。测试模板字符串$USD/$$编译错后改转义通过。175单测/assemble/lint；安装重启ui-smoke22 PASS；ROLE-AUDIT185/177/8。更新XLSX-NUMBER-FORMATS/README/CHANGELOG/STATUS；v0.678.0（versionCode679）bump。仅JVM。
+- xlsxCurrencySymbol增[$...]解析：[$开头收集到-或]为symbol，不再被占位$误命中；无$括号仍跳过。新readsCurrencySymbolFromLocaleBracketInsteadOfPlaceholderDollar总174→175：€/¥/USD/$前缀渲染。测试模板字符串$USD/$$编译错后改转义通过。175单测/assemble/lint；安装重启ui-smoke22 PASS；ROLE-AUDIT185/177/8。更新XLSX-NUMBER-FORMATS/README/CHANGELOG/STATUS；v0.678.0（versionCode 679）已发布：workflow run `51690451049` 成功；latest manifest 0.678.0（code 679，size 11985078，sha256 e9501ca5…）；175单测/assemble/lint。仅JVM。
