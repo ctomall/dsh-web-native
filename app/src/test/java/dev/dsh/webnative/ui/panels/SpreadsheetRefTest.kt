@@ -287,6 +287,14 @@ class SpreadsheetRefTest {
     }
 
     @Test
+    fun readsCurrencySymbolFromLocaleBracketInsteadOfPlaceholderDollar() {
+        assertEquals("€1,234.50", xlsxFormatStyledNumber("1234.5", "[$€-407]#,##0.00"))
+        assertEquals("¥1,234", xlsxFormatStyledNumber("1234", "[$¥-411]#,##0"))
+        assertEquals("USD1,234", xlsxFormatStyledNumber("1234", "[\$USD-409]#,##0"))
+        assertEquals("$1,234", xlsxFormatStyledNumber("1234", "[\$\$-409]#,##0"))
+    }
+
+    @Test
     fun formatsMixedAndImproperFractionNumberStyles() {
         assertEquals("1/2", xlsxFormatStyledNumber("0.5", "# ?/?"))
         assertEquals("1 1/2", xlsxFormatStyledNumber("1.5", "# ?/?"))

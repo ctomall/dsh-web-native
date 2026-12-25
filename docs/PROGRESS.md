@@ -7034,3 +7034,8 @@
 ### 本轮完成
 
 - 删除xlsxCleanNumberPattern冗余不可达if（行为不变）；emulator/Host隔夜退出，重启emulator25s、adb reverse、确认Host401、install APK后ui-smoke22 PASS/exit0（这次banner terminal分支不是cleared）。174单测/assemble/lint；ROLE-AUDIT185/177/8。更新XLSX-NUMBER-FORMATS/README/CHANGELOG/STATUS；v0.677.0（versionCode 678）已发布：workflow run `51689303382` 成功；latest manifest 0.677.0（code 678，size 11985074，sha256 c4045431…）；174单测/assemble/lint。
+## 2026-12-25 · 第 567 轮（第 680 轮）— XLSX locale括号货币符号解析（v0.678.0）
+
+### 本轮完成
+
+- xlsxCurrencySymbol增[$...]解析：[$开头收集到-或]为symbol，不再被占位$误命中；无$括号仍跳过。新readsCurrencySymbolFromLocaleBracketInsteadOfPlaceholderDollar总174→175：€/¥/USD/$前缀渲染。测试模板字符串$USD/$$编译错后改转义通过。175单测/assemble/lint；安装重启ui-smoke22 PASS；ROLE-AUDIT185/177/8。更新XLSX-NUMBER-FORMATS/README/CHANGELOG/STATUS；v0.678.0（versionCode679）bump。仅JVM。

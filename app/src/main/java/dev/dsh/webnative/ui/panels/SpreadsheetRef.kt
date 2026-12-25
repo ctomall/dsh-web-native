@@ -399,6 +399,19 @@ private fun xlsxCurrencySymbol(section: String): String? {
             i += 2
             continue
         }
+        if (ch == '[') {
+            if (i + 1 < section.length && section[i + 1] == '$') {
+                var j = i + 2
+                while (j < section.length && section[j] == ' ') j++
+                val start = j
+                while (j < section.length && section[j] != '-' && section[j] != ']') j++
+                val bracketedSymbol = section.substring(start, j)
+                if (bracketedSymbol.isNotEmpty()) return bracketedSymbol
+            }
+            while (i < section.length && section[i] != ']') i++
+            i++
+            continue
+        }
         if (ch in XLSX_CURRENCY_CHARS) return ch.toString()
         i++
     }

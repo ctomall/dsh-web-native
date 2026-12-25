@@ -192,3 +192,14 @@
 - 环境：昨夜启动的emulator-5556后台任务完成退出；重启 `emulator -avd pocket -port 5556 -no-snapshot-save -no-boot-anim` → 25s boot；重建 `adb reverse tcp:53999 tcp:53999`；参考Host端口53999返回401说明已启动；重新install debug APK→force-stop/start→15s→`node tools\\ui-smoke.mjs`。这次是新开终端，走 banner 分支 `PASS terminal: Microsoft Windows...`，其余 search-open/case-on/off/regex-on/options-restored/closed等全过，**22 PASS行/exit0**（不是terminal-cleared路径）。
 - 174单测/assembleDebug/lintDebug通过；ROLE-AUDIT185/177/8。无新截图。
 - 后续注意：新终端默认banner存在；老清屏终端fallback仍在但当前新开cmd已替换。
+
+## v0.678.0 第 567 轮：XLSX locale 括号 `[$€-407]` / `[$USD-409]` 正确取货币符号而非占位 `$`
+
+- 问题：`xlsxCurrencySymbol(section)` 以前扫描原始section里的首个货币字符；locale 括号 `[$€-407]` 的开头 `$` 是格式语法占位，不是货币符号，却被先命中返回 `$`，导致本该 `€1,234.50` 的错误显示为 `$1,234.50`。
+- 修复：扫描遇到 `[` 时，若下一字符是 `$`，从其后（跳过空格）收集到 `-` 或 `]` 的货币符号文本并优先返回；例如 `[$€-407]`→€、`[$¥-411]`→¥、`[$USD-409]`→USD、`[$$-409]`→$。非 `$` 开头的 `[Red]` 仍跳过。xlsxCleanNumberPattern继续丢弃整个括号，货币符号由自动 placement 前缀（pattern不含时）输出；原 xlsxQuotedNumberLiterals照旧跳过括号。
+- 新测试 `readsCurrencySymbolFromLocaleBracketInsteadOfPlaceholderDollar`（总 **174→175**）：
+  - `[$€-407]#,##0.00` 1234.5 → `€1,234.50`
+  - `[$¥-411]#,##0` 1234 → `¥1,234`
+  - `[$USD-409]#,##0` 1234 → `USD1,234`
+  - `[$$-409]#,##0` 1234 → `$1,234`
+- 测试Kotlin字符串里的 `$USD` / `$$` 触发模板编译错，已用 `\$` 转义；175单测、assembleDebug、lintDebug通过；安装新build→重启→ui-smoke22 PASS行/exit0；ROLE-AUDIT185/177/8。仅JVM，无新真机XLSX截图。
