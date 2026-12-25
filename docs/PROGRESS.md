@@ -7039,3 +7039,8 @@
 ### 本轮完成
 
 - xlsxCurrencySymbol增[$...]解析：[$开头收集到-或]为symbol，不再被占位$误命中；无$括号仍跳过。新readsCurrencySymbolFromLocaleBracketInsteadOfPlaceholderDollar总174→175：€/¥/USD/$前缀渲染。测试模板字符串$USD/$$编译错后改转义通过。175单测/assemble/lint；安装重启ui-smoke22 PASS；ROLE-AUDIT185/177/8。更新XLSX-NUMBER-FORMATS/README/CHANGELOG/STATUS；v0.678.0（versionCode 679）已发布：workflow run `51690451049` 成功；latest manifest 0.678.0（code 679，size 11985078，sha256 e9501ca5…）；175单测/assemble/lint。仅JVM。
+## 2026-12-25 · 第 568 轮（第 681 轮）— XLSX locale括号货币解析后clean复核（v0.679.0 docs-only）
+
+### 本轮完成
+
+- 停1daemon→clean test assemble lint成功19s/54tasks/26exec/28cache/tests175；clean APK重启ui-smoke22 PASS/exit0。无app代码；ROLE-AUDIT185/177/8。CHECKPOINT补记；README/CHANGELOG/STATUS；v0.679.0（versionCode680）docs-only bump。

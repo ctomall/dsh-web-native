@@ -217,3 +217,9 @@
 - `gradlew --stop` → 1 Daemon stopped；`gradlew clean :app:testDebugUnitTest :app:assembleDebug :app:lintDebug` → BUILD SUCCESSFUL in 15s；54 tasks，26 executed / 28 from cache；**tests=174**。
 - 安装 clean APK → force-stop/start → 15s → `node tools\\ui-smoke.mjs` → 完整 UI-SMOKE PASSED / exit0，22 PASS 行。
 - 无 app 代码变更；ROLE-AUDIT185/177/8。v0.674双引号字面量解析从 clean 构建通过。
+
+## 第 568 轮补记（v0.679.0）：XLSX locale 括号货币解析后 clean 复核
+
+- `gradlew --stop` → 1 Daemon stopped；`gradlew clean :app:testDebugUnitTest :app:assembleDebug :app:lintDebug` → BUILD SUCCESSFUL in 19s；54 tasks，26 executed / 28 from cache；**tests=175**。
+- 安装 clean APK → force-stop/start → 15s → `node tools\\ui-smoke.mjs` → 完整 UI-SMOKE PASSED / exit0，22 PASS 行。
+- 无 app 代码变更；ROLE-AUDIT185/177/8。v0.678 locale bracket解析从 clean 构建通过。
